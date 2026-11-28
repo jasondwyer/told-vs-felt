@@ -21,6 +21,199 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-11-28 — **The coordinating session's notes on its own part since `5ceb8dd`'s last sweep, held at `e114b3a`
+  and `b23f91d` (item 18 of the PI's routing of 2026-11-27; the PI's "Yes, write it"): pushes #27 to #30, the windows
+  it granted, the relays, the Q-F3 campaign's end, G-READ-n's and VERDICTS' runs, and its departures over the span,
+  for the seat to class.**
+  - **The span and the sweep:** from the call after `5ceb8dd`'s last sweep (PI date 2026-11-25) to this sweep's
+    extraction (2026-11-28): 642 calls of the coordinating session's own, by `jq` over its transcript, and 50 after
+    the extraction, to this entry's last sweep (below). The coordinating session made no call on PI date 2026-11-26.
+    - The 642: 289 shell commands, 59 Reads, 66 Edits and 42 Writes, 67 messages (61 by session id; 5 by name, which
+      reached no one; and 1 to the values-check of `e114b3a`, a rule added while it ran), 10 calls of the app's
+      session tools (6 `list_events`, 3 `list_sessions`, 1 `get_session`), 107 of its plan, wrap-up, tool-search and
+      notification calls, and 2 subagents: the values-checks of `e114b3a` and `b23f91d`, whose own departures are in
+      their reports, committed whole at those commits.
+    - The method, `5ceb8dd`'s: a classifier by `jq` counting the forms by pattern over the commands' text and their
+      outputs; every flagged command read; the scripts the commands ran from files (25 of its own: gates, verifies,
+      checks, builds and pre-push checks; its wrap tool; and one of n-build's) screened for the forms in their bodies,
+      since a launch line hides them; and the non-shell calls classed by tool and target.
+    - A second blind check by a subagent swept the 642 again and found four forms the draft had missed and eleven it
+      misstated; each is taken in below, and its report with every disposition is in the values-check raw.
+  - **The part, in order** (each window granted after checks by tool, each commit verified and screened before its
+    push):
+    - **2026-11-25, `5ceb8dd`'s close and push #27:** the commit gated and verified; the dpo session's dated note
+      `0081351` committed in its window and verified; push #27 (`13ca2fe..0081351`) on the PI's "push both and build
+      on the pins", whose second half went to n-build.
+    - **2026-11-25, two record windows and push #28:** n-build's seat block on GR3 and GR5, `05ac941`; the Q-F3
+      campaign's end, as f3-build reported it (COMPLETE, exit 0, one invocation), with its disclosure of the
+      free-round count its end notice carried, which the coordinating session relayed to no one and kept out of every
+      text (raw (E) §1 item 3); f3-build's record `b449ed6` (its gate's first version stopped, and v2 went out with
+      its hash and ran on the coordinating session's word); push #28 (`0081351..b449ed6`) on the PI's "Push both now".
+    - **2026-11-25, G-READ-n's BUILD and launch files:** three battery windows for n-build's self-tests of drafts 1 to
+      3 (833/833, 853/853, 854/854), each granted after checks by tool and closed by its end notice; the BUILD
+      `0cc301d` in its window; G-READ-n's launch files v1, then v2 after a blind review, read whole and checked.
+    - **2026-11-27, the seat's raws (A) and (B) (the PI's routing of 2026-11-26):** the PI's routing relayed; the
+      run's window granted at `0cc301d`; `e114b3a` (its entry).
+    - **2026-11-27, G-READ-n's record and push #29:** the run COMPLETE, exit 0; n-build's record `7ab1cf6` in its
+      window, checked by a rebuild of RESULTS.md and its quotations; push #29 (`b449ed6..7ab1cf6`) on the PI's "Push
+      all three".
+    - **2026-11-27 and 28, the seat's raws (D), (E) and (C):** the PI's routing relayed; the five close lines;
+      `b23f91d` (its entry); VERDICTS' window granted at `b23f91d`; the run exit 0, `after` ALL PASS, (REPLICATED,
+      DETECTABLE, SPECIFIC, PASS, PASS); n-analyzer's record `0f3d8c0` in its window, checked by a rebuild of
+      RESULTS.md and `.gitignore`; push #30 (`7ab1cf6..0f3d8c0`) on the PI's "With the record".
+    - **2026-11-28, the memory index** compacted under the app's size target (20,699 bytes to 16,470): its two longest
+      lines, the coordinating session's and the pod session's, moved into their topic files (unchanged but a capital
+      first letter and a closing period), the index lines shortened by Edits and their cut remainders deleted by one
+      `sed -i`, and the pod session told.
+  - **Departures, for the seat to class.** Each was read-only toward the repository, or a write to the coordinating
+    session's scratch and memory; none ran on a model, and no Python ran but the screens (in its own commands and
+    scripts; the body of n-build's package-digest script is not in the sweep).
+    - **Against the rules as written:**
+      - guard words plain in command text, in three commands: the dpo unit's checkpoint-family name in a `grep -E`
+        pattern locating that unit's VERDICTS entry for its close line (2026-11-27); all five words in a count pattern
+        over the values-check brief (2026-11-27); and the dpo unit's name again in a `printf` append to the
+        coordinating session's memory that recorded the first two (2026-11-27);
+      - long listings, outside item 1's name-only form: `ls -la` of five of the coordinating session's own scratch
+        folders (push29, push28, the scratch root, screen-0cc301d and tools) in three commands (2026-11-27), and `ls
+        -l` of its transcript file, which printed the file's size and time (2026-11-27);
+      - `git ls-tree` without `--name-only`, outside item 1's form: `-r --full-tree HEAD` over the whole tree, with no
+        pathspec, in the three battery-window checks (2026-11-25), each path's blob id written to its scratch, the
+        `ckpt`, `reports` and `m[f]3` paths among them, and nothing printed but the overlay's one differing path; `-r`
+        over `results/raw`, RESULTS.md and `data` in the Q-F3 record's verify (2026-11-25), to its scratch; and the
+        modes of two named files in the BUILD window's check and verify (2026-11-25). Ids, modes and names only; no
+        size;
+      - an unpruned `find -type d -name __pycache__` over n-build's overlay folders in three of the battery-window
+        checks (2026-11-25), beside the pruned listing: counts printed, 0; the overlays hold no `ckpt` or `reports`
+        folder;
+      - the non-bare `git status --porcelain --ignored -uall -- data/n/gates`, with item 3's exclusions, in two of its
+        check scripts (the record window's check and its verify), one run each in `7ab1cf6`'s window (2026-11-27):
+        names only, each printing one ok line;
+      - the email domain typed plain in its leak-screen patterns (bracketed at the at-sign only), in 13 commands and
+        in 13 of the scripts it ran (its gates and verifies, and the record window's check). Four of the commands, and
+        three scripts written and run after it (the three-raws gate and verify, 2026-11-27; the VERDICTS record's
+        verify, 2026-11-28), came after the routing of 2026-11-27 gave raw (E) §2's note (a). From here the pattern
+        brackets a letter of the domain as well.
+    - **At the edge of item 1, declared:** over the Q-F3 campaign, before its VERDICTS, in `b449ed6`'s window
+      (2026-11-25) and once after (2026-11-27), to check the record's committed state:
+      - in f3-build's record folder: the campaign's raw hashed against its two parts by sha256, and the line counts of
+        the raw and its parts printed; its last eight lines printed, its (d) block (NOTE-8's backend-identifier check:
+        two identifiers and "EQUAL", no session data); its copy in the side-session notes folder hashed with the
+        record's other copies there; and the raw and its values-check raw copied into the coordinating session's
+        scratch by stdin redirect, for the verify's blob comparison;
+      - over those copies: the leak, ISO-stamp and marker count screens, with counts printed (the raw: one ISO stamp
+        and 19 marker lines; the values-check raw: 5 marker lines); the raw's line 46, its PROVENANCE line, printed to
+        120 characters with its stamp masked, guard words among it; and the values-check raw's "@@" tokens printed
+        with their counts. The copies are still in the scratch;
+      - the record's verify script reading the raw through `git diff` over `results/raw` and RESULTS.md, counted and
+        screened (one ISO stamp and 25 marker lines over the three texts), with an unscoped `git diff --name-status`
+        and the `git ls-tree -r` over `data` written into its scratch;
+      - in the campaign folder, reached by the builtin `cd` through `m[f]3`: `shasum` and `git hash-object` of its
+        checkpoint and its report by stdin (two `hash-object --stdin-paths` calls, the checkpoint's and the report's,
+        failed on relative paths in one command and were redone by stdin), `git check-attr`, a name-only `ls` of its
+        two subfolders, and `git ls-files` and an `-uall` `git status` scoped to the folder, each printed by count;
+      - on 2026-11-27, a tree-wide `git grep` with item 3's exclusions, which leave `results/raw` in scope, searched
+        the raw among the rest; nothing matched in it;
+      - these are item 1's digest and name forms, except the raw's eight lines, its line 46, its line counts and the
+        pattern counts over it, which are its content.
+    - **Slips in its own texts:**
+      - two grant texts: "check_msg ba… no: check_msg bef2bfcd…74e7" in `7ab1cf6`'s commit-window grant
+        (2026-11-27), the final value right; and `inputs_v2.sha256`'s tail typed by eye as `…5d04` for `…5f04` in
+        VERDICTS' run-window grant (2026-11-27), the grant's own check by the full sha256;
+      - the tail of the relay to n-analyzer (2026-11-27) gave it ledger (91) to carry, which raw (D) §5 item 4 does
+        not; a message corrected it before the launch files came (`b23f91d`'s values-check, item 22);
+      - `e114b3a`'s verify script edited before its run, its marker check narrowed to the coordinating session's own
+        texts and the seat raw's one word counted beside them for the record; and `e114b3a` committed, verified,
+        screened (its Python with it) and dry-run for its push after the last output of G-READ-n's window and before
+        n-build's formal end notice, on the same facts;
+      - push #29's record of the PI's word typed by `printf` rather than extracted from the transcript (2026-11-27);
+        it equals the PI's record.
+    - **Of the classes the seat has classed inert before** (the counts are of commands whose text or output holds the
+      form):
+      - its transcript read by `jq` in 38 commands and its line count by `wc -l` in 2, and the two values-checks' task
+        outputs in 4; other sessions' transcripts through the app's `list_events` 6 times (f3-build 3, the instruct
+        session 2, n-analyzer 1);
+      - the memory folder: 27 appends by heredoc in 25 commands and 15 by `printf` in 14 (one into MEMORY.md), each
+        with a `tail` look; one `sed -i` deleting MEMORY.md's two cut remainders (2026-11-28); 19 Edits and 2 Writes
+        (one Edit into the pod session's topic file, moving its index line's text there, 2026-11-28); 10 Reads; three
+        recursive `grep`s over the folder (2026-11-25 twice, 2026-11-27 once), a fourth refused before it ran and
+        re-sent as the third; and named files read or measured by the shell in 16 more commands;
+      - other sessions' folders: five sessions' scratch folders touched by the shell in 48 commands (n-build's 31,
+        n-analyzer's 9, f3-build's 4, the dpo session's 3, the instruct session's 1), read, hashed, copied into its
+        scratch and entered by `cd` (f3-build's record folder; n-analyzer's launch and kit folders); two of n-build's
+        step scripts parse-checked by `bash -n`; folders listed by name (n-build's run, TMPDIR, gread and overlay
+        folders; f3-build's record folder; the dpo session's scratch root; n-analyzer's launch, review and kit
+        folders; and `data/n/gates`); 19 Reads by the file tool; the side-session notes folder in 13 commands (listed
+        by name in two) and 8 Reads; and one of n-build's scripts run read-only (its package-digest script, its sha256
+        checked first, 2026-11-25), and its kit searched;
+      - names and ids in command text: the account name in all 289 commands, the home root in 197, a scratch root in
+        183 (its own in 157), and session ids in 204 (UUIDs in 203, `local_` ids in 19);
+      - `git` forms over RESULTS.md and named commits without item 3's pathspec (`git show` in 29 commands, `git log`
+        in 4, `git blame -l` on two lines, 2026-11-27), and `git status` scoped to `results/raw` or named files in 17
+        commands (15 ran it, 2 wrote it into verify scripts) and in every gate, verify, check and pre-push script;
+      - `--numstat` between scratch files in 4 commands (n-build's driver drafts and launch steps), and over a commit
+        range with item 3's pathspec twice in one verify script, run once (2026-11-25);
+      - `find` over its own scratch in 2 commands: one with `-newer`, beside a second by name, and one touching every
+        file of ten scratch folders by `-exec touch`, mtime only; pruned finds over n-build's overlay folders in 6;
+        and `git grep` in 4 commands (5 runs), each scoped to named paths or carrying item 3's exclusions, the
+        tree-wide one (2026-11-27) leaving `results/raw`, and the Q-F3 raw in it, in scope;
+      - `wc -c` in 17, `od` in 4, `awk` in 44, `TZ=America/New_York date +%F` in 5, `pgrep` and `ps` in 12 (`pgrep` in
+        9, `ps` in 10, `ps -A` over the process table's executable names in 8), and `pmset` in the window checks;
+      - the staging folder's path in two memory appends (2026-11-25 and 2026-11-27);
+      - the screen in nine windows (`/usr/bin/python3 -I` running `screen4.py` and `gl5.py`, and `gitleaks git`), and
+        four pushes with their `ls-remote` read-backs, with `git ls-remote origin` also in each of its 13 pre-push
+        script runs (9 dry, 4 before a push);
+      - commands that did not run as meant, each without effect: three of its own build or check FAILs before a
+        commit, one fixed and re-run (the three-raws draft build) and two its checks' own errors, shown right by
+        reading and not re-run (the sft notes' final build, the record window's anchor test); two `grep`s that found
+        nothing; one command the app's safety check refused before it ran, re-sent; the five messages by name, sent
+        again by id; and one relay check whose selector also caught the push-#29 notice to n-build, its PASS standing
+        on a two-message file, re-extracted alone and re-checked (`b23f91d`'s values-check, item 20);
+      - outputs showing the roots, the account name, ids, guard words and the email domain, and the campaign folder's
+        plain name in 12 (f3-build's record folder and the notes folder's copies; `results/raw`'s names; one screen's
+        class line; memory notes, three; the dpo session's values-check raw; n-analyzer's review and values-check
+        raws; two older F3 raws' names from a `git grep`; a transcript search; and the earlier classifier's text),
+        none of them entering a committed text.
+  - **Observations passed to the seat, not applied:**
+    - push #28's screen found one gitleaks match inside the Q-F3 campaign's reports folder, which `gl5` classed as a
+      digest's nesting; it was counted and not halted, under C.3 as the coordinating session read it;
+    - n-build's record `7ab1cf6` carries clock times in its committed text (the record window's check counted ISO 17
+      and worded 1 over its sources; `b23f91d`'s values-check, observation 5, notes R:144). The coordinating session
+      raised no finding, on its reading that the stamp rule binds stages with contrast sessions; the record went out
+      in push #29;
+    - the copies of the Q-F3 raw and its values-check raw taken in `b449ed6`'s window are still in the coordinating
+      session's scratch, copies of committed files, untouched since; they wait for the seat's word.
+  - **`b23f91d` named in full:** the five close lines placed at `b23f91d` each say that the next RESULTS entry names
+    the commit that adds it in full. The next, `0f3d8c0`'s VERDICTS entry, does not; this entry does:
+    `b23f91dbeb2b9a88b30695417bda9a44e3f8be0e`.
+  - **After the extraction, to the last sweep:** 50 calls before the last sweep, 29 of them shell commands, and the
+    last sweep the 51st (its own record not yet in the transcript when it read it); no guard word, no plain campaign
+    folder name and no plain email domain in their text (bracketed counts):
+    - its transcript read by `jq` in 3 commands (the two extractions and one count); `5ceb8dd`'s sweep folder and
+      classifier read, and the classifier run over the span; the flagged commands, their outputs and the scripts'
+      bodies printed masked, by `jq`, `sed` and `/usr/bin/grep`; `git show` of RESULTS.md at `5ceb8dd` and of the list
+      of record's raw, `git show` of two named commits' RESULTS.md diffs, and `git log --format` over `5ceb8dd..HEAD`;
+    - `date -j` and `date -r` in 2 commands, turning the calls' UTC times into PI dates;
+    - the entry's draft, the brief, and this commit's build, gate and verify scripts written by 18 Write and Edit
+      calls in its scratch, the draft wrapped and its widths checked, and the brief's guard words counted;
+    - the blind check's subagent (below);
+    - outputs showing the roots, ids, guard words (2) and the campaign folder's plain name (1, the earlier
+      classifier's form label), none entering a committed text.
+    - After the last sweep: its files read in two commands, then this entry's fills, build, gate, commit and verify.
+  - **The second blind check, with the values-check:** one blind pass by a subagent over the span's 642 calls, their
+    outputs and the scripts they ran, and over the entry's draft. It ran read-only, with no interpreter but `shasum`
+    and `jq` (and `awk` for counting). Its report is committed whole, with every disposition, as
+    [`2026-11-28_held-notes_valuescheck.md`](results/raw/2026-11-28_held-notes_valuescheck.md):
+    - completeness: 15 findings, 4 forms missed (`git ls-tree` without `--name-only`; the unpruned `find`; the reads
+      of the Q-F3 campaign's raw before its VERDICTS beyond those declared; the relay check's selector) and 11
+      misstated, each taken into the departures above in its words;
+    - the draft's claims: 40 (17 CONFIRMED, 19 IMPRECISE, 3 FAIL, 1 NOT CHECKABLE), every FAIL and IMPRECISE item
+      applied; the NOT CHECKABLE one is the commit's own count;
+    - 13 observations: 1, 6, 9 and 12 applied; 4, 5 and 8 passed to the seat above; 2, 3, 7, 10, 11 and 13 noted (the
+      coordinating session's own working files, its classifier's limits and its scratch);
+    - the checker's own departures are in its report, for the seat to class.
+  - **Committed by path:** this entry and the values-check raw. The commit-time count of the home-folder prefix over
+    the staged diff is 0. The coordinating session ran nothing on a model. Not pushed.
+
 - 2026-11-27 — **n — PROPOSAL-n N-pod — VERDICTS (n v0.2 §8 step 15; n:161's entry): (REPLICATED, DETECTABLE,
   SPECIFIC, PASS, PASS). `scripts/n_analyze.py verdicts`, v7 of record (`b6ea27f`), ran once, model-free on the
   laptop's CPU, in the run's window (on AC power) that the coordinating session granted at `b23f91d` on the PI's
