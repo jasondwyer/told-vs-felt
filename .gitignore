@@ -337,6 +337,9 @@ __pycache__/
 /data/n/verdicts/*
 !/data/n/verdicts/N-pod_VERDICTS.json
 !/data/n/verdicts/N-pod_secondary.json
+# The banked analyses' Analysis 2 (the seat's raw of 2026-11-28 (H) §2; scripts/banked_random_cosines.py): its output
+# of record (ledger 27). Analysis 1's three outputs are admitted by the rules above for their folders (!/data/e2a/*.json).
+!/data/n/banked_random_cosines_2026-11-28.json
 
 # PROPOSAL-n's G-TIME-n outputs (n v0.2 §8 step 11 and §3 G-TIME-n; scripts/n_sessions.py gtime; GT11): the stage's
 # report, its shadow cell's JSON (the six d = 0 reads) and the projection artifact, written on the box by the run of

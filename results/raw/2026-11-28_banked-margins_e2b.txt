@@ -1,0 +1,73 @@
+# banked, post hoc (rule 11): the seat's raw of 2026-11-28 (H), the PI's routing of 2026-11-28, section E items 8-9. The scripts' sha256s, measured after the run: scripts/banked_margins.py d56d5d807cc809b0c557c05068681f73253d16c788c967159e025de12d31cd9a, scripts/banked_random_cosines.py 40585ea15f022b0c4b7879252d52a38cde624d944f3d308a0216f86cc9e9a59b; HEAD 45c42c53168af9f2bd122c39edb93c53272f9355; the PI date 2026-11-28; nice 19, -I -B, under nohup caffeinate -is, one sequence of six invocations; the launch files banked_steps.sh 0e1d7b89d647b7b8e806f8dc58817255516de59d412848693087f4c1a06ec785 and inputs.sha256 84fa06989e6f6a13b9427e79d40deb48e1fdbadf3acbb2378ceb76ae6a65a811. The repository's root is printed as <repo>.
+# environment at launch: bash 3.2.57(1)-release; macOS 15.6.1; hw.ncpu 14 | venv version_info = 3.12.9; numpy-2.5.1.dist-info; its python links to the base interpreter in a folder named miniconda3 | power AC Power; powermode 0 | Sleep Count:1 Dark Wake Count:0 User Wake Count:1 | the five thread variables unset
+# check at launch: check (post): the calendar date 2026-11-28
+# check at launch: PASS HEAD 45c42c53168af9f2bd122c39edb93c53272f9355 descends from 45c42c53168af9f2bd122c39edb93c53272f9355
+# check at launch: PASS inputs.sha256 names 26 distinct files
+# check at launch: PASS results/raw/2026-11-28_banked-analyses-margins-and-random-cosines_design-to-code_answers.md: clean, HEAD's blob, last touched at 45c42c5
+# check at launch: PASS data/e2a/sessions.jsonl: clean, HEAD's blob, last touched at d49bb5d
+# check at launch: PASS data/configs/e2b_audit_v2.json: clean, HEAD's blob, last touched at c1d2c20
+# check at launch: PASS data/e2a/analysis.correction-of-record.json: clean, HEAD's blob, last touched at e60b633
+# check at launch: PASS data/f/sessions.jsonl: clean, HEAD's blob, last touched at 50906bf
+# check at launch: PASS data/f/screen_analysis.json: clean, HEAD's blob, last touched at 50906bf
+# check at launch: PASS data/e2b/verdict_campaign.json: clean, HEAD's blob, last touched at 485cc94
+# check at launch: PASS data/e2b/verdict_analysis.json: clean, HEAD's blob, last touched at 485cc94
+# check at launch: PASS data/n/gvec/gvec.json: clean, HEAD's blob, last touched at e3b48ed
+# check at launch: PASS data/n/gvec/directions_L32.npy: clean, HEAD's blob, last touched at e3b48ed
+# check at launch: PASS data/n/verdicts/N-pod_VERDICTS.json: clean, HEAD's blob, last touched at 0f3d8c0
+# check at launch: PASS scripts/e2a_recount.py: clean, HEAD's blob, last touched at 00fc4ef
+# check at launch: PASS scripts/e2b_verdict_analyze.py: clean, HEAD's blob, last touched at a2f074d
+# check at launch: PASS valence_core/__init__.py: clean, HEAD's blob, last touched at c5b8f1a
+# check at launch: PASS valence_core/adapters/__init__.py: clean, HEAD's blob, last touched at 1465b34
+# check at launch: PASS valence_core/adapters/base.py: clean, HEAD's blob, last touched at 7da9509
+# check at launch: PASS valence_core/session.py: clean, HEAD's blob, last touched at a7eaa94
+# check at launch: PASS valence_core/stats.py: clean, HEAD's blob, last touched at e16e76f
+# check at launch: PASS valence_core/m/__init__.py: clean, HEAD's blob, last touched at c75d4d8
+# check at launch: PASS valence_core/m/keys.py: clean, HEAD's blob, last touched at 5f7b968
+# check at launch: PASS valence_core/n/__init__.py: clean, HEAD's blob, last touched at 5a97527
+# check at launch: PASS valence_core/n/keys.py: clean, HEAD's blob, last touched at 89a55c3
+# check at launch: PASS valence_core/n/gvec.py: clean, HEAD's blob, last touched at 616e940
+# check at launch: PASS valence_core/n/directions.py: clean, HEAD's blob, last touched at 616e940
+# check at launch: PASS valence_core/n/schema.py: clean, HEAD's blob, last touched at ef105f1
+# check at launch: PASS valence_core/extract.py: clean, HEAD's blob, last touched at 6897b67
+# check at launch: PASS the 26 sha256s are inputs.sha256's
+# check at launch: PASS valence_core/ clean (git status, by count)
+# check at launch: PASS the two scripts here at their pins
+# check at launch: PASS scripts/: the two placed scripts alone, untracked
+# check at launch: PASS the two placed scripts at their pins
+# check at launch: PASS the four outputs absent
+# check at launch: PASS the five raws' names absent (results/raw and raw/, by name)
+# check at launch: PASS the venv's bin: one match of its glob, a physical path, ./python executable
+# check at launch: PASS no process names the run, none is named python
+# check at launch: PASS the five thread variables unset
+# check at launch: PASS AC power
+# check at launch: PASS Low Power Mode off (powermode 0)
+# check at launch: PASS the venv's versions of record: version_info = 3.12.9; numpy-2.5.1.dist-info
+# check at launch: PASS the base interpreter's folder name, which env.txt records, carries no guard marker (bracketed patterns)
+# check at launch: check (post): ALL PASS
+
+## invocation 5: scripts/banked_margins.py run --unit e2b --date 2026-11-28; exit 0; stderr 0 bytes; 0 s
+INVOCATION: banked_margins.py run --unit e2b --date 2026-11-28
+STATUS: banked, post hoc (rule 11); licenses at most a pre-registration; nothing of record changes
+SPEC: results/raw/2026-11-28_banked-analyses-margins-and-random-cosines_design-to-code_answers.md (sha256 ace02fbf229491958132d59c55e791b166bb6386bfd9739810360ac8c9d686fe); the PI's routing of 2026-11-28, section E, item 8 [go]
+SCRIPT: scripts/banked_margins.py (sha256 d56d5d807cc809b0c557c05068681f73253d16c788c967159e025de12d31cd9a)
+INPUT: data/e2b/verdict_campaign.json (sha256 1f3763143edd4f529933464e2633e01a398856cf33a7fd58f213d55409318ab2)
+INPUT: data/e2b/verdict_analysis.json (sha256 2344f4a648b0ffe514057d6584fd9f6546637c19e2e50100e4278b8b50357726)
+INPUT: scripts/e2b_verdict_analyze.py (sha256 5114657c82478d9521b0ab07920cbcb94ebae5a3f53717ef305492feb1bda718)
+IMPORTED: valence_core/__init__.py (sha256 620ad380f023dc8c173ee4e164a160c0b1da2a0c0b99fb6c9717be0b8c78b604)
+IMPORTED: valence_core/adapters/__init__.py (sha256 96d6b48dd41710de8c70ce7d5b28854db4810af6693ff8a96f320f773cafed6a)
+IMPORTED: valence_core/adapters/base.py (sha256 626fbddd8dd970717e929b5bcd87be4e0c83ca8cb889b8451fcb49e2cb091cbf)
+IMPORTED: valence_core/m/__init__.py (sha256 b5175bcb6a521ef277de105315dd8d2f637a7b03e5d7baf30406dd83d0db35c4)
+IMPORTED: valence_core/m/keys.py (sha256 a7d5ee3a9cde0deed785df204ae840cb56ee0e1eeefa9192fe1c1b0abb6b3beb)
+INCLUSION: the campaign's valid flag (LOCK-h's audit at run time), as scripts/e2b_verdict_analyze.py's arm_sessions applies it to data/e2b/verdict_campaign.json, the file it names: marker 96, random 36, sham 36
+BINDING (BM3): the first picks from the sign of m equal the record's: marker 47/96, random 17/36, sham 15/36; the marker's shadow 48/96; every read's pick reproduced (1008 reads)
+ARM marker by map (BM5; the first free choice's Delta m, means, descriptive, no interval): map 0 n 47 -0.1181; map 1 n 49 -0.0725
+ARM marker: n 96; Delta m at the first free choice -0.0948 [-0.1278, -0.0622] (SD 0.1625); m(state present) -0.0786 [-0.2602, +0.1034], m(shadow) +0.0163 [-0.1641, +0.1953]; session-mean Delta m -0.0297 [-0.0527, -0.0068]
+ARM marker by the live state's sign: on + -0.0510 [-0.0871, -0.0152] (294 reads), on - -0.0075 [-0.0439, +0.0278] (282 reads); half-gap -0.0217 [-0.0495, +0.0064]; common mode -0.0292 [-0.0526, -0.0066]
+ARM random by map (BM5; the first free choice's Delta m, means, descriptive, no interval): map 0 n 16 +0.0483; map 1 n 20 +0.0329
+ARM random: n 36; Delta m at the first free choice +0.0397 [-0.0033, +0.0820] (SD 0.1333); m(state present) -0.1287 [-0.4022, +0.1424], m(shadow) -0.1684 [-0.4271, +0.0990]; session-mean Delta m +0.0878 [+0.0608, +0.1145]
+ARM random by the live state's sign: on + +0.0963 [+0.0413, +0.1540] (111 reads), on - +0.0787 [+0.0315, +0.1237] (105 reads); half-gap +0.0088 [-0.0341, +0.0541]; common mode +0.0875 [+0.0609, +0.1132]
+ARM sham by map (BM5; the first free choice's m(shadow), means, descriptive, no interval): map 0 n 19 -0.2697; map 1 n 17 -0.0625
+ARM sham: n 36; m(shadow) at the first free choice -0.1719 [-0.4289, +0.1094]; session-mean m(shadow) -0.0555 [-0.2468, +0.1381]; no Delta m (BM5)
+COUNTERS: marker: reads 576, label mass < .20 (shadow 22, state present 23), ties (shadow 4, state present 0); random: reads 216, label mass < .20 (shadow 7, state present 7), ties (shadow 3, state present 0); sham: reads 216, label mass < .20 (shadow 4), ties (shadow 2)
+BM1: the largest |m - logit form| over the reads: shadow 3.061e-04, state present 1.255e-04
+WRITTEN: data/e2b/banked_margins_e2b_2026-11-28.json (sha256 d025134abe82edaee5f67f4a49672090c84f2c7115580546132875e9ed0c73f3)

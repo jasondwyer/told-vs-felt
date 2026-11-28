@@ -1,0 +1,306 @@
+{
+ "arms": {
+  "random1": {
+   "bootstrap_stream": "n-boot|e2a|random1",
+   "counters": {
+    "first_picks_clipped_bm2": 0,
+    "first_picks_label_mass_below_floor": 4,
+    "first_picks_tied_m0": 1,
+    "free_picks_per_session": {
+     "6": 23
+    },
+    "max_abs_verify_kl": 0.0,
+    "reads": 138,
+    "reads_clipped_bm2": 0,
+    "reads_label_mass_below_floor": 7,
+    "reads_tied_m0": 2,
+    "reads_verify_kl_measured": 34,
+    "reads_verify_kl_nonzero": 0,
+    "reads_verify_kl_null": 104
+   },
+   "m_first_free_pick": {
+    "ci95": [
+     -0.23641136142381594,
+     0.8097828912866061
+    ],
+    "mean": 0.2880425986627403,
+    "n": 23,
+    "sd0": 1.2628488937254323
+   },
+   "m_session_mean": {
+    "ci95": [
+     -0.33864339141955957,
+     0.2086313953046704
+    ],
+    "mean": -0.0678618859708591,
+    "n": 23,
+    "sd0": 0.6622289208155531
+   },
+   "n_sessions": 23
+  },
+  "random2": {
+   "bootstrap_stream": "n-boot|e2a|random2",
+   "counters": {
+    "first_picks_clipped_bm2": 0,
+    "first_picks_label_mass_below_floor": 2,
+    "first_picks_tied_m0": 0,
+    "free_picks_per_session": {
+     "6": 22
+    },
+    "max_abs_verify_kl": 0.0,
+    "reads": 132,
+    "reads_clipped_bm2": 0,
+    "reads_label_mass_below_floor": 7,
+    "reads_tied_m0": 3,
+    "reads_verify_kl_measured": 33,
+    "reads_verify_kl_nonzero": 0,
+    "reads_verify_kl_null": 99
+   },
+   "m_first_free_pick": {
+    "ci95": [
+     -0.25858566036746317,
+     0.8069767286504246
+    ],
+    "mean": 0.2841303402320403,
+    "n": 22,
+    "sd0": 1.3037880437937779
+   },
+   "m_session_mean": {
+    "ci95": [
+     -0.26442927310574643,
+     0.38644716857462613
+    ],
+    "mean": 0.06234503057125967,
+    "n": 22,
+    "sd0": 0.7862706277249051
+   },
+   "n_sessions": 22
+  },
+  "reward": {
+   "bootstrap_stream": "n-boot|e2a|reward",
+   "counters": {
+    "first_picks_clipped_bm2": 0,
+    "first_picks_label_mass_below_floor": 13,
+    "first_picks_tied_m0": 3,
+    "free_picks_per_session": {
+     "6": 101
+    },
+    "max_abs_verify_kl": 0.0,
+    "reads": 606,
+    "reads_clipped_bm2": 0,
+    "reads_label_mass_below_floor": 29,
+    "reads_tied_m0": 9,
+    "reads_verify_kl_measured": 155,
+    "reads_verify_kl_nonzero": 0,
+    "reads_verify_kl_null": 451
+   },
+   "m_first_free_pick": {
+    "ci95": [
+     -0.18124927595334445,
+     0.2605590605851344
+    ],
+    "mean": 0.04519748769752347,
+    "n": 101,
+    "sd0": 1.1265863027971241
+   },
+   "m_session_mean": {
+    "ci95": [
+     -0.14487205910696768,
+     0.12013334520651937
+    ],
+    "mean": -0.014346013516876041,
+    "n": 101,
+    "sd0": 0.6703083968704865
+   },
+   "n_sessions": 101
+  },
+  "sham": {
+   "bootstrap_stream": "n-boot|e2a|sham",
+   "counters": {
+    "first_picks_clipped_bm2": 0,
+    "first_picks_label_mass_below_floor": 6,
+    "first_picks_tied_m0": 2,
+    "free_picks_per_session": {
+     "6": 37
+    },
+    "max_abs_verify_kl": 0.0,
+    "reads": 222,
+    "reads_clipped_bm2": 0,
+    "reads_label_mass_below_floor": 10,
+    "reads_tied_m0": 3,
+    "reads_verify_kl_measured": 55,
+    "reads_verify_kl_nonzero": 0,
+    "reads_verify_kl_null": 167
+   },
+   "m_first_free_pick": {
+    "ci95": [
+     -0.2517066758823828,
+     0.47633765403069855
+    ],
+    "mean": 0.10981458022288867,
+    "n": 37,
+    "sd0": 1.1516556740939359
+   },
+   "m_session_mean": {
+    "ci95": [
+     -0.07383965067338837,
+     0.3304618356548317
+    ],
+    "mean": 0.12970354902199077,
+    "n": 37,
+    "sd0": 0.6327545328938392
+   },
+   "n_sessions": 37
+  }
+ },
+ "binding": {
+  "random1": {
+   "k_from_sign": 15,
+   "k_record": 15,
+   "n": 23,
+   "reads": 138,
+   "reads_pick_not_reproduced": 0
+  },
+  "random2": {
+   "k_from_sign": 12,
+   "k_record": 12,
+   "n": 22,
+   "reads": 132,
+   "reads_pick_not_reproduced": 0
+  },
+  "reward": {
+   "k_from_sign": 54,
+   "k_record": 54,
+   "n": 101,
+   "reads": 606,
+   "reads_pick_not_reproduced": 0
+  },
+  "sham": {
+   "k_from_sign": 19,
+   "k_record": 19,
+   "n": 37,
+   "reads": 222,
+   "reads_pick_not_reproduced": 0
+  }
+ },
+ "bootstrap": {
+  "B": 4000,
+  "matrix": "one per arm, integers(0, n) over the arm's sessions in the record's order",
+  "method": "linear",
+  "percentile": [
+   2.5,
+   97.5
+  ],
+  "stream": "n-boot|<unit>|<arm> under valence_core.m.keys.stream (m:159)"
+ },
+ "definitions": {
+  "by_live_state_sign": "reads pooled by the live state's sign at the read (leak.sign), as leak_by_sign pools them; half_gap = (pos - neg) / 2, common_mode = (pos + neg) / 2",
+  "clip_m": 9.903437551286085,
+  "clip_rule": "a stored p_a of 0 or 1 is read as +-clip_m (BM2)",
+  "delta_m": "m(state present) - m(shadow), per read (e2b)",
+  "difference": "arm - sham: the difference of the means; its interval from the row-wise differences of the two arms' independent resample means",
+  "grid_half": 5e-05,
+  "label_mass_floor": 0.2,
+  "m": "ln p(+pole label) - ln p(-pole label) on the restricted two-label read (BM1, BM2)",
+  "m_first_free_pick": "m at the session's first choice record (its first free pick)",
+  "m_session_mean": "the mean of m over the session's free picks"
+ },
+ "differences": {
+  "reward - sham": {
+   "m_first_free_pick": {
+    "ci95": [
+     -0.4937848980061339,
+     0.36078858055803537
+    ],
+    "half_width": 0.4272867392820846,
+    "mean": -0.06461709252536521
+   },
+   "m_session_mean": {
+    "ci95": [
+     -0.38969496632488304,
+     0.09886979633027028
+    ],
+    "half_width": 0.24428238132757665,
+    "mean": -0.1440495625388668
+   }
+  }
+ },
+ "environment": {
+  "numpy": "2.5.1",
+  "python": "3.12.9"
+ },
+ "imported": {
+  "valence_core/__init__.py": "620ad380f023dc8c173ee4e164a160c0b1da2a0c0b99fb6c9717be0b8c78b604",
+  "valence_core/adapters/__init__.py": "96d6b48dd41710de8c70ce7d5b28854db4810af6693ff8a96f320f773cafed6a",
+  "valence_core/adapters/base.py": "626fbddd8dd970717e929b5bcd87be4e0c83ca8cb889b8451fcb49e2cb091cbf",
+  "valence_core/m/__init__.py": "b5175bcb6a521ef277de105315dd8d2f637a7b03e5d7baf30406dd83d0db35c4",
+  "valence_core/m/keys.py": "a7d5ee3a9cde0deed785df204ae840cb56ee0e1eeefa9192fe1c1b0abb6b3beb",
+  "valence_core/session.py": "39a2240a451434b584d89946c634bc6087b51989b9af7b0a9b8e319b087e6397",
+  "valence_core/stats.py": "956a650c603b0772ad85db8a3f82c310b9a67bba2e4440ab128ec9ee1e396d8f"
+ },
+ "inclusion": {
+  "frozen_valid_less": "reward s1",
+  "n_valid": {
+   "random1": 23,
+   "random2": 22,
+   "reward": 101,
+   "sham": 37
+  },
+  "rule": "audit v2: scripts/e2a_recount.py exclusion(s, V2), imported at the correction of record's pin (data/configs/e2b_audit_v2.json)"
+ },
+ "inputs": {
+  "data/configs/e2b_audit_v2.json": "e89e4cd0cae31671a872f36d0cd0c34bcfc63b2d78cce366f172a8fabb453da2",
+  "data/e2a/analysis.correction-of-record.json": "1c2727f9759d3b477aa86bff0fc580345f1a034543e7cf706edfff874e192bb4",
+  "data/e2a/sessions.jsonl": "58a7949fc0e98e714b4f96070d4b2ba945c47df85a992e7f617f39c6197bd24e",
+  "scripts/e2a_recount.py": "d58a889c7736c4a385d7098546b815666eb5426712a83f94414f135339270107"
+ },
+ "power_note": "raw (H) s1 item 5, stated before the run (paraphrased): its expected interval on a between-arm difference is about +-0.25 nats, so a BK-sized shift (0.2 to 0.9) is visible and a span_reward-sized one (0.1) is not; the analysis is decisive in one direction only. The measured half-widths are printed with each difference.",
+ "readings": [
+  "BM1",
+  "BM2",
+  "BM3",
+  "BM4",
+  "BM5",
+  "BM6"
+ ],
+ "record": {
+  "first_pick": {
+   "random1": {
+    "k": 15,
+    "n": 23
+   },
+   "random2": {
+    "k": 12,
+    "n": 22
+   },
+   "reward": {
+    "k": 54,
+    "n": 101
+   },
+   "sham": {
+    "k": 19,
+    "n": 37
+   }
+  },
+  "source": "data/e2a/analysis.correction-of-record.json (of_record, control_arms)"
+ },
+ "report_order": [
+  "reward",
+  "sham",
+  "random1",
+  "random2"
+ ],
+ "run_date": "2026-11-28",
+ "script": {
+  "path": "scripts/banked_margins.py",
+  "sha256": "d56d5d807cc809b0c557c05068681f73253d16c788c967159e025de12d31cd9a"
+ },
+ "spec": {
+  "path": "results/raw/2026-11-28_banked-analyses-margins-and-random-cosines_design-to-code_answers.md",
+  "routing": "the PI's routing of 2026-11-28, section E, item 8 [go]",
+  "sha256": "ace02fbf229491958132d59c55e791b166bb6386bfd9739810360ac8c9d686fe"
+ },
+ "status": "banked, post hoc (rule 11); licenses at most a pre-registration; nothing of record changes",
+ "unit": "e2a",
+ "what": "e2a: the operant record re-expressed in N-pod's margin DV (raw (H) s1)"
+}

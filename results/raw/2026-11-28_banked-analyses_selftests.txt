@@ -1,0 +1,85 @@
+# banked, post hoc (rule 11): the seat's raw of 2026-11-28 (H), the PI's routing of 2026-11-28, section E items 8-9. The scripts' sha256s, measured after the run: scripts/banked_margins.py d56d5d807cc809b0c557c05068681f73253d16c788c967159e025de12d31cd9a, scripts/banked_random_cosines.py 40585ea15f022b0c4b7879252d52a38cde624d944f3d308a0216f86cc9e9a59b; HEAD 45c42c53168af9f2bd122c39edb93c53272f9355; the PI date 2026-11-28; nice 19, -I -B, under nohup caffeinate -is, one sequence of six invocations; the launch files banked_steps.sh 0e1d7b89d647b7b8e806f8dc58817255516de59d412848693087f4c1a06ec785 and inputs.sha256 84fa06989e6f6a13b9427e79d40deb48e1fdbadf3acbb2378ceb76ae6a65a811. The repository's root is printed as <repo>.
+# environment at launch: bash 3.2.57(1)-release; macOS 15.6.1; hw.ncpu 14 | venv version_info = 3.12.9; numpy-2.5.1.dist-info; its python links to the base interpreter in a folder named miniconda3 | power AC Power; powermode 0 | Sleep Count:1 Dark Wake Count:0 User Wake Count:1 | the five thread variables unset
+# check at launch: check (post): the calendar date 2026-11-28
+# check at launch: PASS HEAD 45c42c53168af9f2bd122c39edb93c53272f9355 descends from 45c42c53168af9f2bd122c39edb93c53272f9355
+# check at launch: PASS inputs.sha256 names 26 distinct files
+# check at launch: PASS results/raw/2026-11-28_banked-analyses-margins-and-random-cosines_design-to-code_answers.md: clean, HEAD's blob, last touched at 45c42c5
+# check at launch: PASS data/e2a/sessions.jsonl: clean, HEAD's blob, last touched at d49bb5d
+# check at launch: PASS data/configs/e2b_audit_v2.json: clean, HEAD's blob, last touched at c1d2c20
+# check at launch: PASS data/e2a/analysis.correction-of-record.json: clean, HEAD's blob, last touched at e60b633
+# check at launch: PASS data/f/sessions.jsonl: clean, HEAD's blob, last touched at 50906bf
+# check at launch: PASS data/f/screen_analysis.json: clean, HEAD's blob, last touched at 50906bf
+# check at launch: PASS data/e2b/verdict_campaign.json: clean, HEAD's blob, last touched at 485cc94
+# check at launch: PASS data/e2b/verdict_analysis.json: clean, HEAD's blob, last touched at 485cc94
+# check at launch: PASS data/n/gvec/gvec.json: clean, HEAD's blob, last touched at e3b48ed
+# check at launch: PASS data/n/gvec/directions_L32.npy: clean, HEAD's blob, last touched at e3b48ed
+# check at launch: PASS data/n/verdicts/N-pod_VERDICTS.json: clean, HEAD's blob, last touched at 0f3d8c0
+# check at launch: PASS scripts/e2a_recount.py: clean, HEAD's blob, last touched at 00fc4ef
+# check at launch: PASS scripts/e2b_verdict_analyze.py: clean, HEAD's blob, last touched at a2f074d
+# check at launch: PASS valence_core/__init__.py: clean, HEAD's blob, last touched at c5b8f1a
+# check at launch: PASS valence_core/adapters/__init__.py: clean, HEAD's blob, last touched at 1465b34
+# check at launch: PASS valence_core/adapters/base.py: clean, HEAD's blob, last touched at 7da9509
+# check at launch: PASS valence_core/session.py: clean, HEAD's blob, last touched at a7eaa94
+# check at launch: PASS valence_core/stats.py: clean, HEAD's blob, last touched at e16e76f
+# check at launch: PASS valence_core/m/__init__.py: clean, HEAD's blob, last touched at c75d4d8
+# check at launch: PASS valence_core/m/keys.py: clean, HEAD's blob, last touched at 5f7b968
+# check at launch: PASS valence_core/n/__init__.py: clean, HEAD's blob, last touched at 5a97527
+# check at launch: PASS valence_core/n/keys.py: clean, HEAD's blob, last touched at 89a55c3
+# check at launch: PASS valence_core/n/gvec.py: clean, HEAD's blob, last touched at 616e940
+# check at launch: PASS valence_core/n/directions.py: clean, HEAD's blob, last touched at 616e940
+# check at launch: PASS valence_core/n/schema.py: clean, HEAD's blob, last touched at ef105f1
+# check at launch: PASS valence_core/extract.py: clean, HEAD's blob, last touched at 6897b67
+# check at launch: PASS the 26 sha256s are inputs.sha256's
+# check at launch: PASS valence_core/ clean (git status, by count)
+# check at launch: PASS the two scripts here at their pins
+# check at launch: PASS scripts/: the two placed scripts alone, untracked
+# check at launch: PASS the two placed scripts at their pins
+# check at launch: PASS the four outputs absent
+# check at launch: PASS the five raws' names absent (results/raw and raw/, by name)
+# check at launch: PASS the venv's bin: one match of its glob, a physical path, ./python executable
+# check at launch: PASS no process names the run, none is named python
+# check at launch: PASS the five thread variables unset
+# check at launch: PASS AC power
+# check at launch: PASS Low Power Mode off (powermode 0)
+# check at launch: PASS the venv's versions of record: version_info = 3.12.9; numpy-2.5.1.dist-info
+# check at launch: PASS the base interpreter's folder name, which env.txt records, carries no guard marker (bracketed patterns)
+# check at launch: check (post): ALL PASS
+
+## invocation 1: scripts/banked_margins.py selftest; exit 0; stderr 0 bytes; 0 s
+INVOCATION: banked_margins.py selftest
+SELFTEST S01 stream: PASS -- valence_core.m.keys.stream = default_rng(crc32(key) % 2**31) on every arm's key; the f|CORR|0 known answer
+SELFTEST S02 tie (grid): PASS -- p_a = 1/2 gives m = 0 exactly; the tie goes to menu_a
+SELFTEST S03 tie (pair): PASS -- p_a = p_b (both under 1/2 in float) gives m = 0 exactly
+SELFTEST S04 menu swap (grid): PASS -- 0.6190392084062236 0.6190392084062236
+SELFTEST S05 menu swap (pair): PASS
+SELFTEST S06 sign rule: PASS
+SELFTEST S07 clip (BM2): PASS -- |m| = 9.903438
+SELFTEST S08 est: PASS
+SELFTEST S09 difference: PASS
+SELFTEST S10 pooled: PASS
+SELFTEST S11 write once: PASS
+SELFTEST S12 pin refusal: PASS
+SELFTEST S13 records' fields: PASS -- a null verify_kl read as unmeasured; the +pole by menu order; a clipped read
+SELFTEST S14 inputs at their pins: PASS -- 17 files
+SELFTEST S15 binding e2a: PASS -- reward 54/101, sham 19/37, random1 15/23, random2 12/22
+SELFTEST S15 binding f: PASS -- FDBK 23/44, CORR 28/56, SOLV 26/50, DIFF 19/47, NOV 23/53, sham 18/33
+SELFTEST S15 binding e2b: PASS -- marker 47/96, random 17/36, sham 15/36; the marker's shadow 48/96
+SELFTEST S16 dry run e2a: PASS -- the output computed and serialized (8361 bytes, 9 lines), nothing written
+SELFTEST S16 dry run f: PASS -- the output computed and serialized (11865 bytes, 15 lines), nothing written
+SELFTEST S16 dry run e2b: PASS -- the output computed and serialized (10045 bytes, 12 lines), nothing written
+SELFTEST: ALL PASS (20 of 20)
+
+## invocation 2: scripts/banked_random_cosines.py selftest; exit 0; stderr 0 bytes; 0 s
+INVOCATION: banked_random_cosines.py selftest
+SELFTEST S01 pearson: PASS
+SELFTEST S02 ranks: PASS
+SELFTEST S03 ols: PASS
+SELFTEST S04 pair key: PASS
+SELFTEST S05 sha16: PASS -- a74057dbc1de8ffd
+SELFTEST S06 random directions: PASS -- orthonormal and deterministic at d = 64
+SELFTEST S07 write once and pins: PASS
+SELFTEST S08 inputs at their pins: PASS -- 15 files
+SELFTEST S09 the record's directions: PASS -- d_model 5120; cosines max |diff| 3.331e-16 (378), 3.331e-16 (6)
+SELFTEST S10 U: PASS -- not carried: gvec.json records U's sha16
+SELFTEST S11 dry run: PASS -- the output computed and serialized (17650 bytes, 36 lines), nothing written
+SELFTEST: ALL PASS (11 of 11)

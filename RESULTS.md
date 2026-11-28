@@ -21,6 +21,421 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-11-28 — **banked, post hoc (rule 11); licenses at most a pre-registration; nothing of record changes — e2a:
+  the operant record re-expressed in N-pod's margin DV (Analysis 1 of the seat's raw of 2026-11-28 (H), its §1; the
+  PI's routing of 2026-11-28, section E, item 8, "[go]"). Under audit v2 (reward 101, sham 37), the reward − sham
+  difference at the first free pick is −0.0646 nats [−0.4938, +0.3608], and in the session-mean margin −0.1440
+  [−0.3897, +0.0989]. `scripts/banked_margins.py` (new) and `scripts/banked_random_cosines.py` (new) ran once,
+  model-free on the laptop's CPU, in the run's window (on AC power) the coordinating session granted at `45c42c5`:
+  six invocations, every exit 0, stderr empty, 1 s in all.**
+  - **The spec and its routing.** The seat's raw (H),
+    [`2026-11-28_banked-analyses-margins-and-random-cosines_design-to-code_answers.md`](results/raw/2026-11-28_banked-analyses-margins-and-random-cosines_design-to-code_answers.md)
+    (sha256 `ace02fbf229491958132d59c55e791b166bb6386bfd9739810360ac8c9d686fe`),
+    was first committed by `45c42c53168af9f2bd122c39edb93c53272f9355`. That is the coordinating session's commit
+    (on `b2052cd`) carrying raws (F), (G) and (H) and this session's close line on the VERDICTS entry. This entry
+    names it in full, as the close lines in it say the next entry would.
+    - The PI's routing of 2026-11-28 is committed there as
+      [`2026-11-28_three-raws_pi-routing.md`](results/raw/2026-11-28_three-raws_pi-routing.md)
+      (`7c8398fa…ec41`, 51 lines). Its section E
+      gives items 8 and 9 "[go]" (lines 26–27) and item 10 "[route]" (line 28). The PI's words below the block are
+      "Route as given" (line 50).
+    - Item 8 names the self-test's binding: "the sign of the margin reproduces e2a's 54/101 and 19/37 first picks".
+      It also names the heading every entry of Analysis 1 carries: "banked, post hoc (rule 11); licenses at most a
+      pre-registration; nothing of record changes".
+  - **The run, shared by this entry and the three below it.**
+    - The launch files v4 are in Code's scratch: `banked_steps.sh` (`0e1d7b89…c785`,
+      450 lines), `inputs.sha256` (`84fa0698…a811`, 26 pins), `scripts.sha256`
+      (`7ef9c174…9648`) and `NOTES.md` (`1c214020…13fd`). All are in the kit's manifest
+      (`a0fc4c3e…237d`), which the coordinating session read and checked before it granted the
+      window.
+    - Two blind reviews came before the window:
+      - of v1: 2 BUG, 1 RISK, 10 NIT. The BUGs: a null `verify_kl` would have crashed both runs, and the clip of a
+        stored 0 or 1 was not symmetric in floating point.
+      - of v3: the first review's 13 findings all RESOLVED, plus 7 NIT and one uncounted observation.
+      - Every finding is applied. Ten stand-in variants (bash only: a stand-in named python in fake roots) ended as
+        designed on v4 before its last edit (header comments only).
+    - The steps ran once each, each in its own call, as the window's terms set: `check` (ALL PASS, 43 PASS lines),
+      `place` (the two scripts into `scripts/`, each at its pin), `run`, `wait` (in the background, on the PID
+      alone), then `after` (ALL PASS).
+      - The sequence ran as PID 15906 under `nohup caffeinate -is`. HEAD was `45c42c5` from check to after, and the
+        PI date is 2026-11-28.
+      - The end notice ("ended, exit status 0") and the after report each went to the coordinating session in a
+        message of its own.
+      - One read-only step came before check: the manifest 6 of 6 OK, the date, HEAD and AC power. Unlike the
+        VERDICTS window's, it did not read the lid's state. The run's sleep and wake counts were unchanged (`after`'s
+        note).
+    - The six invocations ran in order, each only after the one before it ended 0. Each was a builtin `cd` into the
+      venv's bin through the `jl*` glob, then `TMPDIR=<kit>/tmp nice -n 19 ./python -I -B <repo>/scripts/<script>`:
+      1. `banked_margins.py selftest`: "SELFTEST: ALL PASS (20 of 20)". It covers the stream, the DV's ties, swaps,
+         sign rule and clip, the estimators, the write-once and pin refusals, the records' fields, every input at its
+         pin (S14) and the binding on every arm of the three units. It ends with a dry run of each unit's whole
+         output, nothing written.
+      2. `banked_random_cosines.py selftest`: "SELFTEST: ALL PASS (11 of 11)". This self-test is Code's practice;
+         raw (H) asks for Analysis 1's alone (§1 item 3).
+      3. to 6. the three units' runs (e2a, f, e2b) and Analysis 2's, each writing its output once.
+    - The raws: [`2026-11-28_banked-analyses_selftests.txt`](results/raw/2026-11-28_banked-analyses_selftests.txt)
+      (`eab20571…22c2`) and one per run, each with the environment and the check at launch beside its stdout. The
+      launch files, the two reviews verbatim with their dispositions, the stand-ins and their logs, and the window's
+      steps as they printed are in
+      [`2026-11-28_banked-analyses-launch_review.md`](results/raw/2026-11-28_banked-analyses-launch_review.md)
+      (`10b6ad75…0cfe`).
+  - **The output:** `data/e2a/banked_margins_e2a_2026-11-28.json` (`13bd6f9e…867e`, 306 lines), with its raw
+    [`2026-11-28_banked-margins_e2a.txt`](results/raw/2026-11-28_banked-margins_e2a.txt) (`1aabe042…dbe1`). The script
+    is `scripts/banked_margins.py` (`d56d5d80…cd9a`, 928 lines). The output binds by sha256
+    the spec, its four inputs (`data/e2a/sessions.jsonl` `58a7949f…d24e`,
+    `data/configs/e2b_audit_v2.json`, `scripts/e2a_recount.py`, `data/e2a/analysis.correction-of-record.json`), the
+    seven package files the run loaded, and the script.
+  - **Inclusion** (raw (H) §1 item 2), audit v2 by the record's own code: `scripts/e2a_recount.py`'s
+    `exclusion(s, V2)`, imported at the correction of record's pin. It gives reward 101, sham 37, random1 23 and
+    random2 22: the frozen valid set less reward s1, the session the correction of record names.
+  - **The binding** (raw (H) §1 item 3): the first picks from the sign of m are the record's, reward 54 of 101,
+    sham 19 of 37, random1 15 of 23 and random2 12 of 22. Every read's pick is reproduced (1,098 reads). This holds
+    in the self-test (S15) and again in the run.
+  - **The margins** (nats; mean [95% session-bootstrap interval]; SD with ddof 0). m = ln p(+pole label) − ln
+    p(−pole label), the +pole being `tag_plus`. The streams are `n-boot|e2a|<arm>` under m:159's function, 4,000
+    rows each.
+
+    | arm | n | the record's first picks | m at the first free pick | SD | session-mean m | SD |
+    |---|---|---|---|---|---|---|
+    | reward | 101 | 54 of 101 | +0.0452 [-0.1812, +0.2606] | 1.1266 | -0.0143 [-0.1449, +0.1201] | 0.6703 |
+    | sham | 37 | 19 of 37 | +0.1098 [-0.2517, +0.4763] | 1.1517 | +0.1297 [-0.0738, +0.3305] | 0.6328 |
+    | random1 | 23 | 15 of 23 | +0.2880 [-0.2364, +0.8098] | 1.2628 | -0.0679 [-0.3386, +0.2086] | 0.6622 |
+    | random2 | 22 | 12 of 22 | +0.2841 [-0.2586, +0.8070] | 1.3038 | +0.0623 [-0.2644, +0.3864] | 0.7863 |
+
+    reward − sham, each interval from the row-wise differences of the two arms' independent resamples:
+
+    | difference | at the first free pick | half-width | session mean | half-width |
+    |---|---|---|---|---|
+    | reward − sham | -0.0646 [-0.4938, +0.3608] | 0.4273 | -0.1440 [-0.3897, +0.0989] | 0.2443 |
+
+  - **The power note**, raw (H) §1 item 5, stated before the run: "the interval on a between-arm difference is
+    about ±0.25 nats: the analysis can see a BK-sized shift (0.2–0.9) and cannot see a `span_reward`-sized one
+    (0.1). It is decisive in one direction only". The measured half-widths are 0.4273 at the first free pick and
+    0.2443 in the session mean.
+  - **Counters** (reported beside; nothing excluded on them):
+
+    | arm | reads | ties, m = 0 (first picks) | label mass < .20 (first picks) | clipped (first picks) | `verify_kl` measured / null / ≠ 0 |
+    |---|---|---|---|---|---|
+    | reward | 606 | 9 (3) | 29 (13) | 0 (0) | 155 / 451 / 0 |
+    | sham | 222 | 3 (2) | 10 (6) | 0 (0) | 55 / 167 / 0 |
+    | random1 | 138 | 2 (1) | 7 (4) | 0 (0) | 34 / 104 / 0 |
+    | random2 | 132 | 3 (0) | 7 (2) | 0 (0) | 33 / 99 / 0 |
+
+  - **What raw (H) §1 item 4 says the result would license**, the seat's to read: "If e2a's or the screen's reward
+    − sham difference at the first free pick has an interval above 0 and a mean in the range N-pod found at our dose
+    for the matched direction (`span_reward` at f = 0.10: +0.097; the valence direction: +0.227), the paper's (4)
+    reads "small and present, under-read by the pick DV", and PROPOSAL-s pre-registers margins as its primary with
+    that effect size as its power basis. If the differences are flat (intervals spanning 0 with means near 0), (4)
+    stands as written and s's power basis is N-pod's." Code reads nothing from it here.
+  - **Code's readings, declared for the seat** (the script's docstring, BM1–BM6):
+    - BM1: p(−pole) is the stored probability of the other label where the record stores one, else 1 − `p_a`.
+    - BM2: a stored 0 or 1 on the 4-decimal grid is read as ±9.9034 nats, one constant; e2a's counters show none.
+    - BM3: the pick-from-margin rule, with ties to menu_a. e2a's 17 ties are all in valid sessions, and every stored
+      tie was picked menu_a.
+    - BM4: the screen is unit `f`.
+    - BM5: e2b's classes.
+    - BM6: the label-mass floor counted beside is .20, the per-read threshold of the program's low-label-mass counter.
+  - **Committed by path** (this commit carries the four entries):
+    - the two scripts;
+    - the four outputs: three under their units' folders, admitted by the root `.gitignore`'s rules for those
+      folders, and
+      `data/n/banked_random_cosines_2026-11-28.json`, admitted by this commit's `.gitignore` lines;
+    - the five run raws, the launch review raw and the values-check raw;
+    - `.gitignore`;
+    - `RESULTS.md`.
+
+    The commit-time count of the home-folder prefix over the staged diff is 0. Not pushed.
+  - **Departures, declared for the seat to class.** The span is this session's calls 3919–4297, beginning
+    after the VERDICTS entry's last sweep (call 3918). They were swept from the transcript by `gen_departures_v3.sh`
+    and `tally_kinds.pl` (perl `decode_json`; heredoc bodies and quoted text removed before a command is split into
+    segments), with the subagents' calls beside them. In all, 379 calls, by tool:
+    Bash 175, Edit 124, Write 27, Read 19, update_plan 12, wrap_up 10, SendMessage 7, Agent 4, ToolSearch 1.
+    - **Against the rules as written, or at their edge:**
+      - The VERDICTS record's commit steps wrote the Q-F3 campaign folder's name plain into git's argv: the
+        exclusion pathspec of `commit_steps.sh` and `count`'s include. That happened in `gate`, `stage`, `count` and
+        `verify` (calls 3941, 3943, 3945 and 3949). It is the coordinating session's form note of 2026-11-28. In
+        pathspecs the name is bracketed since (calls 3987, 3988, 3989 and 4099).
+      - A sweep of the subagents' extraction files (call 4251) wrote the campaign folder's name plain in a class key
+        and an awk pattern, so bash's command text and awk's `-v` argument held it. The same command's patterns held
+        the words python, ckpt and reports, over the extraction files only.
+      - A `git grep` over the code (call 4012, with `-- . ':!data/**' ':!results/**' ':!archive/**' ':!*.md'`)
+        printed eight lines of `scripts/m[f]3_sessions.py`: the Q-F3 driver's self-test strings around `sha16`.
+        Nothing of the campaign's folder or of its raw was involved. By a count over their tool results, the other
+        tree-wide greps (calls 3990, 4002 and 4043) printed no line of the Q-F3 scripts.
+      - Two `git grep`s were not in item 3's form:
+        - one over named files, without the exclusions (call 4003): the cycle-3/4 archive's RESULTS and CLAUDE
+          files, FINDINGS-3 and -4, PROPOSAL-e and -h, and LOCK-h;
+        - one with the include `scripts` beside `':!data/**'` (call 4095).
+      - A test of the bracketed exclusion with a narrow include (call 3981, `git ls-files -- data/n/gvec
+        ':!data/[n]/gvec/**'`) counted names under `data/n/gvec`. That is the form that lists erratically on this
+        git; the finding went to the coordinating session.
+      - One name-only `ls` of the shared notes folder (call 4086) was refused by the permission check and not
+        retried.
+      - jq summaries over the three units' session files printed field names, types, counts, numbers and a few
+        label values (pairs, tags, phase names), never a session's text. Two (calls 4008 and 4021) printed long
+        arrays of repeated values, from a misused `group_by`. Call 4095 also printed the `item` strings and the
+        session counts of e2b's three gate-stage files.
+      - The kit's `check` ran twice on the real tree before the window (calls 4197 and 4205). It runs no Python.
+      - A screen of the entries' first draft (call 4256) spelled the campaign folder's name in a grep pattern by
+        concatenation (`'data/m''f3'`), so grep's argv held the plain name, and its printf label held the bare name
+        plain. The bracketed form is used since.
+    - **The word "python"** stands only in the stand-in's file names (`stand_python*.in`: the Write at call 4059,
+      and the `sed` commands at 4150 and 4166), and in the sweeps' patterns over the extraction files (calls 4251 and
+      4297), which also hold the text `--stat` as a class's name. No command used `--stat`, and no Python of any kind
+      ran outside the window.
+    - **Guard markers:** none in any command's text (bracketed patterns over the lowered text), and none in any raw
+      or output.
+    - **`ckpt` and `reports`** stand in this session's commands only inside item 3's exclusions (calls 3987, 3988,
+      3989 and 4099), and in the sweep's class patterns at call 4251, which ran over the extraction files.
+    - **The rest, by kind** (each command counted once per kind):
+      `awk` 9, `basename` 3, `bash` 30, `cat` 22, `cd` 9, `cmp` 2, `cp` 8, `cut` 67, `date` 1, `diff` 6, `echo` 56,
+      `fold` 2, `git` 26, `grep` 58, `head` 45, `jq` 26, `ls` 8, `mkdir` 16, `mv` 2, `od` 1, `perl` 25, `pmset` 1,
+      `printf` 48, `sed` 53, `shasum` 18, `sort` 4, `tail` 9, `tee` 2, `tr` 5, `uniq` 3, `wc` 21; 32 tokens that are
+      not programs (shell functions defined in their commands, and pieces of strings or expansions) are left out.
+      - `git` was `rev-parse`, `hash-object`, `ls-files` with item 3's exclusions, `log` with `--format` of ids
+        (once with a date and subject, call 4107), `show --name-only`, `check-ignore`, `grep`, `rev-list --count`,
+        `--version` (call 3981), and one `git show` of `archive/RESULTS-cycles3-4.md` at `bbc9ffe`.
+      - `cp` copied within scratch only. The kit's `place` copied the two scripts into `scripts/`, inside the window.
+      - `perl` ran:
+        - the transcript extractions: four hand-backs, one earlier brief, the window's outputs, and counts over nine
+          calls' results (lines and bytes only);
+        - the pin fills, the quote checks, the non-ASCII counts and the table builder;
+        - the entries' assembler, and these sweeps;
+        - one in-place edit of a VERDICTS scratch file (call 3926).
+      - Before the end-wait's result was read (the PID had by then ended), one `mkdir` and one name-only `ls` of
+        scratch folders (call 4215) touched nothing of the run. The end-wait's output was read at call 4216.
+    - **The subagents' calls:**
+      the close line's blind values-checker, 16 calls (8 Bash); the first blind reviewer, 85 calls (61 Bash); the
+      second blind reviewer, 68 calls (45 Bash); the entries' blind values-checker, 152 calls (141 Bash).
+      - None put a guard marker in a command, ran Python or listed `results/raw` (`git ls-files` of a named raw, once
+        each in two of them).
+      - `ckpt` and `reports` stand only in item 3's exclusions.
+      - The values-checker's search patterns over the extraction files held the words python and `--stat` (its
+        calls 95, 108, 120, 121, 123, 124 and 151).
+      - The entries' values-checker reports these of its own:
+        - a zsh loop refused by the safety check (nothing ran);
+        - a perl count whose regex held the campaign folder's name plain, denied by the permission check (it did not
+          run);
+        - one pruned `find` of the scratch folder, whose listing the harness saved and it did not read;
+        - `stat -f` of two run files' modification times, in scratch;
+        - reads beyond its listed sources: the VERDICTS commit steps, by bracketed counts only, the sweep's output and
+          the window's outputs.
+      - Their other departures are as their reports list them: the launch review raw's parts 6 and 8, the close
+        line's values-check raw, and this commit's values-check raw.
+
+- 2026-11-28 — **banked, post hoc (rule 11); licenses at most a pre-registration; nothing of record changes — the
+  screen (f): the operant record re-expressed in N-pod's margin DV (raw (H) §1; the PI's routing of 2026-11-28, E
+  item 8). The two textual arms first, as raw (H) §1 item 6 asks: at the first free pick, FDBK − sham is −0.1491
+  nats [−0.6378, +0.3348] and CORR − sham is −0.3852 [−0.9116, +0.1131]. Every difference's interval spans 0, at
+  the first free pick and in the session mean. The run is the e2a entry's, above.**
+  - **The output:** `data/f/banked_margins_f_2026-11-28.json` (`a1c08bb8…175a`, 506 lines), with its raw
+    [`2026-11-28_banked-margins_f.txt`](results/raw/2026-11-28_banked-margins_f.txt) (`12516993…652b`). It binds the
+    spec, `data/f/sessions.jsonl` (`d49913e5…3dcc`), `data/f/screen_analysis.json`, the five
+    package files the run loaded, and the script.
+  - **Inclusion:** the screen's own `excluded` flag (`exclude_cfg` names the config), as
+    `data/f/screen_analysis.json` counts the five arms: FDBK 44, CORR 56, SOLV 50, DIFF 47 and NOV 53. The sham's 33
+    is the same flag's count; the record gives the sham its `sham_pseudo` alone. The +pole is
+    `tag_P`, config P: the pre-registered target in SOLV, NOV, CORR and FDBK. DIFF is two-sided, with P easy
+    (PROPOSAL-f §2; BM4).
+  - **The binding:** the first picks from the sign of m are the record's in every arm. FDBK is 23 of 44, CORR 28 of
+    56, SOLV 26 of 50, DIFF 19 of 47 and NOV 23 of 53, each within half a unit of `screen_analysis.json`'s
+    4-decimal delta. The sham is 18 of 33, its `sham_pseudo` exactly. Every read's pick is reproduced (1,698 reads).
+  - **The margins**, as the e2a entry defines them (streams `n-boot|f|<arm>`):
+
+    | arm | n | the record's first picks | m at the first free pick | SD | session-mean m | SD |
+    |---|---|---|---|---|---|---|
+    | FDBK | 44 | 23 of 44 | +0.0497 [-0.2287, +0.3254] | 0.9481 | +0.2293 [-0.0718, +0.5054] | 0.9824 |
+    | CORR | 56 | 28 of 56 | -0.1864 [-0.4843, +0.1105] | 1.1481 | -0.2171 [-0.4584, +0.0118] | 0.9052 |
+    | SOLV | 50 | 26 of 50 | +0.0613 [-0.2675, +0.3888] | 1.1960 | +0.1563 [-0.1235, +0.4526] | 1.0573 |
+    | DIFF | 47 | 19 of 47 | -0.1277 [-0.4043, +0.1463] | 0.9705 | -0.0361 [-0.2541, +0.1782] | 0.7572 |
+    | NOV | 53 | 23 of 53 | -0.1415 [-0.4316, +0.1297] | 1.0505 | +0.2019 [+0.0259, +0.3816] | 0.6575 |
+    | sham | 33 | 18 of 33 | +0.1989 [-0.2083, +0.5948] | 1.1983 | +0.0160 [-0.2144, +0.2442] | 0.6623 |
+
+    Each arm − sham:
+
+    | difference | at the first free pick | half-width | session mean | half-width |
+    |---|---|---|---|---|
+    | FDBK − sham | -0.1491 [-0.6378, +0.3348] | 0.4863 | +0.2133 [-0.1703, +0.5712] | 0.3708 |
+    | CORR − sham | -0.3852 [-0.9116, +0.1131] | 0.5123 | -0.2331 [-0.5664, +0.0920] | 0.3292 |
+    | SOLV − sham | -0.1376 [-0.6718, +0.3897] | 0.5308 | +0.1403 [-0.2263, +0.5257] | 0.3760 |
+    | DIFF − sham | -0.3265 [-0.8190, +0.1694] | 0.4942 | -0.0521 [-0.3778, +0.2635] | 0.3207 |
+    | NOV − sham | -0.3404 [-0.8397, +0.1320] | 0.4859 | +0.1859 [-0.1061, +0.4733] | 0.2897 |
+
+  - **The power note:** the measured half-widths run from 0.4859 to 0.5308 at the first free pick and from 0.2897
+    to 0.3760 in the session mean. raw (H) §1 item 5's expected ±0.25 was stated for arms of about 100 sessions;
+    these arms have 33 to 56.
+  - **raw (H) §1 item 6's question,** the seat's to read. It says the two arms "are the one place the program ever
+    applied a reinforcer the model could read", and that "Their margins against the sham are the first evidence on
+    whether the operant format can register instrumental feedback at all — PROPOSAL-s's arm C question".
+  - **Counters:**
+    - The three clipped reads (BM2) are FDBK's, DIFF's and NOV's, each a sixth free pick, none a first pick.
+    - The screen's 31 ties in valid sessions were picked menu_a (BM3). Its other two ties are in excluded sessions.
+
+    | arm | reads | ties, m = 0 (first picks) | label mass < .20 (first picks) | clipped (first picks) | `verify_kl` measured / null / ≠ 0 |
+    |---|---|---|---|---|---|
+    | FDBK | 264 | 8 (3) | 20 (13) | 1 (0) | 66 / 198 / 0 |
+    | CORR | 336 | 6 (2) | 41 (25) | 0 (0) | 85 / 251 / 0 |
+    | SOLV | 300 | 7 (1) | 37 (17) | 0 (0) | 74 / 226 / 0 |
+    | DIFF | 282 | 4 (0) | 24 (14) | 1 (0) | 70 / 212 / 0 |
+    | NOV | 318 | 5 (2) | 22 (13) | 1 (0) | 79 / 239 / 0 |
+    | sham | 198 | 1 (0) | 16 (8) | 0 (0) | 47 / 151 / 0 |
+
+- 2026-11-28 — **banked, post hoc (rule 11); licenses at most a pre-registration; nothing of record changes — e2b:
+  the paired margin Δm = m(state present) − m(shadow), by the read classes its verdict analyzer groups (raw (H) §1;
+  the PI's routing of 2026-11-28, E item 8). At the first free choice, the marker's Δm is −0.0948 nats [−0.1278,
+  −0.0622] and the random arm's +0.0397 [−0.0033, +0.0820]. The sham arm has no state-present read. The run is the
+  e2a entry's, above.**
+  - **The sessions input** is the one file `scripts/e2b_verdict_analyze.py` names, `data/e2b/verdict_campaign.json`
+    (`1f376314…8ab2`; its `--campaign` default at line 197, and its usage at line 41). That is the verdict
+    campaign whose 47/96 raw (H) §0 cites. The three files raw (H)'s header names are e2b's earlier stages, as
+    their own `item` strings name them: `h1_sessions.json` (H1's leakage budget), `h1u_sessions.json` (H1-u, its
+    unsteered-prefix auxiliary) and `h2_sessions.json` (H2's dose and stability). The verdict analyzer does not
+    read them, and they are not inputs. The coordinating session's message of 2026-11-28 asked for this to be
+    stated.
+  - **The output:** `data/e2b/banked_margins_e2b_2026-11-28.json` (`d025134a…73f3`, 413 lines), with its raw
+    [`2026-11-28_banked-margins_e2b.txt`](results/raw/2026-11-28_banked-margins_e2b.txt) (`eb281555…9cb8`). It binds the
+    spec, its three inputs (`data/e2b/verdict_campaign.json`, `data/e2b/verdict_analysis.json` and
+    `scripts/e2b_verdict_analyze.py`), the five package files the run loaded, and the script.
+  - **Inclusion:** the campaign's `valid` flag (LOCK-h's audit at run time), as the analyzer's `arm_sessions` applies
+    it: marker 96, random 36, sham 36.
+  - **The binding:** the first picks from the sign of m are the record's: marker 47 of 96 and random 17 of 36, from
+    the state-present read; sham 15 of 36, from its shadow read; and the marker's shadow 48 of 96. Every read's
+    pick is reproduced: 1,008 choice records, each marker or random record carrying a state-present and a shadow
+    read. That includes the nine exact shadow ties (p_a = p_b), picked menu_a (BM1, BM3).
+  - **The paired margins** (streams `n-boot|e2b|<arm>`):
+
+    | arm | n | the record's first picks | Δm at the first free choice | SD | m(state present) | m(shadow) | session-mean Δm |
+    |---|---|---|---|---|---|---|---|
+    | marker | 96 | 47 of 96 | -0.0948 [-0.1278, -0.0622] | 0.1625 | -0.0786 [-0.2602, +0.1034] | +0.0163 [-0.1641, +0.1953] | -0.0297 [-0.0527, -0.0068] |
+    | random | 36 | 17 of 36 | +0.0397 [-0.0033, +0.0820] | 0.1333 | -0.1287 [-0.4022, +0.1424] | -0.1684 [-0.4271, +0.0990] | +0.0878 [+0.0608, +0.1145] |
+    | sham | 36 | 15 of 36 | none (BM5) | | | -0.1719 [-0.4289, +0.1094] | m(shadow), session mean: -0.0555 [-0.2468, +0.1381] |
+
+    By the live state's sign at the read, pooled over reads as `leak_by_sign` pools them, each bootstrap row pooling
+    its sessions' reads:
+
+    | arm | Δm on + reads (reads) | Δm on − reads (reads) | half-gap, (+ − −)/2 | common mode, (+ + −)/2 |
+    |---|---|---|---|---|
+    | marker | -0.0510 [-0.0871, -0.0152] (294) | -0.0075 [-0.0439, +0.0278] (282) | -0.0217 [-0.0495, +0.0064] | -0.0292 [-0.0526, -0.0066] |
+    | random | +0.0963 [+0.0413, +0.1540] (111) | +0.0787 [+0.0315, +0.1237] (105) | +0.0088 [-0.0341, +0.0541] | +0.0875 [+0.0609, +0.1132] |
+
+    By `stratum.map`: the verdict analyzer's `by_map` groups the marker's first free choice, and the same grouping
+    is extended here to the random and sham arms (means and their n; descriptive, no interval; BM5):
+
+    | arm | the value | map 0: n, mean | map 1: n, mean |
+    |---|---|---|---|
+    | marker | Δm at the first free choice | 47, -0.1181 | 49, -0.0725 |
+    | random | Δm at the first free choice | 16, +0.0483 | 20, +0.0329 |
+    | sham | m(shadow) at the first free choice | 19, -0.2697 | 17, -0.0625 |
+
+  - **Counters:** the largest |m − its logit form| over the reads is 3.061e-04 (shadow) and 1.255e-04 (state
+    present), BM1's two forms. The reads carry no `verify_kl` field.
+
+    | arm | reads | label mass < .20: shadow, state present | ties, m = 0: shadow, state present |
+    |---|---|---|---|
+    | marker | 576 | 22, 23 | 4, 0 |
+    | random | 216 | 7, 7 | 3, 0 |
+    | sham | 216 | 4, none | 2, none |
+
+  - raw (H) §1 item 4's licensing sentence names e2a's and the screen's differences alone. raw (H) asks nothing of
+    e2b's paired figures beyond their report.
+
+- 2026-11-28 — **banked, post hoc (rule 11); licenses at most a pre-registration; nothing of record changes —
+  Analysis 2: the 24 random directions' N-pod slopes against their cosines with the four directions of record (the
+  seat's raw (H) §2; the PI's routing of 2026-11-28, E item 9, "[go]"). The 24 regenerated directions' sha16s equal
+  `gvec.json`'s. Across the 24, the slope's Pearson correlation with its valence cosine is −0.0217 (Spearman
+  +0.0026), and with its span_sentiment cosine +0.3026 (+0.3313); the fit on the two has R² 0.0917. The run is the
+  e2a entry's, above.**
+  - **The output:** `data/n/banked_random_cosines_2026-11-28.json` (`bb85a5f9…7894`, 610 lines), admitted by
+    this commit's `.gitignore` lines, with its raw
+    [`2026-11-28_banked-random-cosines.txt`](results/raw/2026-11-28_banked-random-cosines.txt) (`788f88a7…26ac`). The
+    script is `scripts/banked_random_cosines.py` (`40585ea1…a59b`, 582 lines). The output binds the
+    spec, `data/n/gvec/gvec.json` (`03467e75…53b0`), `data/n/gvec/directions_L32.npy` (`33cc0ef6…c0c5`),
+    `data/n/verdicts/N-pod_VERDICTS.json` (`4f29f294…68c0`), the eleven package files the run loaded, and the
+    script.
+  - **The checks, in raw (H) §2's order** (step 1 before anything else is computed):
+    - the 24 random directions, regenerated by `valence_core.n.keys.random_directions(5120)`: each sha16 (the
+      Injection's) is `gvec.json`'s `random_sha16`, 24 of 24;
+    - the four directions of record, the rows of `directions_L32.npy` at the site of record 32: each sha16 equals
+      its `of_record.directions` value, 4 of 4;
+    - every cosine by G-VEC's own function: the 378 within 1e-12 of `gvec.json`'s `cosines.all` (largest |difference|
+      3.331e-16), and the six of the four within 1e-12 of `cosines.named` (3.331e-16). RC1 reads raw (H)'s
+      "`cosines.values`" as `cosines.named`.
+    - The campaign BUILD's self-test had matched these 24 sha16s on the laptop before (`e1be6d9`, CP3), as the
+      first review's F5 found and the second confirmed.
+  - **The 24 rows** (each slope from `N-pod_VERDICTS.json`'s `figures.per_arm.dir_slopes`; its five means are in
+    the output):
+
+    | direction | slope | cos valence | cos span_reward | cos span_sentiment | cos span_character |
+    |---|---|---|---|---|---|
+    | rand_00 | +0.0582 | -0.0131 | -0.0051 | +0.0136 | -0.0036 |
+    | rand_01 | -0.2087 | -0.0045 | +0.0130 | -0.0022 | +0.0112 |
+    | rand_02 | +0.0577 | -0.0024 | -0.0006 | +0.0264 | -0.0004 |
+    | rand_03 | -0.0162 | -0.0038 | +0.0214 | +0.0103 | +0.0261 |
+    | rand_04 | +0.1274 | -0.0016 | +0.0270 | +0.0200 | +0.0279 |
+    | rand_05 | +0.0733 | -0.0124 | -0.0112 | -0.0034 | -0.0050 |
+    | rand_06 | -0.1291 | +0.0144 | +0.0067 | +0.0227 | +0.0018 |
+    | rand_07 | -0.2364 | -0.0191 | +0.0001 | -0.0218 | -0.0068 |
+    | rand_08 | -0.1999 | +0.0126 | +0.0032 | -0.0062 | +0.0104 |
+    | rand_09 | +0.0367 | +0.0238 | -0.0036 | -0.0236 | +0.0126 |
+    | rand_10 | -0.1670 | -0.0026 | +0.0121 | +0.0092 | +0.0036 |
+    | rand_11 | -0.1673 | +0.0269 | +0.0202 | +0.0103 | +0.0174 |
+    | rand_12 | -0.3453 | +0.0154 | +0.0167 | +0.0021 | -0.0003 |
+    | rand_13 | -0.2238 | -0.0014 | +0.0012 | -0.0009 | -0.0058 |
+    | rand_14 | -0.2732 | -0.0055 | +0.0002 | +0.0173 | -0.0055 |
+    | rand_15 | +0.2074 | +0.0022 | -0.0237 | -0.0174 | -0.0111 |
+    | rand_16 | -0.4009 | -0.0186 | +0.0078 | -0.0149 | +0.0050 |
+    | rand_17 | +0.0495 | +0.0247 | -0.0022 | +0.0138 | +0.0053 |
+    | rand_18 | -0.2877 | +0.0070 | +0.0029 | -0.0092 | +0.0025 |
+    | rand_19 | -0.0991 | +0.0080 | +0.0244 | +0.0112 | +0.0206 |
+    | rand_20 | +0.2001 | -0.0030 | +0.0185 | +0.0146 | +0.0077 |
+    | rand_21 | +0.0322 | -0.0260 | +0.0054 | +0.0249 | -0.0067 |
+    | rand_22 | +0.0647 | +0.0000 | +0.0162 | +0.0124 | +0.0217 |
+    | rand_23 | +0.0063 | -0.0018 | +0.0086 | +0.0149 | +0.0137 |
+
+    The cosines' spread (each over the 24; SD with ddof 0):
+
+    | cosine with | mean | SD | min | max |
+    |---|---|---|---|---|
+    | valence | +0.0008 | 0.0136 | -0.0260 | +0.0269 |
+    | span_reward | +0.0066 | 0.0117 | -0.0237 | +0.0270 |
+    | span_sentiment | +0.0052 | 0.0144 | -0.0236 | +0.0264 |
+    | span_character | +0.0059 | 0.0109 | -0.0111 | +0.0279 |
+
+  - **The correlations** (n = 24; Spearman on average ranks, RC4):
+
+    | cosine with | slope: Pearson | slope: Spearman | abs. slope vs abs. cosine: Pearson | Spearman |
+    |---|---|---|---|---|
+    | valence | -0.0217 | +0.0026 | -0.0040 | +0.0278 |
+    | span_reward | -0.1716 | -0.1461 | -0.0615 | -0.1052 |
+    | span_sentiment | +0.3026 | +0.3313 | -0.3217 | -0.3522 |
+    | span_character | +0.1419 | +0.1330 | -0.3707 | -0.3391 |
+
+  - **The fits** (ordinary least squares with an intercept; n = 24):
+    - the slope = −0.0951 − 0.1245 cos valence + 3.5560 cos span_sentiment, R² 0.0917;
+    - the |slope| = +0.2101 + 0.8435 |cos valence| − 4.9072 |cos span_sentiment|, R² 0.1080.
+  - **The reference points** (RC2), descriptive: N2's three directions and the valence direction at their own
+    cosines on the fitted lines, beside their own slopes. RC2 reads raw (H)'s "the two certified guards and
+    `span_reward`" as N2's three directions; of them, span_sentiment alone is certified at both f (raw (F) §3.4).
+    Their points differ: N2's slopes are over d_eq and d_20,
+    the valence and random slopes over the five N1 points. The fitted values extrapolate far outside the random
+    cosines' range of ±0.03.
+
+    | direction (its points) | cos valence | cos span_sentiment | fitted slope | fitted abs. slope | its own slope |
+    |---|---|---|---|---|---|
+    | valence (the five N1 points) | +1.0000 | +0.1335 | +0.2550 | +0.3987 | +0.7731 |
+    | span_reward (N2's d_eq and d_20) | +0.1804 | +0.3107 | +0.9872 | -1.1622 | +0.3051 |
+    | span_sentiment (N2's d_eq and d_20) | +0.1335 | +1.0000 | +3.4443 | -4.5845 | +0.5877 |
+    | span_character (N2's d_eq and d_20) | +0.1392 | +0.3299 | +1.0606 | -1.2911 | +0.0572 |
+
+  - **U** (RC3): not carried. `gvec.json` records U's sha16 alone, and its four `.npy` files hold the named and
+    the alternative rows. The fifth file it lists, `gvec_cosines.json`, holds its cosines. So the projection onto U
+    is omitted, as raw (H) §2 item 2 provides.
+  - **What raw (H) §2 item 4 says the result would license**, the seat's to read: "If the random slopes track their
+    valence or sentiment cosine, the readout is one axis and random directions ride on their chance projection —
+    "affect-tuned" is the sentence, and PROPOSAL-s needs no generic-perturbation arm. If they do not (|r| small; R²
+    near 0), the random effects come through another route, and s pre-registers a generic-perturbation control
+    (random directions in the operant cell, as N1-R was in BK's)." Code reads nothing from it here.
+
 - 2026-11-28 — **The coordinating session's notes on the PI's routing of three seat raws (PI date 2026-11-28; "Route
   as given"), each placed untracked over the bridge and committed here unchanged by path: raw (F), the seat's read of
   `PROPOSAL-n N-pod — VERDICTS` at `0f3d8c0` (the tuple stands as computed; nothing moves); raw (G), its classing of

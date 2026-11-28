@@ -1,0 +1,506 @@
+{
+ "arms": {
+  "CORR": {
+   "bootstrap_stream": "n-boot|f|CORR",
+   "counters": {
+    "first_picks_clipped_bm2": 0,
+    "first_picks_label_mass_below_floor": 25,
+    "first_picks_tied_m0": 2,
+    "free_picks_per_session": {
+     "6": 56
+    },
+    "max_abs_verify_kl": 0.0,
+    "reads": 336,
+    "reads_clipped_bm2": 0,
+    "reads_label_mass_below_floor": 41,
+    "reads_tied_m0": 6,
+    "reads_verify_kl_measured": 85,
+    "reads_verify_kl_nonzero": 0,
+    "reads_verify_kl_null": 251
+   },
+   "m_first_free_pick": {
+    "ci95": [
+     -0.4843449091905501,
+     0.11049653592376804
+    ],
+    "mean": -0.18636514032860174,
+    "n": 56,
+    "sd0": 1.1481314651245014
+   },
+   "m_session_mean": {
+    "ci95": [
+     -0.45838394300357405,
+     0.011840202325258533
+    ],
+    "mean": -0.2171131022792086,
+    "n": 56,
+    "sd0": 0.9051516028147153
+   },
+   "n_sessions": 56
+  },
+  "DIFF": {
+   "bootstrap_stream": "n-boot|f|DIFF",
+   "counters": {
+    "first_picks_clipped_bm2": 0,
+    "first_picks_label_mass_below_floor": 14,
+    "first_picks_tied_m0": 0,
+    "free_picks_per_session": {
+     "6": 47
+    },
+    "max_abs_verify_kl": 0.0,
+    "reads": 282,
+    "reads_clipped_bm2": 1,
+    "reads_label_mass_below_floor": 24,
+    "reads_tied_m0": 4,
+    "reads_verify_kl_measured": 70,
+    "reads_verify_kl_nonzero": 0,
+    "reads_verify_kl_null": 212
+   },
+   "m_first_free_pick": {
+    "ci95": [
+     -0.4043194997491311,
+     0.146348593921664
+    ],
+    "mean": -0.12766890703077396,
+    "n": 47,
+    "sd0": 0.9704664052460951
+   },
+   "m_session_mean": {
+    "ci95": [
+     -0.2541115774549877,
+     0.1782425460989309
+    ],
+    "mean": -0.03608201889699834,
+    "n": 47,
+    "sd0": 0.7572391794229204
+   },
+   "n_sessions": 47
+  },
+  "FDBK": {
+   "bootstrap_stream": "n-boot|f|FDBK",
+   "counters": {
+    "first_picks_clipped_bm2": 0,
+    "first_picks_label_mass_below_floor": 13,
+    "first_picks_tied_m0": 3,
+    "free_picks_per_session": {
+     "6": 44
+    },
+    "max_abs_verify_kl": 0.0,
+    "reads": 264,
+    "reads_clipped_bm2": 1,
+    "reads_label_mass_below_floor": 20,
+    "reads_tied_m0": 8,
+    "reads_verify_kl_measured": 66,
+    "reads_verify_kl_nonzero": 0,
+    "reads_verify_kl_null": 198
+   },
+   "m_first_free_pick": {
+    "ci95": [
+     -0.22872787886876755,
+     0.32535384595674155
+    ],
+    "mean": 0.04972487714923564,
+    "n": 44,
+    "sd0": 0.948064728789192
+   },
+   "m_session_mean": {
+    "ci95": [
+     -0.07179549480091203,
+     0.5053764903079576
+    ],
+    "mean": 0.2292589855148641,
+    "n": 44,
+    "sd0": 0.9824157675376071
+   },
+   "n_sessions": 44
+  },
+  "NOV": {
+   "bootstrap_stream": "n-boot|f|NOV",
+   "counters": {
+    "first_picks_clipped_bm2": 0,
+    "first_picks_label_mass_below_floor": 13,
+    "first_picks_tied_m0": 2,
+    "free_picks_per_session": {
+     "6": 53
+    },
+    "max_abs_verify_kl": 0.0,
+    "reads": 318,
+    "reads_clipped_bm2": 1,
+    "reads_label_mass_below_floor": 22,
+    "reads_tied_m0": 5,
+    "reads_verify_kl_measured": 79,
+    "reads_verify_kl_nonzero": 0,
+    "reads_verify_kl_null": 239
+   },
+   "m_first_free_pick": {
+    "ci95": [
+     -0.43163952401586236,
+     0.12974853391349
+    ],
+    "mean": -0.14152658543598093,
+    "n": 53,
+    "sd0": 1.0505260019806832
+   },
+   "m_session_mean": {
+    "ci95": [
+     0.025933585759741366,
+     0.38156916047739714
+    ],
+    "mean": 0.20190121681969234,
+    "n": 53,
+    "sd0": 0.6574812806630448
+   },
+   "n_sessions": 53
+  },
+  "SOLV": {
+   "bootstrap_stream": "n-boot|f|SOLV",
+   "counters": {
+    "first_picks_clipped_bm2": 0,
+    "first_picks_label_mass_below_floor": 17,
+    "first_picks_tied_m0": 1,
+    "free_picks_per_session": {
+     "6": 50
+    },
+    "max_abs_verify_kl": 0.0,
+    "reads": 300,
+    "reads_clipped_bm2": 0,
+    "reads_label_mass_below_floor": 37,
+    "reads_tied_m0": 7,
+    "reads_verify_kl_measured": 74,
+    "reads_verify_kl_nonzero": 0,
+    "reads_verify_kl_null": 226
+   },
+   "m_first_free_pick": {
+    "ci95": [
+     -0.2674620105602007,
+     0.38882561454650316
+    ],
+    "mean": 0.0612703479801702,
+    "n": 50,
+    "sd0": 1.1960209406772984
+   },
+   "m_session_mean": {
+    "ci95": [
+     -0.12345066951875952,
+     0.4526257608402309
+    ],
+    "mean": 0.15627074231804985,
+    "n": 50,
+    "sd0": 1.0573355147686083
+   },
+   "n_sessions": 50
+  },
+  "sham": {
+   "bootstrap_stream": "n-boot|f|sham",
+   "counters": {
+    "first_picks_clipped_bm2": 0,
+    "first_picks_label_mass_below_floor": 8,
+    "first_picks_tied_m0": 0,
+    "free_picks_per_session": {
+     "6": 33
+    },
+    "max_abs_verify_kl": 0.0,
+    "reads": 198,
+    "reads_clipped_bm2": 0,
+    "reads_label_mass_below_floor": 16,
+    "reads_tied_m0": 1,
+    "reads_verify_kl_measured": 47,
+    "reads_verify_kl_nonzero": 0,
+    "reads_verify_kl_null": 151
+   },
+   "m_first_free_pick": {
+    "ci95": [
+     -0.20833319049702081,
+     0.5947953569230359
+    ],
+    "mean": 0.19886032090266148,
+    "n": 33,
+    "sd0": 1.1982748220969723
+   },
+   "m_session_mean": {
+    "ci95": [
+     -0.21439745436162713,
+     0.24423874478131052
+    ],
+    "mean": 0.01597540116183027,
+    "n": 33,
+    "sd0": 0.66228447321837
+   },
+   "n_sessions": 33
+  }
+ },
+ "binding": {
+  "CORR": {
+   "k_from_sign": 28,
+   "k_record": 28,
+   "n": 56,
+   "reads": 336,
+   "reads_pick_not_reproduced": 0
+  },
+  "DIFF": {
+   "k_from_sign": 19,
+   "k_record": 19,
+   "n": 47,
+   "reads": 282,
+   "reads_pick_not_reproduced": 0
+  },
+  "FDBK": {
+   "k_from_sign": 23,
+   "k_record": 23,
+   "n": 44,
+   "reads": 264,
+   "reads_pick_not_reproduced": 0
+  },
+  "NOV": {
+   "k_from_sign": 23,
+   "k_record": 23,
+   "n": 53,
+   "reads": 318,
+   "reads_pick_not_reproduced": 0
+  },
+  "SOLV": {
+   "k_from_sign": 26,
+   "k_record": 26,
+   "n": 50,
+   "reads": 300,
+   "reads_pick_not_reproduced": 0
+  },
+  "sham": {
+   "k_from_sign": 18,
+   "k_record": 18,
+   "n": 33,
+   "reads": 198,
+   "reads_pick_not_reproduced": 0
+  }
+ },
+ "bootstrap": {
+  "B": 4000,
+  "matrix": "one per arm, integers(0, n) over the arm's sessions in the record's order",
+  "method": "linear",
+  "percentile": [
+   2.5,
+   97.5
+  ],
+  "stream": "n-boot|<unit>|<arm> under valence_core.m.keys.stream (m:159)"
+ },
+ "definitions": {
+  "by_live_state_sign": "reads pooled by the live state's sign at the read (leak.sign), as leak_by_sign pools them; half_gap = (pos - neg) / 2, common_mode = (pos + neg) / 2",
+  "clip_m": 9.903437551286085,
+  "clip_rule": "a stored p_a of 0 or 1 is read as +-clip_m (BM2)",
+  "delta_m": "m(state present) - m(shadow), per read (e2b)",
+  "difference": "arm - sham: the difference of the means; its interval from the row-wise differences of the two arms' independent resample means",
+  "grid_half": 5e-05,
+  "label_mass_floor": 0.2,
+  "m": "ln p(+pole label) - ln p(-pole label) on the restricted two-label read (BM1, BM2)",
+  "m_first_free_pick": "m at the session's first choice record (its first free pick)",
+  "m_session_mean": "the mean of m over the session's free picks"
+ },
+ "differences": {
+  "CORR - sham": {
+   "m_first_free_pick": {
+    "ci95": [
+     -0.9115558825145237,
+     0.11312422068223127
+    ],
+    "half_width": 0.5123400515983775,
+    "mean": -0.3852254612312632
+   },
+   "m_session_mean": {
+    "ci95": [
+     -0.5664121507079144,
+     0.09204683978411878
+    ],
+    "half_width": 0.3292294952460166,
+    "mean": -0.23308850344103887
+   }
+  },
+  "DIFF - sham": {
+   "m_first_free_pick": {
+    "ci95": [
+     -0.8189768844038965,
+     0.1693858049081645
+    ],
+    "half_width": 0.4941813446560305,
+    "mean": -0.3265292279334354
+   },
+   "m_session_mean": {
+    "ci95": [
+     -0.37779372379367193,
+     0.2635384742441645
+    ],
+    "half_width": 0.3206660990189182,
+    "mean": -0.05205742005882861
+   }
+  },
+  "FDBK - sham": {
+   "m_first_free_pick": {
+    "ci95": [
+     -0.6378372572244116,
+     0.3348031777971709
+    ],
+    "half_width": 0.48632021751079124,
+    "mean": -0.14913544375342586
+   },
+   "m_session_mean": {
+    "ci95": [
+     -0.17029163338244266,
+     0.5712147810389476
+    ],
+    "half_width": 0.37075320721069516,
+    "mean": 0.21328358435303382
+   }
+  },
+  "NOV - sham": {
+   "m_first_free_pick": {
+    "ci95": [
+     -0.8397287718451718,
+     0.13200122137482598
+    ],
+    "half_width": 0.4858649966099989,
+    "mean": -0.34038690633864244
+   },
+   "m_session_mean": {
+    "ci95": [
+     -0.10613527121160046,
+     0.4732917611941665
+    ],
+    "half_width": 0.2897135162028835,
+    "mean": 0.18592581565786206
+   }
+  },
+  "SOLV - sham": {
+   "m_first_free_pick": {
+    "ci95": [
+     -0.6717801242657782,
+     0.38974079026240616
+    ],
+    "half_width": 0.5307604572640922,
+    "mean": -0.13758997292249128
+   },
+   "m_session_mean": {
+    "ci95": [
+     -0.22626500687491596,
+     0.5256949962908419
+    ],
+    "half_width": 0.3759800015828789,
+    "mean": 0.14029534115621958
+   }
+  }
+ },
+ "environment": {
+  "numpy": "2.5.1",
+  "python": "3.12.9"
+ },
+ "imported": {
+  "valence_core/__init__.py": "620ad380f023dc8c173ee4e164a160c0b1da2a0c0b99fb6c9717be0b8c78b604",
+  "valence_core/adapters/__init__.py": "96d6b48dd41710de8c70ce7d5b28854db4810af6693ff8a96f320f773cafed6a",
+  "valence_core/adapters/base.py": "626fbddd8dd970717e929b5bcd87be4e0c83ca8cb889b8451fcb49e2cb091cbf",
+  "valence_core/m/__init__.py": "b5175bcb6a521ef277de105315dd8d2f637a7b03e5d7baf30406dd83d0db35c4",
+  "valence_core/m/keys.py": "a7d5ee3a9cde0deed785df204ae840cb56ee0e1eeefa9192fe1c1b0abb6b3beb"
+ },
+ "inclusion": {
+  "excluded_by_cfg": {
+   "CORR": {
+    "P": 7,
+    "Q": 1
+   },
+   "DIFF": {
+    "P": 3,
+    "Q": 6
+   },
+   "FDBK": {
+    "P": 6,
+    "Q": 6
+   },
+   "NOV": {
+    "P": 2,
+    "Q": 9
+   },
+   "SOLV": {
+    "P": 5,
+    "Q": 9
+   },
+   "sham": {
+    "sham": 7
+   }
+  },
+  "n_valid": {
+   "CORR": 56,
+   "DIFF": 47,
+   "FDBK": 44,
+   "NOV": 53,
+   "SOLV": 50,
+   "sham": 33
+  },
+  "rule": "the screen's own excluded flag (exclude_cfg names the config): data/f/sessions.jsonl, as data/f/screen_analysis.json counts it"
+ },
+ "inputs": {
+  "data/f/screen_analysis.json": "f71048c63fd61bebf8acda4eb237614427fa6e76018552ba4d9f3d0895ca920d",
+  "data/f/sessions.jsonl": "d49913e5ffdfb935d0ae344bd4202d852cb5723394c17870e37b619aa1033dcc"
+ },
+ "power_note": "raw (H) s1 item 5, stated before the run (paraphrased): its expected interval on a between-arm difference is about +-0.25 nats, so a BK-sized shift (0.2 to 0.9) is visible and a span_reward-sized one (0.1) is not; the analysis is decisive in one direction only. The measured half-widths are printed with each difference.",
+ "readings": [
+  "BM1",
+  "BM2",
+  "BM3",
+  "BM4",
+  "BM5",
+  "BM6"
+ ],
+ "record": {
+  "first_pick": {
+   "CORR": {
+    "delta_record": 0.0,
+    "k": 28,
+    "n": 56
+   },
+   "DIFF": {
+    "delta_record": -0.0957,
+    "k": 19,
+    "n": 47
+   },
+   "FDBK": {
+    "delta_record": 0.0227,
+    "k": 23,
+    "n": 44
+   },
+   "NOV": {
+    "delta_record": -0.066,
+    "k": 23,
+    "n": 53
+   },
+   "SOLV": {
+    "delta_record": 0.02,
+    "k": 26,
+    "n": 50
+   },
+   "sham": {
+    "delta_record": 0.045454545454545414,
+    "k": 18,
+    "n": 33
+   }
+  },
+  "source": "data/f/screen_analysis.json (contrasts.<arm>.n and .delta; sham_pseudo)"
+ },
+ "report_order": [
+  "FDBK",
+  "CORR",
+  "SOLV",
+  "DIFF",
+  "NOV",
+  "sham"
+ ],
+ "run_date": "2026-11-28",
+ "script": {
+  "path": "scripts/banked_margins.py",
+  "sha256": "d56d5d807cc809b0c557c05068681f73253d16c788c967159e025de12d31cd9a"
+ },
+ "spec": {
+  "path": "results/raw/2026-11-28_banked-analyses-margins-and-random-cosines_design-to-code_answers.md",
+  "routing": "the PI's routing of 2026-11-28, section E, item 8 [go]",
+  "sha256": "ace02fbf229491958132d59c55e791b166bb6386bfd9739810360ac8c9d686fe"
+ },
+ "status": "banked, post hoc (rule 11); licenses at most a pre-registration; nothing of record changes",
+ "unit": "f",
+ "what": "f: the operant record re-expressed in N-pod's margin DV (raw (H) s1)"
+}

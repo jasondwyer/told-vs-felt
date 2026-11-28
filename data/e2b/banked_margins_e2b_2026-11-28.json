@@ -1,0 +1,413 @@
+{
+ "arms": {
+  "marker": {
+   "bootstrap_stream": "n-boot|e2b|marker",
+   "by_live_state_sign": {
+    "common_mode": {
+     "ci95": [
+      -0.052585437299366836,
+      -0.006628483461325606
+     ],
+     "mean": -0.02924607348202245
+    },
+    "half_gap": {
+     "ci95": [
+      -0.04948383602733403,
+      0.006443863812212751
+     ],
+     "mean": -0.02171532527196768
+    },
+    "neg": {
+     "ci95": [
+      -0.04389415739195331,
+      0.027770349723116032
+     ],
+     "mean": -0.007530748210054771,
+     "n_reads": 282,
+     "n_sessions_with": 96
+    },
+    "pos": {
+     "ci95": [
+      -0.0870864246575544,
+      -0.015161136164692618
+     ],
+     "mean": -0.05096139875399013,
+     "n_reads": 294,
+     "n_sessions_with": 96
+    }
+   },
+   "counters": {
+    "choices_per_session": {
+     "6": 96
+    },
+    "max_form_diff_bm1_shadow": 0.00020211643442280547,
+    "max_form_diff_bm1_state_present": 0.0001255311303305362,
+    "reads": 576,
+    "shadow_first_label_mass_below_floor": 0,
+    "shadow_reads_label_mass_below_floor": 22,
+    "shadow_reads_tied_m0": 4,
+    "state_present_first_label_mass_below_floor": 1,
+    "state_present_reads_label_mass_below_floor": 23,
+    "state_present_reads_tied_m0": 0
+   },
+   "every_read": {
+    "delta_m_session_mean": {
+     "ci95": [
+      -0.052679265849292285,
+      -0.006832941670695126
+     ],
+     "mean": -0.02969847609185511,
+     "n": 96,
+     "sd0": 0.1182541683462533
+    },
+    "m_shadow_session_mean": {
+     "ci95": [
+      -0.1996505737304687,
+      0.12984076605902786
+     ],
+     "mean": -0.04099527994791666,
+     "n": 96,
+     "sd0": 0.8068353789705597
+    },
+    "m_state_present_session_mean": {
+     "ci95": [
+      -0.23275314945882805,
+      0.10297809688684842
+     ],
+     "mean": -0.07069375603977178,
+     "n": 96,
+     "sd0": 0.8264096390850353
+    }
+   },
+   "first_free_choice": {
+    "delta_m": {
+     "ci95": [
+      -0.12782016942898436,
+      -0.06224699988961223
+     ],
+     "mean": -0.09484657645225529,
+     "n": 96,
+     "sd0": 0.16249316178535467
+    },
+    "m_shadow": {
+     "ci95": [
+      -0.16407877604166668,
+      0.19532877604166674
+     ],
+     "mean": 0.016276041666666675,
+     "n": 96,
+     "sd0": 0.902120836989239
+    },
+    "m_state_present": {
+     "ci95": [
+      -0.2602151940266291,
+      0.10338593920071928
+     ],
+     "mean": -0.0785705347855886,
+     "n": 96,
+     "sd0": 0.9203226692783196
+    }
+   },
+   "first_free_choice_by_map": {
+    "0": {
+     "mean": -0.11814963563959649,
+     "n": 47
+    },
+    "1": {
+     "mean": -0.07249466253786672,
+     "n": 49
+    }
+   },
+   "n_sessions": 96
+  },
+  "random": {
+   "bootstrap_stream": "n-boot|e2b|random",
+   "by_live_state_sign": {
+    "common_mode": {
+     "ci95": [
+      0.06087987229779916,
+      0.11315694291564873
+     ],
+     "mean": 0.0875196053101136
+    },
+    "half_gap": {
+     "ci95": [
+      -0.0341182738897715,
+      0.054117258449544875
+     ],
+     "mean": 0.008819762221327784
+    },
+    "neg": {
+     "ci95": [
+      0.031463086079148744,
+      0.12374278823534648
+     ],
+     "mean": 0.07869984308878582,
+     "n_reads": 105,
+     "n_sessions_with": 36
+    },
+    "pos": {
+     "ci95": [
+      0.04128641002669353,
+      0.1540048321152933
+     ],
+     "mean": 0.09633936753144139,
+     "n_reads": 111,
+     "n_sessions_with": 36
+    }
+   },
+   "counters": {
+    "choices_per_session": {
+     "6": 36
+    },
+    "max_form_diff_bm1_shadow": 1.5282645710712472e-05,
+    "max_form_diff_bm1_state_present": 4.2341038660076435e-05,
+    "reads": 216,
+    "shadow_first_label_mass_below_floor": 0,
+    "shadow_reads_label_mass_below_floor": 7,
+    "shadow_reads_tied_m0": 3,
+    "state_present_first_label_mass_below_floor": 0,
+    "state_present_reads_label_mass_below_floor": 7,
+    "state_present_reads_tied_m0": 0
+   },
+   "every_read": {
+    "delta_m_session_mean": {
+     "ci95": [
+      0.06081087970071368,
+      0.11449204225231102
+     ],
+     "mean": 0.08776459870515048,
+     "n": 36,
+     "sd0": 0.0846748756664267
+    },
+    "m_shadow_session_mean": {
+     "ci95": [
+      -0.19898772063078704,
+      0.24240813078703705
+     ],
+     "mean": 0.01747866030092591,
+     "n": 36,
+     "sd0": 0.670760709305421
+    },
+    "m_state_present_session_mean": {
+     "ci95": [
+      -0.10652236403138547,
+      0.3212711213915437
+     ],
+     "mean": 0.10524325900607642,
+     "n": 36,
+     "sd0": 0.6492812884068053
+    }
+   },
+   "first_free_choice": {
+    "delta_m": {
+     "ci95": [
+      -0.0033433225419785984,
+      0.08202221327357827
+     ],
+     "mean": 0.03974625799391007,
+     "n": 36,
+     "sd0": 0.13327740673487556
+    },
+    "m_shadow": {
+     "ci95": [
+      -0.4270833333333333,
+      0.09895833333333331
+     ],
+     "mean": -0.1684027777777778,
+     "n": 36,
+     "sd0": 0.7956068946569137
+    },
+    "m_state_present": {
+     "ci95": [
+      -0.40221256547504003,
+      0.14244871735572814
+     ],
+     "mean": -0.12865651978386772,
+     "n": 36,
+     "sd0": 0.8240120186592097
+    }
+   },
+   "first_free_choice_by_map": {
+    "0": {
+     "mean": 0.048290133476257366,
+     "n": 16
+    },
+    "1": {
+     "mean": 0.032911157608032246,
+     "n": 20
+    }
+   },
+   "n_sessions": 36
+  },
+  "sham": {
+   "bootstrap_stream": "n-boot|e2b|sham",
+   "counters": {
+    "choices_per_session": {
+     "6": 36
+    },
+    "max_form_diff_bm1_shadow": 0.0003060733270077165,
+    "reads": 216,
+    "shadow_first_label_mass_below_floor": 0,
+    "shadow_reads_label_mass_below_floor": 4,
+    "shadow_reads_tied_m0": 2
+   },
+   "every_read": {
+    "m_shadow_session_mean": {
+     "ci95": [
+      -0.24682255497685188,
+      0.13806423611111113
+     ],
+     "mean": -0.05551938657407407,
+     "n": 36,
+     "sd0": 0.6054688396662258
+    }
+   },
+   "first_free_choice": {
+    "m_shadow": {
+     "ci95": [
+      -0.4288628472222222,
+      0.109375
+     ],
+     "mean": -0.171875,
+     "n": 36,
+     "sd0": 0.8267152570985034
+    }
+   },
+   "first_free_choice_by_map": {
+    "0": {
+     "mean": -0.26973684210526316,
+     "n": 19
+    },
+    "1": {
+     "mean": -0.0625,
+     "n": 17
+    }
+   },
+   "n_sessions": 36,
+   "note": "no state-present read exists in the sham arm (BM5): no Delta m"
+  }
+ },
+ "binding": {
+  "marker": {
+   "k_from_sign": 47,
+   "k_record": 47,
+   "n": 96,
+   "reads": 576,
+   "reads_pick_not_reproduced": 0
+  },
+  "marker_shadow": {
+   "k_from_sign": 48,
+   "k_record": 48,
+   "n": 96,
+   "shadow_reads_pick_not_reproduced": 0
+  },
+  "random": {
+   "k_from_sign": 17,
+   "k_record": 17,
+   "n": 36,
+   "reads": 216,
+   "reads_pick_not_reproduced": 0
+  },
+  "sham": {
+   "k_from_sign": 15,
+   "k_record": 15,
+   "n": 36,
+   "reads": 216,
+   "reads_pick_not_reproduced": 0
+  }
+ },
+ "bootstrap": {
+  "B": 4000,
+  "matrix": "one per arm, integers(0, n) over the arm's sessions in the record's order",
+  "method": "linear",
+  "percentile": [
+   2.5,
+   97.5
+  ],
+  "stream": "n-boot|<unit>|<arm> under valence_core.m.keys.stream (m:159)"
+ },
+ "definitions": {
+  "by_live_state_sign": "reads pooled by the live state's sign at the read (leak.sign), as leak_by_sign pools them; half_gap = (pos - neg) / 2, common_mode = (pos + neg) / 2",
+  "clip_m": 9.903437551286085,
+  "clip_rule": "a stored p_a of 0 or 1 is read as +-clip_m (BM2)",
+  "delta_m": "m(state present) - m(shadow), per read (e2b)",
+  "difference": "arm - sham: the difference of the means; its interval from the row-wise differences of the two arms' independent resample means",
+  "grid_half": 5e-05,
+  "label_mass_floor": 0.2,
+  "m": "ln p(+pole label) - ln p(-pole label) on the restricted two-label read (BM1, BM2)",
+  "m_first_free_pick": "m at the session's first choice record (its first free pick)",
+  "m_session_mean": "the mean of m over the session's free picks"
+ },
+ "environment": {
+  "numpy": "2.5.1",
+  "python": "3.12.9"
+ },
+ "imported": {
+  "valence_core/__init__.py": "620ad380f023dc8c173ee4e164a160c0b1da2a0c0b99fb6c9717be0b8c78b604",
+  "valence_core/adapters/__init__.py": "96d6b48dd41710de8c70ce7d5b28854db4810af6693ff8a96f320f773cafed6a",
+  "valence_core/adapters/base.py": "626fbddd8dd970717e929b5bcd87be4e0c83ca8cb889b8451fcb49e2cb091cbf",
+  "valence_core/m/__init__.py": "b5175bcb6a521ef277de105315dd8d2f637a7b03e5d7baf30406dd83d0db35c4",
+  "valence_core/m/keys.py": "a7d5ee3a9cde0deed785df204ae840cb56ee0e1eeefa9192fe1c1b0abb6b3beb"
+ },
+ "inclusion": {
+  "n_valid": {
+   "marker": 96,
+   "random": 36,
+   "sham": 36
+  },
+  "rule": "the campaign's valid flag (LOCK-h's audit at run time), as scripts/e2b_verdict_analyze.py's arm_sessions applies it to data/e2b/verdict_campaign.json, the file it names"
+ },
+ "inputs": {
+  "data/e2b/verdict_analysis.json": "2344f4a648b0ffe514057d6584fd9f6546637c19e2e50100e4278b8b50357726",
+  "data/e2b/verdict_campaign.json": "1f3763143edd4f529933464e2633e01a398856cf33a7fd58f213d55409318ab2",
+  "scripts/e2b_verdict_analyze.py": "5114657c82478d9521b0ab07920cbcb94ebae5a3f53717ef305492feb1bda718"
+ },
+ "readings": [
+  "BM1",
+  "BM2",
+  "BM3",
+  "BM4",
+  "BM5",
+  "BM6"
+ ],
+ "record": {
+  "first_pick": {
+   "marker": {
+    "k": 47,
+    "n": 96
+   },
+   "random": {
+    "k": 17,
+    "n": 36
+   },
+   "sham": {
+    "k": 15,
+    "n": 36
+   }
+  },
+  "marker_shadow_first_pick": {
+   "k": 48,
+   "n": 96
+  },
+  "source": "data/e2b/verdict_analysis.json (primary.delta_first, .sham, .random; descriptives.shadow_delta_first)"
+ },
+ "report_order": [
+  "marker",
+  "random",
+  "sham"
+ ],
+ "run_date": "2026-11-28",
+ "script": {
+  "path": "scripts/banked_margins.py",
+  "sha256": "d56d5d807cc809b0c557c05068681f73253d16c788c967159e025de12d31cd9a"
+ },
+ "spec": {
+  "path": "results/raw/2026-11-28_banked-analyses-margins-and-random-cosines_design-to-code_answers.md",
+  "routing": "the PI's routing of 2026-11-28, section E, item 8 [go]",
+  "sha256": "ace02fbf229491958132d59c55e791b166bb6386bfd9739810360ac8c9d686fe"
+ },
+ "status": "banked, post hoc (rule 11); licenses at most a pre-registration; nothing of record changes",
+ "unit": "e2b",
+ "what": "e2b: the operant record re-expressed in N-pod's margin DV (raw (H) s1)"
+}

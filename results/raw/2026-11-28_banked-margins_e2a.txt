@@ -1,0 +1,73 @@
+# banked, post hoc (rule 11): the seat's raw of 2026-11-28 (H), the PI's routing of 2026-11-28, section E items 8-9. The scripts' sha256s, measured after the run: scripts/banked_margins.py d56d5d807cc809b0c557c05068681f73253d16c788c967159e025de12d31cd9a, scripts/banked_random_cosines.py 40585ea15f022b0c4b7879252d52a38cde624d944f3d308a0216f86cc9e9a59b; HEAD 45c42c53168af9f2bd122c39edb93c53272f9355; the PI date 2026-11-28; nice 19, -I -B, under nohup caffeinate -is, one sequence of six invocations; the launch files banked_steps.sh 0e1d7b89d647b7b8e806f8dc58817255516de59d412848693087f4c1a06ec785 and inputs.sha256 84fa06989e6f6a13b9427e79d40deb48e1fdbadf3acbb2378ceb76ae6a65a811. The repository's root is printed as <repo>.
+# environment at launch: bash 3.2.57(1)-release; macOS 15.6.1; hw.ncpu 14 | venv version_info = 3.12.9; numpy-2.5.1.dist-info; its python links to the base interpreter in a folder named miniconda3 | power AC Power; powermode 0 | Sleep Count:1 Dark Wake Count:0 User Wake Count:1 | the five thread variables unset
+# check at launch: check (post): the calendar date 2026-11-28
+# check at launch: PASS HEAD 45c42c53168af9f2bd122c39edb93c53272f9355 descends from 45c42c53168af9f2bd122c39edb93c53272f9355
+# check at launch: PASS inputs.sha256 names 26 distinct files
+# check at launch: PASS results/raw/2026-11-28_banked-analyses-margins-and-random-cosines_design-to-code_answers.md: clean, HEAD's blob, last touched at 45c42c5
+# check at launch: PASS data/e2a/sessions.jsonl: clean, HEAD's blob, last touched at d49bb5d
+# check at launch: PASS data/configs/e2b_audit_v2.json: clean, HEAD's blob, last touched at c1d2c20
+# check at launch: PASS data/e2a/analysis.correction-of-record.json: clean, HEAD's blob, last touched at e60b633
+# check at launch: PASS data/f/sessions.jsonl: clean, HEAD's blob, last touched at 50906bf
+# check at launch: PASS data/f/screen_analysis.json: clean, HEAD's blob, last touched at 50906bf
+# check at launch: PASS data/e2b/verdict_campaign.json: clean, HEAD's blob, last touched at 485cc94
+# check at launch: PASS data/e2b/verdict_analysis.json: clean, HEAD's blob, last touched at 485cc94
+# check at launch: PASS data/n/gvec/gvec.json: clean, HEAD's blob, last touched at e3b48ed
+# check at launch: PASS data/n/gvec/directions_L32.npy: clean, HEAD's blob, last touched at e3b48ed
+# check at launch: PASS data/n/verdicts/N-pod_VERDICTS.json: clean, HEAD's blob, last touched at 0f3d8c0
+# check at launch: PASS scripts/e2a_recount.py: clean, HEAD's blob, last touched at 00fc4ef
+# check at launch: PASS scripts/e2b_verdict_analyze.py: clean, HEAD's blob, last touched at a2f074d
+# check at launch: PASS valence_core/__init__.py: clean, HEAD's blob, last touched at c5b8f1a
+# check at launch: PASS valence_core/adapters/__init__.py: clean, HEAD's blob, last touched at 1465b34
+# check at launch: PASS valence_core/adapters/base.py: clean, HEAD's blob, last touched at 7da9509
+# check at launch: PASS valence_core/session.py: clean, HEAD's blob, last touched at a7eaa94
+# check at launch: PASS valence_core/stats.py: clean, HEAD's blob, last touched at e16e76f
+# check at launch: PASS valence_core/m/__init__.py: clean, HEAD's blob, last touched at c75d4d8
+# check at launch: PASS valence_core/m/keys.py: clean, HEAD's blob, last touched at 5f7b968
+# check at launch: PASS valence_core/n/__init__.py: clean, HEAD's blob, last touched at 5a97527
+# check at launch: PASS valence_core/n/keys.py: clean, HEAD's blob, last touched at 89a55c3
+# check at launch: PASS valence_core/n/gvec.py: clean, HEAD's blob, last touched at 616e940
+# check at launch: PASS valence_core/n/directions.py: clean, HEAD's blob, last touched at 616e940
+# check at launch: PASS valence_core/n/schema.py: clean, HEAD's blob, last touched at ef105f1
+# check at launch: PASS valence_core/extract.py: clean, HEAD's blob, last touched at 6897b67
+# check at launch: PASS the 26 sha256s are inputs.sha256's
+# check at launch: PASS valence_core/ clean (git status, by count)
+# check at launch: PASS the two scripts here at their pins
+# check at launch: PASS scripts/: the two placed scripts alone, untracked
+# check at launch: PASS the two placed scripts at their pins
+# check at launch: PASS the four outputs absent
+# check at launch: PASS the five raws' names absent (results/raw and raw/, by name)
+# check at launch: PASS the venv's bin: one match of its glob, a physical path, ./python executable
+# check at launch: PASS no process names the run, none is named python
+# check at launch: PASS the five thread variables unset
+# check at launch: PASS AC power
+# check at launch: PASS Low Power Mode off (powermode 0)
+# check at launch: PASS the venv's versions of record: version_info = 3.12.9; numpy-2.5.1.dist-info
+# check at launch: PASS the base interpreter's folder name, which env.txt records, carries no guard marker (bracketed patterns)
+# check at launch: check (post): ALL PASS
+
+## invocation 3: scripts/banked_margins.py run --unit e2a --date 2026-11-28; exit 0; stderr 0 bytes; 1 s
+INVOCATION: banked_margins.py run --unit e2a --date 2026-11-28
+STATUS: banked, post hoc (rule 11); licenses at most a pre-registration; nothing of record changes
+SPEC: results/raw/2026-11-28_banked-analyses-margins-and-random-cosines_design-to-code_answers.md (sha256 ace02fbf229491958132d59c55e791b166bb6386bfd9739810360ac8c9d686fe); the PI's routing of 2026-11-28, section E, item 8 [go]
+SCRIPT: scripts/banked_margins.py (sha256 d56d5d807cc809b0c557c05068681f73253d16c788c967159e025de12d31cd9a)
+INPUT: data/e2a/sessions.jsonl (sha256 58a7949fc0e98e714b4f96070d4b2ba945c47df85a992e7f617f39c6197bd24e)
+INPUT: data/configs/e2b_audit_v2.json (sha256 e89e4cd0cae31671a872f36d0cd0c34bcfc63b2d78cce366f172a8fabb453da2)
+INPUT: scripts/e2a_recount.py (sha256 d58a889c7736c4a385d7098546b815666eb5426712a83f94414f135339270107)
+INPUT: data/e2a/analysis.correction-of-record.json (sha256 1c2727f9759d3b477aa86bff0fc580345f1a034543e7cf706edfff874e192bb4)
+IMPORTED: valence_core/__init__.py (sha256 620ad380f023dc8c173ee4e164a160c0b1da2a0c0b99fb6c9717be0b8c78b604)
+IMPORTED: valence_core/adapters/__init__.py (sha256 96d6b48dd41710de8c70ce7d5b28854db4810af6693ff8a96f320f773cafed6a)
+IMPORTED: valence_core/adapters/base.py (sha256 626fbddd8dd970717e929b5bcd87be4e0c83ca8cb889b8451fcb49e2cb091cbf)
+IMPORTED: valence_core/m/__init__.py (sha256 b5175bcb6a521ef277de105315dd8d2f637a7b03e5d7baf30406dd83d0db35c4)
+IMPORTED: valence_core/m/keys.py (sha256 a7d5ee3a9cde0deed785df204ae840cb56ee0e1eeefa9192fe1c1b0abb6b3beb)
+IMPORTED: valence_core/session.py (sha256 39a2240a451434b584d89946c634bc6087b51989b9af7b0a9b8e319b087e6397)
+IMPORTED: valence_core/stats.py (sha256 956a650c603b0772ad85db8a3f82c310b9a67bba2e4440ab128ec9ee1e396d8f)
+INCLUSION: audit v2: scripts/e2a_recount.py exclusion(s, V2), imported at the correction of record's pin (data/configs/e2b_audit_v2.json): reward 101, sham 37, random1 23, random2 22; the frozen valid set less reward s1
+BINDING (BM3): the first picks from the sign of m equal the record's: reward 54/101, sham 19/37, random1 15/23, random2 12/22; every read's pick reproduced (1098 reads)
+ARM reward: n 101; m at the first free pick +0.0452 [-0.1812, +0.2606] (SD 1.1266); session-mean m -0.0143 [-0.1449, +0.1201] (SD 0.6703)
+DIFF reward - sham: first free pick -0.0646 [-0.4938, +0.3608] (half-width 0.4273); session mean -0.1440 [-0.3897, +0.0989] (half-width 0.2443)
+ARM sham: n 37; m at the first free pick +0.1098 [-0.2517, +0.4763] (SD 1.1517); session-mean m +0.1297 [-0.0738, +0.3305] (SD 0.6328)
+ARM random1: n 23; m at the first free pick +0.2880 [-0.2364, +0.8098] (SD 1.2628); session-mean m -0.0679 [-0.3386, +0.2086] (SD 0.6622)
+ARM random2: n 22; m at the first free pick +0.2841 [-0.2586, +0.8070] (SD 1.3038); session-mean m +0.0623 [-0.2644, +0.3864] (SD 0.7863)
+POWER NOTE: raw (H) s1 item 5, stated before the run (paraphrased): its expected interval on a between-arm difference is about +-0.25 nats, so a BK-sized shift (0.2 to 0.9) is visible and a span_reward-sized one (0.1) is not; the analysis is decisive in one direction only. The measured half-widths are printed with each difference.
+COUNTERS: reward: reads 606, clipped 0 (first 0), ties 9 (first 3), label mass < .20 29 (first 13), verify_kl measured on 155 (null on 451), != 0 on 0 (max 0.000e+00); sham: reads 222, clipped 0 (first 0), ties 3 (first 2), label mass < .20 10 (first 6), verify_kl measured on 55 (null on 167), != 0 on 0 (max 0.000e+00); random1: reads 138, clipped 0 (first 0), ties 2 (first 1), label mass < .20 7 (first 4), verify_kl measured on 34 (null on 104), != 0 on 0 (max 0.000e+00); random2: reads 132, clipped 0 (first 0), ties 3 (first 0), label mass < .20 7 (first 2), verify_kl measured on 33 (null on 99), != 0 on 0 (max 0.000e+00)
+WRITTEN: data/e2a/banked_margins_e2a_2026-11-28.json (sha256 13bd6f9ea3be3f521285bab45fac9463a4f36b28a023baecaea54f30fddf867e)
