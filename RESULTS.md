@@ -21,6 +21,130 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-11-28 — **The coordinating session's notes on the PI's routing of three seat raws (PI date 2026-11-28; "Route
+  as given"), each placed untracked over the bridge and committed here unchanged by path: raw (F), the seat's read of
+  `PROPOSAL-n N-pod — VERDICTS` at `0f3d8c0` (the tuple stands as computed; nothing moves); raw (G), its classing of
+  the coordinating session's held notes at `b2052cd` and of the observations passed at `b23f91d` (inert, no strike;
+  three dated notes); and raw (H), two banked analyses after N-pod (post hoc, rule 11), routed to the n-analyzer
+  session.**
+  - **The three raws,** each re-hashed equal to the PI's block by tool (sha256 and bytes) and read whole:
+    - (F)
+      [`2026-11-28_n-verdicts-read_design-to-code_answers.md`](results/raw/2026-11-28_n-verdicts-read_design-to-code_answers.md)
+      (sha256 `2a36d629…c56d`, 27,704 bytes, 141 lines);
+    - (G)
+      [`2026-11-28_held-notes-and-observations-classing_design-to-code_answers.md`](results/raw/2026-11-28_held-notes-and-observations-classing_design-to-code_answers.md)
+      (`3c12bf90…fa21`, 17,496 bytes, 58 lines);
+    - (H)
+      [`2026-11-28_banked-analyses-margins-and-random-cosines_design-to-code_answers.md`](results/raw/2026-11-28_banked-analyses-margins-and-random-cosines_design-to-code_answers.md)
+      (`ace02fbf…86fe`, 12,569 bytes, 44 lines). It is committed here with (F) and (G), as every routed seat raw has
+      been, so that the analyses' entries cite it at a commit; item 10's raws are the analyses' own stdout raws.
+  - **The routing,** committed verbatim as
+    [`2026-11-28_three-raws_pi-routing.md`](results/raw/2026-11-28_three-raws_pi-routing.md) (sha256
+    `7c8398fa…ec41`, 51 lines): the block, 35 lines, and the PI's words, extracted by `jq` from the coordinating
+    session's transcript. Its seventeen items in six sections (N 1–7, E 8–10, C 11–16, A, B and D 17) merge the
+    three raws' own blocks, with these differences:
+    - raw (F) §7's items 1–6 are N 1–6. Item 1 names what was recounted (the entry, the outputs, the secondaries
+      and the TAU/4 row, from the 138 cells) and adds G-CAL-n's 240 turns, as the raw's §0 and §3 have them; item 2
+      drops "the list of record's next version names it", which item 15 carries, and adds "as L2 item 1's kind"; item
+      3 names "n-analyzer's four declared departures", where the raw's item 3 names its departures as §4 item 4
+      classes them; item 5 adds that the secondary-DVs entry gets no line, as the raw's §6 has it;
+    - raw (H) §4's items 1–3 are E 8–10: items 8 and 9 carry the specification's details from the raw's §1 and
+      §2, except that item 8 names e2b's input as "e2b's sessions file of record (as e2b_verdict_analyze.py names
+      it)", where the raw has "e2b's files of record", names three e2b session files and names no script; item 10 adds
+      "raws"; its item 4, the volume, is N 7, which names the OLMo-2-32B Instruct checkpoint;
+    - raw (G) §5's items 1–6 are C 11–16 and its item 7 is D 17. Item 11 calls the verify's form note its
+      no-print rule; item 12 adds the anchor "(ans18 §6.1)" and words observation 3 as the coordinating session's own
+      act; item 13 gives the three dated notes in substance; item 15 names the list of record's next version v3 and
+      its forms by reference to (G) §5 item 5;
+    - the block's head (the three raws with their sha256s and bytes, and HEAD and origin's main) and sections A and B,
+      "nothing", are in none of the three raws' blocks;
+    - and wording besides, none of it changing a ruling (the values-check's observation 2 lists it).
+  - **Relays, verbatim,** each block equal by `cmp` to the routing's lines, and each sent text, extracted by `jq` from
+    the transcript, equal by `cmp` to its file:
+    - to the n-analyzer session, the block's head, sections N and E, and section D: its close line on the VERDICTS
+      entry first (item 5), then the banked analyses (items 8–10);
+    - to n-build, sections N and C, for its information: item 14 accepts its stricter form for a marker-named note;
+    - to f3-build, sections C and A: item 14 classes its two declarations inert, and item 13 records the seat's note
+      on raw (E) §0; nothing for Q-F3;
+    - to the dpo VERDICTS session, sections C and B: item 13's two notes on raw (C) §0 answer its observations;
+    - to the pod session, item 7 alone: the folders' word blank, so nothing to start, clean up, terminate or update;
+      the checkpoint and the volume kept for PROPOSAL-s; the pod EXITED.
+  - **Items 8–10, the banked analyses,** go to the n-analyzer session. The routing names no session and raw (H)
+    names "the session that runs the analyses"; the n-analyzer session holds N-pod's analyzer, whose DV and stream
+    function Analysis 1 takes and whose outputs Analysis 2 reads. Its launch files come to the coordinating session
+    first, to be read and checked by tool before a window is granted; no Python runs on the laptop outside one,
+    self-tests included. The scripts, outputs, raws and entries go in a commit window of their own. After this
+    commit's values-check, two notes went to it, neither a ruling: the relay's "each with its self-test" was the
+    coordinating session's own term, raw (H) asking a self-test of Analysis 1 alone (§1 item 3); and item 8 names one
+    e2b file where raw (H) names three, so its launch files state which `e2b_verdict_analyze.py` names.
+  - **Three close lines, each after its entry's last line:**
+    - **The n-analyzer session's, on the entry `PROPOSAL-n N-pod — VERDICTS`** (item 5; after R:549 at `b2052cd`):
+      sent as a file by path, sha256 `87793113…b8c1`, 44 lines, and copied cmp-equal. In n-build's form at
+      `b23f91d`, it cites raw (F) by path and full sha256 and names the routing's items 1–6 and 17 with their
+      brackets; it quotes §0's first bullet whole, and carries §1–§3, §4's dispositions, §5's seven
+      disclosures, §6's next steps and clocks, and item 7's blank word. Its blind values-check, one pass over its v1
+      (27 items, all CONFIRMED, and 12 observations: ten applied in v2, O10's only in its clocks, and two standing),
+      is committed here as
+      [`2026-11-28_n-verdicts-close-line_valuescheck.md`](results/raw/2026-11-28_n-verdicts-close-line_valuescheck.md)
+      (sha256 `87419dae…05d7`, 212 lines). The secondary-DVs entry gets no line.
+    - **The coordinating session's, on `b2052cd`'s entry** (items 11 and 12; after R:215): raw (G) §1's classes with
+      each form note in its words, and §2's answers to the three observations, the third the removal below.
+    - **The coordinating session's, on `b23f91d`'s entry** (items 13 and 14; after R:841): the seat's three dated
+      notes on raws (C) and (E), verbatim as block quotes, and §3's classes of the form and the declarations passed
+      there and of the checkers' departures.
+    - Each line is placed as written or sent. Nothing else on any entry moves.
+  - **Item 12, observation 3: the two scratch copies removed.** They were `s2026-11-25/f3-record-window/raw.txt`, the
+    Q-F3 campaign's raw, and `s2026-11-25/f3-record-window/vc_raw.md`, its values-check raw, in the coordinating
+    session's scratch, taken in `b449ed6`'s window:
+    - each was matched first by blob id to one committed file under `results/raw` at `b2052cd` (`git hash-object`
+      against `git ls-tree -r --object-only`, and the two names by `git ls-tree --format`), printing ids, counts and
+      the two committed names and no line of either;
+    - then both were removed by one `rm --` with the two absolute paths typed in full, no variable and no glob, and
+      their absence checked by `[ -e ]`, with the folder's names listed after;
+    - the committed files are the record, and no line of either copy was printed in this sitting.
+  - **The form notes taken** (raw (G) §1 items 1–8 and §3 item 5; raw (F) §4 items 2 and 4): the coordinating
+    session's own commands and briefs carry them from here, among them the verify's no-print rule for a pre-VERDICTS
+    raw, a window closing at its end notice, and the bracketed forms in patterns. The list of record v3 and
+    WORKFLOW.md v1.1, which will carry raw (G) §5 item 5's forms among them, are the seat's (item 15; no date).
+  - **Observations passed to the seat, not applied:**
+    - the n-analyzer session's (names only, tested on this git): a bracketed exclusion such as `':!data/m[f]3/**'`
+      excludes as the plain form does beside the `-- .` include, which item 3's form always has; beside a narrow
+      include it is erratic (`git ls-files -- data/n/gvec ':!data/[n]/gvec/**'` left 6 of 6 names, where the plain
+      form left 0). It bears on the list of record v3's forms (item 15);
+    - the dpo VERDICTS session's, on raw (G) §3 item 2's note (b), quoted verbatim in the close line on `b23f91d`'s
+      entry: the note's own list gives five carried or extended (items 1, 2, 3, 5 and 6) and one new (item 4), six in
+      all, where its last clause reads "six carried or extended, one new". §5 does not change either way.
+  - **Item 7 (CP18):** the PI's word on the folders is blank again, so nothing is cleaned up; the OLMo-2-32B Instruct
+    checkpoint and the volume are kept, now for PROPOSAL-s.
+  - **Item 6 and sections A and B:** the preprint's sentences wait for the PI's call, and nothing else runs on n;
+    nothing for Q-F3, whose VERDICTS waits for POSTING v1, the PI's; nothing for p.
+  - **Item 17, the push:** "[yours]". `b2052cd` and this commit wait for the verify, the screen and the PI's word.
+  - **Held for the next notes entry:** the coordinating session's part since `b2052cd`'s sweep and its departures over
+    that span, this sitting's commands among them.
+  - **Values-check:** one blind pass by a subagent over the entry's draft, the three close lines, the n-analyzer
+    session's values-check raw (its identity and screens), the routing raw, the message's draft and their placement in
+    a draft of RESULTS.md. It ran read-only, with no interpreter but `shasum` and `jq`. Its report is committed whole,
+    with every disposition, as
+    [`2026-11-28_three-raws-notes_valuescheck.md`](results/raw/2026-11-28_three-raws-notes_valuescheck.md): 38 items
+    (30 CONFIRMED, 7 IMPRECISE, 0 FAIL, 1 NOT CHECKABLE) and 11 observations.
+    - The seven IMPRECISE items are applied: the block's head and sections A and B in none of the three raws' blocks,
+      in the routing raw's head and here (item 7, with observation 3); the differences of items 3, 8, 12, 13 and 15
+      (items 10, 11 and 12); the n-analyzer session's values-check's dispositions (item 18); what the list of record
+      v3 will carry (item 22); and the heading of the close line on `b2052cd`'s entry (item 26).
+    - The NOT CHECKABLE item (38) is the commit's own and what follows it, met by the gate and the verify or owed
+      after the commit.
+    - Observations 2, 4 and 5 are applied (the wording differences, by one line above; "the checkers' departures";
+      "stream function"), 3 with item 7, and 6 by the note to the n-analyzer session above. Observation 1, a hash's
+      tail typed by eye in a chat message to the n-analyzer session, which that session also caught, and observation
+      7, a `cat -A` that BSD `cat` refused, go to the coordinating session's next notes entry; 8–11 are noted.
+    - The checker's own departures are in its report, for the seat to class.
+    - After the check, one addition it did not see: the dpo VERDICTS session's observation on raw (G)'s note (b),
+      which came in while it ran, in the close line on `b23f91d`'s entry and among the observations above.
+  - **Committed by path:** the three seat raws, the routing raw, the two values-check raws (the coordinating
+    session's, and the n-analyzer session's on its close line), this entry and the three close lines. The commit-time
+    count of the home-folder prefix over the staged diff is 0. The coordinating session ran nothing on a model. Not
+    pushed.
+
 - 2026-11-28 — **The coordinating session's notes on its own part since `5ceb8dd`'s last sweep, held at `e114b3a`
   and `b23f91d` (item 18 of the PI's routing of 2026-11-27; the PI's "Yes, write it"): pushes #27 to #30, the windows
   it granted, the relays, the Q-F3 campaign's end, G-READ-n's and VERDICTS' runs, and its departures over the span,
@@ -213,6 +337,44 @@ applied to CLAUDE.md.
     - the checker's own departures are in its report, for the seat to class.
   - **Committed by path:** this entry and the values-check raw. The commit-time count of the home-folder prefix over
     the staged diff is 0. The coordinating session ran nothing on a model. Not pushed.
+  - **Close (PI date 2026-11-28, the thread's second sitting), the coordinating session's, items 11 and 12: this
+    entry's departures inert, no strike, with the seat's form notes; its three observations answered.** The seat's
+    raw,
+    [`2026-11-28_held-notes-and-observations-classing_design-to-code_answers.md`](results/raw/2026-11-28_held-notes-and-observations-classing_design-to-code_answers.md)
+    (sha256 `3c12bf90510e7c3caddb092a70f4bc139934f91c7f40170473bf9eb5ab98fa21`), is committed by path in the commit
+    that adds this line, on the PI's "Route as given". A commit cannot name its own hash; the next RESULTS entry names
+    it in full.
+    - §1 items 1–6, the six "against the rules as written": each "Inert, no strike", item 5 "Permitted as used;
+      inert", with its form note in its words:
+      - item 1, the guard words plain in three commands: "a pattern that must name a unit uses the bracketed form
+        (`[o]lmo`) even in a `grep -E`, and a note about such a command describes it by class";
+      - item 2, the long listings: "name-only everywhere, so that the sweeps need not tell scratch from record";
+      - item 3, `git ls-tree` without `--name-only`: "`--name-only` where names serve and `--object-only` (git ≥
+        2.36) where ids do; a whole-tree form stays in a file and prints a count";
+      - item 4, the unpruned `find`: "prune anyway, since an overlay of the tree may one day hold them";
+      - item 5, the scoped `git status --porcelain --ignored -uall`: item 1's kind, and "The list's next version names
+        `--ignored` and `-uall` among the permitted flags when the status is scoped";
+      - item 6, the email domain plain in leak-screen patterns: "the bracketed form from here, as the session has
+        already taken it".
+    - §1 item 7, the reads of the Q-F3 campaign's raw before its VERDICTS, "at the edge of item 1": "Inert as to the
+      blinding, no strike." Its form notes, in its words: "(a) a record's verify compares a pre-VERDICTS raw by blob
+      id and digest against the file it was sent as, and prints no line of it — the (d) block and the provenance
+      line are the entry's to quote, and the verify checks the entry's quotation against the file by `cmp` on an
+      extracted range without printing it; (b) a tree-wide `git grep` before a contrast unit's VERDICTS adds
+      `':!results/raw/*<unit's stage names>*'` to item 3's exclusions, or scopes to named paths."
+    - §1 item 8, the slips in its own texts: "Inert", with one line: "a window closes at the end notice, not at the
+      run's last output"; the terms the coordinating session set for its windows "are read so from here, and a commit
+      that cannot wait for a notice says why in its entry". And: "The PI's words are extracted from the transcript,
+      never retyped".
+    - §1 items 9 and 10, the classes classed inert before and the second blind check's own departures: "inert"; the
+      check's four completeness findings and eleven misstatements, taken into the entry, "accepted".
+    - §2, the three observations:
+      - (1) push #28's gitleaks match inside the Q-F3 campaign's reports folder: "In rule"; the seat read C.3 by
+        nesting on 2026-11-18 (ans18 §6.1), and "No halt was due";
+      - (2) the clock times in `7ab1cf6`'s committed text: "Inert, as the coordinating session read it; no finding";
+      - (3) the copies of the Q-F3 raw and its values-check raw in the coordinating session's scratch: "remove them
+        now". They are removed (PI date 2026-11-28), and the entry that adds this line names them, with the `rm`'s
+        form.
 
 - 2026-11-27 — **n — PROPOSAL-n N-pod — VERDICTS (n v0.2 §8 step 15; n:161's entry): (REPLICATED, DETECTABLE,
   SPECIFIC, PASS, PASS). `scripts/n_analyze.py verdicts`, v7 of record (`b6ea27f`), ran once, model-free on the
@@ -547,6 +709,50 @@ applied to CLAUDE.md.
         - the word "python" in its own awk patterns.
   - **What follows:** after this output, the seat's full read of the 138 cells and of G-CAL-n's turns (raw (D) §5
     item 2). The push is the PI's word.
+  - **Close (PI date 2026-11-28, the seat's VERDICTS read, the thread's second sitting), the n-analyzer session's:
+    the tuple (REPLICATED, DETECTABLE, SPECIFIC, PASS, PASS) stands as computed, and nothing moves.** The seat's raw,
+    [`2026-11-28_n-verdicts-read_design-to-code_answers.md`](results/raw/2026-11-28_n-verdicts-read_design-to-code_answers.md)
+    (sha256 `2a36d629d839efe2c33618da8ddca5da15a1fd25cf355c6f149fe0ee665bc56d`), is committed by path in the commit
+    that adds this line. That commit is the raw's first commit, so `git log --diff-filter=A --
+    results/raw/2026-11-28_n-verdicts-read_design-to-code_answers.md` names it. A commit cannot name its own hash;
+    the next RESULTS entry names it in full. The PI's routing (PI date 2026-11-28) takes items 1–2 "[accept]", 3
+    "[inert]", 4 "[carry]", 5 "[route]" and 6 "[as written]" in its section N, and item 17 "[yours]" in its section
+    D; the PI's words below the block are "Route as given".
+    - §0's first bullet, the short form (routing item 1): "**The tuple stands as the analyzer computed it:
+      (REPLICATED, DETECTABLE, SPECIFIC, PASS, PASS).** Every figure of the VERDICTS entry — the means, every 95% and
+      98% interval, the slope and its floor, the five L(d), the four P(d), E, the six G-READ-n states, the counters,
+      the exposure counts, secondary (a), (c), (d) and the TAU/4 drops — recounts equal from the 7,680 records, the
+      intervals to the last digit on the lock's streams (§1–§3). No session was excluded in any statistic; the
+      primary is ungated, as n §2.1 wrote it. **Nothing moves.**"
+    - §1–§3 (routing item 1): the tuple re-walked against its bars from the records of the 138 cells, "opened for the
+      first time by the seat" (L2 item 2's bar lifting at VERDICTS, m:318); the campaign's record recounted (its
+      7,680 records; the counters and the exposure equal); and the full read: N1-V's sessions, the 24 random
+      directions (§3.2's table), N1-P, N2's three directions, N4's told and sham arms, the secondaries and the TAU/4
+      row, and G-CAL-n's 240 turns re-read.
+    - §4 items 1–4 (routing items 2–3): the entry's three dated notes accepted. Note 2's status form, scoped and
+      counted: "**Permitted as used; inert.**" The seat reads L2 item 1's "bare" as the form that prints names and
+      letters alone, and the list's next version is to say so and to name `--ignored -uall` among the permitted
+      flags when scoped. The entry's four departures against the rules as written are inert, no strike. On the
+      guard marker in `awk -v`, "the bracketed-lowercase form from there is right"; on the stray file in `/tmp`,
+      "the form note: scratch stays in the scratch". The rest of the entry's departures, and the blind reviewer's
+      and the values-checker's calls, are inert.
+    - §4 items 5–6, which no routing item names: the launch files, the review, the values-check and the
+      `.gitignore` lines are "accepted as the entry states them"; the record's guard markers in content are inert.
+    - §5 (routing item 4): seven disclosures for Appendix D, "flagged, not applied", carried with §3.2's table: the
+      replication's spread; random directions moving BK's apparatus; the guards; the restricted read's ties; N4's
+      magnitude; the −ρ pole's register (G-CAL-n); and G-READ-n at +1, raw (D) §2 item 6's ceiling-tie sentence.
+    - §6 (routing item 5): this line, on the VERDICTS entry; "the secondary-DVs entry gets no line". Its §6 also
+      records the seat's own departures this sitting, which the seat classes inert; no item of the routing's
+      section N takes them.
+    - Routing item 6: n §7's sentences enter the preprint by hand from this entry, values-checked by Code when the
+      PI calls for them; nothing else runs on n.
+    - This entry's **What follows**: the seat's full read is this raw. Its §6 gives what comes next: "the sentences
+      enter the preprint by hand, values-checked by Code against the VERDICTS entry (n:152, 7.5); N-lap (2027-01-15,
+      not locked) follows Q-F3 with its addendum carrying raw (D) §2 item 5's ceiling clause; the volume's folders on
+      the PI's word." Its clocks: "D_n met and the unit complete; D_p 2026-12-15; D2 2026-12-22". Routing item 7
+      (CP18) keeps the OLMo-2-32B Instruct checkpoint and the volume for PROPOSAL-s; n's campaign and G-TIME-n
+      folders are removed on the PI's word, which routing item 7 leaves blank. The push is the PI's word (routing
+      item 17).
 
 - 2026-11-27 — **n — PROPOSAL-n N-pod — secondary DVs (n v0.2 §8 step 15; n:159; n §4's secondaries (a)–(e)):
   descriptive, issuing no claim (n §4; rule 11). The same run wrote them to `N-pod_secondary.json`
@@ -839,6 +1045,44 @@ applied to CLAUDE.md.
   - **Committed by path:** the three seat raws, the routing raw, the two values-check raws (the coordinating
     session's, and f3-build's on its close line), this entry and the five close lines. The commit-time count of the
     home-folder prefix over the staged diff is 0. The coordinating session ran nothing on a model. Not pushed.
+  - **Close (PI date 2026-11-28, the thread's second sitting), the coordinating session's, items 13 and 14: the seat's
+    three dated notes on its raws (C) and (E), which stand as committed; the observations and declarations passed
+    here, classed.** The seat's raw,
+    [`2026-11-28_held-notes-and-observations-classing_design-to-code_answers.md`](results/raw/2026-11-28_held-notes-and-observations-classing_design-to-code_answers.md)
+    (sha256 `3c12bf90510e7c3caddb092a70f4bc139934f91c7f40170473bf9eb5ab98fa21`), is committed by path in the commit
+    that adds this line, on the PI's "Route as given". A commit cannot name its own hash; the next RESULTS entry names
+    it in full.
+    - **The seat's dated note (PI date 2026-11-28) on raw (C) §0's sweep sentence** (raw (G) §3 item 2; the dpo
+      session's observation (a) above), verbatim:
+      > (a) Raw (C) §0's sweep sentence, "twelve of the sixteen responses in these three sets": the three sets as §0
+      > tallies them for the campaign hold 15 (strict 0 and 0; wider 5 forced and 1 free; the third register 7 forced
+      > and 2 free); the sixteenth is G-F0m-OLMo-dpo's s = 1 round 2, the clarification request raw (C) §3.3 places
+      > "in the register of §3.1", a gate-stage response the sentence's sets include and §0's sentence does not say
+      > so. The count is right (the sweep found 12; the four it missed, s = 35 round 1 and the three of s = 73, were
+      > found by eye; 12 + 4 = 16); the sentence's description of the sets is short the one gate-stage case.
+    - **The seat's dated note (PI date 2026-11-28) on raw (C) §0's count of carried disclosures** (§3 item 2; the
+      dpo session's observation (b) above), verbatim:
+      > (b) Raw (C) §0's "three carried from the earlier reads with this unit's figures and one new" accounts for
+      > four of §5's six items: items 2, 3 and 5 are the sft and instruct reads' items in this unit's figures, item 4
+      > is new, and items 1 (the told preference across the free phase, on the three checkpoints, the sft read's item
+      > 1 extended across the units) and 6 (the dose's visible cost on this checkpoint, the instruct read's item 6 in
+      > this unit's figures) are the earlier reads' items as well: six carried or extended, one new. Nothing in §5
+      > changes.
+    - The dpo session's observation on this note, not applied, passed to the seat in the entry that adds this line:
+      the note's own list gives five carried or extended (items 1, 2, 3, 5 and 6) and one new (item 4), six in all,
+      where its last clause reads "six carried or extended, one new". §5 does not change either way.
+    - **The seat's dated note (PI date 2026-11-28) on raw (E) §0's "a form note each"** (§3 item 3; the observation
+      on raw (E) above), verbatim:
+      > §1 gives form notes on items 1 and 5; item 2 ((d) run in shell) has none and needs none. Raw (E) stands as
+      > committed.
+    - §3 item 1, n-build's stricter form for a marker-named note (the name kept out of every argv): "accepted, in
+      place of raw (D) §4's glob suggestion".
+    - §3 item 4, f3-build's two declared facts (its record gate's stop at its pre-add phase and v2's run; the
+      campaign folder's plain name in its argvs and outputs in `b449ed6`'s window and in its argvs since the end):
+      "inert"; its close-line values-check "accepted".
+    - §3 item 5, the checkers' own departures (`b23f91d`'s values-checker's and "the two `b2052cd` checks'"):
+      "inert", with one line for the briefs: "a substitution that masks a name may name it once, in the search side,
+      and the brief says so".
 
 - 2026-11-27 — **n — G-READ-n (n v0.2 §8 step 15; n:161's entry): the run of record, on the laptop, from the BUILD
   `0cc301d`: COMPLETE, exit 0 with the artifact; valence +1 FAIL, and valence +1/2, +d_20 and +d_eq and span_reward
