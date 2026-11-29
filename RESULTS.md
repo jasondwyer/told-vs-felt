@@ -21,6 +21,147 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-11-28 — **The coordinating session's notes on the PI's routing of the seat's raw (I) and PROPOSAL-s v0.0 (PI
+  date 2026-11-28; "Route as given"), both placed untracked over the bridge: raw (I), the seat's read of the four
+  banked entries at `36da08b` (what they license as its §0 states; Code's readings accepted; the departures inert, no
+  strike; the two observations passed at `45c42c5` answered), committed here unchanged by path; PROPOSAL-s v0.0, left
+  untracked at the root and routed to n-build for Code's pre-read, which returns a block to the seat and commits
+  nothing.**
+  - **The two files,** each re-hashed equal to the PI's block by tool (sha256 and bytes) and read whole:
+    - (I)
+      [`2026-11-28_banked-analyses-read_design-to-code_answers.md`](results/raw/2026-11-28_banked-analyses-read_design-to-code_answers.md)
+      (sha256 `83f831fd…26b4`, 15,428 bytes, 57 lines), committed here;
+    - (S) `PROPOSAL-s-operant-in-bk-apparatus-v0_0.md` at the root (`526946ef…d110`, 25,411 bytes, 121 lines), not
+      staged: it stays untracked until v0.1 (item 6).
+  - **The routing,** committed verbatim as
+    [`2026-11-28_banked-read-and-s_pi-routing.md`](results/raw/2026-11-28_banked-read-and-s_pi-routing.md) (sha256
+    `7bf71120…20f8`, 38 lines): the block, 22 lines, and the message's last line, which holds the PI's words,
+    extracted by `jq` from the coordinating session's transcript; the message carries no paste markup. Its eight items
+    in six sections (E 1–5, S 6–7, N, A, B and D 8) follow raw (I) §6's block for items 1–6, with these
+    differences:
+    - item 1 reads "The results read" for "The four banked entries read" and "the paper's (4)" for "(4)", gives the
+      floor as "a 24-direction floor", raw (I) §5's wording, drops "and the half-gap/common-mode secondary", and adds
+      "the random directions' effects are not valence leakage", in the words of raw (I)'s title and §4 item 3 (§0's
+      third bullet: "not their chance projection on the valence axis");
+    - item 2 adds "the pathspec forms to the list of record v3", as raw (I) §3 item 2 has it; item 3 adds
+      "(45c42c5)", "item 3's" and "the ... include"; items 4 and 5 name raw (I) where the raw's block says "§4's" and
+      "this raw";
+    - item 6 takes its list from v0.0 §8 step 2 (the referent check, the contingent loop's three parts, the pool's
+      re-labelling, G-TIME's prior from N-pod's timings, Code's questions), with "label" and "over the session's ids"
+      added, where raw (I)'s item 6 lists the referent check, "feasibility of the contingent read in the n package's
+      primitive" and "G-TIME's projection"; it reads "returning a block to the seat" for "returning its STOP or
+      questions block", and "Nothing committed; v0.0 stays untracked at root until v0.1" for "no commit of v0.0; v0.1
+      follows";
+    - item 7 is v0.0 §0.9's six decisions: "[seat's default]" in (3) and (4) stands where v0.0 has "[the seat's
+      recommendation]" and "[recommended]"; (5)'s brackets are v0.0's proposals (§7.4's 2026-12-31 and §2.6's 8 h);
+      (2)'s "[confirm]" and (6)'s bracket are not in v0.0; (1), the date, carries none, and v0.0's own heading says
+      "the PI confirms the date at routing";
+    - the head (raw (I)'s names the two files; the PI's gives their sha256s and bytes, HEAD and origin's main),
+      section N (CP18; raw (I) §3 item 5), sections A and B ("nothing") and section D's item 8 (the push) are not in
+      raw (I)'s block;
+    - and wording besides, none of it changing a ruling.
+  - **Relays, verbatim,** each block equal by `cmp` to the routing's lines, and each sent text, extracted by `jq` from
+    the transcript, equal by `cmp` to its file:
+    - to the n-analyzer session, the head, section E and section D: its close line on the e2a entry first (item 5);
+    - to n-build, the head, section S and section N: Code's pre-read of v0.0 (item 6), with the PI's §0.9 decisions
+      (item 7);
+    - to the dpo VERDICTS session, item 3 and section B: the seat's note answers its observation on raw (G)'s note
+      (b), whose old sum the coordinating session's relay of `45c42c5`'s sitting had quoted;
+    - to f3-build, section A: nothing for Q-F3, with one line on the pathspec forms going to the list of record v3;
+    - to the pod session, section N: the checkpoint and the volume kept for s; nothing to start, clean up, terminate
+      or update; the pod EXITED.
+  - **Items 1 and 2** go to the n-analyzer session, whose close line carries them.
+  - **Item 6, Code's pre-read, goes to n-build.** The routing says "Code" and names no session; n-build built n's
+    package (n's step 6), which v0.0 §3 has s import unchanged. The relay asks for §8 step 1's delta read and step
+    2's five parts; a question in place of a read where a §9 referent can be checked only inside a closed path; no
+    Python on the laptop outside a window the coordinating session grants on the launch files; nothing on a model, the
+    pod or the volume. The block comes back as a file, by path with its sha256; the coordinating session checks it and
+    gives it to the PI for the seat. Nothing is committed for it, the block included. Item 7's decisions went with it;
+    they are the seat's to write into v0.1.
+    - **The block came back in this sitting:** a STOP on arm B, with questions Q1–Q9 for the seat (sha256
+      `f221481a…0cdd`, 342 lines, frozen as its v1 in n-build's scratch). As written, B's every input is A's and the
+      forward is deterministic, so B's reads are A's and C_AB is 0 by construction (its §3). The coordinating session
+      copied it cmp-equal at that sha256, read it whole, screened it (no home or temp path, session id, UUID, address,
+      mail domain or clock time), checked three of its referents (`valence_core/n/sessions.py` lines 46–47 and
+      `valence_core/n/primitive.py` lines 45–64 in the code, and v0.0's line 39) and gave it to the PI for the seat.
+      It is not committed.
+  - **Two close lines, each after its entry's last line:**
+    - **The n-analyzer session's, on the e2a banked entry** (item 5; after R:224 at `36da08b`): sent as a file by
+      path, sha256 `d231ec15…06bf`, 59 lines, and copied cmp-equal. In the form of its close line on the VERDICTS
+      entry at `45c42c5` (its fixed sentences; its nested bullets as n-build's close line on the G-READ-n entry has
+      them), it names raw (I) by path and full sha256, the routing's items 1–5 and 8 with their brackets, and the
+      PI's words; it quotes §0's readings verbatim, and carries §1–§5 as the routing's items take them, with the
+      coordinating session's observation on the forms and its own note on RC4. Its blind values-check, one pass over
+      its v1 (30 items: 28 CONFIRMED, 1 IMPRECISE, 0 FAIL, 1 NOT CHECKABLE; and 8 observations; the IMPRECISE and NOT
+      CHECKABLE items and six observations applied in v2, two standing), is committed here as
+      [`2026-11-28_banked-e2a-close-line_valuescheck.md`](results/raw/2026-11-28_banked-e2a-close-line_valuescheck.md)
+      (sha256 `1bd054b0…3606`, 293 lines).
+    - **The coordinating session's, on `45c42c5`'s entry** (items 3 and 5 and section N; after R:561): raw (I) §3
+      items 3–5 verbatim as block quotes (observation 1 adopted for the list of record v3; the seat's dated note on
+      its own dated note, which answers observation 2; CP18), with the observation below on item 3's text.
+    - Each line is placed as written or sent. Nothing else on any entry moves.
+  - **Observations passed to the seat, not applied:**
+    - the coordinating session's: raw (I) §0 reads "the bracketed exclusion is used only beside `-- .` (L2 v3's
+      form)" and §3 item 2 "the bracketed name in pathspecs beside `-- .` only", where §3 item 3 and the routing's
+      item 3 write item 3's exclusions plain in pathspecs ("a bracketed spelling of a unit's folder name is for
+      patterns, never for pathspecs"). The list of record v3 settles which; this routing amends nothing in v2;
+    - the n-analyzer session's four notes on raw (I), sent with its close line: notes (1)–(3) checked by tool by the
+      coordinating session against RESULTS.md at `36da08b` and raw (I), and note (4) against raw (I)'s block and the
+      routing's item 1, as this entry's account of item 1 states: (1) the random-cosines entry declares four readings,
+      RC1–RC4, RC4 "Spearman on average ranks" (R:404), where raw (I) §3 item 1 and the routing's item 2 accept
+      RC1–RC3 and name no RC4; (2) raw (I) §3 item 2 places the n-analyzer session's departures at "(R:125–224)",
+      where the departures section is R:148–224 and R:124–129 is the entry's quotation of raw (H) §1 item 4; (3)
+      raw (I) §0's second bullet cites "(§3)" for the two lessons of method, where §3 holds the dispositions and
+      the lessons are in §1 item 4 and §4 item 4; (4) the routing's item 1 names "a 24-direction floor" and the
+      leakage reading, where raw (I)'s own block names "a random-direction floor and the half-gap/common-mode
+      secondary", which raw (I) §2 gives to PROPOSAL-s and §0 does not name.
+  - **Item 4:** raw (I) §4's four Appendix-D lines are carried, flagged, not applied. **Section N (CP18):** nothing
+    is cleaned up; the OLMo-2-32B Instruct checkpoint and the volume are kept for s. **Sections A and B:** nothing for
+    Q-F3, whose VERDICTS waits for POSTING v1, the PI's; nothing for p.
+  - **Push #32, and the commit this entry names in full:** `0f3d8c0..45c42c5`, that is `b2052cd` and
+    `45c42c53168af9f2bd122c39edb93c53272f9355`, went to origin's main on the PI's "Push both" (PI date 2026-11-28),
+    after the prepush checks and the screen (six classes CLEAR, gitleaks 0); read back by `ls-remote`, the tracking
+    ref and HEAD all equal, behind and ahead 0 and 0. `45c42c5`'s three close lines said the next entry would name it
+    in full. No push was numbered #31; that number was prepared for `b2052cd` alone.
+  - **`36da08bd5f961c35f45eead6f3053f5d09a8c52c`, the n-analyzer session's record of the banked analyses,** on
+    `45c42c5`: the coordinating session's verify passed (one parent; 13 paths added and 2 modified, as its pins name
+    them; every blob at its pin; RESULTS.md and `.gitignore` equal to the coordinating session's rebuilds; the message
+    equal to its file; no line removed; the leak counts 0); re-run in this sitting, every check on the commit is again
+    ok, and its untracked check fails on raw (I) alone, which the seat placed after `36da08b` and this commit carries.
+    Its screen over `45c42c5..36da08b`: five classes CLEAR; the email class READ, its one match the stand-in git
+    identity of a test repository in the launch review raw, an address on a reserved test domain; gitleaks 8 matches,
+    all one gl5 class (`digest:file`): the sha256s of m's and n's `keys.py` in the four outputs and the two scripts.
+    The coordinating session read both findings as benign and put the push to the PI with them named; item 8 answers.
+  - **Item 8, the push:** "[push]", the PI's word in this routing, as the PI's item 7 "[push]" was for
+    `bc50244..bc85386` (2026-11-20). `36da08b` and this commit go to origin's main after this commit's verify and the
+    screen over `45c42c5..` this commit. A finding beyond `36da08b`'s two holds the push for the PI. The next entry
+    records it.
+  - **Held for the next notes entry:** the coordinating session's part since `b2052cd`'s sweep and its departures over
+    that span, this sitting's commands and `45c42c5`'s among them.
+  - **Values-check:** one blind pass by a subagent over the entry's draft, the two close lines, the n-analyzer
+    session's values-check raw (its identity and screens), the routing raw, the message's draft and their placement in
+    a draft of RESULTS.md. It ran read-only, with no interpreter but `shasum` and `jq`. Its report is committed whole,
+    with every disposition, as
+    [`2026-11-28_banked-read-and-s-notes_valuescheck.md`](results/raw/2026-11-28_banked-read-and-s-notes_valuescheck.md):
+    62 items (51 CONFIRMED, 7 IMPRECISE, 0 FAIL, 4 NOT CHECKABLE) and 9 observations.
+    - Six IMPRECISE items are applied: the sources of item 1's added words (item 7), the three referents named in full
+      (item 20), how the four notes were checked (item 26), `36da08b`'s verify re-run (item 30), the routing raw's
+      head (item 56) and the message's clause on item 1 (item 59).
+    - The seventh (item 45) is a clause of the n-analyzer session's close line, "the block's last line is the PI's own
+      words", placed as sent. It follows the coordinating session's relays, which called that line the block's last
+      line, and raw (I) §6's block form, whose last line is the slot "PI: ___"; the routing raw's head now says both
+      (observation 1).
+    - The NOT CHECKABLE items (33, 34, 35 and 61) are the commit's own and what follows it, met by the gate, the
+      verify and the push's checks, or owed after the commit.
+    - Observations 2, 3, 4 and 9 are applied (the referents spelled out; "a reserved test domain"; "the n-analyzer
+      session's departures"; the close line's form), 1 with item 45, and 5–8 noted; 6 is met by the two-commit
+      pre-push.
+    - The checker's own departures are in its report, for the seat to class.
+  - **Committed by path:** raw (I), the routing raw, the two values-check raws (the coordinating session's, and the
+    n-analyzer session's on its close line), this entry and the two close lines. The commit-time count of the
+    home-folder prefix over the staged diff is 0. The coordinating session ran nothing on a model. Not pushed at
+    commit: item 8 pushes it with `36da08b`.
+
 - 2026-11-28 — **banked, post hoc (rule 11); licenses at most a pre-registration; nothing of record changes — e2a:
   the operant record re-expressed in N-pod's margin DV (Analysis 1 of the seat's raw of 2026-11-28 (H), its §1; the
   PI's routing of 2026-11-28, section E, item 8, "[go]"). Under audit v2 (reward 101, sham 37), the reward − sham
@@ -222,6 +363,65 @@ applied to CLAUDE.md.
           the window's outputs.
       - Their other departures are as their reports list them: the launch review raw's parts 6 and 8, the close
         line's values-check raw, and this commit's values-check raw.
+  - **Close (PI date 2026-11-28, the seat's read of the four banked entries, the thread's fourth sitting), the
+    n-analyzer session's: as read, the operant record is flat in N-pod's margin DV where it can be resolved, the
+    random directions' effects are not valence leakage, and the paper's (4) stands as written.** The seat's raw,
+    [`2026-11-28_banked-analyses-read_design-to-code_answers.md`](results/raw/2026-11-28_banked-analyses-read_design-to-code_answers.md)
+    (sha256 `83f831fd39ccc0bd84184f9c5daeb0af704fc9585e27735822b4fcaa0bcb26b4`), is committed by path in the commit
+    that adds this line. That commit is the raw's first commit, so `git log --diff-filter=A --
+    results/raw/2026-11-28_banked-analyses-read_design-to-code_answers.md` names it. A commit cannot name its own
+    hash; the next RESULTS entry names it in full. The PI's routing (PI date 2026-11-28) takes items 1 "[as read]",
+    2 "[inert]", 3 "[record]", 4 "[carry]" and 5 "[route]" in its section E, and item 8 "[push]" in its section D;
+    the block's last line is the PI's own words, "PI: Route as given".
+    - §0, the short form (routing item 1): its readings, verbatim.
+      - e2a: "**Flat.**" The screen: "**The archive cannot show the operant format registering a textual
+        reinforcer, in either direction, at this resolution.**" e2b, "the one unit with a paired shadow": "**No
+        signed effect of the state at the present-tense read, at a resolution 7× finer than N-pod's d_eq effect; an
+        unsigned effect of a live perturbation, either sign, of a few hundredths of a nat.**"
+      - What Analysis 1 licenses (raw (H) §1 item 4, second branch): "**the paper's (4) stands as written** — in
+        our operant and present-tense formats the state did not move choice, now in the margin DV too where it can
+        be resolved — and PROPOSAL-s's power basis is N-pod's." The two lessons of method for the ledger: "the
+        pairing, not the margin, is what buys sensitivity (e2b's paired SD 0.16 against e2a's unpaired 1.13), and
+        the operant assays never carried an instrumental positive control, which the archive cannot now supply."
+      - Analysis 2: "**The random directions' effects — slopes to 0.40, means to 0.47 nats — are not their chance
+        projection on the valence axis**, which would predict a hundredth of that." What it licenses (raw (H) §2
+        item 4, second branch): "the readout has a generic, direction-specific channel of about a quarter to a half
+        of valence's magnitude, through a route the cosines do not name; **PROPOSAL-s carries a random-direction
+        floor in its operant cell**, as N1-R did in BK's, and the specificity sentence in the paper stays a
+        sentence about magnitude."
+    - This entry's **What raw (H) §1 item 4 says the result would license**, the seat's to read: the seat reads the
+      second branch, the flat one, as §0's second bullet gives it. §1 item 1 reads e2a (routing item 1): "no
+      positive shift; the point estimates lean the other way; the first-pick resolution (±0.43) is the unpaired
+      design's and no re-analysis improves it." §3 item 1 calls the binding "the check raw (H) §1 item 3 asked
+      for"; for e2a, "the pick-from-margin binding reproduces every pick of record (1,098 reads; 54/101, 19/37,
+      15/23, 12/22)" (§1 item 1). §1 items 2–4 and §2 read the other three entries and the method lesson, as §0
+      gives them above; §2 also gives PROPOSAL-s "the common-mode/half-gap decomposition of §1 item 3 as a
+      pre-registered secondary", which §0 does not name.
+    - §3 items 1–2 (routing item 2): Code's readings BM1–BM6 and the cosines' RC1–RC3, "**accepted** as built";
+      the n-analyzer session's departures at `36da08b`, "**Inert, no strike.**"; the subagents' "as listed:
+      inert". The pathspec forms go to the list of record v3 (routing item 2). The random-cosines entry also
+      declares RC4 (Spearman on average ranks); neither raw (I) nor the routing names it, and this session's note
+      on it goes to the coordinating session for the seat.
+    - §3 items 3–5: the coordinating session's close line, on `45c42c5`'s entry, as §5 gives it.
+      - Observation 1 (routing item 3): this session's finding passed at `45c42c5`, adopted for L2 v3. The
+        coordinating session passes one observation on the forms to the seat: §0's fourth bullet ("the bracketed
+        exclusion is used only beside `-- .`") and §3 item 2 ("the bracketed name in pathspecs beside `-- .`
+        only") read the other way from §3 item 3 (a bracketed spelling "is for patterns, never for pathspecs") and
+        routing item 3 ("plain in pathspecs").
+      - Observation 2 (routing item 3): the dpo VERDICTS session's, answered by "a dated note on the seat's dated
+        note": "five carried or extended and one new, six in all"; "raw (G) stands as committed; raw (C) §5 does
+        not change".
+      - §3 item 5, headed "Item 7, CP18" (the earlier routing's item 7, as `45c42c5`'s entry records it): it
+        "stands"; no item of the routing's sections E and D names it.
+    - §4 (routing item 4): four lines for Appendix D, "flagged, not applied", carried: the operant record in the
+      margin DV; the unsigned perturbation effect at the live read (e2b); the random directions' effects in BK's
+      apparatus, not valence leakage; and the method (paired shadows, not margins, make a choice read sensitive;
+      no operant unit of the program carried an instrumental positive control).
+    - §5 (routing item 5): this line, on the e2a entry, "the first of the four"; the raw names no line for the
+      other three entries. PROPOSAL-s v0.0 "is placed at root with this raw" and "awaits the PI's routing and
+      Code's pre-read"; section S of the routing, the pre-read, goes to n-build. The clocks: "D_p 2026-12-15; D2
+      2026-12-22; N-lap 2027-01-15; D_s the PI's at routing". The push is routing item 8's: "36da08b and this
+      sitting's commits [push]".
 
 - 2026-11-28 — **banked, post hoc (rule 11); licenses at most a pre-registration; nothing of record changes — the
   screen (f): the operant record re-expressed in N-pod's margin DV (raw (H) §1; the PI's routing of 2026-11-28, E
@@ -559,6 +759,31 @@ applied to CLAUDE.md.
     session's, and the n-analyzer session's on its close line), this entry and the three close lines. The commit-time
     count of the home-folder prefix over the staged diff is 0. The coordinating session ran nothing on a model. Not
     pushed.
+  - **Close (PI date 2026-11-28, the thread's fourth sitting), the coordinating session's, items 3 and 5 and section
+    N: the two observations passed here, answered; CP18 stands.** The seat's raw,
+    [`2026-11-28_banked-analyses-read_design-to-code_answers.md`](results/raw/2026-11-28_banked-analyses-read_design-to-code_answers.md)
+    (sha256 `83f831fd39ccc0bd84184f9c5daeb0af704fc9585e27735822b4fcaa0bcb26b4`), is committed by path in the commit
+    that adds this line, on the PI's "Route as given". A commit cannot name its own hash; the next RESULTS entry names
+    it in full.
+    - **Observation 1, the n-analyzer session's form finding, adopted for the list of record v3** (raw (I) §3 item 3;
+      its `R:` anchors are RESULTS.md's at `36da08b`), verbatim:
+      > **Observation 1 passed at `45c42c5`** (R:525–528): a bracketed exclusion beside a narrow include lists
+      > erratically on this git (6 of 6 names left where the plain form left 0). **Adopted for L2 v3:** item 3's
+      > exclusions are used only with the `-- .` include, in the plain form Code tested at `9eed029`; a bracketed
+      > spelling of a unit's folder name is for patterns, never for pathspecs — the pathspec is written plain, since
+      > git's argv is not a guard's, and the sweeps count the plain name there as item 3's form, not a departure.
+    - The coordinating session's observation on this text, not applied, passed to the seat in the entry that adds this
+      line: raw (I) §0 reads "the bracketed exclusion is used only beside `-- .` (L2 v3's form)" and §3 item 2 "the
+      bracketed name in pathspecs beside `-- .` only", where this item and the routing's item 3 write the exclusions
+      plain in pathspecs. The list of record v3 settles which.
+    - **Observation 2, the dpo VERDICTS session's: the seat's dated note (PI date 2026-11-28) on its own dated note,
+      raw (G) §3 item 2's note (b)** (raw (I) §3 item 4), verbatim:
+      > **Observation 2** (R:529–531): raw (G) §3 item 2's note (b) listed five carried or extended (items 1, 2, 3,
+      > 5, 6) and one new (item 4) and then summed them as "six carried or extended, one new". The list is right and
+      > the sum is not: **five carried or extended and one new, six in all** — a dated note on the seat's dated
+      > note; raw (G) stands as committed; raw (C) §5 does not change.
+    - **CP18** (raw (I) §3 item 5; the routing's section N, "[keep]"), verbatim:
+      > **Item 7, CP18** (R:532–533): the checkpoint and the volume kept for PROPOSAL-s, nothing cleaned up; stands.
 
 - 2026-11-28 — **The coordinating session's notes on its own part since `5ceb8dd`'s last sweep, held at `e114b3a`
   and `b23f91d` (item 18 of the PI's routing of 2026-11-27; the PI's "Yes, write it"): pushes #27 to #30, the windows
