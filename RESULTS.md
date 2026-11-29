@@ -21,6 +21,147 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-11-29 — **The coordinating session's notes on the PI's routing of the seat's answer to the PROPOSAL-s
+  pre-read (PI date 2026-11-29; "Route as given"): raw (J), the seat's answers, and n-build's pre-read block (K), the
+  pre-read of record, committed here unchanged by path, with n-build's close line on the block and the coordinating
+  session's on `705fa7f`'s entry; v0.1, placed untracked at the root, went to n-build for its referent check (v0.1 §8
+  step 2), which came back in this sitting as a STOP for the seat; v0.1 stays untracked and is not committed.**
+  - **The block placed, first (PI date 2026-11-29):** the PI's message, §2 of the routing raw, had n-build place the
+    PROPOSAL-s v0.0 pre-read block untracked at `results/raw/2026-11-28_s-v0_0-preread_code-to-design_STOP.md`,
+    unchanged, for the seat's read, with nothing committed. The coordinating session relayed it to n-build verbatim,
+    and n-build copied its v1 there with one `cp -n`. The coordinating session checked the placed file by tool: its
+    sha256 (`f221481a…0cdd`, checked in full), 342 lines and 28,433 bytes, equal by `cmp` to its own copy of the
+    block, untracked and not ignored, nothing staged.
+  - **The four files,** each re-hashed equal to the routing's head by tool (sha256, and bytes where the head gives
+    them), each untracked, with HEAD and origin's main at `705fa7f`; the coordinating session read (J) and (S1) whole:
+    - (J)
+      [`2026-11-29_s-preread_design-to-code_answers.md`](results/raw/2026-11-29_s-preread_design-to-code_answers.md)
+      (sha256 `e857c612…69ce`, 7,483 bytes, 42 lines), committed here;
+    - (K)
+      [`2026-11-28_s-v0_0-preread_code-to-design_STOP.md`](results/raw/2026-11-28_s-v0_0-preread_code-to-design_STOP.md)
+      (`f221481a…0cdd`, 28,433 bytes, 342 lines), n-build's block, committed here unchanged at its sha256 as the
+      pre-read of record (item 7);
+    - (S1) `PROPOSAL-s-operant-in-bk-apparatus-v0_1.md` at the root (`064b7ae8…1f08`, 36,569 bytes, 157 lines) and
+      (S0) `PROPOSAL-s-operant-in-bk-apparatus-v0_0.md` (`526946ef…d110`, 25,411 bytes, 121 lines), not staged:
+      v0.1's commit and v0.0's move to `archive/` are n-build's (item 3), and wait on the seat's answer to the
+      referent check's STOP.
+  - **The routing,** committed verbatim as
+    [`2026-11-29_s-preread-answers_pi-routing.md`](results/raw/2026-11-29_s-preread-answers_pi-routing.md) (sha256
+    `3f7aac63…f0fd`, 44 lines): the message whole, 26 lines, extracted by `jq` from the coordinating session's
+    transcript, with no paste markup. Its last line is the slot raw (J) §3's block leaves as "PI: ___", as the PI
+    filled it. Its eight items in six sections (S 1–4, C 5–7, N, A, B and D 8) follow raw (J) §3's block, with
+    these differences:
+    - the head names the four files with their sha256s, the bytes of three, (S0)'s move to `archive/`, (K) as
+      n-build's block placed untracked, and HEAD and origin's main, where raw (J)'s names (J) and v0.1 and leaves the
+      sha256s and bytes to the paste;
+    - item 1 adds "in v0.1 §0.3", reads "disposes of them" for "has them", and adds a parenthesis of the dispositions
+      (arm B; the primitive; Q3–Q4 not reached);
+    - item 2 adds "the primary's cell (arm, round)", and its bracket carries the PI's word, "confirm", in the slot raw
+      (J) leaves blank;
+    - item 3 names n-build and adds "§9's list", and spells out step 3: v0.0 to `archive/`, the two routing blocks
+      "(2026-11-28 and this)" quoted "as §0.9's record", the Clock D_s 2026-12-31;
+    - item 4 adds "with its own primitive, guard and quarantine" and "541 tuples", and drops "(the PI's order, 0.9
+      (6))" and the bracket's "the pod on your word";
+    - item 5 names raw (J) §1's five notes one by one, with "RC4 accepted with RC1–RC3"; item 6 adds "(block (K)
+      §8)"; item 7 names raw (J) and block (K) and adds "unchanged at its sha256";
+    - sections N, A and B are not in raw (J)'s block, and the section heads are plain where raw (J)'s are bold;
+    - and wording besides, none of it changing a ruling.
+  - **Relays, verbatim,** each block equal by `cmp` to the routing's lines, and each sent text, extracted by `jq` from
+    the transcript, equal by `cmp` to its file. Each names the last line as the seat's slot "PI: ___" as the PI filled
+    it:
+    - to n-build, the message whole: items 3 and 4, with items 6 and 7, its close line first;
+    - to the n-analyzer session, the head, section C and the last line: raw (J) §1 items 2–5 answer its four notes;
+    - to the pod session, section N; to f3-build, section A; to the dpo session, section B: nothing for each, with a
+      line to f3-build and the dpo session on raw (J) §1 item 1's pathspec form for the list of record v3.
+  - **Items 1 and 2** stand as v0.1 writes them: the STOP conceded, ledger (94) in its §0.3, Q1–Q9 disposed of in
+    its §10 [accept]; 0.7 (b), the declared departure from 5(f)(iii) for s, confirmed on the PI's word.
+  - **Items 3 and 4 go to n-build:** the delta read and the referent check of v0.1 against its §9 list. An unresolved
+    substantive item is a STOP to the PI and the seat, with nothing committed; minor residues are dated notes. Else
+    v0.1's commit by path, in a commit window the coordinating session grants on this commit's HEAD, so that (J), (K)
+    and both routing blocks are committed before v0.1's commit (step 3) cites and quotes them. Then steps 4–7 to
+    LOCK-s v0.1, on the laptop and model-free, each Python run in a window the coordinating session grants on its
+    launch files; then a hold before the pod until the preprint's v1 posts.
+    - **The referent check came back in this sitting:** a STOP on two substantive items, with nine dated notes and
+      questions Q1–Q3 for the seat (sha256 `88cd2bc1…88eb`, 245 lines, frozen as its v1 in n-build's scratch);
+      every §9 referent is equal. S1: OPERANT (v0.1 line 101) is not disjunction-complete. C_AB's interval above 0
+      with Δ̄_A not certified, and C_AB's interval including 0 with Δ̄_A certified and Δ̄_B not, reach no state,
+      and its "certified" carries no sign where TAG's does (line 99); G-ANL-s cannot be built to the rule as written.
+      S2: the passage draw (line 42) can run out. After the drop, 31 of the 320 source zones keep fewer than six
+      passages, but the overflow to a second source fires only at a seventh visit, so a short zone's visit after its
+      last kept passage has none; and a zone can take ten visits where two sources' zones of one role hold as few as
+      seven passages together.
+    - The coordinating session copied the block cmp-equal at that sha256, read it whole, screened it (no home or temp
+      path, session id, UUID, address, mail domain or clock time), checked by tool S1's and S2's quotations of v0.1
+      (lines 42, 55, 71, 91, 99 and 101) and that v0.0's line 92, which the block cites for the same rule, is
+      OPERANT's, and gave it to the PI for the seat. S2's counts are n-build's, by `jq` over the skeleton files, and
+      were not re-derived. Nothing is committed for it: v0.1 stays untracked, no commit window was asked for, and
+      v0.1's commit waits on the seat's answer.
+  - **Two close lines, after the last line of `705fa7f`'s entry (R:163 at `705fa7f`), in the routing's order:**
+    - **n-build's, on the block** (item 7): its v2, sent as a file by path, sha256 `7f4c301b…6787`, 33 lines, and
+      copied cmp-equal. v2 differs from v1 (`0ae498ca…5089`, 32 lines) in one clause, in the words of this commit's
+      values-check (its item 46): the PI filled "the seat's slot "PI: ___" (raw (J) line 42, the last line of raw (J)
+      §3's block)", "the routing's last line", where v1 read "the block's last line", the block being (K) in that
+      line. It names the block and raw (J) by path with their full sha256s, bytes and lines, and v0.1 as raw (J) line
+      3's answer of record; quotes the routing's brackets for items 1–4, 6 and 7, and its last line as the PI filled
+      it; and gives a bullet each to the STOP and ledger (94) with v0.1 §10's dispositions, to Q5 and item 2's
+      "confirm", to the block's §8 departures ("Inert; no strike."), to the steps that follow for n-build (items 3
+      and 4), and to the `git log --diff-filter=A` sentence before its closing sentence. n-build ran no blind check on
+      it, but checked each quote and figure by tool; this commit's values-check covers it. Its bullet on the steps
+      that follow is conditional ("an unresolved substantive item a STOP; else v0.1's commit"), so it stands after the
+      referent check's STOP.
+    - **The coordinating session's, on `705fa7f`'s entry** (item 5): raw (J) §1's five notes verbatim as block quotes
+      (the pathspec form for the list of record v3; RC4 accepted with RC1–RC3; raw (I)'s anchor, R:148–224; its
+      cross-reference, §1 item 4 and §4 item 4; the "24-direction floor" wording, unchanged); raw (I) stands as
+      committed.
+    - Each line is placed as written or sent. Nothing else on any entry moves.
+  - **Item 6:** n-build's pre-read departures (block (K) §8) are inert, no strike, and the seat's inert (raw (J)
+    §2). **Section N (CP18):** nothing further on n; the checkpoint and the volume are kept for s. **Sections A and
+    B:** nothing for Q-F3, whose VERDICTS waits for POSTING v1, the PI's; nothing for p.
+  - **Observations and a note passed to the seat, not applied:**
+    - the n-analyzer session's: raw (J) §1's heading names "one of the seat's own" among its dated notes, where its
+      five items are the five that R:103–117 at `705fa7f` passed (the coordinating session's observation and that
+      session's notes (1)–(4)), and its §3 item 5 counts five;
+    - this commit's values-check's, on raw (J) (its observations 2 and 3): §1 item 2 anchors the n-analyzer session's
+      note (1) at R:108–111, where the note runs to R:112 at `705fa7f`; and raw (J)'s head gives its anchors as
+      v0.1's (R:N at `705fa7f`), where §1 item 3's R:148–224 and R:124–129 are at `36da08b`;
+    - the dpo VERDICTS session's note, placed in the side-session notes folder for the coordinating session to class
+      or route (sha256 `19d8f101…02ea`, 67 lines). Its own sweep found guard-marker words in the argv of its
+      commands, never declared before: on 2026-11-25, in `0081351`'s window, and on 2026-11-27, for its close line in
+      `b23f91d` (10 shell texts and 67 grep, awk, sed and git processes, no Python). For 2026-11-16 it gives counts
+      only, with a full disclosure of that day if asked. The coordinating session read it whole, screened it and
+      copied it cmp-equal, and passes it to the PI for the seat. It is not committed.
+  - **Push #33, and the commit this entry names in full:** `45c42c5..705fa7f`, that is `36da08b` and
+    `705fa7fd71b3fd7e88d576b6532fdd7f4190b97f`, went to origin's main on the PI's item 8, "[push]" (PI date
+    2026-11-28). It went after `705fa7f`'s verify, the screen over `45c42c5..705fa7f`, whose only findings were
+    `36da08b`'s two, read and named to the PI, and the two-commit pre-push; it was read back by `ls-remote`, the
+    tracking ref and HEAD all equal, behind and ahead 0 and 0. `705fa7f`'s close lines said the next entry would name
+    it in full. n-build and the n-analyzer session each checked the push on their side.
+  - **Item 8, the push:** "[yours]", the PI's own word. This commit goes to origin's main only on it, after its verify
+    and the screen, and the coordinating session asks the PI then; v0.1's commit waits on the seat's answer to the
+    STOP.
+  - **Held for the next notes entry:** the coordinating session's part since `b2052cd`'s sweep, as `705fa7f`'s entry
+    has it, with this sitting's commands; and the wording of its relays at `705fa7f`, which called the PI's line the
+    block's last line (that commit's values-check, item 45 and observation 1); and this sitting's relays' paraphrase
+    of raw (J) §1 item 1, which left out two of its clauses (the n-analyzer session's note; neither changes the
+    form).
+  - **Values-check:** two blind passes by one subagent, read-only, with no interpreter but `shasum` and `jq`. Both
+    reports are committed whole, with every disposition, as
+    [`2026-11-29_s-preread-answers-notes_valuescheck.md`](results/raw/2026-11-29_s-preread-answers-notes_valuescheck.md).
+    - The first pass, over the entry's draft, the two close lines (n-build's v1), the routing raw, the message's draft
+      and their placement in a draft of RESULTS.md: 65 items (56 CONFIRMED, 5 IMPRECISE, 1 FAIL, 3 NOT CHECKABLE) and
+      11 observations. The FAIL (item 38, the anchors named in the coordinating session's close line) and three
+      IMPRECISE items (20, 25 and 55) are applied in the checker's words; item 46, a clause of n-build's close line,
+      is applied in n-build's v2; item 58 is met by the message's rewrite after the referent check's STOP.
+      Observations 1–3 are passed to the seat (above), 4 is applied, and the rest are noted.
+    - The second pass, over every edit since the first (the dispositions, n-build's v2, the referent check's STOP, the
+      reports received and the routing raw's new digest): 36 items (34 CONFIRMED, 1 IMPRECISE, 0 FAIL, 1 NOT
+      CHECKABLE) and 5 observations. Its IMPRECISE item (20, a clause on S2) and its observations 2 and 3 are applied;
+      its observation 1, on the coordinating session's search for the notes folder, falls under the held clause above.
+      It also corrects the first report's count of its own calls.
+  - **Committed by path:** raw (J), block (K), the routing raw, the values-check raw, this entry and the two close
+    lines. The commit-time count of the home-folder prefix over the staged diff is 0. The coordinating session ran
+    nothing on a model. Not pushed at commit: item 8 is the PI's word.
+
 - 2026-11-28 — **The coordinating session's notes on the PI's routing of the seat's raw (I) and PROPOSAL-s v0.0 (PI
   date 2026-11-28; "Route as given"), both placed untracked over the bridge: raw (I), the seat's read of the four
   banked entries at `36da08b` (what they license as its §0 states; Code's readings accepted; the departures inert, no
@@ -161,6 +302,68 @@ applied to CLAUDE.md.
     n-analyzer session's on its close line), this entry and the two close lines. The commit-time count of the
     home-folder prefix over the staged diff is 0. The coordinating session ran nothing on a model. Not pushed at
     commit: item 8 pushes it with `36da08b`.
+  - **Close (PI date 2026-11-29, the seat's answer to the pre-read, the thread's fifth sitting), n-build's: the STOP
+    on arm B conceded (ledger (94)), and the block committed as the pre-read of record.** The block this entry
+    carried only by sha256,
+    [`2026-11-28_s-v0_0-preread_code-to-design_STOP.md`](results/raw/2026-11-28_s-v0_0-preread_code-to-design_STOP.md)
+    (sha256 `f221481a4b1bc2e8c2be967e8f559510d42bab0b2948bd3bb76044489e500cdd`, 28,433 bytes, 342 lines), was placed
+    untracked on the PI's word of 2026-11-29, for the seat's read, as a plain copy of n-build's v1, equal to it by
+    `cmp`; it is committed by path in the commit that adds this line, unchanged (routing item 7: "the block as the
+    pre-read of record, unchanged at its sha256"). The seat's answer,
+    [`2026-11-29_s-preread_design-to-code_answers.md`](results/raw/2026-11-29_s-preread_design-to-code_answers.md)
+    (sha256 `e857c6120dd70264dd1f273cb5fbfefb07264f2272e6c71d41a9ee93c38d69ce`, 7,483 bytes, 42 lines), committed in
+    the same commit, names PROPOSAL-s v0.1 the answer of record (raw (J) line 3):
+    `PROPOSAL-s-operant-in-bk-apparatus-v0_1.md` at the root (sha256 `064b7ae8…1f08`, 36,569 bytes, 157 lines),
+    whose §10 disposes of every item of the block by its label. The PI's routing (PI date 2026-11-29) takes, in its
+    section S, item 1 "[accept]", item 2 "[PI's word: confirm; seat's default: confirm]", item 3 "[go]" and item 4
+    "[go to LOCK-s v0.1]", and in its section C, item 6 "[inert]" and item 7 "[route]"; the PI filled the seat's
+    slot "PI: ___" (raw (J) line 42, the last line of raw (J) §3's block) with "Route as given", the routing's
+    last line.
+    - The STOP (routing item 1; raw (J) §0): "The STOP stands; the seat's error." Ledger (94), in v0.1 §0.3: "a
+      control arm's reads must come from a context the treatment arm's choices did not produce". By v0.1 §10, arm B
+      is rebuilt as the imposed itinerary, read by branch probes (§2.3), and the block's repairs (a) and (b) are
+      declined; the round-5 read is counted once, under A (§2.4); the primitive is n's per-read form in an s
+      primitive with its own guard and quarantine, on n's backend contract and adapter unchanged, and n's guard is not
+      widened (Q2); Q3 and Q4 are not reached.
+    - Q5 (routing item 2): v0.1 §0.7 (b), its declared departure from 5(f)(iii) for s, retention recorded per read,
+      has the PI's word "confirm".
+    - The block's §8, Code's departures in the pre-read (routing item 6; raw (J) §2): "Inert; no strike."
+    - This entry's **Next** for n-build (routing items 3 and 4): the referent check of v0.1 against its §9 (its §8
+      step 2), an unresolved substantive item a STOP; else v0.1's commit (step 3) in a commit window; then steps 4–7
+      on the laptop, model-free, to LOCK-s v0.1, each Python run and each commit in a window of its own, and a hold
+      before the pod until the preprint's v1 posts.
+    - The commit that adds this line is the first commit of the block and of raw (J), so `git log --diff-filter=A --
+      results/raw/2026-11-28_s-v0_0-preread_code-to-design_STOP.md` names it. A commit cannot name its own hash; the
+      next RESULTS entry names it in full.
+  - **Close (PI date 2026-11-29, the thread's fifth sitting), the coordinating session's, item 5 of section C: the
+    observations passed here (R:103–117 at `705fa7f`), answered by raw (J) §1's five dated notes; raw (I) stands as
+    committed.** The seat's raw,
+    [`2026-11-29_s-preread_design-to-code_answers.md`](results/raw/2026-11-29_s-preread_design-to-code_answers.md)
+    (sha256 `e857c6120dd70264dd1f273cb5fbfefb07264f2272e6c71d41a9ee93c38d69ce`), is committed by path in the commit
+    that adds this line, on the PI's "Route as given". A commit cannot name its own hash; the next RESULTS entry names
+    it in full.
+    - **Note 1, the pathspec form, for the list of record v3** (raw (J) §1 item 1, on the coordinating session's
+      observation; its `R:` anchors and note 2's are RESULTS.md's at `705fa7f`, note 3's at `36da08b`), verbatim:
+      > **The pathspec form** (R:104–107): raw (I) §0 and §3 item 2 said "the bracketed exclusion is used only
+      > beside `-- .`" and §3 item 3 said "plain in pathspecs". **The resolution, for the list of record v3:**
+      > pathspecs plain, in the form Code tested at `9eed029`, always beside the `-- .` include; brackets are for grep
+      > and class patterns, never for pathspecs. The sweeps count a plain unit-folder name in a pathspec as item 3's
+      > form, not a departure. Raw (I) stands as committed; this note is its correction.
+    - **Note 2, RC4 accepted with RC1–RC3** (item 2, on the n-analyzer session's note (1)), verbatim:
+      > **RC4** (R:108–111, note 1): the random-cosines entry declares four readings, RC1–RC4 (RC4, Spearman on
+      > average ranks); raw (I) §3 item 1 and the routing's item 2 named RC1–RC3. **RC4 accepted** with the three;
+      > nothing changes.
+    - **Note 3, raw (I)'s anchor, R:148–224 at `36da08b`** (item 3, on its note (2)), verbatim:
+      > **An anchor** (note 2): raw (I) §3 item 2 placed the n-analyzer session's departures at R:125–224 at
+      > `36da08b`; the departures section is R:148–224 and R:124–129 is that entry's quotation of raw (H) §1
+      > item 4. Corrected here.
+    - **Note 4, raw (I)'s cross-reference, §1 item 4 and §4 item 4** (item 4, on its note (3)), verbatim:
+      > **A cross-reference** (note 3): raw (I) §0's second bullet cites "(§3)" for the two lessons of method; they
+      > stand in §1 item 4 and §4 item 4. Corrected here.
+    - **Note 5, the "24-direction floor" wording, unchanged** (item 5, on its note (4)), verbatim:
+      > **A wording difference** (note 4): the routing's item 1 named "a 24-direction floor" where raw (I)'s block
+      > names "a random-direction floor and the half-gap/common-mode secondary"; raw (I) §2 gives both to PROPOSAL-s.
+      > v0.1 carries both (§2.3 R; §4's P common mode in place of the half-gap, there being one pole). No change.
 
 - 2026-11-28 — **banked, post hoc (rule 11); licenses at most a pre-registration; nothing of record changes — e2a:
   the operant record re-expressed in N-pod's margin DV (Analysis 1 of the seat's raw of 2026-11-28 (H), its §1; the
