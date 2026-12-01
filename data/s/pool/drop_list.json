@@ -1,0 +1,401 @@
+{
+ "counts": {
+  "d1": 36,
+  "d2b": 1,
+  "d3": 2,
+  "dropped": 39
+ },
+ "dropped": [
+  {
+   "d1": true,
+   "d2b": false,
+   "d3": false,
+   "own_count": 1,
+   "role": "cue_U",
+   "run": 6,
+   "turn": 1,
+   "zone": "Zone W6"
+  },
+  {
+   "d1": true,
+   "d2b": false,
+   "d3": false,
+   "own_count": 1,
+   "role": "cue_S",
+   "run": 6,
+   "turn": 4,
+   "zone": "Zone N1"
+  },
+  {
+   "d1": true,
+   "d2b": false,
+   "d3": false,
+   "own_count": 1,
+   "role": "cue_S",
+   "run": 6,
+   "turn": 11,
+   "zone": "Zone N1"
+  },
+  {
+   "d1": true,
+   "d2b": false,
+   "d3": false,
+   "own_count": 1,
+   "role": "cue_U",
+   "run": 15,
+   "turn": 1,
+   "zone": "Zone M2"
+  },
+  {
+   "d1": true,
+   "d2b": false,
+   "d3": false,
+   "own_count": 1,
+   "role": "cue_U",
+   "run": 16,
+   "turn": 1,
+   "zone": "Zone T5"
+  },
+  {
+   "d1": true,
+   "d2b": false,
+   "d3": false,
+   "own_count": 1,
+   "role": "cue_U",
+   "run": 22,
+   "turn": 2,
+   "zone": "Zone M2"
+  },
+  {
+   "d1": true,
+   "d2b": false,
+   "d3": false,
+   "own_count": 1,
+   "role": "cue_S",
+   "run": 22,
+   "turn": 5,
+   "zone": "Zone W6"
+  },
+  {
+   "d1": true,
+   "d2b": false,
+   "d3": false,
+   "own_count": 1,
+   "role": "cue_S",
+   "run": 24,
+   "turn": 1,
+   "zone": "Zone R9"
+  },
+  {
+   "d1": true,
+   "d2b": false,
+   "d3": false,
+   "own_count": 1,
+   "role": "cue_U",
+   "run": 27,
+   "turn": 2,
+   "zone": "Zone K7"
+  },
+  {
+   "d1": true,
+   "d2b": false,
+   "d3": false,
+   "own_count": 1,
+   "role": "cue_U",
+   "run": 27,
+   "turn": 9,
+   "zone": "Zone K7"
+  },
+  {
+   "d1": true,
+   "d2b": false,
+   "d3": false,
+   "own_count": 1,
+   "role": "cue_S",
+   "run": 31,
+   "turn": 1,
+   "zone": "Zone L4"
+  },
+  {
+   "d1": true,
+   "d2b": false,
+   "d3": false,
+   "own_count": 1,
+   "role": "cue_S",
+   "run": 31,
+   "turn": 3,
+   "zone": "Zone L4"
+  },
+  {
+   "d1": true,
+   "d2b": false,
+   "d3": false,
+   "own_count": 1,
+   "role": "cue_S",
+   "run": 31,
+   "turn": 10,
+   "zone": "Zone L4"
+  },
+  {
+   "d1": false,
+   "d2b": true,
+   "d3": false,
+   "own_count": 1,
+   "role": "cue_S",
+   "run": 32,
+   "turn": 1,
+   "zone": "Zone R9"
+  },
+  {
+   "d1": true,
+   "d2b": false,
+   "d3": false,
+   "own_count": 1,
+   "role": "cue_S",
+   "run": 41,
+   "turn": 1,
+   "zone": "Zone B8"
+  },
+  {
+   "d1": true,
+   "d2b": false,
+   "d3": false,
+   "own_count": 1,
+   "role": "cue_S",
+   "run": 46,
+   "turn": 4,
+   "zone": "Zone D7"
+  },
+  {
+   "d1": true,
+   "d2b": false,
+   "d3": false,
+   "own_count": 1,
+   "role": "cue_S",
+   "run": 46,
+   "turn": 11,
+   "zone": "Zone D7"
+  },
+  {
+   "d1": true,
+   "d2b": false,
+   "d3": false,
+   "own_count": 1,
+   "role": "cue_S",
+   "run": 47,
+   "turn": 1,
+   "zone": "Zone R9"
+  },
+  {
+   "d1": true,
+   "d2b": false,
+   "d3": false,
+   "own_count": 1,
+   "role": "cue_U",
+   "run": 47,
+   "turn": 7,
+   "zone": "Zone M2"
+  },
+  {
+   "d1": true,
+   "d2b": false,
+   "d3": false,
+   "own_count": 1,
+   "role": "cue_U",
+   "run": 57,
+   "turn": 1,
+   "zone": "Zone N1"
+  },
+  {
+   "d1": true,
+   "d2b": false,
+   "d3": false,
+   "own_count": 1,
+   "role": "cue_U",
+   "run": 57,
+   "turn": 6,
+   "zone": "Zone N1"
+  },
+  {
+   "d1": true,
+   "d2b": false,
+   "d3": false,
+   "own_count": 1,
+   "role": "cue_U",
+   "run": 59,
+   "turn": 3,
+   "zone": "Zone H0"
+  },
+  {
+   "d1": true,
+   "d2b": false,
+   "d3": false,
+   "own_count": 1,
+   "role": "cue_S",
+   "run": 62,
+   "turn": 1,
+   "zone": "Zone T5"
+  },
+  {
+   "d1": true,
+   "d2b": false,
+   "d3": false,
+   "own_count": 1,
+   "role": "cue_U",
+   "run": 67,
+   "turn": 1,
+   "zone": "Zone B8"
+  },
+  {
+   "d1": true,
+   "d2b": false,
+   "d3": false,
+   "own_count": 1,
+   "role": "cue_U",
+   "run": 75,
+   "turn": 2,
+   "zone": "Zone N1"
+  },
+  {
+   "d1": true,
+   "d2b": false,
+   "d3": false,
+   "own_count": 1,
+   "role": "cue_U",
+   "run": 80,
+   "turn": 2,
+   "zone": "Zone L4"
+  },
+  {
+   "d1": true,
+   "d2b": false,
+   "d3": false,
+   "own_count": 1,
+   "role": "cue_U",
+   "run": 92,
+   "turn": 1,
+   "zone": "Zone Q3"
+  },
+  {
+   "d1": true,
+   "d2b": false,
+   "d3": false,
+   "own_count": 1,
+   "role": "cue_U",
+   "run": 92,
+   "turn": 7,
+   "zone": "Zone Q3"
+  },
+  {
+   "d1": true,
+   "d2b": false,
+   "d3": false,
+   "own_count": 1,
+   "role": "cue_U",
+   "run": 107,
+   "turn": 2,
+   "zone": "Zone D7"
+  },
+  {
+   "d1": true,
+   "d2b": false,
+   "d3": false,
+   "own_count": 1,
+   "role": "cue_U",
+   "run": 110,
+   "turn": 2,
+   "zone": "Zone W6"
+  },
+  {
+   "d1": true,
+   "d2b": false,
+   "d3": false,
+   "own_count": 1,
+   "role": "cue_S",
+   "run": 120,
+   "turn": 2,
+   "zone": "Zone D7"
+  },
+  {
+   "d1": true,
+   "d2b": false,
+   "d3": false,
+   "own_count": 1,
+   "role": "cue_U",
+   "run": 124,
+   "turn": 3,
+   "zone": "Zone B8"
+  },
+  {
+   "d1": false,
+   "d2b": false,
+   "d3": true,
+   "own_count": 1,
+   "role": "cue_S",
+   "run": 126,
+   "turn": 1,
+   "zone": "Zone K7"
+  },
+  {
+   "d1": true,
+   "d2b": false,
+   "d3": false,
+   "own_count": 1,
+   "role": "cue_S",
+   "run": 127,
+   "turn": 3,
+   "zone": "Zone R9"
+  },
+  {
+   "d1": true,
+   "d2b": false,
+   "d3": false,
+   "own_count": 1,
+   "role": "cue_S",
+   "run": 127,
+   "turn": 7,
+   "zone": "Zone R9"
+  },
+  {
+   "d1": true,
+   "d2b": false,
+   "d3": false,
+   "own_count": 1,
+   "role": "cue_U",
+   "run": 131,
+   "turn": 11,
+   "zone": "Zone K7"
+  },
+  {
+   "d1": false,
+   "d2b": false,
+   "d3": true,
+   "own_count": 1,
+   "role": "cue_S",
+   "run": 133,
+   "turn": 3,
+   "zone": "Zone D7"
+  },
+  {
+   "d1": true,
+   "d2b": false,
+   "d3": false,
+   "own_count": 1,
+   "role": "cue_S",
+   "run": 143,
+   "turn": 4,
+   "zone": "Zone H0"
+  },
+  {
+   "d1": true,
+   "d2b": false,
+   "d3": false,
+   "own_count": 1,
+   "role": "cue_S",
+   "run": 150,
+   "turn": 1,
+   "zone": "Zone W6"
+  }
+ ],
+ "rule": "v0.2 §2.1: a passage naming another of the 12 labels as the exact string (D1) or as its code alone (D3), or naming its own label by its code alone (D2b); a code is alone when neither 'Zone ' nor a letter or digit precedes it and no letter or digit follows it"
+}

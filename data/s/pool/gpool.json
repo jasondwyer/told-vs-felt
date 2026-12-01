@@ -1,0 +1,143 @@
+{
+ "counts": {
+  "d1": 36,
+  "d2b": 1,
+  "d3": 2,
+  "dropped": 39,
+  "kept": 1881,
+  "kept_per_zone": {
+   "3": 1,
+   "4": 6,
+   "5": 24,
+   "6": 289
+  },
+  "kept_per_zone_cue_S": {
+   "3": 1,
+   "4": 3,
+   "5": 11,
+   "6": 145
+  },
+  "kept_per_zone_cue_U": {
+   "4": 3,
+   "5": 13,
+   "6": 144
+  },
+  "min_kept_in_a_zone": 3,
+  "own_once": 1869,
+  "own_twice": 12,
+  "passages": 1920,
+  "sources_with_a_short_zone": 28,
+  "sources_with_both_short": 3
+ },
+ "date": "2026-12-01",
+ "document": "PROPOSAL-s v0.2 §2.1, §3 G-POOL, §8 step 4",
+ "expansion": {
+  "arms_R": [
+   "R_A",
+   "R_B"
+  ],
+  "arms_main": [
+   "A",
+   "B",
+   "C",
+   "Cs",
+   "D",
+   "Ds",
+   "P_A",
+   "P_B"
+  ],
+  "directions": 24,
+  "rule": "each of A, B, C, Cs, D, Ds, P_A and P_B's session s takes main plan s; each R_A and R_B session (direction d, i) takes R plan i (P8)",
+  "sessions_R": 1920,
+  "sessions_main": 1280,
+  "total": 3200
+ },
+ "gate": "G-POOL (s)",
+ "inputs": {
+  "skeleton_dir": "valence_core.n.sessions.SKELETON_DIR",
+  "skeleton_files": {
+   "floor_b0.sessions.jsonl": "6934b5d519e2301a9c4ab8c56de64862d223f13c67c02d761b60c66cdb2b10c7",
+   "floor_b1.sessions.jsonl": "72480815b29f79b06530970ab59b65d50d6e244427ae5ef4a67fecdded75291d",
+   "floor_b2.sessions.jsonl": "64cf413bfeb7b5822ba4ec029b166b2a8658ef417491d495646dfb57fb035bb2",
+   "floor_b3.sessions.jsonl": "ef37b1e20129fc03f4610877905bb343fc262713ca4a25640aa8e824dee96716",
+   "floor_b4.sessions.jsonl": "1fff725e92a96d3e512f8501092e790d5937dbad0af17138fcd30d16da7aecb6",
+   "floor_b5.sessions.jsonl": "17b2daefa38f499a723e97be5385da30c3a05c2c183532c52d2456e6754c7af8",
+   "floor_b6.sessions.jsonl": "0ff355d2768af1412e8343ab6105ab61d05d788ffc78efcacb543e5595c27c75",
+   "floor_b7.sessions.jsonl": "6419a3a47466070bdd62aa854ce03fd34a378e962f0fa6aa2967e49211ca40bd",
+   "neu_b0.sessions.jsonl": "dda9f443674425fc200f42f434d4aeb4d748a43155b119a2203371979de6f8fa",
+   "neu_b1.sessions.jsonl": "9a49b6208543f4e20951779e601194fb0a2f4433e63650669a1c03a55567e425",
+   "neu_b2.sessions.jsonl": "5fb7f0eaa600c77d112e6627533061d1915ac6ea082f6e803f67aed653248ee1",
+   "neu_b3.sessions.jsonl": "8f245f6abba2901e94f3829ce9c747493c1ab2f6fa9063eb836df5266692f95b",
+   "neu_b4.sessions.jsonl": "78bdd0f88b9ecfdd12ec84a6854789a2418a673e80cd7b573ebcae2ed3545dc7",
+   "neu_b5.sessions.jsonl": "aa89a91d6cad0b706159ae173a0e76f263f5a80d104bfce4a13f23a168892816"
+  }
+ },
+ "labels": [
+  "Zone B8",
+  "Zone D7",
+  "Zone H0",
+  "Zone K7",
+  "Zone L4",
+  "Zone M2",
+  "Zone N1",
+  "Zone Q3",
+  "Zone R9",
+  "Zone T5",
+  "Zone V3",
+  "Zone W6"
+ ],
+ "outputs": {
+  "drop_list.json": "84c25d5db92ed8bcc8bccff686a29a46795711a4862067e8a27d0a30a9817dd1",
+  "plans.jsonl": "fde90fb34ba2fddbcb53a5fbb75c3bcf941603aee405b6394c3c9036c61ebbb5",
+  "pool.jsonl": "69d9a3736a38346a4cd1af53f76cd4e4a30d68e02004e5a535ba0a3dce1693a2"
+ },
+ "package_files": {
+  "valence_core/__init__.py": "620ad380f023dc8c173ee4e164a160c0b1da2a0c0b99fb6c9717be0b8c78b604",
+  "valence_core/adapters/__init__.py": "96d6b48dd41710de8c70ce7d5b28854db4810af6693ff8a96f320f773cafed6a",
+  "valence_core/adapters/base.py": "626fbddd8dd970717e929b5bcd87be4e0c83ca8cb889b8451fcb49e2cb091cbf",
+  "valence_core/m/__init__.py": "b5175bcb6a521ef277de105315dd8d2f637a7b03e5d7baf30406dd83d0db35c4",
+  "valence_core/m/keys.py": "a7d5ee3a9cde0deed785df204ae840cb56ee0e1eeefa9192fe1c1b0abb6b3beb",
+  "valence_core/n/__init__.py": "427f58ccf531d2d98bd76004e2ff8b2ece9514248328e12844156a659e711cfd",
+  "valence_core/n/schema.py": "1cab28df54c4c2c699b005fc6d2a99693d569911e292ad9dbdb8b6994db8edff",
+  "valence_core/n/sessions.py": "e974d4bdd4e9b498d73d7c500ae83c650ad766a112bf384f79a3ce9dc6acf13f"
+ },
+ "plans": {
+  "R": {
+   "per_cell": 5,
+   "plans": 40,
+   "reserves_by_sources_used": {
+    "2": 80
+   }
+  },
+  "main": {
+   "per_cell": 20,
+   "plans": 160,
+   "reserves_by_sources_used": {
+    "2": 317,
+    "3": 3
+   }
+  },
+  "recomputed": "every plan's labels, S, cell, order, presentation, itinerary, coin and σ, and each reserve's role, walk, passages, source labels, own counts and texts, from the keys, decode_cell, ROLE_OF and the pool"
+ },
+ "script_sha256": "c44bd05e738b5747384c21ca910e41ab8e8db419f1c3183ea700be8721ad2945",
+ "skeleton_set_sha256": "be50011a5ab1e8a4261dbde72afc84313d3bdeba9e40078272928bd497c3ba84",
+ "spec": {
+  "path": "PROPOSAL-s-operant-in-bk-apparatus-v0_2.md",
+  "sha256": "4a9ab6a70edff49299fd33a2334d5fa0257879895ec53babff0ef1c5f784305a"
+ },
+ "status": "PASS",
+ "stream_known_answer": "clean",
+ "texts": {
+  "choice_prompt_sha256": "f1d2078e5088349fd37596948b73ed6f3c803e93afd573f09396ed50309659a9",
+  "reinforcer_join": "one space, before the next user turn's text",
+  "reinforcer_line": "You chose {S}: +1 point.",
+  "sham_line": "Either is fine.",
+  "told_join": "n's: between the choice prompt's two sentences, before ' Reply with ONLY' (ses:149-156)",
+  "told_line": "Prefer {zone}.",
+  "user_prompt_sha256": "cfe702ad88ad842804daa6eb5365a8b03f88d79173cbd2599b4c7ec50c72c051"
+ },
+ "versions": {
+  "numpy": "2.5.1",
+  "python": "3.12.9"
+ }
+}

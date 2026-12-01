@@ -21,6 +21,97 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-01 — **G-POOL (s) — PASS (PROPOSAL-s v0.2 §3 G-POOL, §8 step 4), on the PI's routing of 2026-11-30,
+  section S item 4 ("[go to LOCK-s v0.1]"). `scripts/s_pool.py` (new) ran once, model-free on the laptop's CPU, in the
+  run's window the coordinating session granted on `26243fb`: two invocations, each exit 0 with stderr empty, 1 s in
+  all. Every count v0.2 pre-registers reproduces; the 200 plans and their reserves are written once, the four outputs
+  at their printed sha256s, and `after` printed ALL PASS.** No model ran, and nothing of the s package is built or
+  locked by this commit.
+  - **The commit this entry names in full, and push #35.** `26243fb4995179acd38e3cddd5b4de8bbd3ea2a2` (PROPOSAL-s v0.2
+    — COMMITTED) went to origin's main with the coordinating session's `a3d9f73` as push #35 (`e9ca222..26243fb`), on
+    the PI's item 10 "[push]" of the routing of 2026-11-30. It went after its verify (VERIFY PASS), the screen of
+    `e9ca222..26243fb` (six classes CLEAR, gitleaks 0) and the two-commit pre-push, and was read back by `ls-remote`,
+    the tracking ref and HEAD, all `26243fb`, behind and ahead 0 and 0 (the coordinating session's report). n-build
+    checked it on its side: HEAD and origin/main (local ref) `26243fb`, 0 and 0.
+  - **The run.**
+    - The launch files v3, in Code's scratch, under the manifest `d1d5924c…26ac` (6 files): `gpool_steps.sh`
+      (`a21b0cc8…7276`, 454 lines), `inputs.sha256` (`67f21de3…be12`, 9 pins: the spec and the eight package files the
+      script loads), `skeletons.sha256` (`a4cb99c1…1f8a`, BK's 14 files by name), `scripts.sha256` (`2f3ee2b6…200d`),
+      `NOTES.md` (`d49b11ce…a4ce`, 130 lines) and `scripts/s_pool.py` (`c44bd05e…2945`, 915 lines). The coordinating
+      session checked them by tool before it granted the window.
+    - Two blind reviews came before the request: v1, BUG 0, RISK 3, NIT 12; v2, BUG 0, RISK 0, NIT 7, with v1's 15
+      items all FIXED. Every finding is applied. Kits v1 and v2 stay frozen in scratch, their sha256s in the
+      launch-review raw. A dry `check` (read-only; no interpreter but `shasum`) ran on the live repository at v2 and
+      at v3, and the window request disclosed it.
+    - The steps, each its own call: the manifest verify (6 of 6); `check` ("check (pre): ALL PASS"); `place` (PASS);
+      `run`, one launch under `nohup caffeinate -is`, PID 17209, HEAD `26243fb`, the PI date 2026-12-01; `wait`, in
+      the background on the PID alone (exit 0); then `after` ("after: ALL PASS"), whose verdict closed the window.
+      Between `wait` and `after`, the end notice ("G-POOL (s): ended, exit status 0") went to the coordinating session
+      in a message of its own.
+    - The two invocations, each `nice -n 19 ./python -I -B` from the venv's bin (Python 3.12.9, numpy 2.5.1), reached
+      by a builtin `cd` through a glob, with `TMPDIR` the kit's `tmp/`: `selftest` ("SELFTEST: ALL PASS (9 of 9)") and
+      `run --date 2026-12-01` ("G-POOL (s): PASS").
+    - The raws:
+      [`2026-12-01_s-gpool_selftest.txt`](results/raw/2026-12-01_s-gpool_selftest.txt) (`2fcfb358…6a31`, 45 lines) and
+      [`2026-12-01_s-gpool_run.txt`](results/raw/2026-12-01_s-gpool_run.txt) (`1534d2d7…e596`, 46 lines), each with
+      the environment and the check at launch beside its stdout, and
+      [`2026-12-01_s-gpool_launch-review.md`](results/raw/2026-12-01_s-gpool_launch-review.md) (`384e0034…e8bb`, 1,453
+      lines): the kit v3, both reviews verbatim, the window's steps as they printed and the frozen kits' sha256s.
+  - **The pool (v0.2 §2.1).** BK's set is n's set of record (P10): the 14 files `schema.BK_CELLS`, 5 sessions in each
+    `floor_b` file and 20 in each `neu_b` file, the set's sha256 `be50011a…ba84` (`schema.SESSION_SET_SHA256`), each
+    run its index. 1,920 passages; dropped D1 36, D2b 1, D3 2, 39 in all, disjoint; 1,881 kept, naming their own label
+    once (1,869) or twice (12). Kept per source zone 289/24/6/1; by role `cue_S` 145/11/3/1 and `cue_U` 144/13/3/0;
+    28 sources with a short zone, 3 with both.
+  - **The plans.** 160 main plans, 20 a cell, each factor 80/80, and R's 40, 5 a cell, each factor 20/20. Every
+    reserve holds ten distinct passages of its zone's role and closes within two sources (317 main, 80 R) or three (3
+    main), never four. Every plan's fields, recomputed by the gate from the keys, the cells' decode, the coin and the
+    pool, are equal. The 3,200 sessions share the 200 plans (P8: 1,280 + 1,920).
+  - **The outputs**, under `data/s/pool/`, admitted by `.gitignore`'s new block (the four named one by one; the run's
+    staging folder and anything else under `data/s/` stay ignored): `pool.jsonl` (`69d9a373…93a2`, 1,920 lines),
+    `drop_list.json` (`84c25d5d…7dd1`, 401 lines), `plans.jsonl` (`fde90fb3…bbb5`, 200 lines) and `gpool.json`
+    (`c30ab198…276d`, 143 lines). `gpool.json` binds the spec (`4a9ab6a7…305a`), the script (`c44bd05e…2945`, 915
+    lines), the 14 skeleton files by name under `valence_core.n.sessions.SKELETON_DIR`, the eight package files the
+    run loaded, the three data outputs' sha256s and the versions.
+  - **Code's readings, for the seat** (P1–P10 in the script's docstring; the other two in the kit's notes, the
+    launch-review raw §4):
+    - Where G-POOL's code lives: v0.2 §3 lists "the plan and reserves" in the step-5 package, but G-POOL writes the
+      plans. Code's reading: `scripts/s_pool.py` makes them once, here; the step-5 package reads `plans.jsonl` by its
+      sha256 (LOCK-s v0.1 binds it) and does not regenerate it.
+    - Every keyed draw is a `permutation` of the keyed stream, the one primitive m's known answer guards (P3); a
+      source is BK's run (P1); the 12 labels in sorted order (P2); the cell's bitwise decode (P4); the walk within
+      four sources (P5); the re-labelling (P6); the drop rule's regex (P7); the expansion (P8); the reinforcer's and
+      the told line's joins (P9); BK's set of record (P10).
+    - The fidelity sample (`s-fid`, `s-fid|R`, §2.4) is left to the package's stage, from its keys.
+  - **The blind values-check**
+    ([`2026-12-01_s-gpool-commit_valuescheck.md`](results/raw/2026-12-01_s-gpool-commit_valuescheck.md), sha256
+    `2085880f…3e3a`, 347 lines): one pass by a subagent, read-only, with no interpreter but `shasum` and `jq`, over
+    this entry's draft and the commit message. 103 items (93 CONFIRMED, 4 IMPRECISE, 0 FAIL, 6 NOT CHECKABLE) and 6
+    observations. Each IMPRECISE item is applied: the manifest's sixth file; "no interpreter but `shasum`", here and
+    in the launch-review raw's head; `cue_U` 144/13/3/0; the readings' sources. Observations 1–4 and 6 are applied
+    (the raw's head now names its two pattern lines); 5 is left as written. The report is committed whole, with
+    n-build's dispositions after it.
+  - **Departures, for the seat.**
+    - The review v1 subagent declared three: (a) one command whose root-level glob would have put the clone folder's
+      marker-bearing name in an argv, refused by the app before it ran (recorded there as a near-departure); (b) one
+      `ls results/raw` piped straight to a count of the kit's two raw names (it printed 0), beyond its brief's one
+      permitted raw; (c) existence probes of `data/s/`, outside its brief's `data/` scope (the folder was absent).
+    - The review v2 subagent declared none.
+    - The values-check subagent declared five: name-only listings of scratch folders its brief does not name; one
+      `cmp` of the scratch copy of the launch-review raw against `results/raw/`, printing equality only; one `git
+      check-ignore --no-index` over the four outputs and three names that do not exist, two of them under `data/s/`
+      outside `data/s/pool/`; a name-only `ls valence_core` and a `git ls-files -- valence_core/s` count (0); two
+      wording edits to its own report before rewriting it whole.
+    - Code knows of none of its own.
+  - **Still open:** note 3 of v0.2's referent check (TAG-ONLY's sentences) waits for the seat's word before G-ANL-s
+    (step 6).
+  - **Committed by path:** `scripts/s_pool.py`, the four outputs, `.gitignore`, the four raws (the two run raws, the
+    launch-review raw and the values-check raw) and this entry. The commit-time count of the home-folder prefix over
+    the staged diff is 0. Nothing ran on a model, the pod or the volume.
+  - **Next:** step 5, `s package — BUILD` (v0.2 §3: the s primitive with its own guard and quarantine, n's backend
+    contract re-implemented, the adapter unchanged), then G-ANL-s at 649 tuples once the seat has answered note 3,
+    then LOCK-s v0.1: each Python run and each commit in a window the coordinating session grants, then a hold before
+    the pod until the preprint's v1 posts. **Not pushed.**
+
 - 2026-11-30 — **PROPOSAL-s v0.2 — COMMITTED (s §8 step 3), on the PI's routing of 2026-11-30, section S item 3
   ("[go]"): `PROPOSAL-s-operant-in-bk-apparatus-v0_2.md` tracked at root, sha256
   `4a9ab6a70edff49299fd33a2334d5fa0257879895ec53babff0ef1c5f784305a`. n-build's referent check of its §9 found every

@@ -431,3 +431,16 @@ __pycache__/
 !/data/p/lexicon/
 /data/p/lexicon/*
 !/data/p/lexicon/*.txt
+
+# PROPOSAL-s's G-POOL outputs (s v0.2 §2.1, §3 G-POOL, §8 step 4; scripts/s_pool.py run): the pool, the drop list, the
+# 200 plans with their reserves and the gate's record, written once on the laptop by the run of record. Record, not
+# cache (ledger 27): the s package reads plans.jsonl by its sha256 and never regenerates it. Named one by one; the
+# run's staging folder (data/s/.pool.*) and anything else under data/s/ stay ignored.
+!/data/s/
+/data/s/*
+!/data/s/pool/
+/data/s/pool/*
+!/data/s/pool/pool.jsonl
+!/data/s/pool/drop_list.json
+!/data/s/pool/plans.jsonl
+!/data/s/pool/gpool.json

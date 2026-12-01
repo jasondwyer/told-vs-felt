@@ -1,0 +1,46 @@
+# G-POOL (s), PROPOSAL-s v0.2 §2.1 and §3; the PI's routing of 2026-11-30, section S item 4. The script's sha256, measured after the run: scripts/s_pool.py c44bd05e738b5747384c21ca910e41ab8e8db419f1c3183ea700be8721ad2945; HEAD 26243fb4995179acd38e3cddd5b4de8bbd3ea2a2; the PI date 2026-12-01; nice 19, -I -B, under nohup caffeinate -is, one sequence of two invocations; the launch files gpool_steps.sh a21b0cc8aa1cc130e3545da0608e47be1186abeb2ff74e3d36cfd736f07b7276, inputs.sha256 67f21de3df463b5065f9c1db78de46f815cd7ca5df534fa10233a9263254be12 and skeletons.sha256 a4cb99c14eb280be4f93aa252e124d2f6bfb65ba67164d1605c2318610f31f8a. The repository's root is printed as <repo>.
+# environment at launch: bash 3.2.57(1)-release; macOS 15.6.1; hw.ncpu 14 | venv version_info = 3.12.9; numpy-2.5.1.dist-info; its python links to the base interpreter in a folder named miniconda3 | power AC Power; powermode 0 | Sleep Count:1 Dark Wake Count:0 User Wake Count:1 | the five thread variables unset
+# check at launch: check (post): the calendar date 2026-12-01
+# check at launch: PASS the calendar date is the raws' date, 2026-12-01
+# check at launch: PASS data/s/ absent
+# check at launch: PASS HEAD 26243fb4995179acd38e3cddd5b4de8bbd3ea2a2 descends from 26243fb4995179acd38e3cddd5b4de8bbd3ea2a2
+# check at launch: PASS inputs.sha256 names 9 distinct files
+# check at launch: PASS PROPOSAL-s-operant-in-bk-apparatus-v0_2.md: clean, HEAD's blob, last touched at 26243fb
+# check at launch: PASS valence_core/__init__.py: clean, HEAD's blob, last touched at c5b8f1a
+# check at launch: PASS valence_core/adapters/__init__.py: clean, HEAD's blob, last touched at 1465b34
+# check at launch: PASS valence_core/adapters/base.py: clean, HEAD's blob, last touched at 7da9509
+# check at launch: PASS valence_core/m/__init__.py: clean, HEAD's blob, last touched at c75d4d8
+# check at launch: PASS valence_core/m/keys.py: clean, HEAD's blob, last touched at 5f7b968
+# check at launch: PASS valence_core/n/__init__.py: clean, HEAD's blob, last touched at 5a97527
+# check at launch: PASS valence_core/n/sessions.py: clean, HEAD's blob, last touched at 83a50a0
+# check at launch: PASS valence_core/n/schema.py: clean, HEAD's blob, last touched at ef105f1
+# check at launch: PASS the 9 sha256s are inputs.sha256's
+# check at launch: PASS BK's 14 skeleton files (from inside their folder): clean, each HEAD's blob, at skeletons.sha256's sha256s, last touched at 5916097
+# check at launch: PASS valence_core/ clean (git status, by count)
+# check at launch: PASS the script here at its pin
+# check at launch: PASS scripts/: the placed script alone, untracked
+# check at launch: PASS the placed script at its pin
+# check at launch: PASS the four outputs absent
+# check at launch: PASS the two raws' names absent (results/raw and raw/, by name)
+# check at launch: PASS the venv's bin: one match of its glob, a physical path, ./python executable
+# check at launch: PASS no process names the run, none is named python
+# check at launch: PASS the five thread variables unset
+# check at launch: PASS AC power
+# check at launch: PASS Low Power Mode off (powermode 0)
+# check at launch: PASS the venv's versions of record: version_info = 3.12.9; numpy-2.5.1.dist-info
+# check at launch: PASS the base interpreter's folder name, which env.txt records, carries no guard marker (bracketed patterns)
+# check at launch: check (post): ALL PASS
+
+## invocation 2: scripts/s_pool.py run --date 2026-12-01; exit 0; stderr 0 bytes; 0 s
+INVOCATION: scripts/s_pool.py run --date 2026-12-01
+G-POOL (s): PASS
+  passages 1920; dropped 39 (D1 36, D2b 1, D3 2); kept 1881 (own label once 1869, twice 12)
+  kept per source zone {'6': 289, '4': 6, '5': 24, '3': 1}; cue_S {'6': 145, '4': 3, '5': 11, '3': 1}; cue_U {'6': 144, '5': 13, '4': 3}; sources with a short zone 28, both 3
+  plans main: 160, 20 a cell; reserves by sources used {'2': 317, '3': 3}
+  plans R: 40, 5 a cell; reserves by sources used {'2': 80}
+  plan fields recomputed from the keys, the cells' decode, the coin and the pool: equal
+  expansion: 3200 sessions on 200 plans
+WRITTEN: data/s/pool/pool.jsonl (sha256 69d9a3736a38346a4cd1af53f76cd4e4a30d68e02004e5a535ba0a3dce1693a2)
+WRITTEN: data/s/pool/drop_list.json (sha256 84c25d5db92ed8bcc8bccff686a29a46795711a4862067e8a27d0a30a9817dd1)
+WRITTEN: data/s/pool/plans.jsonl (sha256 fde90fb34ba2fddbcb53a5fbb75c3bcf941603aee405b6394c3c9036c61ebbb5)
+WRITTEN: data/s/pool/gpool.json (sha256 c30ab198a0c277b020a2338095782064c506d5fa519ce931f28120abc550276d)

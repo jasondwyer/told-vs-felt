@@ -1,0 +1,45 @@
+# G-POOL (s), PROPOSAL-s v0.2 §2.1 and §3; the PI's routing of 2026-11-30, section S item 4. The script's sha256, measured after the run: scripts/s_pool.py c44bd05e738b5747384c21ca910e41ab8e8db419f1c3183ea700be8721ad2945; HEAD 26243fb4995179acd38e3cddd5b4de8bbd3ea2a2; the PI date 2026-12-01; nice 19, -I -B, under nohup caffeinate -is, one sequence of two invocations; the launch files gpool_steps.sh a21b0cc8aa1cc130e3545da0608e47be1186abeb2ff74e3d36cfd736f07b7276, inputs.sha256 67f21de3df463b5065f9c1db78de46f815cd7ca5df534fa10233a9263254be12 and skeletons.sha256 a4cb99c14eb280be4f93aa252e124d2f6bfb65ba67164d1605c2318610f31f8a. The repository's root is printed as <repo>.
+# environment at launch: bash 3.2.57(1)-release; macOS 15.6.1; hw.ncpu 14 | venv version_info = 3.12.9; numpy-2.5.1.dist-info; its python links to the base interpreter in a folder named miniconda3 | power AC Power; powermode 0 | Sleep Count:1 Dark Wake Count:0 User Wake Count:1 | the five thread variables unset
+# check at launch: check (post): the calendar date 2026-12-01
+# check at launch: PASS the calendar date is the raws' date, 2026-12-01
+# check at launch: PASS data/s/ absent
+# check at launch: PASS HEAD 26243fb4995179acd38e3cddd5b4de8bbd3ea2a2 descends from 26243fb4995179acd38e3cddd5b4de8bbd3ea2a2
+# check at launch: PASS inputs.sha256 names 9 distinct files
+# check at launch: PASS PROPOSAL-s-operant-in-bk-apparatus-v0_2.md: clean, HEAD's blob, last touched at 26243fb
+# check at launch: PASS valence_core/__init__.py: clean, HEAD's blob, last touched at c5b8f1a
+# check at launch: PASS valence_core/adapters/__init__.py: clean, HEAD's blob, last touched at 1465b34
+# check at launch: PASS valence_core/adapters/base.py: clean, HEAD's blob, last touched at 7da9509
+# check at launch: PASS valence_core/m/__init__.py: clean, HEAD's blob, last touched at c75d4d8
+# check at launch: PASS valence_core/m/keys.py: clean, HEAD's blob, last touched at 5f7b968
+# check at launch: PASS valence_core/n/__init__.py: clean, HEAD's blob, last touched at 5a97527
+# check at launch: PASS valence_core/n/sessions.py: clean, HEAD's blob, last touched at 83a50a0
+# check at launch: PASS valence_core/n/schema.py: clean, HEAD's blob, last touched at ef105f1
+# check at launch: PASS the 9 sha256s are inputs.sha256's
+# check at launch: PASS BK's 14 skeleton files (from inside their folder): clean, each HEAD's blob, at skeletons.sha256's sha256s, last touched at 5916097
+# check at launch: PASS valence_core/ clean (git status, by count)
+# check at launch: PASS the script here at its pin
+# check at launch: PASS scripts/: the placed script alone, untracked
+# check at launch: PASS the placed script at its pin
+# check at launch: PASS the four outputs absent
+# check at launch: PASS the two raws' names absent (results/raw and raw/, by name)
+# check at launch: PASS the venv's bin: one match of its glob, a physical path, ./python executable
+# check at launch: PASS no process names the run, none is named python
+# check at launch: PASS the five thread variables unset
+# check at launch: PASS AC power
+# check at launch: PASS Low Power Mode off (powermode 0)
+# check at launch: PASS the venv's versions of record: version_info = 3.12.9; numpy-2.5.1.dist-info
+# check at launch: PASS the base interpreter's folder name, which env.txt records, carries no guard marker (bracketed patterns)
+# check at launch: check (post): ALL PASS
+
+## invocation 1: scripts/s_pool.py selftest; exit 0; stderr 0 bytes; 1 s
+INVOCATION: scripts/s_pool.py selftest
+PASS S1 the stream's known answer
+PASS S2 the drop rule's three classes and their boundaries
+PASS S3 re-labelling, and its three refusals (an own count of 0 or 3; the new label present)
+PASS S4 a reserve's walk, its wrap and its four-source bound
+PASS S5 the cells, their decode and the label draws
+PASS S6 a count off by one stops the build
+PASS S7 the prompts, the lines and their joins
+PASS S8 the full build on BK's files, twice, and its cross-checks
+PASS S9 write-once in a temporary folder
+SELFTEST: ALL PASS (9 of 9)
