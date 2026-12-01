@@ -21,6 +21,118 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-11-30 — **PROPOSAL-s v0.2 — COMMITTED (s §8 step 3), on the PI's routing of 2026-11-30, section S item 3
+  ("[go]"): `PROPOSAL-s-operant-in-bk-apparatus-v0_2.md` tracked at root, sha256
+  `4a9ab6a70edff49299fd33a2334d5fa0257879895ec53babff0ef1c5f784305a`. n-build's referent check of its §9 found every
+  referent equal and no unresolved substantive item, so step 3 proceeds; five minor residues are carried as dated
+  notes, one of them (TAG-ONLY's sentences) for the seat's word before G-ANL-s.** The unit is pre-registered under
+  PROPOSAL-s v0.2; nothing is built, locked or run by this commit. v0.1 and v0.0 move to `archive/`, uncommitted.
+  - **The commit this entry names in full:** the coordinating session's notes commit,
+    `a3d9f7382e11354720103ddfee20a49b6314b381`, this commit's parent. It committed the seat's answer to the referent
+    check of v0.1, that check as the check of record, and n-build's close line on it, which ends "A commit cannot name
+    its own hash; the next RESULTS entry names it in full."
+  - **The file.** v0.2's sha256, recomputed at write time, equals the routing's head (`4a9ab6a7…305a`, 47,471 bytes,
+    165 lines). v0.1 (`064b7ae8…1f08`) and v0.0 (`526946ef…d110`) move to
+    `archive/PROPOSAL-s-operant-in-bk-apparatus-v0_1.md` and `archive/PROPOSAL-s-operant-in-bk-apparatus-v0_0.md`,
+    uncommitted, each equal to its sha256 after the move: v0.2's header has "neither is committed, and both move to
+    `archive/` at step 3", and PROPOSAL-n's and PROPOSAL-p's v0.1 lie there the same way.
+  - **The record of §0.9: the PI's three routing blocks, their S sections verbatim.**
+    - 2026-11-28
+      ([`2026-11-28_banked-read-and-s_pi-routing.md`](results/raw/2026-11-28_banked-read-and-s_pi-routing.md),
+      sha256 `7bf71120…20f8`, §1, with §2's last line):
+
+      > S (PROPOSAL-s v0.0):
+      > 6. Code's pre-read (§8 step 2), returning a block to the seat: the referent check (§9); feasibility of the contingent loop in the OLMo primitive (a read before each free turn on a growing cache, teacher-forced label answers, the shadow as one final pass over the session's ids); the pool's re-labelling on the committed skeletons (droppable passages counted); G-TIME's prior from N-pod's timings; Code's questions. Nothing committed; v0.0 stays untracked at root until v0.1 [pre-read].
+      > 7. The PI's §0.9 decisions, for v0.1: (1) the date; (2) the rule-13 departure confirmed [confirm]; (3) dose cells: +1 alone [seat's default] / +1 and d_eq for A and B; (4) the floor: 24 × 40 [seat's default] / 12 × 40; (5) D_s [2026-12-31] and the pod budget [8 h]; (6) the order against N-lap and the preprint v1 [s's build after v1 posts; N-lap after Q-F3].
+      >
+      > PI: Route as given
+
+    - 2026-11-29
+      ([`2026-11-29_s-preread-answers_pi-routing.md`](results/raw/2026-11-29_s-preread-answers_pi-routing.md),
+      sha256 `3f7aac63…f0fd`, §1, with its last line):
+
+      > S (PROPOSAL-s):
+      > 1. The STOP conceded; ledger (94) recorded in v0.1 §0.3; v0.1 answers Q1–Q9 as its §10 disposes of them (arm B the imposed itinerary with branch probes; the primitive in n's per-read form, s's own guard, n's contract and adapter unchanged; Q3–Q4 not reached) [accept].
+      > 2. 0.7 (b): 5(f)(iii) departed from by declaration for s — retention recorded per read, a secondary by the last turn's zone; the primary's cell (arm, round) [PI's word: confirm; seat's default: confirm].
+      > 3. n-build: the referent check of v0.1 (§8 step 2; §9's list); any unresolved substantive item a STOP; else commit v0.1 by path (step 3): v0.0 to archive/, the two routing blocks (2026-11-28 and this) quoted as §0.9's record, the Clock D_s 2026-12-31; entry "PROPOSAL-s v0.1 — COMMITTED" [go].
+      > 4. Steps 4–7 on the laptop, model-free (G-POOL; the s package with its own primitive, guard and quarantine; G-ANL-s, 541 tuples; LOCK-s v0.1), then hold before the pod until the preprint's v1 posts [go to LOCK-s v0.1].
+      >
+      > PI: Route as given
+
+    - 2026-11-30
+      ([`2026-11-30_s-refcheck-answers_pi-routing.md`](results/raw/2026-11-30_s-refcheck-answers_pi-routing.md),
+      sha256 `ef00afb3…fe5a`, §1):
+
+      > S (PROPOSAL-s; n-build).
+      > 1. S1 and S2 conceded; ledger (95), (96); v0.2 answers Q1–Q3 and writes the nine notes in (its §10) [accept].
+      > 2. R_B and P_B — the increment's own floor and leak (1,120 sessions, ≈ 1.3–1.5 h; 8 h stands); the date 2026-11-30 for v0.2 [PI: accept (default: accept)].
+      > 3. Referent check of v0.2 (§8 step 2); any unresolved substantive item a STOP; then commit v0.2 by path with v0.0 and v0.1 to archive/ and the three routing blocks quoted; entry PROPOSAL-s v0.2 — COMMITTED [go].
+      > 4. Steps 4–7 (G-POOL with the reserves, the s package, G-ANL-s at 649, LOCK-s v0.1) laptop, model-free; hold before the pod until the preprint's v1 posts [go to LOCK-s v0.1].
+
+    - As the record stands: the 2026-11-28 block gives its decisions on v0.0's text, "Route as given" taking the
+      seat's defaults in its item 7; the 2026-11-29 block confirms 0.7 (b) on v0.1's text, and its item 3 routed
+      v0.1's commit, which the referent check stopped at step 2; the 2026-11-30 block accepts R_B and P_B and the
+      date 2026-11-30, on the PI's "accept", and routes v0.2 to this step.
+  - **§0.9's decisions, as the routings give them** (v0.2 §0.9's numbering):
+    1. The date: 2026-11-30 for v0.2 (2026-11-30, item 2).
+    2. 0.7 (a), the rule-13 departure: confirmed (2026-11-28, item 7 (2)); 0.7 (b), the declared departure from
+       5(f)(iii), retention recorded per read: confirmed (2026-11-29, item 2).
+    3. The dose cell: +1 alone (2026-11-28, item 7 (3), the seat's default).
+    4. The floor: 24 directions × 40 sessions (2026-11-28, item 7 (4), the seat's default), in both forms, R_A and
+       R_B (2026-11-30, item 2).
+    5. The Clock and the budget (2026-11-28, item 7 (5)): D_s = 2026-12-31, the day inclusive to 23:59:59 UTC,
+       committer date of LOCK-s v1.0; not locked by its date → NOT-RUN with no recourse (v0.2 §7.4). The pod budget
+       8 h, the cap set by the PI at LOCK-s v1.0 after G-TIME-s; v0.2 §2.6 projects ≈ 6–7.3 h.
+    6. The order: s's build after the preprint's v1 posts; N-lap after Q-F3 (2026-11-28, item 7 (6)).
+    7. R_B and P_B, the yoked floor and leak: accepted (2026-11-30, item 2).
+  - **The unit's state at this commit:** `PROPOSAL-s` *pre-registered under PROPOSAL-s v0.2; D_s = 2026-12-31;
+    unlocked.*
+  - **Step 1, the delta read** (at routing): HEAD `e9ca222`, equal to origin's main; v0.2 and the seat's answer hash
+    to the routing's head; 24 untracked names at root, v0.2 the new one; no s artifact (nothing tracked under
+    `valence_core/s/`, `data/s/`, `scripts/s_*`, `LOCK-s*` or `PROPOSAL-s*`; the five paths the raw's §1 names
+    absent on disk; no s-stage entry).
+  - **Step 2, the referent check**
+    ([`2026-11-30_s-v0_2_referent-check.md`](results/raw/2026-11-30_s-v0_2_referent-check.md), sha256 `2fea7885…70a1`,
+    n-build's, model-free, no Python): every §9 referent equal, with three of §9's anchors inexact (notes 1 and 5);
+    beyond §9, every other anchor of v0.2's body that Code checked equal but (92)'s raw (I) cite (note 2). Nothing is
+    substantive. The five dated notes (the raw's §3), for the seat's next version, LOCK-s v0.1 or the seat's word:
+    1. §9's (v0.2 line 139) "raw (I) … §4 item 4: the generic channel" is raw (I) §4 item 3, as v0.2 §0.3 cites it.
+    2. (92)'s "(raw (I) §1 items 2 and 4)" (v0.2 line 21, unchanged from v0.1): item 4 is the pairing lesson; the
+       instrumental-control point is raw (I) §0's second bullet and §4 item 4.
+    3. TAG-ONLY's sentences (v0.2 line 115) print "within Λ_AB", which is false where INC0's interval includes 0
+       with |mean C_AB| > Λ_AB. A form Code can build: the clause names the INC0 condition that holds. **For the
+       seat's word before G-ANL-s (step 6)**; steps 4–5 do not need it, since the sentence sets are G-ANL-s's (v0.2
+       line 72).
+    4. v0.2 line 13's anchor note: `e9ca222` adds one entry and two close lines above the R anchors, 203 lines, and
+       `a3d9f73` 218 more, 421 at this commit's base; the anchors are pinned at `705fa7f` and stand.
+    5. Two range ends, Code's own anchors carried into v0.2: `pr:109–119` (`Backend`) ends one line short of pr:120,
+       and `sch:547–555` (`expected_alpha`) one line short of sch:556. Both locate their definitions.
+  - **On n-build's close line at `a3d9f73`** (an observation of the coordinating session's values-check, passed with
+    no change asked): its ledger (96) bullet gives "≈ 1.3–1.5 h" beside "routing item 2; the seat's answer, §0". The
+    figure is routing item 2's and v0.2 line 7's; the seat's answer §0 has "≈ 1.25–1.53 h". It is not a quotation,
+    and the line stands as committed.
+  - **The blind values-check**
+    ([`2026-11-30_s-v0_2-commit_valuescheck.md`](results/raw/2026-11-30_s-v0_2-commit_valuescheck.md), sha256
+    `34944e46…eb3b`): one pass by a subagent, read-only, with no interpreter but `shasum` and `jq`, over the drafts
+    of the referent-check raw and of this entry. 90 items (79 CONFIRMED, 6 IMPRECISE, 0 FAIL, 5 NOT CHECKABLE) and
+    11 observations. Each IMPRECISE item was re-checked at source and applied:
+    - items 8 and 86, the "beyond §9" wording, now naming the anchor slips;
+    - item 16, `directions_L32.npy`'s abbreviation at v0.2 lines 31 and 140;
+    - item 25, α(+d_eq) = 2.1987891703950244 in sch:555's order;
+    - item 28, the identity bound's lines (L:900, L:904–905);
+    - item 30, the literals' bytes without the newline.
+    Observations 1, 2, 4–8 and 11 are applied, 3 is note 5, and 9 and 10 need nothing. Declared in the
+    referent-check raw's §4 for the seat: the check's two departures (a `grep -E` repetition count over the limit,
+    refused; patterns naming the s unit written plain), with Code's own of the second class; and the report's one
+    plain naming of the Q-F3 campaign's data folder (its line 278), which repeats Code's brief to it. The report is
+    committed whole, with n-build's dispositions after it.
+  - **Committed by path:** the proposal; the referent-check raw; the values-check raw; this entry. The commit-time
+    count of the home-folder prefix over the staged diff is 0. Nothing ran on a model.
+  - **Next:** steps 4–7 on the laptop, model-free, to LOCK-s v0.1: G-POOL with the reserves, `s package — BUILD`,
+    G-ANL-s at 649 tuples (after the seat's word on note 3) and LOCK-s v0.1, each Python run and each commit in a
+    window the coordinating session grants; then a hold before the pod until the preprint's v1 posts. **Not
+    pushed:** item 10's push ("[push]") is the coordinating session's, after this commit's verify and the screen.
+
 - 2026-11-30 — **The coordinating session's notes on the PI's routing of the seat's answer to n-build's referent
   check of PROPOSAL-s v0.1 (PI date 2026-11-30): the seat's raw, the referent-check block as the check of record and
   the dpo VERDICTS session's guard-marker note, committed here unchanged by path, with three close lines on
