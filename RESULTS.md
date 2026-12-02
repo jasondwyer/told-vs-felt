@@ -21,6 +21,180 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-02 — **s package — BUILD (PROPOSAL-s v0.2 §3, §8 step 5), on the PI's routing of 2026-11-30, section S
+  item 4 ("[go to LOCK-s v0.1]"), and of 2026-12-02, section S item 4 ("[go to LOCK-s v0.1, as routed]"):
+  `valence_core/s/` (11 files) and `scripts/s_sessions.py` committed, 12 new files and 3,624 lines. Six battery
+  windows tested them; the sixth passed 171 of 171 and 20 of 20, printed the package `b2443156…86ab` and killed
+  m39.** No model ran. Nothing of s is locked, and nothing is rendered: 5a waits on PI-1 and Q6.
+  - **The commit this entry names in full:** the coordinating session's notes commit,
+    `02a9c1601b346547d650856c8bd91364a4c8a3e9`, this commit's parent. It committed the seat's raw of 2026-12-02 on
+    n-build's referent-check notes and on G-POOL (s), with n-build's two close lines and the coordinating session's,
+    and its entry records push #36 (`26243fb..d561d42`).
+  - **How it was built:** model-free on the laptop, on Code's readings K1–K18, each pending the seat (block v4,
+    below).
+  - **Held for G-ANL-s (step 6): `scripts/s_analyze.py`** (`7331d2f5…8acd`, 454 lines), 5c, the analyzer's numeric
+    core, with a self-test of 20 cases.
+    - The seat's raw of 2026-12-02, §1: "the analyzer's file, which v2:70 names inside the s package, is committed at
+      G-ANL-s (step 6), the package BUILD (step 5) committing the primitive, the session loop, the plan reader and
+      the driver — as ref:21–24 reads it; the BUILD entry says so. Accepted."
+    - Block v4's §0 item 1 and K17 put the numeric core beside 5b. They yield to the seat's word.
+    - The file stays in Code's scratch at the kit6 manifest's sha256. Its self-test ran in windows 4–6, and the
+      mutation pass's m48–m55 are its mutants. None of the 12 files committed here refers to it.
+  - **What is built** (v0.2 §3). The kit6 manifest (`b3bc02ff…d2b9`, 13 files) holds each file's sha256; the line
+    counts follow each name.
+    - `valence_core/s/primitive.py` (`f715d07f…e2eb`, 413 lines): the s primitive.
+      - Its import guard admits `valence_core/s/` and `scripts/s_*.py`.
+      - Its quarantine refuses n's primitive, `valence_core.e2b.statepresent` and `valence_core.echo.maskedprefix` in
+        `sys.modules`, at import and at the start of every read.
+      - It re-implements n's backend contract (`Prefill`, `Backend`, `HFBackend`) on `adapters/base.py` and the
+        adapter, unchanged.
+      - It reads in n's per-read form: the shadow's prefill at d = 0, then the steered prefill over the same ids,
+        with the read position and every position outside the spans asserted unsteered.
+    - `schema.py` (`5e7f428d…4260`, 601): the arms, the read ids, the record and its checks, the pick rule, the unit
+      and its close line, and the stage identity.
+    - `session.py` (`f5f88b38…32ca`, 217): the growing session. It holds the forced phase, the choice turn, the
+      teacher-forced answer, the chosen zone's turn, the reinforcer and told lines, the spans so far, and the B-form
+      branch probes.
+    - `records.py` (`eecc7b9c…be8c`, 321): one JSONL line per read, the capture rows, the unit's close line and the
+      replay at resume.
+    - `runner.py` (`b3943c6d…28b2`, 498): the run order, the live G-VER (s) checks, the monitors, the cap, the pauses
+      and the report.
+    - `render.py` (`e82c073e…deb3`, 217): 5a's segments and join assertions, exercised by the self-test's 14 render
+      checks on character tokenizers, plain and merging. 5a's render itself is not run here.
+    - `plans.py` (`1bfaf8bb…c5ad`, 78): `plans.jsonl` and `gpool.json`, read by sha256.
+    - `guard.py` (`a6cb4005…2aaa`, 106): the package hash and the closure, which holds none of n's primitive, runner,
+      testing or hftiny, nor `valence_core/e2b/statepresent.py` or `valence_core/echo/maskedprefix.py`. Inside the
+      repository it refuses outputs outside `data/s/`, and it refuses any under the box's weights folder.
+    - `testing.py` (`ad5e6a2d…8065`, 151): a causal double, with toy plans and segments.
+    - `selftest.py` (`2153ee9d…84a4`, 848): 169 checks; the driver adds two, for the self-test's 171.
+    - `__init__.py` (`790012d5…4ccc`, 6).
+    - `scripts/s_sessions.py` (`1383a91e…5c75`, 168): the driver, with `--selftest`, `hashes` and `render` (5a, not
+      run). The box stages' commands (`gver`, `gtime`, `campaign`) come at §8 step 8, with the box's pins.
+  - **The six battery windows** ([`2026-12-02_s-build_windows.txt`](results/raw/2026-12-02_s-build_windows.txt),
+    `0099adf5…e636`, 3,269 lines).
+    - **How each ran:** from a scratch overlay, `d561d42`'s `valence_core/` (with `data/s/pool/` from window 2 on), by
+      `git archive`, plus the drafts. Each step was its own call. Each Python run was `./python -I -B` from the venv's
+      bin under `nice -n 19`, with the kit's TMPDIR.
+    - **Window 1, kit1 (12 drafts):** the self-test passed 100 of 100. The hashes printed the package `386c0a83…2618`
+      and the closure of 11 files.
+    - **Windows 2 and 3:** in window 2, kit2's self-test died in its last section before printing any line (exit 1).
+      In window 3, kit3's passed 167 of 168, failing on a float compared exactly. Each window ended there.
+    - **Window 4, kit4:** 168 of 168 and 20 of 20, with the package `02230074…972b` and the closure as window 1's.
+      The mutation pass: 52 KILLED and 3 SURVIVED of 55.
+    - **Window 5, kit5:** 170 of 170 and 20 of 20, with the package `e5c4968a…71fe` and the same closure. m18, m28,
+      m53 and m54 were KILLED.
+    - **Window 6, kit6:** 171 of 171 and 20 of 20, with the package `b2443156…86ab` and the same closure, its adapter
+      equal to LOCK-n's (L:1200). The mutation pass: m00 PASS, and m39 KILLED by kit6's new check, the only one of
+      the 171 to catch it.
+    - **The site check's laptop half (block v4's PI-2 proposal):** window 6 ran on `d561d42`, with the 12 files
+      committed here among its drafts, byte for byte (the kit6 manifest). This commit's parent, the notes commit,
+      changes from `d561d42` only RESULTS.md and files under `results/raw/`. Its `valence_core/` and `data/s/pool/`
+      trees are `d561d42`'s (`eee8483d…4cd2` and `fabc258b…338a`), the two trees the overlay was archived from.
+  - **The reviews** ([`2026-12-02_s-build_review.md`](results/raw/2026-12-02_s-build_review.md), `52c10f57…fe42`,
+    3,484 lines).
+    - **The survey of `valence_core/n/`,** by a read-only subagent (947 lines). The build started from it.
+    - **Two blind values-checks of the BUILD block**, each FAIL and IMPRECISE item applied in v3 or v4:
+      - of v2: 98 items (76 CONFIRMED, 12 IMPRECISE, 1 FAIL, 9 NOT CHECKABLE) and 11 observations;
+      - of v3: 98 items (85 CONFIRMED, 9 IMPRECISE, 2 FAIL, 2 NOT CHECKABLE) and 12 observations.
+    - **The blind review r1 of the drafts:** 35 findings (BUG 3, RISK 15, NIT 17) and 30 mutants. Code's
+      dispositions: 26 APPLIED, 6 APPLIED IN PART, 1 CARRIED (finding 8, to PI-2) and 2 LEFT (20 and 31).
+  - **The mutation pass** (the review raw's §4, "The mutation pass").
+    - **The list:** 55 mutants in window 4. Of review r1's thirty, 23 kept its old text and 6 were re-anchored; M24
+      was not carried. The other 26 are Code's own.
+    - **The result:** 52 KILLED and 3 SURVIVED:
+      - **m18 and m28,** faults in the test's design: m18's case looped over the tuple under test, and m28's fixture
+        never isolated the slot-identity clause. Both were fixed in kit5 and KILLED in window 5.
+      - **m39,** the ps:78 pause turned into `pass`: window 4's third test gap. Under m39, a turn that does not
+        compose after the read that spends the cap ends the stage CAP (or PAUSE, if the tail fires there), and the
+        turn is never reported (the review raw's §4.5, on m39). Code first read m39 as equivalent and told the
+        coordinating session so; it was to go to the seat as a declared equivalent mutant in this entry and the review
+        raw. Code withdrew the reading before either was written, so it never reached the seat. Kit6's fixture closes
+        the gap, and window 6 KILLED m39 by its check.
+    - **m53 and m54** were killed by crashes rather than by checks. Kit5 guards the analyzer's cases so that a crash
+      is a FAIL line, and window 5 killed both by "core: its cases ran to their end".
+  - **Code's readings, for the seat: K1–K18, each pending the seat.**
+    - **Where they are:** block v4 (`2644cc68…7f9f`, 475 lines), with the PI for the seat. Its placement is the PI's
+      word. Its K17 yields to the seat's word on the analyzer's file (above).
+    - **Six are put as questions,** with Code's default first; the build proceeds on the default:
+      - **Q1 (K1):** the span of an S-turn that follows an answer: (a) n's G-2, generalized; or (b) from `<|user|>`.
+      - **Q2 (K2):** a non-finite read of record leaves no pick. The default is a pause, with the ruling at the pause
+        deciding. The alternatives, if the rule is declared now: (i) the session ends there; (ii) a fallback pick,
+        `present[0]`.
+      - **Q3 (K3):** the B-form round-5 check reads. The defaults: (a) they are written as records not counted; (b) a
+        mismatch is a pause; (c) across a resume, they are checked against the master's records on disk; (d) they
+        are left out of the fidelity re-computation.
+      - **Q4 (K4):** the run order (default: §2.3's group order) and the pause scope.
+      - **Q5 (K5):** the monitor on s's launch order (default), or tiles of trials.
+      - **Q6 (K7):** canonical ids for the three plans that hold BK's two re-split passages (default), or BK's emitted
+        splits.
+  - **For the PI.**
+    - **PI-1, the tokenizer files.**
+      - 5a needs n's three pinned files.
+      - `tokenizer.json` is in the laptop's HF cache. The two configs (`fff5b944…3fc7`, `78afb564…e2f2`) are, at
+        those sha256s, in none of the places checked: the repo, the folder of Code's scratch where n's render kept
+        them (the scratch cleanup has cleared it), the laptop's HF cache (its copies differ), and the pod session's
+        scratch and the notes folder.
+      - Route (iii) is gone. The route is the PI's word: (i) the pod session copies the two files from the volume when
+        the pod next runs; or (ii) they are downloaded at the checkpoint's pinned revision and checked against the
+        manifest.
+    - **PI-2, the site check's box half,** at §8 step 8, before G-TIME-s. Its checks:
+      - the HF backend against `adapter.forward`, on a tiny config;
+      - a decode-only G-VER (s) trial;
+      - the round-5 pair, within one process and across two;
+      - from review r1's finding 8: a sampled master's read-1 call (its fresh path run first) against an unsampled
+        check call, within one process and across two.
+  - **Flagged** (review r1's dispositions applied in part or left, and the BUILD's own limits):
+    - **The stage identity:** s's has no weights sha256; n's has one (n's `schema.py:456`).
+    - **A stage whose last read reaches the cap** ends COMPLETE with `cap.hit` true; n ends CAP (n's
+      `runner.py:536–537`).
+    - **The report:** s's has no load times. The model load belongs to the stage commands at step 8.
+    - **Capture arrays** are made at their arm's campaign capacity for any stage holding an A or R_A unit, a G-TIME-s
+      stage or a G-VER trial included.
+    - **At a late resume,** every written capture row is re-hashed at load. G-TIME-s is to time this and the write
+      path.
+    - **The render's join classes:** choice → answer and answer → zone have no merge case of their own in the
+      self-test.
+    - **The import guard** admits an `s_*.py` in any folder named `scripts` (n's form, carried).
+    - **`take_answer`'s docstring** is unchanged. G-VER (s)'s decode check is the ids' own check.
+    - **Review r1's M24** (the replay's rebuilt-ids assertion) is not carried as a mutant; its law has its own check.
+    - **The box stages' commands** (`gver`, `gtime`, `campaign`) are not built; they come at step 8.
+  - **Not built or not run here:**
+    - 5a's render, after PI-1 and Q6 (commit "s — ids of record");
+    - G-ANL-s, at step 6, on the seat's word on note 3 (649 tuples, the six clause cases), committing
+      `scripts/s_analyze.py`;
+    - LOCK-s v0.1, at step 7;
+    - the box half of the site check and the box stages' commands, at step 8, on the PI's go after the preprint's v1
+      posts;
+    - G-READ-s's code, its own later step.
+  - **Departures, for the seat** (the review raw's §5, "Departures", and the values-check raw):
+    - **The subagents:** the survey subagent declared four kinds (block v4 §6 items 1–4, with Code's additions); the
+      first values-check subagent three, the second three, and the review subagent three. This commit's values-check
+      subagents declare theirs in their reports (the values-check raw).
+    - **Code's own:**
+      - (5) `ls -la` on a scratch folder that no longer exists;
+      - (6) an unpruned `find` by name over n's step-4 scratch, stopped at the time limit, which printed nothing;
+      - (7) 13 unpruned `find . -name '*.py'` in the drafts' scratch folder, in 8 commands;
+      - (8) the window 4 request's misstatement, corrected;
+      - (9) the m39 misstatement, withdrawn before this entry and the review raw were written; it never reached the
+        seat.
+  - **The blind values-checks**
+    ([`2026-12-02_s-build-commit_valuescheck.md`](results/raw/2026-12-02_s-build-commit_valuescheck.md),
+    `839bcb29…1f97`, 2,008 lines), each by its own read-only subagent:
+    - **A,** of this entry and the message: 121 items (102 CONFIRMED, 8 IMPRECISE, 0 FAIL, 11 NOT CHECKABLE) and 11
+      observations;
+    - **B,** of the raws' Code-written parts and their assembly: 123 items (95 CONFIRMED, 15 IMPRECISE, 5 FAIL, 8 NOT
+      CHECKABLE) and 12 observations;
+    - **C, the second pass,** of every edit after A and B, their dispositions and the raws' rebuild: 117 items (101
+      CONFIRMED, 8 IMPRECISE, 0 FAIL, 8 NOT CHECKABLE) and 8 observations.
+    - Every FAIL and IMPRECISE item was applied, in the checker's words or as the raw's dispositions say. The three
+      reports declare 4, 4 and 5 departures.
+  - **Committed by path:** the 12 files; the review raw, the windows raw and the values-check raw; this entry. There
+    is no `.gitignore` change: nothing under `data/s/` is new. The commit-time count of the home-folder prefix over
+    the staged diff is 0. Nothing ran on a model, the pod or the volume.
+  - **Next:** 5a, the render, after PI-1 and Q6; G-ANL-s at step 6, on the seat's word on note 3, with the analyzer's
+    file; LOCK-s v0.1 at step 7. Each Python run and each commit is in a window the coordinating session grants; then
+    a hold before the pod until the preprint's v1 posts. **Not pushed.**
+
 - 2026-12-02 — **The coordinating session's notes on the PI's routing of the seat's answer to the v0.2 referent
   check's notes and its read of G-POOL (s) (PI date 2026-12-02; "Route as given"): the seat's raw, committed here
   unchanged by path, with close lines on `26243fb`'s and `d561d42`'s entries; push #36 recorded; this commit's push is

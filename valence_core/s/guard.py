@@ -1,0 +1,106 @@
+"""PROPOSAL-s -- the package's own guard (v0.2 §3: "their digests bound in LOCK-s closure-style, as n's were on
+m's"; the survey's 3.5).
+
+  * ``package_sha256`` -- m's form (``m.resume.package_sha256_of``) over ``valence_core/s/*.py``;
+  * ``closure_from_modules`` -- {repo-relative path: sha256} for every ``valence_core`` module a process holds,
+    outside s. The exclusion is EXACT: ``valence_core.s`` and ``valence_core.s.*``; n's form
+    (``startswith("valence_core.n")``) with an ``s`` would also drop ``valence_core.session_e2a``, which m's resume
+    module imports and n's lock binds;
+  * ``closure_problems`` -- the closure holds none of n's primitive, runner, testing or hftiny (each imports n's
+    primitive, or is a test double);
+  * ``refuse_out`` -- s writes inside the repository only under ``data/s/``, and never under the box's weights;
+  * ``testing_import_problems`` -- no production module imports a test double at module level.
+"""
+from __future__ import annotations
+
+import ast
+import hashlib
+from pathlib import Path
+
+from ..m import resume as m_resume
+
+REPO = Path(__file__).resolve().parents[2]
+PACKAGE_DIR = Path(__file__).resolve().parent
+S_ROOT = REPO / "data" / "s"
+WEIGHTS_ROOT = Path("/workspace/models")
+PRODUCTION = ("schema", "session", "plans", "render", "primitive", "records", "runner", "guard")
+SELFTEST_ONLY = ("testing", "selftest")
+NEVER_IN_CLOSURE = ("valence_core/n/primitive.py", "valence_core/n/runner.py", "valence_core/n/testing.py",
+                    "valence_core/n/hftiny.py", "valence_core/e2b/statepresent.py", "valence_core/echo/maskedprefix.py")
+
+
+class GuardStop(SystemExit):
+    pass
+
+
+def package_sha256() -> str:
+    return m_resume.package_sha256_of(PACKAGE_DIR)
+
+
+def sha256_file(p: Path) -> str:
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def in_s(name: str) -> bool:
+    return name == "valence_core.s" or name.startswith("valence_core.s.")
+
+
+def closure_from_modules(modules: dict) -> dict[str, str]:
+    out = {}
+    for name, mod in sorted(modules.items()):
+        if not (name == "valence_core" or name.startswith("valence_core.")) or in_s(name):
+            continue
+        f = getattr(mod, "__file__", None)
+        if not f:
+            continue
+        p = Path(f).resolve()
+        try:
+            rel = p.relative_to(REPO).as_posix()
+        except ValueError:
+            raise GuardStop(f"{name} is imported from outside the repository")
+        out[rel] = sha256_file(p)
+    return out
+
+
+def closure_problems(closure: dict) -> list[str]:
+    return [f"the closure holds {p}" for p in NEVER_IN_CLOSURE if p in closure]
+
+
+def _within(p: Path, root: Path) -> bool:
+    try:
+        p.relative_to(root)
+        return True
+    except ValueError:
+        return False
+
+
+def refuse_out(path) -> Path:
+    p = Path(path).resolve()
+    if _within(p, WEIGHTS_ROOT):
+        raise GuardStop(f"s writes nothing under {WEIGHTS_ROOT}")
+    if _within(p, REPO) and not _within(p, S_ROOT.resolve()):
+        raise GuardStop(f"s writes inside the repository only under data/s/, not {p}")
+    return p
+
+
+def refuse_test_out(path) -> Path:
+    p = Path(path).resolve()
+    if _within(p, REPO):
+        raise GuardStop("a test output is never written inside the repository")
+    return refuse_out(p)
+
+
+def testing_import_problems() -> list[str]:
+    probs = []
+    for m in PRODUCTION:
+        tree = ast.parse((PACKAGE_DIR / f"{m}.py").read_text(encoding="utf-8"))
+        for node in tree.body:
+            names = []
+            if isinstance(node, ast.ImportFrom):
+                names = [node.module or ""] + [a.name for a in node.names]
+            elif isinstance(node, ast.Import):
+                names = [a.name for a in node.names]
+            for nm in names:
+                if any(nm == d or nm.endswith("." + d) for d in SELFTEST_ONLY):
+                    probs.append(f"{m}.py imports {nm} at module level")
+    return probs

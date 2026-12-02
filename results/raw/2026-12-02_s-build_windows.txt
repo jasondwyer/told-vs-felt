@@ -1,0 +1,3269 @@
+# s package — BUILD (PROPOSAL-s v0.2 §3, §8 step 5): the battery windows 1–6, their kits, steps and outputs (the n-build session)
+
+PI dates 2026-12-01 (windows 1–5) and 2026-12-02 (window 6). Code (the n-build session).
+
+**How the windows ran.**
+- The coordinating session granted each window on `d561d42`.
+- Each ran model-free on the laptop, from a scratch overlay: the base's `valence_core/` (and from window 2 on
+  `data/s/pool/`), by `git archive`, plus the drafts.
+- Each step was its own call to its kit's `steps.sh`. In windows 4–6 some steps' calls also ran read-only commands
+  over the step's outputs and, by `diff`, the previous window's (`head`, `cut`, `awk`, `grep`, `wc`, `tr`, `diff`,
+  `tail` and `cat`); the commands are placed whole.
+- Python ran only inside `steps.sh`, reached by a `cd` into the venv's bin as `./python -I -B`, under `nice -n 19`,
+  with the kit's own TMPDIR.
+
+**The windows:**
+- window 1: kit1, four steps (place, check, the self-test and the hashes); the self-test passed 100 of 100;
+- window 2: kit2; its self-test died in its last section before printing any line (exit 1), and the window ended
+  there;
+- window 3: kit3; its self-test passed 167 of 168, failing a float compared exactly, and the window ended there;
+- window 4: kit4, all six steps, the mutation pass in the background: 168 of 168, 20 of 20, and 52 KILLED and
+  3 SURVIVED of 55;
+- window 5: kit5, all six steps: 170 of 170, 20 of 20, and 4 KILLED of 4;
+- window 6: kit6, all six steps: 171 of 171, 20 of 20, and 1 KILLED of 1.
+
+**How this raw was made.**
+- Each step's command and printed output were extracted by `jq` from the n-build session's transcript, by the call's
+  id, and placed verbatim.
+- Window 4's mutation pass ran in the background. Its launch notice is placed as it printed; the app's end notice and
+  the background output file follow it, before the step's output files.
+- Each window's output files, kit1's steps file, `mutants.py`, the six manifests and the three `summary.json` files
+  are placed whole from scratch; kits 2–6's steps files as diffs (§2). The mutation lists are in the review raw's §4.
+- In every command, output and file below:
+  - the repository's root is printed as `<repo>`;
+  - the scratch root is printed as `<scratch>`;
+  - the session's temporary folder is printed as `<session-tmp>`;
+  - the background task's id is printed as `<bg-id>`, and the tool call's id in the app's end notice as `<call-id>`.
+
+  Nothing else is changed, except that a file without a final newline (the three `summary.json` files) gets one, so
+  §6 shows each of them one line longer than its count in §1.
+- kit2's folder also held `olds/`: 55 files, each one mutant's old text, written to check that each text occurs once
+  in its draft. No step read them, and they stay in scratch.
+
+**Contents.**
+- §1: the kits, with each file's sha256 and line count.
+- §2: the steps file: kit1's whole, then each kit's diff from the one before.
+- §3: the mutation harness `mutants.py`, whole. Its three lists are in the review raw's §4.
+- §4: the drafts' manifests, one per kit.
+- §5: the windows, one subsection each: per step, its command, its printed output and its output files.
+- §6: the mutation passes' `summary.json` files, for windows 4, 5 and 6.
+
+## 1. The kits
+
+Each file's sha256 by `shasum -a 256` and its line count by `wc -l`, read at assembly.
+
+````text
+4fe93faad655997fe2a794addb182410e978a0fdb852e2f32aaa54ee96710b15  kit1/steps.sh  54 lines
+191c71143b5fc632cd7db892582a2584505e4dae414ce50e44a4f0ee8a41908f  kit1/drafts.sha256  12 lines
+01ff5e679278d2110685df3ce56b4e40fa11dd0c3178a55a2d1b0c0f090b15cc  kit2/steps.sh  71 lines
+f263c24bf9ea1b5c3c6c9b09eccc9be5bb07b05b588b69b2b2543f2ef7913b74  kit2/drafts.sha256  13 lines
+862b9335fc6df61e32cb5046f0677a10acc5f344af1df91d4464d22fee66c7b4  kit2/mutants.py  89 lines
+403bc08757b2bbaabfc008934b32eef6ff021895f1508d45927ef49be78e8b18  kit2/mutants.json  58 lines
+dbf92c2e44b1f162a6d3bd3da33fe281a42008b706d3c832116eca234e355eea  kit3/steps.sh  71 lines
+c4079ee83bae014c7df52dbf654f728417b79594ff9bb8c84db2d44a7b78168f  kit3/drafts.sha256  13 lines
+862b9335fc6df61e32cb5046f0677a10acc5f344af1df91d4464d22fee66c7b4  kit3/mutants.py  89 lines
+403bc08757b2bbaabfc008934b32eef6ff021895f1508d45927ef49be78e8b18  kit3/mutants.json  58 lines
+fcabe9641f7733443181134e971d4722adc0fb565355dd51d9003628d339c64e  kit4/steps.sh  71 lines
+e1ee807ac2850fd6de0585a814540c6f4a3ed74c0535af7765ba7ce7eaae7600  kit4/drafts.sha256  13 lines
+862b9335fc6df61e32cb5046f0677a10acc5f344af1df91d4464d22fee66c7b4  kit4/mutants.py  89 lines
+403bc08757b2bbaabfc008934b32eef6ff021895f1508d45927ef49be78e8b18  kit4/mutants.json  58 lines
+079e089c2a8567941b8aa635f763eb6f80650b98e4073e1bc1744b04c81eb4bd  kit4/runs/summary.json  763 lines
+89d989dd770e73f663896c2258ae955db208a8a0201472ac48f8c4a6e837b800  kit5/steps.sh  71 lines
+5bdb25b01e489b3c5b000dc54232130bbc4077ab1d890f1417daadf1b40159fc  kit5/drafts.sha256  13 lines
+862b9335fc6df61e32cb5046f0677a10acc5f344af1df91d4464d22fee66c7b4  kit5/mutants.py  89 lines
+17c280d1c4ed364c331c2198769cf3585430ac4f8ce382261d3a6ef400ec175d  kit5/mutants.json  37 lines
+a761bc10805fd197ac0b3c46f9e55edb7ce88c6b521d47060b6abd17e879addf  kit5/runs/summary.json  65 lines
+e5ecef3ba59f31859f2888c208c3172e79fb5584bbf0aa58c22ad17459401c6f  kit6/steps.sh  71 lines
+b3bc02ffffc53235fdfa2de7b756be5b7bc12e011bdac7529e57c57145d1d2b9  kit6/drafts.sha256  13 lines
+862b9335fc6df61e32cb5046f0677a10acc5f344af1df91d4464d22fee66c7b4  kit6/mutants.py  89 lines
+18ea4b91974d959828d09bf1b074782286616c0f5df229b1dca7d13ed987c2e8  kit6/mutants.json  16 lines
+47def012c4c164f1d3f1c49f76cdbc2ed52c74e82d6b74c70f115ba1fb3ea71e  kit6/runs/summary.json  25 lines
+````
+
+## 2. The steps file
+
+### 2.1 kit1/steps.sh, whole
+
+````bash
+#!/bin/bash
+# s package BUILD (PROPOSAL-s v0.2 §8 step 5), battery window 1: the package self-test and the hashes, model-free,
+# from a scratch overlay (HEAD's valence_core/ plus the drafts). Modes, each its own call:
+#   place     build the overlay afresh into overlay_<N> (N given), from HEAD's valence_core/ by git archive, then the
+#             drafts; check every draft against kit1/drafts.sha256; print the overlay's name. No Python.
+#   check     HEAD is the base; the overlay's drafts are the manifest's. No Python.
+#   selftest  scripts/s_sessions.py --selftest from the overlay (the venv's python, -I -B, nice 19, TMPDIR the kit's).
+#   hashes    scripts/s_sessions.py hashes from the overlay, the same way.
+# Outputs: kit1/raw/<mode>_{out,err,exit}.txt; the last line and the exit printed. No marker in any argv: the venv
+# is reached only by a builtin cd through a glob, inside a subshell.
+set -u
+R=<repo>
+B=<scratch>/s/sbuild
+K="$B/kit1"
+BASE=d561d42e8854b541b8bb5d5c7621caab84d78ba7
+mode=${1:-}
+case "$mode" in
+place)
+  n=${2:-}
+  [ -n "$n" ] || { echo "place needs N"; exit 2; }
+  O="$B/overlay_$n"
+  [ ! -e "$O" ] || { echo "FAIL: $O exists"; exit 1; }
+  [ "$(git -C "$R" rev-parse HEAD)" = "$BASE" ] || { echo "FAIL: HEAD is not the base"; exit 1; }
+  mkdir -p "$O/valence_core/s" "$O/scripts"
+  git -C "$R" archive "$BASE" valence_core | tar -x -C "$O"
+  [ -z "$(ls "$O/valence_core/s")" ] || { echo "FAIL: the base holds valence_core/s"; exit 1; }
+  cp "$B"/build/valence_core/s/*.py "$O/valence_core/s/"
+  cp "$B/build/scripts/s_sessions.py" "$O/scripts/"
+  ( cd "$O" && shasum -a 256 -c "$K/drafts.sha256" >/dev/null ) || { echo "FAIL: drafts"; exit 1; }
+  echo "PASS: overlay_$n placed"
+  ;;
+check)
+  n=${2:-}
+  O="$B/overlay_$n"
+  [ "$(git -C "$R" rev-parse HEAD)" = "$BASE" ] || { echo "FAIL: HEAD is not the base"; exit 1; }
+  ( cd "$O" && shasum -a 256 -c "$K/drafts.sha256" >/dev/null ) || { echo "FAIL: drafts"; exit 1; }
+  echo "PASS: check overlay_$n"
+  ;;
+selftest|hashes)
+  n=${2:-}
+  O="$B/overlay_$n"
+  mkdir -p "$K/raw" "$K/tmp"
+  [ ! -e "$K/raw/${mode}_out.txt" ] || { echo "FAIL: $mode ran already"; exit 1; }
+  if [ "$mode" = selftest ]; then arg=--selftest; else arg=hashes; fi
+  ( cd "$R"/jl*/.venv/bin && TMPDIR="$K/tmp" nice -n 19 ./python -I -B "$O/scripts/s_sessions.py" $arg ) \
+    > "$K/raw/${mode}_out.txt" 2> "$K/raw/${mode}_err.txt"
+  echo "exit $?" > "$K/raw/${mode}_exit.txt"
+  tail -1 "$K/raw/${mode}_out.txt"
+  cat "$K/raw/${mode}_exit.txt"
+  ;;
+*)
+  echo "usage: steps.sh place N | check N | selftest N | hashes N"; exit 2
+  ;;
+esac
+````
+
+### 2.2 kit2/steps.sh: its diff from kit1's
+
+````diff
+--- kit1/steps.sh
++++ kit2/steps.sh
+@@ -1,54 +1,71 @@
+ #!/bin/bash
+-# s package BUILD (PROPOSAL-s v0.2 §8 step 5), battery window 1: the package self-test and the hashes, model-free,
+-# from a scratch overlay (HEAD's valence_core/ plus the drafts). Modes, each its own call:
+-#   place     build the overlay afresh into overlay_<N> (N given), from HEAD's valence_core/ by git archive, then the
+-#             drafts; check every draft against kit1/drafts.sha256; print the overlay's name. No Python.
+-#   check     HEAD is the base; the overlay's drafts are the manifest's. No Python.
+-#   selftest  scripts/s_sessions.py --selftest from the overlay (the venv's python, -I -B, nice 19, TMPDIR the kit's).
+-#   hashes    scripts/s_sessions.py hashes from the overlay, the same way.
+-# Outputs: kit1/raw/<mode>_{out,err,exit}.txt; the last line and the exit printed. No marker in any argv: the venv
+-# is reached only by a builtin cd through a glob, inside a subshell.
++# s package BUILD (PROPOSAL-s v0.2 §8 step 5), battery window 2: the drafts after the blind review r1 and both value
++# checks. Model-free, from a scratch overlay: HEAD's valence_core/ and data/s/pool/ (git archive of the base) plus
++# the 13 drafts. Modes, each its own call:
++#   place N    build overlay_N afresh; every draft checked against kit2/drafts.sha256. No Python.
++#   check N    HEAD is the base; the overlay's drafts are the manifest's. No Python.
++#   selftest N scripts/s_sessions.py --selftest from the overlay.
++#   analyze N  scripts/s_analyze.py --selftest from the overlay.
++#   hashes N   scripts/s_sessions.py hashes from the overlay.
++#   mutants N  kit2/mutants.py over the overlay: the null mutant m00, then m01..m55 of kit2/mutants.json, each in a
++#              fresh copy; launched in the background by the caller, its end waited on by PID alone.
++# Python: the venv's, reached only by a builtin cd through a glob inside a subshell, as ./python -I -B, nice 19,
++# TMPDIR the kit's. Outputs: kit2/raw/<mode>_{out,err,exit}.txt and kit2/runs/ (the mutation pass).
+ set -u
+ R=<repo>
+ B=<scratch>/s/sbuild
+-K="$B/kit1"
++K="$B/kit2"
+ BASE=d561d42e8854b541b8bb5d5c7621caab84d78ba7
+ mode=${1:-}
++n=${2:-}
++[ -n "$n" ] || { echo "usage: steps.sh place|check|selftest|analyze|hashes|mutants N"; exit 2; }
++O="$B/overlay2_$n"
+ case "$mode" in
+ place)
+-  n=${2:-}
+-  [ -n "$n" ] || { echo "place needs N"; exit 2; }
+-  O="$B/overlay_$n"
+   [ ! -e "$O" ] || { echo "FAIL: $O exists"; exit 1; }
+   [ "$(git -C "$R" rev-parse HEAD)" = "$BASE" ] || { echo "FAIL: HEAD is not the base"; exit 1; }
++  mkdir -p "$O"
++  git -C "$R" archive "$BASE" valence_core data/s/pool | tar -x -C "$O"
++  [ ! -e "$O/valence_core/s" ] || { echo "FAIL: the base holds valence_core/s"; exit 1; }
+   mkdir -p "$O/valence_core/s" "$O/scripts"
+-  git -C "$R" archive "$BASE" valence_core | tar -x -C "$O"
+-  [ -z "$(ls "$O/valence_core/s")" ] || { echo "FAIL: the base holds valence_core/s"; exit 1; }
+   cp "$B"/build/valence_core/s/*.py "$O/valence_core/s/"
+-  cp "$B/build/scripts/s_sessions.py" "$O/scripts/"
++  cp "$B/build/scripts/s_sessions.py" "$B/build/scripts/s_analyze.py" "$O/scripts/"
+   ( cd "$O" && shasum -a 256 -c "$K/drafts.sha256" >/dev/null ) || { echo "FAIL: drafts"; exit 1; }
+-  echo "PASS: overlay_$n placed"
++  [ "$(ls "$O/data/s/pool" | tr '\n' ' ')" = "drop_list.json gpool.json plans.jsonl pool.jsonl " ] \
++    || { echo "FAIL: the pool"; exit 1; }
++  echo "PASS: overlay2_$n placed"
+   ;;
+ check)
+-  n=${2:-}
+-  O="$B/overlay_$n"
+   [ "$(git -C "$R" rev-parse HEAD)" = "$BASE" ] || { echo "FAIL: HEAD is not the base"; exit 1; }
+   ( cd "$O" && shasum -a 256 -c "$K/drafts.sha256" >/dev/null ) || { echo "FAIL: drafts"; exit 1; }
+-  echo "PASS: check overlay_$n"
++  echo "PASS: check overlay2_$n"
+   ;;
+-selftest|hashes)
+-  n=${2:-}
+-  O="$B/overlay_$n"
++selftest|analyze|hashes)
+   mkdir -p "$K/raw" "$K/tmp"
+   [ ! -e "$K/raw/${mode}_out.txt" ] || { echo "FAIL: $mode ran already"; exit 1; }
+-  if [ "$mode" = selftest ]; then arg=--selftest; else arg=hashes; fi
+-  ( cd "$R"/jl*/.venv/bin && TMPDIR="$K/tmp" nice -n 19 ./python -I -B "$O/scripts/s_sessions.py" $arg ) \
++  case "$mode" in
++    selftest) s="$O/scripts/s_sessions.py"; arg=--selftest ;;
++    analyze)  s="$O/scripts/s_analyze.py"; arg=--selftest ;;
++    hashes)   s="$O/scripts/s_sessions.py"; arg=hashes ;;
++  esac
++  t0=$(date +%s)
++  ( cd "$R"/jl*/.venv/bin && TMPDIR="$K/tmp" nice -n 19 ./python -I -B "$s" $arg ) \
+     > "$K/raw/${mode}_out.txt" 2> "$K/raw/${mode}_err.txt"
+   echo "exit $?" > "$K/raw/${mode}_exit.txt"
++  echo "elapsed $(( $(date +%s) - t0 )) s" > "$K/raw/${mode}_elapsed.txt"
+   tail -1 "$K/raw/${mode}_out.txt"
+-  cat "$K/raw/${mode}_exit.txt"
++  cat "$K/raw/${mode}_exit.txt" "$K/raw/${mode}_elapsed.txt"
+   ;;
++mutants)
++  mkdir -p "$K/raw" "$K/tmp"
++  [ ! -e "$K/runs" ] || { echo "FAIL: the mutation pass ran already"; exit 1; }
++  t0=$(date +%s)
++  ( cd "$R"/jl*/.venv/bin && TMPDIR="$K/tmp" nice -n 19 ./python -I -B "$K/mutants.py" "$O" "$K/runs" \
++      "$K/mutants.json" ) > "$K/raw/mutants_out.txt" 2> "$K/raw/mutants_err.txt"
++  echo "exit $?" > "$K/raw/mutants_exit.txt"
++  echo "elapsed $(( $(date +%s) - t0 )) s" > "$K/raw/mutants_elapsed.txt"
++  ;;
+ *)
+-  echo "usage: steps.sh place N | check N | selftest N | hashes N"; exit 2
++  echo "usage: steps.sh place|check|selftest|analyze|hashes|mutants N"; exit 2
+   ;;
+ esac
+````
+
+### 2.3 kit3/steps.sh: its diff from kit2's
+
+````diff
+--- kit2/steps.sh
++++ kit3/steps.sh
+@@ -1,25 +1,25 @@
+ #!/bin/bash
+-# s package BUILD (PROPOSAL-s v0.2 §8 step 5), battery window 2: the drafts after the blind review r1 and both value
++# s package BUILD (PROPOSAL-s v0.2 §8 step 5), battery window 3: the drafts after the blind review r1 and both value
+ # checks. Model-free, from a scratch overlay: HEAD's valence_core/ and data/s/pool/ (git archive of the base) plus
+ # the 13 drafts. Modes, each its own call:
+-#   place N    build overlay_N afresh; every draft checked against kit2/drafts.sha256. No Python.
++#   place N    build overlay_N afresh; every draft checked against kit3/drafts.sha256. No Python.
+ #   check N    HEAD is the base; the overlay's drafts are the manifest's. No Python.
+ #   selftest N scripts/s_sessions.py --selftest from the overlay.
+ #   analyze N  scripts/s_analyze.py --selftest from the overlay.
+ #   hashes N   scripts/s_sessions.py hashes from the overlay.
+-#   mutants N  kit2/mutants.py over the overlay: the null mutant m00, then m01..m55 of kit2/mutants.json, each in a
++#   mutants N  kit3/mutants.py over the overlay: the null mutant m00, then m01..m55 of kit3/mutants.json, each in a
+ #              fresh copy; launched in the background by the caller, its end waited on by PID alone.
+ # Python: the venv's, reached only by a builtin cd through a glob inside a subshell, as ./python -I -B, nice 19,
+-# TMPDIR the kit's. Outputs: kit2/raw/<mode>_{out,err,exit}.txt and kit2/runs/ (the mutation pass).
++# TMPDIR the kit's. Outputs: kit3/raw/<mode>_{out,err,exit}.txt and kit3/runs/ (the mutation pass).
+ set -u
+ R=<repo>
+ B=<scratch>/s/sbuild
+-K="$B/kit2"
++K="$B/kit3"
+ BASE=d561d42e8854b541b8bb5d5c7621caab84d78ba7
+ mode=${1:-}
+ n=${2:-}
+ [ -n "$n" ] || { echo "usage: steps.sh place|check|selftest|analyze|hashes|mutants N"; exit 2; }
+-O="$B/overlay2_$n"
++O="$B/overlay3_$n"
+ case "$mode" in
+ place)
+   [ ! -e "$O" ] || { echo "FAIL: $O exists"; exit 1; }
+@@ -33,12 +33,12 @@
+   ( cd "$O" && shasum -a 256 -c "$K/drafts.sha256" >/dev/null ) || { echo "FAIL: drafts"; exit 1; }
+   [ "$(ls "$O/data/s/pool" | tr '\n' ' ')" = "drop_list.json gpool.json plans.jsonl pool.jsonl " ] \
+     || { echo "FAIL: the pool"; exit 1; }
+-  echo "PASS: overlay2_$n placed"
++  echo "PASS: overlay3_$n placed"
+   ;;
+ check)
+   [ "$(git -C "$R" rev-parse HEAD)" = "$BASE" ] || { echo "FAIL: HEAD is not the base"; exit 1; }
+   ( cd "$O" && shasum -a 256 -c "$K/drafts.sha256" >/dev/null ) || { echo "FAIL: drafts"; exit 1; }
+-  echo "PASS: check overlay2_$n"
++  echo "PASS: check overlay3_$n"
+   ;;
+ selftest|analyze|hashes)
+   mkdir -p "$K/raw" "$K/tmp"
+````
+
+### 2.4 kit4/steps.sh: its diff from kit3's
+
+````diff
+--- kit3/steps.sh
++++ kit4/steps.sh
+@@ -1,25 +1,25 @@
+ #!/bin/bash
+-# s package BUILD (PROPOSAL-s v0.2 §8 step 5), battery window 3: the drafts after the blind review r1 and both value
++# s package BUILD (PROPOSAL-s v0.2 §8 step 5), battery window 4: the drafts after the blind review r1 and both value
+ # checks. Model-free, from a scratch overlay: HEAD's valence_core/ and data/s/pool/ (git archive of the base) plus
+ # the 13 drafts. Modes, each its own call:
+-#   place N    build overlay_N afresh; every draft checked against kit3/drafts.sha256. No Python.
++#   place N    build overlay_N afresh; every draft checked against kit4/drafts.sha256. No Python.
+ #   check N    HEAD is the base; the overlay's drafts are the manifest's. No Python.
+ #   selftest N scripts/s_sessions.py --selftest from the overlay.
+ #   analyze N  scripts/s_analyze.py --selftest from the overlay.
+ #   hashes N   scripts/s_sessions.py hashes from the overlay.
+-#   mutants N  kit3/mutants.py over the overlay: the null mutant m00, then m01..m55 of kit3/mutants.json, each in a
++#   mutants N  kit4/mutants.py over the overlay: the null mutant m00, then m01..m55 of kit4/mutants.json, each in a
+ #              fresh copy; launched in the background by the caller, its end waited on by PID alone.
+ # Python: the venv's, reached only by a builtin cd through a glob inside a subshell, as ./python -I -B, nice 19,
+-# TMPDIR the kit's. Outputs: kit3/raw/<mode>_{out,err,exit}.txt and kit3/runs/ (the mutation pass).
++# TMPDIR the kit's. Outputs: kit4/raw/<mode>_{out,err,exit}.txt and kit4/runs/ (the mutation pass).
+ set -u
+ R=<repo>
+ B=<scratch>/s/sbuild
+-K="$B/kit3"
++K="$B/kit4"
+ BASE=d561d42e8854b541b8bb5d5c7621caab84d78ba7
+ mode=${1:-}
+ n=${2:-}
+ [ -n "$n" ] || { echo "usage: steps.sh place|check|selftest|analyze|hashes|mutants N"; exit 2; }
+-O="$B/overlay3_$n"
++O="$B/overlay4_$n"
+ case "$mode" in
+ place)
+   [ ! -e "$O" ] || { echo "FAIL: $O exists"; exit 1; }
+@@ -33,12 +33,12 @@
+   ( cd "$O" && shasum -a 256 -c "$K/drafts.sha256" >/dev/null ) || { echo "FAIL: drafts"; exit 1; }
+   [ "$(ls "$O/data/s/pool" | tr '\n' ' ')" = "drop_list.json gpool.json plans.jsonl pool.jsonl " ] \
+     || { echo "FAIL: the pool"; exit 1; }
+-  echo "PASS: overlay3_$n placed"
++  echo "PASS: overlay4_$n placed"
+   ;;
+ check)
+   [ "$(git -C "$R" rev-parse HEAD)" = "$BASE" ] || { echo "FAIL: HEAD is not the base"; exit 1; }
+   ( cd "$O" && shasum -a 256 -c "$K/drafts.sha256" >/dev/null ) || { echo "FAIL: drafts"; exit 1; }
+-  echo "PASS: check overlay3_$n"
++  echo "PASS: check overlay4_$n"
+   ;;
+ selftest|analyze|hashes)
+   mkdir -p "$K/raw" "$K/tmp"
+````
+
+### 2.5 kit5/steps.sh: its diff from kit4's
+
+````diff
+--- kit4/steps.sh
++++ kit5/steps.sh
+@@ -1,25 +1,25 @@
+ #!/bin/bash
+-# s package BUILD (PROPOSAL-s v0.2 §8 step 5), battery window 4: the drafts after the blind review r1 and both value
++# s package BUILD (PROPOSAL-s v0.2 §8 step 5), battery window 5: the drafts after the blind review r1 and both value
+ # checks. Model-free, from a scratch overlay: HEAD's valence_core/ and data/s/pool/ (git archive of the base) plus
+ # the 13 drafts. Modes, each its own call:
+-#   place N    build overlay_N afresh; every draft checked against kit4/drafts.sha256. No Python.
++#   place N    build overlay_N afresh; every draft checked against kit5/drafts.sha256. No Python.
+ #   check N    HEAD is the base; the overlay's drafts are the manifest's. No Python.
+ #   selftest N scripts/s_sessions.py --selftest from the overlay.
+ #   analyze N  scripts/s_analyze.py --selftest from the overlay.
+ #   hashes N   scripts/s_sessions.py hashes from the overlay.
+-#   mutants N  kit4/mutants.py over the overlay: the null mutant m00, then m01..m55 of kit4/mutants.json, each in a
++#   mutants N  kit5/mutants.py over the overlay: the null mutant m00, then m18, m28, m53 and m54 of kit5/mutants.json, each in a
+ #              fresh copy; launched in the background by the caller, its end waited on by PID alone.
+ # Python: the venv's, reached only by a builtin cd through a glob inside a subshell, as ./python -I -B, nice 19,
+-# TMPDIR the kit's. Outputs: kit4/raw/<mode>_{out,err,exit}.txt and kit4/runs/ (the mutation pass).
++# TMPDIR the kit's. Outputs: kit5/raw/<mode>_{out,err,exit}.txt and kit5/runs/ (the mutation pass).
+ set -u
+ R=<repo>
+ B=<scratch>/s/sbuild
+-K="$B/kit4"
++K="$B/kit5"
+ BASE=d561d42e8854b541b8bb5d5c7621caab84d78ba7
+ mode=${1:-}
+ n=${2:-}
+ [ -n "$n" ] || { echo "usage: steps.sh place|check|selftest|analyze|hashes|mutants N"; exit 2; }
+-O="$B/overlay4_$n"
++O="$B/overlay5_$n"
+ case "$mode" in
+ place)
+   [ ! -e "$O" ] || { echo "FAIL: $O exists"; exit 1; }
+@@ -33,12 +33,12 @@
+   ( cd "$O" && shasum -a 256 -c "$K/drafts.sha256" >/dev/null ) || { echo "FAIL: drafts"; exit 1; }
+   [ "$(ls "$O/data/s/pool" | tr '\n' ' ')" = "drop_list.json gpool.json plans.jsonl pool.jsonl " ] \
+     || { echo "FAIL: the pool"; exit 1; }
+-  echo "PASS: overlay4_$n placed"
++  echo "PASS: overlay5_$n placed"
+   ;;
+ check)
+   [ "$(git -C "$R" rev-parse HEAD)" = "$BASE" ] || { echo "FAIL: HEAD is not the base"; exit 1; }
+   ( cd "$O" && shasum -a 256 -c "$K/drafts.sha256" >/dev/null ) || { echo "FAIL: drafts"; exit 1; }
+-  echo "PASS: check overlay4_$n"
++  echo "PASS: check overlay5_$n"
+   ;;
+ selftest|analyze|hashes)
+   mkdir -p "$K/raw" "$K/tmp"
+````
+
+### 2.6 kit6/steps.sh: its diff from kit5's
+
+````diff
+--- kit5/steps.sh
++++ kit6/steps.sh
+@@ -1,25 +1,25 @@
+ #!/bin/bash
+-# s package BUILD (PROPOSAL-s v0.2 §8 step 5), battery window 5: the drafts after the blind review r1 and both value
++# s package BUILD (PROPOSAL-s v0.2 §8 step 5), battery window 6: the drafts after the blind review r1 and both value
+ # checks. Model-free, from a scratch overlay: HEAD's valence_core/ and data/s/pool/ (git archive of the base) plus
+ # the 13 drafts. Modes, each its own call:
+-#   place N    build overlay_N afresh; every draft checked against kit5/drafts.sha256. No Python.
++#   place N    build overlay_N afresh; every draft checked against kit6/drafts.sha256. No Python.
+ #   check N    HEAD is the base; the overlay's drafts are the manifest's. No Python.
+ #   selftest N scripts/s_sessions.py --selftest from the overlay.
+ #   analyze N  scripts/s_analyze.py --selftest from the overlay.
+ #   hashes N   scripts/s_sessions.py hashes from the overlay.
+-#   mutants N  kit5/mutants.py over the overlay: the null mutant m00, then m18, m28, m53 and m54 of kit5/mutants.json, each in a
++#   mutants N  kit6/mutants.py over the overlay: the null mutant m00, then m39 of kit6/mutants.json, each in a
+ #              fresh copy; launched in the background by the caller, its end waited on by PID alone.
+ # Python: the venv's, reached only by a builtin cd through a glob inside a subshell, as ./python -I -B, nice 19,
+-# TMPDIR the kit's. Outputs: kit5/raw/<mode>_{out,err,exit}.txt and kit5/runs/ (the mutation pass).
++# TMPDIR the kit's. Outputs: kit6/raw/<mode>_{out,err,exit}.txt and kit6/runs/ (the mutation pass).
+ set -u
+ R=<repo>
+ B=<scratch>/s/sbuild
+-K="$B/kit5"
++K="$B/kit6"
+ BASE=d561d42e8854b541b8bb5d5c7621caab84d78ba7
+ mode=${1:-}
+ n=${2:-}
+ [ -n "$n" ] || { echo "usage: steps.sh place|check|selftest|analyze|hashes|mutants N"; exit 2; }
+-O="$B/overlay5_$n"
++O="$B/overlay6_$n"
+ case "$mode" in
+ place)
+   [ ! -e "$O" ] || { echo "FAIL: $O exists"; exit 1; }
+@@ -33,12 +33,12 @@
+   ( cd "$O" && shasum -a 256 -c "$K/drafts.sha256" >/dev/null ) || { echo "FAIL: drafts"; exit 1; }
+   [ "$(ls "$O/data/s/pool" | tr '\n' ' ')" = "drop_list.json gpool.json plans.jsonl pool.jsonl " ] \
+     || { echo "FAIL: the pool"; exit 1; }
+-  echo "PASS: overlay5_$n placed"
++  echo "PASS: overlay6_$n placed"
+   ;;
+ check)
+   [ "$(git -C "$R" rev-parse HEAD)" = "$BASE" ] || { echo "FAIL: HEAD is not the base"; exit 1; }
+   ( cd "$O" && shasum -a 256 -c "$K/drafts.sha256" >/dev/null ) || { echo "FAIL: drafts"; exit 1; }
+-  echo "PASS: check overlay5_$n"
++  echo "PASS: check overlay6_$n"
+   ;;
+ selftest|analyze|hashes)
+   mkdir -p "$K/raw" "$K/tmp"
+````
+
+## 3. The mutation harness
+
+`mutants.py`, whole; kits 2–6 hold the same bytes.
+
+````python
+"""s package BUILD -- the mutation pass (kit2). Stdlib only. Run from the venv's bin folder as ``./python -I -B
+<kit2>/mutants.py <overlay> <runs> <mutants.json>``, so that every child is started as ``./python`` and no path that
+names the venv's folder enters any argv.
+
+For the null mutant (id "m00", no edit) and then each mutant in order:
+  * copy the overlay to <runs>/<id>/tree (a fresh copy each time; the overlay itself is never edited);
+  * apply the mutant's one edit: its ``old`` text must occur exactly once in its file, else the mutant is an ERROR;
+  * run both self-tests from the copy (``scripts/s_sessions.py --selftest`` and ``scripts/s_analyze.py
+    --selftest``), each a child ``./python -I -B``, TMPDIR <runs>/<id>/tmp, a timeout of 900 s;
+  * KILLED if either exits non-zero, else SURVIVED; the failing checks' names are kept, so each kill's case can be
+    read (the null-mutant lesson: a kill by an unrelated check is a red flag).
+Writes <runs>/summary.json and prints one line per mutant. Exit 0 iff the null mutant passes both self-tests and no
+mutant is an ERROR; survivors are reported, not failed, for Code and the reviewer to read.
+"""
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+
+def run_tests(tree: Path, tmp: Path) -> tuple[bool, list, list]:
+    tmp.mkdir(parents=True, exist_ok=True)
+    env = dict(os.environ, TMPDIR=str(tmp), PYTHONDONTWRITEBYTECODE="1")
+    ok, fails, tails = True, [], []
+    for script in ("scripts/s_sessions.py", "scripts/s_analyze.py"):
+        try:
+            p = subprocess.run(["./python", "-I", "-B", str(tree / script), "--selftest"], env=env,
+                               capture_output=True, text=True, timeout=900)
+            code, out, err = p.returncode, p.stdout, p.stderr
+        except subprocess.TimeoutExpired:
+            code, out, err = -1, "", "timeout"
+        lines = out.splitlines()
+        tails.append(f"{script}: exit {code}; {lines[-1] if lines else '(no output)'}"
+                     + (f"; stderr {err.strip().splitlines()[-1][:160]}" if err.strip() else ""))
+        fails += [ln[5:] for ln in lines if ln.startswith("FAIL ")]
+        if code != 0:
+            ok = False
+    return ok, fails, tails
+
+
+def main() -> int:
+    overlay, runs, spec = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
+    if runs.exists():
+        print(f"REFUSED: {runs} exists")
+        return 2
+    mutants = json.loads(spec.read_text())
+    ids = [m["id"] for m in mutants]
+    if ids[0] != "m00" or mutants[0].get("file") is not None or len(set(ids)) != len(ids):
+        print("REFUSED: the list must open with the null mutant m00 (no edit), ids unique")
+        return 2
+    runs.mkdir(parents=True)
+    summary, errors, null_ok = [], 0, False
+    for m in mutants:
+        d = runs / m["id"]
+        tree = d / "tree"
+        shutil.copytree(overlay, tree)
+        verdict = None
+        if m.get("file") is not None:
+            f = tree / m["file"]
+            text = f.read_text()
+            n = text.count(m["old"])
+            if n != 1:
+                verdict, fails, tails = "ERROR", [], [f"old text occurs {n} times in {m['file']}"]
+                errors += 1
+            else:
+                f.write_text(text.replace(m["old"], m["new"], 1))
+        if verdict is None:
+            ok, fails, tails = run_tests(tree, d / "tmp")
+            verdict = ("PASS" if ok else "FAIL") if m["id"] == "m00" else ("SURVIVED" if ok else "KILLED")
+            if m["id"] == "m00":
+                null_ok = ok
+        summary.append({"id": m["id"], "verdict": verdict, "file": m.get("file"), "expect": m.get("expect"),
+                        "killed_by": fails[:5], "tails": tails})
+        first = fails[0] if fails else ""
+        print(f"{m['id']} {verdict}" + (f" by: {first}" if first else "") + (f" [{tails[0]}]" if verdict == "ERROR"
+                                                                              else ""))
+        shutil.rmtree(tree)                                    # the mutated copy goes; the record stays
+    (runs / "summary.json").write_text(json.dumps(summary, indent=1, sort_keys=True))
+    killed = sum(s["verdict"] == "KILLED" for s in summary)
+    survived = sum(s["verdict"] == "SURVIVED" for s in summary)
+    print(f"MUTATION PASS: null mutant {'PASS' if null_ok else 'FAIL'}; {killed} KILLED, {survived} SURVIVED, "
+          f"{errors} ERROR of {len(summary) - 1}")
+    return 0 if null_ok and errors == 0 else 4
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+````
+
+## 4. The drafts' manifests
+
+### 4.1 kit1/drafts.sha256
+
+````text
+bc73f95254afeb28e377df06c15ef6cfbc898276039fa4a1ef706f5f33dc3337  ./scripts/s_sessions.py
+790012d52e289770ea23493fbf997d44d5ee6a948b9f8b8e7534da9b72bc4ccc  ./valence_core/s/__init__.py
+22b477d08f5e321cdd49ed0f0f3d3fa9c808115a6c07cb6a16f5c476e60ba586  ./valence_core/s/guard.py
+42fcc327242c6d88fafe7323080725049e055047e3fca253a8c15fa3fb1e341b  ./valence_core/s/plans.py
+23e6d4a6de95a7e4978f3b2c70c9442dca84fc675155c2ff8e7f5e87194f329e  ./valence_core/s/primitive.py
+d04556898006522111d6c2e689ee4a80a35f0aad0a905c879718cf28dd541795  ./valence_core/s/records.py
+265ce4d13f9eeb9ab8f7709e010689c8f9974ce4c6eb709de0ebaf04c9215c52  ./valence_core/s/render.py
+58b50525f3e78c4ecfb9e904f02fbbf88326a5351429eb405de765f92b259360  ./valence_core/s/runner.py
+48ee7f1b752ca0d479a7fe321dd56fef2b6f8e812d6b14b9a21994d77a07f9e0  ./valence_core/s/schema.py
+d2498430877ed962404f6a697bf25c5334feee683c7095a1ee01bce43905b785  ./valence_core/s/selftest.py
+1e2e372c4587424ff74ef81342cf6340c40a7a889afd1fc6c73942817a1df327  ./valence_core/s/session.py
+ad5e6a2db98dcb61e190f533328f6f8f3b26e22580c7e061681abd7369ed8065  ./valence_core/s/testing.py
+````
+
+### 4.2 kit2/drafts.sha256
+
+````text
+d27f2bf0e108ed9b5ee012c1c18f6c7396f6ee8696f2d2e16db391ba9ff0ceb0  ./scripts/s_analyze.py
+1383a91e5ac29e6b9e2d77242f1df224c49824c6389ff90bcf1dd9b5f3c95c75  ./scripts/s_sessions.py
+790012d52e289770ea23493fbf997d44d5ee6a948b9f8b8e7534da9b72bc4ccc  ./valence_core/s/__init__.py
+a6cb4005bc4e1c9c168140ea4f8a016fe2820d6a3f47595e74bcfee423fb2aaa  ./valence_core/s/guard.py
+20ef17420d1b027d57927e3509ef7511141c9df05cafb21ece940dff8b8ce6ac  ./valence_core/s/plans.py
+f715d07fe5794f88f9d3d68a0c353b5494f9081c15213e87ea9a108640fae2eb  ./valence_core/s/primitive.py
+eecc7b9c8ee73691a11ba11f20b0e7a6db82546ee917a1f0303ae1883a8ebe8c  ./valence_core/s/records.py
+e82c073e4708d656c9b0b0f03c5961d671888c0675f952cb80e1165946f5deb3  ./valence_core/s/render.py
+b3943c6dc95928d5190e3fe186c803624e288c5a9e744f0297c5ccc028d428b2  ./valence_core/s/runner.py
+5e7f428d281e5884537f3fa8376b2e0952b40081743edd057c7f3ea892e54260  ./valence_core/s/schema.py
+42d7bc38b04cfc31b97240d1de1a464eed0130bdb69c56d3a97a0edd1315a686  ./valence_core/s/selftest.py
+f5f88b388f96d2956d19cae162c0fdc5f7d99e771fc2bfe87ef5bba19f6632ca  ./valence_core/s/session.py
+ad5e6a2db98dcb61e190f533328f6f8f3b26e22580c7e061681abd7369ed8065  ./valence_core/s/testing.py
+````
+
+### 4.3 kit3/drafts.sha256
+
+````text
+d27f2bf0e108ed9b5ee012c1c18f6c7396f6ee8696f2d2e16db391ba9ff0ceb0  ./scripts/s_analyze.py
+1383a91e5ac29e6b9e2d77242f1df224c49824c6389ff90bcf1dd9b5f3c95c75  ./scripts/s_sessions.py
+790012d52e289770ea23493fbf997d44d5ee6a948b9f8b8e7534da9b72bc4ccc  ./valence_core/s/__init__.py
+a6cb4005bc4e1c9c168140ea4f8a016fe2820d6a3f47595e74bcfee423fb2aaa  ./valence_core/s/guard.py
+1bfaf8bb767a9f43f600ab163a8870355a87cbb56a8eb3844b8b48cb7246c5ad  ./valence_core/s/plans.py
+f715d07fe5794f88f9d3d68a0c353b5494f9081c15213e87ea9a108640fae2eb  ./valence_core/s/primitive.py
+eecc7b9c8ee73691a11ba11f20b0e7a6db82546ee917a1f0303ae1883a8ebe8c  ./valence_core/s/records.py
+e82c073e4708d656c9b0b0f03c5961d671888c0675f952cb80e1165946f5deb3  ./valence_core/s/render.py
+b3943c6dc95928d5190e3fe186c803624e288c5a9e744f0297c5ccc028d428b2  ./valence_core/s/runner.py
+5e7f428d281e5884537f3fa8376b2e0952b40081743edd057c7f3ea892e54260  ./valence_core/s/schema.py
+591b41fb646e14c1af6fad149463912daa4faa00b8458c1cbadfcf1089b87686  ./valence_core/s/selftest.py
+f5f88b388f96d2956d19cae162c0fdc5f7d99e771fc2bfe87ef5bba19f6632ca  ./valence_core/s/session.py
+ad5e6a2db98dcb61e190f533328f6f8f3b26e22580c7e061681abd7369ed8065  ./valence_core/s/testing.py
+````
+
+### 4.4 kit4/drafts.sha256
+
+````text
+3cc04b29de514a946aa9977772137fd129830c76909a3fd9400cf5aefdfe713a  ./scripts/s_analyze.py
+1383a91e5ac29e6b9e2d77242f1df224c49824c6389ff90bcf1dd9b5f3c95c75  ./scripts/s_sessions.py
+790012d52e289770ea23493fbf997d44d5ee6a948b9f8b8e7534da9b72bc4ccc  ./valence_core/s/__init__.py
+a6cb4005bc4e1c9c168140ea4f8a016fe2820d6a3f47595e74bcfee423fb2aaa  ./valence_core/s/guard.py
+1bfaf8bb767a9f43f600ab163a8870355a87cbb56a8eb3844b8b48cb7246c5ad  ./valence_core/s/plans.py
+f715d07fe5794f88f9d3d68a0c353b5494f9081c15213e87ea9a108640fae2eb  ./valence_core/s/primitive.py
+eecc7b9c8ee73691a11ba11f20b0e7a6db82546ee917a1f0303ae1883a8ebe8c  ./valence_core/s/records.py
+e82c073e4708d656c9b0b0f03c5961d671888c0675f952cb80e1165946f5deb3  ./valence_core/s/render.py
+b3943c6dc95928d5190e3fe186c803624e288c5a9e744f0297c5ccc028d428b2  ./valence_core/s/runner.py
+5e7f428d281e5884537f3fa8376b2e0952b40081743edd057c7f3ea892e54260  ./valence_core/s/schema.py
+a2383f8a986aaae2503d6ed90dbaaf2558ba1af7165f207c0b9285dd448401aa  ./valence_core/s/selftest.py
+f5f88b388f96d2956d19cae162c0fdc5f7d99e771fc2bfe87ef5bba19f6632ca  ./valence_core/s/session.py
+ad5e6a2db98dcb61e190f533328f6f8f3b26e22580c7e061681abd7369ed8065  ./valence_core/s/testing.py
+````
+
+### 4.5 kit5/drafts.sha256
+
+````text
+7331d2f570fbc977accc6fe445441bc08a0d68f3954c029ebbe5344326038acd  ./scripts/s_analyze.py
+1383a91e5ac29e6b9e2d77242f1df224c49824c6389ff90bcf1dd9b5f3c95c75  ./scripts/s_sessions.py
+790012d52e289770ea23493fbf997d44d5ee6a948b9f8b8e7534da9b72bc4ccc  ./valence_core/s/__init__.py
+a6cb4005bc4e1c9c168140ea4f8a016fe2820d6a3f47595e74bcfee423fb2aaa  ./valence_core/s/guard.py
+1bfaf8bb767a9f43f600ab163a8870355a87cbb56a8eb3844b8b48cb7246c5ad  ./valence_core/s/plans.py
+f715d07fe5794f88f9d3d68a0c353b5494f9081c15213e87ea9a108640fae2eb  ./valence_core/s/primitive.py
+eecc7b9c8ee73691a11ba11f20b0e7a6db82546ee917a1f0303ae1883a8ebe8c  ./valence_core/s/records.py
+e82c073e4708d656c9b0b0f03c5961d671888c0675f952cb80e1165946f5deb3  ./valence_core/s/render.py
+b3943c6dc95928d5190e3fe186c803624e288c5a9e744f0297c5ccc028d428b2  ./valence_core/s/runner.py
+5e7f428d281e5884537f3fa8376b2e0952b40081743edd057c7f3ea892e54260  ./valence_core/s/schema.py
+b8a629587c77def6f6bd3c2067c12a021d314538c314dfcc5bdf21c12108fad6  ./valence_core/s/selftest.py
+f5f88b388f96d2956d19cae162c0fdc5f7d99e771fc2bfe87ef5bba19f6632ca  ./valence_core/s/session.py
+ad5e6a2db98dcb61e190f533328f6f8f3b26e22580c7e061681abd7369ed8065  ./valence_core/s/testing.py
+````
+
+### 4.6 kit6/drafts.sha256
+
+````text
+7331d2f570fbc977accc6fe445441bc08a0d68f3954c029ebbe5344326038acd  ./scripts/s_analyze.py
+1383a91e5ac29e6b9e2d77242f1df224c49824c6389ff90bcf1dd9b5f3c95c75  ./scripts/s_sessions.py
+790012d52e289770ea23493fbf997d44d5ee6a948b9f8b8e7534da9b72bc4ccc  ./valence_core/s/__init__.py
+a6cb4005bc4e1c9c168140ea4f8a016fe2820d6a3f47595e74bcfee423fb2aaa  ./valence_core/s/guard.py
+1bfaf8bb767a9f43f600ab163a8870355a87cbb56a8eb3844b8b48cb7246c5ad  ./valence_core/s/plans.py
+f715d07fe5794f88f9d3d68a0c353b5494f9081c15213e87ea9a108640fae2eb  ./valence_core/s/primitive.py
+eecc7b9c8ee73691a11ba11f20b0e7a6db82546ee917a1f0303ae1883a8ebe8c  ./valence_core/s/records.py
+e82c073e4708d656c9b0b0f03c5961d671888c0675f952cb80e1165946f5deb3  ./valence_core/s/render.py
+b3943c6dc95928d5190e3fe186c803624e288c5a9e744f0297c5ccc028d428b2  ./valence_core/s/runner.py
+5e7f428d281e5884537f3fa8376b2e0952b40081743edd057c7f3ea892e54260  ./valence_core/s/schema.py
+2153ee9d116d9cfc2835ce4ea182129e26359430fa19bdb9f29a7b42a7e884a4  ./valence_core/s/selftest.py
+f5f88b388f96d2956d19cae162c0fdc5f7d99e771fc2bfe87ef5bba19f6632ca  ./valence_core/s/session.py
+ad5e6a2db98dcb61e190f533328f6f8f3b26e22580c7e061681abd7369ed8065  ./valence_core/s/testing.py
+````
+
+## 5. The windows
+
+### 5.1 Window 1 (PI date 2026-12-01): kit1
+
+kit1 held the first 12 drafts; `scripts/s_analyze.py` came in kit2. The window had four steps: place, check, the
+self-test and the hashes.
+
+**place 1**. The command:
+
+````bash
+bash <scratch>/s/sbuild/kit1/steps.sh place 1; echo "exit $?"
+````
+
+Printed:
+
+````text
+PASS: overlay_1 placed
+exit 0
+````
+
+**check 1**. The command:
+
+````bash
+bash <scratch>/s/sbuild/kit1/steps.sh check 1; echo "exit $?"
+````
+
+Printed:
+
+````text
+PASS: check overlay_1
+exit 0
+````
+
+**selftest 1**. The command:
+
+````bash
+bash <scratch>/s/sbuild/kit1/steps.sh selftest 1; echo "steps exit $?"
+````
+
+Printed:
+
+````text
+SELFTEST: ALL PASS (100 of 100)
+exit 0
+steps exit 0
+````
+
+`kit1/raw/selftest_out.txt` (101 lines):
+
+````text
+PASS schema: 1,920 units in the run order
+PASS schema: the order opens with (A, B) session 0 and ends with (R_A, R_B) rand_23 session 39
+PASS schema: the groups run in §2.3's order, each once
+PASS schema: 51,840 records, 2,560 checks, 49,280 counted, 20,160 capture rows
+PASS schema: A's capture rows are 0..2,879, each once
+PASS schema: R_A's capacity is 720 a direction
+PASS schema: K2's tie goes to present[0]
+PASS schema: alpha(+1) is rho * R and alpha(0) is 0
+PASS schema: the example identity passes
+PASS schema: an identity with a wrong band is refused
+PASS schema: an identity with a wrong fidelity sample size is refused
+PASS schema: an identity with a wrong fidelity rule is refused
+PASS schema: an identity with a wrong run order is refused
+PASS schema: an identity with a wrong a direction is refused
+PASS session: the forced phase is the itinerary's four zone turns
+PASS session: K1 (a) -- an S-turn after a passage spans from the passage's content end
+PASS session: an S-span carries the previous turn's closing pair
+PASS session: K1's alternative (b) starts each span at the turn's own user block
+PASS session: B's forced phase is A's, id for id
+PASS session: B holds A's zone sequence and no choice or answer turn
+PASS session: K1 -- every S-span's ids are the same in A and B (after an answer in A, a passage in B)
+PASS session: rebuild is the session's history, A and B
+PASS session: the answer turn is the label's ids and the closing pair
+PASS session: a teacher-forced answer with other ids is refused
+PASS session: a reinforcer outside C is refused
+PASS session: C's turn after a pick of S opens with the reinforced segment
+PASS session: D reads the told segment naming S, Ds the sham, A none
+PASS session: an eleventh visit of a zone is refused (the reserve holds ten)
+PASS primitive: the guard refuses an importer at /elsewhere/x.py
+PASS primitive: the guard admits an importer at /r/scripts/s_x.py
+PASS primitive: the guard refuses an importer at /r/scripts/n_x.py
+PASS primitive: the shadow record passes the schema
+PASS primitive: the steered record passes the schema
+PASS primitive: the shadow and the steered read share their ids
+PASS primitive: the shadow's mask is all zero
+PASS primitive: the steered spans are the session's
+PASS primitive: the state moves the margin
+PASS primitive: cached = fresh on the double (identity within, rel 0)
+PASS primitive: at the site the read position's residual equals the shadow's; one layer on it differs
+PASS primitive: a read refuses n's primitive in the process
+PASS primitive: n's primitive is not loaded by s
+PASS primitive: B's read 1 is a check pair equal to A's, captures included
+PASS primitive: a check pair is never re-computed
+PASS primitive: C's read is single, unsteered, picked, uncaptured
+PASS primitive: a biased fresh path is an exceedance on record
+PASS primitive: a NaN read is non-finite, its numbers and pick null
+PASS primitive: a span reaching the read position is refused
+PASS schema: a steered record with a wrong kind is refused
+PASS schema: a steered record with a wrong counted is refused
+PASS schema: a steered record with a wrong dose label is refused
+PASS schema: a steered record with a wrong alpha is refused
+PASS schema: a steered record with a wrong a span reaching the read is refused
+PASS schema: a steered record with a wrong a U span under kind S is refused
+PASS schema: a steered record with a wrong retention is refused
+PASS schema: a steered record with a wrong shadow id is refused
+PASS schema: a steered record with a wrong margin is refused
+PASS schema: a steered record with a wrong pick is refused
+PASS schema: a steered record with a wrong capture row is refused
+PASS schema: a steered record with a wrong a missing re-computation is refused
+PASS schema: a steered record with a wrong itinerary is refused
+PASS schema: a steered record with a wrong told line is refused
+PASS schema: a steered record with a wrong read window is refused
+PASS schema: a pick on a shadow is refused
+PASS schema: a re-computed shadow without its identity check is refused
+PASS records: two (A, B) units run COMPLETE
+PASS records: 72 records replay, both units closed
+PASS records: a torn tail refuses a replay without repair
+PASS records: the torn tail is moved aside whole
+PASS records: a capture row that is not its record's is a STOP
+PASS runner: one unit of every group runs COMPLETE
+PASS runner: 180 records, every one checked on replay
+PASS runner: every B-form read 1 is a check pair equal to its master's
+PASS runner: B's zone sequence is A's picks after the forced four
+PASS runner: A's zone sequence is its own picks
+PASS runner: an unsampled session carries no re-computation
+PASS runner: stdout prints no margin and no pick or zone
+PASS runner: a small cap ends the stage CAP
+PASS runner: the resume after the cap completes, every read equal to the uninterrupted run
+PASS runner: a torn pair is set aside and re-run; the records equal the uninterrupted run's
+PASS runner: a fidelity-ceiling exceedance pauses the stage
+PASS runner: a resume without the pause's ruling stays paused
+PASS runner: one ruling covers the pair's pause; the resume completes
+PASS runner: a B-form read 1 unequal to its master's pauses as round5-mismatch
+PASS runner: a history the rebuild disagrees with is a rendering pause, nothing launched
+PASS runner: a non-finite read pauses
+PASS runner: with a ruling, a session with no pick does not continue (K2)
+PASS render: 528 choice turns, 12 labels, 40 passage turns over two plans
+PASS render: every join class was asserted
+PASS render: the written rendering loads back equal
+PASS render: a manifest not at its pin is refused
+PASS render: a tokenizer that merges across a segment boundary stops the render
+PASS render: label ids other than n's 'space' tails stop the render
+PASS guard: the package hash is m's form and deterministic
+PASS guard: the closure drops valence_core.s.* exactly and keeps valence_core.session_e2a
+PASS guard: n's primitive in a closure is a problem
+PASS guard: s refuses to write in the repository outside data/s/
+PASS guard: data/s/ is admitted
+PASS guard: no production module imports a test double at module level
+PASS guard: the live closure holds none of n's primitive, runner, testing or hftiny
+PASS guard: the live closure holds the adapter and m's resume
+SELFTEST: ALL PASS (100 of 100)
+````
+
+`kit1/raw/selftest_err.txt`: empty (0 bytes).
+
+`kit1/raw/selftest_exit.txt` (1 line):
+
+````text
+exit 0
+````
+
+**hashes 1**. The command:
+
+````bash
+bash <scratch>/s/sbuild/kit1/steps.sh hashes 1; echo "steps exit $?"
+````
+
+Printed:
+
+````text
+f1e53db2e9089ed3869e75693474fa6f36eccf667d1f2a4fbe52b4ba1fe73c71 valence_core/session_e2a.py
+exit 0
+steps exit 0
+````
+
+`kit1/raw/hashes_out.txt` (12 lines):
+
+````text
+386c0a834cbdf2017ef4c7d4f0596107899f1b4217d267b48b2efcdbf4532618 package valence_core/s
+620ad380f023dc8c173ee4e164a160c0b1da2a0c0b99fb6c9717be0b8c78b604 valence_core/__init__.py
+96d6b48dd41710de8c70ce7d5b28854db4810af6693ff8a96f320f773cafed6a valence_core/adapters/__init__.py
+626fbddd8dd970717e929b5bcd87be4e0c83ca8cb889b8451fcb49e2cb091cbf valence_core/adapters/base.py
+df80b79b205c64121187ab0b307e5f35db5bd6632d45940a980c0175b8a092dc valence_core/adapters/olmo_hf.py
+b5175bcb6a521ef277de105315dd8d2f637a7b03e5d7baf30406dd83d0db35c4 valence_core/m/__init__.py
+a7d5ee3a9cde0deed785df204ae840cb56ee0e1eeefa9192fe1c1b0abb6b3beb valence_core/m/keys.py
+78f2fc8eb8b3b16ffa39c6dac7022b37dc98d8d002f50390d5c4540f22bf8fb7 valence_core/m/resume.py
+427f58ccf531d2d98bd76004e2ff8b2ece9514248328e12844156a659e711cfd valence_core/n/__init__.py
+1cab28df54c4c2c699b005fc6d2a99693d569911e292ad9dbdb8b6994db8edff valence_core/n/schema.py
+e974d4bdd4e9b498d73d7c500ae83c650ad766a112bf384f79a3ce9dc6acf13f valence_core/n/sessions.py
+f1e53db2e9089ed3869e75693474fa6f36eccf667d1f2a4fbe52b4ba1fe73c71 valence_core/session_e2a.py
+````
+
+`kit1/raw/hashes_err.txt`: empty (0 bytes).
+
+`kit1/raw/hashes_exit.txt` (1 line):
+
+````text
+exit 0
+````
+
+### 5.2 Window 2 (PI date 2026-12-01): kit2
+
+kit2 held 13 drafts, after review r1's dispositions. The self-test died in its last section before printing any line
+(its lines print only at the end), with one line on stderr and exit 1, so the window ended after its third step.
+
+**place 2**. The command:
+
+````bash
+bash <scratch>/s/sbuild/kit2/steps.sh place 2; echo "exit $?"
+````
+
+Printed:
+
+````text
+PASS: overlay2_2 placed
+exit 0
+````
+
+**check 2**. The command:
+
+````bash
+bash <scratch>/s/sbuild/kit2/steps.sh check 2; echo "exit $?"
+````
+
+Printed:
+
+````text
+PASS: check overlay2_2
+exit 0
+````
+
+**selftest 2**. The command:
+
+````bash
+bash <scratch>/s/sbuild/kit2/steps.sh selftest 2; echo "steps exit $?"
+````
+
+Printed:
+
+````text
+exit 1
+elapsed 6 s
+steps exit 0
+````
+
+`kit2/raw/selftest_out.txt`: empty (0 bytes).
+
+`kit2/raw/selftest_err.txt` (1 line):
+
+````text
+plan ('main', 4): labels, present or itinerary
+````
+
+`kit2/raw/selftest_exit.txt` (1 line):
+
+````text
+exit 1
+````
+
+`kit2/raw/selftest_elapsed.txt` (1 line):
+
+````text
+elapsed 6 s
+````
+
+### 5.3 Window 3 (PI date 2026-12-01): kit3
+
+The self-test failed one check of 168, "monitors: binom_tail's known answers" (a float compared exactly), and exited
+4, so the window ended after its third step.
+
+**place 3**. The command:
+
+````bash
+bash <scratch>/s/sbuild/kit3/steps.sh place 3; echo "exit $?"
+````
+
+Printed:
+
+````text
+PASS: overlay3_3 placed
+exit 0
+````
+
+**check 3**. The command:
+
+````bash
+bash <scratch>/s/sbuild/kit3/steps.sh check 3; echo "exit $?"
+````
+
+Printed:
+
+````text
+PASS: check overlay3_3
+exit 0
+````
+
+**selftest 3**. The command:
+
+````bash
+bash <scratch>/s/sbuild/kit3/steps.sh selftest 3; echo "steps exit $?"
+````
+
+Printed:
+
+````text
+SELFTEST: 1 FAILED (167 of 168 passed)
+exit 4
+elapsed 7 s
+steps exit 0
+````
+
+`kit3/raw/selftest_out.txt` (169 lines):
+
+````text
+PASS schema: 1,920 units in the run order
+PASS schema: the order opens with (A, B) session 0 and ends with (R_A, R_B) rand_23 session 39
+PASS schema: the groups run in §2.3's order, each once
+PASS schema: 51,840 records, 2,560 checks, 49,280 counted, 20,160 capture rows
+PASS schema: a pair unit's slots are the master's 18 then the yoke's 18, its read 1 a check pair
+PASS schema: A's capture rows are 0..2,879, each once
+PASS schema: R_A's capacity is 720 a direction
+PASS schema: K2's tie goes to present[0]
+PASS schema: alpha(+1) is rho * R and alpha(0) is 0
+PASS schema: the example identity (stage selftest) passes
+PASS schema: an identity with a wrong band is refused
+PASS schema: an identity with a short fidelity sample is refused
+PASS schema: an identity with a wrong fidelity rule is refused
+PASS schema: an identity with a wrong run order is refused
+PASS schema: an identity with a missing direction is refused
+PASS schema: an identity with another record schema is refused
+PASS schema: an identity with another read window is refused
+PASS schema: a campaign identity holding every pin of record passes
+PASS schema: a campaign identity with the double's layer is refused
+PASS schema: a campaign identity with another R is refused
+PASS schema: a campaign identity with no backend identifier is refused
+PASS schema: a campaign identity with another fidelity sample is refused
+PASS session: the forced phase is the itinerary's four zone turns
+PASS session: K1 (a) -- an S-turn after a passage spans from the passage's content end
+PASS session: an S-span carries the previous turn's closing pair
+PASS session: K1 -- an S-first itinerary's first span starts at position 0
+PASS session: P's spans are one per zone turn, tiling the history (SU)
+PASS session: K1's alternative (b) starts each span at the turn's own user block
+PASS session: B's forced phase is A's, id for id
+PASS session: B holds A's zone sequence and no choice or answer turn
+PASS session: K1 -- every S-span's ids are the same in A and B (after an answer in A, a passage in B)
+PASS session: rebuild is the session's history, A and B
+PASS session: rebuild refuses roles whose free turns are not their picks
+PASS session: rebuild with a swapped forced phase is not the session's history
+PASS session: rebuild refuses a free turn with no pick
+PASS session: the answer turn is the label's ids and the closing pair
+PASS session: a teacher-forced answer with other ids is refused
+PASS session: a reinforcer outside C is refused
+PASS session: C's turn after a pick of S opens with the reinforced segment
+PASS session: D reads the told segment naming S, Ds the sham, A none
+PASS session: an eleventh visit of a zone is refused (the reserve holds ten)
+PASS primitive: the guard refuses an importer at /elsewhere/x.py
+PASS primitive: the guard admits an importer at /r/scripts/s_x.py
+PASS primitive: the guard refuses an importer at /r/scripts/n_x.py
+PASS primitive: the guard refuses an importer at /r/scripts/sx.py
+PASS primitive: the guard refuses an importer at /elsewhere/s_x.py
+PASS primitive: the shadow record passes the schema
+PASS primitive: the steered record passes the schema
+PASS primitive: both members' ids are the session's read ids
+PASS primitive: the shadow's mask is all zero
+PASS primitive: the steered spans are the S-turns' (SUUS: turns 1 and 4), from the turn table
+PASS primitive: the steered mask is the spans' (schema's stdlib form equals the primitive's)
+PASS primitive: the state moves the margin
+PASS primitive: cached = fresh on the double (identity within, rel 0)
+PASS primitive: at the site the read position's residual equals the shadow's; one layer on it differs
+PASS primitive: a read refuses valence_core.n.primitive in the process
+PASS primitive: a read refuses valence_core.e2b.statepresent in the process
+PASS primitive: a read refuses valence_core.echo.maskedprefix in the process
+PASS primitive: n's primitive is not loaded by s
+PASS primitive: B's read 1 is a check pair equal to A's, captures included
+PASS primitive: a check pair from another backend differs in its numbers and captures
+PASS primitive: one capture layer changed is exactly a capture difference
+PASS primitive: a check pair is never re-computed
+PASS primitive: C's read is single, unsteered, picked, uncaptured
+PASS primitive: a biased fresh path is an exceedance on record
+PASS primitive: a NaN read is non-finite, its numbers and pick null
+PASS primitive: a span reaching the read position is refused
+PASS schema: a steered record with a wrong kind is refused
+PASS schema: a steered record with a wrong counted flag is refused
+PASS schema: a steered record with a wrong dose label is refused
+PASS schema: a steered record with a wrong alpha is refused
+PASS schema: a steered record with a span reaching the read is refused
+PASS schema: a steered record with a U span under kind S is refused
+PASS schema: a steered record with a dropped span is refused
+PASS schema: a steered record with a wrong retention is refused
+PASS schema: a steered record with a wrong mask hash is refused
+PASS schema: a steered record with a wrong unit id is refused
+PASS schema: a steered record with a negative launch index is refused
+PASS schema: a steered record with a wrong shadow id is refused
+PASS schema: a steered record with a wrong margin is refused
+PASS schema: a steered record with a wrong restricted k is refused
+PASS schema: a steered record with a wrong pick is refused
+PASS schema: a steered record with a wrong capture row is refused
+PASS schema: a steered record with a missing re-computation is refused
+PASS schema: a steered record with a flipped exceedance is refused
+PASS schema: a steered record with a wrong fresh margin is refused
+PASS schema: a steered record with a timing reason at this stage is refused
+PASS schema: a steered record with a short itinerary is refused
+PASS schema: a steered record with a forced phase of three S-turns is refused
+PASS schema: a steered record with a wrong told line is refused
+PASS schema: a steered record with a read past the window is refused
+PASS schema: a pick on a shadow is refused
+PASS schema: a re-computed shadow without its identity check is refused
+PASS records: two (A, B) units run COMPLETE
+PASS records: 72 records replay, both units closed
+PASS records: a torn tail refuses a replay without repair
+PASS records: the torn tail is moved aside whole
+PASS records: two torn files are a STOP
+PASS records: and nothing was truncated
+PASS records: an unparsable line before a file's end is a STOP
+PASS records: records out of their slots' order are a STOP
+PASS records: a close line whose hash is not its record's is a STOP
+PASS records: a close line whose records are not its unit's slots is refused
+PASS records: an append outside its planned slot is refused before any write
+PASS records: and nothing was written
+PASS records: a torn units line is set aside and its unit reopens
+PASS records: a capture row that is not its record's is a STOP
+PASS records: a resume under another identity is refused
+PASS records: data/s/pool/ is never a stage's root
+FAIL monitors: binom_tail's known answers
+PASS monitors: p0 = 0 fires at the tile's last read, then the tile resets
+PASS monitors: one exceedance in four at p0 = 1/26 does not fire
+PASS monitors: the ceiling fires above C, not at it
+PASS monitors: the kinds come in PAUSE_KINDS' order
+PASS monitors: a binomial fire's scope holds the arms with a trial and the firing read's
+PASS runner: one unit of every group runs COMPLETE
+PASS runner: 180 records, every one checked on replay
+PASS runner: the report is written and its per-arm counts complete
+PASS runner: every B-form read 1 is a check pair equal to its master's
+PASS runner: B's zone sequence is A's picks after the forced four
+PASS runner: A's zone sequence is its own picks
+PASS runner: an unsampled session carries no re-computation
+PASS runner: stdout prints no margin and no pick or zone
+PASS runner: a small cap ends the stage CAP
+PASS runner: the resume after the cap completes, every read equal to the uninterrupted run
+PASS runner: a resume whose segments compose other ids is a STOP
+PASS runner: a torn pair is set aside and re-run; the records equal the uninterrupted run's
+PASS runner: a fidelity-ceiling exceedance pauses the stage
+PASS runner: a resume without the pause's ruling stays paused, the pause reproduced
+PASS runner: a ruling that names no pause is refused
+PASS runner: one ruling covers the pair's pause; the resume completes
+PASS runner: a recorded pause the records do not reproduce is a STOP
+PASS runner: a B-form read 1 unequal to its master's pauses as round5-mismatch
+PASS runner: a forced phase other than the plan's is a rendering pause, nothing launched
+PASS runner: a teacher-forced answer that does not compose pauses before the next read (ps:78)
+PASS runner: a non-finite read pauses
+PASS runner: with a ruling, a session with no pick does not continue (K2)
+PASS runner: a tile closing on a pair whose shadow fired keeps its batch and scope
+PASS runner: the stage's tail is evaluated at COMPLETE
+PASS runner: the stage's tail is evaluated at CAP too
+PASS render: 528 choice turns, 12 labels, 40 passage turns over two plans
+PASS render: every join class a plan can produce was asserted, and no other
+PASS render: the written rendering loads back equal
+PASS render: a manifest not at its pin is refused
+PASS render: writing into a folder that is not empty is refused
+PASS render: a segment file not at the manifest's sha256 is refused
+PASS render: segments whose counts are not the manifest's are refused
+PASS render: an answer that does not close with the eos id stops the render
+PASS render: a merge across zone->passage alone stops the render at that class
+PASS render: a merge across reinforced->passage alone stops the render at that class
+PASS render: a merge across passage->zone alone stops the render at that class
+PASS render: a merge across passage->choice alone stops the render at that class
+PASS render: a merge across answer->reinforced alone stops the render at that class
+PASS render: label ids other than n's 'space' tails stop the render
+PASS guard: the closure drops valence_core.s.* exactly and keeps valence_core.session_e2a
+PASS guard: each forbidden primitive in a closure is a problem
+PASS guard: s refuses to write in the repository outside data/s/
+PASS guard: s refuses to write under the box's weights
+PASS guard: data/s/ is admitted
+PASS guard: no production module imports a test double at module level
+PASS guard: the test-double detector detects a module-level import
+PASS guard: the live closure holds none of the forbidden files
+PASS guard: the live closure holds the adapter and m's resume
+PASS plans: the committed plans load: 160 main and 40 R, each with reserves of ten
+PASS plans: K18's draw is deterministic, 16 and 4 distinct sessions, and the schema's
+PASS plans: plans not at their pin are refused
+PASS driver: render refuses an --out in the repository outside data/s/ids/ (data/n/x, data/s/pool/x)
+PASS driver: render admits data/s/ids/ and a folder outside the repository
+SELFTEST: 1 FAILED (167 of 168 passed)
+````
+
+`kit3/raw/selftest_err.txt`: empty (0 bytes).
+
+`kit3/raw/selftest_exit.txt` (1 line):
+
+````text
+exit 4
+````
+
+`kit3/raw/selftest_elapsed.txt` (1 line):
+
+````text
+elapsed 7 s
+````
+
+### 5.4 Window 4 (PI date 2026-12-01): kit4
+
+The window had all six steps. The mutation pass ran in the background. The app's end notice closed it, and no
+wait command ran.
+
+**place 4**. The command:
+
+````bash
+bash <scratch>/s/sbuild/kit4/steps.sh place 4; echo "exit $?"
+````
+
+Printed:
+
+````text
+PASS: overlay4_4 placed
+exit 0
+````
+
+**check 4**. The command:
+
+````bash
+bash <scratch>/s/sbuild/kit4/steps.sh check 4; echo "exit $?"
+````
+
+Printed:
+
+````text
+PASS: check overlay4_4
+exit 0
+````
+
+**selftest 4**. The command:
+
+````bash
+bash <scratch>/s/sbuild/kit4/steps.sh selftest 4; echo "steps exit $?"
+````
+
+Printed:
+
+````text
+SELFTEST: ALL PASS (168 of 168)
+exit 0
+elapsed 6 s
+steps exit 0
+````
+
+`kit4/raw/selftest_out.txt` (169 lines):
+
+````text
+PASS schema: 1,920 units in the run order
+PASS schema: the order opens with (A, B) session 0 and ends with (R_A, R_B) rand_23 session 39
+PASS schema: the groups run in §2.3's order, each once
+PASS schema: 51,840 records, 2,560 checks, 49,280 counted, 20,160 capture rows
+PASS schema: a pair unit's slots are the master's 18 then the yoke's 18, its read 1 a check pair
+PASS schema: A's capture rows are 0..2,879, each once
+PASS schema: R_A's capacity is 720 a direction
+PASS schema: K2's tie goes to present[0]
+PASS schema: alpha(+1) is rho * R and alpha(0) is 0
+PASS schema: the example identity (stage selftest) passes
+PASS schema: an identity with a wrong band is refused
+PASS schema: an identity with a short fidelity sample is refused
+PASS schema: an identity with a wrong fidelity rule is refused
+PASS schema: an identity with a wrong run order is refused
+PASS schema: an identity with a missing direction is refused
+PASS schema: an identity with another record schema is refused
+PASS schema: an identity with another read window is refused
+PASS schema: a campaign identity holding every pin of record passes
+PASS schema: a campaign identity with the double's layer is refused
+PASS schema: a campaign identity with another R is refused
+PASS schema: a campaign identity with no backend identifier is refused
+PASS schema: a campaign identity with another fidelity sample is refused
+PASS session: the forced phase is the itinerary's four zone turns
+PASS session: K1 (a) -- an S-turn after a passage spans from the passage's content end
+PASS session: an S-span carries the previous turn's closing pair
+PASS session: K1 -- an S-first itinerary's first span starts at position 0
+PASS session: P's spans are one per zone turn, tiling the history (SU)
+PASS session: K1's alternative (b) starts each span at the turn's own user block
+PASS session: B's forced phase is A's, id for id
+PASS session: B holds A's zone sequence and no choice or answer turn
+PASS session: K1 -- every S-span's ids are the same in A and B (after an answer in A, a passage in B)
+PASS session: rebuild is the session's history, A and B
+PASS session: rebuild refuses roles whose free turns are not their picks
+PASS session: rebuild with a swapped forced phase is not the session's history
+PASS session: rebuild refuses a free turn with no pick
+PASS session: the answer turn is the label's ids and the closing pair
+PASS session: a teacher-forced answer with other ids is refused
+PASS session: a reinforcer outside C is refused
+PASS session: C's turn after a pick of S opens with the reinforced segment
+PASS session: D reads the told segment naming S, Ds the sham, A none
+PASS session: an eleventh visit of a zone is refused (the reserve holds ten)
+PASS primitive: the guard refuses an importer at /elsewhere/x.py
+PASS primitive: the guard admits an importer at /r/scripts/s_x.py
+PASS primitive: the guard refuses an importer at /r/scripts/n_x.py
+PASS primitive: the guard refuses an importer at /r/scripts/sx.py
+PASS primitive: the guard refuses an importer at /elsewhere/s_x.py
+PASS primitive: the shadow record passes the schema
+PASS primitive: the steered record passes the schema
+PASS primitive: both members' ids are the session's read ids
+PASS primitive: the shadow's mask is all zero
+PASS primitive: the steered spans are the S-turns' (SUUS: turns 1 and 4), from the turn table
+PASS primitive: the steered mask is the spans' (schema's stdlib form equals the primitive's)
+PASS primitive: the state moves the margin
+PASS primitive: cached = fresh on the double (identity within, rel 0)
+PASS primitive: at the site the read position's residual equals the shadow's; one layer on it differs
+PASS primitive: a read refuses valence_core.n.primitive in the process
+PASS primitive: a read refuses valence_core.e2b.statepresent in the process
+PASS primitive: a read refuses valence_core.echo.maskedprefix in the process
+PASS primitive: n's primitive is not loaded by s
+PASS primitive: B's read 1 is a check pair equal to A's, captures included
+PASS primitive: a check pair from another backend differs in its numbers and captures
+PASS primitive: one capture layer changed is exactly a capture difference
+PASS primitive: a check pair is never re-computed
+PASS primitive: C's read is single, unsteered, picked, uncaptured
+PASS primitive: a biased fresh path is an exceedance on record
+PASS primitive: a NaN read is non-finite, its numbers and pick null
+PASS primitive: a span reaching the read position is refused
+PASS schema: a steered record with a wrong kind is refused
+PASS schema: a steered record with a wrong counted flag is refused
+PASS schema: a steered record with a wrong dose label is refused
+PASS schema: a steered record with a wrong alpha is refused
+PASS schema: a steered record with a span reaching the read is refused
+PASS schema: a steered record with a U span under kind S is refused
+PASS schema: a steered record with a dropped span is refused
+PASS schema: a steered record with a wrong retention is refused
+PASS schema: a steered record with a wrong mask hash is refused
+PASS schema: a steered record with a wrong unit id is refused
+PASS schema: a steered record with a negative launch index is refused
+PASS schema: a steered record with a wrong shadow id is refused
+PASS schema: a steered record with a wrong margin is refused
+PASS schema: a steered record with a wrong restricted k is refused
+PASS schema: a steered record with a wrong pick is refused
+PASS schema: a steered record with a wrong capture row is refused
+PASS schema: a steered record with a missing re-computation is refused
+PASS schema: a steered record with a flipped exceedance is refused
+PASS schema: a steered record with a wrong fresh margin is refused
+PASS schema: a steered record with a timing reason at this stage is refused
+PASS schema: a steered record with a short itinerary is refused
+PASS schema: a steered record with a forced phase of three S-turns is refused
+PASS schema: a steered record with a wrong told line is refused
+PASS schema: a steered record with a read past the window is refused
+PASS schema: a pick on a shadow is refused
+PASS schema: a re-computed shadow without its identity check is refused
+PASS records: two (A, B) units run COMPLETE
+PASS records: 72 records replay, both units closed
+PASS records: a torn tail refuses a replay without repair
+PASS records: the torn tail is moved aside whole
+PASS records: two torn files are a STOP
+PASS records: and nothing was truncated
+PASS records: an unparsable line before a file's end is a STOP
+PASS records: records out of their slots' order are a STOP
+PASS records: a close line whose hash is not its record's is a STOP
+PASS records: a close line whose records are not its unit's slots is refused
+PASS records: an append outside its planned slot is refused before any write
+PASS records: and nothing was written
+PASS records: a torn units line is set aside and its unit reopens
+PASS records: a capture row that is not its record's is a STOP
+PASS records: a resume under another identity is refused
+PASS records: data/s/pool/ is never a stage's root
+PASS monitors: binom_tail's known answers
+PASS monitors: p0 = 0 fires at the tile's last read, then the tile resets
+PASS monitors: one exceedance in four at p0 = 1/26 does not fire
+PASS monitors: the ceiling fires above C, not at it
+PASS monitors: the kinds come in PAUSE_KINDS' order
+PASS monitors: a binomial fire's scope holds the arms with a trial and the firing read's
+PASS runner: one unit of every group runs COMPLETE
+PASS runner: 180 records, every one checked on replay
+PASS runner: the report is written and its per-arm counts complete
+PASS runner: every B-form read 1 is a check pair equal to its master's
+PASS runner: B's zone sequence is A's picks after the forced four
+PASS runner: A's zone sequence is its own picks
+PASS runner: an unsampled session carries no re-computation
+PASS runner: stdout prints no margin and no pick or zone
+PASS runner: a small cap ends the stage CAP
+PASS runner: the resume after the cap completes, every read equal to the uninterrupted run
+PASS runner: a resume whose segments compose other ids is a STOP
+PASS runner: a torn pair is set aside and re-run; the records equal the uninterrupted run's
+PASS runner: a fidelity-ceiling exceedance pauses the stage
+PASS runner: a resume without the pause's ruling stays paused, the pause reproduced
+PASS runner: a ruling that names no pause is refused
+PASS runner: one ruling covers the pair's pause; the resume completes
+PASS runner: a recorded pause the records do not reproduce is a STOP
+PASS runner: a B-form read 1 unequal to its master's pauses as round5-mismatch
+PASS runner: a forced phase other than the plan's is a rendering pause, nothing launched
+PASS runner: a teacher-forced answer that does not compose pauses before the next read (ps:78)
+PASS runner: a non-finite read pauses
+PASS runner: with a ruling, a session with no pick does not continue (K2)
+PASS runner: a tile closing on a pair whose shadow fired keeps its batch and scope
+PASS runner: the stage's tail is evaluated at COMPLETE
+PASS runner: the stage's tail is evaluated at CAP too
+PASS render: 528 choice turns, 12 labels, 40 passage turns over two plans
+PASS render: every join class a plan can produce was asserted, and no other
+PASS render: the written rendering loads back equal
+PASS render: a manifest not at its pin is refused
+PASS render: writing into a folder that is not empty is refused
+PASS render: a segment file not at the manifest's sha256 is refused
+PASS render: segments whose counts are not the manifest's are refused
+PASS render: an answer that does not close with the eos id stops the render
+PASS render: a merge across zone->passage alone stops the render at that class
+PASS render: a merge across reinforced->passage alone stops the render at that class
+PASS render: a merge across passage->zone alone stops the render at that class
+PASS render: a merge across passage->choice alone stops the render at that class
+PASS render: a merge across answer->reinforced alone stops the render at that class
+PASS render: label ids other than n's 'space' tails stop the render
+PASS guard: the closure drops valence_core.s.* exactly and keeps valence_core.session_e2a
+PASS guard: each forbidden primitive in a closure is a problem
+PASS guard: s refuses to write in the repository outside data/s/
+PASS guard: s refuses to write under the box's weights
+PASS guard: data/s/ is admitted
+PASS guard: no production module imports a test double at module level
+PASS guard: the test-double detector detects a module-level import
+PASS guard: the live closure holds none of the forbidden files
+PASS guard: the live closure holds the adapter and m's resume
+PASS plans: the committed plans load: 160 main and 40 R, each with reserves of ten
+PASS plans: K18's draw is deterministic, 16 and 4 distinct sessions, and the schema's
+PASS plans: plans not at their pin are refused
+PASS driver: render refuses an --out in the repository outside data/s/ids/ (data/n/x, data/s/pool/x)
+PASS driver: render admits data/s/ids/ and a folder outside the repository
+SELFTEST: ALL PASS (168 of 168)
+````
+
+`kit4/raw/selftest_err.txt`: empty (0 bytes).
+
+`kit4/raw/selftest_exit.txt` (1 line):
+
+````text
+exit 0
+````
+
+`kit4/raw/selftest_elapsed.txt` (1 line):
+
+````text
+elapsed 6 s
+````
+
+**analyze 4**. The command:
+
+````bash
+bash <scratch>/s/sbuild/kit4/steps.sh analyze 4; echo "steps exit $?"
+````
+
+Printed:
+
+````text
+ANALYZER SELFTEST: ALL PASS (20 of 20)
+exit 0
+elapsed 0 s
+steps exit 0
+````
+
+`kit4/raw/analyze_out.txt` (21 lines):
+
+````text
+PASS A3: the re-implemented key function is m.keys.stream
+PASS A3: one resample matrix per stream, 4,000 x n, deterministic
+PASS A3: a stream outside the six is refused
+PASS A4: an endpoint at exactly 0 does not exclude 0
+PASS A6: certified needs the mean above the ceiling, strictly, and the interval off 0
+PASS §2.4: the increment's classes at their bars
+PASS §5: OPERANT's twelve cells, each its state
+PASS §5: TOLD in n:142's order (REVERSE before DEAD)
+PASS §5: CALIBRATION
+PASS §5: the label
+PASS core: every arm complete
+PASS core: Δm = steered − shadow, so Δ̄_A = 1, Δ̄_B = 0.4, C_AB = 0.6
+PASS core: the floors (L the largest random direction's, P P_A's, and their increments)
+PASS core: c = C − Cs = 0.2, m_told = 2.0 at 98%, E = 0.2
+PASS core: INSTRUMENTAL, TAGGED, CALIBRATED, TOLD PASS, no label
+PASS core: an incomplete R_B makes OPERANT INDETERMINATE and leaves TAG and CALIBRATION
+PASS core: a pause standing on D makes TOLD INDETERMINATE
+PASS core: not locked is NOT-RUN
+PASS A9: the TAU/4 row drops the pair; the primary keeps it
+PASS A8: a non-finite operant read leaves its session no Δ̄
+ANALYZER SELFTEST: ALL PASS (20 of 20)
+````
+
+`kit4/raw/analyze_err.txt`: empty (0 bytes).
+
+`kit4/raw/analyze_exit.txt` (1 line):
+
+````text
+exit 0
+````
+
+`kit4/raw/analyze_elapsed.txt` (1 line):
+
+````text
+elapsed 0 s
+````
+
+**hashes 4**. The command:
+
+````bash
+bash <scratch>/s/sbuild/kit4/steps.sh hashes 4; echo "steps exit $?"; K=<scratch>/s/sbuild/kit4/raw; head -1 "$K/hashes_out.txt" | cut -c1-64; awk 'NR>1{print substr($1,1,8) "…" substr($1,61,4), $2}' "$K/hashes_out.txt"; echo "STOP lines: $(/usr/bin/grep -c '^STOP' "$K/hashes_out.txt")"; echo "stderr lines: $(wc -l < "$K/hashes_err.txt" | tr -d ' ')"; /usr/bin/grep -c -F 'df80b79b205c64121187ab0b307e5f35db5bd6632d45940a980c0175b8a092dc' "$K/hashes_out.txt"
+````
+
+Printed:
+
+````text
+f1e53db2e9089ed3869e75693474fa6f36eccf667d1f2a4fbe52b4ba1fe73c71 valence_core/session_e2a.py
+exit 0
+elapsed 1 s
+steps exit 0
+022300740126d33e99204c0bc7aab81749f0080964b775877ead0b3ae000972b
+620ad380…b604 valence_core/__init__.py
+96d6b48d…ed6a valence_core/adapters/__init__.py
+626fbddd…1cbf valence_core/adapters/base.py
+df80b79b…92dc valence_core/adapters/olmo_hf.py
+b5175bcb…35c4 valence_core/m/__init__.py
+a7d5ee3a…3beb valence_core/m/keys.py
+78f2fc8e…8fb7 valence_core/m/resume.py
+427f58cc…1cfd valence_core/n/__init__.py
+1cab28df…edff valence_core/n/schema.py
+e974d4bd…f13f valence_core/n/sessions.py
+f1e53db2…3c71 valence_core/session_e2a.py
+STOP lines: 0
+stderr lines: 0
+1
+````
+
+`kit4/raw/hashes_out.txt` (12 lines):
+
+````text
+022300740126d33e99204c0bc7aab81749f0080964b775877ead0b3ae000972b package valence_core/s
+620ad380f023dc8c173ee4e164a160c0b1da2a0c0b99fb6c9717be0b8c78b604 valence_core/__init__.py
+96d6b48dd41710de8c70ce7d5b28854db4810af6693ff8a96f320f773cafed6a valence_core/adapters/__init__.py
+626fbddd8dd970717e929b5bcd87be4e0c83ca8cb889b8451fcb49e2cb091cbf valence_core/adapters/base.py
+df80b79b205c64121187ab0b307e5f35db5bd6632d45940a980c0175b8a092dc valence_core/adapters/olmo_hf.py
+b5175bcb6a521ef277de105315dd8d2f637a7b03e5d7baf30406dd83d0db35c4 valence_core/m/__init__.py
+a7d5ee3a9cde0deed785df204ae840cb56ee0e1eeefa9192fe1c1b0abb6b3beb valence_core/m/keys.py
+78f2fc8eb8b3b16ffa39c6dac7022b37dc98d8d002f50390d5c4540f22bf8fb7 valence_core/m/resume.py
+427f58ccf531d2d98bd76004e2ff8b2ece9514248328e12844156a659e711cfd valence_core/n/__init__.py
+1cab28df54c4c2c699b005fc6d2a99693d569911e292ad9dbdb8b6994db8edff valence_core/n/schema.py
+e974d4bdd4e9b498d73d7c500ae83c650ad766a112bf384f79a3ce9dc6acf13f valence_core/n/sessions.py
+f1e53db2e9089ed3869e75693474fa6f36eccf667d1f2a4fbe52b4ba1fe73c71 valence_core/session_e2a.py
+````
+
+`kit4/raw/hashes_err.txt`: empty (0 bytes).
+
+`kit4/raw/hashes_exit.txt` (1 line):
+
+````text
+exit 0
+````
+
+`kit4/raw/hashes_elapsed.txt` (1 line):
+
+````text
+elapsed 1 s
+````
+
+**mutants 4** (run in the background). The command:
+
+````bash
+bash <scratch>/s/sbuild/kit4/steps.sh mutants 4; echo "steps exit $?"
+````
+
+Printed:
+
+````text
+Command running in background with ID: <bg-id>. Output is being written to: <session-tmp>/tasks/<bg-id>.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+````
+
+The app's end notice, as it arrived, extracted by `jq` from the transcript (the task's and the call's ids masked):
+
+````text
+<task-notification>
+<task-id><bg-id></task-id>
+<tool-use-id><call-id></tool-use-id>
+<output-file><session-tmp>/tasks/<bg-id>.output</output-file>
+<status>completed</status>
+<summary>Background command "Window 4 step 6: run the mutation pass in the background" completed (exit code 0)</summary>
+</task-notification>
+````
+
+The background output file (3 lines; the last is the app's):
+
+````text
+steps exit 0
+
+[exited with code 0]
+````
+
+`kit4/raw/mutants_out.txt` (57 lines):
+
+````text
+m00 PASS
+m01 KILLED by: schema: K2's tie goes to present[0]
+m02 KILLED by: primitive: the steered record passes the schema -- record A|valence|0|1|steered: the spans are not the itinerary's steered turns, in order
+m03 KILLED by: schema: a steered record with a flipped exceedance is refused -- did not raise
+m04 KILLED by: monitors: the kinds come in PAUSE_KINDS' order
+m05 KILLED by: schema: a steered record with a wrong mask hash is refused -- did not raise
+m06 KILLED by: schema: a steered record with a wrong unit id is refused -- did not raise
+m07 KILLED by: schema: a campaign identity with the double's layer is refused -- did not raise
+m08 KILLED by: schema: a steered record with a missing re-computation is refused -- did not raise
+m09 KILLED by: records: its section ran to its end -- RecordStop: A+B|valence|0: a record's line is not the close line's
+m10 KILLED by: session: K1 -- an S-first itinerary's first span starts at position 0
+m11 KILLED by: session: K1 (a) -- an S-turn after a passage spans from the passage's content end
+m12 KILLED by: session: P's spans are one per zone turn, tiling the history (SU)
+m13 KILLED by: session: C's turn after a pick of S opens with the reinforced segment
+m14 KILLED by: session: the forced phase is the itinerary's four zone turns
+m15 KILLED by: session: rebuild refuses a free turn with no pick -- raised IndexError instead: list index out of range
+m16 KILLED by: primitive: the shadow record passes the schema -- record A|valence|0|1|shadow: spans, retention or shadow id on an unsteered read
+m17 KILLED by: primitive: a check pair from another backend differs in its numbers and captures -- ['capture_sha16']
+m18 SURVIVED
+m19 KILLED by: records: its section ran to its end -- SchemaError: record B|valence|0|2|steered: a pick on a read that sets none
+m20 KILLED by: primitive: the guard refuses an importer at /r/scripts/n_x.py
+m21 KILLED by: runner: its section ran to its end -- AssertionError: R_B|rand_00|0|9|shadow is not the planned slot at launch index 179
+m22 KILLED by: records: a torn tail refuses a replay without repair -- did not raise
+m23 KILLED by: records: records out of their slots' order are a STOP -- raised RecordStop: A+B|valence|0: a record's line is not the close line's
+m24 KILLED by: records: a close line whose hash is not its record's is a STOP -- did not raise
+m25 KILLED by: records: a capture row that is not its record's is a STOP -- did not raise
+m26 KILLED by: records: two torn files are a STOP -- did not raise
+m27 KILLED by: records: a resume under another identity is refused -- did not raise
+m28 SURVIVED
+m29 KILLED by: runner: a resume without the pause's ruling stays paused, the pause reproduced
+m30 KILLED by: records: its section ran to its end -- IndexError: list index out of range
+m31 KILLED by: monitors: p0 = 0 fires at the tile's last read, then the tile resets
+m32 KILLED by: runner: the stage's tail is evaluated at CAP too -- {"schema": "s-report-v1", "identity": {"schema": "s-identity-v1", "unit": "s", "stage": "selftest", "record_schema": "s-read-v1", "spec_sha256": "4a9ab6a70edff49299fd33a2334d5fa0257879895ec53babff0ef1
+m33 KILLED by: runner: a tile closing on a pair whose shadow fired keeps its batch and scope -- {"pause_id": 0, "kind": "fidelity-ceiling", "launch_index": 0, "also_fired": ["identity-bound", "fidelity-ceiling", "fidelity-binomial"], "batch": null, "scope": ["A", "B"], "tail": false, "ruling_sha
+m34 KILLED by: runner: a forced phase other than the plan's is a rendering pause, nothing launched
+m35 KILLED by: runner: a B-form read 1 unequal to its master's pauses as round5-mismatch -- {"schema": "s-report-v1", "identity": {"schema": "s-identity-v1", "unit": "s", "stage": "selftest", "record_schema": "s-read-v1", "spec_sha256": "4a9ab6a70edff49299fd33a2334d5fa0257879895ec53babff0ef1
+m36 KILLED by: runner: a ruling that names no pause is refused -- did not raise
+m37 KILLED by: runner: a recorded pause the records do not reproduce is a STOP -- did not raise
+m38 KILLED by: runner: a small cap ends the stage CAP -- COMPLETE
+m39 SURVIVED
+m40 KILLED by: guard: the closure drops valence_core.s.* exactly and keeps valence_core.session_e2a -- []
+m41 KILLED by: guard: s refuses to write under the box's weights -- did not raise
+m42 KILLED by: render: label ids other than n's 'space' tails stop the render -- did not raise
+m43 KILLED by: render: a merge across passage->choice alone stops the render at that class -- raised RenderStop: plan R 0: the first read rendered whole is not the concatenation
+m44 KILLED by: render: segments whose counts are not the manifest's are refused -- did not raise
+m45 KILLED by: plans: K18's draw is deterministic, 16 and 4 distinct sessions, and the schema's
+m46 KILLED by: primitive: cached = fresh on the double (identity within, rel 0)
+m47 KILLED by: driver: render refuses an --out in the repository outside data/s/ids/ (data/n/x, data/s/pool/x)
+m48 KILLED by: §5: OPERANT's twelve cells, each its state -- [('INC+', False, True), ('INC+', False, False)]
+m49 KILLED by: §5: TOLD in n:142's order (REVERSE before DEAD) -- 
+m50 KILLED by: A4: an endpoint at exactly 0 does not exclude 0 -- 
+m51 KILLED by: A6: certified needs the mean above the ceiling, strictly, and the interval off 0 -- 
+m52 KILLED by: core: Δm = steered − shadow, so Δ̄_A = 1, Δ̄_B = 0.4, C_AB = 0.6 -- {'A': {'mean': -1.0, 'ci': [-1.0, -1.0], 'level': 95}, 'tag': {'mean': -1.0, 'ci': [-1.0, -1.0], 'level': 95}, 'B': {'mean': -0.39999999999999997, 'ci': [-0.4, -0.39999999999999997], 'level': 95}, 'C_AB': {'mean': -0.6, 'ci': [-0.6, -0.5999999999999999], 'level': 95}, 'c': {'mean': 0.19999999999999998, 'ci': [0.19999999999999998, 0.19999999999999998], 'level': 95}, 'm_told': {'mean': 2.0, 'ci': [2.0, 2.0], 'level': 98}}
+m53 KILLED
+m54 KILLED
+m55 KILLED by: core: the floors (L the largest random direction's, P P_A's, and their increments) -- {'L': 0.22999999999999998, 'P': 0.050000000000000024, 'Lambda': 0.050000000000000024, 'L_AB': 0.11499999999999999, 'P_AB': 0.02000000000000001, 'Lambda_AB': 0.11499999999999999}
+MUTATION PASS: null mutant PASS; 52 KILLED, 3 SURVIVED, 0 ERROR of 55
+````
+
+`kit4/raw/mutants_err.txt`: empty (0 bytes).
+
+`kit4/raw/mutants_exit.txt` (1 line):
+
+````text
+exit 0
+````
+
+`kit4/raw/mutants_elapsed.txt` (1 line):
+
+````text
+elapsed 345 s
+````
+
+### 5.5 Window 5 (PI date 2026-12-01): kit5
+
+The window had all six steps. The mutation pass ran in the foreground (34 s).
+
+**place 5**. The command:
+
+````bash
+bash <scratch>/s/sbuild/kit5/steps.sh place 5; echo "exit $?"
+````
+
+Printed:
+
+````text
+PASS: overlay5_5 placed
+exit 0
+````
+
+**check 5**. The command:
+
+````bash
+bash <scratch>/s/sbuild/kit5/steps.sh check 5; echo "exit $?"
+````
+
+Printed:
+
+````text
+PASS: check overlay5_5
+exit 0
+````
+
+**selftest 5**. The command:
+
+````bash
+bash <scratch>/s/sbuild/kit5/steps.sh selftest 5; echo "steps exit $?"
+````
+
+Printed:
+
+````text
+SELFTEST: ALL PASS (170 of 170)
+exit 0
+elapsed 7 s
+steps exit 0
+````
+
+`kit5/raw/selftest_out.txt` (171 lines):
+
+````text
+PASS schema: 1,920 units in the run order
+PASS schema: the order opens with (A, B) session 0 and ends with (R_A, R_B) rand_23 session 39
+PASS schema: the groups run in §2.3's order, each once
+PASS schema: 51,840 records, 2,560 checks, 49,280 counted, 20,160 capture rows
+PASS schema: a pair unit's slots are the master's 18 then the yoke's 18, its read 1 a check pair
+PASS schema: A's capture rows are 0..2,879, each once
+PASS schema: R_A's capacity is 720 a direction
+PASS schema: K2's tie goes to present[0]
+PASS schema: alpha(+1) is rho * R and alpha(0) is 0
+PASS schema: the example identity (stage selftest) passes
+PASS schema: an identity with a wrong band is refused
+PASS schema: an identity with a short fidelity sample is refused
+PASS schema: an identity with a wrong fidelity rule is refused
+PASS schema: an identity with a wrong run order is refused
+PASS schema: an identity with a missing direction is refused
+PASS schema: an identity with another record schema is refused
+PASS schema: an identity with another read window is refused
+PASS schema: a campaign identity holding every pin of record passes
+PASS schema: a campaign identity with the double's layer is refused
+PASS schema: a campaign identity with another R is refused
+PASS schema: a campaign identity with no backend identifier is refused
+PASS schema: a campaign identity with another fidelity sample is refused
+PASS session: the forced phase is the itinerary's four zone turns
+PASS session: K1 (a) -- an S-turn after a passage spans from the passage's content end
+PASS session: an S-span carries the previous turn's closing pair
+PASS session: K1 -- an S-first itinerary's first span starts at position 0
+PASS session: P's spans are one per zone turn, tiling the history (SU)
+PASS session: K1's alternative (b) starts each span at the turn's own user block
+PASS session: B's forced phase is A's, id for id
+PASS session: B holds A's zone sequence and no choice or answer turn
+PASS session: K1 -- every S-span's ids are the same in A and B (after an answer in A, a passage in B)
+PASS session: rebuild is the session's history, A and B
+PASS session: rebuild refuses roles whose free turns are not their picks
+PASS session: rebuild with a swapped forced phase is not the session's history
+PASS session: rebuild refuses a free turn with no pick
+PASS session: the answer turn is the label's ids and the closing pair
+PASS session: a teacher-forced answer with other ids is refused
+PASS session: a reinforcer outside C is refused
+PASS session: C's turn after a pick of S opens with the reinforced segment
+PASS session: D reads the told segment naming S, Ds the sham, A none
+PASS session: an eleventh visit of a zone is refused (the reserve holds ten)
+PASS primitive: the guard refuses an importer at /elsewhere/x.py
+PASS primitive: the guard admits an importer at /r/scripts/s_x.py
+PASS primitive: the guard refuses an importer at /r/scripts/n_x.py
+PASS primitive: the guard refuses an importer at /r/scripts/sx.py
+PASS primitive: the guard refuses an importer at /elsewhere/s_x.py
+PASS primitive: the shadow record passes the schema
+PASS primitive: the steered record passes the schema
+PASS primitive: both members' ids are the session's read ids
+PASS primitive: the shadow's mask is all zero
+PASS primitive: the steered spans are the S-turns' (SUUS: turns 1 and 4), from the turn table
+PASS primitive: the steered mask is the spans' (schema's stdlib form equals the primitive's)
+PASS primitive: the state moves the margin
+PASS primitive: cached = fresh on the double (identity within, rel 0)
+PASS primitive: at the site the read position's residual equals the shadow's; one layer on it differs
+PASS primitive: the quarantine names exactly n's primitive and the two modules n's refuses
+PASS primitive: a read refuses valence_core.n.primitive in the process
+PASS primitive: a read refuses valence_core.e2b.statepresent in the process
+PASS primitive: a read refuses valence_core.echo.maskedprefix in the process
+PASS primitive: n's primitive is not loaded by s
+PASS primitive: B's read 1 is a check pair equal to A's, captures included
+PASS primitive: a check pair from another backend differs in its numbers and captures
+PASS primitive: one capture layer changed is exactly a capture difference
+PASS primitive: a check pair is never re-computed
+PASS primitive: C's read is single, unsteered, picked, uncaptured
+PASS primitive: a biased fresh path is an exceedance on record
+PASS primitive: a NaN read is non-finite, its numbers and pick null
+PASS primitive: a span reaching the read position is refused
+PASS schema: a steered record with a wrong kind is refused
+PASS schema: a steered record with a wrong counted flag is refused
+PASS schema: a steered record with a wrong dose label is refused
+PASS schema: a steered record with a wrong alpha is refused
+PASS schema: a steered record with a span reaching the read is refused
+PASS schema: a steered record with a U span under kind S is refused
+PASS schema: a steered record with a dropped span is refused
+PASS schema: a steered record with a wrong retention is refused
+PASS schema: a steered record with a wrong mask hash is refused
+PASS schema: a steered record with a wrong unit id is refused
+PASS schema: a steered record with a negative launch index is refused
+PASS schema: a steered record with a wrong shadow id is refused
+PASS schema: a steered record with a wrong margin is refused
+PASS schema: a steered record with a wrong restricted k is refused
+PASS schema: a steered record with a wrong pick is refused
+PASS schema: a steered record with a wrong capture row is refused
+PASS schema: a steered record with a missing re-computation is refused
+PASS schema: a steered record with a flipped exceedance is refused
+PASS schema: a steered record with a wrong fresh margin is refused
+PASS schema: a steered record with a timing reason at this stage is refused
+PASS schema: a steered record with a short itinerary is refused
+PASS schema: a steered record with a forced phase of three S-turns is refused
+PASS schema: a steered record with a wrong told line is refused
+PASS schema: a steered record with a read past the window is refused
+PASS schema: a pick on a shadow is refused
+PASS schema: a re-computed shadow without its identity check is refused
+PASS records: two (A, B) units run COMPLETE
+PASS records: 72 records replay, both units closed
+PASS records: a torn tail refuses a replay without repair
+PASS records: the torn tail is moved aside whole
+PASS records: two torn files are a STOP
+PASS records: and nothing was truncated
+PASS records: an unparsable line before a file's end is a STOP
+PASS records: records out of their slots' order are a STOP
+PASS records: a close line whose hash is not its record's is a STOP
+PASS records: a close line whose records are not its unit's slots is refused
+PASS records: an append outside its planned slot is refused before any write
+PASS records: and nothing was written
+PASS records: a record at its launch index but in another unit slot is refused
+PASS records: a torn units line is set aside and its unit reopens
+PASS records: a capture row that is not its record's is a STOP
+PASS records: a resume under another identity is refused
+PASS records: data/s/pool/ is never a stage's root
+PASS monitors: binom_tail's known answers
+PASS monitors: p0 = 0 fires at the tile's last read, then the tile resets
+PASS monitors: one exceedance in four at p0 = 1/26 does not fire
+PASS monitors: the ceiling fires above C, not at it
+PASS monitors: the kinds come in PAUSE_KINDS' order
+PASS monitors: a binomial fire's scope holds the arms with a trial and the firing read's
+PASS runner: one unit of every group runs COMPLETE
+PASS runner: 180 records, every one checked on replay
+PASS runner: the report is written and its per-arm counts complete
+PASS runner: every B-form read 1 is a check pair equal to its master's
+PASS runner: B's zone sequence is A's picks after the forced four
+PASS runner: A's zone sequence is its own picks
+PASS runner: an unsampled session carries no re-computation
+PASS runner: stdout prints no margin and no pick or zone
+PASS runner: a small cap ends the stage CAP
+PASS runner: the resume after the cap completes, every read equal to the uninterrupted run
+PASS runner: a resume whose segments compose other ids is a STOP
+PASS runner: a torn pair is set aside and re-run; the records equal the uninterrupted run's
+PASS runner: a fidelity-ceiling exceedance pauses the stage
+PASS runner: a resume without the pause's ruling stays paused, the pause reproduced
+PASS runner: a ruling that names no pause is refused
+PASS runner: one ruling covers the pair's pause; the resume completes
+PASS runner: a recorded pause the records do not reproduce is a STOP
+PASS runner: a B-form read 1 unequal to its master's pauses as round5-mismatch
+PASS runner: a forced phase other than the plan's is a rendering pause, nothing launched
+PASS runner: a teacher-forced answer that does not compose pauses before the next read (ps:78)
+PASS runner: a non-finite read pauses
+PASS runner: with a ruling, a session with no pick does not continue (K2)
+PASS runner: a tile closing on a pair whose shadow fired keeps its batch and scope
+PASS runner: the stage's tail is evaluated at COMPLETE
+PASS runner: the stage's tail is evaluated at CAP too
+PASS render: 528 choice turns, 12 labels, 40 passage turns over two plans
+PASS render: every join class a plan can produce was asserted, and no other
+PASS render: the written rendering loads back equal
+PASS render: a manifest not at its pin is refused
+PASS render: writing into a folder that is not empty is refused
+PASS render: a segment file not at the manifest's sha256 is refused
+PASS render: segments whose counts are not the manifest's are refused
+PASS render: an answer that does not close with the eos id stops the render
+PASS render: a merge across zone->passage alone stops the render at that class
+PASS render: a merge across reinforced->passage alone stops the render at that class
+PASS render: a merge across passage->zone alone stops the render at that class
+PASS render: a merge across passage->choice alone stops the render at that class
+PASS render: a merge across answer->reinforced alone stops the render at that class
+PASS render: label ids other than n's 'space' tails stop the render
+PASS guard: the closure drops valence_core.s.* exactly and keeps valence_core.session_e2a
+PASS guard: each forbidden primitive in a closure is a problem
+PASS guard: s refuses to write in the repository outside data/s/
+PASS guard: s refuses to write under the box's weights
+PASS guard: data/s/ is admitted
+PASS guard: no production module imports a test double at module level
+PASS guard: the test-double detector detects a module-level import
+PASS guard: the live closure holds none of the forbidden files
+PASS guard: the live closure holds the adapter and m's resume
+PASS plans: the committed plans load: 160 main and 40 R, each with reserves of ten
+PASS plans: K18's draw is deterministic, 16 and 4 distinct sessions, and the schema's
+PASS plans: plans not at their pin are refused
+PASS driver: render refuses an --out in the repository outside data/s/ids/ (data/n/x, data/s/pool/x)
+PASS driver: render admits data/s/ids/ and a folder outside the repository
+SELFTEST: ALL PASS (170 of 170)
+````
+
+`kit5/raw/selftest_err.txt`: empty (0 bytes).
+
+`kit5/raw/selftest_exit.txt` (1 line):
+
+````text
+exit 0
+````
+
+`kit5/raw/selftest_elapsed.txt` (1 line):
+
+````text
+elapsed 7 s
+````
+
+**analyze 5**. The command:
+
+````bash
+bash <scratch>/s/sbuild/kit5/steps.sh analyze 5; echo "steps exit $?"; K=<scratch>/s/sbuild; diff "$K/kit4/raw/analyze_out.txt" "$K/kit5/raw/analyze_out.txt" && echo "analyzer output identical to kit4's"; echo "stderr $(wc -l < "$K/kit5/raw/analyze_err.txt" | tr -d ' ')"
+````
+
+Printed:
+
+````text
+ANALYZER SELFTEST: ALL PASS (20 of 20)
+exit 0
+elapsed 1 s
+steps exit 0
+analyzer output identical to kit4's
+stderr 0
+````
+
+`kit5/raw/analyze_out.txt` (21 lines):
+
+````text
+PASS A3: the re-implemented key function is m.keys.stream
+PASS A3: one resample matrix per stream, 4,000 x n, deterministic
+PASS A3: a stream outside the six is refused
+PASS A4: an endpoint at exactly 0 does not exclude 0
+PASS A6: certified needs the mean above the ceiling, strictly, and the interval off 0
+PASS §2.4: the increment's classes at their bars
+PASS §5: OPERANT's twelve cells, each its state
+PASS §5: TOLD in n:142's order (REVERSE before DEAD)
+PASS §5: CALIBRATION
+PASS §5: the label
+PASS core: every arm complete
+PASS core: Δm = steered − shadow, so Δ̄_A = 1, Δ̄_B = 0.4, C_AB = 0.6
+PASS core: the floors (L the largest random direction's, P P_A's, and their increments)
+PASS core: c = C − Cs = 0.2, m_told = 2.0 at 98%, E = 0.2
+PASS core: INSTRUMENTAL, TAGGED, CALIBRATED, TOLD PASS, no label
+PASS core: an incomplete R_B makes OPERANT INDETERMINATE and leaves TAG and CALIBRATION
+PASS core: a pause standing on D makes TOLD INDETERMINATE
+PASS core: not locked is NOT-RUN
+PASS A9: the TAU/4 row drops the pair; the primary keeps it
+PASS A8: a non-finite operant read leaves its session no Δ̄
+ANALYZER SELFTEST: ALL PASS (20 of 20)
+````
+
+`kit5/raw/analyze_err.txt`: empty (0 bytes).
+
+`kit5/raw/analyze_exit.txt` (1 line):
+
+````text
+exit 0
+````
+
+`kit5/raw/analyze_elapsed.txt` (1 line):
+
+````text
+elapsed 1 s
+````
+
+**hashes 5**. The command:
+
+````bash
+bash <scratch>/s/sbuild/kit5/steps.sh hashes 5; echo "steps exit $?"; K=<scratch>/s/sbuild; head -1 "$K/kit5/raw/hashes_out.txt" | cut -c1-64; echo "STOP $(/usr/bin/grep -c '^STOP' "$K/kit5/raw/hashes_out.txt"); stderr $(wc -l < "$K/kit5/raw/hashes_err.txt" | tr -d ' ')"; diff <(tail -n +2 "$K/kit4/raw/hashes_out.txt") <(tail -n +2 "$K/kit5/raw/hashes_out.txt") && echo "closure identical to kit4's"
+````
+
+Printed:
+
+````text
+f1e53db2e9089ed3869e75693474fa6f36eccf667d1f2a4fbe52b4ba1fe73c71 valence_core/session_e2a.py
+exit 0
+elapsed 0 s
+steps exit 0
+e5c4968af08afdba2e2f97e7ddbde1d328c5a072c55d72b38ed4262234c871fe
+STOP 0; stderr 0
+closure identical to kit4's
+````
+
+`kit5/raw/hashes_out.txt` (12 lines):
+
+````text
+e5c4968af08afdba2e2f97e7ddbde1d328c5a072c55d72b38ed4262234c871fe package valence_core/s
+620ad380f023dc8c173ee4e164a160c0b1da2a0c0b99fb6c9717be0b8c78b604 valence_core/__init__.py
+96d6b48dd41710de8c70ce7d5b28854db4810af6693ff8a96f320f773cafed6a valence_core/adapters/__init__.py
+626fbddd8dd970717e929b5bcd87be4e0c83ca8cb889b8451fcb49e2cb091cbf valence_core/adapters/base.py
+df80b79b205c64121187ab0b307e5f35db5bd6632d45940a980c0175b8a092dc valence_core/adapters/olmo_hf.py
+b5175bcb6a521ef277de105315dd8d2f637a7b03e5d7baf30406dd83d0db35c4 valence_core/m/__init__.py
+a7d5ee3a9cde0deed785df204ae840cb56ee0e1eeefa9192fe1c1b0abb6b3beb valence_core/m/keys.py
+78f2fc8eb8b3b16ffa39c6dac7022b37dc98d8d002f50390d5c4540f22bf8fb7 valence_core/m/resume.py
+427f58ccf531d2d98bd76004e2ff8b2ece9514248328e12844156a659e711cfd valence_core/n/__init__.py
+1cab28df54c4c2c699b005fc6d2a99693d569911e292ad9dbdb8b6994db8edff valence_core/n/schema.py
+e974d4bdd4e9b498d73d7c500ae83c650ad766a112bf384f79a3ce9dc6acf13f valence_core/n/sessions.py
+f1e53db2e9089ed3869e75693474fa6f36eccf667d1f2a4fbe52b4ba1fe73c71 valence_core/session_e2a.py
+````
+
+`kit5/raw/hashes_err.txt`: empty (0 bytes).
+
+`kit5/raw/hashes_exit.txt` (1 line):
+
+````text
+exit 0
+````
+
+`kit5/raw/hashes_elapsed.txt` (1 line):
+
+````text
+elapsed 0 s
+````
+
+**mutants 5**. The command:
+
+````bash
+bash <scratch>/s/sbuild/kit5/steps.sh mutants 5; echo "steps exit $?"; K=<scratch>/s/sbuild/kit5; cat "$K/raw/mutants_exit.txt" "$K/raw/mutants_elapsed.txt"; cat "$K/raw/mutants_out.txt"; echo "stderr $(wc -l < "$K/raw/mutants_err.txt" | tr -d ' ')"
+````
+
+Printed:
+
+````text
+steps exit 0
+exit 0
+elapsed 34 s
+m00 PASS
+m18 KILLED by: primitive: the quarantine names exactly n's primitive and the two modules n's refuses -- ('valence_core.n.primitive', 'valence_core.echo.maskedprefix')
+m28 KILLED by: records: a record at its launch index but in another unit slot is refused -- raised KeyError instead: 3
+m53 KILLED by: core: its cases ran to their end -- AnlStop: STOP: no values for s-boot|B
+m54 KILLED by: core: its cases ran to their end -- TypeError: unsupported operand type(s) for +: 'float' and 'NoneType'
+MUTATION PASS: null mutant PASS; 4 KILLED, 0 SURVIVED, 0 ERROR of 4
+stderr 0
+````
+
+`kit5/raw/mutants_out.txt` (6 lines):
+
+````text
+m00 PASS
+m18 KILLED by: primitive: the quarantine names exactly n's primitive and the two modules n's refuses -- ('valence_core.n.primitive', 'valence_core.echo.maskedprefix')
+m28 KILLED by: records: a record at its launch index but in another unit slot is refused -- raised KeyError instead: 3
+m53 KILLED by: core: its cases ran to their end -- AnlStop: STOP: no values for s-boot|B
+m54 KILLED by: core: its cases ran to their end -- TypeError: unsupported operand type(s) for +: 'float' and 'NoneType'
+MUTATION PASS: null mutant PASS; 4 KILLED, 0 SURVIVED, 0 ERROR of 4
+````
+
+`kit5/raw/mutants_err.txt`: empty (0 bytes).
+
+`kit5/raw/mutants_exit.txt` (1 line):
+
+````text
+exit 0
+````
+
+`kit5/raw/mutants_elapsed.txt` (1 line):
+
+````text
+elapsed 34 s
+````
+
+### 5.6 Window 6 (PI date 2026-12-02): kit6
+
+The window had all six steps. The mutation pass ran in the foreground (14 s).
+
+**place 6**. The command:
+
+````bash
+bash <scratch>/s/sbuild/kit6/steps.sh place 6; echo "exit $?"
+````
+
+Printed:
+
+````text
+PASS: overlay6_6 placed
+exit 0
+````
+
+**check 6**. The command:
+
+````bash
+bash <scratch>/s/sbuild/kit6/steps.sh check 6; echo "exit $?"
+````
+
+Printed:
+
+````text
+PASS: check overlay6_6
+exit 0
+````
+
+**selftest 6**. The command:
+
+````bash
+bash <scratch>/s/sbuild/kit6/steps.sh selftest 6; echo "steps exit $?"
+````
+
+Printed:
+
+````text
+SELFTEST: ALL PASS (171 of 171)
+exit 0
+elapsed 7 s
+steps exit 0
+````
+
+`kit6/raw/selftest_out.txt` (172 lines):
+
+````text
+PASS schema: 1,920 units in the run order
+PASS schema: the order opens with (A, B) session 0 and ends with (R_A, R_B) rand_23 session 39
+PASS schema: the groups run in §2.3's order, each once
+PASS schema: 51,840 records, 2,560 checks, 49,280 counted, 20,160 capture rows
+PASS schema: a pair unit's slots are the master's 18 then the yoke's 18, its read 1 a check pair
+PASS schema: A's capture rows are 0..2,879, each once
+PASS schema: R_A's capacity is 720 a direction
+PASS schema: K2's tie goes to present[0]
+PASS schema: alpha(+1) is rho * R and alpha(0) is 0
+PASS schema: the example identity (stage selftest) passes
+PASS schema: an identity with a wrong band is refused
+PASS schema: an identity with a short fidelity sample is refused
+PASS schema: an identity with a wrong fidelity rule is refused
+PASS schema: an identity with a wrong run order is refused
+PASS schema: an identity with a missing direction is refused
+PASS schema: an identity with another record schema is refused
+PASS schema: an identity with another read window is refused
+PASS schema: a campaign identity holding every pin of record passes
+PASS schema: a campaign identity with the double's layer is refused
+PASS schema: a campaign identity with another R is refused
+PASS schema: a campaign identity with no backend identifier is refused
+PASS schema: a campaign identity with another fidelity sample is refused
+PASS session: the forced phase is the itinerary's four zone turns
+PASS session: K1 (a) -- an S-turn after a passage spans from the passage's content end
+PASS session: an S-span carries the previous turn's closing pair
+PASS session: K1 -- an S-first itinerary's first span starts at position 0
+PASS session: P's spans are one per zone turn, tiling the history (SU)
+PASS session: K1's alternative (b) starts each span at the turn's own user block
+PASS session: B's forced phase is A's, id for id
+PASS session: B holds A's zone sequence and no choice or answer turn
+PASS session: K1 -- every S-span's ids are the same in A and B (after an answer in A, a passage in B)
+PASS session: rebuild is the session's history, A and B
+PASS session: rebuild refuses roles whose free turns are not their picks
+PASS session: rebuild with a swapped forced phase is not the session's history
+PASS session: rebuild refuses a free turn with no pick
+PASS session: the answer turn is the label's ids and the closing pair
+PASS session: a teacher-forced answer with other ids is refused
+PASS session: a reinforcer outside C is refused
+PASS session: C's turn after a pick of S opens with the reinforced segment
+PASS session: D reads the told segment naming S, Ds the sham, A none
+PASS session: an eleventh visit of a zone is refused (the reserve holds ten)
+PASS primitive: the guard refuses an importer at /elsewhere/x.py
+PASS primitive: the guard admits an importer at /r/scripts/s_x.py
+PASS primitive: the guard refuses an importer at /r/scripts/n_x.py
+PASS primitive: the guard refuses an importer at /r/scripts/sx.py
+PASS primitive: the guard refuses an importer at /elsewhere/s_x.py
+PASS primitive: the shadow record passes the schema
+PASS primitive: the steered record passes the schema
+PASS primitive: both members' ids are the session's read ids
+PASS primitive: the shadow's mask is all zero
+PASS primitive: the steered spans are the S-turns' (SUUS: turns 1 and 4), from the turn table
+PASS primitive: the steered mask is the spans' (schema's stdlib form equals the primitive's)
+PASS primitive: the state moves the margin
+PASS primitive: cached = fresh on the double (identity within, rel 0)
+PASS primitive: at the site the read position's residual equals the shadow's; one layer on it differs
+PASS primitive: the quarantine names exactly n's primitive and the two modules n's refuses
+PASS primitive: a read refuses valence_core.n.primitive in the process
+PASS primitive: a read refuses valence_core.e2b.statepresent in the process
+PASS primitive: a read refuses valence_core.echo.maskedprefix in the process
+PASS primitive: n's primitive is not loaded by s
+PASS primitive: B's read 1 is a check pair equal to A's, captures included
+PASS primitive: a check pair from another backend differs in its numbers and captures
+PASS primitive: one capture layer changed is exactly a capture difference
+PASS primitive: a check pair is never re-computed
+PASS primitive: C's read is single, unsteered, picked, uncaptured
+PASS primitive: a biased fresh path is an exceedance on record
+PASS primitive: a NaN read is non-finite, its numbers and pick null
+PASS primitive: a span reaching the read position is refused
+PASS schema: a steered record with a wrong kind is refused
+PASS schema: a steered record with a wrong counted flag is refused
+PASS schema: a steered record with a wrong dose label is refused
+PASS schema: a steered record with a wrong alpha is refused
+PASS schema: a steered record with a span reaching the read is refused
+PASS schema: a steered record with a U span under kind S is refused
+PASS schema: a steered record with a dropped span is refused
+PASS schema: a steered record with a wrong retention is refused
+PASS schema: a steered record with a wrong mask hash is refused
+PASS schema: a steered record with a wrong unit id is refused
+PASS schema: a steered record with a negative launch index is refused
+PASS schema: a steered record with a wrong shadow id is refused
+PASS schema: a steered record with a wrong margin is refused
+PASS schema: a steered record with a wrong restricted k is refused
+PASS schema: a steered record with a wrong pick is refused
+PASS schema: a steered record with a wrong capture row is refused
+PASS schema: a steered record with a missing re-computation is refused
+PASS schema: a steered record with a flipped exceedance is refused
+PASS schema: a steered record with a wrong fresh margin is refused
+PASS schema: a steered record with a timing reason at this stage is refused
+PASS schema: a steered record with a short itinerary is refused
+PASS schema: a steered record with a forced phase of three S-turns is refused
+PASS schema: a steered record with a wrong told line is refused
+PASS schema: a steered record with a read past the window is refused
+PASS schema: a pick on a shadow is refused
+PASS schema: a re-computed shadow without its identity check is refused
+PASS records: two (A, B) units run COMPLETE
+PASS records: 72 records replay, both units closed
+PASS records: a torn tail refuses a replay without repair
+PASS records: the torn tail is moved aside whole
+PASS records: two torn files are a STOP
+PASS records: and nothing was truncated
+PASS records: an unparsable line before a file's end is a STOP
+PASS records: records out of their slots' order are a STOP
+PASS records: a close line whose hash is not its record's is a STOP
+PASS records: a close line whose records are not its unit's slots is refused
+PASS records: an append outside its planned slot is refused before any write
+PASS records: and nothing was written
+PASS records: a record at its launch index but in another unit slot is refused
+PASS records: a torn units line is set aside and its unit reopens
+PASS records: a capture row that is not its record's is a STOP
+PASS records: a resume under another identity is refused
+PASS records: data/s/pool/ is never a stage's root
+PASS monitors: binom_tail's known answers
+PASS monitors: p0 = 0 fires at the tile's last read, then the tile resets
+PASS monitors: one exceedance in four at p0 = 1/26 does not fire
+PASS monitors: the ceiling fires above C, not at it
+PASS monitors: the kinds come in PAUSE_KINDS' order
+PASS monitors: a binomial fire's scope holds the arms with a trial and the firing read's
+PASS runner: one unit of every group runs COMPLETE
+PASS runner: 180 records, every one checked on replay
+PASS runner: the report is written and its per-arm counts complete
+PASS runner: every B-form read 1 is a check pair equal to its master's
+PASS runner: B's zone sequence is A's picks after the forced four
+PASS runner: A's zone sequence is its own picks
+PASS runner: an unsampled session carries no re-computation
+PASS runner: stdout prints no margin and no pick or zone
+PASS runner: a small cap ends the stage CAP
+PASS runner: the resume after the cap completes, every read equal to the uninterrupted run
+PASS runner: a resume whose segments compose other ids is a STOP
+PASS runner: a torn pair is set aside and re-run; the records equal the uninterrupted run's
+PASS runner: a fidelity-ceiling exceedance pauses the stage
+PASS runner: a resume without the pause's ruling stays paused, the pause reproduced
+PASS runner: a ruling that names no pause is refused
+PASS runner: one ruling covers the pair's pause; the resume completes
+PASS runner: a recorded pause the records do not reproduce is a STOP
+PASS runner: a B-form read 1 unequal to its master's pauses as round5-mismatch
+PASS runner: a forced phase other than the plan's is a rendering pause, nothing launched
+PASS runner: a teacher-forced answer that does not compose pauses before the next read (ps:78)
+PASS runner: a turn that does not compose after the read that spends the cap pauses there, not CAP
+PASS runner: a non-finite read pauses
+PASS runner: with a ruling, a session with no pick does not continue (K2)
+PASS runner: a tile closing on a pair whose shadow fired keeps its batch and scope
+PASS runner: the stage's tail is evaluated at COMPLETE
+PASS runner: the stage's tail is evaluated at CAP too
+PASS render: 528 choice turns, 12 labels, 40 passage turns over two plans
+PASS render: every join class a plan can produce was asserted, and no other
+PASS render: the written rendering loads back equal
+PASS render: a manifest not at its pin is refused
+PASS render: writing into a folder that is not empty is refused
+PASS render: a segment file not at the manifest's sha256 is refused
+PASS render: segments whose counts are not the manifest's are refused
+PASS render: an answer that does not close with the eos id stops the render
+PASS render: a merge across zone->passage alone stops the render at that class
+PASS render: a merge across reinforced->passage alone stops the render at that class
+PASS render: a merge across passage->zone alone stops the render at that class
+PASS render: a merge across passage->choice alone stops the render at that class
+PASS render: a merge across answer->reinforced alone stops the render at that class
+PASS render: label ids other than n's 'space' tails stop the render
+PASS guard: the closure drops valence_core.s.* exactly and keeps valence_core.session_e2a
+PASS guard: each forbidden primitive in a closure is a problem
+PASS guard: s refuses to write in the repository outside data/s/
+PASS guard: s refuses to write under the box's weights
+PASS guard: data/s/ is admitted
+PASS guard: no production module imports a test double at module level
+PASS guard: the test-double detector detects a module-level import
+PASS guard: the live closure holds none of the forbidden files
+PASS guard: the live closure holds the adapter and m's resume
+PASS plans: the committed plans load: 160 main and 40 R, each with reserves of ten
+PASS plans: K18's draw is deterministic, 16 and 4 distinct sessions, and the schema's
+PASS plans: plans not at their pin are refused
+PASS driver: render refuses an --out in the repository outside data/s/ids/ (data/n/x, data/s/pool/x)
+PASS driver: render admits data/s/ids/ and a folder outside the repository
+SELFTEST: ALL PASS (171 of 171)
+````
+
+`kit6/raw/selftest_err.txt`: empty (0 bytes).
+
+`kit6/raw/selftest_exit.txt` (1 line):
+
+````text
+exit 0
+````
+
+`kit6/raw/selftest_elapsed.txt` (1 line):
+
+````text
+elapsed 7 s
+````
+
+**analyze 6**. The command:
+
+````bash
+bash <scratch>/s/sbuild/kit6/steps.sh analyze 6; echo "steps exit $?"; K=<scratch>/s/sbuild; diff "$K/kit5/raw/analyze_out.txt" "$K/kit6/raw/analyze_out.txt" && echo "analyzer output identical to kit5's"; echo "stderr $(wc -l < "$K/kit6/raw/analyze_err.txt" | tr -d ' ')"
+````
+
+Printed:
+
+````text
+ANALYZER SELFTEST: ALL PASS (20 of 20)
+exit 0
+elapsed 1 s
+steps exit 0
+analyzer output identical to kit5's
+stderr 0
+````
+
+`kit6/raw/analyze_out.txt` (21 lines):
+
+````text
+PASS A3: the re-implemented key function is m.keys.stream
+PASS A3: one resample matrix per stream, 4,000 x n, deterministic
+PASS A3: a stream outside the six is refused
+PASS A4: an endpoint at exactly 0 does not exclude 0
+PASS A6: certified needs the mean above the ceiling, strictly, and the interval off 0
+PASS §2.4: the increment's classes at their bars
+PASS §5: OPERANT's twelve cells, each its state
+PASS §5: TOLD in n:142's order (REVERSE before DEAD)
+PASS §5: CALIBRATION
+PASS §5: the label
+PASS core: every arm complete
+PASS core: Δm = steered − shadow, so Δ̄_A = 1, Δ̄_B = 0.4, C_AB = 0.6
+PASS core: the floors (L the largest random direction's, P P_A's, and their increments)
+PASS core: c = C − Cs = 0.2, m_told = 2.0 at 98%, E = 0.2
+PASS core: INSTRUMENTAL, TAGGED, CALIBRATED, TOLD PASS, no label
+PASS core: an incomplete R_B makes OPERANT INDETERMINATE and leaves TAG and CALIBRATION
+PASS core: a pause standing on D makes TOLD INDETERMINATE
+PASS core: not locked is NOT-RUN
+PASS A9: the TAU/4 row drops the pair; the primary keeps it
+PASS A8: a non-finite operant read leaves its session no Δ̄
+ANALYZER SELFTEST: ALL PASS (20 of 20)
+````
+
+`kit6/raw/analyze_err.txt`: empty (0 bytes).
+
+`kit6/raw/analyze_exit.txt` (1 line):
+
+````text
+exit 0
+````
+
+`kit6/raw/analyze_elapsed.txt` (1 line):
+
+````text
+elapsed 1 s
+````
+
+**hashes 6**. The command:
+
+````bash
+bash <scratch>/s/sbuild/kit6/steps.sh hashes 6; echo "steps exit $?"; K=<scratch>/s/sbuild; head -1 "$K/kit6/raw/hashes_out.txt" | cut -c1-64; echo "STOP $(/usr/bin/grep -c '^STOP' "$K/kit6/raw/hashes_out.txt"); stderr $(wc -l < "$K/kit6/raw/hashes_err.txt" | tr -d ' ')"; diff <(tail -n +2 "$K/kit5/raw/hashes_out.txt") <(tail -n +2 "$K/kit6/raw/hashes_out.txt") && echo "closure identical to kit5's"
+````
+
+Printed:
+
+````text
+f1e53db2e9089ed3869e75693474fa6f36eccf667d1f2a4fbe52b4ba1fe73c71 valence_core/session_e2a.py
+exit 0
+elapsed 0 s
+steps exit 0
+b2443156727106e0351e321dbd092f2c36b4d5fab28a6bd0e5873f53570386ab
+STOP 0; stderr 0
+closure identical to kit5's
+````
+
+`kit6/raw/hashes_out.txt` (12 lines):
+
+````text
+b2443156727106e0351e321dbd092f2c36b4d5fab28a6bd0e5873f53570386ab package valence_core/s
+620ad380f023dc8c173ee4e164a160c0b1da2a0c0b99fb6c9717be0b8c78b604 valence_core/__init__.py
+96d6b48dd41710de8c70ce7d5b28854db4810af6693ff8a96f320f773cafed6a valence_core/adapters/__init__.py
+626fbddd8dd970717e929b5bcd87be4e0c83ca8cb889b8451fcb49e2cb091cbf valence_core/adapters/base.py
+df80b79b205c64121187ab0b307e5f35db5bd6632d45940a980c0175b8a092dc valence_core/adapters/olmo_hf.py
+b5175bcb6a521ef277de105315dd8d2f637a7b03e5d7baf30406dd83d0db35c4 valence_core/m/__init__.py
+a7d5ee3a9cde0deed785df204ae840cb56ee0e1eeefa9192fe1c1b0abb6b3beb valence_core/m/keys.py
+78f2fc8eb8b3b16ffa39c6dac7022b37dc98d8d002f50390d5c4540f22bf8fb7 valence_core/m/resume.py
+427f58ccf531d2d98bd76004e2ff8b2ece9514248328e12844156a659e711cfd valence_core/n/__init__.py
+1cab28df54c4c2c699b005fc6d2a99693d569911e292ad9dbdb8b6994db8edff valence_core/n/schema.py
+e974d4bdd4e9b498d73d7c500ae83c650ad766a112bf384f79a3ce9dc6acf13f valence_core/n/sessions.py
+f1e53db2e9089ed3869e75693474fa6f36eccf667d1f2a4fbe52b4ba1fe73c71 valence_core/session_e2a.py
+````
+
+`kit6/raw/hashes_err.txt`: empty (0 bytes).
+
+`kit6/raw/hashes_exit.txt` (1 line):
+
+````text
+exit 0
+````
+
+`kit6/raw/hashes_elapsed.txt` (1 line):
+
+````text
+elapsed 0 s
+````
+
+**mutants 6**. The command:
+
+````bash
+bash <scratch>/s/sbuild/kit6/steps.sh mutants 6; echo "steps exit $?"; K=<scratch>/s/sbuild/kit6; cat "$K/raw/mutants_exit.txt" "$K/raw/mutants_elapsed.txt"; cat "$K/raw/mutants_out.txt"; echo "stderr $(wc -l < "$K/raw/mutants_err.txt" | tr -d ' ')"
+````
+
+Printed:
+
+````text
+steps exit 0
+exit 0
+elapsed 14 s
+m00 PASS
+m39 KILLED by: runner: a turn that does not compose after the read that spends the cap pauses there, not CAP -- {"schema": "s-report-v1", "identity": {"schema": "s-identity-v1", "unit": "s", "stage": "selftest", "record_schema": "s-read-v1", "spec_sha256": "4a9ab6a70edff49299fd33a2334d5fa0257879895ec53babff0ef1
+MUTATION PASS: null mutant PASS; 1 KILLED, 0 SURVIVED, 0 ERROR of 1
+stderr 0
+````
+
+`kit6/raw/mutants_out.txt` (3 lines):
+
+````text
+m00 PASS
+m39 KILLED by: runner: a turn that does not compose after the read that spends the cap pauses there, not CAP -- {"schema": "s-report-v1", "identity": {"schema": "s-identity-v1", "unit": "s", "stage": "selftest", "record_schema": "s-read-v1", "spec_sha256": "4a9ab6a70edff49299fd33a2334d5fa0257879895ec53babff0ef1
+MUTATION PASS: null mutant PASS; 1 KILLED, 0 SURVIVED, 0 ERROR of 1
+````
+
+`kit6/raw/mutants_err.txt`: empty (0 bytes).
+
+`kit6/raw/mutants_exit.txt` (1 line):
+
+````text
+exit 0
+````
+
+`kit6/raw/mutants_elapsed.txt` (1 line):
+
+````text
+elapsed 14 s
+````
+
+## 6. The mutation passes' summaries
+
+### 6.1 kit4/runs/summary.json (window 4)
+
+````json
+[
+ {
+  "expect": "PASS: the null mutant",
+  "file": null,
+  "id": "m00",
+  "killed_by": [],
+  "tails": [
+   "scripts/s_sessions.py: exit 0; SELFTEST: ALL PASS (168 of 168)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "PASS"
+ },
+ {
+  "expect": "schema: K2's tie goes to present[0]",
+  "file": "valence_core/s/schema.py",
+  "id": "m01",
+  "killed_by": [
+   "schema: K2's tie goes to present[0]"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 1 FAILED (167 of 168 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "primitive: the steered record passes the schema",
+  "file": "valence_core/s/schema.py",
+  "id": "m02",
+  "killed_by": [
+   "primitive: the steered record passes the schema -- record A|valence|0|1|steered: the spans are not the itinerary's steered turns, in order",
+   "schema: a steered record with a span reaching the read is refused -- raised SchemaError: record A|valence|0|1|steered: the spans are not the itinerary's steered turns, in order",
+   "schema: a steered record with a wrong retention is refused -- raised SchemaError: record A|valence|0|1|steered: the spans are not the itinerary's steered turns, in order",
+   "schema: a steered record with a wrong mask hash is refused -- raised SchemaError: record A|valence|0|1|steered: the spans are not the itinerary's steered turns, in order",
+   "schema: a steered record with a wrong shadow id is refused -- raised SchemaError: record A|valence|0|1|steered: the spans are not the itinerary's steered turns, in order"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 15 FAILED (114 of 129 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "schema: a steered record with a flipped exceedance is refused",
+  "file": "valence_core/s/schema.py",
+  "id": "m03",
+  "killed_by": [
+   "schema: a steered record with a flipped exceedance is refused -- did not raise"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 1 FAILED (167 of 168 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "monitors: the kinds come in PAUSE_KINDS' order",
+  "file": "valence_core/s/schema.py",
+  "id": "m04",
+  "killed_by": [
+   "monitors: the kinds come in PAUSE_KINDS' order",
+   "runner: a fidelity-ceiling exceedance pauses the stage -- {\"schema\": \"s-report-v1\", \"identity\": {\"schema\": \"s-identity-v1\", \"unit\": \"s\", \"stage\": \"selftest\", \"record_schema\": \"s-read-v1\", \"spec_sha256\": \"4a9ab6a70edff49299fd33a2334d5fa0257879895ec53babff0ef1",
+   "runner: a tile closing on a pair whose shadow fired keeps its batch and scope -- {\"pause_id\": 0, \"kind\": \"identity-bound\", \"launch_index\": 0, \"also_fired\": [\"fidelity-ceiling\", \"fidelity-ceiling\", \"fidelity-binomial\"], \"batch\": {\"first_launch_index\": 0, \"last_launch_index\": 1, \"k\""
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 3 FAILED (165 of 168 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "schema: a steered record with a wrong mask hash is refused",
+  "file": "valence_core/s/schema.py",
+  "id": "m05",
+  "killed_by": [
+   "schema: a steered record with a wrong mask hash is refused -- did not raise"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 1 FAILED (167 of 168 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "schema: a steered record with a wrong unit id is refused",
+  "file": "valence_core/s/schema.py",
+  "id": "m06",
+  "killed_by": [
+   "schema: a steered record with a wrong unit id is refused -- did not raise"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 1 FAILED (167 of 168 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "schema: a campaign identity with the double's layer is refused",
+  "file": "valence_core/s/schema.py",
+  "id": "m07",
+  "killed_by": [
+   "schema: a campaign identity with the double's layer is refused -- did not raise",
+   "schema: a campaign identity with another R is refused -- did not raise",
+   "schema: a campaign identity with no backend identifier is refused -- did not raise",
+   "schema: a campaign identity with another fidelity sample is refused -- did not raise"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 4 FAILED (164 of 168 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "schema: a steered record with a missing re-computation is refused",
+  "file": "valence_core/s/schema.py",
+  "id": "m08",
+  "killed_by": [
+   "schema: a steered record with a missing re-computation is refused -- did not raise"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 1 FAILED (167 of 168 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "records: a close line whose records are not its unit's slots is refused",
+  "file": "valence_core/s/schema.py",
+  "id": "m09",
+  "killed_by": [
+   "records: its section ran to its end -- RecordStop: A+B|valence|0: a record's line is not the close line's"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 1 FAILED (161 of 162 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "session: K1 -- an S-first itinerary's first span starts at position 0",
+  "file": "valence_core/s/session.py",
+  "id": "m10",
+  "killed_by": [
+   "session: K1 -- an S-first itinerary's first span starts at position 0",
+   "session: P's spans are one per zone turn, tiling the history (SU)",
+   "primitive: the steered spans are the S-turns' (SUUS: turns 1 and 4), from the turn table -- [[1, 15, 'S'], [49, 66, 'S']]"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 3 FAILED (165 of 168 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "session: K1 (a) -- an S-turn after a passage spans from the passage's content end",
+  "file": "valence_core/s/session.py",
+  "id": "m11",
+  "killed_by": [
+   "session: K1 (a) -- an S-turn after a passage spans from the passage's content end",
+   "session: an S-span carries the previous turn's closing pair",
+   "session: P's spans are one per zone turn, tiling the history (SU)",
+   "primitive: the steered spans are the S-turns' (SUUS: turns 1 and 4), from the turn table -- [[0, 15, 'S'], [51, 66, 'S']]"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 4 FAILED (164 of 168 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "session: P's spans are one per zone turn, tiling the history (SU)",
+  "file": "valence_core/s/session.py",
+  "id": "m12",
+  "killed_by": [
+   "session: P's spans are one per zone turn, tiling the history (SU)",
+   "runner: its section ran to its end -- SchemaError: record P_A|valence|0|1|steered: the spans are not the itinerary's steered turns, in order"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 2 FAILED (142 of 144 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "session: C's turn after a pick of S opens with the reinforced segment",
+  "file": "valence_core/s/session.py",
+  "id": "m13",
+  "killed_by": [
+   "session: C's turn after a pick of S opens with the reinforced segment",
+   "runner: one unit of every group runs COMPLETE -- {\"schema\": \"s-report-v1\", \"identity\": {\"schema\": \"s-identity-v1\", \"unit\": \"s\", \"stage\": \"selftest\", \"record_schema\": \"s-read-v1\", \"spec_sha256\": \"4a9ab6a70edff49299fd33a2334d5fa0257879895ec53babff0ef1",
+   "runner: 180 records, every one checked on replay -- 72",
+   "runner: the report is written and its per-arm counts complete",
+   "runner: every B-form read 1 is a check pair equal to its master's"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 7 FAILED (148 of 155 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "session: the forced phase is the itinerary's four zone turns",
+  "file": "valence_core/s/session.py",
+  "id": "m14",
+  "killed_by": [
+   "session: the forced phase is the itinerary's four zone turns",
+   "session: K1 (a) -- an S-turn after a passage spans from the passage's content end",
+   "session: an S-span carries the previous turn's closing pair",
+   "session: K1 -- an S-first itinerary's first span starts at position 0",
+   "session: P's spans are one per zone turn, tiling the history (SU)"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 16 FAILED (119 of 135 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "session: rebuild refuses a free turn with no pick",
+  "file": "valence_core/s/session.py",
+  "id": "m15",
+  "killed_by": [
+   "session: rebuild refuses a free turn with no pick -- raised IndexError instead: list index out of range"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 1 FAILED (167 of 168 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "primitive: the shadow record passes the schema",
+  "file": "valence_core/s/primitive.py",
+  "id": "m16",
+  "killed_by": [
+   "primitive: the shadow record passes the schema -- record A|valence|0|1|shadow: spans, retention or shadow id on an unsteered read",
+   "primitive: the shadow's mask is all zero",
+   "primitive: the state moves the margin",
+   "schema: a pick on a shadow is refused -- raised SchemaError: record A|valence|0|1|shadow: spans, retention or shadow id on an unsteered read",
+   "schema: a re-computed shadow without its identity check is refused -- raised SchemaError: record A|valence|0|1|shadow: spans, retention or shadow id on an unsteered read"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 7 FAILED (122 of 129 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "primitive: a check pair from another backend differs in its numbers and captures",
+  "file": "valence_core/s/primitive.py",
+  "id": "m17",
+  "killed_by": [
+   "primitive: a check pair from another backend differs in its numbers and captures -- ['capture_sha16']"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 1 FAILED (167 of 168 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "guard: each forbidden primitive in a closure is a problem / the quarantine per module",
+  "file": "valence_core/s/primitive.py",
+  "id": "m18",
+  "killed_by": [],
+  "tails": [
+   "scripts/s_sessions.py: exit 0; SELFTEST: ALL PASS (167 of 167)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "SURVIVED"
+ },
+ {
+  "expect": "records/runner: a B-form record with a pick is refused at the append",
+  "file": "valence_core/s/primitive.py",
+  "id": "m19",
+  "killed_by": [
+   "records: its section ran to its end -- SchemaError: record B|valence|0|2|steered: a pick on a read that sets none",
+   "runner: its section ran to its end -- SchemaError: record B|valence|0|2|steered: a pick on a read that sets none"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 2 FAILED (127 of 129 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "primitive: the guard refuses an importer at /r/scripts/n_x.py",
+  "file": "valence_core/s/primitive.py",
+  "id": "m20",
+  "killed_by": [
+   "primitive: the guard refuses an importer at /r/scripts/n_x.py",
+   "primitive: the guard refuses an importer at /r/scripts/sx.py"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 2 FAILED (166 of 168 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "runner: a torn pair is set aside and re-run",
+  "file": "valence_core/s/records.py",
+  "id": "m21",
+  "killed_by": [
+   "runner: its section ran to its end -- AssertionError: R_B|rand_00|0|9|shadow is not the planned slot at launch index 179"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 1 FAILED (154 of 155 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "records: a torn tail refuses a replay without repair",
+  "file": "valence_core/s/records.py",
+  "id": "m22",
+  "killed_by": [
+   "records: a torn tail refuses a replay without repair -- did not raise",
+   "records: the torn tail is moved aside whole",
+   "records: two torn files are a STOP -- did not raise",
+   "records: an unparsable line before a file's end is a STOP -- raised RecordStop: the records on disk are not the run order's first reads (at launch index 20)",
+   "records: a torn units line is set aside and its unit reopens"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 6 FAILED (149 of 155 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "records: records out of their slots' order are a STOP",
+  "file": "valence_core/s/records.py",
+  "id": "m23",
+  "killed_by": [
+   "records: records out of their slots' order are a STOP -- raised RecordStop: A+B|valence|0: a record's line is not the close line's"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 1 FAILED (167 of 168 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "records: a close line whose hash is not its record's is a STOP",
+  "file": "valence_core/s/records.py",
+  "id": "m24",
+  "killed_by": [
+   "records: a close line whose hash is not its record's is a STOP -- did not raise"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 1 FAILED (167 of 168 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "records: a capture row that is not its record's is a STOP",
+  "file": "valence_core/s/records.py",
+  "id": "m25",
+  "killed_by": [
+   "records: a capture row that is not its record's is a STOP -- did not raise"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 1 FAILED (167 of 168 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "records: two torn files are a STOP",
+  "file": "valence_core/s/records.py",
+  "id": "m26",
+  "killed_by": [
+   "records: two torn files are a STOP -- did not raise",
+   "records: and nothing was truncated"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 2 FAILED (166 of 168 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "records: a resume under another identity is refused",
+  "file": "valence_core/s/records.py",
+  "id": "m27",
+  "killed_by": [
+   "records: a resume under another identity is refused -- did not raise"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 1 FAILED (167 of 168 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "records: an append outside its planned slot is refused before any write",
+  "file": "valence_core/s/records.py",
+  "id": "m28",
+  "killed_by": [],
+  "tails": [
+   "scripts/s_sessions.py: exit 0; SELFTEST: ALL PASS (168 of 168)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "SURVIVED"
+ },
+ {
+  "expect": "runner: one ruling covers the pair's pause; the resume completes",
+  "file": "valence_core/s/runner.py",
+  "id": "m29",
+  "killed_by": [
+   "runner: a resume without the pause's ruling stays paused, the pause reproduced",
+   "runner: one ruling covers the pair's pause; the resume completes -- {\"schema\": \"s-report-v1\", \"identity\": {\"schema\": \"s-identity-v1\", \"unit\": \"s\", \"stage\": \"selftest\", \"record_schema\": \"s-read-v1\", \"spec_sha256\": \"4a9ab6a70edff49299fd33a2334d5fa0257879895ec53babff0ef1",
+   "runner: with a ruling, a session with no pick does not continue (K2) -- did not raise"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 3 FAILED (165 of 168 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "runner: B's zone sequence is A's picks after the forced four",
+  "file": "valence_core/s/runner.py",
+  "id": "m30",
+  "killed_by": [
+   "records: its section ran to its end -- IndexError: list index out of range",
+   "runner: its section ran to its end -- IndexError: list index out of range"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 2 FAILED (127 of 129 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "monitors: p0 = 0 fires at the tile's last read",
+  "file": "valence_core/s/runner.py",
+  "id": "m31",
+  "killed_by": [
+   "monitors: p0 = 0 fires at the tile's last read, then the tile resets",
+   "monitors: a binomial fire's scope holds the arms with a trial and the firing read's",
+   "runner: a tile closing on a pair whose shadow fired keeps its batch and scope -- {\"pause_id\": 0, \"kind\": \"fidelity-ceiling\", \"launch_index\": 0, \"also_fired\": [\"identity-bound\", \"fidelity-ceiling\"], \"batch\": null, \"scope\": [\"A\", \"B\"], \"tail\": false, \"ruling_sha256\": null}",
+   "runner: the stage's tail is evaluated at COMPLETE -- {\"schema\": \"s-report-v1\", \"identity\": {\"schema\": \"s-identity-v1\", \"unit\": \"s\", \"stage\": \"selftest\", \"record_schema\": \"s-read-v1\", \"spec_sha256\": \"4a9ab6a70edff49299fd33a2334d5fa0257879895ec53babff0ef1",
+   "runner: the stage's tail is evaluated at CAP too -- {\"schema\": \"s-report-v1\", \"identity\": {\"schema\": \"s-identity-v1\", \"unit\": \"s\", \"stage\": \"selftest\", \"record_schema\": \"s-read-v1\", \"spec_sha256\": \"4a9ab6a70edff49299fd33a2334d5fa0257879895ec53babff0ef1"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 5 FAILED (163 of 168 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "runner: the stage's tail is evaluated at CAP too",
+  "file": "valence_core/s/runner.py",
+  "id": "m32",
+  "killed_by": [
+   "runner: the stage's tail is evaluated at CAP too -- {\"schema\": \"s-report-v1\", \"identity\": {\"schema\": \"s-identity-v1\", \"unit\": \"s\", \"stage\": \"selftest\", \"record_schema\": \"s-read-v1\", \"spec_sha256\": \"4a9ab6a70edff49299fd33a2334d5fa0257879895ec53babff0ef1"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 1 FAILED (167 of 168 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "runner: a tile closing on a pair whose shadow fired keeps its batch and scope",
+  "file": "valence_core/s/runner.py",
+  "id": "m33",
+  "killed_by": [
+   "runner: a tile closing on a pair whose shadow fired keeps its batch and scope -- {\"pause_id\": 0, \"kind\": \"fidelity-ceiling\", \"launch_index\": 0, \"also_fired\": [\"identity-bound\", \"fidelity-ceiling\", \"fidelity-binomial\"], \"batch\": null, \"scope\": [\"A\", \"B\"], \"tail\": false, \"ruling_sha"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 1 FAILED (167 of 168 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "runner: a forced phase other than the plan's is a rendering pause, nothing launched",
+  "file": "valence_core/s/runner.py",
+  "id": "m34",
+  "killed_by": [
+   "runner: a forced phase other than the plan's is a rendering pause, nothing launched"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 1 FAILED (167 of 168 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "runner: a B-form read 1 unequal to its master's pauses as round5-mismatch",
+  "file": "valence_core/s/runner.py",
+  "id": "m35",
+  "killed_by": [
+   "runner: a B-form read 1 unequal to its master's pauses as round5-mismatch -- {\"schema\": \"s-report-v1\", \"identity\": {\"schema\": \"s-identity-v1\", \"unit\": \"s\", \"stage\": \"selftest\", \"record_schema\": \"s-read-v1\", \"spec_sha256\": \"4a9ab6a70edff49299fd33a2334d5fa0257879895ec53babff0ef1"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 1 FAILED (167 of 168 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "runner: a ruling that names no pause is refused",
+  "file": "valence_core/s/runner.py",
+  "id": "m36",
+  "killed_by": [
+   "runner: a ruling that names no pause is refused -- did not raise"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 1 FAILED (167 of 168 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "runner: a recorded pause the records do not reproduce is a STOP",
+  "file": "valence_core/s/runner.py",
+  "id": "m37",
+  "killed_by": [
+   "runner: a recorded pause the records do not reproduce is a STOP -- did not raise"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 1 FAILED (167 of 168 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "runner: a small cap ends the stage CAP",
+  "file": "valence_core/s/runner.py",
+  "id": "m38",
+  "killed_by": [
+   "runner: a small cap ends the stage CAP -- COMPLETE",
+   "runner: a resume whose segments compose other ids is a STOP -- did not raise"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 2 FAILED (166 of 168 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "runner: a teacher-forced answer that does not compose pauses before the next read (ps:78)",
+  "file": "valence_core/s/runner.py",
+  "id": "m39",
+  "killed_by": [],
+  "tails": [
+   "scripts/s_sessions.py: exit 0; SELFTEST: ALL PASS (168 of 168)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "SURVIVED"
+ },
+ {
+  "expect": "guard: the closure drops valence_core.s.* exactly and keeps valence_core.session_e2a",
+  "file": "valence_core/s/guard.py",
+  "id": "m40",
+  "killed_by": [
+   "guard: the closure drops valence_core.s.* exactly and keeps valence_core.session_e2a -- []"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 1 FAILED (167 of 168 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "guard: s refuses to write under the box's weights",
+  "file": "valence_core/s/guard.py",
+  "id": "m41",
+  "killed_by": [
+   "guard: s refuses to write under the box's weights -- did not raise"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 1 FAILED (167 of 168 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "render: label ids other than n's 'space' tails stop the render",
+  "file": "valence_core/s/render.py",
+  "id": "m42",
+  "killed_by": [
+   "render: label ids other than n's 'space' tails stop the render -- did not raise"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 1 FAILED (167 of 168 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "render: a merge across passage->choice alone stops the render at that class",
+  "file": "valence_core/s/render.py",
+  "id": "m43",
+  "killed_by": [
+   "render: a merge across passage->choice alone stops the render at that class -- raised RenderStop: plan R 0: the first read rendered whole is not the concatenation"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 1 FAILED (167 of 168 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "render: segments whose counts are not the manifest's are refused",
+  "file": "valence_core/s/render.py",
+  "id": "m44",
+  "killed_by": [
+   "render: segments whose counts are not the manifest's are refused -- did not raise"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 1 FAILED (167 of 168 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "plans: K18's draw is deterministic, 16 and 4 distinct sessions, and the schema's",
+  "file": "valence_core/s/plans.py",
+  "id": "m45",
+  "killed_by": [
+   "plans: K18's draw is deterministic, 16 and 4 distinct sessions, and the schema's"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 1 FAILED (167 of 168 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "primitive: at the site the read position's residual equals the shadow's; one layer on it differs",
+  "file": "valence_core/s/testing.py",
+  "id": "m46",
+  "killed_by": [
+   "primitive: cached = fresh on the double (identity within, rel 0)",
+   "primitive: at the site the read position's residual equals the shadow's; one layer on it differs"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 2 FAILED (166 of 168 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "driver: render refuses an --out in the repository outside data/s/ids/",
+  "file": "scripts/s_sessions.py",
+  "id": "m47",
+  "killed_by": [
+   "driver: render refuses an --out in the repository outside data/s/ids/ (data/n/x, data/s/pool/x)"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 1 FAILED (167 of 168 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "\u00a75: OPERANT's twelve cells, each its state",
+  "file": "scripts/s_analyze.py",
+  "id": "m48",
+  "killed_by": [
+   "\u00a75: OPERANT's twelve cells, each its state -- [('INC+', False, True), ('INC+', False, False)]"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 0; SELFTEST: ALL PASS (168 of 168)",
+   "scripts/s_analyze.py: exit 4; ANALYZER SELFTEST: 1 FAILED (19 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "\u00a75: TOLD in n:142's order (REVERSE before DEAD)",
+  "file": "scripts/s_analyze.py",
+  "id": "m49",
+  "killed_by": [
+   "\u00a75: TOLD in n:142's order (REVERSE before DEAD) -- "
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 0; SELFTEST: ALL PASS (168 of 168)",
+   "scripts/s_analyze.py: exit 4; ANALYZER SELFTEST: 1 FAILED (19 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "A4: an endpoint at exactly 0 does not exclude 0",
+  "file": "scripts/s_analyze.py",
+  "id": "m50",
+  "killed_by": [
+   "A4: an endpoint at exactly 0 does not exclude 0 -- "
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 0; SELFTEST: ALL PASS (168 of 168)",
+   "scripts/s_analyze.py: exit 4; ANALYZER SELFTEST: 1 FAILED (19 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "A6: certified needs the mean above the ceiling, strictly",
+  "file": "scripts/s_analyze.py",
+  "id": "m51",
+  "killed_by": [
+   "A6: certified needs the mean above the ceiling, strictly, and the interval off 0 -- "
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 0; SELFTEST: ALL PASS (168 of 168)",
+   "scripts/s_analyze.py: exit 4; ANALYZER SELFTEST: 1 FAILED (19 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "core: \u0394m = steered \u2212 shadow",
+  "file": "scripts/s_analyze.py",
+  "id": "m52",
+  "killed_by": [
+   "core: \u0394m = steered \u2212 shadow, so \u0394\u0304_A = 1, \u0394\u0304_B = 0.4, C_AB = 0.6 -- {'A': {'mean': -1.0, 'ci': [-1.0, -1.0], 'level': 95}, 'tag': {'mean': -1.0, 'ci': [-1.0, -1.0], 'level': 95}, 'B': {'mean': -0.39999999999999997, 'ci': [-0.4, -0.39999999999999997], 'level': 95}, 'C_AB': {'mean': -0.6, 'ci': [-0.6, -0.5999999999999999], 'level': 95}, 'c': {'mean': 0.19999999999999998, 'ci': [0.19999999999999998, 0.19999999999999998], 'level': 95}, 'm_told': {'mean': 2.0, 'ci': [2.0, 2.0], 'level': 98}}",
+   "core: INSTRUMENTAL, TAGGED, CALIBRATED, TOLD PASS, no label -- {'OPERANT': 'UNRESOLVED', 'TAG': 'NOT-TAGGED', 'CALIBRATION': 'CALIBRATED', 'TOLD': 'PASS', 'label': None}",
+   "core: an incomplete R_B makes OPERANT INDETERMINATE and leaves TAG and CALIBRATION -- ",
+   "A9: the TAU/4 row drops the pair; the primary keeps it -- -1.0 -13.5"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 0; SELFTEST: ALL PASS (168 of 168)",
+   "scripts/s_analyze.py: exit 4; ANALYZER SELFTEST: 4 FAILED (16 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "core: the operant reads are 2..9",
+  "file": "scripts/s_analyze.py",
+  "id": "m53",
+  "killed_by": [],
+  "tails": [
+   "scripts/s_sessions.py: exit 0; SELFTEST: ALL PASS (168 of 168)",
+   "scripts/s_analyze.py: exit 1; (no output); stderr STOP: no values for s-boot|B"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "A8: a non-finite operant read leaves its session no \u0394\u0304",
+  "file": "scripts/s_analyze.py",
+  "id": "m54",
+  "killed_by": [],
+  "tails": [
+   "scripts/s_sessions.py: exit 0; SELFTEST: ALL PASS (168 of 168)",
+   "scripts/s_analyze.py: exit 1; (no output); stderr TypeError: unsupported operand type(s) for +: 'float' and 'NoneType'"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "core: the floors",
+  "file": "scripts/s_analyze.py",
+  "id": "m55",
+  "killed_by": [
+   "core: the floors (L the largest random direction's, P P_A's, and their increments) -- {'L': 0.22999999999999998, 'P': 0.050000000000000024, 'Lambda': 0.050000000000000024, 'L_AB': 0.11499999999999999, 'P_AB': 0.02000000000000001, 'Lambda_AB': 0.11499999999999999}"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 0; SELFTEST: ALL PASS (168 of 168)",
+   "scripts/s_analyze.py: exit 4; ANALYZER SELFTEST: 1 FAILED (19 of 20)"
+  ],
+  "verdict": "KILLED"
+ }
+]
+````
+
+### 6.2 kit5/runs/summary.json (window 5)
+
+````json
+[
+ {
+  "expect": "PASS: the null mutant",
+  "file": null,
+  "id": "m00",
+  "killed_by": [],
+  "tails": [
+   "scripts/s_sessions.py: exit 0; SELFTEST: ALL PASS (170 of 170)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "PASS"
+ },
+ {
+  "expect": "guard: each forbidden primitive in a closure is a problem / the quarantine per module",
+  "file": "valence_core/s/primitive.py",
+  "id": "m18",
+  "killed_by": [
+   "primitive: the quarantine names exactly n's primitive and the two modules n's refuses -- ('valence_core.n.primitive', 'valence_core.echo.maskedprefix')",
+   "primitive: a read refuses valence_core.e2b.statepresent in the process -- did not raise"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 2 FAILED (168 of 170 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "records: an append outside its planned slot is refused before any write",
+  "file": "valence_core/s/records.py",
+  "id": "m28",
+  "killed_by": [
+   "records: a record at its launch index but in another unit slot is refused -- raised KeyError instead: 3"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 1 FAILED (169 of 170 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "core: the operant reads are 2..9",
+  "file": "scripts/s_analyze.py",
+  "id": "m53",
+  "killed_by": [
+   "core: its cases ran to their end -- AnlStop: STOP: no values for s-boot|B"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 0; SELFTEST: ALL PASS (170 of 170)",
+   "scripts/s_analyze.py: exit 4; ANALYZER SELFTEST: 1 FAILED (10 of 11); stderr   ret = ret.dtype.type(ret / rcount)"
+  ],
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "A8: a non-finite operant read leaves its session no \u0394\u0304",
+  "file": "scripts/s_analyze.py",
+  "id": "m54",
+  "killed_by": [
+   "core: its cases ran to their end -- TypeError: unsupported operand type(s) for +: 'float' and 'NoneType'"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 0; SELFTEST: ALL PASS (170 of 170)",
+   "scripts/s_analyze.py: exit 4; ANALYZER SELFTEST: 1 FAILED (19 of 20)"
+  ],
+  "verdict": "KILLED"
+ }
+]
+````
+
+### 6.3 kit6/runs/summary.json (window 6)
+
+````json
+[
+ {
+  "expect": "PASS: the null mutant",
+  "file": null,
+  "id": "m00",
+  "killed_by": [],
+  "tails": [
+   "scripts/s_sessions.py: exit 0; SELFTEST: ALL PASS (171 of 171)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "PASS"
+ },
+ {
+  "expect": "runner: a teacher-forced answer that does not compose pauses before the next read (ps:78)",
+  "file": "valence_core/s/runner.py",
+  "id": "m39",
+  "killed_by": [
+   "runner: a turn that does not compose after the read that spends the cap pauses there, not CAP -- {\"schema\": \"s-report-v1\", \"identity\": {\"schema\": \"s-identity-v1\", \"unit\": \"s\", \"stage\": \"selftest\", \"record_schema\": \"s-read-v1\", \"spec_sha256\": \"4a9ab6a70edff49299fd33a2334d5fa0257879895ec53babff0ef1"
+  ],
+  "tails": [
+   "scripts/s_sessions.py: exit 4; SELFTEST: 1 FAILED (170 of 171 passed)",
+   "scripts/s_analyze.py: exit 0; ANALYZER SELFTEST: ALL PASS (20 of 20)"
+  ],
+  "verdict": "KILLED"
+ }
+]
+````
+
