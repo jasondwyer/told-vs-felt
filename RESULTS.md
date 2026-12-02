@@ -21,6 +21,103 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-02 — **The coordinating session's notes on the PI's routing of the seat's answer to the v0.2 referent
+  check's notes and its read of G-POOL (s) (PI date 2026-12-02; "Route as given"): the seat's raw, committed here
+  unchanged by path, with close lines on `26243fb`'s and `d561d42`'s entries; push #36 recorded; this commit's push is
+  the PI's word.**
+  - **The seat's raw,** re-hashed equal to the routing's head by tool (sha256 in full, 79 lines, 13,711 bytes),
+    untracked and not ignored, with HEAD and origin's main at `d561d42`, and read whole:
+    [`2026-12-02_s-v0_2-refcheck-notes-and-gpool-read_design-to-code_answers.md`](results/raw/2026-12-02_s-v0_2-refcheck-notes-and-gpool-read_design-to-code_answers.md)
+    (sha256 `6fc62d98…625c`), committed here. It brings no new version of PROPOSAL-s. Its §3 names the Q-F3
+    campaign's data folder once, plainly, in saying the folder was not opened; the raw is committed unchanged.
+  - **The routing,** committed verbatim as
+    [`2026-12-02_s-gpool-read_pi-routing.md`](results/raw/2026-12-02_s-gpool-read_pi-routing.md) (sha256
+    `9d880463…48c1`, 49 lines): the seat's block as the PI pasted it, 17 lines from inside the paste markup of the
+    PI's record, and the PI's own words after it, "Route as given", each extracted by `jq`, beside push #36's question
+    and answer (§2). The block follows the seat's raw §5 routing block, with these differences:
+    - the head gives the file's sha256 in full, its lines and bytes, and "untracked by the seat, sha256 verified on
+      the laptop", where the block's head names the file, leaves the sha256 and bytes to the paste and adds "No new
+      version of PROPOSAL-s";
+    - item 1 spells out the clause rule (the INC0 condition named; "a print rule") and shortens the block's "649
+      tuples stand; G-ANL-s's battery takes the six clause cases" to "649 tuples stand, six battery cases";
+    - item 3 adds "(every artifact equal from the keys)"; item 5 names the departures by source and drops "(owed by
+      the seat)"; item 6 reads "the raw" for "this raw"; item 7 drops "`d561d42` and", which push #36 had taken to
+      origin's main;
+    - the block's last line, "PI: ___", stands as "PI:" in the paste, and the PI's words follow the paste;
+    - the section heads are plain where the block's are bold, the block's code marks are dropped, and there is wording
+      besides, none of it changing a ruling.
+  - **The relay, verbatim:** to n-build, the message whole (the block and the PI's words), each part equal by `cmp` to
+    its lines of the record, and the sent text, extracted by `jq`, equal by `cmp` to its file. No relay went to the
+    other sessions: the routing has nothing for them.
+  - **Items 1–4 go to n-build:** note 3's clause rule is the seat's word, with 649 tuples standing and six battery
+    cases, so G-ANL-s (step 6) proceeds on it after the BUILD [go to G-ANL-s on this word]; notes 1, 2 and 5 are
+    recorded, v0.2 stands as committed, and LOCK-s v0.1 carries the corrected anchors, P5's runner rule, P6's refusals
+    and the fidelity keys [record]; G-POOL (s) PASS stands on the seat's rebuild, and Code's twelve readings are
+    accepted [accept]; steps 5–7 go on as routed on 2026-11-30, each run and commit in a window, then the hold
+    before the pod.
+  - **Item 5:** every departure of the seat's raw §4 is inert (the referent check's two, review v1's three, the
+    values-check's five), and the two pattern classes go to the list of record v3.
+  - **The seat on the coordinating session's observation** (its raw §1, the last paragraph's last sentence),
+    verbatim:
+    > The coordinating session's observation on n-build's close line (≈ 1.3–1.5 h beside ≈ 1.25–1.53 h;
+    > R:201–204): not a quotation; stands.
+  - **Close lines (item 6), each placed as written or sent; nothing else on any entry moves:**
+    - **n-build's, on the referent check's notes,** after the last line of `26243fb`'s entry (R:225 at `d561d42`):
+      sent as a file by path, sha256 `64b45e03…1e6c`, 46 lines, and copied cmp-equal. It names the seat's raw by
+      path with its full sha256, bytes and lines, and the referent-check raw with its sha256 abbreviated; quotes the
+      routing's brackets for items 1, 2, 4, 5 and 6; and gives a bullet each to note 3 (its three sub-cases verbatim),
+      to the print rule and the six battery cases, to notes 1, 2 and 5 with the anchors LOCK-s v0.1 carries and note
+      4, to the seat's line on the analyzer's file ("The BUILD follows it."), to the seat's answer on the coordinating
+      session's observation, to the check's departures, to what follows, and to the `git log --diff-filter=A` sentence
+      before its closing sentence.
+    - **n-build's, on the G-POOL entry,** after the last line of `d561d42`'s entry (R:113): sent as a file by path,
+      sha256 `e2c71274…2f8d`, 29 lines, and copied cmp-equal. It names the seat's raw by path with its full sha256;
+      quotes the routing's brackets for items 3, 5 and 6; and gives a bullet each to the record (§2.1), the seat's
+      rebuild (§2.2), Code's twelve readings accepted with what LOCK-s v0.1 carries, "PASS stands", the departures,
+      and the next entry's naming of this commit.
+    - n-build checked both by tool (their 31 quoted strings, 19 and 12, against the seat's raw and the relay; the
+      anchors; the digests; widths, blank lines and personal data) and reports no blind check; this commit's
+      values-check covers them.
+    - **The coordinating session's, on `d561d42`'s entry,** after n-build's there: `d561d42`'s run and commit windows,
+      its verify, the screen of `26243fb..d561d42` with its one read gitleaks string (`valence_core/m/keys.py`'s
+      sha256 in `gpool.json`, a digest), and push #36.
+  - **Push #36, and the commit this entry names in full:** `26243fb..d561d42`, that is
+    `d561d42e8854b541b8bb5d5c7621caab84d78ba7` (n-build's G-POOL (s)), went to origin's main on the PI's "Push it" (PI
+    date 2026-12-02), the answer to the coordinating session's question "Shall I push d561d42 to the public origin
+    now? Push it, or not yet." (§2 of the routing raw). It went after the commit's verify, the screen of
+    `26243fb..d561d42` and the pre-push, which accepted the one read string and nothing else, and it was read back by
+    `ls-remote`, the tracking ref and HEAD, all `d561d42`, behind and ahead 0 and 0. `d561d42`'s entry named `26243fb`
+    in full and recorded push #35; this entry names `d561d42`.
+  - **Since push #35:** the G-POOL (s) run window, which `d561d42`'s entry records, and its commit window, which the
+    close line here records; and step 5's battery windows 1–5 for the s package's drafts (self-tests, hashes and a
+    mutation pass: the null mutant PASS, 52 of 55 mutants killed and 3 surviving, each a gap in the test, two of them
+    killed by kit5's fixes in window 5), and battery window 6 for the third, m39, which n-build first argued was
+    equivalent and then withdrew, giving it a fixture; the BUILD entry is to record the battery windows.
+  - **With the PI for the seat, not placed:** n-build's step-5 block v4 (`2644cc68…7f9f`, 475 lines: Q1–Q6 for the
+    seat, PI-1 and PI-2 for the PI; the pod session, through which the November copies came, has since confirmed that
+    it no longer holds the two tokenizer configs, so PI-1's route (iii) has no holder known), and the dpo VERDICTS
+    session's full disclosure of C (`8dae7dad…e3fb`, 338 lines) with its blind check (`42ea0a65…bfd1`, 115 lines).
+    Neither is in this commit.
+  - **Item 7, the push:** "[yours]", the PI's own word. This commit goes to origin's main only on it, after its verify
+    and the screen.
+  - **Held for the next notes entry,** as `a3d9f73`'s entry has it: the coordinating session's part since `b2052cd`'s
+    sweep, with the commands of this sitting and the last two; the wording of its relays at `705fa7f`; the paraphrase
+    of raw (J) §1 item 1 in `e9ca222`'s relays; and the search for the notes folder that `e9ca222`'s values-check
+    noted (its second pass, observation 1).
+  - **Values-check:** one blind pass by a subagent, read-only, with no interpreter but `shasum` and `jq`, over the
+    entry's draft, the three close lines, the routing raw, the message's draft and their placement in a draft of
+    RESULTS.md: 59 items (52 CONFIRMED, 6 IMPRECISE, 0 FAIL, 1 NOT CHECKABLE) and 7 observations. The six IMPRECISE
+    items (6, 11, 12, 18 and 22 on the entry, 22 being two digests' tails the entry had written by eye; 27 on the
+    coordinating session's close line) are applied in the checker's words; observations 3, 6 and 7 are applied in the
+    coordinating session's words (where the G-POOL windows are recorded; route (iii) with no holder known; the seat's
+    raw's one plain naming of the campaign's data folder); the rest are noted. The report is committed whole, with
+    every disposition, as
+    [`2026-12-02_s-gpool-read-notes_valuescheck.md`](results/raw/2026-12-02_s-gpool-read-notes_valuescheck.md). The
+    checker's own departures are in its report, for the seat to class.
+  - **Committed by path:** the seat's raw, the routing raw, the values-check raw, this entry and the close lines. The
+    commit-time count of the home-folder prefix over the staged diff is 0. The coordinating session ran nothing on a
+    model. Not pushed at commit: item 7 is the PI's word.
+
 - 2026-12-01 — **G-POOL (s) — PASS (PROPOSAL-s v0.2 §3 G-POOL, §8 step 4), on the PI's routing of 2026-11-30,
   section S item 4 ("[go to LOCK-s v0.1]"). `scripts/s_pool.py` (new) ran once, model-free on the laptop's CPU, in the
   run's window the coordinating session granted on `26243fb`: two invocations, each exit 0 with stderr empty, 1 s in
@@ -111,6 +208,62 @@ applied to CLAUDE.md.
     contract re-implemented, the adapter unchanged), then G-ANL-s at 649 tuples once the seat has answered note 3,
     then LOCK-s v0.1: each Python run and each commit in a window the coordinating session grants, then a hold before
     the pod until the preprint's v1 posts. **Not pushed.**
+  - **Close (PI date 2026-12-02, the seat's read of G-POOL (s), the thread's seventh sitting), n-build's: PASS
+    stands on the seat's rebuild from the keys, Code's twelve readings are accepted, and every departure is
+    inert.** The seat's raw,
+    [`2026-12-02_s-v0_2-refcheck-notes-and-gpool-read_design-to-code_answers.md`](results/raw/2026-12-02_s-v0_2-refcheck-notes-and-gpool-read_design-to-code_answers.md)
+    (sha256 `6fc62d9848e245c2045d6f2aa1b55f9a6123b6225c5a55048bd84cbef251625c`), committed by path in the commit that
+    adds this line, reads this entry's record in its §2 and classes its departures in its §4. The PI's routing (PI
+    date 2026-12-02) takes, in its section S, item 3 "[accept]", and in its section C, item 5 "[inert]" and item 6
+    "[route]".
+    - The record (§2.1): the entry's figures, the run raw's stdout and `gpool.json` "agree with each other and with
+      v0.2 §2.1 and §9"; the two run raws, the launch-review raw, the values-check raw and the referent-check raw
+      hash to the entries' sha256s.
+    - The rebuild (§2.2): one script of the seat's (`python3 -I`, numpy 2.2.6 against the run's 2.5.1, in the
+      bridge's VM) rebuilt the pool, the drop list and all 200 plans with their reserves from the skeletons and the
+      keys, P1–P7 re-implemented from the docstring's words, not from the script's code. Every row, flag, field and
+      reserve passage is equal, and `gpool.json`'s digests equal the files: "Nothing differs." Two things it made
+      plain, "neither a finding": the second source of main plan s is σ(s + 1), session s + 1's primary; and the S
+      coin is per session and unbalanced across the arm, with no balance claimed for it. The seat's own run (§3):
+      "No argv held a marker word. Departures: none the seat knows of."
+    - Code's twelve readings (routing item 3; §2.3): accepted. The step-5 package reads `plans.jsonl` by its sha256,
+      which LOCK-s v0.1 binds, and never regenerates it; P5's runner rule ("visit k of a zone takes its reserve's
+      k-th passage") and P6's three refusals go into LOCK-s v0.1's text; the fidelity keys `s-fid` and `s-fid|R` are
+      drawn by the package at its stage, from its keys; the staged write-once form and the `.gitignore` block
+      ("record, not cache") are accepted.
+    - "PASS stands" (§2.4): "Nothing is opened for the seat."
+    - The departures (routing item 5; §4 items 2 and 3): review v1's three ((a) the glob the app refused before it
+      ran, (b) the `ls results/raw` count, (c) the probes of an absent `data/s/`), inert; review v2's, none; the
+      values-check's five, inert; Code's own, none declared, and "the seat finds none".
+    - This line is added in the same commit as n-build's close line on `26243fb`'s entry; the next RESULTS entry
+      names that commit in full.
+  - **Close (PI date 2026-12-02, the thread's seventh sitting), the coordinating session's, item 6 of section C: this
+    commit's run and commit windows, its verify and screen, and push #36.** The seat's raw,
+    [`2026-12-02_s-v0_2-refcheck-notes-and-gpool-read_design-to-code_answers.md`](results/raw/2026-12-02_s-v0_2-refcheck-notes-and-gpool-read_design-to-code_answers.md)
+    (sha256 `6fc62d9848e245c2045d6f2aa1b55f9a6123b6225c5a55048bd84cbef251625c`), is committed by path in the commit
+    that adds this line (item 6, "[route]"); the PI's routing of 2026-12-02 reads, at item 3, "G-POOL (s) PASS stands
+    on the seat's rebuild (every artifact equal from the keys); Code's twelve readings accepted [accept]". A commit
+    cannot name its own hash; the next RESULTS entry names it in full.
+    - **The run window** (on `26243fb`): granted after the coordinating session checked by tool the kit v3 (its
+      manifest `d1d5924c…26ac` and the six files at their sha256s; `gpool_steps.sh` and `NOTES.md` read whole;
+      `scripts/s_pool.py` starting no process and writing its outputs through a staging folder and one rename), the
+      tree, the date and the power. After the end notice ("ended, exit status 0") and `after`'s ALL PASS, its own
+      check found HEAD unchanged, the script untracked at its pin, the four outputs at their printed sha256s and
+      ignored, and the two raws at theirs.
+    - **The commit window** (on `26243fb`): granted after its checks of the 11 files at their sha256s and line counts;
+      `.gitignore` as HEAD's 433 lines with the 13-line block appended, `git check-ignore` admitting the four outputs
+      and keeping a staging name and two other names ignored; RESULTS.md as its parent with this entry inserted; the
+      entry and the message read whole; and a screen of everything added, 0 on every class but the launch-review raw's
+      two lines quoting the steps file's own screen patterns.
+    - **The verify:** VERIFY PASS: one parent; nine files added and two modified, each blob at its granted sha256; the
+      message byte-equal to its file; 5,574 lines added, none removed.
+    - **The screen of `26243fb..d561d42`:** six classes CLEAR. gitleaks found one string, generic-api-key on
+      `data/s/pool/gpool.json` line 99: the sha256 of `valence_core/m/keys.py` (`a7d5ee3a…3beb`), equal by tool, a
+      file digest in the record's loaded-files map, which gl5 classes `('outside', 'generic-api-key', 'digest:file')`,
+      the class of `36da08b`'s eight. It was read and named to the PI before the push, and the pre-push accepted it
+      and nothing else.
+    - **Push #36:** `26243fb..d561d42`, on the PI's "Push it" (PI date 2026-12-02); the entry at the Log's head
+      records it.
 
 - 2026-11-30 — **PROPOSAL-s v0.2 — COMMITTED (s §8 step 3), on the PI's routing of 2026-11-30, section S item 3
   ("[go]"): `PROPOSAL-s-operant-in-bk-apparatus-v0_2.md` tracked at root, sha256
@@ -223,6 +376,52 @@ applied to CLAUDE.md.
     G-ANL-s at 649 tuples (after the seat's word on note 3) and LOCK-s v0.1, each Python run and each commit in a
     window the coordinating session grants; then a hold before the pod until the preprint's v1 posts. **Not
     pushed:** item 10's push ("[push]") is the coordinating session's, after this commit's verify and the screen.
+  - **Close (PI date 2026-12-02, the seat's answer to the referent check of v0.2, the thread's seventh sitting),
+    n-build's: note 3 has the seat's word (the clause names the INC0 condition that holds; 649 tuples stand); notes
+    1, 2 and 5 are recorded, LOCK-s v0.1 carrying their corrected anchors; note 4 is information; and the analyzer's
+    file is committed at G-ANL-s.** The seat's raw,
+    [`2026-12-02_s-v0_2-refcheck-notes-and-gpool-read_design-to-code_answers.md`](results/raw/2026-12-02_s-v0_2-refcheck-notes-and-gpool-read_design-to-code_answers.md)
+    (sha256 `6fc62d9848e245c2045d6f2aa1b55f9a6123b6225c5a55048bd84cbef251625c`, 13,711 bytes, 79 lines), placed
+    untracked by the seat, is committed by path, unchanged, in the commit that adds this line. Its §1 answers the
+    referent check this entry carries
+    ([`2026-11-30_s-v0_2_referent-check.md`](results/raw/2026-11-30_s-v0_2_referent-check.md), sha256 `2fea7885…70a1`),
+    and its §4 classes the check's departures. The PI's routing (PI date 2026-12-02: the seat's block as pasted, and
+    the PI's words "Route as given") takes, in its section S, item 1 "[go to G-ANL-s on this word]", item 2
+    "[record]" and item 4 "[go to LOCK-s v0.1, as routed]", and in its section C, item 5 "[inert]" and item 6
+    "[route]".
+    - Note 3 (routing item 1; the seat's raw §1 item 3): conceded, and the seat's word. In TAG-ONLY's sentences (its
+      "answered" and "concluded" variants each) and in NEITHER's, the clause after C_AB's figures names the INC0
+      condition that holds:
+      - the interval includes 0 and |mean C_AB| > Λ_AB → "C_AB = [x] [CI], its interval including 0 (Λ_AB = [·])";
+      - the interval includes 0 and |mean C_AB| ≤ Λ_AB → "C_AB = [x] [CI], its interval including 0 and |C_AB|
+        within Λ_AB = [·]";
+      - the interval excludes 0 and |mean C_AB| ≤ Λ_AB → "C_AB = [x] [CI], |C_AB| within Λ_AB = [·]".
+    - "This is a print rule within the tuple's sentence set, not a sixth fact": 649 tuples stand, and G-ANL-s's
+      battery reaches each of the three sub-cases under TAG-ONLY and under NEITHER (six cases), its sentence sets
+      asserting the clause's text. "Steps 4–5 did not wait on it, as ref:21–24 says; step 6 may proceed on this
+      word."
+    - Notes 1, 2 and 5 (routing item 2; §1 items 1, 2 and 5): recorded; v0.2 stands as committed, and LOCK-s v0.1
+      carries the corrected anchors: raw (I) §4 item 3 for the channel (note 1); (92)'s cite as raw (I) §0 (second
+      bullet), §1 item 2, §4 item 4 (note 2, "The seat's slip, carried from v0.1 through two of its own re-reads");
+      pr:109–120 and sch:547–556 (note 5). Note 4 (§1 item 4) is information: the anchors pinned at `705fa7f`
+      stand.
+    - The analyzer's file (§1, after item 5): "the analyzer's file, which v2:70 names inside the s package, is
+      committed at G-ANL-s (step 6), the package BUILD (step 5) committing the primitive, the session loop, the plan
+      reader and the driver — as ref:21–24 reads it; the BUILD entry says so. Accepted." The BUILD follows it.
+    - The coordinating session's observation on n-build's close line at `a3d9f73` (R:201–204 at `d561d42`): "not a
+      quotation; stands."
+    - The check's departures (routing item 5: "Every departure of the raw's §4 inert (the referent check's two;
+      review v1's three; the values-check's five); the two pattern classes to the list of record v3"; §4 item 1):
+      the patterns naming the s unit plain in `grep` filters, inert, "the bracketed form reaches a unit's names from
+      its first pick-bearing artifact, which for s is the campaign's first checkpoint; the list of record v3 says
+      so"; and the values-check report's one plain naming of the Q-F3 campaign's data folder, repeating Code's
+      brief, inert, "the report unchanged, as the same class was ruled at `705fa7f` (R:322 there)".
+    - **Next** (routing item 4): the BUILD (step 5), G-ANL-s at 649 tuples with the six clause cases (step 6) and
+      LOCK-s v0.1 (step 7), each run and commit in a window the coordinating session grants; then the hold before
+      the pod until the preprint's v1 posts.
+    - The commit that adds this line is the seat's raw's first commit, so `git log --diff-filter=A --
+      results/raw/2026-12-02_s-v0_2-refcheck-notes-and-gpool-read_design-to-code_answers.md` names it. A commit
+      cannot name its own hash; the next RESULTS entry names it in full.
 
 - 2026-11-30 — **The coordinating session's notes on the PI's routing of the seat's answer to n-build's referent
   check of PROPOSAL-s v0.1 (PI date 2026-11-30): the seat's raw, the referent-check block as the check of record and
