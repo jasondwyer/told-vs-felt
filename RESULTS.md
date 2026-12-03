@@ -21,6 +21,103 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-02 — **The coordinating session's notes on the PI's routing of the seat's read of the s package — BUILD
+  (PI date 2026-12-02; "Route as given"): the seat's raw, committed here unchanged by path, with close lines on
+  `f4cb744`'s and `02a9c16`'s entries; block v4 and the dpo VERDICTS session's C disclosure, with its blind check,
+  placed untracked for the seat; the push of `02a9c16`, `f4cb744` and this commit is the PI's word.**
+  - **The seat's raw,** re-hashed equal to the routing's head by tool (sha256 in full, 115 lines, 23,712 bytes),
+    untracked and not ignored, with HEAD at `f4cb744` and origin's main at `d561d42`, and read whole:
+    [`2026-12-02_s-build-read-and-departures_design-to-code_answers.md`](results/raw/2026-12-02_s-build-read-and-departures_design-to-code_answers.md)
+    (sha256 `2ae619b1…cf47`), committed here. It brings no new version of PROPOSAL-s.
+  - **The routing,** committed verbatim as
+    [`2026-12-02_s-build-read_pi-routing.md`](results/raw/2026-12-02_s-build-read_pi-routing.md) (sha256
+    `a28b2fad…23d0`, 39 lines): the block as the PI pasted it, 21 lines from inside the paste markup of the PI's
+    record, and the PI's own words after it, "Route as given", each cut by `sed -n` from the record as `jq` extracted
+    it. The block follows the seat's raw §6 routing block, with these differences:
+    - the head runs to three lines where the block's is one: it reads "untracked by the seat, sha256 verified on the
+      laptop", puts the path on a line of its own with the file's sha256 in full, its lines and bytes, and gives "No
+      new version of PROPOSAL-s." its own line, where the block's head leaves the sha256 and bytes to the paste block;
+    - item 1 reads "(raw §1)" for "(§1)"; item 2 reads "raw §2" for "§2" and "the stage identity" for "the
+      identity", and names the two join classes, "(choice → answer, answer → zone)"; item 3 puts a full stop after
+      "not ruled" where the block has a semicolon;
+    - item 5 reads "the seat's view is route (ii)" for "the seat's view, route (ii)"; item 6 adds "(the fourth from
+      r1's finding 8)";
+    - item 8 reads "raw §4" for "§4", names the departures by source, reads "the seat's own ls LOCK-* of its last
+      sitting declared, inert" for "the seat's `ls LOCK-*` inert" and "five forms" for "the five forms", and drops
+      "(owed by the seat)"; item 9 reads "the raw" for "this raw";
+    - the block's last line, "PI: ___", stands as "PI:" in the paste, and the PI's words follow the paste;
+    - the section heads are plain where the block's are bold, and the block's code marks are dropped. No bracket
+      differs.
+  - **The relays, verbatim:** to n-build, the message whole (the block and the PI's words); to the dpo VERDICTS
+    session, the block's head, section C's head and item 7, with the PI's words. Each part is equal by `cmp` to its
+    lines of the record, and each sent text, extracted by `jq`, is equal by `cmp` to its file. No relay went to the
+    other sessions: the routing has nothing for them.
+  - **Items 1–6 go to n-build:** the BUILD stands as committed on the seat's recount, and m39's fixture and the
+    order of its withdrawal are accepted [accept]; of the ten flagged items, eight stand as built or as flagged,
+    `weights_sha256` enters the stage identity at step 8 with the box's pins, and the two join-class merge cases go
+    into 5a's commit [rule as §2]; Q1–Q6 are not ruled, n-build places block v4, and the build proceeds on Code's
+    defaults meanwhile, nothing locked [place; the six ruled next sitting]; G-ANL-s (step 6) proceeds on note 3's
+    word, 5a waits for PI-1 and Q6, and LOCK-s v0.1 (step 7) waits for the six and carries §2's words [go on, as
+    routed]; PI-1 (item 5) is the PI's word, below; PI-2's four checks are accepted, the box half's PASS comes before
+    G-TIME-s, and LOCK-s v0.1 writes the list [accept].
+  - **Block v4, placed (item 3):** n-build placed it untracked and unchanged, as its report gives and the coordinating
+    session checked by tool: `results/raw/2026-12-01_s-build_code-to-design_questions.md` (`2644cc68…7f9f`, 475
+    lines, 36,241 bytes), equal by `cmp` to the coordinating session's copy of the block as sent on 2026-12-01, and
+    not ignored. It is for the seat's next sitting, which rules Q1–Q6, and it is not in this commit.
+  - **The dpo VERDICTS session's C disclosure and its blind check, placed (item 7):** copied unchanged from the
+    coordinating session's copies, each re-hashed equal in full, untracked and not ignored:
+    `results/raw/2026-12-01_dpo-session-C-full-disclosure_code-to-design_note.md` (`8dae7dad…e3fb`, 338 lines,
+    24,441 bytes) and `results/raw/2026-12-01_dpo-session-C-full-disclosure_code-to-design_blind-check.md`
+    (`42ea0a65…bfd1`, 115 lines, 13,772 bytes). They are for the seat's classing before Q-F3's VERDICTS entry, and
+    neither is in this commit.
+  - **Item 8:** every departure of the seat's raw §4 is inert, with no strike (the survey subagent's four; the two
+    block checkers' three and three; the review subagent's three; Code's (5)–(9); the commit's checkers' 4, 4 and
+    5); the seat's own `ls LOCK-*` of its last sitting is declared and inert; the five forms go to the list of record
+    v3, which the seat owes.
+  - **Close lines (item 9), each placed as written or sent; nothing else on any entry moves:**
+    - **n-build's, on `f4cb744`'s entry,** after its last line (R:196 at `f4cb744`): sent as a file by path, sha256
+      `c13af409…eacd`, 69 lines, and copied cmp-equal. It names the seat's raw by path with its full sha256, bytes
+      and lines; quotes the routing's brackets for items 1–6, 8 and 9; and gives a bullet each to the recount (§1),
+      m39 (§0 and §4.5), the ten flagged items (§2: the two rulings and the eight accepted), Q1–Q6 with block
+      v4's placed path and full sha256, PI-1 and PI-2, the departures with three form notes, the seat's own run (§5),
+      what follows, and the `git log --diff-filter=A` sentence before its closing sentence.
+    - n-build checked it by tool (its 33 quoted strings, 32 in the seat's raw and "Route as given" in the relay;
+      widths; residual lines; two abbreviations) and reports no blind check; this commit's values-check covers it.
+    - **The coordinating session's, on `02a9c16`'s entry,** after its last line (R:293 at `f4cb744`): `02a9c16`'s
+      verify and screen, the seat's recount of it, the commit window granted on it, the departures its values-check
+      report declares, and the push.
+  - **The commit this entry names in full:** `f4cb744404c8e617b56359034486e55dd6b48262` (n-build's s package —
+    BUILD), on `02a9c16`, in the commit window the coordinating session granted after its checks by tool: the kit's
+    five files and the 16 sources at their sha256s, the kit6 manifest's 13 files, and the entry read whole. Before the
+    grant, the coordinating session's first check printed "FAIL RESULTS rebuild" and "FAIL entry end"; a second
+    rebuilt RESULTS.md with one empty line after n-build's entry and printed EQUAL, and the grant states that form.
+    VERIFY PASS: one commit on `02a9c16`, not a merge; its 16 paths as granted, each blob at its sha256 and equal to
+    its source; RESULTS.md equal to the granted copy, 174 lines added and none removed; the message byte-equal to its
+    file; no home or temp path in the diff. The screen of `02a9c16..f4cb744`: six classes CLEAR, gitleaks 0 findings,
+    gl5 exit 0. `f4cb744`'s entry named `02a9c16` in full; this entry names `f4cb744`.
+  - **PI-1, item 5:** "[yours]", the PI's own word. The seat's view is route (ii): the download at the pinned
+    revision, each file checked against n's ids manifest before any use, in a window, its raw placed. The coordinating
+    session asked for it on 2026-12-02; nothing on PI-1 runs before the answer.
+  - **Item 10, the push:** "[yours]", the PI's own word, for `02a9c16`, `f4cb744` and this commit. The coordinating
+    session had asked the PI for `02a9c16` and `f4cb744` after `f4cb744`'s verify and screen; it asks again after this
+    commit's verify and the screen. None of the three goes to origin's main without that word.
+  - **Held again for a later notes entry,** the four items `02a9c16`'s entry held for this one: the coordinating
+    session's part since `b2052cd`'s sweep, every sitting's commands since included; the wording of its relays at
+    `705fa7f`; the paraphrase of raw (J) §1 item 1 in `e9ca222`'s relays; and the search for the notes folder that
+    `e9ca222`'s values-check noted (its second pass, observation 1).
+  - **Values-check:** one blind pass by a subagent, read-only, with no interpreter but `shasum` and `jq`, over the
+    entry's draft, the two close lines, the routing raw, the message's draft and their placement in a draft of
+    RESULTS.md: 49 items (47 CONFIRMED, 1 IMPRECISE, 0 FAIL, 1 NOT CHECKABLE) and 7 observations. The IMPRECISE item
+    (4, the entry's account of the paste's head, now given as three lines where the block's is one) is applied in the
+    checker's words; observations 1, 2, 5 and 6 are applied (section C's head in the dpo relay; "again" on the held
+    items; the window's first check and its two FAIL lines; the block and the words cut by `sed -n` from the record
+    `jq` extracted); the rest are noted. The report is committed whole, with every disposition, as
+    [`2026-12-02_s-build-read-notes_valuescheck.md`](results/raw/2026-12-02_s-build-read-notes_valuescheck.md). The
+    checker's own departures are in its report, for the seat to class.
+  - **Committed by path:** the seat's raw, the routing raw, the values-check raw, this entry and the close lines. The
+    commit-time count of the home-folder prefix over the staged diff is 0. The coordinating session ran nothing on a
+    model. Not pushed at commit: item 10 is the PI's word.
+
 - 2026-12-02 — **s package — BUILD (PROPOSAL-s v0.2 §3, §8 step 5), on the PI's routing of 2026-11-30, section S
   item 4 ("[go to LOCK-s v0.1]"), and of 2026-12-02, section S item 4 ("[go to LOCK-s v0.1, as routed]"):
   `valence_core/s/` (11 files) and `scripts/s_sessions.py` committed, 12 new files and 3,624 lines. Six battery
@@ -194,6 +291,75 @@ applied to CLAUDE.md.
   - **Next:** 5a, the render, after PI-1 and Q6; G-ANL-s at step 6, on the seat's word on note 3, with the analyzer's
     file; LOCK-s v0.1 at step 7. Each Python run and each commit is in a window the coordinating session grants; then
     a hold before the pod until the preprint's v1 posts. **Not pushed.**
+  - **Close (PI date 2026-12-02, the seat's read of this BUILD, the first sitting of a new thread), n-build's: the
+    BUILD stands as committed on the seat's recount; m39's fixture and its withdrawal's order are accepted; the ten
+    flagged items are ruled; Q1–Q6 are ruled in the seat's next raw, block v4 now placed for it; and every departure
+    is inert.** The seat's
+    [raw](results/raw/2026-12-02_s-build-read-and-departures_design-to-code_answers.md) (sha256
+    `2ae619b1d6a15e05fab3ef35aa3ac8809fc1a7b215fb6bbf505b5384a6dacf47`, 23,712 bytes, 115 lines), placed untracked by
+    the seat, is committed by path, unchanged, in the commit that adds this line. Its §1 recounts this entry's
+    figures, its §2 rules the ten flagged items, its §3 sets out what v0.2 already fixes for Q1–Q6, and its §4 classes
+    the departures. The PI's routing (PI date 2026-12-02: the seat's block as pasted, and the PI's words "Route as
+    given") takes, in its section S, item 1 "[accept]", item 2 "[rule as §2]", item 3 "[place; the six ruled next
+    sitting]", item 4 "[go on, as routed]", item 5 "[yours]" and item 6 "[accept]", and in its section C, item 8
+    "[inert]" and item 9 "[route]".
+    - The recount (routing item 1; §1): the twelve files at kit6's manifest's sha256s and line counts (3,624 lines);
+      the manifest `b3bc02ff…d2b9` re-hashed from its placed lines; the package `b2443156…86ab` recomputed from the
+      committed tree by the seat's own implementation of the PIN of `valence_core/m/resume.py` (its lines 328–350);
+      the adapter at LOCK-n's digest; the notes commit's trees equal to `d561d42`'s; every window's result, the
+      mutation pass, r1's 35 findings and their dispositions, the five values-checks' tallies, and the raws' sha256s
+      and line counts. "Nothing differs." Its one observation, "not a finding": the review raw's section numbers
+      repeat where it places the survey whole.
+    - m39 (routing item 1; §0 and §4.5 (9)): Code's equivalence claim "missed the cap check that runs before the next
+      read's live G-VER"; it was withdrawn, with the fixture that window 6 killed m39 by, before the review raw or
+      this entry was written. "The seat accepts the fixture and the order." "The rule the coordinating session
+      stated — a surviving mutant declared equivalent goes to the seat with Code's argument — held."
+    - The ten flagged items (routing item 2; §2): eight stand as built or as flagged, and two are ruled.
+      - Item 1, the stage identity: `weights_sha256` enters `IDENTITY_KEYS` and `check_identity`'s pinned-stage
+        assertions at step 8, with the box's other pins (`backend_identifier`, `pod_id`), "pinned to the
+        characterized checkpoint's value — n's, since CP18 keeps n's checkpoint and volume for s"; a respawn whose
+        weights hash otherwise "is a box change and a new lock version". LOCK-s v0.1 names the pin as filled at
+        step 8.
+      - Item 6, the render's join classes: the merge cases choice → answer and answer → zone are added to the
+        self-test in 5a's commit, "before the render of record runs"; the whole-render backstop, m43's killer, stands
+        meanwhile.
+      - Item 2, accepted as built: "every planned read was obtained, so COMPLETE is the end state of record and
+        `cap.hit` records the coincidence"; LOCK-s v0.1 writes the end-state rule in the seat's words.
+      - Items 3–5, accepted, with G-TIME-s's duties: the load time recorded "from the command's own timing"; the
+        capture arrays' nominal and on-disk sizes and the volume's free space reported before the campaign; the
+        late-resume re-hash and the write path timed, the re-hash "not read time" and outside the cap.
+      - Items 7–10, accepted: the import guard as built ("the package hash and the closure bind what runs");
+        `take_answer`'s docstring (r1's finding 20, LEFT); M24's law by its own check; the box stages' commands at
+        step 8.
+      - r1's CARRIED finding 8 is PI-2's fourth check.
+    - Q1–Q6 (routing item 3; §0 and §3): not ruled here. Block v4 was "with the PI for the seat", and by the rule of
+      the thread "a Code → design block reaches the seat as a file under `results/raw/`". n-build placed it
+      untracked, unchanged and re-hashed on the laptop, as
+      `results/raw/2026-12-01_s-build_code-to-design_questions.md` (sha256
+      `2644cc68a17873ce3949b7b6b7811eb00bec5a5432cb9628b7e204a4c22a7f9f`, 36,241 bytes, 475 lines); it is not
+      committed here. The seat rules the six in its next raw; until then the build goes on Code's defaults, "nothing
+      locked".
+    - PI-1 (routing item 5, "[yours]"): the seat's view is route (ii), "the download at the pinned revision, each
+      file checked against n's ids manifest before any use, in a window, its raw placed". It is the PI's word, and
+      nothing on PI-1 runs before it. PI-2 (routing item 6, "[accept]"): the four checks are accepted, the fourth
+      from r1's finding 8; "the box half's PASS before G-TIME-s; LOCK-s v0.1 writes the list".
+    - The departures (routing item 8, "[inert]"; §4): every one declared is inert, with no strike: the survey
+      subagent's four, the two block checkers' three and three, the review subagent's three, Code's (5)–(9), and
+      this commit's checkers' 4, 4 and 5. The seat's own `ls LOCK-*` of its last sitting is declared, inert. Form
+      notes for later work: "a content search carries a pathspec, and `data/` enters it only where the brief names a
+      folder"; "`find` in its pruned form everywhere"; and "a request's claim about what a check prints is read off
+      the check's code, as Code then did". The five forms go to the list of record v3, which the seat owes.
+    - The seat's own run (§5): one Python script (`python3 -I`, stdlib only, model-free, in the bridge's VM)
+      re-implemented the package hash and printed one count and one digest; its forms are declared, each inert.
+    - **Next** (routing item 4, "[go on, as routed]"): G-ANL-s (step 6) on note 3's word, committing
+      `scripts/s_analyze.py`; its commit goes on the commit that adds this line, and its entry names that commit in
+      full. 5a after PI-1 and Q6, with the two merge cases. LOCK-s v0.1 (step 7) after the six rulings, carrying
+      §2's words: the end-state rule, the `weights_sha256` pin to be filled at step 8, and PI-2's list. Each Python
+      run and each commit is in a window the coordinating session grants; then the hold before the pod until the
+      preprint's v1 posts.
+    - The commit that adds this line is the seat's raw's first commit, so
+      `git log --diff-filter=A -- results/raw/2026-12-02_s-build-read-and-departures_design-to-code_answers.md`
+      names it. A commit cannot name its own hash; the next RESULTS entry names it in full.
 
 - 2026-12-02 — **The coordinating session's notes on the PI's routing of the seat's answer to the v0.2 referent
   check's notes and its read of G-POOL (s) (PI date 2026-12-02; "Route as given"): the seat's raw, committed here
@@ -291,6 +457,27 @@ applied to CLAUDE.md.
   - **Committed by path:** the seat's raw, the routing raw, the values-check raw, this entry and the close lines. The
     commit-time count of the home-folder prefix over the staged diff is 0. The coordinating session ran nothing on a
     model. Not pushed at commit: item 7 is the PI's word.
+  - **Close (PI date 2026-12-02, the seat's read of the s package — BUILD, the first sitting of the seat's new
+    thread), the coordinating session's, item 9 of section C: this commit's verify and screen, the seat's recount of
+    it, the commit window granted on it, its values-check's departures, and the push.** The seat's raw,
+    [`2026-12-02_s-build-read-and-departures_design-to-code_answers.md`](results/raw/2026-12-02_s-build-read-and-departures_design-to-code_answers.md)
+    (sha256 `2ae619b1d6a15e05fab3ef35aa3ac8809fc1a7b215fb6bbf505b5384a6dacf47`), is committed by path in the commit
+    that adds this line (item 9, "[route]"). A commit cannot name its own hash; the next RESULTS entry names it in
+    full.
+    - **The verify:** GATE PASS before the commit and VERIFY PASS after it: one parent, `d561d42`; three files added
+      under `results/raw/` and RESULTS.md modified, each blob equal to its source; the message byte-equal to its file;
+      873 lines added, none removed.
+    - **The screen of `d561d42..02a9c16`:** six classes CLEAR, with no match line; gitleaks 0 findings; gl5 exit 0.
+    - **The seat's recount** (its raw §1): of this commit's paths and trees, "four paths, RESULTS.md and three raws;
+      both trees equal at both commits"; of the three close lines it placed, "the quotations equal; the brackets as
+      routed".
+    - **The commit window granted on it:** n-build's s package — BUILD, committed as `f4cb744`; the entry at the
+      Log's head records the window's checks, the verify and the screen.
+    - **Its values-check's departures:** the report's own, in its section "My own departures", which this entry leaves
+      "for the seat to class", are not among the classes of the seat's raw §4. They stay with the seat.
+    - **The push:** none yet. This entry's item 7 was "[yours]". The coordinating session asked the PI after the
+      verify and the screen, and the routing this line records puts the push at its item 10, "02a9c16, f4cb744 and
+      these commits [yours]". The RESULTS entry after the push records it.
 
 - 2026-12-01 — **G-POOL (s) — PASS (PROPOSAL-s v0.2 §3 G-POOL, §8 step 4), on the PI's routing of 2026-11-30,
   section S item 4 ("[go to LOCK-s v0.1]"). `scripts/s_pool.py` (new) ran once, model-free on the laptop's CPU, in the
