@@ -21,6 +21,152 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-03 — **The coordinating session's notes on the PI's routing of the seat's answers to block v4 and the
+  G-ANL-s pre-build, and of its classing of the dpo VERDICTS session's C (PI date 2026-12-03; "Route as given"): the
+  seat's raw and the five blocks placed before it, committed here unchanged by path, with close lines on `f4cb744`'s,
+  `679122e`'s and `aabcb47`'s entries; item 11, the push, reads "[push]" in the PI's routing where the seat's block
+  has "[yours]".**
+  - **The seat's raw,** re-hashed equal to the routing's head by tool (sha256 in full, 86 lines, 23,758 bytes),
+    untracked and not ignored, with HEAD and origin's main at `aabcb47`, and read whole:
+    [`2026-12-03_s-block-v4-and-ganl-prebuild-answers-and-dpo-C-classing_design-to-code_answers.md`](results/raw/2026-12-03_s-block-v4-and-ganl-prebuild-answers-and-dpo-C-classing_design-to-code_answers.md)
+    (sha256 `55121d8e…d180`), committed here. It brings no new version of PROPOSAL-s.
+  - **The routing,** committed verbatim as
+    [`2026-12-03_s-v4-and-ganl-answers_pi-routing.md`](results/raw/2026-12-03_s-v4-and-ganl-answers_pi-routing.md)
+    (sha256 `e76befcb…82e2`, 32 lines): the PI's message, a plain string with no paste markup, as `jq` extracted it
+    from the record: a block of 20 lines, a blank line, and the slot the seat's block leaves as "PI: ___", filled as
+    "PI: Route as given". The block follows the seat's raw §5 routing block, with these differences:
+    - the head runs to three lines where the block's is one: it reads "untracked by the seat, sha256 verified on the
+      laptop", puts the path on a line of its own with the file's sha256 in full, its lines and bytes, and gives "No
+      new version of PROPOSAL-s." its own line, where the block's head leaves the sha256 and bytes to the paste block;
+    - its references read "raw §1", "raw §1 item 3", "raw §1 item 5", "raw §2", "raw §2.1's", "raw §3" and "raw
+      §4" where the block's read "§1", "§1 item 3", "§1 item 5", "§2", "§2.1's", "§3" and "§4";
+    - item 1 reads "the pause scope" for "the scope"; item 2 adds "of the master's read-1 call" after "the
+      same-process re-run"; item 3 adds "(re-computed reads)" after "tiles of 160 trials" and reads "alpha" for "α";
+      item 4 adds "one form over the grid" after "GQ3 (b)"; item 5 reads "the pre-build's §4 item 3" for
+      "pre:304–306";
+    - item 7 reads "C §1's table and §5's totals" for "C:§1 and §5" and "the seat's condition" for "the
+      condition"; item 8 reads "C §6's" for "C:§6's"; item 9 adds, after "no strike", "(Code's pre-build §5; the
+      aabcb47 checker's; the blind checker's; the seat's own, its 12-02 adapter-path slip included)"; item 10 reads
+      "the raw" for "this raw";
+    - the section heads are plain where the block's are bold, and the block's code marks are dropped;
+    - **one bracket's word differs: item 11 reads "[push]" where the block has "[yours]"; items 1–4's brackets
+      differ only by the references' "raw".** The PI's message is the record: this commit goes to origin after its
+      verify and the screen, with no further question to the PI.
+  - **The relays, verbatim:** to n-build, the message whole; to the dpo VERDICTS session, the head, section C and the
+    PI's line (the record's lines 1–4, 13–18 and 22). Each part is equal by `cmp` to its lines of the record, and
+    each sent text, extracted by `jq`, is equal by `cmp` to its file. No relay went to the other sessions: the routing
+    has nothing for them. Two of the coordinating session's checks failed once before passing: `prep.sh` printed PREP
+    FAIL on a byte cut through an em dash, and the first extraction of the sent texts printed RELAYS FAIL, zsh not
+    splitting its arguments, and left an empty file in the coordinating session's scratch; the claims here rest on the
+    passing runs.
+  - **Items 1–6 go to n-build:** Q1 (a); Q2 the default, no rule declared, with A8 reading either ruling's arm as
+    not usable; Q4 the controls first, then (A, B), (P_A, P_B) and (R_A, R_B), the pause scope as K4; Q6 canonical
+    ids; kit6 stands for these but the run order, which LOCK-s v0.1 pins [rule as raw §1]. Q3 is ruled (a)–(d), and
+    (c), the same-process re-run of the master's read-1 call across a resume, is a runner change with a self-test case
+    and a mutant [rule as raw §1 item 3]. Q5's tiles of 160 trials change the runner's monitor and the analyzer's
+    restatement, each with a case and a mutant, before G-ANL-s's canonical run, and LOCK-s v0.1 declares the departure
+    from L:1047's words [rule as raw §1 item 5]. G-ANL-s: Appendix A with W1's three amended sentences, W2–W4, GQ2
+    (a), GQ3 (b) in one form over the grid, INC0's clause (iv) in place of the STOP with a seventh battery case, A8 as
+    PIN-n-20 and the pre-build's §3 readings as declared [rule as raw §2]. The commit order is (i): the analyzer's
+    commit, the canonical run and the artifact's commit, in one window, on this commit [accept]. PI-1 is the PI's
+    word, below [yours].
+  - **The five blocks placed before the routing, committed here by path (item 10),** each re-hashed equal in full at
+    the gate, untracked and not ignored until then, and unchanged since placed:
+    - block v4,
+      [`2026-12-01_s-build_code-to-design_questions.md`](results/raw/2026-12-01_s-build_code-to-design_questions.md)
+      (`2644cc68…7f9f`, 475 lines, 36,241 bytes), placed by n-build on 2026-12-02;
+    - the G-ANL-s pre-build,
+      [`2026-12-02_s-ganl_code-to-design_prebuild.md`](results/raw/2026-12-02_s-ganl_code-to-design_prebuild.md)
+      (`cf6c90a0…953d`, 389 lines, 35,483 bytes), placed by n-build on 2026-12-02, on the PI's "Place it";
+    - the commit-order note,
+      [`2026-12-03_s-ganl_code-to-design_order.md`](results/raw/2026-12-03_s-ganl_code-to-design_order.md)
+      (`dee6e909…5712`, 42 lines, 3,010 bytes), placed by n-build on 2026-12-03 before the PI's word and kept on it
+      (below);
+    - the dpo VERDICTS session's C disclosure,
+      [`2026-12-01_dpo-session-C-full-disclosure_code-to-design_note.md`](results/raw/2026-12-01_dpo-session-C-full-disclosure_code-to-design_note.md)
+      (`8dae7dad…e3fb`, 338 lines, 24,441 bytes), and its blind check,
+      [`2026-12-01_dpo-session-C-full-disclosure_code-to-design_blind-check.md`](results/raw/2026-12-01_dpo-session-C-full-disclosure_code-to-design_blind-check.md)
+      (`42ea0a65…bfd1`, 115 lines, 13,772 bytes), placed by the coordinating session on 2026-12-02 (that routing's
+      item 7).
+  - **The order note's placement, a departure in form, for the seat to class:** n-build placed the note under
+    `results/raw/` before the PI's word, which block v4 and the pre-build each had. The coordinating session's message
+    had asked it to "write down the reason" without saying that the note belonged in its scratch: that wording is the
+    coordinating session's share. The PI's answer to the coordinating session's question, "Keep it placed" (PI date
+    2026-12-03), followed; the note is unchanged since placed. n-build is to declare its side in its G-ANL-s entry, as
+    the coordinating session asked.
+  - **Item 7, the classing:** the dpo VERDICTS session's C in full is classed as the seat's raw §3. The eight
+    windowed runs and #111's children are in rule; #28's two `python3 -c` are inert, declared at `9464f61`'s entry;
+    the zsh texts' and the subagents' commands are the PIN's inert class (the routing's "the rest"); the blind check's
+    own, §3's last bullet, are inert under item 9 (below); C §6 is answered by item 8's note (below). The run list
+    for Q-F3's close takes C §1's table and §5's totals, and the seat's condition of 2026-11-30, which Q-F3's
+    VERDICTS entry waited on, is met.
+  - **Item 9:** every other departure the seat's raw classes is inert, with no strike: in §4, Code's pre-build §5,
+    the `aabcb47` checker's and the seat's own, its slip of 2026-12-02 over the adapter's path included; in §3, the
+    blind checker's. Two forms go to the list of record v3, which the seat owes.
+  - **An observation for the seat:** its raw's head gives the sha256 of `aabcb47`'s values-check raw as
+    `a1eb7daf…4c74`; by tool it is `a1eb7daf…cc74`, 415 lines as the head has it. The head's "equal to the notes
+    entry's (R:63–72)" fits the slip: those lines give no digest for that raw. The raw stands as placed.
+  - **Close lines (item 10), each placed as written or sent; nothing else on any entry moves:**
+    - **n-build's, on `f4cb744`'s entry,** after its last line (R:362 at `aabcb47`, n-build's close line of
+      2026-12-02): sent as a file by path, sha256 `bf2e0110…9b64`, 59 lines, and copied cmp-equal. It names the
+      seat's raw and block v4 by path, each with its full sha256, bytes and lines; quotes the routing's brackets for
+      section S's items 1–3 and 6 and section C's items 9 and 10; and gives a bullet each to Q1–Q6, K1–K18's
+      standing, PI-1, the departures (the seat's slip of 2026-12-02 among them; two forms for the list of record v3),
+      what follows, and the `git log --diff-filter=A` sentence before its closing sentence.
+    - Its Q4 bullet declares n-build's reading of the routing's "but the order": kit6's `GROUP_ORDER` and its
+      self-test's assertion hold §2.3's order, so the ruled order is a runner change too, beside Q3 (c) and Q5's
+      monitor.
+    - n-build reports its checks by tool (the 20 quoted strings against the seat's raw, the routing as relayed and
+      block v4; widths; no absolute path, personal data or marker word; both hashes filled by `shasum`) and no blind
+      check. The coordinating session found each quoted string in its source by tool; this commit's values-check
+      covers the line.
+    - **The dpo VERDICTS session's, on `679122e`'s entry (item 8),** after its last line (R:17925 at `aabcb47`, the
+      last line of the dpo session's close line of 2026-11-27): a dated note in C §6's words, sent as a file by path,
+      sha256 `0fc08e40…fd35`, 23 lines, and copied cmp-equal. It names the C disclosure and the seat's raw by link,
+      each with its full sha256; quotes C §6 on what #154's glob matched and what it showed, with §2.3's glob and
+      §7's limit; names the two inexact sentences, the entry's under "The siblings" and line 14 of `679122e`'s commit
+      message; and quotes the seat's §3 that the blind stands.
+    - The dpo session reports its checks by tool (its 11 quotes in their sources; both hashes; no marker word,
+      campaign-folder name, home path or clock time; no line over 118 characters but the two link lines) and no blind
+      check. The coordinating session found each quoted string in its source by tool; one of its prints showed line 14
+      of `679122e`'s commit message whole, which names the campaign's data folder plainly (tool output only), a
+      departure for the seat to class. This commit's values-check covers the note. Beyond the note's own reads, the
+      session reports three, all read-only: `git show --name-status` of `9662468` and `8a7cdf8`; a `find` over
+      `results/raw/` names with birth-time predicates, inconclusive; and its scratch record of #121's listing. The
+      note keeps C §7's limit in C's words.
+    - **The coordinating session's, on `aabcb47`'s entry,** after its last line (R:119 at `aabcb47`): `aabcb47`'s
+      verify and screen, the seat's reading of it, its values-check's departures, and push #37.
+    - n-build's close line on the pre-build goes with G-ANL-s's commit A (item 10), not in this commit.
+  - **The commit this entry names in full:** `aabcb47d4fbea99377658411b60c6b31f42ee3d5`, the coordinating session's
+    notes on the PI's routing of the seat's read of the s package — BUILD, on `f4cb744`; its verify, its screen and
+    push #37 are in the close line on its entry. `aabcb47`'s entry named `f4cb744` in full; this entry names
+    `aabcb47`.
+  - **PI-1, item 6:** "[yours]", the PI's own word, still owed; the seat's view (ii) stands. With Q6 ruled, 5a waits
+    for PI-1 alone. Nothing on PI-1 runs before the answer.
+  - **Item 11, the push:** "[push]", the PI's own word in the routing, where the seat's block had "[yours]". This
+    commit goes to origin's main after its verify and the screen; any screen finding holds it for the PI. The next
+    RESULTS entry records the push.
+  - **Held again for a later notes entry,** the four items `aabcb47`'s entry held: the coordinating session's part
+    since `b2052cd`'s sweep, every sitting's commands since included; the wording of its relays at `705fa7f`; the
+    paraphrase of raw (J) §1 item 1 in `e9ca222`'s relays; and the search for the notes folder that `e9ca222`'s
+    values-check noted (its second pass, observation 1).
+  - **Values-check:** one blind pass by a subagent, read-only, with no interpreter but `shasum` and `jq`, over the
+    entry's draft, the three close lines, the routing raw, the message's draft and their placement in a draft of
+    RESULTS.md: 69 items (59 CONFIRMED, 4 IMPRECISE, 0 FAIL, 6 NOT CHECKABLE) and 6 observations. The four IMPRECISE
+    items are applied in the checker's words: 7 and 13, the bracket that differs (now "one bracket's word", items
+    1–4's brackets differing only by the references' "raw"); 22, the blind check's own, now under item 9 in the
+    item-7 bullet; and 67, the message's account of Q3 (c) and Q5. Observations 1, 2 and 6 are applied (`aabcb47`'s
+    first gate call, which stopped at its usage line; the two checks that failed once before passing; the head's
+    "(R:63–72)"); the rest are noted. The report is committed whole, with every disposition, as
+    [`2026-12-03_s-v4-and-ganl-answers-notes_valuescheck.md`](results/raw/2026-12-03_s-v4-and-ganl-answers-notes_valuescheck.md).
+    The checker's own departures are in its report, for the seat to class; one print of the coordinating session's own
+    that they brought to light, line 14 of `679122e`'s commit message shown whole, is declared in the bullet on the
+    dpo note.
+  - **Committed by path:** the seat's raw, the five placed blocks, the routing raw, the values-check raw, this entry
+    and the three close lines. The commit-time count of the home-folder prefix over the staged diff is 0. The
+    coordinating session ran nothing on a model. Not pushed at commit; item 11 sends it after the verify and the
+    screen.
+
 - 2026-12-02 — **The coordinating session's notes on the PI's routing of the seat's read of the s package — BUILD
   (PI date 2026-12-02; "Route as given"): the seat's raw, committed here unchanged by path, with close lines on
   `f4cb744`'s and `02a9c16`'s entries; block v4 and the dpo VERDICTS session's C disclosure, with its blind check,
@@ -117,6 +263,25 @@ applied to CLAUDE.md.
   - **Committed by path:** the seat's raw, the routing raw, the values-check raw, this entry and the close lines. The
     commit-time count of the home-folder prefix over the staged diff is 0. The coordinating session ran nothing on a
     model. Not pushed at commit: item 10 is the PI's word.
+  - **Close (PI date 2026-12-03, the seat's answers to block v4 and the G-ANL-s pre-build, the second sitting of the
+    seat's thread), the coordinating session's, item 10 of section C: this commit's verify and screen, the seat's
+    reading of it, its values-check's departures, and the push.** The seat's raw,
+    [`2026-12-03_s-block-v4-and-ganl-prebuild-answers-and-dpo-C-classing_design-to-code_answers.md`](results/raw/2026-12-03_s-block-v4-and-ganl-prebuild-answers-and-dpo-C-classing_design-to-code_answers.md)
+    (sha256 `55121d8ef518daff19b0f560ede5f7db3f2a4d89cc2ff3b9b0cba835fccbd180`), is committed by path in the commit
+    that adds this line (item 10, "[route]"). A commit cannot name its own hash; the next RESULTS entry names it in
+    full.
+    - **The verify:** GATE PASS before the commit (a first call without its parent argument stopped at its usage line,
+      checking nothing) and VERIFY PASS after it: one parent, `f4cb744`; three files added under `results/raw/` and
+      RESULTS.md modified, each blob equal to its source; the message byte-equal to its file; 756 lines added, none
+      removed.
+    - **The screen of `f4cb744..aabcb47`:** six classes CLEAR, with no match line; gitleaks 0 findings; gl5 exit 0.
+    - **The seat's reading** (its raw's head): the notes at `aabcb47` (R:24–120), with HEAD equal to origin's main
+      and nothing unpushed, and the values-check raw's observations and departures, the sha256s it names re-hashed on
+      the laptop.
+    - **Its values-check's departures,** "the aabcb47 checker's": inert, with no strike (item 9; the seat's raw §4,
+      second bullet).
+    - **The push:** #37, `d561d42..aabcb47` (`02a9c16`, `f4cb744` and `aabcb47`), on the PI's "Push all three" (PI
+      date 2026-12-02), after the pre-push check; origin's main read back equal to `aabcb47`.
 
 - 2026-12-02 — **s package — BUILD (PROPOSAL-s v0.2 §3, §8 step 5), on the PI's routing of 2026-11-30, section S
   item 4 ("[go to LOCK-s v0.1]"), and of 2026-12-02, section S item 4 ("[go to LOCK-s v0.1, as routed]"):
@@ -360,6 +525,65 @@ applied to CLAUDE.md.
     - The commit that adds this line is the seat's raw's first commit, so
       `git log --diff-filter=A -- results/raw/2026-12-02_s-build-read-and-departures_design-to-code_answers.md`
       names it. A commit cannot name its own hash; the next RESULTS entry names it in full.
+  - **Close (PI date 2026-12-03, the seat's answers to block v4, the second sitting of that thread), n-build's: the
+    six are ruled. Q1 (a), Q2 the default, Q4's pause scope and Q6 canonical ids stand as kit6 built them; Q4's run
+    order, the unsteered controls first, is LOCK-s v0.1's to pin; Q3 (c) changes the runner, with a self-test case
+    and a mutant; Q5 changes the runner's monitor and the analyzer's restatement, each with a case and a mutant,
+    before G-ANL-s's canonical run.** The seat's
+    [raw](results/raw/2026-12-03_s-block-v4-and-ganl-prebuild-answers-and-dpo-C-classing_design-to-code_answers.md)
+    (sha256 `55121d8ef518daff19b0f560ede5f7db3f2a4d89cc2ff3b9b0cba835fccbd180`, 23,758 bytes, 86 lines), placed
+    untracked by the seat, is committed by path, unchanged, in the commit that adds this line, and with it block v4
+    as placed (`results/raw/2026-12-01_s-build_code-to-design_questions.md`, sha256
+    `2644cc68a17873ce3949b7b6b7811eb00bec5a5432cb9628b7e204a4c22a7f9f`, 36,241 bytes, 475 lines).
+    The raw's §1 rules the six, its §2 G-ANL-s's questions and the commit order, its §3 classes the dpo VERDICTS
+    session's disclosure and its §4 the departures. The PI's routing (PI date 2026-12-03: the PI's own message,
+    which rewords the seat's block in places and is the record, ending "PI: Route as given") takes, in its
+    section S, item 1 "[rule as raw §1]", item 2 "[rule as raw §1 item 3]", item 3 "[rule as raw §1 item 5]" and
+    item 6 "[yours]", and in its section C, item 9 "[inert]" and item 10 "[route]". Its items 4 and 5, G-ANL-s's,
+    close on the pre-build, with G-ANL-s's commit A.
+    - Q1 (K1; routing item 1): (a), "n's G-2 generalized, as v2:46 pre-registers it". An S-turn's span begins at the
+      previous assistant turn's content end, carries its closing pair and runs to the end of its own passage; the
+      first turn's span starts at position 0; the answer's label and the choice turn are in no span. "LOCK-s v0.1
+      writes K1's rule in these words; kit6 builds it (m10's and m11's killers)".
+    - Q2 (K2; routing item 1): the default, "no rule declared now". A non-finite read of record is a `nonfinite`
+      pause, the invocation ending for every arm, and the ruling at the pause chooses among (i), (ii) and a STOP;
+      under either ruling the analyzer's A8 (n's PIN-n-20) reads the arm as not usable, `incomplete:<arm>` or
+      `nonfinite:<arm>`. Block v4's reading of the yoke under (i) "is right".
+    - Q3 (K3; routing item 2): (a) the check reads are written as `check` records, counted false; (b) a mismatch is
+      a `round5-mismatch` pause; (c) the alternative: the check is a same-process comparison always, so across a
+      resume the master's read-1 call is re-run in the resumed process, written as `check` records of its own, and
+      the yoke's check compares against it; beside it, the re-run is compared with the master's records on disk
+      (`cross_process_equal`, with the margins' difference, counted in the report), and a difference in margin
+      beyond the ceiling C fires the `fidelity-ceiling` pause; (d) the check reads are no monitor's trials and are
+      not re-computed, and the reader counts the re-run's records as checks. (c) is a runner change, "with a
+      self-test case and a mutant".
+    - Q4 (K4; routing item 1): the run order C, Cs, D, Ds, then (A, B), (P_A, P_B), (R_A, R_B), each group by
+      session index, R direction-major in `random_directions`' order; "LOCK-s v0.1 pins the order so written". The
+      pause scope as K4. kit6's `GROUP_ORDER` (`valence_core/s/schema.py:82` at `f4cb744`) is §2.3's order, which its
+      self-test asserts (`selftest.py:108`), so the ruled order is a runner change too: Code's reading of the
+      routing's "but the order".
+    - Q5 (K5; routing item 3): the binomial's tile is 160 trials, re-computed reads, in launch order; the stage's
+      tail is evaluated at COMPLETE or CAP; p0 = 1/26 and α = 0.01, as n's. By the plan, 4,928 trials: 30 tiles and
+      a tail of 128. The runner's monitor and the analyzer's restatement change, "each with a case and a mutant,
+      before G-ANL-s's canonical run"; LOCK-s v0.1 declares the departure from L:1047's words with the raw's reason.
+    - Q6 (K7; routing item 1): canonical ids for the three plans; "s renders its own texts and reproduces no BK
+      sequence".
+    - K1–K18 otherwise stand as read, each "pending the seat" until LOCK-s v0.1 carries them (§1's close).
+    - PI-1 (routing item 6, "[yours]"): still the PI's word; the seat's view (ii) stands. With Q6 ruled, 5a waits
+      for PI-1 alone, and nothing on PI-1 runs before the PI's word.
+    - The departures (routing item 9, "[inert]"; raw §4): each is inert, with no strike. Among them is the seat's
+      correction to its raw of 2026-12-02, committed with this entry's close of that date: one `sha256sum` took
+      the adapter file's path as its argument, a name that holds a marker word, where that raw's §5 has
+      "No argv held a marker word"; the raw stands unedited, and the file is named by class from here on. Code's
+      pre-build §5 closes on the pre-build. Two forms go to the list of record v3, which the seat owes.
+    - **Next:** on the commit that adds this line, the runner's changes (Q3 (c) and Q5's monitor, each with a
+      self-test case and a mutant; the run order, with its self-test's assertion) and the analyzer's (Q5's
+      restatement, with its case and mutant; G-ANL-s's items 4 and 5), in battery and mutation windows the
+      coordinating session grants, before G-ANL-s's canonical run; then G-ANL-s's commit A, its canonical run and
+      its commit B, in one window. 5a after PI-1, with the two merge cases. LOCK-s v0.1 (step 7) carries K1–K18 as
+      ruled, the run order and Q5's departure from L:1047's words.
+    - The commit that adds this line is the seat's raw's first commit, so `git log --diff-filter=A --` over the
+      raw's path names it. A commit cannot name its own hash; the next RESULTS entry names it in full.
 
 - 2026-12-02 — **The coordinating session's notes on the PI's routing of the seat's answer to the v0.2 referent
   check's notes and its read of G-POOL (s) (PI date 2026-12-02; "Route as given"): the seat's raw, committed here
@@ -17923,6 +18147,29 @@ applied to CLAUDE.md.
       - Its §5 lists six disclosures for Appendix D, flagged, not applied. The routing's item 15 carries its item 4
         (the sham's menu-position habit across the three units) as "an Appendix-D disclosure, no rule change".
       - Its §6 records the seat's own departures, offered as inert in its routing block (its section C, item 4).
+  - **Dated note (PI date 2026-12-03): the two sibling run raws matched by #154's glob and read for placeholder
+    counts; nothing of either unit shown.** The dpo VERDICTS session's, on the PI's routing of 2026-12-03,
+    section C, item 8 "[note]", with the PI's words "Route as given". It quotes this session's C in full (§6, with
+    §2.3 and §7), the full disclosure of its commands of 2026-11-16 with a marker word in argv; #N is that file's
+    number for a command:
+    [`_dpo-session-C-full-disclosure_code-to-design_note`](results/raw/2026-12-01_dpo-session-C-full-disclosure_code-to-design_note.md),
+    sha256 `8dae7dad417a4e79cd59f0f4a0738a26b74c6b51b7c70dce1788bbafb573e3fb`. The seat classes it in §3 of
+    [`_s-block-v4-and-ganl-prebuild-answers-and-dpo-C-classing_design-to-code_answers`](results/raw/2026-12-03_s-block-v4-and-ganl-prebuild-answers-and-dpo-C-classing_design-to-code_answers.md),
+    sha256 `55121d8ef518daff19b0f560ede5f7db3f2a4d89cc2ff3b9b0cba835fccbd180`. Each raw is committed by path on
+    the routing's item 10; `git log --diff-filter=A -- <its path>` names its commit.
+    - **What was matched** (C §6): "#154's glob matched two sibling VERDICTS run raws, which were then in the
+      working tree, untracked: the instruct unit's (committed later in `9662468`) and the sft unit's (in
+      `8a7cdf8`). `grep -o -h` read them for root placeholders." The glob (C §2.3): "grep -o over
+      `results/raw/2026-11-1[456]_*.txt` and `…*.md`". The limit (C §7): "#154's matches are taken from #121's
+      listing and the tracked tree. An untracked file of 2026-11-14, or a file placed between #121 and #154, would
+      be missing from them."
+    - **What was shown** (C §6): "Its output was nine counts of placeholder forms, summed over every file it
+      matched." And: "What the command showed was those counts, and nothing of either unit."
+    - **What is inexact** (C §6: "By #154, neither is exact for those two raws."): this entry's sentence under
+      **The siblings** (above), "Code has opened no sibling's VERDICTS output or VERDICTS raw", and line 14 of
+      `679122e`'s commit message, "No sibling unit's VERDICTS output or raw was opened."
+    - **The seat** (§3): "The blind as to the siblings' verdicts stands: no figure, state or pick of either was
+      shown."
 
 - 2026-11-16 — **PROPOSAL-p OLMo-dpo — secondary DVs (p v0.2 §8 step 7, §4.4; m:358; m:312; PIN-13): issuing no
   claim.** Secondaries (a), (b), (d) and (e), computed by the analyzer of record (`scripts/p_analyze.py` over m's
