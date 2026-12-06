@@ -21,6 +21,146 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-05 — **The coordinating session's notes on the PI's routing of the seat's answers to block v3, on commit R
+  and D1, and of its read of PI-1's download (PI date 2026-12-05; "route as given"): the seat's raw and block v3,
+  committed here unchanged by path, with a close line on `10eebba`'s entry; item 11, the push, reads "[yours]".**
+  - **The seat's raw,** re-hashed equal to the routing's head by tool (sha256 in full, 82 lines, 21,147 bytes),
+    untracked and not ignored, with HEAD and origin's main at `10eebba`, and read whole:
+    [`2026-12-05_s-ganl-commit-order-D1-r3-notes-and-pi1-read_design-to-code_answers.md`](results/raw/2026-12-05_s-ganl-commit-order-D1-r3-notes-and-pi1-read_design-to-code_answers.md)
+    (sha256 `1fe05d30…3cc8`), committed here. It brings no new version of PROPOSAL-s.
+  - **The routing,** committed verbatim as
+    [`2026-12-05_s-ganl-commit-order-answers_pi-routing.md`](results/raw/2026-12-05_s-ganl-commit-order-answers_pi-routing.md)
+    (sha256 `6b9098a6…5680`, 32 lines): the PI's message, a plain string with no paste markup, as `jq` extracted it
+    from the record: a block of 20 lines, a blank line, and the slot the seat's block leaves as "PI: ___", filled as
+    "PI: route as given". The block follows the seat's raw §8 routing block, with these differences, all of form:
+    - the head runs to three lines where the block's is one: it reads "untracked by the seat, sha256 verified on the
+      laptop", puts the path on a line of its own with the file's sha256 in full, its lines and bytes, and gives "No
+      new version of PROPOSAL-s." its own line, where the block's head leaves the sha256 and bytes to the paste block;
+    - its references read "raw §1 item 1", "raw §1 item 2", "raw §2", "raw §3" and "raw §4" in items 1–5, and
+      "raw §7" and "raw §7's" in item 9, where the block's read "§1 item 1", "§1 item 2", "§2", "§3", "§4",
+      "§7" and "§7's"; item 10 reads "the raw" for "this raw", twice;
+    - the section heads are plain where the block's are bold, and the block's code marks are dropped;
+    - **each bracket's word is the seat's: items 1–5's brackets differ only by the references' "raw", and item 11
+      reads "[yours]" in both.** The PI's message is the record.
+  - **The relay, verbatim:** to n-build, the message whole, between two lines of dashes, in a message of 44 lines that
+    adds the coordinating session's checks and a reading of each item. The part between the dashes is equal by `cmp`
+    to the record, and the sent text, extracted by `jq`, is equal by `cmp` to its file. No relay went to the dpo
+    VERDICTS session or the other sessions: section C's head names the coordinating session alone, and item 9's
+    classing of the dpo session's three reads asks nothing of it.
+  - **Items 1–8 go to n-build:** Q-R (a): commit R, the package's changed files with their entry and window raws,
+    directly before commit A; A the analyzer's alone; then the canonical run and B [rule as raw §1 item 1]. Q-5a (a):
+    then 5a in its own window, its commit carrying `data/s/ids/`, the admit lines, the render's raw, PI-1's download
+    raw and the entry; LOCK-s v0.1 after 5a [rule as raw §1 item 2]. D1 (a): the code's scope stands, and LOCK-s v0.1
+    writes it [rule as raw §2]. r3's notes: N2 (b), complete, with `invocations.jsonl` and the reader's re-run law
+    both ways; N4 (a); N5, a CAP final under its lock, `--resume` on a CAP report refused; N6 (b), clause (iv)
+    wherever the interval is against the mean's sign; N7 (b), the input pair's case restored [rule as raw §3]. kit7's
+    and b3's readings accepted, with four amendments: `fidelity_rule.tile_unit`, the schema names `s-read-v2` and
+    `s-report-v2`, N2's file and law, and N5's refusal [accept; amend as raw §4]. m74's withdrawal and window 3's
+    figures accepted, recounted at R's and A's entries [accept]. kit8 and b4 through a model-free window, each with
+    its self-test or battery and its mutation pass, the null mutant first, before R [go]. PI-1: PASS on the seat's
+    read; its raw, placed, goes in with 5a's commit [accept].
+  - **Block v3, committed here by path (item 10),** re-hashed equal in full at the gate, untracked and not ignored
+    until then, and unchanged since placed: n-build's block of 2026-12-04,
+    [`2026-12-04_s-ganl_code-to-design_commit-R-and-D1.md`](results/raw/2026-12-04_s-ganl_code-to-design_commit-R-and-D1.md)
+    (`2da1fcdd…32f0`, 388 lines, 29,460 bytes), placed by n-build on the PI's "Place both" (PI date 2026-12-05), by
+    `cp -n` and `cmp`, from its scratch copy at the same sha256. PI-1's download raw, placed with it as
+    `results/raw/2026-12-04_s-pi1-download_out.txt` (`cbb558fe…b474`, 196 lines, 9,804 bytes), stays untracked: it
+    goes in with 5a's commit (items 2 and 8).
+  - **The PI's words since `10eebba`,** each extracted by `jq` from the coordinating session's transcript, the first
+    three each the answer to a question the coordinating session put:
+    - **On commit R: "Seat decides (c)"** (PI date 2026-12-04), the button on the question of 2026-12-03 whether the
+      runner changes go in (a) a commit R before commit A, (b) commit A, or (c) the seat's next sitting with D1, the
+      commits waiting. Under (c), n-build drafted block v3 for the seat, with Q-R, Q-5a and D1, r3's notes N2 and
+      N4–N7, its readings in kit7 and b3, window 3 and m74's withdrawal, and its departures; it wrote v1, v2 and v3,
+      each checked by the coordinating session's tool before the next.
+    - **On PI-1: "(ii) n-build downloads"** (PI date 2026-12-04), choosing (ii), the download at the checkpoint's
+      pinned revision, the seat's view, over (i) a copy from the pod and (iii) another session's copies. The
+      coordinating session checked n-build's window request by tool before the grant (n's ids manifest at its blob,
+      the pinned revision at its records, the script's writes in its own scratch); the check also printed the script's
+      external commands, `git` six times among them, and asserted nothing about them: that `curl` is the script's only
+      network tool rests on the coordinating session's reading of those `git` calls as local, a version print and
+      reads of the repository. The window ran its four steps, each its own call, each PASS; the coordinating session's
+      close check passed: each config at n's manifest's sha256 and size, fetched at the pinned revision, `dl/` and
+      `out/` holding only the files n-build's report names; n-build reported nothing used. The seat reads the raw PASS
+      (item 8).
+    - **On placement: "Place both"** (PI date 2026-12-05), the button on the question whether n-build places block v3
+      and the download raw under `results/raw/` for the seat. n-build placed both; the coordinating session's verify
+      passed: each file at its sha256, lines and bytes, equal by `cmp` to its source and untracked; 36 untracked, no
+      tracked change, nothing staged.
+    - **A repeat:** later on 2026-12-05 the PI pasted the routing of 2026-12-03 again, with "Route as given". By `jq`
+      and `diff`, its head and items 1–10 are byte-identical to the record committed at `10eebba`, and its item 11
+      reads "[yours]", the seat's word, where the record reads "[push]". All of it had been done at `10eebba` and push
+      #38 but item 6, PI-1, which the PI answered on 2026-12-04, and item 10's close line by n-build on the pre-build,
+      which goes in with commit A; the coordinating session acted on none of it and told the PI so.
+  - **Window 3 of G-ANL-s (kit7, the s package's changes, and kit3, the analyzer's restatement), on `10eebba`,**
+    granted by the coordinating session on 2026-12-03 after its checks by tool, run and closed the same day, its close
+    check PASS. The seat recounts its figures from the window raws at R's and A's entries (item 6).
+  - **The commit this entry names in full:** `10eebba6661b7960f191fb1fe29fbefe2d4dcebb`, the coordinating session's
+    notes on the PI's routing of the seat's answers to block v4 and the G-ANL-s pre-build, and of its classing of the
+    dpo VERDICTS session's C, on `aabcb47`; its verify, its screen and push #38 are in the close line on its entry.
+    `10eebba`'s entry named `aabcb47` in full; this entry names `10eebba`.
+  - **Item 11, the push:** "[yours]", the PI's own word. The coordinating session asks the PI after this commit's
+    verify and the screen; the commit does not go to origin's main without that word.
+  - **The coordinating session's own departures, declared for the seat to class** (those it knows of; not a sweep,
+    which stays held, below):
+    - **The PI-1 grant:** n-build's window request declared, among its reads before the request, two `cd`s through a
+      glob over the checkpoint family's data folder in its own shell, with `ls -la` there. The grant did not flag the
+      long listing, a form outside raw (G) §1 item 2 (listings name-only everywhere). The coordinating session's own
+      check found no `ckpt` or `reports` folder directly inside that folder, by a names-only `find` over `data/`
+      (`-mindepth 2 -maxdepth 2 \( -name ckpt -o -name reports \) -prune -print`), a form other than item 1's literal
+      `\( -path … \) -prune -o … -print`, declared as such.
+    - **Item 3's exclusion bracketed:** the coordinating session wrote the Q-F3 folder's exclusion in item 3's
+      pathspec with a bracket in the folder's name, where raw (J) has pathspecs plain, never bracketed. Its tool
+      inputs hold that form from raw (J)'s arrival in its transcript to 2026-12-04: in Bash calls, in the scripts it
+      wrote, and in its subagents' briefs and one prompt, so that the checkers' git commands may carry it too. Among
+      them, by the values-check: on 2026-12-03, the gate, stage, verify, pre-push and prep scripts of `10eebba`'s
+      commit, two Bash calls of that work and its values-check brief, and window 3's pre-grant, step and close scripts
+      and two Bash calls; earlier, `aabcb47`'s commit kit, its placement and stats calls, and the checks of windows 1
+      and 2, declared in neither `10eebba`'s nor `aabcb47`'s entry (its observation 1); and on 2026-12-04, its `git
+      grep -c` for PI-1 (file names with counts), its admit-lines `git grep -l` (file names) and the scoped `git
+      status` of its PI-1 close check (counts only), three calls where its message to the PI that day said "Twice
+      today" (its observation 3). By the coordinating session's own search of its scratch, also the kit of `02a9c16`'s
+      commit, its verify of `f4cb744` and its checks of the order note. It has written the form plain since it saw the
+      slip on 2026-12-04. The count is the held sweep's.
+    - **Long listings in scratch:** `ls -la` of its own scratch, printing sizes and dates, from raw (G)'s arrival in
+      its transcript to 2026-12-04: its screen folders of `e9ca222` and `d561d42`, its tools folder and a pre-push
+      script of its own (records UTC-dated 2026-12-01 and 2026-12-02), its folder of 2026-12-02 (the values-check's
+      observation 2), and window 3's folders and folders of 2026-12-04; and of n-build's scratch, `pi1chk/` cut to
+      sizes and `kit7/` cut to modes and sizes. Each is a form outside raw (G) §1 item 2. It has listed names only
+      since 2026-12-05. The count is the held sweep's.
+    - **A correction:** its note to n-build and its message to the PI on n-build's sweep report, both of 2026-12-05,
+      called n-build's `git show --stat` on named commits a slip in the listing form. The seat's raw at `10eebba` (its
+      line 63) admits that form as used, so those rows are the seat's to class, not the coordinating session's to
+      call.
+  - **The dpo VERDICTS session's two prints,** declared in its message after push #38, for the seat to class beside
+    the coordinating session's print that item 9 classes inert: line 14 of `679122e`'s commit message shown whole once
+    in tool output, and its Read of the C raw's lines 283–338, which displayed line 321. Each names the campaign's
+    data folder plainly; neither was in any argv. Its check script also wrote that commit message whole to one scratch
+    file, three runs, printing nothing from it. `10eebba`'s entry gave the three reads the session first reported,
+    which item 9 classes inert; these are added here.
+  - **n-build's own departures since 2026-12-01** (its stat departure, its sweep and its blind check) go in its
+    G-ANL-s entries with the rest it owes there, not here.
+  - **Held again for a later notes entry,** the four items `10eebba`'s entry held: the coordinating session's part
+    since `b2052cd`'s sweep, every sitting's commands since included, which counts the forms above; the wording of its
+    relays at `705fa7f`; the paraphrase of raw (J) §1 item 1 in `e9ca222`'s relays; and the search for the notes
+    folder that `e9ca222`'s values-check noted (its second pass, observation 1).
+  - **Values-check:** one blind pass by a subagent, read-only, with no interpreter but `shasum` and `jq`, over the
+    entry's draft, the close line on `10eebba`'s entry, the routing raw, the message's draft and their placement in a
+    draft of RESULTS.md: 55 items (45 CONFIRMED, 9 IMPRECISE, 0 FAIL, 1 NOT CHECKABLE) and 8 observations. The nine
+    IMPRECISE items are applied in the checker's words: 11, section C's head; 15, the PI's words, the first three each
+    an answer; 17, block v3's Q-5a; 20, PI-1's close check; 24, the repeat's two exceptions; 25, window 3's kits; 29,
+    the bracketed exclusion, widened by observations 1 and 3 and by the coordinating session's own count of its tool
+    inputs and search of its scratch; 31, the long listings, widened by observation 2 and by its own count of its Bash
+    calls; and 32, the messages that called `git show --stat` a slip. Observations 4, 5 and 6 are applied in the
+    coordinating session's words (the basis for `curl` as the script's only network tool; the close line's "The
+    coordinating session's two checks"; N6 in the routing's words); 7 and 8 are noted. The report is committed whole,
+    with every disposition, as
+    [`2026-12-05_s-ganl-commit-order-answers-notes_valuescheck.md`](results/raw/2026-12-05_s-ganl-commit-order-answers-notes_valuescheck.md).
+    The checker's own departures are in its report, for the seat to class.
+  - **Committed by path:** the seat's raw, block v3, the routing raw, the values-check raw, this entry and the close
+    line. The commit-time count of the home-folder prefix over the staged diff is 0. The coordinating session ran
+    nothing on a model. Not pushed at commit: item 11 is the PI's word.
+
 - 2026-12-03 — **The coordinating session's notes on the PI's routing of the seat's answers to block v4 and the
   G-ANL-s pre-build, and of its classing of the dpo VERDICTS session's C (PI date 2026-12-03; "Route as given"): the
   seat's raw and the five blocks placed before it, committed here unchanged by path, with close lines on `f4cb744`'s,
@@ -166,6 +306,25 @@ applied to CLAUDE.md.
     and the three close lines. The commit-time count of the home-folder prefix over the staged diff is 0. The
     coordinating session ran nothing on a model. Not pushed at commit; item 11 sends it after the verify and the
     screen.
+  - **Close (PI date 2026-12-05, the seat's answers to block v3 and its read of PI-1's download, the third sitting of
+    the seat's thread), the coordinating session's, item 10 of section C: this commit's verify and screen, the seat's
+    reading of it, its values-check's departures, and the push.** The seat's raw,
+    [`2026-12-05_s-ganl-commit-order-D1-r3-notes-and-pi1-read_design-to-code_answers.md`](results/raw/2026-12-05_s-ganl-commit-order-D1-r3-notes-and-pi1-read_design-to-code_answers.md)
+    (sha256 `1fe05d30014968d8f2d8ae142126dcf81957630afbdfd165b45b618bfef43cc8`), is committed by path in the commit
+    that adds this line (item 10, "[route]"). A commit cannot name its own hash; the next RESULTS entry names it in
+    full.
+    - **The verify:** GATE PASS before the commit and VERIFY PASS after it: one parent, `aabcb47`; eight files added
+      under `results/raw/` and RESULTS.md modified, each blob equal to its source; the message byte-equal to its file;
+      2,097 lines added, none removed.
+    - **The screen of `aabcb47..10eebba`:** six classes CLEAR, with no match line; gitleaks 0 findings; gl5 exit 0.
+    - **The seat's reading** (its raw's head): the notes at `10eebba` (R:24–169), with HEAD equal to origin's main
+      and nothing unpushed, and the values-check raw's observations and departures.
+    - **Its values-check's departures,** "the `10eebba` checker's": inert, with no strike (item 9; the seat's raw §7,
+      sixth bullet). The coordinating session's print of line 14 of `679122e`'s commit message, which the entry
+      declared: inert (item 9; §7, fourth bullet). The coordinating session's two checks that failed once before
+      passing: observations, not departures (§7, sixth bullet).
+    - **The push:** #38, `aabcb47..10eebba` (`10eebba` alone), on the PI's item 11, "[push]" (PI date 2026-12-03),
+      after the verify, the screen and the pre-push check; origin's main read back equal to `10eebba`.
 
 - 2026-12-02 — **The coordinating session's notes on the PI's routing of the seat's read of the s package — BUILD
   (PI date 2026-12-02; "Route as given"): the seat's raw, committed here unchanged by path, with close lines on
