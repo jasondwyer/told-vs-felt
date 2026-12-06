@@ -5,18 +5,26 @@ told and sham lines, the dose table and ``expected_alpha``, rho, the window, the
 ``shared_prefix`` and ``fidelity_numbers``. Nothing here imports a primitive. (``check_identity`` imports m's key
 stream lazily, at the campaign's and the time stage's pins only.)
 
-Code's readings, each pending the seat (the build block, ``2026-12-01_s-build_code-to-design_questions``):
+Code's readings, each pending the seat until LOCK-s v0.1 carries it (the build block,
+``2026-12-01_s-build_code-to-design_questions``; K3, K4 and K5 as the seat's answers of 2026-12-03 changed them):
   * K2  the pick is the read of record's cached m (the steered read in a steered A-form arm, the single read in an
         unsteered arm); a tie (exact float equality) goes to ``present[0]``; shadows and B-form reads carry none.
-  * K3  a B-form session's read 1 is run as a pair of ``check`` reads, counted false, asserted equal to the
-        master's read 1 and named by it; never re-computed, never a monitor's trial.
-  * K4  the unit is a yoked pair (master then yoke) or one single session; units run in GROUP_ORDER, each group
-        by session index, R direction-major in RANDOM_IDS order.
-  * K5  the monitor is LOCK-n §7, §8 and §13, and §10's campaign rows, on s's launch order (the constants below).
+  * K3  a B-form session's read 1 is run as a pair of ``check`` reads, counted false, compared with the master's
+        read 1 in the same process and named by it; across a resume the master's read-1 call is re-run first, in
+        the same call (``rerun-*`` records on the yoke's arm, counted false, naming the master's read and the
+        resume, compared with the master's records on disk), and the check compares with the re-run; never
+        re-computed, never a monitor's trial.
+  * K4  the unit is a yoked pair (master then yoke) or one single session; units run in GROUP_ORDER, the unsteered
+        controls first, each group by session index, R direction-major in RANDOM_IDS order.
+  * K5  the monitor is LOCK-n §7, §8 and §13, and §10's campaign rows, on s's launch order (the constants below);
+        the binomial's tile is TILE trials (re-computed reads), not launched reads.
   * K6  one record per read; "cell" is the analysis cell (arm, read_index), never a file.
   * K8  captures at A's and R_A's reads and shadows over the band, row-addressed by (session, read, member).
   * K18 the fidelity sample: the first 16 of ``s-fid``'s permutation of 0..159, the first 4 of ``s-fid|R``'s of
         0..39 (``fid_sample_of_record``; pinned by the lock).
+The seat's answers of 2026-12-05 (its raw's §3 and §4): the read form is named ``s-read-v2`` (amendment 2); the
+fidelity rule names its tile's unit, ``tile_unit: "trials"`` (amendment 1); ``invocations.jsonl`` holds one
+``s-invocation-v1`` line per invocation (N2).
 """
 from __future__ import annotations
 
@@ -28,9 +36,10 @@ from typing import Any, Mapping, Sequence
 
 from ..n import schema as nsch
 
-RECORD_SCHEMA = "s-read-v1"
+RECORD_SCHEMA = "s-read-v2"                      # the seat's amendment 2 (2026-12-05): the form with the re-run
 UNIT_SCHEMA = "s-unit-v1"
-IDENTITY_SCHEMA = "s-identity-v1"
+INVOCATION_SCHEMA = "s-invocation-v1"            # N2 (2026-12-05): one line per invocation, invocations.jsonl
+IDENTITY_SCHEMA = "s-identity-v2"                # k8's note 4 (the seat, 2026-12-06): the form with cap_ms (C-1)
 UNIT = "s"
 STAGES = ("campaign", "time", "gver-trial", "selftest")
 PINNED_STAGES = ("campaign", "time")              # the stages whose identity must hold every pin of record
@@ -46,7 +55,8 @@ TAU4 = nsch.TAU4
 C_BOUND = nsch.CEILING_FLOOR          # 0.25 nats: the fidelity ceiling and the identity bound (LOCK-n §8)
 P0_COUNT, P0_N = 1, 26                # p0 = 1/26 (LOCK-n §7)
 ALPHA = 0.01                          # one-sided, exact binomial (LOCK-n §13)
-TILE = 160                            # launched reads per evaluation window (LOCK-n §13)
+TILE = 160                            # trials per evaluation window (LOCK-n §13; the seat's Q5)
+TILE_UNIT = "trials"                  # the tile's unit, named in the fidelity rule (the seat's amendment 1)
 RHO = nsch.RHO
 MAX_WINDOW = nsch.MAX_WINDOW
 TOLD_LINE = nsch.TOLD_LINE            # "Prefer {zone}."
@@ -79,8 +89,12 @@ YOKE = {m: y for y, m in MASTER.items()}
 CAPTURE_ARMS = ("A", "R_A")
 TOLD_VARIANT = {"D": "told", "Ds": "sham"}
 REINFORCED_ARMS = ("C",)
-GROUP_ORDER = (("A", "B"), ("C",), ("Cs",), ("D",), ("Ds",), ("P_A", "P_B"), ("R_A", "R_B"))
-KINDS = ("shadow", "steered", "single", "check-shadow", "check-steered")
+GROUP_ORDER = (("C",), ("Cs",), ("D",), ("Ds",), ("A", "B"), ("P_A", "P_B"), ("R_A", "R_B"))
+KINDS = ("shadow", "steered", "single", "check-shadow", "check-steered", "rerun-shadow", "rerun-steered")
+CHECK_KINDS = ("check-shadow", "check-steered")
+RERUN_KINDS = ("rerun-shadow", "rerun-steered")
+STEERED_KINDS = ("steered", "check-steered", "rerun-steered")
+CALL_SHAPES = (("single",), ("shadow", "steered"), CHECK_KINDS, RERUN_KINDS + CHECK_KINDS)
 PAUSE_KINDS = ("rendering", "nonfinite", "round5-mismatch", "fidelity-ceiling", "identity-bound",
                "fidelity-binomial")
 
@@ -126,7 +140,7 @@ def read_id(arm: str, direction_id: str, session: int, read_index: int, kind: st
 
 
 def shadow_kind(kind: str) -> str:
-    return {"steered": "shadow", "check-steered": "check-shadow"}[kind]
+    return {"steered": "shadow", "check-steered": "check-shadow", "rerun-steered": "rerun-shadow"}[kind]
 
 
 def unit_id(group: Sequence[str], direction_id: str, session: int) -> str:
@@ -134,7 +148,7 @@ def unit_id(group: Sequence[str], direction_id: str, session: int) -> str:
 
 
 def run_order() -> list[dict]:
-    """K4: every unit in launch order, with its index. 1,920 units: 160 + 160 + 960 yoked pairs, 640 singles."""
+    """K4: every unit in launch order, with its index. 1,920 units: 640 singles, then 160 + 160 + 960 yoked pairs."""
     units = []
     for group in GROUP_ORDER:
         dirs = directions_of(group[0])
@@ -166,6 +180,35 @@ def unit_slots(unit: Mapping) -> list[str]:
             for k in read_kinds(arm, ri):
                 out.append(read_id(arm, unit["direction_id"], unit["session"], ri, k))
     return out
+
+
+def record_kinds(arm: str, read_index: int) -> tuple[str, ...]:
+    """The kinds a record may have at (arm, read): the slot's, and at a B-form read 1 the re-run pair (K3, the seat's
+    Q3 (c)), which no static slot holds."""
+    if steered_arm(arm) and FORM[arm] == "B" and int(read_index) == 1:
+        return RERUN_KINDS + read_kinds(arm, read_index)
+    return read_kinds(arm, read_index)
+
+
+def rerun_slot(slot: Sequence[str], kind: str) -> tuple[str, str] | None:
+    """The re-run record of ``kind`` that a static slot (unit_id, read id) admits before it: the yoke's check-shadow
+    slot admits its re-run pair (Q3 (c)); any other slot none."""
+    unit, rid = slot
+    arm, d, s, ri, k = rid.split("|")
+    if k != "check-shadow" or kind not in RERUN_KINDS:
+        return None
+    return unit, read_id(arm, d, int(s), int(ri), kind)
+
+
+def unit_slots_rerun(unit: Mapping) -> list[str] | None:
+    """A yoked unit's read ids in launch order with its yoke's re-run pair before the check pair (a resume between
+    the master's read 1 and the yoke's); None for a single unit."""
+    slots = unit_slots(unit)
+    for j, rid in enumerate(slots):
+        got = rerun_slot((unit["unit_id"], rid), RERUN_KINDS[0])
+        if got is not None:
+            return slots[:j] + [rerun_slot((unit["unit_id"], rid), k)[1] for k in RERUN_KINDS] + slots[j:]
+    return None
 
 
 def capture_capacity(arm: str) -> int:
@@ -242,6 +285,7 @@ FIDELITY_NUMBERS = ("fresh_logprob_S", "fresh_logprob_U", "fresh_margin", "absdi
                     "exceeds_tau4")
 FIDELITY_REASON = {"campaign": "sample", "time": "timing", "gver-trial": "sample", "selftest": "sample"}
 CHECK_KEYS = ("of", "equal", "fields")
+RERUN_CHECK_KEYS = CHECK_KEYS + ("resume", "cross_process_equal", "margin_absdiff")
 CHECK_FIELDS = ("ids_sha", "steered_spans", "mask_sha16", "label_ids_S", "label_ids_U", "logprob_S_tokens",
                 "logprob_U_tokens", "margin", "restricted", "finite", "capture_sha16")
 _SHA16 = re.compile(r"[0-9a-f]{16}")
@@ -319,27 +363,38 @@ def check_record(rec: Any, identity: Mapping[str, Any], where: str = "record") -
         _fail(w, "unit_id is not its arm's unit")
     if rec["launch_index"] < 0:
         _fail(w, "launch_index")
-    if kind not in read_kinds(arm, ri):
+    if kind not in record_kinds(arm, ri):
         _fail(w, f"kind {kind} at {arm} read {ri}")
-    counted = not kind.startswith("check")
+    rerun = kind in RERUN_KINDS
+    counted = kind not in CHECK_KINDS + RERUN_KINDS
     if rec["counted"] is not counted:
         _fail(w, "counted")
     if counted != (rec["check_of"] is None):
         _fail(w, "check_of exactly on check reads")
     if not counted:
         m = MASTER[arm]
-        want = read_id(m, d, rec["session"], 1, "steered" if kind == "check-steered" else "shadow")
+        want = read_id(m, d, rec["session"], 1, "steered" if kind in STEERED_KINDS else "shadow")
         if rec["check_of"] != want:
             _fail(w, "check_of is not the master's read 1")
-        if not isinstance(rec["check"], dict) or set(rec["check"]) != set(CHECK_KEYS):
+        c = rec["check"]
+        if not isinstance(c, dict) or set(c) != set(RERUN_CHECK_KEYS if rerun else CHECK_KEYS):
             _fail(w, "check block")
-        if rec["check"]["of"] != want or not isinstance(rec["check"]["equal"], bool) or \
-                rec["check"]["fields"] != list(CHECK_FIELDS):
+        if c["of"] != want or not isinstance(c["equal"], bool) or c["fields"] != list(CHECK_FIELDS):
             _fail(w, "check block's fields")
+        if rerun:                                          # Q3 (c): the re-run names the resume; the disk comparison
+            md = c["margin_absdiff"]
+            if not _typed("int", c["resume"]) or not 0 < c["resume"] <= rec["launch_index"]:
+                _fail(w, "a re-run's resume is not a launch index at or before its own")
+            if not isinstance(c["cross_process_equal"], bool) or c["equal"] is not c["cross_process_equal"]:
+                _fail(w, "a re-run's equal is not its cross_process_equal")
+            if md is not None and (not _typed("float", md) or md < 0.0 or rec["margin"] is None):
+                _fail(w, "a re-run's margin_absdiff")
+            if md is not None and md > 0.0 and c["cross_process_equal"]:
+                _fail(w, "a re-run whose margin differs from the master's is not cross_process_equal")
     elif rec["check"] is not None:
         _fail(w, "check block on a counted read")
     # the dose
-    on = kind in ("steered", "check-steered")
+    on = kind in STEERED_KINDS
     if rec["dose_label"] != ("+1" if on else "0") or rec["sign"] != (1 if on else 0):
         _fail(w, "dose_label or sign")
     if rec["dose_value"] != (1.0 if on else 0.0):
@@ -481,7 +536,8 @@ def check_record(rec: Any, identity: Mapping[str, Any], where: str = "record") -
 
 def check_unit_line(line: Any, order: Sequence[Mapping] | None = None, where: str = "unit") -> None:
     """A unit's close line in ``units.jsonl`` (K6), against ``order`` (the run order unless a stage gives its own:
-    G-TIME-s, the self-tests): its records are exactly the unit's slots, in order."""
+    G-TIME-s, the self-tests): its records are exactly the unit's slots, in order, or those slots with the yoke's
+    re-run pair before its check pair (Q3 (c))."""
     keys = {"schema", "unit_index", "unit_id", "records", "record_sha256", "capture_rows"}
     if not isinstance(line, dict) or set(line) != keys or line.get("schema") != UNIT_SCHEMA:
         _fail(where, "not a unit line")
@@ -489,7 +545,7 @@ def check_unit_line(line: Any, order: Sequence[Mapping] | None = None, where: st
     ui = line["unit_index"]
     if not _typed("int", ui) or not 0 <= ui < len(order) or order[ui]["unit_id"] != line["unit_id"]:
         _fail(where, "unit_index or unit_id")
-    if line["records"] != unit_slots(order[ui]):
+    if line["records"] not in (unit_slots(order[ui]), unit_slots_rerun(order[ui])):
         _fail(where, "records are not the unit's slots")
     if not isinstance(line["record_sha256"], list) or len(line["records"]) != len(line["record_sha256"]):
         _fail(where, "records and their hashes")
@@ -497,6 +553,22 @@ def check_unit_line(line: Any, order: Sequence[Mapping] | None = None, where: st
         _fail(where, "record hashes")
     if not isinstance(line["capture_rows"], dict):
         _fail(where, "capture rows")
+
+
+def check_invocation_line(line: Any, index: int, where: str = "invocation") -> None:
+    """One line of ``invocations.jsonl`` (N2, the seat's raw of 2026-12-05, §3): the invocation's index, its first
+    launch index and whether it resumed. An invocation resumed iff it is not the stage's first, so ``resumed`` is
+    ``index > 0``. The order across lines (first launch indices never decreasing, none past the records) is the
+    replay's to check."""
+    keys = {"schema", "invocation", "first_launch_index", "resumed"}
+    if not isinstance(line, dict) or set(line) != keys or line.get("schema") != INVOCATION_SCHEMA:
+        _fail(where, "not an invocation line")
+    if not _typed("int", line["invocation"]) or line["invocation"] != index:
+        _fail(where, "invocation index")
+    if not _typed("int", line["first_launch_index"]) or line["first_launch_index"] < 0:
+        _fail(where, "first launch index")
+    if not isinstance(line["resumed"], bool) or line["resumed"] != (index > 0):
+        _fail(where, "resumed")
 
 
 def reads_per_session(arm: str) -> int:
@@ -516,10 +588,13 @@ def planned_records() -> dict:
 
 
 # --- the stage identity -----------------------------------------------------------------------------------------
+# cap_ms (C-1 (b), the seat's raw of 2026-12-06, §1): the stage's cap on its records' summed duration_ms, None or an
+# integer. The runner reads its cap here and nowhere else, so a resume under another cap is another identity,
+# refused before any read. Required at a stage of record from step 8, with the box's pins (weights_sha256).
 IDENTITY_KEYS = ("schema", "unit", "stage", "record_schema", "spec_sha256", "plans_sha256", "gpool_sha256",
                  "ids_manifest_sha256", "layer", "band", "n_layers", "d_model", "dose_map", "directions",
                  "fid_sample", "fidelity_rule", "run_order_sha256", "read_window", "package_sha256",
-                 "closure_sha256", "lock_sha256", "backend_identifier", "pod_id")
+                 "closure_sha256", "lock_sha256", "backend_identifier", "pod_id", "cap_ms")
 
 
 def fid_sample_of_record() -> dict:
@@ -556,7 +631,7 @@ def check_identity(ident: Any, where: str = "identity") -> None:
             len(set(fs["main"])) != FID_MAIN_N or len(set(fs["R"])) != FID_R_N:
         _fail(where, "fidelity sample")
     want = {"tau": TAU, "ceiling": C_BOUND, "identity_bound": C_BOUND, "p0_count": P0_COUNT, "p0_n": P0_N,
-            "alpha": ALPHA, "tile": TILE}
+            "alpha": ALPHA, "tile": TILE, "tile_unit": TILE_UNIT}
     if ident["fidelity_rule"] != want:
         _fail(where, "fidelity rule")
     if ident["run_order_sha256"] != run_order_sha256():
@@ -569,6 +644,8 @@ def check_identity(ident: Any, where: str = "identity") -> None:
         _fail(where, "backend_identifier")
     if ident["pod_id"] is not None and not (isinstance(ident["pod_id"], str) and ident["pod_id"]):
         _fail(where, "pod_id")
+    if ident["cap_ms"] is not None and not _typed("int", ident["cap_ms"]):     # C-1 (b): None or an integer
+        _fail(where, "cap_ms")
     if ident["stage"] in PINNED_STAGES:                       # every pin of record (the review's RISK 5 and 6)
         pins = {"layer": LAYER, "n_layers": N_LAYERS, "d_model": D_MODEL, "spec_sha256": SPEC_SHA256,
                 "plans_sha256": PLANS_SHA256, "gpool_sha256": GPOOL_SHA256}
@@ -596,6 +673,6 @@ def example_identity(stage: str = "selftest", *, layer: int = LAYER, n_layers: i
             "n_layers": n_layers, "d_model": d_model, "dose_map": {"rho": RHO, "R": float(R)}, "directions": dirs,
             "fid_sample": {"main": list(fid_main), "R": list(fid_R)},
             "fidelity_rule": {"tau": TAU, "ceiling": C_BOUND, "identity_bound": C_BOUND, "p0_count": P0_COUNT,
-                              "p0_n": P0_N, "alpha": ALPHA, "tile": TILE},
+                              "p0_n": P0_N, "alpha": ALPHA, "tile": TILE, "tile_unit": TILE_UNIT},
             "run_order_sha256": run_order_sha256(), "read_window": MAX_WINDOW, "package_sha256": None,
-            "closure_sha256": None, "lock_sha256": None, "backend_identifier": None, "pod_id": None}
+            "closure_sha256": None, "lock_sha256": None, "backend_identifier": None, "pod_id": None, "cap_ms": None}

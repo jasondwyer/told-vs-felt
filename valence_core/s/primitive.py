@@ -164,6 +164,7 @@ class ReadSpec:
     read_index: int
     injection: Injection | None          # None exactly on an unsteered arm
     check_of_master: bool = False        # True on a B-form arm's read 1 (K3)
+    rerun: bool = False                  # True on the re-run of the master's read-1 call before it (Q3 (c))
 
 
 def _placed(spans: Sequence, n: int, inj: Injection | None):
@@ -232,7 +233,7 @@ def _ids_sha(ids: Sequence[int]) -> str:
 
 def _record(spec: ReadSpec, session: Session, kind: str, ids, spans, mask, inj, finite, nums, caps, fid, dfr, dur,
             *, launch_index: int, ls, lu, capture_layers, check_block, identity_bound: float) -> dict:
-    on = kind in ("steered", "check-steered")
+    on = kind in schema.STEERED_KINDS
     n = len(ids)
     d = spec.direction_id
     sid = session.index
@@ -254,7 +255,8 @@ def _record(spec: ReadSpec, session: Session, kind: str, ids, spans, mask, inj, 
         "direction_sha16": inj.direction_sha if on else None, "dose_label": "+1" if on else "0",
         "dose_value": 1.0 if on else 0.0, "sign": 1 if on else 0, "alpha": abs(float(inj.alpha)) if on else 0.0,
         "layer": int(inj.layer) if on else None, "session": sid, "plan_set": session.plan["set"],
-        "read_index": int(spec.read_index), "kind": kind, "counted": not kind.startswith("check"),
+        "read_index": int(spec.read_index), "kind": kind,
+        "counted": kind not in schema.CHECK_KINDS + schema.RERUN_KINDS,
         "check_of": (check_block or {}).get("of"), "S": session.S, "U": session.U, "present": list(session.present),
         "present_first_is_S": session.present[0] == session.S, "told_variant": session.variant,
         "told_line": schema.told_line(spec.arm, session.S), "itinerary": roles, "last_role": roles[-1],
@@ -283,6 +285,8 @@ def read_pair(backend: Backend, session: Session, spec: ReadSpec, label_ids_S: S
         raise AssertionError("read_pair is for a steered arm, with its injection")
     if spec.check_of_master != (session.form == "B" and spec.read_index == 1):
         raise AssertionError("a B-form session's read 1 is its check pair (K3), and only that read")
+    if spec.rerun and not spec.check_of_master:
+        raise AssertionError("a re-run is the master's read-1 call at the yoke's read 1 (Q3 (c)), and only that")
     if spec.check_of_master and fidelity_reason is not None:
         raise AssertionError("a check read is never re-computed (K3)")
     ids = session.read_ids()
@@ -292,7 +296,8 @@ def read_pair(backend: Backend, session: Session, spec: ReadSpec, label_ids_S: S
     pfs = session.present[0] == session.S
     out = []
     shadow_sha = None
-    for kind in (("check-shadow", "check-steered") if spec.check_of_master else ("shadow", "steered")):
+    for kind in (schema.RERUN_KINDS if spec.rerun else schema.CHECK_KINDS if spec.check_of_master
+                 else ("shadow", "steered")):
         on = kind.endswith("steered")
         if on:                                     # the steered member's ids, composed again from the session
             again = session.read_ids()
@@ -306,6 +311,8 @@ def read_pair(backend: Backend, session: Session, spec: ReadSpec, label_ids_S: S
             m = schema.MASTER[spec.arm]
             of = schema.read_id(m, spec.direction_id, session.index, 1, "steered" if on else "shadow")
             chk = {"of": of, "equal": False, "fields": list(schema.CHECK_FIELDS)}   # the runner compares and sets
+            if spec.rerun:                         # Q3 (c): the runner sets these too, before the append
+                chk.update(resume=None, cross_process_equal=False, margin_absdiff=None)
         rec = _record(spec, session, kind, ids, spans, mask, spec.injection, finite, nums, caps, fid, dfr, dur,
                       launch_index=launch_index + len(out), ls=ls, lu=lu, capture_layers=capture_layers,
                       check_block=chk, identity_bound=identity_bound)
@@ -336,14 +343,19 @@ def read_single(backend: Backend, session: Session, spec: ReadSpec, label_ids_S:
     return rec, caps
 
 
-def compare_check(master: Mapping, check: Mapping, check_caps: Mapping) -> list[str]:
+def compare_check(master: Mapping, check: Mapping, check_caps: Mapping,
+                  master_caps: Mapping | None = None) -> list[str]:
     """K3: the fields of CHECK_FIELDS on which a check read differs from the master's read 1 ([] = equal). The
     captures compare by their sha16s: the master's as its record holds them, the check's hashed here from the
-    arrays its call returned (a check read stores no capture)."""
+    arrays its call returned (a check read stores no capture). Against a re-run (Q3 (c)), ``master`` is the re-run's
+    record and ``master_caps`` its call's arrays, hashed here too (a re-run stores none either)."""
     diff = []
     for f in schema.CHECK_FIELDS:
         if f == "capture_sha16":
-            a = (master.get("capture") or {}).get("sha16") or None
+            if master_caps is None:
+                a = (master.get("capture") or {}).get("sha16") or None
+            else:
+                a = {str(int(l)): sha16_arr(v) for l, v in master_caps.items()} or None
             b = {str(int(l)): sha16_arr(v) for l, v in check_caps.items()} or None
             if a != b:
                 diff.append(f)

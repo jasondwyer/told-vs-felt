@@ -36,6 +36,7 @@ class CausalDouble:
     n_layers: int = 6
     seed: int = 20261115
     fresh_bias: tuple = ()          # (token id, amount) added to the full path's logits
+    shift: tuple = ()               # (token id, amount) added to every path's logits (another process's numerics)
     nan_at: int | None = None       # a prefill of this many ids returns NaN logits (a non-finite read on purpose)
     calls: list = field(default_factory=list)
 
@@ -64,7 +65,10 @@ class CausalDouble:
         return h
 
     def _logits(self, h: np.ndarray) -> np.ndarray:
-        return (h @ self.E.T).astype(np.float32)
+        lg = (h @ self.E.T).astype(np.float32)
+        if self.shift:
+            lg[int(self.shift[0])] += np.float32(self.shift[1])
+        return lg
 
     def prefill(self, ids, injections, capture_layers):
         from .primitive import Prefill

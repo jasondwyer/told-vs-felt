@@ -21,6 +21,340 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-06 — **s package — the BUILD's changes since `f4cb744` (commit R; PROPOSAL-s v0.2 §3, §8 step 5), on
+  the PI's routings of 2026-12-03, 2026-12-05 and 2026-12-06: kit9's six drafts committed over the BUILD's six, the
+  package moving from `b2443156…86ab` to `ae7b4132…be0a`. Three model-free windows tested the changes from scratch
+  overlays: window 3 (kit7), window 4 (kit8) and kit9's window. Each self-test passed whole (199, 229 and 243
+  checks) and each mutation pass killed every mutant, the null mutant passing first.** Commit A, G-ANL-s's
+  canonical run and commit B follow in the same commit window. Nothing ran on a model, the pod or the volume.
+  - **The commit this entry names in full.** `c06500f7d501a27fd23c3108c837173ccb752501`, the coordinating session's
+    notes on the PI's routing of 2026-12-06 (on `c1617c4`): this commit's parent, on which the commit window was
+    granted.
+  - **The authority,** verbatim from the PI's routing raws, each committed by the coordinating session:
+    - 2026-12-03,
+      [`2026-12-03_s-v4-and-ganl-answers_pi-routing.md`](results/raw/2026-12-03_s-v4-and-ganl-answers_pi-routing.md)
+      (`e76befcb…82e2`, at `10eebba`), section S: item 1, "Q4 the controls first (C, Cs, D, Ds, then (A, B), (P_A,
+      P_B), (R_A, R_B)), the pause scope as K4 — kit6 stands for these but the order, which LOCK-s v0.1 pins"; item
+      2, "(c) the same-process re-run of the master's read-1 call across a resume, written as check records, the
+      disk comparison recorded beside (cross_process_equal; beyond C the ceiling's pause); (d) excluded — (c) a
+      runner change, with a self-test case and a mutant"; item 3, "Q5: tiles of 160 trials (re-computed reads), the
+      tail at COMPLETE or CAP, p0 and alpha as n's — the runner's monitor and the analyzer's restatement, each with
+      a case and a mutant, before G-ANL-s's canonical run".
+    - 2026-12-05,
+      [`2026-12-05_s-ganl-commit-order-answers_pi-routing.md`](results/raw/2026-12-05_s-ganl-commit-order-answers_pi-routing.md)
+      (`6b9098a6…5680`, at `c1617c4`), section S: item 1, "Q-R (a): commit R, the package's changes with their entry
+      and window raws, directly before commit A; A the analyzer's alone; then the canonical run and B"; item 4, "N2
+      (b), complete: invocations.jsonl written at each invocation's start; [...] the runner's side a self-test case
+      and a mutant. [...] N5: a CAP is final under its lock, --resume on a CAP report refused (a self-test case)";
+      item 5, "kit7's and b3's readings accepted as declared, with four amendments: fidelity_rule.tile_unit; the
+      schema names s-read-v2 and s-report-v2; N2's file and law; N5's refusal"; item 7, "kit8 and b4 through a
+      model-free window, each with its self-test or battery and its mutation pass, the null mutant first, before R".
+    - 2026-12-06,
+      [`2026-12-06_s-ganl-C-1-answers_pi-routing.md`](results/raw/2026-12-06_s-ganl-C-1-answers_pi-routing.md)
+      (`45951c14…b9b1`, at `c06500f`), section S: item 1, "C-1 (b) with (c)'s rule: cap_ms in the identity, the
+      runner's cap read there, a resume under another cap refused before any read (a self-test case and a mutant)";
+      item 2, "s-identity-v2 in the same change; an invocation on a COMPLETE report refused as on CAP (a self-test
+      case and a mutant)"; item 6, "kit9 through its own model-free window (the self-test, the hashes, the mutation
+      pass, the null mutant first; b4's battery once over kit9's package); then the commit window — R with kit9's
+      drafts and the windows raw carrying windows 3, 4 and kit9's, A, the canonical run, B — as the coordinating
+      session's message of 2026-12-06 has them".
+    - The coordinating session's close message on kit9's window, of the same day: "R on c06500f, then A, the
+      canonical run and B, one commit window, each commit through its own gate before the next."
+  - **The seat's raws and n-build's blocks this entry names in full,** each committed by path, unchanged, by the
+    coordinating session:
+    - the seat's answers of 2026-12-05,
+      [`2026-12-05_s-ganl-commit-order-D1-r3-notes-and-pi1-read_design-to-code_answers.md`](results/raw/2026-12-05_s-ganl-commit-order-D1-r3-notes-and-pi1-read_design-to-code_answers.md)
+      (sha256 `1fe05d30014968d8f2d8ae142126dcf81957630afbdfd165b45b618bfef43cc8`, 82 lines, 21,147 bytes; at
+      `c1617c4`), which answer block v3,
+      [`2026-12-04_s-ganl_code-to-design_commit-R-and-D1.md`](results/raw/2026-12-04_s-ganl_code-to-design_commit-R-and-D1.md)
+      (sha256 `2da1fcdd282d866869f4bc99845130ccba5650d0ec58763d32c299f6f00232f0`, 388 lines, 29,460 bytes; at
+      `c1617c4`);
+    - the seat's answers of 2026-12-06,
+      [`2026-12-06_s-ganl-C-1-cap-identity-k8-r4-notes-and-window-4_design-to-code_answers.md`](results/raw/2026-12-06_s-ganl-C-1-cap-identity-k8-r4-notes-and-window-4_design-to-code_answers.md)
+      (sha256 `742ec0b5195cd5afaa84b060b1254895d204652cb1f7873240536d0454d2bfd0`, 69 lines, 16,846 bytes; at
+      `c06500f`), which answer the C-1 block,
+      [`2026-12-06_s-ganl_code-to-design_C-1-and-window-4.md`](results/raw/2026-12-06_s-ganl_code-to-design_C-1-and-window-4.md)
+      (sha256 `7789dc8059b5a85d40c18ea4a7be76cab31a0e59335b9ae0eae1d7bdd0af7e16`, 285 lines, 23,205 bytes; at
+      `c06500f`).
+  - **The files.** Six of the package's eleven modules change; the other five and the driver
+    (`scripts/s_sessions.py`) are the BUILD's, unchanged. Against `f4cb744` (+ and − are `diff`'s added and removed
+    lines):
+    - `valence_core/s/primitive.py` `d28f42cd…79bc`, 425 lines (+18 −6);
+    - `valence_core/s/records.py` `bed1b653…bef9`, 420 lines (+116 −17);
+    - `valence_core/s/runner.py` `09f256ea…f6f2`, 576 lines (+128 −50);
+    - `valence_core/s/schema.py` `d03fc54b…938b`, 678 lines (+103 −26);
+    - `valence_core/s/selftest.py` `1cb42cda…4758`, 1,219 lines (+405 −34);
+    - `valence_core/s/testing.py` `319b95ce…8508`, 155 lines (+5 −1).
+
+    The package's sha256, as the hashes step prints it, moves from `f4cb744`'s `b2443156…86ab` (the BUILD's windows
+    raw, `results/raw/2026-12-02_s-build_windows.txt`, lines 2321 and 2329) to
+    `ae7b41325195bc0a66880f90a8634c58ebe161fda6f0faeef6e543edfc91be0a`. The changes came in three kits, each tested
+    whole in its own window before the next was built:
+    - **kit7** (the seat's answers of 2026-12-03, §1 items 3–5). Q3 (c)–(d), the re-run: across a resume, the
+      master's read-1 call is re-run in the resumed process as two records of the kinds `rerun-shadow` and
+      `rerun-steered`, counted false, `check_of` the master's read 1, before the yoke's check pair, in one call and
+      one append of four records; the re-run is compared with the master's records on disk (`cross_process_equal`,
+      the margins' difference); `round5-mismatch` fires on the check pair alone and `fidelity-ceiling` where the
+      margins' difference exceeds C; the report holds `cross_process` beside `checks`, and `per_arm` without the
+      re-runs. Q4, the run order (`GROUP_ORDER`: C, Cs, D, Ds, then (A, B), (P_A, P_B), (R_A, R_B)); its sha256 in
+      the identity moves. Q5, the binomial's tile of 160 trials, closing and evaluated at its 160th trial, the
+      stage's tail evaluated at COMPLETE or CAP where the open tile holds a trial. The self-test: 199 checks (the
+      BUILD's 171).
+    - **kit8** (the seat's answers of 2026-12-05, §3 and §4). N2's runner side: `invocations.jsonl`, one line at
+      each invocation's start, before any read, fsynced (its index, its first launch index and `resumed`), and the
+      report's count of the lines. N5: an invocation on a stage whose report ends in CAP is refused. Amendment 1,
+      `fidelity_rule.tile_unit: "trials"`; amendment 2, the record and report forms `s-read-v2` and `s-report-v2`.
+      The self-test: 229 checks. Against kit7: primitive.py and testing.py unchanged; schema.py +24 −3, runner.py
+      +17 −3, records.py +60 −4, selftest.py +154 −24.
+    - **kit9** (the seat's answers of 2026-12-06, §1 and §2). C-1 (b): `cap_ms` an identity key, None or an
+      integer (`schema.py:597`, `:647–648`); the runner reads its cap from the identity alone (`runner.py:237`), and
+      `StageInputs` has no cap field, so a resume under another cap is refused before any read by the store's
+      identity check. k8's note 4: the identity's form `s-identity-v2` (`schema.py:42`). Note 5: an invocation on a
+      report ending in COMPLETE is refused as on CAP (`FINAL_STATES`, `runner.py:77`; the refusal at `:454–458`,
+      N5's message kept verbatim for CAP). The self-test: 243 checks, kit8's 229 and 14 (the schema's 7; note 5's 2;
+      `capdied`'s 2, a resume with no cap and no report on disk; the `tailcap` case, 3: the seat's two checks and
+      Code's third, reading (5)). Against kit8: primitive.py and testing.py unchanged; schema.py +8 −3, runner.py
+      +17 −10, records.py +1 −1 (its docstring), selftest.py +69 −16.
+  - **Window 3, kit7's steps** (PI date 2026-12-03; granted on `10eebba`): five steps, each its own call, from the
+    overlay `overlay7_1` (the base's `valence_core/`, `data/s/pool/` and `scripts/s_sessions.py` by `git archive`,
+    kit7's six drafts over `valence_core/s/`):
+    - `place 1` and `check 1` ("checked 73 mutants (+ m00); ALL OK"), with no Python;
+    - `selftest 1`: "SELFTEST: ALL PASS (199 of 199)", exit 0, 9 s, stderr empty;
+    - `hashes 1`: the package `04a3919f…5cdc` and its closure of 11 files;
+    - `mutants 1`: "MUTATION PASS: null mutant PASS; 73 KILLED, 0 SURVIVED, 0 ERROR of 73", exit 0, 532 s, stderr
+      empty. Read against the expects (window 3's report): the expect's check fails first in 58 kills, later in 3
+      (m29 third; m46 and r05 second); 9 kills are by a section's crash alone, the seven the request named in
+      advance (m21, r09, r14, r15, r23, r24, r25) and m19 and m30, carried unchanged from the BUILD's kit4, whose
+      record shows the same crash; the other 3 (m09, m18, m39) are read one by one in the report. The request
+      listed m31 among the re-targeted mutants; its file and texts are kit4's and only its expect differs (Code's
+      slip, noted by the coordinating session at the grant and acknowledged in the report).
+    - Steps 6–10, kit3's, are commit A's.
+  - **Window 4, kit8's steps** (PI date 2026-12-06; granted on `c1617c4`): five steps from `overlay8_3`:
+    - `place 3` and `check 3` ("checked 102 mutants (+ m00); ALL OK"), with no Python;
+    - `selftest 3`: "SELFTEST: ALL PASS (229 of 229)", exit 0, 9 s, stderr empty;
+    - `hashes 3`: the package `192fcf33…2cf1` and its closure of 11 files;
+    - `mutants 3`: "MUTATION PASS: null mutant PASS; 102 KILLED, 0 SURVIVED, 0 ERROR of 102", exit 0, 792 s,
+      stderr empty. Read against the expects (window 4's report): 84 by the named check; 6 by an earlier check, in
+      each window 3's first FAIL for the same mutant (m09, m18, m29, m39, m46, r05; r05's re-worded, the resume now
+      after a crash, not a cap); 12 by a section's crash alone, each named in advance by section and message.
+    - Steps 6–10, kit4's, are commit A's.
+  - **Kit9's window** (PI date 2026-12-06; granted on `c1617c4`): six steps, each its own call, from `overlay9_1`
+    (`overlay7_1`'s form, kit9's drafts over `valence_core/s/`) and `overlay9a_1` (the base's `valence_core/` and
+    PROPOSAL-s v0.2 by `git archive`, the same drafts over `valence_core/s/`, and b4 as `scripts/s_analyze.py`):
+    - `place 1` ("PASS: overlay9_1 and overlay9a_1 placed") and `check 1` ("checked 107 mutants (+ m00); ALL OK"),
+      with no Python;
+    - `selftest 1`: "SELFTEST: ALL PASS (243 of 243)", exit 0, 9 s, stderr empty;
+    - `hashes 1`: the package `ae7b4132…be0a`; the closure's 11 files equal window 4's;
+    - `analyze 1`: b4's battery over kit9's package, "175/175 s_analyze battery checks pass", exit 0, 33 s, stderr
+      empty;
+    - `mutants 1`: "MUTATION PASS: null mutant PASS; 107 KILLED, 0 SURVIVED, 0 ERROR of 107", exit 0, 843 s, stderr
+      empty. Read against the expects in window 4's terms (kit9's report): 89 by the named check (kit8's 84 and the
+      five new, c01–c05); 6 by an earlier check, window 4's killer each; 12 by a section's crash named in advance,
+      each equal to window 4's. Of the 102 carried kills, 88 equal window 4's record as printed and 5 once the
+      identity's form name or the kit's folder is normalized; 9 differ, each read against kit9's changes: m27, m32,
+      i13, i28 and i16, whose added FAILs are in the record; m38 and r07, with as many FAILs as in window 4, m38's
+      second with another message and its third another check, r07's third, a crash, with another message; and m13
+      and m31, whose added FAILs lie past the five the pass keeps (argued from the code and the counts, not
+      settled).
+    - The grant, by the coordinating session (the PI's routing of 2026-12-06, item 6), after its values-check and
+      its pre-grant check (PRECHECK PASS), with its answers to Code's three questions ((a) and (c) for this entry):
+      (a) the battery (step 5) before the mutation pass (step 6), where the routing lists the battery last: the
+      coordinating session's procedural choice, so that a battery FAIL ends the window before the long step; (b) no
+      blind review before the grant: the diffs are the ruled changes, read whole by the coordinating session; the
+      self-test, the battery and the mutation pass are the window's test; the seat recounts at R; (c) N1 and N2
+      (below) go to the seat, flagged, not applied. Its correction, the same day, left the answers unchanged: "It
+      ran no interpreter but shasum and jq" reads "it ran no Python and wrote only in my scratch"; mutants.py and
+      check_mutants.sh are kit8's but for the kit's name, mutants.py's docstring date, and check_mutants.sh's work
+      folder (`mchk9`); "your three readings' code" reads "the code your readings (2) and (6) describe".
+    - The window's form (Code's): steps 3 and 5 ran as foreground calls, where the request said background; step 6
+      ran in the background, its end waited on by the app's notice and by a guard loop on its process (`pgrep`, no
+      file) holding the 40-minute stop. The end notice went as granted: "kit9 window ended, exit 0". While step 6
+      ran, Code's turn ended twice and the app relayed each turn's last message to the coordinating session; the
+      first named steps 1–5's results. Neither was a message of Code's, and nothing else went.
+    - Kit9's report's §4, recorded here for the seat (the report whole in the windows raw, lines 3916–3961): the
+      coordinating session checked the report by tool (PASS) and wrote on 2026-12-06 (that message whole in the
+      windows raw, after its close check), "Your section 4 (notes 1-4 and form items 5-9) is yours to record with
+      R's entry, for the seat; I take nothing from it to act on." Its notes: (1) the request's "The 101 others"
+      counts entries, m00 among them; the kills whose entries equal kit8's are 100 (i15's and m38's changed), and
+      all kept their first FAILs (97 as printed; m32, m35 and m39 but the identity's form name), m38 and i15 window
+      4's first FAILs as well; (2) the request named two kills that end in a section's crash after the expected
+      check, m32 and c05; three more do, not named there: i16 (c05's crash, through its reorder), r07 ("its crash
+      is at window 4's call, now with note 5's message") and m31 (argued, not in the record); (3) the pass keeps
+      each kill's first five FAILs, so m13's and m31's readings are argued from the code and the counts; settling
+      them would need the two mutants re-run with the self-test's whole output, a model-free window item not
+      proposed; (4) two of kit9's raws (the battery's INVOCATION line and `runs/summary.json`'s r16 entry) and one
+      work file (not carried here) hold the user's name in a path, once each; the windows raw carries the two raws
+      scrubbed, by window 4's method. Its form items: (5) and (8) as above; (6) the INVOCATION line, which names
+      the venv's path and so guard words, was printed in tool output when its raw was read whole with the Read
+      tool, in no argv (window 4's class); (7) while step 6 ran, in scratch only: a kill-reading script written and
+      syntax-checked (run after the end notice), the notes for this entry written, window 4's kill-reading script
+      located, steps 3–5's raws read; (9) after the end notice: the two reading scripts run read-only (the second
+      corrected once before its output was kept: its "equal once normalized" count had also counted m13 and m31),
+      one long listing of kit9's runs folder, the session's transcript read by `jq`, a names-only listing of the
+      session family's shared notes folder (outside the repository), and the seat's raw of 2026-12-06 read.
+      Nothing was written in the repository, no Python ran outside the steps, and nothing ran on a model, the pod
+      or the volume.
+  - **The reviews** (the review raw):
+    - kit7's, blind, read-only and hand-traced, of the six drafts, the self-test and the mutation list: 0 defects;
+      the null mutant predicted to pass, no survivor predicted. D1 (a binomial fire's scope: the code takes the
+      firing read's unit's arms with the batch's) went to the seat, which ruled the code's scope (2026-12-05, §2);
+      D2, a reading, declared; D3, noted and met in b3; N1, seven kills by a crash, declared in advance; O1 not taken
+      in the runner; O2 pre-existing, restated in the analyzer; O3 applied in a docstring only. The reviewer's
+      report came back as its hand-back message, the app having refused its report file; the raw holds it whole.
+    - k8, blind, of kit8: 0 defects; M-1, r24 killed only by a crash, its expect re-worded to name the crash; 7
+      notes; C-1, the cap not bound across invocations, which went to the seat in the C-1 block and is ruled above.
+    - kit9: no blind review, by the grant's (b); the raw holds the kit8 → kit9 diff whole.
+  - **Code's readings.** kit7's were accepted by the seat with four amendments (2026-12-05, §4), which kit8 built;
+    kit8's (1)–(8) were accepted as declared (2026-12-06, §4). Kit9's seven, declared in its request, each LOCK-s
+    v0.1's to pin, are pending the seat: (1) `cap_ms`'s form is b4's, None or an integer, with no sign or range
+    bound (from step 8 a stage of record's value is the lock's); (2) "read there and nowhere else" is structural:
+    no caller field, and one read, at `runner.py:237`; (3) the identity is written at the stage's first invocation
+    by the store's `ensure()`, before any line or read; (4) no single edit opens `tailcap`'s resume under another
+    cap: the store's two checks and the runner's report check each refuse it; (5) `tailcap`'s third check (under
+    its own cap the ruled tail resumes to CAP, with no read) is Code's addition to the seat's case; (6)
+    `FINAL_STATES` is a named constant, N5's message verbatim, note 5's new; (7) the fixture changes are needed by
+    note 5: each had re-invoked a COMPLETE report.
+  - **For the seat, flagged, not applied** (the grant's (c)):
+    - N1 (pre-existing; every identity key, not the cap alone): the runner and the store each take the identity as an
+      argument, and nothing asserts the two equal. No caller that could pass two exists before step 8. Closing it is
+      one assertion, a case and a mutant; kit9's request offered a kit and window before R, or step 8 with the
+      campaign command, where C-1 (c)'s case goes. R now carries kit9 without it.
+    - N2: b4 does not cross-check a report's `cap.cap_ms` against its identity's (b4 unchanged, as ruled). Under
+      kit9's runner the two are equal by construction. The battery's capped reports hold an integer cap beside an
+      identity whose `cap_ms` is None, so such a check would change the battery too: 5a's or LOCK-s v0.1's.
+  - **Close (PI date 2026-12-05, the seat's answers to block v3 and its read of PI-1's download, the third sitting
+    of the seat's thread), n-build's: Q-R (a), commit R directly before commit A, which this commit is; Q-5a (a),
+    5a after B in its own window; D1 (a), the code's scope; N2 (b), N4 (a), N5, N6 (b) and N7 (b); kit7's and b3's
+    readings accepted with four amendments; m74's withdrawal accepted; window 3's figures as reported; kit8 and b4
+    through a model-free window before R, which window 4 was; PI-1 PASS.** The seat's raw (`1fe05d30…3cc8`, named
+    in full above) was committed by path, unchanged, by the coordinating session at `c1617c4`, with block v3. The
+    PI's routing (PI date 2026-12-05: the PI's own message, ending "PI: route as given") takes, in its section S,
+    item 1 "[rule as raw §1 item 1]", item 2 "[rule as raw §1 item 2]", item 3 "[rule as raw §2]", item 4 "[rule
+    as raw §3]", item 5 "[accept; amend as raw §4]", items 6 and 8 "[accept]" and item 7 "[go]", and in its section
+    C, item 9 "[inert]" and item 10 "[route]", which puts this close line with commit R's entry. Kit8 built item 4's
+    runner side and N5's refusal and item 5's amendments; window 4 ran item 7's kit8 half; window 3's figures,
+    recounted above from the windows raw, are kit7's here and kit3's at commit A. D1 is LOCK-s v0.1's to write; b4's
+    side of items 4–6 is commit A's; item 2's 5a and item 8's PI-1 raw follow this commit window.
+  - **Close (PI date 2026-12-06, the seat's answers to n-build's C-1 block, the fourth sitting of the seat's
+    thread), n-build's: C-1 (b) with (c)'s rule; `s-identity-v2`; a COMPLETE stage refused as a CAP one; r4's
+    note 4, (d) stands; kit8's (1)–(8) and b4's (a)–(g) accepted; window 4 as reported; kit9 through its own
+    window, then this commit window.** The seat's raw (`742ec0b5…bfd0`) and the C-1 block (`7789dc80…7e16`), named
+    in full above, were committed by path, unchanged, by the coordinating session at `c06500f`. The PI's routing
+    (PI date 2026-12-06: the PI's own message, ending "PI: route as given. Push what you hold.") takes, in its
+    section S, item 1 "[rule as raw §1]", item 2 "[rule as raw §2]", item 3 "[rule as raw §3]", items 4 and 5
+    "[accept]" and item 6 "[go]", and in its section C, item 7 "[inert]" and item 8 "[route]", which puts this
+    close line with commit R's entry. Kit9 built items 1 and 2; its window ran item 6's steps; window 4's figures,
+    recounted above from the windows raw, are kit8's here and kit4's at commit A. Item 3 leaves b4 unchanged
+    (commit A). C-1 (c)'s case, the campaign command's cap from the lock, and `cap_ms` required at a stage of
+    record are step 8's; LOCK-s v0.1 writes items 1–3.
+  - **The raws.**
+    - [`2026-12-06_s-r_windows.txt`](results/raw/2026-12-06_s-r_windows.txt) (`596d2e83…11ea`, 8,563 lines): the
+      three kits' files by sha256; window 3's and window 4's requests, grants and reports whole, and window 3's close
+      check; kit9's request, grant, correction, report, close check and the check of its report; each kit's steps as
+      run and as printed, with the end-waits and the app's end notices, by `jq` from this session's transcript (the
+      calls and the messages as sent by the call's id, the messages as received by their timestamps, the end notices
+      by line, each checked for its task's id), and the background tasks' output files; the kits' raw files, scripts
+      and manifests, whole; the three mutation records (`runs/summary.json`) whole; kit9's kill reading.
+    - [`2026-12-06_s-r_review.md`](results/raw/2026-12-06_s-r_review.md) (`27419e59…7a62`, 6,744 lines): kit7's
+      review (its brief, the reviewer's report, the end notice, Code's dispositions, the rulings and diff it read,
+      O3's change); k8 (its brief, hand-back, end notice, report, the author's account and the two diffs it read,
+      Code's dispositions, the change after it and the reviewed bytes by sha256); the kit8 → kit9 diff; the three
+      mutation lists and the sources of two (kit7's and kit8's `src/` files; kit9's, a script, is in the windows
+      raw's §5).
+    - [`2026-12-06_s-r_valuescheck.md`](results/raw/2026-12-06_s-r_valuescheck.md) (`48a07b7e…dc89`, 693
+      lines): the two blind values-checks of this entry and its raws, the second of the changes after the first,
+      each report whole, with Code's dispositions.
+    - Each raw was assembled in Code's scratch with no Python. Each masks the repository's root, Code's scratch, the
+      session's temporary folder, the home folder, and the calls', sessions' and (in the windows raw) tasks' or (in
+      the review raw) subagents' ids. The windows raw also masks the venv's folder (in the battery's INVOCATION
+      line), the user's name and the time of day in its long listing, and the coordinating session's title and a
+      message's id in one printed tool result; the review raw drops the file times from the diffs' header lines.
+      Messages as received (the windows raw) and hand-backs and end notices (the review raw) are shown without
+      their two wrapper or tag lines, and a file lacking a final newline is closed with one; nothing else in a
+      copied file changes. Shortened forms of Code's scratch root, as requests, briefs and reports wrote them, are
+      left as written (the windows raw's lines 1041, 2288 and 3707; the review raw's lines 38–57, kit7's brief, and
+      108, its reviewer's report); no raw holds a full local path. The windows raw's hashes steps name the
+      repository's adapter file whose name holds a guard word (5 lines), and kit7's brief in the review raw lists
+      the five guard words (1 line), as the BUILD's raws do.
+  - **The values-checks** (blind, read-only): two subagents. R1, on this entry and its two raws as frozen in
+    Code's scratch with the seven tools that build, fill and check them (10 files): 61 items (41 CONFIRMED, 10
+    IMPRECISE, 3 FAIL, 7 NOT CHECKABLE) and 15 observations. The three FAILs, applied: the coordinating session's
+    title and a message's id stood unmasked in one printed tool result of the windows raw (both masked now, its
+    head saying so); `overlay7_1`'s contents were given as another overlay's (corrected, and Code found and
+    corrected the same slip in kit9's window); the outputs that printed the transcript's own path were seven, not
+    two. The ten IMPRECISE items applied, six as proposed, item 61 with its form given to all three routing lines,
+    item 31 in other words, item 11's labels shortened to fit and item 45's sentence re-cast to the masks each
+    raw's head lists; the NOT CHECKABLE items rest on this commit window, not yet made (17, 42, 59), on files
+    outside the check's sources (8, 40), on turns before the stretch it read (37), or on an absence (41).
+    Observations 1–4 and 6–14 applied (11 as the last departure below), 5 and 15 no change. R1's own departures:
+    one transcript lookup passed the tool's 120-second limit, was stopped by `TaskStop` and redone in one pass; one
+    command was refused by the app's safety check, nothing in it run; 39 transcript record heads printed to 200
+    characters; three extracts of whole transcript lines parsed as JSON, printing counts only. After R1, Code
+    recorded kit9's report's §4 for the seat (the kit9 window's last sub-bullet), re-worded the departures' head,
+    the windows raw's "Not shown" note and both raws' wrapper notes, put two of the review raw's labels on one line
+    each, and, on commit A's values-check E1's observation 4, gave the raws' bullet its sentence on the shortened
+    forms left as written. R2, on every change since R1's freeze (20 files): 55 items (40 CONFIRMED, 13 IMPRECISE,
+    1 FAIL, 1 NOT CHECKABLE) and 7 observations. Its FAIL, applied: the record of kit9's report's §4, made after
+    R1, stood in no disposition, so that a reader would take it for checked by R1; R1's dispositions and this
+    bullet now name it among Code's own changes after R1. The thirteen IMPRECISE items applied, nine as proposed,
+    item 51 with "After R1", and items 18, 40 and 44 in other words, for two checks; the NOT CHECKABLE item, a
+    claim about Code's process, no change. Observations 1–4, 6 and 7 applied (6: the windows raw now carries the
+    coordinating session's message on its check of kit9's report), 5 no change. R2's own departures: one `git
+    rev-parse --short HEAD`, not among the forms of the list of record's item 1; one `cmp` of the live
+    `cw/wrap118.awk` against its frozen copy, outside its sources; one recursive `grep` over the flat message
+    folder in scratch, without the prune. After R2, Code rebuilt the windows raw (its head's lines and the labels
+    re-worded in place, and that message added after the close check); no blind check has read the changes after
+    R2. The reports and Code's dispositions are whole in the values-check raw.
+  - **Departures, for the seat** (Code's, from kit9's report to this entry's draft as its first values-check read
+    it, those Code knows of, with that check's additions; it read the stretch's Bash calls and their outputs, and
+    no second blind check has read them, so this list claims no completeness; the earlier ones are in kit9's
+    report, the C-1 block's §6 and commit A's entry, and the later ones go in commit B's entry):
+    - This session's transcript read by `jq`, `sed -n` and `grep -n`, its lines counted by `wc -l` (the window
+      calls, the end notices, the messages, the review briefs and hand-backs, and, for this list and commit A's,
+      Code's own commands since kit9's report, their results and the coordinating session's messages of
+      2026-12-05), with commands, timestamps holding clock times and sizes in tool output; one output printed 40
+      record heads, cut at 160 characters, holding this session's id 17 times; seven outputs printed the
+      transcript's own path, the home folder unmasked (five in the commands they listed, one in a script's text,
+      one in a brief's text). The extracts are kept in Code's scratch: three hold transcript lines whole (29, 484
+      and 39), and one the 289 commands.
+    - The long-listing class: `ls -l` and `ls -la` of the transcript (its size cut by `awk`), of two scratch folders
+      (the owner column printed), of the session's tasks folder (filtered by `awk` to size and name), and, in five
+      more calls, of eleven scratch folders filtered by `awk`: to size and name (three calls), to size, date and
+      name (one), and to date, time of day and name (one).
+    - A `cd` into the memory folder in a Bash call, with `wc` and `grep` over one named memory file, where that
+      folder is read with the Read tool.
+    - `git show --name-status` of six named commits (`c06500f`, `c1617c4`, `10eebba`, `b6ea27f`, `1641948`,
+      `f4cb744`); none touches a ckpt or reports path.
+    - A zsh slip: an unquoted list made nine empty files with spaces in their names in Code's scratch; one `rm --`
+      over a glob matching the nine removed them, the folder listed before and after (the nine names, then the one
+      other file).
+    - Four removals by a variable path in Code's scratch, where the practice is to overwrite in place; each ran.
+      Three are `rm -f`: a raw's earlier build before its rebuild, a temporary file, and a wrap test's output. One is
+      `rm -rf` of a scratch script's own work folder (`tmp/`), which that script ran once before the line became
+      `mkdir -p`. One more call, a `grep` whose pattern held the word `rm`, was refused by the app's safety check;
+      nothing in it ran.
+    - Recursive `grep -rl` searches for files holding a phrase, in two calls. The first call's one search, over
+      Code's build folder (no folder named `ckpt` or `reports` there), printed two names. The second call's two:
+      over the build folder, ten names; over the whole of Code's scratch, unpruned, where test copies hold 277
+      folders so named (pruned `find`s after it printed twelve of their paths, masked, and the counts), stopped by
+      `TaskStop` after 120 seconds, having printed nothing. Raw (G) §1 item 4's form note: prune anyway.
+    - Two prints in tool output of a line that lists the five guard words, in no argv: kit7's brief's constraints
+      line (a `sed` read of the extracted brief), and values-check D's brief, printed whole, whose rule 4 lists them.
+    - `git grep` over committed raws with bracketed patterns, printing counts and lines that name the guard words in
+      words, to set this commit's raw notes against the BUILD's.
+    - Three calls of `git grep` (four searches) over HEAD's RESULTS.md and the whole of `results/raw/`, the 44 raws
+      named for the Q-F3 unit included, where raw (G)'s form note 7(b) has a tree-wide search before a contrast
+      unit's VERDICTS exclude the unit's names or scope to named paths: for the BUILD's package sha256 in full; for
+      the names of this commit window's raws; and for local-path prefixes (counts per file, then fragments with the
+      user's folders filtered out). Each output was cut by `head`; none holds a line naming the unit (bracketed
+      counts, 0). One more call ran `git grep -l` over a glob of raws whose names hold "(G)", which matches no
+      tracked file. For the seat.
+  - **Committed by path:** the six files, the three raws and this entry. The commit-time count of the home-folder
+    prefix over the staged diff is 0. Nothing ran on a model, the pod or the volume.
+  - **Next,** in this commit window: commit A (`scripts/s_analyze.py`, b4), G-ANL-s's canonical run from it, and
+    commit B (the artifact). Then 5a in a window of its own, with the two join-class cases on this commit's
+    `selftest.py`; then LOCK-s v0.1. **Not pushed.**
+
 - 2026-12-06 — **The coordinating session's notes on the PI's routing of the seat's answers to n-build's C-1 block
   (PI date 2026-12-06; "route as given"): the seat's raw and the C-1 block, committed here unchanged by path, with a
   close line on `c1617c4`'s entry; `c1617c4` pushed as #39 on the PI's "Push what you hold"; item 9, the push of this

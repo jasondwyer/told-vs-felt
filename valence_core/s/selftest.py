@@ -78,18 +78,45 @@ def _world(fid_main=(0,) + tuple(range(2, 17)), R=1.0, seg=None, **dbl):
     return plans, seg, dirs, ident, CausalDouble(**dbl)
 
 
-def _campaign(tmp, name, *, units=UNITS, cap=None, rulings=None, backend=None, world=None):
+class _Crash(Exception):
+    """SELFTEST stand-in for the process dying between two calls: raised by the store's append before it writes."""
+
+
+def _campaign(tmp, name, *, units=UNITS, cap=None, rulings=None, backend=None, world=None, crash_after=None):
     from . import runner
     from .records import Store
     plans, seg, dirs, ident, dbl = world or _world()
+    ident = dict(ident, cap_ms=cap)                        # C-1 (b): the cap is the identity's, never a caller's
     out: list = []
     store = Store(Path(tmp) / name, ident, units)
+    if crash_after is not None:                            # the invocation dies after ``crash_after`` appends
+        real_append, made = store.append, itertools.count()
+
+        def append(pairs, first_launch_index):
+            if next(made) >= crash_after:
+                raise _Crash(f"a crash after {crash_after} appends")
+            return real_append(pairs, first_launch_index)
+        store.append = append
     ticks = itertools.count()
     inp = runner.StageInputs(identity=ident, backend=backend or dbl, plans=plans, seg=seg, directions=dirs,
-                             store=store, out=out.append, clock=lambda: next(ticks) * 0.001, cap_ms=cap,
+                             store=store, out=out.append, clock=lambda: next(ticks) * 0.001,
                              rulings=rulings or {}, units=units, report_path=str(Path(tmp) / f"{name}.report.json"))
     rep = runner.Runner(inp).run()
     return rep, store, out, (plans, seg, dirs, ident, dbl)
+
+
+def _crash(tmp, name, k, **kw) -> bool:
+    """An invocation that dies after ``k`` appends (N5: a resume after a CAP is refused, so a resume is made by a
+    crash): True iff it died there."""
+    try:
+        _campaign(tmp, name, crash_after=k, **kw)
+    except _Crash:
+        return True
+    return False
+
+
+def _inv(store) -> list:
+    return [json.loads(b) for b in store.invocations_path.read_bytes().splitlines()]
 
 
 def _standing(rep):
@@ -101,19 +128,41 @@ def _schema_checks(chk) -> None:
     from . import schema
     order = schema.run_order()
     chk("schema: 1,920 units in the run order", len(order) == 1920, str(len(order)))
-    chk("schema: the order opens with (A, B) session 0 and ends with (R_A, R_B) rand_23 session 39",
-        order[0]["unit_id"] == "A+B|valence|0" and order[-1]["unit_id"] == "R_A+R_B|rand_23|39")
+    chk("schema: the order opens with C session 0 and ends with (R_A, R_B) rand_23 session 39 (the seat's Q4)",
+        order[0]["unit_id"] == "C|none|0" and order[-1]["unit_id"] == "R_A+R_B|rand_23|39")
     groups = [u["unit_id"].split("|")[0] for u in order]
     firsts = [g for i, g in enumerate(groups) if i == 0 or groups[i - 1] != g]
-    chk("schema: the groups run in §2.3's order, each once", firsts == ["A+B", "C", "Cs", "D", "Ds", "P_A+P_B",
-                                                                         "R_A+R_B"], str(firsts))
+    chk("schema: the groups run in the seat's order, the unsteered controls first, each once",
+        firsts == ["C", "Cs", "D", "Ds", "A+B", "P_A+P_B", "R_A+R_B"], str(firsts))
     pr = schema.planned_records()
     chk("schema: 51,840 records, 2,560 checks, 49,280 counted, 20,160 capture rows",
         (pr["total"], pr["checks"], pr["counted"], pr["capture_rows"]) == (51840, 2560, 49280, 20160), str(pr))
-    slots = schema.unit_slots(order[0])
-    chk("schema: a pair unit's slots are the master's 18 then the yoke's 18, its read 1 a check pair",
-        len(slots) == 36 and slots[18:20] == ["B|valence|0|1|check-shadow", "B|valence|0|1|check-steered"]
+    slots = schema.unit_slots(order[640])
+    chk("schema: the first pair unit (unit 640) is (A, B) session 0; its slots are the master's 18 then the "
+        "yoke's 18, its read 1 a check pair", order[640]["unit_id"] == "A+B|valence|0" and len(slots) == 36
+        and slots[18:20] == ["B|valence|0|1|check-shadow", "B|valence|0|1|check-steered"]
         and slots[0] == "A|valence|0|1|shadow")
+    rr = ["B|valence|0|1|rerun-shadow", "B|valence|0|1|rerun-steered"]
+    chk("schema: a pair unit admits its yoke's re-run pair right before the check pair, a single unit none; the "
+        "re-run kinds only at a B-form read 1 (Q3 (c))",
+        schema.unit_slots_rerun(order[640]) == slots[:18] + rr + slots[18:]
+        and schema.unit_slots_rerun(order[0]) is None
+        and schema.record_kinds("B", 1) == ("rerun-shadow", "rerun-steered", "check-shadow", "check-steered")
+        and schema.record_kinds("B", 2) == ("shadow", "steered")
+        and schema.record_kinds("A", 1) == ("shadow", "steered") and schema.record_kinds("C", 1) == ("single",))
+    u0 = {"schema": schema.UNIT_SCHEMA, "unit_index": 0, "unit_id": UNITS[0]["unit_id"],
+          "records": schema.unit_slots_rerun(UNITS[0]), "record_sha256": [SHA] * 38, "capture_rows": {}}
+    chk.ok("schema: a close line with the re-run pair before the check pair passes",
+           lambda: schema.check_unit_line(u0, UNITS))
+    s0 = schema.unit_slots(UNITS[0])
+    late = dict(u0, records=s0[:20] + rr + s0[20:])
+    chk.raises("schema: a close line with the re-run pair after the check pair is refused",
+               lambda: schema.check_unit_line(late, UNITS), schema.SchemaError, "unit's slots")
+    one = {"schema": schema.UNIT_SCHEMA, "unit_index": 2, "unit_id": UNITS[2]["unit_id"],
+           "records": ["C|none|0|1|rerun-shadow"] + schema.unit_slots(UNITS[2]), "record_sha256": [SHA] * 10,
+           "capture_rows": {}}
+    chk.raises("schema: a single unit's close line with a re-run is refused",
+               lambda: schema.check_unit_line(one, UNITS), schema.SchemaError, "unit's slots")
     rows = {schema.capture_row(s, r, m) for s in range(160) for r in range(1, 10) for m in ("shadow", "steered")}
     chk("schema: A's capture rows are 0..2,879, each once", rows == set(range(2880)))
     chk("schema: R_A's capacity is 720 a direction", schema.capture_capacity("R_A") == 720)
@@ -129,14 +178,48 @@ def _schema_checks(chk) -> None:
             ("a short fidelity sample", lambda d: d["fid_sample"].__setitem__("main", d["fid_sample"]["main"][1:]),
              "fidelity sample"),
             ("a wrong fidelity rule", lambda d: d["fidelity_rule"].__setitem__("tile", 100), "fidelity rule"),
+            ("a fidelity rule whose tile unit is reads",
+             lambda d: d["fidelity_rule"].__setitem__("tile_unit", "reads"), "fidelity rule"),
+            ("a fidelity rule that names no tile unit", lambda d: d["fidelity_rule"].pop("tile_unit"),
+             "fidelity rule"),
             ("a wrong run order", lambda d: d.__setitem__("run_order_sha256", "0" * 64), "run order"),
             ("a missing direction", lambda d: d["directions"].pop("rand_05"), "directions"),
             ("another record schema", lambda d: d.__setitem__("record_schema", "x"), "record schema"),
-            ("another read window", lambda d: d.__setitem__("read_window", 2048), "read window")):
+            ("another read window", lambda d: d.__setitem__("read_window", 2048), "read window"),
+            ("the old form name s-identity-v1", lambda d: d.__setitem__("schema", "s-identity-v1"),
+             "schema, unit or stage"),
+            ("a float cap_ms", lambda d: d.__setitem__("cap_ms", 40.0), "cap_ms"),
+            ("a boolean cap_ms", lambda d: d.__setitem__("cap_ms", True), "cap_ms"),
+            ("a string cap_ms", lambda d: d.__setitem__("cap_ms", "40"), "cap_ms"),
+            ("no cap_ms", lambda d: d.pop("cap_ms"), "keys")):
         x = copy.deepcopy(ident)
         mut(x)
         chk.raises(f"schema: an identity with {nm} is refused", lambda x=x: schema.check_identity(x),
                    schema.SchemaError, text)
+    chk.ok("schema: an identity whose cap_ms is an integer passes (C-1 (b): None or an integer)",
+           lambda: schema.check_identity(dict(ident, cap_ms=40)))
+    from . import runner
+    chk("schema: the seat's amendments 1 and 2 (2026-12-05) -- the forms are named s-read-v2, s-report-v2 and "
+        "s-invocation-v1, and the fidelity rule's tile unit is trials",
+        (schema.RECORD_SCHEMA, runner.REPORT_SCHEMA, schema.INVOCATION_SCHEMA, schema.TILE_UNIT)
+        == ("s-read-v2", "s-report-v2", "s-invocation-v1", "trials")
+        and ident["record_schema"] == "s-read-v2" and ident["fidelity_rule"]["tile_unit"] == "trials")
+    chk("schema: k8's note 4 (the seat, 2026-12-06) -- the identity's form is named s-identity-v2 and holds cap_ms, "
+        "None in the example", (schema.IDENTITY_SCHEMA, ident["schema"]) == ("s-identity-v2", "s-identity-v2")
+        and "cap_ms" in schema.IDENTITY_KEYS and ident["cap_ms"] is None)
+    good = {"schema": schema.INVOCATION_SCHEMA, "invocation": 1, "first_launch_index": 4, "resumed": True}
+    chk.ok("schema: an invocation line passes (N2)", lambda: schema.check_invocation_line(good, 1))
+    for nm, mut, idx, text in (
+            ("another index", {}, 2, "invocation index"),
+            ("resumed false after the first", {"resumed": False}, 1, "resumed"),
+            ("the first resumed", {"invocation": 0, "resumed": True}, 0, "resumed"),
+            ("a negative first launch index", {"first_launch_index": -1}, 1, "first launch index"),
+            ("a boolean first launch index", {"first_launch_index": True}, 1, "first launch index"),
+            ("an extra key", {"pod": "x"}, 1, "not an invocation line"),
+            ("another schema name", {"schema": "s-invocation-v0"}, 1, "not an invocation line")):
+        x = dict(good, **mut)
+        chk.raises(f"schema: an invocation line with {nm} is refused (N2)",
+                   lambda x=x, idx=idx: schema.check_invocation_line(x, idx), schema.SchemaError, text)
     full = copy.deepcopy(ident)
     full.update(stage="campaign", ids_manifest_sha256=SHA, package_sha256=SHA, closure_sha256=SHA, lock_sha256=SHA,
                 backend_identifier="0123456789abcdef", pod_id="pod", fid_sample=schema.fid_sample_of_record())
@@ -314,6 +397,22 @@ def _primitive_checks(chk, tmp) -> None:
     caps2 = {l: (v + 1.0 if l == 3 else v) for l, v in cpair[1][1].items()}
     chk("primitive: one capture layer changed is exactly a capture difference",
         P.compare_check(st, cpair[1][0], caps2) == ["capture_sha16"])
+    rspec = P.ReadSpec("A+B|valence|0", "B", "valence", 1, inj["valence"], check_of_master=True, rerun=True)
+    rpair = P.read_pair(dbl, b, rspec, ls, lu, ident["band"], fidelity_reason=None, identity_bound=0.25,
+                        launch_index=2)
+    chk("primitive: a re-run pair at B's read 1 is the master's call (Q3 (c)): re-run kinds, counted false, named by "
+        "A's read 1, its check block's keys; equal to A's records; a check pair compared with it hashes both sides' "
+        "captures (equal, and one layer changed exactly a capture difference)",
+        [r["kind"] for r, _ in rpair] == list(schema.RERUN_KINDS) and not any(r["counted"] for r, _ in rpair)
+        and [r["check_of"] for r, _ in rpair] == [sh["read_id"], st["read_id"]]
+        and set(rpair[0][0]["check"]) == set(schema.RERUN_CHECK_KEYS)
+        and P.compare_check(sh, rpair[0][0], rpair[0][1]) == []
+        and P.compare_check(st, rpair[1][0], rpair[1][1]) == []
+        and P.compare_check(rpair[1][0], cpair[1][0], cpair[1][1], master_caps=rpair[1][1]) == []
+        and P.compare_check(rpair[1][0], cpair[1][0], caps2, master_caps=rpair[1][1]) == ["capture_sha16"])
+    chk.raises("primitive: a re-run is only the yoke's read 1", lambda: P.read_pair(
+        dbl, s, P.ReadSpec("A+B|valence|0", "A", "valence", 1, inj["valence"], rerun=True), ls, lu, ident["band"],
+        fidelity_reason=None, identity_bound=0.25, launch_index=0), AssertionError, "re-run")
     chk.raises("primitive: a check pair is never re-computed", lambda: P.read_pair(
         dbl, b, cspec, ls, lu, ident["band"], fidelity_reason="sample", identity_bound=0.25, launch_index=2),
         AssertionError, "never re-computed")
@@ -393,6 +492,35 @@ def _record_mutations(chk) -> None:
     x["identity"] = None
     chk.raises("schema: a re-computed shadow without its identity check is refused",
                lambda: schema.check_record(x, ident), schema.SchemaError, "identity check")
+    b = Session(plans[("main", 0)], "B", seg)                # Q3 (c): a re-run pair at B's read 1
+    b.forced_phase()
+    (rs, _), (rst, _) = P.read_pair(dbl, b, P.ReadSpec("A+B|valence|0", "B", "valence", 1, inj["valence"],
+                                                        check_of_master=True, rerun=True),
+                                     seg.label[b.S], seg.label[b.U], ident["band"], fidelity_reason=None,
+                                     identity_bound=0.25, launch_index=40)
+    for r in (rs, rst):
+        r["check"].update(equal=True, cross_process_equal=True, resume=20, margin_absdiff=0.0)
+    chk.ok("schema: a re-run pair's records pass (Q3 (c))",
+           lambda: [schema.check_record(r, ident) for r in (rs, rst)])
+    rmuts = (("a resume after its own launch index", lambda c: c.__setitem__("resume", 42), "resume"),
+             ("a resume at launch index 0", lambda c: c.__setitem__("resume", 0), "resume"),
+             ("equal unlike cross_process_equal", lambda c: c.__setitem__("equal", False), "cross_process_equal"),
+             ("a negative margin difference", lambda c: c.__setitem__("margin_absdiff", -0.5), "margin_absdiff"),
+             ("a margin difference beside cross_process_equal", lambda c: c.__setitem__("margin_absdiff", 0.5),
+              "not cross_process_equal"),
+             ("no resume", lambda c: c.pop("resume"), "check block"))
+    for nm, mut, text in rmuts:
+        x = copy.deepcopy(rst)
+        mut(x["check"])
+        chk.raises(f"schema: a re-run record with {nm} is refused", lambda x=x: schema.check_record(x, ident),
+                   schema.SchemaError, text)
+    for nm, field, val, text in (("a counted flag", "counted", True, "counted"),
+                                 ("a check_of other than the master's read 1", "check_of", "A|valence|0|2|steered",
+                                  "check_of is not the master's read 1")):
+        x = copy.deepcopy(rst)
+        x[field] = val
+        chk.raises(f"schema: a re-run record with {nm} is refused", lambda x=x: schema.check_record(x, ident),
+                   schema.SchemaError, text)
 
 
 # --- records -----------------------------------------------------------------------------------------------------
@@ -415,12 +543,13 @@ def _records_checks(chk, tmp) -> None:
             (root / name).write_bytes(b)
     # a torn record tail is set aside, never deleted, the file cut back
     p = store.records_path("B", "valence")
-    p.write_bytes(snap[p.name] + b'{"schema":"s-read-v1","read_')
+    p.write_bytes(snap[p.name] + b'{"schema":"s-read-v2","read_')
     chk.raises("records: a torn tail refuses a replay without repair", lambda: store.load(repair=False), RecordStop,
                "torn tail")
     ld2 = store.load()
     ab = p.with_name(p.name + ".abandoned")
-    chk("records: the torn tail is moved aside whole", ab.exists() and ab.read_bytes() == b'{"schema":"s-read-v1","read_'
+    chk("records: the torn tail is moved aside whole",
+        ab.exists() and ab.read_bytes() == b'{"schema":"s-read-v2","read_'
         and p.read_bytes() == snap[p.name] and len(ld2.records) == 72)
     restore()
     # two torn files: a STOP, nothing truncated
@@ -474,6 +603,57 @@ def _records_checks(chk, tmp) -> None:
     chk("records: a torn units line is set aside and its unit reopens", len(ld3.closed_units) == 1
         and (root / "units.jsonl.abandoned").exists())
     restore()
+    # N2: the invocation lines -- a torn line set aside whole; none beside records, a first launch index past the
+    # records or before its predecessor's, or a first invocation not at 0: a STOP
+    ip = store.invocations_path
+    line0 = {"schema": schema.INVOCATION_SCHEMA, "invocation": 0, "first_launch_index": 0, "resumed": False}
+    chk("records: the campaign wrote one invocation line (N2): index 0, first launch index 0, not resumed",
+        ld.invocations == [line0] and snap[ip.name] == line_bytes(line0), json.dumps(ld.invocations))
+    cut = b'{"first_launch_index":72,"invoc'
+    ip.write_bytes(snap[ip.name] + cut)
+    ld4 = store.load()
+    abi = ip.with_name(ip.name + ".abandoned")
+    chk("records: a torn invocation line is set aside whole (N2)", abi.exists() and abi.read_bytes() == cut
+        and ip.read_bytes() == snap[ip.name] and ld4.invocations == [line0]
+        and ld4.set_aside == [("invocations.jsonl", len(cut))], str(ld4.set_aside))
+    restore()
+    p.write_bytes(snap[p.name] + b'{"y')
+    ip.write_bytes(snap[ip.name] + cut)
+    chk.raises("records: a torn invocation line beside a torn records file is a STOP (N2)", lambda: store.load(),
+               RecordStop, "files end torn")
+    restore()
+    ip.write_bytes(b"not json\n" + snap[ip.name])
+    chk.raises("records: an unparsable invocation line before the file's end is a STOP (N2)", lambda: store.load(),
+               RecordStop, "unparsable")
+    restore()
+    for nm, lines, text in (
+            ("none beside the records", [], "no invocation line"),
+            ("a first launch index past the records",
+             [line0, dict(line0, invocation=1, first_launch_index=73, resumed=True)], "past the records"),
+            ("a first launch index before its predecessor's",
+             [line0, dict(line0, invocation=1, first_launch_index=40, resumed=True),
+              dict(line0, invocation=2, first_launch_index=30, resumed=True)], "before its predecessor's"),
+            ("a first invocation that does not begin at 0", [dict(line0, first_launch_index=2)], "not 0")):
+        ip.write_bytes(b"".join(line_bytes(x) for x in lines))
+        chk.raises(f"records: invocation lines with {nm} are a STOP (N2)", lambda: store.load(repair=False),
+                   RecordStop, text)
+        restore()
+    ip.write_bytes(line_bytes(dict(line0, resumed=True)))
+    chk.raises("records: an invocation line not in its form is refused (N2)", lambda: store.load(repair=False),
+               schema.SchemaError, "resumed")
+    chk.raises("records: an invocation begun after a line not in its form is refused (N2)",
+               lambda: store.begin_invocation(72), schema.SchemaError, "resumed")
+    restore()
+    ip.write_bytes(snap[ip.name] + cut)
+    chk.raises("records: an invocation begun on a torn invocation line is a STOP (N2)",
+               lambda: store.begin_invocation(72), RecordStop, "ends torn")
+    restore()
+    two = b"".join(line_bytes(x) for x in (line0, dict(line0, invocation=1, first_launch_index=40, resumed=True)))
+    ip.write_bytes(two)
+    chk.raises("records: an invocation whose first launch index is before its predecessor's is a STOP (N2)",
+               lambda: store.begin_invocation(30), RecordStop, "before its predecessor's")
+    chk("records: and no invocation line was written", ip.read_bytes() == two)
+    restore()
     # a tampered capture row is a STOP
     arr = np.load(store.capture_path("A", "valence", 3), mmap_mode="r+")
     arr[0, 0] += 1.0
@@ -509,8 +689,23 @@ def _monitor_checks(chk) -> None:
                 "identity": {"bound": 0.25, "within": within}}
     m = runner.Monitors(tile=4, p0_count=0, p0_n=26)
     got = [m.observe(rec(i, exceed=True))[0] for i in range(4)]
-    chk("monitors: p0 = 0 fires at the tile's last read, then the tile resets",
-        got == [[], [], [], ["fidelity-binomial"]] and m.tile_reads == 0 and m.fires == 1)
+    chk("monitors: p0 = 0 fires at the tile's last trial, then the tile resets",
+        got == [[], [], [], ["fidelity-binomial"]] and m.tile_reads == 0 and m.tile_trials == 0 and m.fires == 1)
+
+    def plain(li):
+        return {"launch_index": li, "arm": "A", "finite": True, "fidelity": None, "identity": None, "check": None}
+    m = runner.Monitors(tile=3, p0_count=0, p0_n=26)
+    seq = [plain(0), rec(1, exceed=True), plain(2), rec(3, exceed=True), plain(4), rec(5, exceed=True)]
+    got = [m.observe(r) for r in seq]
+    chk("monitors: the binomial's tile is trials, not launched reads (Q5): reads with no re-computation leave it "
+        "open; it closes and fires at its third trial only, its batch's first and last launch index its trials'",
+        [r["launch_index"] for r, (k, _b) in zip(seq, got) if k] == [5]
+        and got[-1][1] == {"first_launch_index": 1, "last_launch_index": 5, "k": 3, "n": 3, "arms": ["A"]}
+        and (m.trials, m.evaluations, m.tile_reads, m.tile_trials) == (3, 1, 0, 0), str(got))
+    m = runner.Monitors()
+    rr = [dict(plain(k), arm="B", check={"margin_absdiff": v}) for k, v in enumerate((0.25, 0.25 + 1e-9, None))]
+    chk("monitors: a re-run's margin difference fires the ceiling above C, not at it, and is no trial (Q3 (c))",
+        [m.observe(r)[0] for r in rr] == [[], ["fidelity-ceiling"], []] and m.trials == 0 and m.tile_reads == 3)
     m = runner.Monitors(tile=4)
     got = [m.observe(rec(i, exceed=(i == 0)))[0] for i in range(4)]
     chk("monitors: one exceedance in four at p0 = 1/26 does not fire", got == [[], [], [], []] and m.fires == 0)
@@ -544,6 +739,9 @@ def _runner_checks(chk, tmp) -> None:
     checks = [r for r in ld.records if r["kind"].startswith("check")]
     chk("runner: every B-form read 1 is a check pair equal to its master's", len(checks) == 8
         and all(r["check"]["equal"] for r in checks) and rep["checks"] == {"equal": 8, "unequal": 0})
+    chk("runner: within one invocation no master's read 1 is re-run (Q3 (c))",
+        not any(r["kind"] in schema.RERUN_KINDS for r in ld.records)
+        and rep["cross_process"] == {"equal": 0, "unequal": 0})
     a_picks = [recs[schema.read_id("A", "valence", 0, i, "steered")]["pick"] for i in range(1, 9)]
     b_last = recs[schema.read_id("B", "valence", 0, 9, "steered")]["itinerary"]
     chk("runner: B's zone sequence is A's picks after the forced four", b_last[4:] == a_picks, f"{b_last} {a_picks}")
@@ -555,15 +753,53 @@ def _runner_checks(chk, tmp) -> None:
     margins = {f"{r['margin']}" for r in ld.records if r["margin"] is not None}
     chk("runner: stdout prints no margin and no pick or zone", ok_out and not any(
         m in ln for ln in out for m in margins) and not any("Zone" in ln or " pick" in ln for ln in out))
-    # resume after a cap equals the uninterrupted run, read for read
-    rep2, _, _, _ = _campaign(tmp, "capped", cap=40)
+    # N5: a CAP is final under its lock -- a resume on a report that ends in CAP is refused and writes nothing; the
+    # resume names the stage's own cap, so N5's refusal is the one that refuses it (another cap is another identity)
+    rep2, store2, _, _ = _campaign(tmp, "capped", cap=40)
     chk("runner: a small cap ends the stage CAP", rep2["end_state"] == "CAP" and rep2["cap"]["hit"], rep2["end_state"])
-    rep3, store3, _, _ = _campaign(tmp, "capped")
+    files2 = {p.name: p.read_bytes() for p in store2.root.iterdir()}
+    rp2 = (Path(tmp) / "capped.report.json").read_bytes()
+    chk.raises("runner: a resume on a report that ends in CAP is refused: a CAP is final under its lock (N5)",
+               lambda: _campaign(tmp, "capped", cap=40), RecordStop, "a CAP is final")
+    chk("runner: and the refused invocation wrote nothing -- no invocation line, no record, the report unchanged",
+        {p.name: p.read_bytes() for p in store2.root.iterdir()} == files2 and len(_inv(store2)) == 1
+        and rep2["invocations"] == 1 and (Path(tmp) / "capped.report.json").read_bytes() == rp2)
+    # note 5 (the seat, 2026-12-06): a COMPLETE stage is closed -- an invocation on its report is refused, as on CAP
+    files_f = {p.name: p.read_bytes() for p in store.root.iterdir()}
+    rp_f = (Path(tmp) / "full.report.json").read_bytes()
+    chk.raises("runner: an invocation on a report that ends in COMPLETE is refused: a COMPLETE stage is closed "
+               "(note 5)", lambda: _campaign(tmp, "full"), RecordStop, "a COMPLETE stage is closed")
+    chk("runner: and the refused COMPLETE invocation wrote nothing -- no invocation line, no record, the report "
+        "unchanged",
+        {p.name: p.read_bytes() for p in store.root.iterdir()} == files_f and len(_inv(store)) == 1
+        and (Path(tmp) / "full.report.json").read_bytes() == rp_f)
+    # C-1 (b) (the seat, 2026-12-06): the cap is the stage identity's, so a resume under another cap is refused before
+    # any read on every path -- here the one with no report on disk (the first invocation died after two calls)
+    died_c = _crash(tmp, "capdied", 2, cap=10 ** 6)
+    root_c = Path(tmp) / "capdied"
+    files_c = {p.name: p.read_bytes() for p in root_c.iterdir()}
+    chk.raises("runner: a resume under another cap, with no report on disk, is refused before any read: the cap is "
+               "the identity's (C-1 (b))", lambda: _campaign(tmp, "capdied"), RecordStop, "another identity")
+    chk("runner: and the refused resume with no report on disk wrote nothing -- no invocation line, no record, no "
+        "report",
+        died_c and not (Path(tmp) / "capdied.report.json").exists()
+        and {p.name: p.read_bytes() for p in root_c.iterdir()} == files_c
+        and len(files_c.get("invocations.jsonl", b"").splitlines()) == 1)
+    # a resume after a crash equals the uninterrupted run, read for read
+    chk("runner: an invocation that dies after four calls writes no report", _crash(tmp, "crashed", 4)
+        and not (Path(tmp) / "crashed.report.json").exists())
+    rep3, store3, _, _ = _campaign(tmp, "crashed")
     l3 = store3.load(repair=False)
-    same = [(r["read_id"], r["ids_sha"], r["margin"], r["pick"]) for r in l3.records] == \
+    same = [(r["read_id"], r["ids_sha"], r["margin"], r["pick"]) for r in l3.records
+            if r["kind"] not in schema.RERUN_KINDS] == \
            [(r["read_id"], r["ids_sha"], r["margin"], r["pick"]) for r in ld.records]
-    chk("runner: the resume after the cap completes, every read equal to the uninterrupted run",
-        rep3["end_state"] == "COMPLETE" and same)
+    chk("runner: the resume after a crash completes, every read equal to the uninterrupted run, with one re-run "
+        "pair (the crash fell inside A's session 0, before B's read 1), equal to its master's on disk",
+        rep3["end_state"] == "COMPLETE" and same
+        and [r["read_id"] for r in l3.records if r["kind"] in schema.RERUN_KINDS]
+        == ["B|valence|0|1|rerun-shadow", "B|valence|0|1|rerun-steered"]
+        and rep3["checks"] == {"equal": 10, "unequal": 0} and rep3["cross_process"] == {"equal": 2, "unequal": 0},
+        json.dumps({k: rep3[k] for k in ("end_state", "records", "checks", "cross_process")}))
     # a resume whose segments compose other ids is a STOP at replay
     w = _world()
     bad_seg = copy.deepcopy(w[1])
@@ -572,12 +808,12 @@ def _runner_checks(chk, tmp) -> None:
     pas[key] = (pas[key][0] + 1,) + tuple(pas[key][1:])
     bad = S.Segments(zone=bad_seg.zone, reinforced=bad_seg.reinforced, choice=bad_seg.choice, label=bad_seg.label,
                      passage=pas, close=bad_seg.close)
-    _campaign(tmp, "reseg", cap=40)
-    chk.raises("runner: a resume whose segments compose other ids is a STOP", lambda: _campaign(
-        tmp, "reseg", world=(w[0], bad, w[2], w[3], w[4])), RecordStop, "rebuilt ids")
-    # a crash inside the last pair's append: the torn pair is set aside and re-run
+    died = _crash(tmp, "reseg", 4)
+    chk.raises("runner: a resume (after a crash) whose segments compose other ids is a STOP", lambda: _campaign(
+        tmp, "reseg", world=(w[0], bad, w[2], w[3], w[4])) if died else None, RecordStop, "rebuilt ids")
+    # a crash inside the last pair's append: the torn pair is set aside and re-run. No report is copied: the dying
+    # invocation writes none, and a COMPLETE report is closed (note 5)
     shutil.copytree(Path(tmp) / "full", Path(tmp) / "torn")
-    shutil.copy(Path(tmp) / "full.report.json", Path(tmp) / "torn.report.json")
     from .records import Store
     st4 = Store(Path(tmp) / "torn", ident, UNITS)
     p = st4.records_path("R_B", "rand_00")
@@ -590,6 +826,111 @@ def _runner_checks(chk, tmp) -> None:
     chk("runner: a torn pair is set aside and re-run; the records equal the uninterrupted run's",
         rep4["end_state"] == "COMPLETE" and [(r["read_id"], r["margin"]) for r in l4.records]
         == [(r["read_id"], r["margin"]) for r in ld.records] and rep4["set_aside"], json.dumps(rep4)[:200])
+    # Q3 (c): a resume between the master's read 1 and the yoke's re-runs the master's read-1 call in the resumed
+    # process, in one call and one append with the yoke's check pair, which compares with the re-run
+    wq = _world()
+    died = _crash(tmp, "rerun", 2, units=UNITS[:1], world=wq)
+    rq2, stq, _, _ = _campaign(tmp, "rerun", units=UNITS[:1], world=wq)
+    lq = stq.load(repair=False)
+    by = {r["read_id"]: r for r in lq.records}
+    rr = [r for r in lq.records if r["kind"] in schema.RERUN_KINDS]
+    cp = [r for r in lq.records if r["kind"] in schema.CHECK_KINDS]
+    a1 = [by["A|valence|0|1|shadow"], by["A|valence|0|1|steered"]]
+    ul = json.loads(stq.units_path.read_bytes().splitlines()[0])
+    chk("runner: a crash inside A's session 0 (after two calls, four records), then a resume: the master's read-1 "
+        "call is re-run before B's check pair (launch indices 18-21), named by A's read 1 and the resume (4), "
+        "equal to A's records on disk (cross_process_equal, margin difference 0.0), the check pair equal to it; "
+        "checks {4, 0}, cross_process {2, 0}, B complete without the re-run, the close line holding it before the "
+        "check pair",
+        died and (rq2["end_state"], rq2["records"]) == ("COMPLETE", 38)
+        and [r["launch_index"] for r in rr + cp] == [18, 19, 20, 21]
+        and [r["check"]["of"] for r in rr] == [r["read_id"] for r in a1]
+        and all(r["check"]["resume"] == 4 and r["check"]["cross_process_equal"] is True and r["check"]["equal"]
+                and r["check"]["margin_absdiff"] == 0.0 for r in rr)
+        and all(r["check"]["equal"] for r in cp) and len({r["ids_sha"] for r in rr + cp + a1}) == 1
+        and rq2["checks"] == {"equal": 4, "unequal": 0} and rq2["cross_process"] == {"equal": 2, "unequal": 0}
+        and rq2["per_arm"]["B"] == {"planned": 18, "obtained": 18, "complete": True}
+        and ul["records"] == schema.unit_slots_rerun(UNITS[0]),
+        json.dumps({k: rq2[k] for k in ("end_state", "records", "checks", "cross_process")}))
+    inv = _inv(stq)
+    chk("runner: N2 -- one invocation line each, before any read: the crashed invocation's (0, first launch index 0, "
+        "not resumed) and the resume's (1, 4, resumed); the report counts two; each re-run's resume is that boundary",
+        died and inv == [{"schema": schema.INVOCATION_SCHEMA, "invocation": 0, "first_launch_index": 0,
+                          "resumed": False},
+                         {"schema": schema.INVOCATION_SCHEMA, "invocation": 1, "first_launch_index": 4,
+                          "resumed": True}]
+        and rq2["invocations"] == 2 and lq.invocations == inv
+        and all(r["check"]["resume"] == inv[1]["first_launch_index"] for r in rr), json.dumps(inv))
+    from .records import Store
+    died0 = _crash(tmp, "early", 0, units=UNITS[:1], world=wq)
+    st0 = Store(Path(tmp) / "early", wq[3], UNITS[:1])
+    chk("runner: an invocation that dies at its first append has written its line and no record (N2: the line comes "
+        "before any read)", died0 and _inv(st0) == inv[:1] and st0.load(repair=False).records == [])
+    fr = Store(Path(tmp) / "slot2", wq[3], UNITS[:1])
+    fr.ensure()
+    chk.raises("records: a re-run pair appended without its check pair is refused", lambda: fr.append(
+        [(rr[0], {}), (rr[1], {})], 18), AssertionError, "one call's records")
+    moved = copy.deepcopy(rr[0])
+    moved["launch_index"], moved["check"]["resume"] = 2, 1
+    chk.raises("records: a re-run record outside the slot its check pair's shadow admits is refused",
+               lambda: fr.append([(moved, {})], 2), AssertionError, "planned slot")
+    chk("records: and nothing was written", not fr.records_path("B", "valence").exists())
+    # a close line holding the unit's static slots while its re-run pair is on disk: check_unit_line admits it, the
+    # hashes of what it lists agree, and the load is a STOP
+    from .records import line_bytes
+    shutil.copytree(Path(tmp) / "rerun", Path(tmp) / "uline")
+    up2 = Path(tmp) / "uline" / "units.jsonl"
+    ul2 = json.loads(up2.read_bytes().splitlines()[0])
+    ul2["records"] = ul2["records"][:18] + ul2["records"][20:]
+    ul2["record_sha256"] = ul2["record_sha256"][:18] + ul2["record_sha256"][20:]
+    up2.write_bytes(line_bytes(ul2))
+    chk.raises("records: a close line that omits its unit's re-run pair on disk is a STOP",
+               lambda: Store(Path(tmp) / "uline", wq[3], UNITS[:1]).load(repair=False), RecordStop,
+               "the unit's records on disk")
+    # the four-record call torn after one, two or three whole lines (and a cut): set aside whole and re-run. No report
+    # is copied: an invocation that dies inside an append writes none, and a COMPLETE report is closed (note 5)
+    torn4 = []
+    for keep in (1, 2, 3):
+        nm = f"torn4_{keep}"
+        shutil.copytree(Path(tmp) / "rerun", Path(tmp) / nm)
+        pb = Path(tmp) / nm / "B__valence.jsonl"
+        lines = pb.read_bytes().splitlines(keepends=True)
+        pb.write_bytes(b"".join(lines[:keep]) + lines[keep][:30])
+        (Path(tmp) / nm / "units.jsonl").write_bytes(b"")
+        rt, stt, _, _ = _campaign(tmp, nm, units=UNITS[:1])
+        lt = stt.load(repair=False)
+        torn4.append(rt["end_state"] == "COMPLETE" and bool(rt["set_aside"]) and [(r["read_id"], r["margin"])
+                                                                                 for r in lt.records]
+                     == [(r["read_id"], r["margin"]) for r in lq.records])
+    chk("runner: a re-run's call torn after 1, 2 or 3 of its four records is set aside whole and re-run; the "
+        "records equal the untorn run's", torn4 == [True, True, True], str(torn4))
+    # the re-run on another process's numerics (a shifted double): a small difference is counted, a large one pauses
+    tok = int(wq[1].label["Zone W6"][1])
+    died_s = _crash(tmp, "shift_s", 2, units=UNITS[:1], world=wq)
+    rs2, sts, _, _ = _campaign(tmp, "shift_s", units=UNITS[:1], world=wq, backend=CausalDouble(shift=(tok, 0.01)))
+    ls2 = sts.load(repair=False)
+    rr2 = [r for r in ls2.records if r["kind"] in schema.RERUN_KINDS]
+    cp2 = [r for r in ls2.records if r["kind"] in schema.CHECK_KINDS]
+    chk("runner: a re-run that differs from the master's records on disk by less than C is counted, not a pause "
+        "(cross_process_equal false, a margin difference within C); the yoke's check, compared with the re-run in "
+        "its own process, is equal",
+        died_s and rs2["end_state"] == "COMPLETE" and rs2["pauses"] == [] and len(rr2) == 2
+        and not any(r["check"]["cross_process_equal"] for r in rr2)
+        and any(r["check"]["margin_absdiff"] > 0.0 for r in rr2)
+        and all(r["check"]["margin_absdiff"] <= schema.C_BOUND for r in rr2) and all(r["check"]["equal"] for r in cp2)
+        and rs2["cross_process"] == {"equal": 0, "unequal": 2} and rs2["checks"] == {"equal": 2, "unequal": 2},
+        json.dumps({k: rs2[k] for k in ("end_state", "checks", "cross_process")}))
+    big = CausalDouble(shift=(tok, 5.0))
+    died_l = _crash(tmp, "shift_l", 2, units=UNITS[:1], world=wq)
+    rl2, _, _, _ = _campaign(tmp, "shift_l", units=UNITS[:1], world=wq, backend=big)
+    chk("runner: a re-run whose margin differs from its master's on disk by more than C pauses as fidelity-ceiling "
+        "at the re-run's launch index", died_l and rl2["end_state"] == "PAUSE"
+        and _standing(rl2) == [("fidelity-ceiling", 18)], json.dumps(rl2["pauses"])[:200])
+    rl3, stl, _, _ = _campaign(tmp, "shift_l", units=UNITS[:1], world=wq, backend=big, rulings={0: SHA})
+    chk("runner: ruled, the resume continues at the yoke's read 2, with no second re-run",
+        rl3["end_state"] == "COMPLETE" and rl3["records"] == 38
+        and sum(r["kind"] in schema.RERUN_KINDS for r in stl.load(repair=False).records) == 2,
+        json.dumps({k: rl3[k] for k in ("end_state", "records")}))
     # a fidelity-ceiling pause; no resume without its ruling; one ruling covers the pair; a bad ruling is refused
     w = _world()
     biased = CausalDouble(fresh_bias=(int(w[1].label["Zone W6"][1]), 5.0))
@@ -600,19 +941,24 @@ def _runner_checks(chk, tmp) -> None:
     rep6, _, _, _ = _campaign(tmp, "pause", world=w)
     chk("runner: a resume without the pause's ruling stays paused, the pause reproduced", rep6["end_state"] == "PAUSE"
         and _standing(rep6) == st5)
+    # a recorded pause the replay does not reproduce is a STOP: a copy of the paused stage, its report's pause moved
+    # (a resume reads a PAUSE report; a COMPLETE one is closed, note 5)
+    shutil.copytree(Path(tmp) / "pause", Path(tmp) / "pause_t")
+    r = json.loads((Path(tmp) / "pause.report.json").read_text())
+    r["pauses"][0]["launch_index"] += 2
+    (Path(tmp) / "pause_t.report.json").write_text(json.dumps(r))
+    chk.raises("runner: a recorded pause the records do not reproduce is a STOP", lambda: _campaign(
+        tmp, "pause_t", world=w, rulings={0: SHA}), RecordStop, "reproduce")
     chk.raises("runner: a ruling that names no pause is refused", lambda: _campaign(tmp, "pause", world=w,
                                                                                    rulings={3: SHA}),
                RecordStop, "name no pause")
-    rep7, _, _, _ = _campaign(tmp, "pause", world=w, rulings={0: SHA})
+    rep7, st7, _, _ = _campaign(tmp, "pause", world=w, rulings={0: SHA})
     chk("runner: one ruling covers the pair's pause; the resume completes", rep7["end_state"] == "COMPLETE"
         and rep7["pauses"][0]["ruling_sha256"] == SHA, json.dumps(rep7)[:200])
-    # a recorded pause the replay does not reproduce is a STOP
-    rp = Path(tmp) / "pause.report.json"
-    r = json.loads(rp.read_text())
-    r["pauses"][0]["launch_index"] += 2
-    rp.write_text(json.dumps(r))
-    chk.raises("runner: a recorded pause the records do not reproduce is a STOP", lambda: _campaign(
-        tmp, "pause", world=w, rulings={0: SHA}), RecordStop, "reproduce")
+    fl = [x["first_launch_index"] for x in _inv(st7)]
+    chk("runner: N2 -- the invocation that only reports a standing pause writes its line, the refused one none: "
+        "three lines, the last two at the paused stage's records; the reports count two, then three",
+        fl == [0, rep5["records"], rep5["records"]] and (rep6["invocations"], rep7["invocations"]) == (2, 3), str(fl))
     # a round5 mismatch pauses
     real = P.compare_check
     P.compare_check = lambda m, c, caps: ["margin"]
@@ -677,15 +1023,40 @@ def _runner_checks(chk, tmp) -> None:
         chk("runner: a tile closing on a pair whose shadow fired keeps its batch and scope",
             pz["kind"] == "fidelity-ceiling" and pz["batch"] is not None and "fidelity-binomial" in pz["also_fired"]
             and pz["scope"] == ["A", "B"], json.dumps(pz)[:200])
+        runner.Monitors = functools.partial(real_mon, tile=34)
+        repq, _, _, _ = _campaign(tmp, "tiles", units=UNITS[:2])
+        bs = repq["binomial_state"]
+        chk("runner: the tile is trials (Q5): at tile 34, (A, B) session 0's 34 re-computed reads close one tile at "
+            "its last; session 1's 36 reads carry none, so the open tile holds no trial and no tail is evaluated",
+            repq["end_state"] == "COMPLETE" and (bs["trials"], bs["evaluations"], bs["fires"], bs["tile_reads"],
+                                                 bs["tile_trials"]) == (34, 1, 0, 36, 0), json.dumps(bs))
         nsch.TAU = 1e-12                                       # every re-computation an exceedance, none above C
         runner.Monitors = functools.partial(real_mon, tile=10 ** 9, p0_count=0)
         small = CausalDouble(fresh_bias=(int(seg.label["Zone W6"][1]), 0.001))
         rept, _, _, _ = _campaign(tmp, "tail", units=UNITS[:1], backend=small)
         chk("runner: the stage's tail is evaluated at COMPLETE", rept["end_state"] == "PAUSE"
             and _standing(rept) == [("fidelity-binomial", 36)] and rept["pauses"][0]["tail"], json.dumps(rept)[:200])
-        repc, _, _, _ = _campaign(tmp, "tailcap", units=UNITS[:1], backend=small, cap=10)
+        repc, stc, _, _ = _campaign(tmp, "tailcap", units=UNITS[:1], backend=small, cap=10)
         chk("runner: the stage's tail is evaluated at CAP too", repc["end_state"] == "PAUSE"
             and _standing(repc)[0][0] == "fidelity-binomial" and repc["cap"]["hit"], json.dumps(repc)[:200])
+        # C-1 (b) (the seat, 2026-12-06): the tail's ruling does not reopen the cap -- under another cap the resume is
+        # refused before any read; under its own, the ruled tail resumes to CAP: no read past the cap, no second test
+        files_t = {p.name: p.read_bytes() for p in stc.root.iterdir()}
+        rp_t = (Path(tmp) / "tailcap.report.json").read_bytes()
+        chk.raises("runner: a resume of tailcap with its ruling under another cap is refused before any read "
+                   "(C-1 (b))",
+                   lambda: _campaign(tmp, "tailcap", units=UNITS[:1], backend=small, cap=10 ** 6, rulings={0: SHA}),
+                   RecordStop, "another identity")
+        chk("runner: and the refused tailcap resume wrote nothing -- no invocation line, no record, the report "
+            "unchanged",
+            {p.name: p.read_bytes() for p in stc.root.iterdir()} == files_t and len(_inv(stc)) == 1
+            and (Path(tmp) / "tailcap.report.json").read_bytes() == rp_t)
+        rept2, _, _, _ = _campaign(tmp, "tailcap", units=UNITS[:1], backend=small, cap=10, rulings={0: SHA})
+        chk("runner: under its own cap, tailcap's ruled tail resumes to CAP: no read past the cap, no second tail "
+            "test (C-1 (b))", rept2["end_state"] == "CAP" and rept2["records"] == repc["records"]
+            and rept2["invocations"] == 2 and rept2["standing"] == []
+            and [(p["kind"], p["ruling_sha256"]) for p in rept2["pauses"]] == [("fidelity-binomial", SHA)],
+            json.dumps(rept2)[:200])
     finally:
         runner.Monitors, nsch.TAU = real_mon, real_tau
 

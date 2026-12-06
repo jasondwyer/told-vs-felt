@@ -3,7 +3,7 @@ the cell ..., the cell's hash list written at the session's close"; the build bl
 
 Under the stage's root (``data/s/ckpt/<stage>/`` for the campaign; never ``data/s/pool/`` or ``data/s/ids/``):
   * ``identity.json``                 the stage identity, written at the stage's first invocation; a resume under
-                                      another identity is refused (no splice across code, backend or pod);
+                                      another identity is refused (no splice across code, backend, pod or cap);
   * ``<arm>__<direction>.jsonl``      one line per read, appended and fsynced; a read pair (shadow and steered)
                                       goes in one append;
   * ``<arm>__<direction>.L<l>.npy``   float32 [capacity, d_model] per capture layer, for the capture arms the
@@ -11,13 +11,20 @@ Under the stage's root (``data/s/ckpt/<stage>/`` for the campaign; never ``data/
                                       renamed into place at the stage's start; rows are addressed by (session, read,
                                       member) and written in place, a pair's two rows in one map per layer;
   * ``units.jsonl``                   one close line per unit: its slots' read ids, their lines' sha256s and the
-                                      capture rows.
+                                      capture rows;
+  * ``invocations.jsonl``             one line per invocation (N2, the seat's raw of 2026-12-05, §3): its index,
+                                      its first launch index and whether it resumed, appended and fsynced before
+                                      its first read (``begin_invocation``).
 
 Every append is O(1) in the records present. ``load`` replays once per invocation (n's replay, the survey's 5.1),
 planning before it repairs: a crash can tear only the last write, so at most one file may end torn -- a cut line,
-or a shadow without its steered partner, which can only be the highest launch index -- and the whole records must
-be the run order's first slots. Only when every check holds is a torn tail moved aside to ``<file>.abandoned``
-(appended, never deleted) and the file cut back; anything else is a STOP with nothing truncated.
+or the whole-line head of one call (a shadow without its steered partner; a re-run pair, alone or with its check
+pair's shadow), which can only hold the highest launch indices -- and the whole records must be the run order's
+first slots, a yoke's re-run pair (the seat's Q3 (c)) admitted only right before its check pair. The invocation
+lines are checked in order: the first begins at launch index 0, their first launch indices never decrease, none
+passes the records on disk, and records on disk need at least one line. Only when every check holds is a torn tail
+moved aside to ``<file>.abandoned`` (appended, never deleted) and the file cut back; anything else is a STOP with
+nothing truncated.
 
 n's row writer (``cells._write_row``) is not used: it creates its file afresh at row 0, which under s's addressing
 would zero the rows a re-run leaves in place.
@@ -72,12 +79,24 @@ def planned_slots(units: Sequence[Mapping] | None = None) -> list[tuple[str, str
     return out
 
 
+def torn_call(kinds: Sequence[str]) -> int:
+    """How many whole records at a file's end are the head of a call a crash cut short: a re-run pair with its check
+    pair's shadow (3), a re-run pair alone (2), or a call's lone first member (1). A re-run pair is never written
+    without its check pair (Q3 (c): one call, one append)."""
+    if list(kinds[-3:]) == list(schema.RERUN_KINDS) + ["check-shadow"]:
+        return 3
+    if list(kinds[-2:]) == list(schema.RERUN_KINDS):
+        return 2
+    return 1 if kinds and kinds[-1] in ("shadow", "check-shadow", "rerun-shadow") else 0
+
+
 @dataclass
 class Loaded:
     records: list = field(default_factory=list)           # every whole record, in launch order
     hashes: dict = field(default_factory=dict)            # read_id -> its line's sha256
     closed_units: list = field(default_factory=list)      # unit ids with a close line, in order
     set_aside: list = field(default_factory=list)         # (file name, bytes moved aside)
+    invocations: list = field(default_factory=list)       # the invocation lines on disk, in order (N2)
 
 
 class Store:
@@ -94,6 +113,7 @@ class Store:
         if [u["unit_index"] for u in self.units] != list(range(len(self.units))):
             raise AssertionError("a stage's units are indexed 0..n-1 in order")
         self.slots = planned_slots(self.units)
+        self.n_rerun = 0             # re-run records before the next launch index (Q3 (c)); ``load`` counts them
         self.capture_files = sorted({(a, u["direction_id"]) for u in self.units for a in u["arms"]
                                      if a in schema.CAPTURE_ARMS})
 
@@ -111,6 +131,10 @@ class Store:
     @property
     def identity_path(self) -> Path:
         return self.root / "identity.json"
+
+    @property
+    def invocations_path(self) -> Path:
+        return self.root / "invocations.jsonl"
 
     # --- the stage's start -----------------------------------------------------------------------------------
     def ensure(self) -> None:
@@ -172,24 +196,33 @@ class Store:
 
     # --- appends ---------------------------------------------------------------------------------------------
     def append(self, pairs: Sequence[tuple[dict, Mapping]], first_launch_index: int) -> list[str]:
-        """One call's records (one read, or one read pair) and their captures: each record checked and asserted in
-        its planned slot, its rows written, then the lines appended to the arm's file in one write and fsynced.
-        Returns the lines' sha256s."""
+        """One call's records (one read, one read pair, or a re-run pair and its check pair) and their captures: each
+        record checked and asserted in its planned slot (a re-run record in the one its check pair's shadow admits),
+        the call's shape asserted, its rows written, then the lines appended to the arm's file in one write and
+        fsynced. Returns the lines' sha256s."""
         if not pairs:
             return []
         files = {(r["arm"], r["direction_id"]) for r, _ in pairs}
         if len(files) != 1:
             raise AssertionError("one append writes one arm's file")
         out, blob = [], b""
+        nr = self.n_rerun
         for j, (rec, _caps) in enumerate(pairs):
             li = first_launch_index + j
             schema.check_record(rec, self.identity)
-            if rec["launch_index"] != li or li >= len(self.slots) or \
-                    (rec["unit_id"], rec["read_id"]) != self.slots[li]:
+            c = li - nr                                        # the static slot this launch index reaches
+            want = None
+            if 0 <= c < len(self.slots):
+                want = schema.rerun_slot(self.slots[c], rec["kind"]) if rec["kind"] in schema.RERUN_KINDS \
+                    else self.slots[c]
+            if rec["launch_index"] != li or (rec["unit_id"], rec["read_id"]) != want:
                 raise AssertionError(f"{rec['read_id']} is not the planned slot at launch index {li}")
+            nr += rec["kind"] in schema.RERUN_KINDS
             b = line_bytes(rec)
             out.append(line_sha256(b))
             blob += b
+        if tuple(r["kind"] for r, _ in pairs) not in schema.CALL_SHAPES:
+            raise AssertionError("not one call's records: a read, a read pair, or a re-run pair and its check pair")
         self._write_rows(pairs)
         arm, d = next(iter(files))
         p = self.records_path(arm, d)
@@ -200,6 +233,7 @@ class Store:
             os.fsync(f.fileno())
         if new:
             m_resume._fsync_dir(self.root)
+        self.n_rerun = nr
         return out
 
     def close_unit(self, unit: Mapping, read_ids: Sequence[str], hashes: Sequence[str],
@@ -214,6 +248,33 @@ class Store:
             os.fsync(f.fileno())
         if new:
             m_resume._fsync_dir(self.root)
+
+    def begin_invocation(self, first_launch_index: int) -> int:
+        """N2 (the seat's raw of 2026-12-05, §3): this invocation's line, appended and fsynced before its first read
+        -- its index, its first launch index and whether it resumed. The lines on disk are the replay's, a torn
+        tail already set aside; a first launch index before its predecessor's is a STOP. Returns the count of lines
+        on disk, this one included (the report's ``invocations``)."""
+        p = self.invocations_path
+        data = p.read_bytes() if p.exists() else b""
+        lines, keep = self._parse(data)
+        if keep < len(data):
+            raise RecordStop("invocations.jsonl ends torn: the replay sets a torn tail aside before an invocation")
+        for i, (prior, _b) in enumerate(lines):
+            schema.check_invocation_line(prior, i)
+        k = len(lines)
+        if lines and lines[-1][0]["first_launch_index"] > first_launch_index:
+            raise RecordStop("an invocation's first launch index before its predecessor's (N2)")
+        line = {"schema": schema.INVOCATION_SCHEMA, "invocation": k, "first_launch_index": int(first_launch_index),
+                "resumed": k > 0}
+        schema.check_invocation_line(line, k)
+        new = not p.exists()
+        with open(p, "ab") as f:
+            f.write(line_bytes(line))
+            f.flush()
+            os.fsync(f.fileno())
+        if new:
+            m_resume._fsync_dir(self.root)
+        return k + 1
 
     # --- replay ----------------------------------------------------------------------------------------------
     @staticmethod
@@ -255,8 +316,8 @@ class Store:
                 if keep < len(data) and data.find(b"\n", keep) >= 0:
                     raise RecordStop(f"{p.name}: an unparsable line before the file's end")
                 aside = []
-                if recs and recs[-1][0].get("kind") in ("shadow", "check-shadow"):
-                    aside.append(recs[-1][0])
+                for _ in range(torn_call([r.get("kind") for r, _b in recs])):
+                    aside.insert(0, recs[-1][0])
                     keep -= len(recs[-1][1])
                     recs.pop()
                 if keep < len(data):
@@ -268,6 +329,12 @@ class Store:
             if units_data.find(b"\n", ukeep) >= 0:
                 raise RecordStop("units.jsonl: an unparsable line before the file's end")
             torn.append((self.units_path, ukeep, []))
+        inv_data = self.invocations_path.read_bytes() if self.invocations_path.exists() else b""
+        ilines, ikeep = self._parse(inv_data)
+        if ikeep < len(inv_data):
+            if inv_data.find(b"\n", ikeep) >= 0:
+                raise RecordStop("invocations.jsonl: an unparsable line before the file's end")
+            torn.append((self.invocations_path, ikeep, []))
         if len(torn) > 1:
             raise RecordStop(f"{len(torn)} files end torn; a crash tears only the last write -- nothing truncated")
         maps: dict = {}
@@ -287,21 +354,52 @@ class Store:
         finally:
             maps.clear()
         allrecs = sorted((r for r, _ in whole), key=lambda r: r["launch_index"])
-        for k, rec in enumerate(allrecs):
-            if rec["launch_index"] != k or k >= len(self.slots) or (rec["unit_id"], rec["read_id"]) != self.slots[k]:
+        nr, k = 0, 0                                           # re-run records so far; the launch index
+        while k < len(allrecs):
+            rec, c = allrecs[k], k - nr                        # c: the static slot this launch index reaches
+            if c >= len(self.slots):
                 raise RecordStop(f"the records on disk are not the run order's first reads (at launch index {k})")
+            if rec["kind"] in schema.RERUN_KINDS:              # a re-run pair, then the check pair its slot holds
+                want = [schema.rerun_slot(self.slots[c], kd) for kd in schema.RERUN_KINDS] + [self.slots[c]]
+                got = [(r["unit_id"], r["read_id"]) for r in allrecs[k:k + 3]]
+                if got != want or [r["launch_index"] for r in allrecs[k:k + 2]] != [k, k + 1]:
+                    raise RecordStop(f"the records on disk are not the run order's first reads (a re-run pair at "
+                                     f"launch index {k} not right before its check pair)")
+                nr, k = nr + 2, k + 2
+                continue
+            if rec["launch_index"] != k or (rec["unit_id"], rec["read_id"]) != self.slots[c]:
+                raise RecordStop(f"the records on disk are not the run order's first reads (at launch index {k})")
+            k += 1
         for _p, _keep, aside in torn:
-            for r in aside:
-                if r.get("launch_index") != len(allrecs):
-                    raise RecordStop("a torn pair that is not the last write -- nothing truncated")
+            for j, r in enumerate(aside):
+                if r.get("launch_index") != len(allrecs) + j:
+                    raise RecordStop("a torn call that is not the last write -- nothing truncated")
+        by_unit: dict = {}
+        for r in allrecs:
+            by_unit.setdefault(r["unit_id"], []).append(r["read_id"])
         for i, (line, _b) in enumerate(ulines):
             schema.check_unit_line(line, self.units)
             if line["unit_index"] != i:
                 raise RecordStop("units.jsonl is not the run order's prefix")
+            if line["records"] != by_unit.get(line["unit_id"], []):
+                raise RecordStop(f"{line['unit_id']}: the close line's records are not the unit's records on disk")
             for rid, h in zip(line["records"], line["record_sha256"]):
                 if loaded.hashes.get(rid) != h:
                     raise RecordStop(f"{line['unit_id']}: a record's line is not the close line's")
             loaded.closed_units.append(line["unit_id"])
+        prev = 0
+        for i, (line, _b) in enumerate(ilines):                # N2: one line per invocation, in order
+            schema.check_invocation_line(line, i)
+            if i == 0 and line["first_launch_index"] != 0:
+                raise RecordStop("invocations.jsonl: the first invocation's first launch index is not 0")
+            if line["first_launch_index"] < prev:
+                raise RecordStop("invocations.jsonl: a first launch index before its predecessor's")
+            if line["first_launch_index"] > len(allrecs):
+                raise RecordStop("invocations.jsonl: a first launch index past the records on disk")
+            prev = line["first_launch_index"]
+        if allrecs and not ilines:
+            raise RecordStop("records on disk with no invocation line (N2)")
+        loaded.invocations = [line for line, _b in ilines]
         if torn:                                               # every check holds: only now is anything moved
             if not repair:
                 raise RecordStop(f"{torn[0][0].name}: a torn tail; replay with repair to set it aside")
@@ -318,4 +416,5 @@ class Store:
                 os.fsync(f.fileno())
             loaded.set_aside.append((p.name, len(data) - keep))
         loaded.records = allrecs
+        self.n_rerun = nr
         return loaded
