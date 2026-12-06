@@ -444,3 +444,8 @@ __pycache__/
 !/data/s/pool/drop_list.json
 !/data/s/pool/plans.jsonl
 !/data/s/pool/gpool.json
+
+# PROPOSAL-s's G-ANL-s artifact (s v0.2 §3 G-ANL-s, §8 step 6; scripts/s_analyze.py ganl): record (ledger 27).
+!/data/s/gates/
+/data/s/gates/*
+!/data/s/gates/G-ANL-s.json

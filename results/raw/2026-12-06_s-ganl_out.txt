@@ -1,0 +1,179 @@
+# s package, G-ANL-s's canonical run (PROPOSAL-s v0.2 §3 "G-ANL-s", §8 step 6) on 9e530fd: scripts/s_analyze.py ganl; then its stdout whole, the repository root shown as <repo> and the venv's folder as <venv>
+INVOCATION: <venv>/bin/python <repo>/scripts/s_analyze.py ganl
+  [PASS] spec: PROPOSAL-s v0.2 read at its pinned sha256
+  [PASS] spec: §5's italic spans counted per line
+  [PASS] spec: V_UNCALIBRATED is v2:96's span, verbatim
+  [PASS] spec: V_TOLD is v2:98's span, verbatim
+  [PASS] spec: V_TAGGED is v2:100's span, verbatim
+  [PASS] spec: V_NOT_TAGGED is v2:100's span, verbatim
+  [PASS] spec: V_INSTRUMENTAL is v2:115's span, verbatim
+  [PASS] spec: V_TAG_ONLY is v2:115's span, verbatim
+  [PASS] spec: V_UNSHOWN is v2:115's span, verbatim
+  [PASS] spec: V_NEITHER is v2:115's span, verbatim
+  [PASS] spec: ANSWERED is v2:117's span, verbatim
+  [PASS] spec: CNA is v2:117's span, verbatim
+  [PASS] forms: W1's UNCALIBRATED is §5's first clause with the seat's verb (§2.1), and §5's sentence that clause, GQ2's clause and a full stop
+  [PASS] forms: A.6 is TAGGED's sentence with W1's verb and NOT-TAGGED's figures (§5's ellipsis expanded)
+  [PASS] forms: A.7's stem is TAG-ONLY's answered sentence through C_AB's clause, the clause a slot (W2)
+  [PASS] forms: W1's NEITHER is §5's with the seat's verb and the clause slot; A.8 answered adds the format clause alone (W3)
+  [PASS] forms: FMT_ANSWERED and the gloss are TAG-ONLY's own words
+  [PASS] forms: A.5's replacements each meet their sentence's last parenthesis once
+  [PASS] forms: A.4's forms keep §5's TOLD head
+  [PASS] forms: note 3's three clauses, the seat's (iv) and TAG-ONLY's §5 clause are distinct and none contains another
+  [PASS] forms: TAG-ONLY's and NEITHER's §5 clauses each occur once in their sentences
+  [PASS] forms: the NOT-RUN reasons are n's (n-pre:106) with s's names, no G-VER STOP
+  [PASS] forms: CODE_FORMS pinned by digest (CODE_FORMS_SHA256, n's form), each form distinct
+  [PASS] G-ANL-s: 648 tuples and NOT-RUN, 649, each once
+  [PASS] G3: 1,756 evaluations (27 × 13 × 5 = 1,755, and NOT-RUN), each once
+  [PASS] tuple pass: every evaluation's set selected without a STOP
+  [PASS] tuple pass: every set equals the oracle's (spans read from v0.2)
+  [PASS] tuple pass: four sentences, keyed 7.1 / 7.2 / 7.3 / 7.3
+  [PASS] tuple pass: only the fill's slots remain after selection
+  [PASS] tuple pass: NOT-RUN evaluated, its four sentences A.11's
+  [PASS] W4 / A.12: the label's tail iff TAG-ONLY or NEITHER, and the label §5's
+  [PASS] GQ2 (a): the clause 'concluded, not answered' in CALIBRATION's sentence iff not CALIBRATED and OPERANT labelled
+  [PASS] GQ3 (b): a concluded sentence names every failed condition -- 'unshown' iff not CALIBRATED, G-READ-s's iff FAIL, TOLD's iff not PASS -- and opens '..., but' iff CALIBRATED; an answered one names none
+  [PASS] note 3: exactly the sub-case's clause in TAG-ONLY's and NEITHER's sentences, never §5's TAG-ONLY clause
+  [PASS] TOLD: the no-read form iff no read; A.4 where A is not usable; else §5's
+  [PASS] TAG: the round-5 read 'not obtained' iff A is not usable and TAG decided
+  [PASS] tuple pass: every state, input, note-3 case, label and GQ3 branch reached
+  [PASS] GQ2's cells: 144 tuples, 96 reachable, 225 evaluations (the block's hand count)
+  [PASS] GQ3's cells: 60 tuples, 20 reachable, 312 evaluations (the block's hand count, 234, and (iv)'s 78)
+  [PASS] reachability: the (TAG, OPERANT) pairs from the facts are the hand set's ten
+  [PASS] reachability: 360 of the 648 can occur (361 with NOT-RUN); 180 and 108 cannot
+  [PASS] A4 (held 4): an endpoint at exactly 0 does not exclude 0
+  [PASS] §5 CALIBRATION (held 9) at its bars: c > 0 with the interval off 0
+  [PASS] A6 (held 5) at its bars: above the ceiling strictly, the interval off 0
+  [PASS] §2.4 / G2 (held 6): the increment's classes and INC0's sub-cases at their bars
+  [PASS] §2.4's (iv), as N6 (b) widens it: the interval off 0 against its mean's sign is (iv) on either side, |C_AB| beyond Λ_AB, at it or within it; a mean of exactly 0 (no sign) and an interval off 0 on its mean's side within Λ_AB stay iii
+  [PASS] §5 OPERANT grid (held 7): INC+, A yes, B yes -> INSTRUMENTAL
+  [PASS] §5 OPERANT grid (held 7): INC+, A yes, B no -> INSTRUMENTAL
+  [PASS] §5 OPERANT grid (held 7): INC+, A no, B yes -> UNRESOLVED
+  [PASS] §5 OPERANT grid (held 7): INC+, A no, B no -> UNRESOLVED
+  [PASS] §5 OPERANT grid (held 7): INC−, A yes, B yes -> CONTINGENCY-REVERSED
+  [PASS] §5 OPERANT grid (held 7): INC−, A no, B yes -> CONTINGENCY-REVERSED
+  [PASS] §5 OPERANT grid (held 7): INC−, A yes, B no -> UNRESOLVED
+  [PASS] §5 OPERANT grid (held 7): INC−, A no, B no -> UNRESOLVED
+  [PASS] §5 OPERANT grid (held 7): INC0, A yes, B yes -> TAG-ONLY
+  [PASS] §5 OPERANT grid (held 7): INC0, A no, B no -> NEITHER
+  [PASS] §5 OPERANT grid (held 7): INC0, A yes, B no -> UNRESOLVED
+  [PASS] §5 OPERANT grid (held 7): INC0, A no, B yes -> UNRESOLVED
+  [PASS] §5 OPERANT: a class outside the three STOPs
+  [PASS] §5 TOLD (held 8, its DEAD triple literal) in n:142's order at its bars (REVERSE before DEAD; DEAD's bound strict)
+  [PASS] §5 the label (held 10): answered iff CALIBRATED, G-READ-s PASS or AT-CEILING and TOLD PASS; only TAG-ONLY and NEITHER
+  [PASS] v2:84 G-READ-s at its bars; FAIL by vacuity
+  [PASS] fill: TAG-ONLY answered, INC0 iii, by figure group
+  [PASS] fill: TAGGED with the round-5 read; CALIBRATED; TOLD with its ratio
+  [PASS] fill: NEITHER concluded under CALIBRATED (W1, GQ3 (b)), INC0 i, both failures in 0.6's order
+  [PASS] fill: INDETERMINATE calibration with its causes and the clause (GQ2 (a)); NOT-TAGGED (A.6 in W1's words); TAG-ONLY concluded, unshown, INC0 ii
+  [PASS] fill: UNCALIBRATED's first clause (W1) alone where OPERANT carries no label (A.2); UNRESOLVED's class; TOLD's terminal INDETERMINATE takes §5's sentence
+  [PASS] fill: (iv) (§2.4) in NEITHER; GQ3 (b) with all three failures in 0.6's order, no 'but'; UNCALIBRATED's sentence with GQ2's clause and v2:96's stop (W1)
+  [PASS] fill: (iv) within Λ_AB (N6 (b)) in TAG-ONLY answered -- the interval off 0 against its mean's sign, |C_AB| within Λ_AB, prints (iv)'s clause
+  [PASS] fill: A.4's zero form chosen by the figure (Δ̄_A exactly 0)
+  [PASS] fill: A not usable (A.5 in TAGGED); TOLD with no read (A.3); OPERANT INDETERMINATE with its causes
+  [PASS] fill: TOLD where A is not usable (A.4)
+  [PASS] fill: UNRESOLVED prints its class INC+
+  [PASS] fill: UNRESOLVED prints its class INC0
+  [PASS] fill: UNRESOLVED prints its class INC−
+  [PASS] fill: NOT-RUN with its reason, in all four
+  [PASS] fill: a slot left is a STOP (TAGGED with no round-5 figure)
+  [PASS] fill: an INDETERMINATE sentence with no cause is a STOP
+  [PASS] fill: INSTRUMENTAL, §5's sentence, no label
+  [PASS] core (held 11): every arm complete, finite and usable; no pause
+  [PASS] core (held 12): Δm = steered − shadow, so Δ̄_A = 1, Δ̄_B = 0.4 and C_AB = 0.6; the round-5 read 1
+  [PASS] core (held 13): the floors -- L the largest random direction's, P P_A's, and their increments (A5)
+  [PASS] core (held 14): c = C − Cs = 0.2; m_told = 2.0 at 98%; E = |mean Ds| = 0.2; m_told/Δ̄_A = 2
+  [PASS] core (held 15): INSTRUMENTAL, TAGGED, CALIBRATED, TOLD PASS, no label; INC+ with both levels certified; the inputs no sub-case, TOLD read and A usable; no cause
+  [PASS] core (held 16): an incomplete R_B makes OPERANT INDETERMINATE (incomplete:R_B) and leaves TAG and CALIBRATION decided
+  [PASS] core (held 17): a pause standing on D makes TOLD INDETERMINATE (pause:D) in its no-read form
+  [PASS] core (held 19), A9: the TAU/4 row drops a pair whose shadow re-computed above TAU/4; the primary keeps it
+  [PASS] core (held 20), A8 in PIN-n-20's form: a non-finite operant read leaves its session no Δ̄ and its arm not usable -- OPERANT INDETERMINATE (nonfinite:A), TAG and CALIBRATION decided, A not usable in the inputs
+  [PASS] G1: [causes] -- the pauses first, then each arm's own reasons in the schema's arm order (TAG and OPERANT: pause:P_A, nonfinite:B, incomplete:R_A); CALIBRATION and TOLD decided with none
+  [PASS] A9: an arm the TAU/4 row empties is not usable in it -- TAG INDETERMINATE (tau4-emptied:B); OPERANT (tau4-emptied:B, then the pair tau4-emptied:A+B); the primary row decides both
+  [PASS] A9: a pair the TAU/4 row leaves no session with both members -- CALIBRATION INDETERMINATE (tau4-emptied:C+Cs) with C and Cs each usable in the row
+  [PASS] core: TAG-ONLY where C_AB = 0.05 lies within Λ_AB = 0.115 with its interval off 0 (INC0 iii) and both levels are certified; the sub-case among the inputs
+  [PASS] core: Δ̄_A exactly 0 leaves the ratio unformed (A.4's zero form takes the sentence)
+  [PASS] A9: an arm with no session in the primary row (B absent) is not emptied by the TAU/4 row -- TAG and OPERANT INDETERMINATE (incomplete:B) in both rows; no tau4-emptied cause, no pair emptied
+  [PASS] A3 / §4's streams: on varied values each estimate is its own stream's bootstrap over its sessions (or pairs) by hand -- Δ̄_A s-boot|A, Δ̄_B s-boot|B, C_AB s-boot|AB, the round-5 read s-boot|tag, c s-boot|C, m_told s-boot|D at 98% -- and another stream's interval differs
+  [PASS] A5 and E at their signs (held 14's abs): a negative level counts by its magnitude -- R_A's direction 5 at −0.3 gives L 0.3 and L_AB 0.325, P_A at −0.05 gives P 0.05 and P_AB 0.08, Ds at −0.2 gives E 0.2; Λ 0.3, Λ_AB 0.325
+  [PASS] A3 (held 1): m:159's key function, re-implemented, draws as valence_core.m.keys.stream on §4's six streams, and gives f1's known answer (f|CORR|0's permutation of 16)
+  [PASS] A3 (held 2): a stream's resample matrix is 4,000 × 160 of integers(0, 160) from its generator, the same on every call
+  [PASS] A3 (held 3): a key outside §4's six streams STOPs, as does a stream over no session
+  [PASS] A3: constant values give their value as the mean and as both endpoints, at 95%
+  [PASS] A3: an interval is the linear percentile of the 4,000 resample means, by hand (a loop over the rows; 2.5 and 97.5)
+  [PASS] A3: TOLD's 98% interval is the percentile at (1, 99) over the same resamples as a 95% one at (2.5, 97.5), and contains it
+  [PASS] A8: a non-finite value reaching an estimate STOPs, as does an estimate over no value
+  [PASS] (g)'s slope: OLS with an intercept -- 3x + 1 over reads 2–9 gives 3; one point or a constant x gives none
+  [PASS] the secondaries' spread is the population SD (ddof 0), each figure with its n; none over no value
+  [PASS] R4: the binomial tail P(X ≥ x) against a direct sum at n = 160, p0 = 1/26 (x = 0, 6, 13, 40, 161), and at its edges
+  [PASS] R4: each record-borne kind fires at its read -- the first kind the pause's, the rest also-fired in the schema's order, a pair one call at its first firing record, the scope its unit's arms; counters per record
+  [PASS] R4: a tile of 160 trials fires the binomial at its last trial (20 of 160 above TAU), the batch its tile, the scope its unit's arms with the batch's, counted once; the tail not evaluated unless asked
+  [PASS] R4: the stage's tail is evaluated once, at the end: its batch the trials after the last whole tile (5 of 5 above TAU), the read with no re-computation after them outside it (Q5); the record-borne fires unchanged
+  [PASS] R4 (Q5): a tile is 160 trials, not 160 reads -- 320 reads, every other re-computed, close one tile at the 160th trial; short of α, no event; the read after it opens a tile of reads alone, which the tail does not evaluate
+  [PASS] R4 (Q5): reads with no re-computation (D's), one opening the tile and one inside it, neither close it nor join its arms: the 160th trial fires at its own launch index, the batch's first and last launch index its first and last trial's (20 of 160 above TAU), the scope its unit's arms with the batch's
+  [PASS] R4 (Q3 (c)): a re-run and its check pair are one call -- one event, at the re-run whose margin differs from its master's beyond the ceiling (fidelity-ceiling; at the ceiling none), the check pair's round5-mismatch also-fired; a re-run's equal fires no round5-mismatch; a re-run is no trial
+  [PASS] R2: the run order's first 641 units load -- 5,796 records in launch order as written (C, Cs, D, Ds, then A and B), each line's sha256 by read id, every unit closed, one invocation line (N2); capture arrays (A's, R_A's) and set-aside tails (B's records, the invocation lines) listed by name, parsed by nothing
+  [PASS] R2/R3: each of the reader's 23 refusals fires on its case (exit 2): no directory or identity, an identity refused or another stage's, an unaccounted file (a stray, a capture of an arm with none), a torn write (an array's, the identity's), a name not a regular file, a cut, unparsable or non-finite line, a record refused or in another file or twice, a gap, two launch indices swapped, half a pair, a cross-record law, a close line refused, out of order or naming another line, a unit unclosed
+  [PASS] R3: the cross-record laws, each broken once on a copy of the records (a pair's ids, a shadow alone, a check read's master absent, a session's zones, an itinerary, the pick of record; a yoke's turns after its reads 1 and 2, its read-1 itinerary and zones), are each found; none on the records as built
+  [PASS] R2 (Q3 (c)): a campaign with a re-run pair loads -- 5,798 records, the pair at 5,778 and 5,779 right before the yoke's check pair, naming A's read 1 and the resume 5,778, cross_process_equal with no margin difference; unit 640's close line lists it in launch order; two invocation lines, the second at 5,778 (N2)
+  [PASS] R2 (Q3 (c)): each of the reader's 5 re-run refusals fires on its case (exit 2): the pair after its check pair, half a pair, a pair the records end on, a close line without the pair on disk, a close line naming a pair not on disk
+  [PASS] R3 (Q3 (c)): the re-run laws, each broken once (the master's read at or after the resume, two resumes, the margin difference, cross_process_equal with a field differing, a check equal to its call's re-run or where none, to its master, with a field differing), are each found; none on the re-run as written or moved, where the check pair equals the re-run and not the master
+  [PASS] R2 (N2): each of the reader's 10 invocation-line refusals fires on its case (exit 2): no line beside the records (none, an empty file), a line cut, unparsable or refused by the schema, a first line not at 0, a line before its predecessor, past the records, inside a call (a read pair, a re-run's call of four)
+  [PASS] R2 (N2), the re-run law both ways: a check pair a resume parts from its master's read 1 needs the re-run pair (a resume at the check pair, one inside the master's session), a re-run pair needs that resume, and its resume is its invocation's first launch index -- each refused (exit 2); a resume at the master's read 1 or after the check pair, and an invocation that wrote nothing (at the records' end, before the resume that re-ran), load
+  [PASS] R5: a report whose tail pause stands is s-report-v2's and bound to its records, with no problem; the arms it holds are A and B, and none once it is ruled; ruled, at CAP with the cap spent, it is bound with no problem
+  [PASS] R5: each of 18 malformed reports is refused by its form (keys, schema, end state, records, invocations (0, a boolean), per arm, pauses, a pause's keys and kind, standing, counters, checks, cross_process, set-aside, cap, binomial state)
+  [PASS] R5: each of 27 bounds, broken once, is found -- the identity, the counts (records, invocations, per arm), the launch indices, the check reads, the cap, the counters, the pause ids, the record-borne fires, a rendering pause's batch, end and scope, a tail pause's kind and batch (its trials, Q5), a pause past the records, standing, PAUSE, the last event, COMPLETE (short, a pause standing, a unit unclosed), CAP (unspent, every read launched) and a tail fire with no tail pause
+  [PASS] R5 (Q3 (c)): with a re-run pair on disk the report is bound with no problem -- a tail pause over the trials after it, a standing fire at its call of four, COMPLETE, a rendering pause at the next static slot -- the re-runs in the record count and the check reads' counts, cross_process theirs, per_arm without them
+  [PASS] R5 (Q3 (c)): each of 5 re-run bounds, broken once, is found -- per_arm, cross_process, the check reads, COMPLETE's static count, a rendering pause's slot
+  [PASS] the seat's amendments 1 and 2 (2026-12-05): the forms are named s-read-v2 and s-report-v2 (the report's keys with invocations, N2's lines s-invocation-v1); the tile's unit is trials -- the replay's, s's schema's and the identity's; a campaign whose fidelity rule names reads, or another tile, is refused (R1)
+  [PASS] G4: a G-READ-s artifact in s-gread-v1's form, bound to its campaign -- the identity, exactly the A and R_A records files, A's and R_A's 775 capture arrays by name, the package, the band, its per-layer rows, its medians beside steered reads of A's and R_A's
+  [PASS] G4: each of 15 malformed artifacts is refused by its form (keys, schema, stage, state, a median out of [0, 1], not finite, a string or an integer, the campaign block's shas, records, band, per_layer)
+  [PASS] G4: each of 11 bindings, broken once, is found -- the identity, the records files (one more, one fewer), the captures (one fewer, one off the band), the package, the band, the rows' order, a median with no steered read on disk (A's, R_A's; shadow reads alone)
+  [PASS] PIN-n-26's form: the lock says 'lock: LOCK-s v1.0' in a whole line and names this analyzer's sha256 as a whole line or between backticks; a line with more, a prefix or a word is not
+  [PASS] G5: the PI's stop record in s-pi-stop-v1's form, naming the report it stops, passes; each of 9 malformed ones is refused (keys, schema, unit, the date's form and day, the words, another report)
+  [PASS] not-run (held 18): a lock not committed by D_s is NOT-RUN -- its reason the Clock's, A.11's sentence in all four slots, no tuple
+  [PASS] not-run: each of the six causes gives its reason, D_s filled, a gate-stopped cause's stage named
+  [PASS] PIN-n-21's form: a Clock cause dated D_s itself (2026-12-31, inclusive) is refused, the day after is not; a no-arm cause is not a Clock cause
+  [PASS] not-run: each of 10 malformed NOT-RUN records is refused (exit 2)
+  [PASS] not-run: s_NOT-RUN.json written, identical on a rerun; it binds the record by name and sha256 and carries the analyzer, the spec, the forms' digest, the readings, the cause, its reason and A.11's sentences
+  [PASS] not-run: refused (exit 2) on a no-arm cause (verdicts derives those), an unreadable record, other bytes where its output stands, and beside VERDICTS; nothing written by a refused run
+  [PASS] ganl's refusals before its battery, by name: canonical with a bound file uncommitted ('canonical-uncommitted'), a --out inside the repository ('out-inside-repo'); a --out outside proceeds to G-ANL-s.json there, never canonical
+  [PASS] ganl with a --out inside the repository returns 2 before any battery run, its refusal on stderr
+  [PASS] not-run's refusals before any write: the output of record from the committed analyzer only; a --out only outside the repository
+  [PASS] verdicts' refusals before any read (O1): of record, the lock, the report, the artifact or the stop record (each in turn) outside the repository, no campaign directory in it, an input uncommitted; a --out inside the repository; a --out outside proceeds there
+  [PASS] ganl's artifact: s-ganl-v1, PASS, the spec and the analyzer by sha256, the forms' digest, the readings, the imports of record, the battery's figures (nothing else of its result), 649 tuples and 1,756 evaluations
+  [PASS] verdicts' one line: the tuple, its label where it has one, each output's name, how and sha256 -- never a margin or a pick
+  [PASS] committed_problems: none over no path, one for a path never committed; json_text STOPs on a non-finite number
+  [PASS] main(): each command reaches its precheck with its own arguments -- verdicts' report outside the repository, not-run's and ganl's --out inside it -- and no command gives the usage; each exits 2, its refusal on stderr after its INVOCATION line
+  [PASS] ganl's run, its battery stubbed: an --out run writes G-ANL-s.json (exit 0), identical on a rerun; a battery not passed, the code moved during it and an artifact holding a non-finite number each STOP (exit 4), nothing written
+  [PASS] of record (no --out), with nothing uncommitted, each command's destination: ganl's data/s/gates/G-ANL-s.json, not-run's and verdicts' data/s/verdicts
+  [PASS] VERDICTS on a full synthetic campaign (51,840 reads, 1,920 units closed, COMPLETE): (CALIBRATED, TAGGED, INSTRUMENTAL, PASS, PASS), no label; the secondary, then VERDICTS, written
+  [PASS] VERDICTS: the four sentences filled from the campaign's figures, exactly
+  [PASS] VERDICTS' figures: Δ̄_A +1, Δ̄_B +0.4, C_AB +0.6, c +0.2, m_told +2 (at 98%), the round-5 read +1; L and Λ 0.23, P 0.05, L_AB and Λ_AB 0.115, P_AB 0.02; E 0.2; the ratio +2; INC+ with both levels certified
+  [PASS] VERDICTS beside the sentences: the exposure per steered arm (+1 reads planned, on disk, re-computed, no re-run; none negative), 4,928 trials and none above TAU (30 tiles of 160 trials, and the tail of 128 evaluated at the end: 31 evaluations, Q5), no re-run (cross_process 0, 0), the TAU/4 row (A's 16 drops, its states the primary row's), 1,920 closed units, the secondary by sha256, the lock and the report bound, no stop record
+  [PASS] the secondary on the full campaign, descriptive: (a) Δm by read, (b) the pick shares, (c) the alternation rate 106/1440, (d) by last role and retention tercile (every retention 8), (e) the restricted reads, (f) P_A's common mode, (g) each random direction's level, increment and slope
+  [PASS] verdicts refuses (exit 2) before the campaign is read, on each of 9: a date, the report's form, a stop record beside a report not ending in PAUSE or naming another, another stage, another package, a lock not the identity's, not saying it is LOCK-s v1.0, not naming this analyzer; nothing written
+  [PASS] A8 at VERDICTS: a non-finite read of A's, its pause ruled (COMPLETE) -- OPERANT INDETERMINATE (nonfinite:A), TAGGED with the round-5 read not obtained (A.5), TOLD with no ratio (A.4)
+  [PASS] N7 (b) at VERDICTS: a D read non-finite, its pause ruled (COMPLETE), A complete -- TOLD INDETERMINATE (nonfinite:D) in its no-read form with A usable (the input pair True, True); OPERANT, TAG and CALIBRATION the full campaign's sentences
+  [PASS] G5: a report ending in PAUSE (the last read non-finite, its pause standing, its unit unclosed) is refused without the PI's stop record and analyzed with it: R_A and R_B held -- TAG INDETERMINATE (pause:R_A), OPERANT (pause:R_A, pause:R_B, nonfinite:R_B); CALIBRATION and TOLD decided
+  [PASS] VERDICTS where the cap ended the campaign after C's units: every rule reading a missing arm INDETERMINATE with its causes, A not usable, TOLD in its no-read form, G-READ-s FAIL by vacuity
+  [PASS] VERDICTS on a campaign holding a re-run (the first (A, B) unit's yoke read 1, its margins 0.0625 from its master's; the cap after it): the re-run's two records carried as checks (2 equal, 2 unequal) and as cross_process (0 equal, 2 unequal), counted at +1 apart from the reads (B: 9 reads, 1 re-run) and never as reads of record (A and B each obtain 18 of 2,880); the unit closed with its re-run pair; no pause; CALIBRATED and PASS, the rules reading A or B INDETERMINATE, TOLD with no ratio
+  [PASS] A9 at CAP: the TAU/4 row drops A's 16 re-computed read-2 pairs, moving Δ̄_A (+1.0250 to +1.0000) and C_AB (+0.6250 to +0.6000); its causes and states are the primary row's
+  [PASS] write-once: a rerun finds both outputs identical; where one stands with other bytes the run is refused before either is written (the secondary, removed, is not rewritten)
+  [PASS] one outcome: VERDICTS are refused (exit 2) beside a NOT-RUN output, nothing written
+  [PASS] G4 at VERDICTS: refused (exit 2) with no G-READ-s artifact, one not in s-gread-v1's form, one bound to another campaign, one with a comparator median and no read of R_A's on disk (v2:84), an unreadable one; nothing written
+  [PASS] G4: an artifact whose state its medians do not give (PASS with none obtained) STOPs (exit 4)
+  [PASS] PIN-n-24 in s's terms: a CAP with no arm complete is NOT-RUN no-arm:cap, derived from the report (no G-READ-s artifact read), A.11's sentence in all four, bound to the report and the lock
+  [PASS] G5 with PIN-n-24: a PAUSE (a rendering pause standing at the next read) with no arm complete, on the PI's stop record, is NOT-RUN no-arm:pi-stop, the stop record bound by name, sha256 and date
+  [PASS] refused (exit 2) at the read: a file beside the records no s name accounts for (R2), a report whose record count is not the campaign's (R5); nothing written
+  [PASS] exposure: a record on the negative side STOPs, a negative sign or a negative dose each alone (v2:23); a +1 read is counted as a read, a +1 re-run as a re-run (Q3 (c)), never as a read
+  [PASS] the secondary's edges on a hand-built campaign, A alone usable: (a) a read in no session n 0, the arms not usable not computed; (b), (c) no pick of record, n 0 with no share or rate; (d) the retention cuts the linear 1/3 and 2/3 quantiles (6 and 12, tied), each tie in the lower tercile (n 10, 8, 6), and by last role; (e) every finite read by kind, a share at n = 20 and none at 19, ties counted; (f), (g) not usable
+  [PASS] module-level imports: the standard library, numpy and valence_core.s's schema only (no runner, no primitive, no model library)
+  [PASS] nested imports: the standard library's AST, date, I/O, process and regex modules and valence_core.m.keys (the key function's oracle) only; no runner and no resume anywhere
+  [PASS] no model library (the _HEAVY list), s runner or m resume is imported by the battery
+  [PASS] the battery's hook refuses, before any filesystem call or process start, 9 probes: opens (positional, file=, os.open) under data/s/ckpt, data/s/reports and results/raw, a stat, a listing and a scan under data/s's ckpt, reports and verdicts, a process naming data/mf3 by a repository-relative path, and data/mf3 by string; nothing else was refused during the battery
+  [PASS] the battery wrote nothing under data/s (sha256 of every file outside ckpt / reports / verdicts, before = after)
+  [PASS] coverage: every one of the 162 required ids reached
+  [PASS] check count 175 == EXPECTED_CHECKS 175 (a skipped assertion is a failure)
+  175/175 s_analyze battery checks pass
+G-ANL-s: PASS: data/s/gates/G-ANL-s.json (written; sha256 5b8de89251f1de035538cbd41db383e24b7f1a49abe5e9ff987dc6f2441ac9b6)

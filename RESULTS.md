@@ -21,6 +21,219 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-06 — **s — G-ANL-s's canonical run (s v0.2 §3 "G-ANL-s", §8 step 6): PASS. `scripts/s_analyze.py ganl`
+  ran once, on b4 at `9e530fd` (commit A, on commit R `15ddd59`, on the coordinating session's notes commit
+  `c06500f`), in the commit window the coordinating session granted for R, A, this run and B: its battery 175/175,
+  every one of the 162 coverage ids reached, and the artifact byte-equal to the file the window's request declared
+  before the run. The artifact of record, `data/s/gates/G-ANL-s.json`, enters the repository with its `.gitignore`
+  admit; its imports name commit R's package. Model-free: nothing ran on a model, the pod or the volume.**
+  - **Headline:** the run's last line, "G-ANL-s: PASS: data/s/gates/G-ANL-s.json (written; sha256 …)", the sha256 in
+    it the artifact's, below in full; exit 0, stderr empty. The artifact, sha256
+    `5b8de89251f1de035538cbd41db383e24b7f1a49abe5e9ff987dc6f2441ac9b6`,
+    9,303 B, 250 lines, the printed sha256 equal to the file's.
+  - **The commits:** commit R, the s package's changes (kit9's six drafts) with their entry and raws, on `c06500f`;
+    commit A, the analyzer (b4, `a3708492…d593`) with its entry and raws, on R; this commit, on A. Commit R is
+    `15ddd59f95551742c95464d65e67afcc1ce08a03` and commit A `9e530fd5afb63434bf8a572cf6843aa349dd7c60`.
+  - **The authority:** the seat's answers of 2026-12-03, §2.5,
+    [`2026-12-03_s-block-v4-and-ganl-prebuild-answers-and-dpo-C-classing_design-to-code_answers.md`](results/raw/2026-12-03_s-block-v4-and-ganl-prebuild-answers-and-dpo-C-classing_design-to-code_answers.md)
+    (`55121d8e…d180`, at `10eebba`, line 44): "The analyzer at its pinned sha256 with its entry and raws (commit A);
+    the canonical run; the artifact with its out raw, values-check and entry (commit B): two commits in one window on
+    the coordinating session's notes commit, as G-ANL-n landed (`b6ea27f`, `1641948`). §3's rule — each output of
+    record only from the committed analyzer — stands". The seat's answers of 2026-12-05,
+    [`2026-12-05_s-ganl-commit-order-D1-r3-notes-and-pi1-read_design-to-code_answers.md`](results/raw/2026-12-05_s-ganl-commit-order-D1-r3-notes-and-pi1-read_design-to-code_answers.md)
+    (`1fe05d30…3cc8`, at `c1617c4`, line 7): "**Q-5a (a)** — R; then A, the canonical run and B in one window; then 5a
+    in a window of its own, with the two join-class cases on R's `selftest.py` and PI-1's download raw; LOCK-s v0.1
+    after 5a, binding the ids' manifest and the analyzer's sha256; B's artifact names R's package, descriptively."
+    The PI's routings, each verbatim from its raw:
+    - of 2026-12-03, item 5,
+      [`2026-12-03_s-v4-and-ganl-answers_pi-routing.md`](results/raw/2026-12-03_s-v4-and-ganl-answers_pi-routing.md)
+      (`e76befcb…82e2`, at `10eebba`, line 19): "5. The commit order (i): the analyzer's commit, the canonical run,
+      the artifact's commit, in one window; the pre-build's §4 item 3 read so [accept].";
+    - of 2026-12-05, item 1,
+      [`2026-12-05_s-ganl-commit-order-answers_pi-routing.md`](results/raw/2026-12-05_s-ganl-commit-order-answers_pi-routing.md)
+      (`6b9098a6…5680`, at `c1617c4`, line 15): "1. Q-R (a): commit R, the package's changes with their entry and
+      window raws, directly before commit A; A the analyzer's alone; then the canonical run and B [rule as raw §1
+      item 1].";
+    - of 2026-12-06, item 6,
+      [`2026-12-06_s-ganl-C-1-answers_pi-routing.md`](results/raw/2026-12-06_s-ganl-C-1-answers_pi-routing.md)
+      (`45951c14…b9b1`, at `c06500f`, line 20): "… then the commit window — R with kit9's drafts and the windows raw
+      carrying windows 3, 4 and kit9's, A, the canonical run, B — as the coordinating session's message of 2026-12-06
+      has them; then 5a; then LOCK-s v0.1 [go]."
+    The coordinating session's message of 2026-12-06, its close check on kit9's window (whole in commit R's windows
+    raw), item 3: "Next, as routed: R on c06500f, then A, the canonical run and B, one commit window, each commit
+    through its own gate before the next."
+  - **The run,** by `run.sh` in Code's scratch, its three steps each once as its own foreground call, between commit
+    A's verify and this commit's fill:
+    - `check`, read-only but for making the run's two folders and writing HEAD's hash and the count below into one:
+      HEAD commit A on commit R on `c06500f`, each commit's paths and blobs the kit's; no tracked change and nothing
+      staged; the analyzer and the ten files it binds committed and clean, in b4's `committed_problems` form (`git
+      status --porcelain` of the path empty, `git hash-object` of it equal to `git rev-parse HEAD:<path>`); the
+      analyzer's sha256 b4's; the package's 12 files at kit9's manifest, and `valence_core/s` holding eleven `*.py`
+      files, hidden ones counted (b4's package digest globs them); `data/s/gates` absent and `data/s` holding `pool`
+      alone; the venv's interpreter present; Python processes by `pgrep -f '[p]ython'`, descriptive: 2.
+    - `run`: `( cd <repo>/jl*/.venv/bin && [[ -x ./python ]] && TMPDIR=<scratch>/s/sbuild/cw/run/tmp nice -n 19
+      ./python -I -B <repo>/scripts/s_analyze.py ganl )`, its stdout and stderr captured apart in scratch: canonical
+      (no `--out`), the analyzer's path absolute (the subshell's working folder is the venv's `bin`), the interpreter
+      reached by a glob in a `cd`, so that no guard marker was in any argument; exit 0.
+    - `after`, read-only but for writing its log and its two counts into the run's raw folder: exit 0, stderr empty,
+      the stdout as declared (below), the artifact byte-equal to the declared file; `data/s/gates/` holding
+      `G-ANL-s.json` alone and `git status --porcelain --ignored -uall -- data/s/gates` listing one line, `!!
+      data/s/gates/G-ANL-s.json`; HEAD unchanged, no tracked change and nothing staged, the bound files committed and
+      clean; the run's temporary folder holding 0 entries; Python processes, descriptive: 2.
+  - **The inputs, by sha256,** each committed and clean at `9e530fd`: `scripts/s_analyze.py` `a3708492…d593` (commit
+    A); and the ten files b4's `BOUND_RELS` names: PROPOSAL-s v0.2 `4a9ab6a7…305a` (`26243fb`),
+    `valence_core/s/schema.py` `d03fc54b…938b` (commit R), `valence_core/s/__init__.py` `790012d5…4ccc` (`f4cb744`),
+    `valence_core/n/schema.py` `1cab28df…edff` (`ef105f1`), `valence_core/n/__init__.py` `427f58cc…1cfd`
+    (`5a97527`), `valence_core/m/keys.py` `a7d5ee3a…3beb` (`5f7b968`), `valence_core/m/__init__.py` `b5175bcb…35c4`
+    (`c75d4d8`), `valence_core/__init__.py` `620ad380…b604` (`c5b8f1a`), `valence_core/adapters/__init__.py`
+    `96d6b48d…ed6a` (`1465b34`) and `valence_core/adapters/base.py` `626fbddd…1cbf` (`7da9509`). The analyzer checks
+    itself and these committed and clean before its battery and again after it, and writes nothing if either fails.
+  - **The output, as the window's request declared it before the run** (every line held): stdout 178 lines, the
+    INVOCATION line, 175 `[PASS]` lines and no `[FAIL]`, the summary line "175/175 s_analyze battery checks pass"
+    after two spaces, and the PASS line; stderr 0 B; exit 0. The battery's 176 lines are byte-identical to b4's
+    battery over commit R's package in kit9's window: lines 3–178 of this run's raw equal lines 3229–3404 of commit
+    R's windows raw, [`2026-12-06_s-r_windows.txt`](results/raw/2026-12-06_s-r_windows.txt). Raw:
+    [`2026-12-06_s-ganl_out.txt`](results/raw/2026-12-06_s-ganl_out.txt) (`77721496…926c`, 179 lines: a
+    header line naming commit A, then the stdout whole, the repository root shown as `<repo>` and the venv's folder
+    as `<venv>`).
+  - **The artifact** (`s-ganl-v1`, as `ganl_artifact` writes it), as the window's request declared it before the run:
+    window 4's test artifact (`59c8d0b0…3984`; `ganl --out`, over kit8's package) with its two digests of the s
+    package (the package's and its `schema.py`'s) replaced by commit R's, byte for byte, each of the two found once
+    in that file; b4's battery had printed the same 176 lines over kit8's package (window 4) and over kit9's (kit9's
+    window), and the schema's change between the two packages is the stage identity's alone (`cap_ms`,
+    `s-identity-v2`). Its fields:
+    - stage G-ANL-s, unit s, verdict PASS; the analyzer by path, sha16 and sha256 (`a3708492…d593`, the committed
+      file's); the spec by path and sha256 (`4a9ab6a7…305a`);
+    - `imports`: `valence_core/n/schema.py` `1cab28df…edff`, `valence_core/s/schema.py` `d03fc54b…938b` and
+      `s_package_sha256` `ae7b4132…be0a` (the package's digest as kit9's hashes step printed it): commit R's, as the
+      seat's Q-5a (a) has it, descriptively;
+    - the battery: 175 of 175 checks, expected 175, its 162 coverage ids; its tuples' fields (`evaluations` 1,756,
+      `gq2` [144, 96, 225], `gq3` [60, 20, 312], `sets_sha256` `00042096…cd01`) and its reachability's (`reachable`
+      360, `inconsistent` 108, `tag_indeterminate` 180, `with_not_run` 361);
+    - the tuple space, 649 tuples and 1,756 evaluations; `code_forms_sha256` `6b9ef82e…698a`; the 27 readings (A1–A9,
+      G1–G5, GQ1–GQ3, N2, O1, Q3c, Q5, R1–R6), b4's strings;
+    - `basis`: "PROPOSAL-s v0.2 §3 G-ANL-s and §8 step 6, on the PI's routing of 2026-12-02 (section S item 4); the
+      G-ANL-s pre-build block's readings, pending the seat". The seat accepted those readings on 2026-12-03 "as
+      declared, strikable until LOCK-s v1.0" (its raw's §2.4; item 4 of that day's routing); the string is b4's,
+      pinned at its sha256, and commit A's entry declares it.
+  - **The `.gitignore` admit,** n's form (its lines 327–330, named files): after line 446
+    (`!/data/s/pool/gpool.json`), five lines, a blank line, the comment "# PROPOSAL-s's G-ANL-s artifact (s v0.2 §3
+    G-ANL-s, §8 step 6; scripts/s_analyze.py ganl): record (ledger 27).", then `!/data/s/gates/`, `/data/s/gates/*`
+    and `!/data/s/gates/G-ANL-s.json`; +5 −0. Shown by tool to admit that one path only:
+    - before the window, in a scratch repository holding empty files at twelve paths, `git status --porcelain
+      --ignored -uall -- data` under HEAD's `.gitignore` and under the new one: only the artifact's line changes, from
+      `!!` to `??`. The other eleven keep their lines: under `data/s/gates/`, `write_once`'s temporary name
+      (`.G-ANL-s.json.12345.tmp`), a `.bak`, another name and a file in a subfolder, ignored before by line 440
+      (`/data/s/*`) and after by the new line 450 (`/data/s/gates/*`); under `data/s/`, a file beside the folders,
+      one under `verdicts/` and one under `pool/` that the pool's lines do not name, ignored under both; `pool.jsonl`,
+      n's `G-ANL-n.json` and a `.json` under `data/p/gates/`, listed `??` under both; another file under
+      `data/n/gates/`, ignored under both. `git check-ignore -v -n` of each path names the line deciding it: the
+      artifact's, line 440 (`/data/s/*`) before and line 451 (`!/data/s/gates/G-ANL-s.json`) after; the four beside
+      it under `data/s/gates/`, 440 before and 450 after; each of the other seven, the same line under both. That was
+      the proof's second run, in a repository of its own; its first printed `check-ignore` for the artifact's path
+      alone, with the same status lines;
+    - in the tree, `after` asserted that `git status --porcelain --ignored -uall -- data/s/gates` lists one line,
+      `!! data/s/gates/G-ANL-s.json`; this commit's gate asserted that, with the admit placed, `git status
+      --porcelain -uall -- data/s/gates` lists one line, `?? data/s/gates/G-ANL-s.json`, and staged the artifact by
+      `git add` without `-f`.
+  - **How this entry was made:** drafted and blind-checked before the window, as a template; in the window, `commit.sh
+    b-fill` filled its marked values from the tools' output, each asserted: the two commits' hashes, the out raw's
+    sha256 and line count, and the three counts of `check` and `after`; it asserted that none was left, nor any of
+    the drafting's `[[…]]` tokens. The out raw was built there too, from the run's stdout by the masks above under
+    the header line fixed in the kit before the window (`outraw_head.txt`, commit A's short hash filled).
+  - **Values-check:** one blind values-check, of this entry's template, the run's and the fill's scripts, the
+    declared artifact and output, and the admit's proof, its report committed whole with Code's dispositions,
+    [`2026-12-06_s-ganl-b_valuescheck.md`](results/raw/2026-12-06_s-ganl-b_valuescheck.md) (`e88cafc2…43e6`,
+    458 lines):
+    55 items (44 CONFIRMED, 10 IMPRECISE, 0 FAIL, 1 NOT CHECKABLE), 8 observations and 10 risks to the window. The
+    ten IMPRECISE items, applied as proposed: `check` and `after` compare the tracked state alone (no tracked change
+    and nothing staged), and `after` writes its log and two counts into the run's raw folder; window 4's test
+    artifact's hash placed before its words; the two digests of the s package named (the package's and its
+    `schema.py`'s); the out raw's header line the kit's, not the template's; and five departures widened (the
+    transcript's tools, prints and scratch writes; a listing's `total` figure; the glob's command as run; git in
+    the admit's proofs and the stand-in tests; the grep's 279 lines). The NOT CHECKABLE item, the coordinating
+    session's message and the grant: the message is whole in commit R's windows raw, and the grant postdates the
+    check. Of the risks, two were closed by new checks: `b-fill` refuses a token of the drafting left in the entry,
+    and `check` refuses a stray `*.py` in `valence_core/s`, which b4's package digest would take in; two more, a
+    `diff` of the joined and the filled template and the stand-in tests on the final kit, go to the window's
+    request; one, commit A's message naming the base on one line, was checked; five need no change. Observations
+    1–3 and 7 applied (prints of identifiers; git forms from Code's memo, for the seat to class; the seat's
+    "strikable until LOCK-s v1.0"; two scratch files of transcript line numbers), 4–6 and 8 no change. B's own
+    departures: one `shasum` over four guessed paths of its brief, none existing; one print of two outputs' first
+    lines, masked for the home and scratch folders only, that showed the venv folder's name, which its brief let
+    it learn only by a glob's count (later prints masked it); the interpreter's bare name in one command's text,
+    nothing invoking it; `git status` beyond the bare form in the repository, one form printing ignored cache
+    files' names; the transcript beyond its brief (its line count, three records' types, and the results of about
+    45 calls no item names); one loop over an unsplit list that ran past the time limit, stopped by the task-stop
+    tool, its output file unopened; one grep that printed five past rows holding record ids cut short; and,
+    uncertain as Code's own are, byte counts and size tests of scratch files. After B, Code narrowed `vc_fill.sh`'s
+    last check to the token form (this template's run line holds a shell test in double brackets) and named the
+    two new checks in this entry; no blind check has read the changes after B. The report and Code's dispositions
+    are whole in the values-check raw.
+  - **Committed by path:** `.gitignore`, `data/s/gates/G-ANL-s.json`, the out raw, the values-check raw and this
+    entry. The commit-time count of the home-folder prefix over the staged diff is 0. Nothing ran on a model, the pod
+    or the volume.
+  - **Next,** as routed: 5a in a window of its own (the two join-class cases on R's `selftest.py`, the self-test over
+    R's package, the render of record; its commit with `data/s/ids/`, the admit lines, the render's raw, PI-1's
+    download raw and its entry); then LOCK-s v0.1. **Not pushed.**
+  - **Departures, for the seat** (Code's, from the launch of commit R's and commit A's values-checks to the end of
+    the sweep Code ran shortly before this template's check: 530 tool calls, 346 of them Bash. Those Code knows of,
+    from a memo kept as the calls ran and from that sweep, read by class; no blind check has read the calls whole,
+    so this list claims no completeness. The values-checks' subagents' own are in commit R's and commit A's
+    entries; Code's after the sweep, in the window's request and its report.)
+    - **The session's transcript,** read by `jq`, `sed -n`, `awk`, `wc -l` and `/usr/bin/grep -n` in 25 calls,
+      besides three runs of the report extraction script (`cw/vc/extract_report.sh`, which reads one record by its
+      line) and one of the second sweep's script: the Agent calls' descriptions and record types, to find the
+      values-checks' launches and hand-backs; every tool call from the launch on, masked, into scratch, twice (the
+      sweeps); the coordinating session's message of 2026-12-06 by its record, written into `cw/msgs/` while
+      values-check E1, which reads that folder, ran (not among its frozen files); for commit R's values-check, named
+      records' commands, results, types and hand-back fields, the `git grep` calls of its observation 11 among them;
+      for commit A's values-check E1 (item 76, observation 8), the calls of PI date 2026-12-05's comparison, masked
+      into scratch and read there. Prints held line numbers, record types, masked commands and paths, counts and
+      parts of past results, and, in that comparison's calls, shortened agent ids; four of commit R's check's
+      records' results were written, unmasked, into scratch (`cw/r/ptmp/`), and transcript line numbers into two
+      scratch files (`cw/a/vc/.hb_lines.txt`, `cw/a/ptmp/slip_range.txt`).
+    - **The app's tasks folder:** one call counted the lines and bytes of three subagents' output files there, and
+      a marker line in each.
+    - **The memory folder by Bash:** one `/usr/bin/grep -n -F` and one `wc -l` of one named memory file, where Code
+      keeps to the Read, Edit and Write tools.
+    - **The interpreter's name in command text,** as pattern text only, three commands: a classifier over the first
+      sweep's extract, its pattern holding the bare name, and two `/usr/bin/grep -F` patterns quoting a raw's
+      sentence that holds it. None invoked it.
+    - **Prints of identifiers and of a marker-named path:** kit9's hashes raw through `sed` masks, one line naming
+      the adapters folder's marker-named module, with its sha256; the first lines of a values-check's hand-back, the
+      wrapper's opening tag naming the subagent's id; a scratch sweep extract's first row, a command holding the
+      home folder's path unmasked and a record's id, and after it five rows holding record ids cut short; the first
+      sweep extract's last three rows, each holding the user's name (in the transcript folder's name) and this
+      session's id; rows of the PI date 2026-12-04 sweep, among them a `SendMessage` input whose `to` field holds a
+      session's id and a memory file's Edit; the tail of a past tool output (a `git grep` of committed raws for
+      local-path prefixes), masked, holding eight paths under a reports folder as those raws' text; a test of the
+      residue pattern whose input, in a `printf`, held a subagent's id.
+    - **A long listing and a search into `data/` folders in scratch:** one `ls -la` of a scratch folder
+      (`cw/a/vc/`), its names and the listing's `total` figure printed; one `/usr/bin/grep -rn` with `--include`
+      filters over `cw/`, which holds stand-in repositories' `data/` folders (no ckpt or reports folder under `cw/`,
+      by a pruned `find`'s count).
+    - **Globs a builtin expanded:** in the repository's root, inside a subshell, `set -- jl*; echo "matches: $#"`
+      (the venv folder's glob, the count alone printed: 1); and, inside another, `cd data` and the glob `ol*`, each
+      entry's type tested by `[ -L ]` and `[ -d ]` and printed (one entry, "a plain folder in the repository", for
+      commit A's departures). No program's argv held either glob.
+    - **Git outside the list of record's item 1,** none on a ckpt or reports path: in the repository, read-only,
+      `git check-ignore -v --no-index` over 13 named paths and `git config --get core.hooksPath`; and, recorded in
+      Code's memo, for the seat to class, `git show c06500f:<path>` of two files into the kit, `git log -1
+      --format=%B`, `git log --diff-filter=A` (twice) and `git status --porcelain --untracked-files=no`. In scratch
+      repositories of their own: for the admit's proof (twice), `git init`, a stand-in identity by `git -C …
+      config`, `git status --porcelain --ignored -uall` and `git check-ignore -v -n`; for the stand-in tests (three
+      runs), `git init`, the stand-in identity, `git add -A`, commits and the kit's own git reads, the base's 22
+      files taken out of the repository by `git show c06500f:<path>`.
+    - **Hashes abbreviated otherwise than by `cut`:** two written by eye, wrong, replaced by `cut`'s before any
+      check read them (`45951c14…b9b1`, `790012d5…4ccc`); one by `sed -E` (`57da04cb…af33`, as `cut` gives it).
+    - **Rows uncertain, for the seat:** byte or character counts (`wc -c`, `wc -m`) of named files in scratch (kit4's
+      stderr file, the predicted artifact, the three commit messages, the last lines of two files, the width
+      fixtures' lines) and of the subagents' output files above, none under ckpt or reports, by Code's reading not
+      departures (the list of record's item 2 names `wc -c` for ckpt and reports only); the committed
+      `.gitattributes`' first 20 lines printed, naming data folders; one `/usr/bin/grep` over the windows raws that
+      printed 279 lines, 253 of them mutants' `tail` fields.
+
 - 2026-12-06 — **G-ANL-s — the analyzer (commit A; PROPOSAL-s v0.2 §3 G-ANL-s, §8 step 6), on the PI's routings
   of 2026-11-30, 2026-12-02, 2026-12-03, 2026-12-05 and 2026-12-06: `scripts/s_analyze.py` committed at draft b4
   (`a3708492…d593`, 4,915 lines, 175 checks), from which G-ANL-s's canonical run follows. Four model-free windows
