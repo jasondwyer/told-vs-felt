@@ -21,6 +21,189 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-06 — **s — ids of record (PROPOSAL-s v0.2 §2.2, §8 step 5: 5a): the two join-class merge cases on commit
+  R's `selftest.py`, the self-test over the package with them 245/245, and the render of record, once, on the laptop
+  in G-DATA's environment, offline: PASS. The rendering of record enters the repository under `data/s/ids/` with its
+  `.gitignore` admit, beside the render's raw and PI-1's download raw. Model-free: tokenizer files only; nothing ran
+  on a model, the pod or the volume. Raw:
+  [`2026-12-06_s-ids_render.md`](results/raw/2026-12-06_s-ids_render.md).**
+  - **Headline:** `data/s/ids/MANIFEST.json`
+    `6f4f4d8b44cd0bd5a92d1c2f8148a0870e797a0944c6231ef21e88313937fb26`,
+    the manifest LOCK-s v0.1 binds; `segments.json` `aaa2328a…ce95` (12 zone turns, 12 reinforced turns, 528 choice
+    turns, 12 labels, the closing pair) and `passages.jsonl` `f329a9ec…2ef6` (4,000 reserve passages: 200 plans × 2
+    roles × 10). Every join a plan can produce was asserted prefix-stable — `choice->answer` 1,056, `zone->passage`
+    4,000, `reinforced->passage` 1,600, `passage->zone` 8,000, `passage->choice` 10,400, `answer->zone` 1,040,
+    `answer->reinforced` 480 — and each plan's forced phase and first read, rendered whole, equal the concatenation
+    (400). The package this commit leaves: `0fead8c7…4ad1`.
+  - **The authority.** The seat's answers of 2026-12-05,
+    [`2026-12-05_s-ganl-commit-order-D1-r3-notes-and-pi1-read_design-to-code_answers.md`](results/raw/2026-12-05_s-ganl-commit-order-D1-r3-notes-and-pi1-read_design-to-code_answers.md)
+    (`1fe05d30…3cc8`, at `c1617c4`, line 19): "**Q-5a — (a).** R; then A, the run and B; then 5a (blk:121–123), in a
+    window of its own: the two join-class cases (bld §2 item 6) added to R's `selftest.py`, the self-test run over
+    R's package with them, then the render of record in G-DATA's environment; the commit "s — ids of record" with
+    `data/s/ids/`, its admit lines, the render's raw, PI-1's download raw (§6) and the entry." The seat's answers of
+    2026-12-02,
+    [`2026-12-02_s-build-read-and-departures_design-to-code_answers.md`](results/raw/2026-12-02_s-build-read-and-departures_design-to-code_answers.md)
+    (`2ae619b1…cf47`, at `aabcb47`, line 40): "**Ruled:** the two cases are added to the self-test in 5a's commit
+    ("s — ids of record"), before the render of record runs; the whole-render backstop ("the first read rendered
+    whole is not the concatenation", m43's killer) stands meanwhile." The seat's answers of 2026-12-03,
+    [`2026-12-03_s-block-v4-and-ganl-prebuild-answers-and-dpo-C-classing_design-to-code_answers.md`](results/raw/2026-12-03_s-block-v4-and-ganl-prebuild-answers-and-dpo-C-classing_design-to-code_answers.md)
+    (`55121d8e…d180`, at `10eebba`, line 19): "**Q6 (K7) — canonical ids.** s renders its own texts and reproduces
+    no BK sequence (v4:222–224); one rule for every passage — the canonical encoding of its text, the join
+    assertions on it (v4:217–221)". The PI's routing of 2026-12-06, item 6,
+    [`2026-12-06_s-ganl-C-1-answers_pi-routing.md`](results/raw/2026-12-06_s-ganl-C-1-answers_pi-routing.md)
+    (`45951c14…b9b1`, at `c06500f`, line 20): "… then 5a; then LOCK-s v0.1 [go]." The coordinating session's
+    message of 2026-12-06, after its check of the commit window's report: "Next, per the PI's routing of 2026-12-06
+    (item 6): 5a in its own window, then LOCK-s v0.1."
+  - **The two cases** (`valence_core/s/selftest.py` +9 −0, `1cb42cda…4758` to `f900f150…fe7f`), after its five
+    merge cases, each a render under the self-test's merging tokenizer over its two toy plans:
+    - `choice->answer`: the pattern `<|assistant|>\n Zone W6`; it expects the label loop's prefix check, "a choice
+      turn is not a prefix of itself with its answer", the class's only prefix assertion (it has no `join` call);
+    - `answer->zone`: the pattern ` Zone W6<|endoftext|>\n<|user|>\nYou are`; it expects "class answer->zone".
+
+    Each pattern spans its boundary and occurs nowhere earlier in the build (the raw's "The two cases" says why),
+    and each case checks the stop's message, so a stop at any other check fails it. The whole-render backstop stands.
+  - **The window,** granted by the coordinating session for 5a on `d38c004`: ten calls, each its own, in order,
+    from the kit at `ba6ae348…7391`: `run.sh` check, selftest, hashes, render and after; `commit.sh` fill, place and
+    gate; the commit; `commit.sh verify`. Calls 1–5 passed before this entry was filled at call 6; the window's
+    report to the coordinating session carries every call's output.
+  - **The self-test** (call 2), from a scratch overlay: the base's `git archive` of `valence_core`, `data/s/pool`
+    and `scripts/s_sessions.py`, with the kit's `selftest.py` copied over, checked at 5a's 12-file manifest (commit
+    R's, with the new `selftest.py`) and at the package digest `0fead8c7…4ad1`. Under the venv's interpreter
+    (`./python -I -B`, `nice -n 19`, `TMPDIR` its own new folder), reached by a `cd` through a glob so that no guard
+    marker was in any argument: exit 0, stderr 0 B, 9 s. Its stdout was byte-equal to the 246 lines
+    declared before the window: kit9's 244 over commit R's package (lines 2906–3149 of commit R's windows raw,
+    [`2026-12-06_s-r_windows.txt`](results/raw/2026-12-06_s-r_windows.txt)), with the two cases' PASS lines after
+    `answer->reinforced`'s and the last line "SELFTEST: ALL PASS (245 of 245)".
+  - **The hashes** (call 3), from the same overlay: exit 0, stderr 0 B; line 1, the package's digest
+    `0fead8c7f27330505338eed21343f7af11c3d562089b4058c1d4fda9e7844ad1`, as predicted before the window by the
+    digest's form in shell (m's `package_sha256_of`; the same form gives commit R's `ae7b4132…be0a`); lines 2–12,
+    the closure, kit9's.
+  - **The render** (call 4): the tree's `scripts/s_sessions.py render`, the committed render at the base with no
+    tracked change, offline (`HF_HUB_OFFLINE=1`, `TRANSFORMERS_OFFLINE=1`), `--pi-date 2026-12-06`, into a new
+    folder in the scratch: exit 0, 5 s. Its stdout: the environment, Python 3.12.9, transformers 5.5.0
+    and tokenizers 0.22.2, G-DATA's (`check_environment` refuses any other); the three tokenizer files, each "= the
+    manifest's"; then the report. Its stderr, 1 line, is whole in the raw.
+    - The tokenizer folder held exactly n's three files, each at n's ids manifest's sha256: `tokenizer_config.json`
+      `fff5b944…3fc7` and `special_tokens_map.json` `78afb564…e2f2` from PI-1's download; `tokenizer.json`
+      `73fd5254…ecca` from the laptop's HF cache, the hub snapshot n's renders used, copied by `cd` and a redirect.
+    - The labels and the eos id are n's ids manifest's; the render asserted the label ids equal to n's `labels.json`
+      'space' tails. The plans, the pool and the spec are at `schema.py`'s pins.
+  - **`after`** (call 5), read-only in the repository, printing no id (by `jq` and `shasum`, with `sed`, `wc`, `ls`,
+    `pgrep`, git's `rev-parse`, `status`, `diff --cached` and `ls-files`, and the shell's text tools; it writes only
+    its log and four counts, in the scratch): the report's counts and joins those declared before the window, its
+    files and digest the manifest's; the manifest's eleven keys (schema `s-ids-v1`, the environment, n's three
+    tokenizer sha256s, s's spec, plans and pool pins, the PI date, the three conventions, the counts and joins, each
+    file's sha256 and records); `segments.json`'s zone, reinforced and label keys n's 12 labels, its label ids n's
+    'space' tails, its close two ids with n's eos id first, its 528 choice turns distinct with each ordered pair's
+    four lines; `passages.jsonl`'s 4,000 records distinct (main 160 × 2 × 10, R 40 × 2 × 10), each ending in the
+    close. Descriptive: the passages' lengths,
+    min 71, max 78, total 311901 ids.
+  - **The files, as committed** under `data/s/ids/`:
+    - `MANIFEST.json` `6f4f4d8b44cd0bd5a92d1c2f8148a0870e797a0944c6231ef21e88313937fb26`;
+    - `segments.json` `aaa2328a98d73208e874ba1f8dad18026b8c16400d8ad4424fe1f75b5909ce95`;
+    - `passages.jsonl` `f329a9ece593d30b7db607a2e88a1e0f7ab5c05b17bba4193af2cfd623d92ef6`, 4,000 lines.
+  - **The `.gitignore` admit,** in s's form (named files, as `data/s/pool/`'s and `data/s/gates/`'s): after line
+    451 (`!/data/s/gates/G-ANL-s.json`), ten lines: a blank line, a four-line comment, then `!/data/s/ids/`,
+    `/data/s/ids/*` and the three files by name (lines 457–461); +10 −0. Shown by tool to admit those three paths
+    only:
+    - before the window, in a scratch repository of its own (`core.excludesFile` `/dev/null`) holding empty files
+      at sixteen paths, `git status --porcelain --ignored -uall -- data` under HEAD's `.gitignore` and under the
+      new one: only the three files' lines change, from `!!` to `??`. The four others under `data/s/ids/` (a hidden
+      `.tmp`, a `.bak`, another name and a `MANIFEST.json` in a subfolder) stay ignored, by line 440 (`/data/s/*`)
+      before and line 458 (`/data/s/ids/*`) after; `git check-ignore -v -n` names line 440 for the three before and
+      their own lines, 459–461, after; the nine elsewhere, under `data/s/` and `data/n/`, keep their status lines
+      and their deciding lines (the two under `data/n/ids/` have none, under either file). The proof's first run;
+      its output is whole in the raw;
+    - in the window, `gate` asserted that, with the admit placed, `git status --porcelain -uall -- data/s/ids` lists
+      the three files `??` alone and none ignored, and staged them by `git add` without `-f`.
+  - **PI-1's download raw,**
+    [`2026-12-04_s-pi1-download_out.txt`](results/raw/2026-12-04_s-pi1-download_out.txt)
+    (`cbb558fe…b474`, 196 lines): downloaded on the PI's word of 2026-12-04, placed untracked on 2026-12-05 (the
+    PI's "Place both") and read PASS by the seat (its raw of 2026-12-05, §6); committed here unchanged, as §1 item 2
+    has it.
+  - **How this entry was made:** drafted and blind-checked before the window, as a template; in the window,
+    `commit.sh fill` filled its marked values from the tools' output, each asserted, and asserted that none was
+    left, nor any of the drafting's `[[…]]` tokens. The render's raw was built there too, from its template and the
+    run's outputs whole, masked (`438c25c8…3169`, 550 lines).
+  - **Values-check:** two blind values-checks before the window, their reports committed whole with Code's
+    dispositions,
+    [`2026-12-06_s-ids_valuescheck.md`](results/raw/2026-12-06_s-ids_valuescheck.md) (`f832fe7e…0086`,
+    724 lines).
+    - **V1,** of the kit whole (its scripts, predictions and templates, and the files it places) and the last
+      stand-in run's fills: 78 items (72 CONFIRMED, 3 IMPRECISE, 2 FAIL, 1 NOT CHECKABLE) and 19 observations. The
+      two FAILs, the placement date of PI-1's raw (2026-12-05, on the PI's "Place both"), and the three IMPRECISE
+      items (the raw's exit rule for the commit's own call; two departures widened: the venv probe's globs, and
+      three listings in two calls), applied as proposed. The NOT CHECKABLE item, the render's check of the
+      tokenizer folder against the checkpoint manifest, is the window's. Observations 1–3, 8–10, 15, 17 and 18
+      applied; 4–7, 11–14, 16 and 19 no change.
+    - **V2,** of every change since V1, of the dispositions of V1, and of this raw as first built and this line
+      filled from it: 54 items (50 CONFIRMED, 2 IMPRECISE, 0 FAIL, 2 NOT CHECKABLE) and 10 observations. The two
+      IMPRECISE items, the tools that `after` runs (this entry names git's `status`, `diff --cached` and
+      `ls-files` now) and one disposition's wording, applied as proposed; the two NOT CHECKABLE items, Code's
+      reading of the venv's library and the window's request, no change. Observations 1, 3–7, 9 and 10 applied; 2
+      and 8 no change.
+    - **Not checked:** Code's changes after V2 (in this entry, the `after` bullet, the departures' head and their
+      identifiers row, and this line; the raw's head and the dispositions; two scratch tools): no blind check has
+      read them.
+    - **The checks' own departures,** seven each, for the seat. Two of V1's were against its brief's rule 4: its
+      first listed the stand-in runs' overlay folders' file names, and its seventh put a guard word into two git
+      processes' argv (a path under the adapters folder) and printed one count. V2's fifth printed V1's agent id
+      once in tool output.
+  - **Committed by path:** `.gitignore`; `RESULTS.md` (this entry); the three files under `data/s/ids/`; PI-1's
+    raw, the render's raw and the values-check raw; `valence_core/s/selftest.py`. The commit-time count of the
+    home-folder prefix over the staged diff is 0. Nothing ran on a model, the pod or the volume.
+  - **Next,** as routed: LOCK-s v0.1, which binds the ids' manifest (`6f4f4d8b…fb26`), the analyzer's sha256
+    (`a3708492…d593`) and the package as it then stands (`0fead8c7…4ad1`). **Not pushed.**
+  - **Departures, for the seat** (Code's, after its message carrying the commit window's report, through its count
+    of those calls: 148 tool calls, 90 of them Bash, the count included. Those Code knows of, from a memo kept as
+    the calls ran and from a sweep of the session's transcript, read by class, with what the values-check found;
+    no blind check has swept the calls for completeness, so this list claims none. Code's after the count are in
+    the window's request and its report.)
+    - **The session's transcript,** read by `/usr/bin/grep -n -F`, `sed -n`, `tail -n +N`, `wc -l` and `jq` in 11
+      calls: the coordinating session's two messages of 2026-12-06 by their records, written whole into scratch
+      (`5a/vc/`) for the values-check; the tool calls from the report's message on, their inputs masked, into
+      scratch (`5a/sweep/`, whose lines naming the transcript's folder keep the user's name in it); their results
+      counted and attributed for guard words. Prints held record line numbers, types and times, the coordinating
+      session's id in a message's opening tag (three calls), a tool call's id cut short, and masked excerpts.
+    - **The interpreter's name in command text,** four commands, none invoking it: a path test of the venv's
+      interpreter in the venv probe; and the name as data, in an `echo` of the render's declared first stdout line
+      (into `pred/render_head.txt`), in the `printf` that wrote the commit message's template, and in the heredoc
+      that wrote the stand-in render.
+    - **Globs the shell expanded:** in the venv probe, inside a subshell, `cd jl*/.venv` and a `/usr/bin/grep` of
+      `pyvenv.cfg`, then `cd lib`, `set -- py*` (its count printed: 1) and `cd py*/site-packages`, then a name-only
+      `ls -d` of the two libraries' dist-info folders by two globs expanded into `ls`'s arguments; in `tokcopy.sh`,
+      inside a subshell under the HF cache, the hub's model folder by an array glob
+      (`models--allenai--Ol*-3-1125-32B`, one match) and `cd` into its pinned snapshot, then `cat tokenizer.json`
+      redirected into scratch. No program's argv held a guard marker.
+    - **Guard words printed as file text,** never in an argument: 12 tool results, by a count over the transcript,
+      reads of files whose text names the checkpoint manifest's folder, the venv's folder or the hub's model names:
+      five memory files (the index among them); `valence_core/n/ids.py`, by Read and by a `grep -n`; `RESULTS.md`
+      (twice); n's render raws of 2026-11-16 and 2026-11-19; PI-1's raw.
+    - **Git outside the list of record's item 1,** none on a ckpt or reports path: in the repository, read-only,
+      `git rev-parse HEAD` printed and `git status --porcelain --untracked-files=no | wc -l`, once each, and
+      `git config --global --get` and `--system --get core.excludesFile`, each printed only as set or unset. In
+      scratch repositories of their own: for the admit's proof (one run), `git init`, `git -C … config
+      core.excludesFile /dev/null`, `git status --porcelain --ignored -uall` and `git check-ignore -v -n --stdin`;
+      for the stand-in tests (seven runs: `ok` twice, then `bad-selftest`, `bad-env`, `bad-passages`, `bad-label`
+      and `bad-tail`), `git init`, the stand-in identity, `git add -A`, commits and the kit's own git reads and
+      writes (`git archive`, `git add --pathspec-from-file`, the commit), the stand-in's 16 files copied from the
+      tree, each after `git rev-parse HEAD:<path>` equalled `git hash-object`.
+    - **Outside the repository, the HF cache and the scratch:** one existence test of git's ignore file under the
+      home folder's `.config` (present; nothing read).
+    - **A hash list abbreviated otherwise than by `cut`:** kit9's `drafts.sha256` printed with each sha256
+      shortened by `sed -E` to its first eight and last four characters.
+    - **Identifiers in command text:** the residue pattern (`lib.sh`'s, with the home folder's name and both
+      sessions' ids by head and tail) as a `grep -c` pattern over PI-1's raw (count 0), and a shorter pattern, the
+      home folder's name and this session's id's head, over the admit's output (count 0); the transcript's path,
+      holding the home folder and this session's id, in the transcript's calls above; in the sweep's extraction,
+      `sed` mask patterns holding the two sessions' ids and the scratch root, the repository's path and the home
+      folder, each with the user's name in it, and the user's name and both ids' heads in a `grep -c` over its
+      output.
+    - **Rows uncertain, for the seat:** one `cat -A` that failed (BSD `cat`), nothing printed; `awk` widths and a
+      `grep -c` of non-ASCII over `selftest.py`; a `grep -n` of `.gitattributes` for the data folders' lines; three
+      name-only `ls` of `results/raw` piped to `grep`, in two calls; the kit's `pgrep -f` counts of interpreter
+      processes in the stand-in runs.
+
 - 2026-12-06 — **s — G-ANL-s's canonical run (s v0.2 §3 "G-ANL-s", §8 step 6): PASS. `scripts/s_analyze.py ganl`
   ran once, on b4 at `9e530fd` (commit A, on commit R `15ddd59`, on the coordinating session's notes commit
   `c06500f`), in the commit window the coordinating session granted for R, A, this run and B: its battery 175/175,

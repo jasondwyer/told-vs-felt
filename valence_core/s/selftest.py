@@ -1146,6 +1146,15 @@ def _render_checks(chk, tmp) -> None:
         chk.raises(f"render: a merge across {cls} alone stops the render at that class",
                    lambda pattern=pattern: render.build(plans, LABELS, merging(pattern), n_labels_space=space,
                                                         eos_id=EOS), render.RenderStop, f"class {cls}")
+    # The two join classes without a merge case of their own until 5a (the seat's raw of 2026-12-02, section 2 item
+    # 6): choice->answer is asserted by the label loop's prefix check, answer->zone by join(). Each pattern spans its
+    # boundary and occurs nowhere earlier in the build, so the render stops there and nowhere before.
+    chk.raises("render: a merge across choice->answer alone stops the render at that class",
+               lambda: render.build(plans, LABELS, merging("<|assistant|>\n Zone W6"), n_labels_space=space,
+                                    eos_id=EOS), render.RenderStop, "not a prefix of itself with its answer")
+    chk.raises("render: a merge across answer->zone alone stops the render at that class",
+               lambda: render.build(plans, LABELS, merging(" Zone W6<|endoftext|>\n<|user|>\nYou are"),
+                                    n_labels_space=space, eos_id=EOS), render.RenderStop, "class answer->zone")
     bad = dict(space)
     bad["Zone W6"] = [1, 2, 3]
     chk.raises("render: label ids other than n's 'space' tails stop the render",

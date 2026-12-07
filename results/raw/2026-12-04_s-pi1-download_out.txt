@@ -1,0 +1,196 @@
+PI-1, route (ii): the download of n's two tokenizer configs at the checkpoint's pinned revision (s, 5a)
+The window's raw, written by its step 4 from steps 1-3's files. No absolute path, no clock time.
+
+== req/dl.sh, sha256 c95f2783331abd7aae4220b59c0dd217dcf90ba895b9d311c3939182e4ff3f83, 147 lines, verbatim
+#!/bin/bash
+# PI-1, route (ii): the PI's word of 2026-12-04, "(ii) n-build downloads"; the seat's raw of 2026-12-02, :11, :104.
+# The two tokenizer configs n's render used, fetched at the checkpoint's pinned revision, each checked against n's
+# ids manifest before any use. Run from the pi1 folder, one step per call:
+#   /bin/bash req/dl.sh STEP REPO_ROOT
+#   1 pre    the tools; n's ids manifest pinned and read; dl/ made, new and empty
+#   2 get    each file over https into dl/NAME.part, the URL handed to curl in a config file (curl -q -K)
+#   3 check  each .part's size and sha256 against the manifest; both renamed to NAME only if both pass
+#   4 raw    out/raw.txt: this script, step 2's two configs, and steps 1-3's output
+# Any FAIL or nonzero exit ends the window, with nothing retried. No Python. Prints no absolute path.
+set -u
+STEP="${1:?usage dl.sh STEP REPO_ROOT}"
+R="${2:?usage dl.sh STEP REPO_ROOT}"
+
+HUB_REPO="allenai/OLMo-2-0325-32B-Instruct"     # in this file and step 2's configs only, never in an argv
+REV="b96024342a77a69aa0dda815c3454a671f477463"     # G-DATA's pin, results/raw/2026-11-06_n-gdata.md:64
+MAN_REL="data/n/ids/MANIFEST.json"
+MAN="$R/$MAN_REL"
+MAN_COMMIT="516b60f"                               # the manifest's last commit
+MAN_BLOB="3b8682db3b7c5d4e33232f72c78bd7c94ef1ac18"
+FILES="tokenizer_config.json special_tokens_map.json"
+
+exp_sha() {
+  case "$1" in
+    tokenizer_config.json) echo "fff5b9441e8fe1d696eebed3541e719776e5b096692ef38cea68b891fc4f3fc7" ;;
+    special_tokens_map.json) echo "78afb564e81264029b25f9caf24bda2521d5bdaeff5cd3fdbc01d3da2e8ce2f2" ;;
+    *) echo "none" ;;
+  esac
+}
+exp_bytes() {
+  case "$1" in
+    tokenizer_config.json) echo "4869" ;;
+    special_tokens_map.json) echo "581" ;;
+    *) echo "none" ;;
+  esac
+}
+fail() { echo "FAIL: $*"; exit 1; }
+sha() { shasum -a 256 "$1" | cut -c1-64; }
+man_sha() { jq -r --arg f "$1" '.tokenizer_files[$f]' "$MAN"; }
+
+[ -f req/dl.sh ] && [ -d out ] || fail "not run from the pi1 folder"
+
+step1() {
+  echo "step 1 (pre)"
+  echo "tools: $(/usr/bin/curl --version | head -1 | cut -d' ' -f1-2) | $(jq --version)" \
+    "| shasum $(shasum --version) | $(git --version) | bash $BASH_VERSION"
+  [ "$(ls -A out | tr '\n' ' ')" = "1.err 1.out " ] || fail "out holds more than this step's two files"
+  echo "HEAD $(git -C "$R" rev-parse HEAD)"
+  git -C "$R" ls-files --error-unmatch -- "$MAN_REL" > /dev/null 2>&1 || fail "$MAN_REL is not tracked"
+  git -C "$R" diff --quiet HEAD -- "$MAN_REL" || fail "$MAN_REL differs from HEAD"
+  b="$(git -C "$R" rev-parse "HEAD:$MAN_REL")"
+  b0="$(git -C "$R" rev-parse "$MAN_COMMIT:$MAN_REL")"
+  [ "$b" = "$MAN_BLOB" ] && [ "$b0" = "$MAN_BLOB" ] || fail "$MAN_REL is blob $b at HEAD and $b0 at $MAN_COMMIT"
+  echo "$MAN_REL: blob $b at HEAD and at $MAN_COMMIT, no working change; sha256 $(sha "$MAN")"
+  for f in $FILES; do
+    m="$(man_sha "$f")"
+    [ "$m" = "$(exp_sha "$f")" ] || fail "$f: the manifest has $m, the request $(exp_sha "$f")"
+    echo "expected $f: $(exp_bytes "$f") bytes; sha256 $m (the manifest's, equal to the request's)"
+  done
+  [ -e dl ] && fail "dl exists"
+  mkdir dl || fail "mkdir dl"
+  [ -z "$(ls -A dl)" ] || fail "dl is not empty"
+  echo "dl: made, new and empty"
+  echo "PASS: step 1 (pre)"
+}
+
+step2() {
+  echo "step 2 (get)"
+  [ -d dl ] && [ -z "$(ls -A dl)" ] || fail "dl is not step 1's new empty folder"
+  for f in $FILES; do
+    [ -e "out/$f.cfg" ] && fail "out/$f.cfg exists"
+    printf 'url = "https://huggingface.co/%s/resolve/%s/%s"\n' "$HUB_REPO" "$REV" "$f" > "out/$f.cfg"
+    /usr/bin/curl -q -K "out/$f.cfg" --fail --location --globoff --silent --show-error \
+      --proto '=https' --proto-redir '=https' --connect-timeout 30 --max-time 120 --max-filesize 1048576 \
+      --output "dl/$f.part" --dump-header "out/$f.hdr" \
+      --write-out "$f: http %{http_code}; bytes %{size_download}; redirects %{num_redirects}; url %{url}\n"
+    rc=$?
+    [ "$rc" = 0 ] || fail "$f: curl exit $rc"
+    [ -f "dl/$f.part" ] || fail "$f: no dl/$f.part"
+    tr -d '\r' < "out/$f.hdr" | awk '{ l = tolower($0) }
+      l ~ /^http\// || l ~ /^(x-repo-commit|etag|x-linked-etag|content-length):/ { print "  " $0 }'
+  done
+  echo "PASS: step 2 (get) -- two .part files, not yet checked and not used"
+}
+
+step3() {
+  echo "step 3 (check, before any use)"
+  ok=1
+  for f in $FILES; do
+    p="dl/$f.part"
+    [ -f "$p" ] || fail "$f: no $p"
+    n="$(wc -c < "$p" | tr -d ' ')"
+    s="$(sha "$p")"
+    m="$(man_sha "$f")"
+    if [ "$m" = "$(exp_sha "$f")" ] && [ "$n" = "$(exp_bytes "$f")" ] && [ "$s" = "$m" ]; then
+      echo "ok   $f: $n bytes; sha256 $s, the manifest's"
+    else
+      echo "FAIL $f: $n bytes (expected $(exp_bytes "$f")); sha256 $s (the manifest's $m)"
+      ok=0
+    fi
+  done
+  [ "$ok" = 1 ] || fail "a file is not the manifest's -- nothing renamed, nothing used"
+  for f in $FILES; do mv -n "dl/$f.part" "dl/$f" || fail "mv dl/$f.part"; done
+  for f in $FILES; do
+    [ -f "dl/$f" ] && [ ! -e "dl/$f.part" ] || fail "$f: not renamed"
+    [ "$(sha "dl/$f")" = "$(exp_sha "$f")" ] || fail "$f: not the manifest's after the rename"
+  done
+  [ "$(ls -A dl | wc -l | tr -d ' ')" = 2 ] || fail "dl does not hold exactly the two files"
+  echo "dl holds: $(ls -A dl | tr '\n' ' ')"
+  echo "PASS: PI-1 download -- tokenizer_config.json and special_tokens_map.json, each at n's ids manifest's sha256"
+}
+
+step4() {
+  [ -e out/raw.txt ] && fail "out/raw.txt exists"
+  for n in 1 2 3; do
+    [ -f "out/$n.out" ] && [ -f "out/$n.err" ] && [ -f "out/$n.exit" ] || fail "step $n's out, err or exit file"
+    [ "$(cat "out/$n.exit")" = "exit 0" ] || fail "step $n did not exit 0"
+  done
+  {
+    echo "PI-1, route (ii): the download of n's two tokenizer configs at the checkpoint's pinned revision (s, 5a)"
+    echo "The window's raw, written by its step 4 from steps 1-3's files. No absolute path, no clock time."
+    echo
+    echo "== req/dl.sh, sha256 $(sha req/dl.sh), $(wc -l < req/dl.sh | tr -d ' ') lines, verbatim"
+    cat req/dl.sh
+    for f in $FILES; do
+      echo
+      echo "== out/$f.cfg, curl's config as step 2 wrote it, verbatim"
+      cat "out/$f.cfg"
+    done
+    for n in 1 2 3; do
+      echo
+      echo "== step $n: $(cat "out/$n.exit"); stderr $(wc -c < "out/$n.err" | tr -d ' ') bytes; its stdout, verbatim"
+      cat "out/$n.out"
+      if [ -s "out/$n.err" ]; then echo "-- its stderr, verbatim"; cat "out/$n.err"; fi
+    done
+  } > out/raw.txt
+  echo "out/raw.txt: $(wc -l < out/raw.txt | tr -d ' ') lines; sha256 $(sha out/raw.txt)"
+  echo "PASS: step 4 (raw)"
+}
+
+case "$STEP" in
+  1) step1 ;;
+  2) step2 ;;
+  3) step3 ;;
+  4) step4 ;;
+  *) fail "STEP is 1, 2, 3 or 4" ;;
+esac
+
+== out/tokenizer_config.json.cfg, curl's config as step 2 wrote it, verbatim
+url = "https://huggingface.co/allenai/OLMo-2-0325-32B-Instruct/resolve/b96024342a77a69aa0dda815c3454a671f477463/tokenizer_config.json"
+
+== out/special_tokens_map.json.cfg, curl's config as step 2 wrote it, verbatim
+url = "https://huggingface.co/allenai/OLMo-2-0325-32B-Instruct/resolve/b96024342a77a69aa0dda815c3454a671f477463/special_tokens_map.json"
+
+== step 1: exit 0; stderr 0 bytes; its stdout, verbatim
+step 1 (pre)
+tools: curl 8.7.1 | jq-1.7.1-apple | shasum 6.02 | git version 2.39.5 (Apple Git-154) | bash 3.2.57(1)-release
+HEAD 10eebba6661b7960f191fb1fe29fbefe2d4dcebb
+data/n/ids/MANIFEST.json: blob 3b8682db3b7c5d4e33232f72c78bd7c94ef1ac18 at HEAD and at 516b60f, no working change; sha256 53a8cd74fd3427acb618ab2a3c9034f0b6ed4a2dd5e197bd5a865aa23ce699d8
+expected tokenizer_config.json: 4869 bytes; sha256 fff5b9441e8fe1d696eebed3541e719776e5b096692ef38cea68b891fc4f3fc7 (the manifest's, equal to the request's)
+expected special_tokens_map.json: 581 bytes; sha256 78afb564e81264029b25f9caf24bda2521d5bdaeff5cd3fdbc01d3da2e8ce2f2 (the manifest's, equal to the request's)
+dl: made, new and empty
+PASS: step 1 (pre)
+
+== step 2: exit 0; stderr 0 bytes; its stdout, verbatim
+step 2 (get)
+tokenizer_config.json: http 200; bytes 4869; redirects 1; url https://huggingface.co/allenai/OLMo-2-0325-32B-Instruct/resolve/b96024342a77a69aa0dda815c3454a671f477463/tokenizer_config.json
+  HTTP/2 307 
+  content-length: 324
+  x-repo-commit: b96024342a77a69aa0dda815c3454a671f477463
+  x-linked-etag: "febb2c4c36d72eecc6ed5a561dd6cedbab6243b6"
+  HTTP/2 200 
+  content-length: 4869
+  etag: "febb2c4c36d72eecc6ed5a561dd6cedbab6243b6"
+  x-repo-commit: b96024342a77a69aa0dda815c3454a671f477463
+special_tokens_map.json: http 200; bytes 581; redirects 1; url https://huggingface.co/allenai/OLMo-2-0325-32B-Instruct/resolve/b96024342a77a69aa0dda815c3454a671f477463/special_tokens_map.json
+  HTTP/2 307 
+  content-length: 328
+  x-repo-commit: b96024342a77a69aa0dda815c3454a671f477463
+  x-linked-etag: "9d133a8f4995ff315a8a3e68dbba03409d214a8e"
+  HTTP/2 200 
+  content-length: 581
+  etag: "9d133a8f4995ff315a8a3e68dbba03409d214a8e"
+  x-repo-commit: b96024342a77a69aa0dda815c3454a671f477463
+PASS: step 2 (get) -- two .part files, not yet checked and not used
+
+== step 3: exit 0; stderr 0 bytes; its stdout, verbatim
+step 3 (check, before any use)
+ok   tokenizer_config.json: 4869 bytes; sha256 fff5b9441e8fe1d696eebed3541e719776e5b096692ef38cea68b891fc4f3fc7, the manifest's
+ok   special_tokens_map.json: 581 bytes; sha256 78afb564e81264029b25f9caf24bda2521d5bdaeff5cd3fdbc01d3da2e8ce2f2, the manifest's
+dl holds: special_tokens_map.json tokenizer_config.json 
+PASS: PI-1 download -- tokenizer_config.json and special_tokens_map.json, each at n's ids manifest's sha256

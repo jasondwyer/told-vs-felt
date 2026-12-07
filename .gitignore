@@ -449,3 +449,13 @@ __pycache__/
 !/data/s/gates/
 /data/s/gates/*
 !/data/s/gates/G-ANL-s.json
+
+# PROPOSAL-s's ids of record (s v0.2 §2.2, §8 step 5, 5a; the build block's K7; scripts/s_sessions.py render): the
+# segments and the 4,000 reserve passages' token ids, rendered once on the laptop in G-DATA's environment, with
+# MANIFEST.json (each file's sha256 and record count). Record, not cache (ledger 27): the session loads them from
+# here by sha256 (render.load). Named one by one; anything else under data/s/ids/ stays ignored.
+!/data/s/ids/
+/data/s/ids/*
+!/data/s/ids/MANIFEST.json
+!/data/s/ids/segments.json
+!/data/s/ids/passages.jsonl
