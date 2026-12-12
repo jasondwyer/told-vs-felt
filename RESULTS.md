@@ -21,6 +21,497 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-12 — **The coordinating session's notes on the PI's three routings since `3c85e72`: the seat's close read
+  of LOCK-s v0.1's commit and of the notes commit on it (PI date 2026-12-11; "Route as given"), its answers to
+  n-build's step-8 block (PI date 2026-12-11; "One sitting." before the block, "Route as given" after it), and its
+  read of step 8's BUILD with its rulings on n-build's second block (PI date 2026-12-12; "route as given"). The seat's
+  three raws and n-build's two blocks are committed here unchanged by path, with the three routing raws, n-build's
+  close lines on the BUILD's entry and on the lock's entry, and the coordinating session's close line on `3c85e72`'s
+  entry; the entry records step 8's windows through the BUILD's commit, and push #43 of `36b3992` and `3c85e72` on the
+  PI's "Push both". Item 8 of the routing of 2026-12-12, the push of the BUILD's commit and of this commit, reads
+  "[yours]".**
+  - **The seat's three raws,** each untracked and not ignored, hashed by tool against the block the PI pasted (sha256
+    in full, lines and bytes), read whole, and committed here unchanged; each ends on the slot "PI: ___", unfilled:
+    [`2026-12-11_s-lock-v0_1-committed-close-read_design-to-code_answers.md`](results/raw/2026-12-11_s-lock-v0_1-committed-close-read_design-to-code_answers.md)
+    (sha256 `dd7a8531…5543`, 89 lines, 25,332 bytes), the seventh sitting of the seat's thread, read at HEAD
+    `3c85e72` (origin's main `87e8bcd` at the sitting's first read, `3c85e72` at its last): its close read of LOCK-s
+    v0.1's commit and of the notes commit on it, its §7 the routing block, six items;
+    [`2026-12-11_s-step8-block-answers_design-to-code_answers.md`](results/raw/2026-12-11_s-step8-block-answers_design-to-code_answers.md)
+    (sha256 `2dab2305…a4ed`, 73 lines, 18,499 bytes), the same sitting's second raw, read at HEAD `3c85e72`: its
+    answers to n-build's step-8 block, its §5 the two questions for the PI (the folder for G-TIME-s's blind records;
+    the sitting), its §7 the routing block, twelve items; and
+    [`2026-12-12_s-step8-build-read-and-block-2-rulings_design-to-code_answers.md`](results/raw/2026-12-12_s-step8-build-read-and-block-2-rulings_design-to-code_answers.md)
+    (sha256 `222710a9…3941`, 81 lines, 23,920 bytes), the eighth sitting, read at HEAD `1a60528`: its read of the
+    BUILD and its rulings on n-build's second block, its §6 the routing block, eight items.
+  - **n-build's two blocks,** each placed untracked by n-build in a placement window the coordinating session granted,
+    then verified by tool (below), and committed here unchanged, as item 7 of the routing of 2026-12-12 orders:
+    [`2026-12-11_s-step8_code-to-design_Q1-Q3-and-D1-D4.md`](results/raw/2026-12-11_s-step8_code-to-design_Q1-Q3-and-D1-D4.md)
+    (sha256 `14aa548b…0a6b`, 194 lines, 16,953 bytes), which the seat's second raw of 2026-12-11 answers, and
+    [`2026-12-12_s-step8_code-to-design_check-a-rel-tau-no-end-line.md`](results/raw/2026-12-12_s-step8_code-to-design_check-a-rel-tau-no-end-line.md)
+    (sha256 `c597c025…cb7f`, 136 lines, 12,058 bytes), which the seat's raw of 2026-12-12 answers.
+  - **The routings,** each committed verbatim in the form of `3c85e72`'s routing raw, the record cut from the
+    coordinating session's transcript by tool, never retyped, the paste markup left out:
+    [`2026-12-11_s-lock-v0_1-close-read_pi-routing.md`](results/raw/2026-12-11_s-lock-v0_1-close-read_pi-routing.md)
+    (sha256 `45612ece…ca6a`, 48 lines): the block as the PI pasted it, 30 lines, and the PI's words after it, "Route
+    as given";
+    [`2026-12-11_s-step8-block-answers_pi-routing.md`](results/raw/2026-12-11_s-step8-block-answers_pi-routing.md)
+    (sha256 `8a0f0ba8…99bc`, 69 lines): the PI's words before the block, "One sitting. Also", the block, 45 lines,
+    and the words after it, "Route as given"; and
+    [`2026-12-12_s-step8-build-read_pi-routing.md`](results/raw/2026-12-12_s-step8-build-read_pi-routing.md)
+    (sha256 `3e0c1181…1913`, 41 lines): the message whole, 29 lines with no paste markup, the PI's words its last
+    line, "PI: route as given".
+    Each block follows the seat's routing section with as many items, worded apart: its head names the seat's raw with
+    its sha256 in full, its lines and bytes and the HEAD the seat read (the second and third also name the block the
+    raw answers), and says "Code commits by path; n-build and the coordinating session add their close lines."; it
+    leaves out the section's brackets but the push item's "[yours]" (and, in the second, item 8's). By `wc -w` over
+    the item lines, the first block's six items run to 266 words against §7's 177: it adds the lock's figures (item
+    1), the hourly price and the seat's reads by D_s (item 2), the departure sets (item 3) and the three dated notes'
+    content (item 4). The second's twelve run to 457 against 287: items 1–7 carry the answers' detail from the raw's
+    §1–§4 (145 of the 170 added words); its items 8 and 9 end "— PI: ___"; item 8's bracket reads "[seat's
+    default: as named]" where §7's reads "[confirm: as named]", the value the same; item 10 names the seat's two
+    slips; and item 11 leaves out §7's "as the coordinating session orders" (the order is below). The third's eight
+    run to 245 against §6's 252: it adds the recount's figures (item 1), "in sha256sum's form" (item 4), "hourly
+    price first" (item 5) and the departure sets (item 6, whose form notes leave out "or from the environment"), and
+    runs shorter in items 2, 3, 4 and 7.
+  - **The relays, verbatim:** each routing went whole to n-build and to the pod session, the block and the PI's words
+    set off between lines of dashes, each part equal by `cmp` to its part of the record, then (in the second and
+    third) the coordinating session's check of the seat's raw by tool, and what each item asks of that session. The
+    first (to n-build `ac23f108…7a31`, to the pod session `5af66ec9…9628`, each the text sent as `jq` extracted
+    it, with one final newline added) asked n-build for its close line on the lock's entry as a file and both sessions
+    for their step-8 plans first, item 3's form notes binding both. The second (`e52988a3…0f04`, `ababcbf1…2ac2`,
+    each equal by `cmp` to the text sent) gave the coordinating session's reading of items 8 and 9 and its order for
+    item 11 (below), told n-build that its drafts follow the rulings and that its W1 request comes next, and asked the
+    pod session for a short note, read-only, on what the rulings change in its plan or its `s8/` files and what it
+    needs from n-build's launch sets. The third (`9fd48864…d90d`, `6ad10cc8…3ab5`, each equal by `cmp` to the text
+    sent) gave n-build the order and the two windows of one name (below) and asked it for its close line on the
+    BUILD's entry as a file, to be placed byte for byte; it asked the pod session for a short note, read-only, on what
+    the records' by-name list changes in its W1b plan or its `s8/` files.
+  - **The PI's words since `3c85e72`:** "Push both" (PI date 2026-12-11), the PI's whole message, to the coordinating
+    session's question after `3c85e72`'s verify and screen, "Push 36b3992 and 3c85e72 to origin's main?" (the replies
+    offered: "Push both" and "Hold both"): push #43, recorded in the close line on `3c85e72`'s entry. Then the three
+    routings above, where "One sitting." answers its question "One pod sitting when the build is ready, or an early
+    respawn-only sitting too?" (the replies offered: "One sitting" and "Early respawn too"). Its other questions to
+    the PI in the span: whether to start the pod for a respawn-only first sitting, and whether to skip that sitting
+    and start once (both before the second routing); whether `../jspace-lab-box.noindex/s/gtime-v1/` is G-TIME-s's
+    blind-records folder (item 8 of the second routing, below); whether its next notes commit carries n-build's step-8
+    block (item 7 of the routing of 2026-12-12: both blocks); and whether to push the BUILD's commit now (item 8 of
+    the routing of 2026-12-12: "[yours]", open).
+  - **The first routing's items 1–4:** LOCK-s v0.1 stands as committed at `36b3992`, nothing to rule (item 1); step
+    8 on the coordinating session's windows, the pod session's first window after the push, the hourly price stated to
+    the PI before any pod start, and the seat's reads of each gate's entry and of LOCK-s v1.0's draft by D_s
+    2026-12-31 (item 2); the departures through `3c85e72` and the seat's three dated notes on its raw of 2026-12-08
+    (items 3 and 4), recorded in the close line on `3c85e72`'s entry.
+  - **Step 8 opened (PI date 2026-12-11, after push #43):** the coordinating session sent the pod session item 5 of
+    the PI's routing of 2026-12-08 and the PI's amendment of 2026-12-06 that it cites, each quoted verbatim from its
+    committed routing raw (`relay_pod.txt`, `82e66ecf…653f`, the text sent, with one final newline added), with
+    pointers into PROPOSAL-s v0.2 section 8 and LOCK-s v0.1 sections 10, 12 and 16, and asked for its plan, read-only
+    ((a)–(e)); it asked n-build for its part of step 8, read-only ((a)–(d)). The pod was read by the Runpod tool
+    three times in the span, its status EXITED each time, and the GPU type's price and stock once; nothing was
+    created, started, stopped or changed on Runpod.
+  - **The plans (PI date 2026-12-11):** the pod session's, a message, and the coordinating session's answers: the host
+    key in 2026-11-18's form; W3 one window that goes on at PASS, any failure sent to it word for word, a stop of the
+    pod the PI's word; a restart that passes the respawn checks keeps the backend; the box commands built so that only
+    the pin fill waits on the box; the first routing's form notes binding from then, the pod session's two files in
+    the system's temporary folder, written before the relay reached it, to be declared in its next record; its W1
+    request drafted read-only; the start asked of the PI, with the price, once n-build's plan is in. n-build's
+    `plan_v1.md` (`460a4bbc…8068`, 143 lines), then `plan_v2.md` (`e8e77944…f58e`, 195 lines), which supersedes it
+    and builds everything before any start: the coordinating session asked for its section (d) as a code-to-design
+    block for the seat (Q1–Q3 and D1–D4, D2's folder named), checked and placed before it goes to the PI, for its
+    W1 request when its drafts are ready, and for its close line on the lock's entry; and, on v2, put one start to the
+    PI, once the BUILD and both launch sets are frozen.
+  - **n-build's step-8 block (PI date 2026-12-11):** `block_v1.md` (`a66c0056…79e8`, 193 lines), checked by tool:
+    the form screens, the 16 sha256s it cites, 17 phrase checks of its quotations and the code lines at HEAD passed;
+    one citation failed (`n_sessions.py:1527–1530` for the identifier under the 4,096 window, which G-TIME-n's
+    self-test computes, at `:4745–4749`), sent as a finding (`b10da7ce…e4e5`, the text sent, with one final
+    newline added); `block_v2.md` (`14aa548b…0a6b`, 194 lines) corrected it in one hunk, the rest equal to v1. The
+    placement grant (`f550b5a9…0743`, the text sent, with one final newline added): a plain `cp` to its name under
+    `results/raw/`, `cmp`, its sha256, and a status listing two untracked raws. n-build's end notice, exit 0; the
+    verify by tool: the placed file equal to `block_v2.md` by `cmp` at its sha256, untracked; v1 and the seat's raw
+    unchanged; HEAD and origin's main `3c85e72`; nothing staged, no tracked diff. Given to the PI the same day for the
+    seat, with D2's folder asked for the PI's word.
+  - **The pod session's W1 (PI date 2026-12-11), laptop preparation in its scratch:** request v1 (`540e5d88…3fc9`,
+    278 lines) and grant v1 (`48bf4e04…8a11`, the text sent, with one final newline added), withdrawn unused when
+    request v2 crossed it; request v2 (`9871529a…69eb`, 364 lines) and grant v2 (`8595774f…65d0`, the text sent,
+    with one final newline added), with one change (n's manifest entry selected by an exact match on its key, written
+    as a bracketed pattern, against five top-level keys, four of them holding "Instruct" in their key or repo, with a
+    decoy case and a mutant) and its conditions (no removal; no interpreter, model or git write; nothing on Runpod or
+    the box); its section 7's tar into its notes folder, outside its scratch, not granted (the first routing's item 3:
+    writes in the session's scratch only), its `s8/` files to be re-touched by explicit path within every four days
+    instead. Its end line, exit 0; its report (`b13fbf6b…58d0`, 131 lines), read as sent from its transcript while
+    still queued, then as delivered, equal; the close check by tool: PASS (`2a950cde…f48f`, three notes for its
+    record): its 44 files at its table's hashes; `bash -n` clean on its 29 scripts; the box's address and port in none
+    of its `s8/` files; its 73 Bash texts from the grant's arrival with no removal, git write, remote shell or Runpod
+    call; its harness's mutation pass, the null mutant 125 of 125, 135 killed, the one declared equivalent surviving
+    as declared. Its departures, a–i of its report, go to the seat with its own record; none is adjudicated here.
+  - **The pod session's note on the one-sitting chain (PI date 2026-12-11),** after the second routing
+    (`25f50d58…8245`, 59 lines): checked by tool, forwarded verbatim to n-build (`cd144389…7bea`) and answered
+    (`7553538b…4025`): its section 3 for n-build's launch sets; a G-TIME-s with no end line the seat's word, for
+    n-build's next block; the stop after an early end the PI's word, to be asked with the start word and the price.
+    n-build's answer to its section 3 (`8c9119a9…6ca8`, 51 lines) went verbatim to the pod session
+    (`507f974a…5cd9`), with a departure for its record (below); the pod session's word on the chain's form
+    (`a38038c6…e235`, 22 lines: one box-side wrapper, and an observation that the draft's copy-back lists the output
+    folder where the seat's requirement is the copy-back by name) went verbatim to n-build (`068e3cae…dcc0`), with a
+    reply to the pod session (`894b0176…b2fb`); and n-build's answer (`ba4ed41f…ab02`, 19 lines: the pod session's
+    items 1–6 taken as written, the listing's change in W1') went verbatim to the pod session (`a129c718…f8b5`).
+  - **The pod session's re-touch (PI date 2026-12-12):** 1,999 files by `touch -c`: its 72 W1 files in `s8/` and its
+    two W1 requests by explicit path, its mutation run's 1,922 by their list, and its three connection files;
+    `test/runs/` left to lapse; no find, glob or removal; the next due by 2026-12-16. It read the files' times back by
+    `stat`, the class of raw (G) §1 item 2 (the seat, 2026-11-28: long listings printing sizes and times of a
+    session's own files, inert, no strike; "name-only everywhere"), as the coordinating session told it; the
+    coordinating session's grant v2 had asked for those times (its items 1 and 7), so the slip is on both sides; and
+    the message that told it so proposed `find -newer` as the check after a re-touch, which the same grant's item 4
+    keeps off `s8/` (corrected in the next reply: a `-nt` test per listed path, names only).
+  - **n-build's W1 (PI date 2026-12-12), step 8's model-free window on `3c85e72`:** request (`2167106a…8df1`, 204
+    lines): six steps of one script (place, check, selftest, hashes, analyze, mutants); the precheck by tool,
+    read-only and with no interpreter: PASS (the 15 kit files at their sha256s; the 208 mutants' list re-derived; the
+    overlays equal to the coordinating session's own archive of the base with the drafts over it, by `diff -rq`; the
+    package's diffs read whole and the driver scanned); the grant (`e78ee925…761d`): each step its own call, the
+    mutation pass capped at 3 h, no commit, other interpreter or repository write, with one observation (the driver's
+    `_spawn` starts its second process without the parent's `-I` and `-B`) and the seat block asked for (D3's bitwise
+    bar against check (a), whether the campaign masks `rel`/`TAU`, and a G-TIME-s with no end line). Its end notice,
+    "W1 ended; the last step's exit: 0"; the close check by tool: PASS (`cb810c4c…5c62`): nothing in the repository
+    newer than the grant (a pruned `find`, 0 names); the self-test 382 of 382; the package `14cceb56…558c` and the
+    closure `287b112e…7d89`; the battery 175 of 175; the mutation pass, the null mutant PASS and 207 killed, none
+    surviving; one observation: the self-test's two box sections each fail as one when a check dies, so 12 of the 101
+    new mutants died by a crash, 6 of them undeclared. Its report (`a550b935…3ee9`, 130 lines), checked by tool:
+    PASS, with the close note's wording corrected (the checks a dying section ran before the crash are dropped, one
+    FAIL line in their place).
+  - **n-build's second block (PI date 2026-12-12):** `block_v1.md` (`c597c025…cb7f`, 136 lines), its three items,
+    checked by tool (the form, its header's thirteen sha256s, each quotation and line citation): PASS; its placement
+    window granted with the report check (`284fb556…eaa2`): one call, refused if the target exists, a plain `cp`,
+    its sha256 and `cmp`, and a status of that path. n-build's end notice, exit 0; the verify by tool
+    (`f6c5b5a3…e71c`): the placed file equal to the block by `cmp` at its sha256, untracked; HEAD and origin's main
+    `3c85e72`; nothing staged, no tracked diff; n-build's one call, read from its transcript, the granted form. Given
+    to the PI for the seat.
+  - **W1' (PI date 2026-12-12), step 8's second model-free window on `3c85e72`:** request (`e08291de…13e8`, 220
+    lines): the six steps again, on the revised drafts; the precheck by tool, read-only and with no interpreter: PASS
+    (16 kit files at their sha256s; the 251 mutants' list re-derived; the overlay equal to the base and the drafts;
+    the package digest `6c9bf2d7…b670` on the coordinating session's own overlay, the request's line 1; the
+    self-test, the battery and the mutation pass not reproduced, by design); the grant (`4e76b474…5e76`) on W1's
+    terms. Its end notice, "W1' ended; the last step's exit: 0"; the close check by tool: PASS (`b09e3526…b48c`):
+    nothing in the repository newer than the grant; the self-test 436 of 436; the package `6c9bf2d7…b670`; the
+    battery 175 of 175; the mutation pass, the null mutant PASS and 250 killed, none surviving, each kill's expect met
+    by the coordinating session's own recount. Its report (`dca89c65…7915`, 110 lines), checked by tool: PASS with
+    one omission (`1fcd94d5…53d0`): b45 left out of its list of the 16 kills met at a later FAIL, though its next
+    section gives it.
+  - **W2 (PI date 2026-12-12), the BUILD's commit window on `3c85e72`:** request (`d3b2164c…4929`, 176 lines): five
+    calls (fill, place, gate, the commit, verify) for eight paths; the precheck by tool, read-only and with no
+    interpreter: PASS (the kit's 34 files at their sha256s; the drafts equal to W1''s overlay; the entry and
+    RESULTS.md previews equal to the coordinating session's own rebuild, 48,425 lines; the four scripts read whole; no
+    hook, signing, ignore rule or attribute on the eight paths; a screen of what the commit adds, over copies: no
+    local path, session id, address, host, port or pod value but the pod's id in 4 lines, as in 108 committed files,
+    and one email address, the attribution's; gitleaks, no leaks); the grant, form A (`d8b75e0b…b374`): each call
+    its own, any FAIL ending the window, no push; granted before the seat's ruling on the second block, whose rulings,
+    if (B) or (i), come as a new kit with its own window and commit before W3. Its end notice, "W2 ended; the last
+    call's exit: 0"; the close check by tool: PASS (`9380a8be…8a7b`): the commit `1a60528` on `3c85e72`, one parent,
+    not pushed; the eight paths, each blob equal to its source; RESULTS.md the base's lines with the entry at
+    24–464; the message equal to the kit's; nothing staged, no tracked diff, the status the precheck's; nothing
+    newer than the grant but the eight files and the six folders on their paths. Its screen (`screen_w2.sh`,
+    `1a7c8c3d…2ed7`; its output `7f72715c…a2af`): `3c85e72..1a60528`, 1 commit, 8 file-diffs, 21,425 added lines
+    with the message; six classes CLEAR; gitleaks 0 findings; gl5 0. Its report (`82991043…f972`, 77 lines), checked
+    by tool against n-build's transcript: PASS (`b46684ac…d78f`): 15 tool calls from the grant's arrival to the end
+    notice, the five granted calls among them in order; its 28 quoted lines each found whole in those calls' results.
+    The push of `1a60528` was asked of the PI after the close check.
+  - **One name, two windows:** the seat's raw of 2026-12-12 calls n-build's kit for its items 1 and 2 "W2" (five
+    times, its routing block's item 5 among them), while W2 was already the BUILD's commit window (the BUILD's entry,
+    R:386 at `1a60528`: "the later calls go in W2's request"; the coordinating session's grant). The relay asked
+    n-build to name the kit's window itself; in this entry W2 is the BUILD's commit window. n-build has since named
+    them (its message, the coordinating session's record 46462): WK1, the kit's model-free run, WK2, its commit, and
+    WK1' for a re-run; its close line on the BUILD's entry uses WK1 and WK2.
+  - **Folder times, two events, unexplained:** at the second block's placement, about 4 s after n-build's copy, the
+    modified times of the repository's root, `results/` and `results/raw/` were set to one value, the same to the
+    microsecond, and about 6 s after it the three folders and the placed file had status changes, all within 6 ms;
+    n-build's call had returned by then (its record and its result 0.14 s before and 0.08 s after the copy); the
+    coordinating session's `git status`, `git diff`, `git ls-remote` and pruned `find`, each tested against a fresh
+    reference file, moved none of them; the placed file and its source carry only the system's provenance attribute.
+    At W2, the five subfolders on the eight paths had their modified times set to one whole-second value about 7.3 s
+    after the placement, 6 s before the commit's committer time, and the root's 12 s after theirs; the status times of
+    four of the files and of the five subfolders changed within 30 ms of each other, about 9.9 s after the placement.
+    Folder times are not in git, and no residue was found; declared for the seat, with no rule asked.
+  - **The commits this entry names in full:** `3c85e7242e3f2b3f2ec1317a69d4ed379db94838`, the coordinating session's
+    notes on the PI's routing of 2026-12-08, on `36b3992`, its verify, screen and push #43 in the close line on its
+    entry; and `1a60528503d5d90038e81592a94d2864380f103d`, the BUILD's commit, on `3c85e72`, this commit's parent.
+  - **The second routing's items 1–7 go to n-build:** Q1, one identity form, `s-identity-v3`, the analyzer
+    unchanged; Q2 (A), `d5d08fa`'s three pins as the BUILD's constants, the restart test the sitting's gate; Q3, the
+    cap line once in v1.0; D1, the map of 24 sessions with the projection's formula per arm; D2, the records blind in
+    the folder outside the repository; D3, `site` as the fourth box command; D4, G-VER (s) in G-TIME-s's sitting, both
+    launch sets frozen before the start. The BUILD's entry records how it meets them.
+  - **Items 1–5 of the routing of 2026-12-12 go to n-build:** the BUILD stands on the seat's recount, its readings
+    accepted (item 1); check (a) under n's bound, 1e-4, a named constant, the deviation recorded, (b)–(d) bitwise
+    (item 2); the campaign's lines masked by G-TIME-s's printer, with a case and a mutant (item 3); the chain as the
+    pod session reads it, the records hashed by the store's own names and copied back blind by that list (item 4); the
+    kit for items 1 and 2 in its own window and commit, then W3's launch sets, then the sitting on the PI's word, the
+    hourly price first (item 5). The coordinating session's order: this commit first, on `1a60528`; then the kit's
+    window, based on this commit and granted after its verify and screen; then W3. Item 6, every departure inert with
+    the form notes restated, and item 7 are the coordinating session's; item 8 is the PI's word.
+  - **After the third routing's relays (PI date 2026-12-12):** the pod session's read-only note on the records'
+    by-name list (its message, the coordinating session's record 46445, 59 lines, `dc980a8c…5e13`): no W1 file
+    changes; its W1b plan under (B), the names only from the wrapper's list in the G-TIME-s raw, copied into item 8's
+    folder, made by one `mkdir`, and checked there by `shasum -c` from stdin; and what its W1b needs from W3's sets.
+    It went verbatim to n-build (`05c6eb0f…8b3c`, 74 lines, the last with no newline, extracted from the
+    coordinating session's transcript by `jq`, the note's part equal by `cmp` to the message), with two points for
+    n-build's word in W3: the note's proposed join of the list to `copyback.sha256` by name, and `gtime_report.json`'s
+    class, which the seat's raw (its line 37) puts on the list copied back blind where, by the pod session's reading,
+    n-build's forms read the report and commit it, a question for the seat before W3 if W3 keeps a read; the pod
+    session had a reply (`ce458e8a…3180`). n-build's two messages: its close line on the BUILD's entry as a file,
+    `close_build.md`, checked by tool against the message (its sha256, 101 lines, 10,885 bytes; valid UTF-8; no tab,
+    trailing space or blank line; its last byte a newline; its widest line 116 characters) and frozen in the
+    coordinating session's scratch; and WK1's request, `request_wk1.md` (`d4780ecc…f220`, 156 lines), its sha256
+    checked, its precheck and grant after this commit's verify and screen. n-build's message names three items for the
+    seat in the request: whether the seat wants a pause line, since by n-build's reading s's runner writes none and
+    its pauses go to the report (the ruling: "The pause lines stay as the runner writes them"); a reading,
+    `site.json`'s key "equal" for check (a), now meaning within n's bound; and its three mutants beyond the one each
+    item names, each strikable. It left to the coordinating session whether the seat sees them before the grant: the
+    grant does not wait, since WK1 as drafted changes no pause line, and they go to the seat with the kit's commit, in
+    WK2's entry and its windows raw, unless the PI routes them sooner. After the listing's span, the app's notes of
+    the two sessions' turns' ends recorded both answers: the pod session's W1b waits for W3's sets to be frozen;
+    n-build leans, for W3, to the join (its (a)) and to `gtime_report.json` blind, as the seat's item 3 words it (its
+    (b)), and since s's runner prints no pause line, a G-TIME-s that ends in PAUSE would then leave nothing readable
+    to rule from (exit 3, where `gver` still starts); it will restate flag 1 with that consequence in WK2's entry, and
+    if the seat wants pause lines, the driver would print them from the report, as a kit after WK2 and before W3.
+  - **Item 7, and the close lines:** the first routing's item 5 put its raw in the coordinating session's next notes
+    commit; the second's item 11 left the commit of its raw to the coordinating session's order (§7's words: "with
+    the BUILD's commit or the next notes commit, as the coordinating session orders"), which named the next notes
+    commit, with the seat's first raw, n-build's close line for that routing on the BUILD's entry (in the BUILD's
+    commit), and n-build's block untracked, its commit asked of the PI; and the routing of 2026-12-12, item 7, names
+    this commit's raws: its own, the seat's two of 2026-12-11 and n-build's two blocks, with n-build's close line on
+    the BUILD's entry and the coordinating session's on its notes entry. n-build's close line on the lock's entry
+    (`33be2aae…a4af`, 39 lines), drafted on the first routing's item 5 and taken as sent, is placed here after that
+    entry's last line; its close line on the BUILD's entry (`e82a6b51…98ea`, 101 lines), drafted on the routing of
+    2026-12-12 and taken as sent, after that entry's last line; and the coordinating session's close line after the
+    last line of `3c85e72`'s entry. The coordinating session reads "its notes entry" (the second routing's item 11,
+    the third's item 7) as `3c85e72`'s entry, so that one close line answers the three routings' items: a reading, for
+    the seat.
+  - **Items 8 and 9 of the second routing:** the folder's slot was left blank under "Route as given"; the coordinating
+    session read it as the seat's default, as named, `../jspace-lab-box.noindex/s/gtime-v1/`, and said so, as its
+    reading, to both sessions and to the PI. "One sitting." is the PI's word for item 9: no early respawn-only
+    sitting; the start waits for the PI's own word, with the hourly price stated first, once the BUILD is committed
+    and both launch sets are frozen.
+  - **Item 8, the push:** "[yours]", the PI's own word. The BUILD's commit and this commit wait for it; the
+    coordinating session asks after this commit's verify and screen. Neither goes to origin's main without that word.
+  - **The coordinating session's own departures, declared for the seat to class** (those it knows of, by a listing of
+    its own tool calls from its transcript's record 37794, after `3c85e72`'s account, through record 46703: 840 calls
+    (397 `Bash`, 101 `Read`, 101 task-list updates, 90 `Edit`, 49 `Write`, 41 `SendMessage`, 36 wrap-ups, 14 tool
+    loads, 3 pod reads, 3 notification reads, 2 event lists, and one each of a GPU-type read, a session list and a
+    session read); not a sweep, which stays held, below):
+    - **Guard words and the interpreter's name:** one Bash command (its record 40101) held the five guard words, the
+      Q-F3 unit folder's name and the interpreter's name plain, as an `awk` program's word list, in a check of the pod
+      session's list of its W1 commands for marker words; it printed line numbers and positions, and nothing ran on a
+      model — a non-interpreter argv with markers, the class the seat classed inert for n-build's two commands and
+      for the read-notes checker's self-check, the form breached once. Otherwise the guard words appear in command
+      texts only bracketed in patterns, and the unit folder's name only plain in item 3's exclusion pathspec, the form
+      the list of record writes; the interpreter's name in no other command text.
+    - **Identifiers in command text:** its `Bash` commands name files by full path (the repository, its scratch root
+      and transcript, and the other sessions' scratch roots and transcripts), so the user's name stands plain in 392
+      of the 397 and a full UUID in 338, and the sessions' id prefixes, its own in 280, n-build's in 116 and the pod
+      session's in 36, before and after the routing of 2026-12-12 restated the form (the seat's raw of that date, its
+      routing block's item 6: "identifiers bracketed or from the environment"); its scripts run in the span hold such
+      paths too, and its listing script `mycmds4.sh` (run twice) holds n-build's and the pod session's id prefixes
+      plain, as patterns; where a pattern spells the user's name, it is bracketed (26 commands), but in one scan in
+      W2's precheck (its record 44114), whose pattern spells it plain, with a second spelling of it. Full `local_` ids
+      stand plain in 43 commands (n-build's in 29, the pod session's in 20, one other in one), as `jq` arguments,
+      variables and scan patterns. The form changed after the listing's span (below).
+    - **Listings, stats and finds:** one long listing, at W1's close check (its record 40075): `ls -la` of the pod
+      session's `s8/test/shims`, printing its nine files' and two folders' modes, owner (the user's name), group,
+      sizes and modified dates with times of day, beside `du -sk` of four of its `s8` folders, printing their sizes;
+      and one `ls -l@` of the second block's placed file and its source, printing only their attribute lines. Two
+      name-only `ls` found the pod session's scratch folder: one of the system's temporary project folder, filtered by
+      its prefix (its record 45526), and one by a glob on it (its record 45907). `stat` ran in nine commands: the
+      modified dates of the pod session's three connection files (three; one with their sizes) and of its own
+      scratch's files at its re-touch (two); the mode of the first block's placed file (one); and, for the folder-time
+      events, the birth, modified and status times of the second block's placed file and of the root, `results/` and
+      `results/raw/` (two), and of RESULTS.md and W2's paths (one). `find` without `-prune` ran in 22 commands, names
+      and counts only: over the pod session's scratch in five (at W1's close check, four: the files newer than its
+      grant v2 outside `s8/`, which `-not -path` excluded but did not prune, and `s8/`'s folders, files, counts and
+      the targets and places of its symbolic links; later one, its `w1req/` request files, for their hashes), over
+      n-build's in four (W1's draft overlay; the top levels of `step8/` and of W2's commit folder; one stand-in run,
+      to depth two), over the repository in three (the `-maxdepth 0` tests of the root, `results/` and `results/raw/`
+      against reference files, in two; a count in `.git/hooks`, in one), and over its own scratch in ten (names and
+      counts; three `-name … -print -quit` lookups). One of them went under folders named `ckpt`: the first, over
+      the pod session's whole scratch (its record 40062), walked three such folders in the pod watch's own self-test
+      roots (`podwatch/rev4` and `rev5`; a fourth, a symbolic link, was not followed), comparing their entries'
+      modified times with the reference and printing none of them (it printed four names: the root and three
+      connection files). Names only everywhere, and prune anyway.
+    - **Git forms outside item 1's literal, none on a ckpt or reports path:** in its commands and scripts, `rev-parse`
+      of plain revs and of `<rev>:<path>` against `hash-object`; `log --format` of ids, parents, subjects, bodies and
+      committer times, and once author dates (`%ad`, a `git log` of the commits adding code-to-design raws, twelve
+      subjects printed; nothing cited from it); porcelain statuses with item 3's exclusions or scoped to named paths;
+      `diff --quiet` and `--cached --quiet`; `ls-remote`; `show` of named commits' names and bodies and of files at
+      named commits; `cat-file` of named blobs; `ls-files -s` over the tree with item 3's exclusions, filtered to
+      named paths, for their blob ids (four commands); `merge-base --is-ancestor`; `rev-list --count`; `ls-files` of
+      named paths; `config --get` of named keys (the hooks path, signing, line endings, the untracked cache, the
+      file-system monitor) and `config --get-regexp` of the filter keys, counted; `check-ignore` and `check-attr` of
+      W2's eight paths; `ls-tree` of five named paths, for their modes; `blame` of one RESULTS.md line, printing its
+      commit's id; `archive` of a named commit's named paths into its scratch, in three commands (six invocations), to
+      rebuild n-build's overlays; its own commit of `3c85e72` (`git commit --cleanup=verbatim -F`) and push #43.
+    - **One content search outside raw (G) 7(b)'s form:** one command (its record 44130) ran three tree-wide `git grep
+      -l` at HEAD, in W2's precheck, with item 3's exclusions but without the unit's stage-name exclusion: two `-F`
+      for the pod's id, printing a count of files (108) and the first eight names, none of them a unit raw, and one
+      `-E` for two other pods' ids, printing a count (68).
+    - **Prints in tool output, in no argv:** by a screen of every result of the listing's calls (`prints6.sh`, run
+      after the listing) for the user's name whole and in part, unmasked roots, full UUIDs and the three sessions' id
+      prefixes, clock times of day, email addresses and `local_` ids: the file tool's results name each file it writes
+      or edits by its full path (the home folder with the user's name; its scratch root with its session id), in 136
+      results; the harness's SendMessage results name each recipient's full id (41); the app's session list and
+      session read printed sessions' full ids (seven in the list), their folders under the home folder with the user's
+      name, and their last-active dates and times; the three Runpod pod reads printed the pod's record, with its
+      creation and start times and its SSH login at the provider's proxy, an address made of the pod's id, and one
+      `Bash` read of those results printed the times again (its record 45874); push #43's output named origin by its
+      address, with the user's name as its account; the long listing (above) printed the user's name as its files'
+      owner, with times of day; prints of its own scripts' lines showed their local roots, with the user's name and
+      its session id (`build.sh` twice, `mycmds4.sh` once, and `vc_check3.sh` with `vc_check4.sh` once, in four `Bash`
+      results), and one more script line its transcript's path with its session id (its record 45570); paths with the
+      user's name masked but a session id in part printed in five `Bash` results (n-build's in three, its own and the
+      pod session's in one each); its scripts' residue patterns printed in eight `Bash` results, two of them the
+      script prints above: the user's name bracketed in seven, and n-build's and the pod session's id prefixes plain
+      in two; the user's name in part in three results, and the user's email address in one, by the slips below; the
+      co-author line's address, the vendor's no-reply address, in seven `Bash` results and one Read-tool view; clock
+      times in four `Bash` results: the long listing's, a committed raw's text quoting a UTC time (its record 41831),
+      the pod record's, and two transcript records' timestamps (its record 46485); `ps` elapsed times, not clock
+      readings, in six (below); PROPOSAL-s v0.2's definition of D_s, with its deadline's time of day, or a text
+      quoting it, in two, a deadline's text; ten further hits of the clock form, in five `Bash` results and two
+      Read-tool views, were references and counts such as `r22:22`, not times. Read-tool views: of its memory files, a
+      UUID and a UTC timestamp in their frontmatter twelve times, the user's name once (its index, as the origin's
+      account), the pod session's id in part three times (its routing log, naming the pod session's transcript) and
+      times of day in its logs' own text in three views; of the other sessions' scratch, local roots with the user's
+      name and a session id in n-build's four W2 commit scripts and the pod session's copy-back script, a session id
+      and a `local_` id in the pod session's W1 request v2, and n-build's id in part as a residue pattern in its gate
+      script; of its own scratch, local roots in `screen_lock.sh` and a residue pattern in `build.sh`. The app's event
+      lists, the notification reads, tool loads, task-list updates, wrap-ups and the GPU-type read printed none. The
+      count is the held sweep's.
+    - **Its memory files:** read by the Read tool and edited by the Edit and Write tools only; the memory folder's
+      path appears in one Bash command, as a `sed` pattern masking n-build's memory paths among its transcript's file
+      paths (its record 42927), and in no read.
+    - **Transcript reads:** its own, masked, for the PI's records, its sent messages and their results, the other
+      sessions' messages to it, and its own tool calls, through `jq` after a prefilter by `grep`, `sed -n`, `awk` or
+      `tail`; but one call (its record 41313) also ran `jq` over the whole file, its output discarded. Other sessions'
+      transcripts, read by path for its checks, through `jq` after a prefilter, masked, but for two of the pod
+      session's (its records 40145 and 40159), which ran `jq` over the whole file and filtered after: the pod
+      session's in six commands (its last messages and its report as sent, and its calls from grant v2's arrival, at
+      W1's close check; its calls after the coordinating session's reply to its note; its memory edits, by file name),
+      and n-build's in ten (the arrival of the coordinating session's forward; its call and its result at the second
+      block's placement, with their times against the placed file's; its file targets from the placement on, by folder
+      class; and its calls from W2's grant to its end notice).
+    - **Other sessions' scratch:** read by path for its checks (the pod session's W1 files, requests and scripts;
+      n-build's plans, blocks, kits, requests, reports, stand-in runs and commit scripts), in 116 `Bash` commands (98
+      naming n-build's, 21 the pod session's, three both) and seven Read-tool views (the pod session's W1 request v2,
+      its restart entry draft and its respawn copy-back script; n-build's four W2 commit scripts); three of n-build's
+      shell scripts were run by path (`check_mutants.sh`, `spec2json.sh` and `pkg_digest.sh`, no interpreter), their
+      outputs and temporary files in its own scratch; one redirect (its record 43911) named a file in its own scratch
+      by a path climbing out of n-build's (`$S/../../../../…`), and the command's next line wrote the same file by
+      its plain path; nothing written there.
+    - **The interpreter:** only in its two screen windows, `screen_notes5.sh` on `3c85e72` and `screen_w2.sh` on
+      `1a60528`, each running its screen and gl5 scripts with `-I`; before and after the first, `pgrep` counted two
+      processes matching the interpreter's name, both the editor's helpers, 16 days old, read by `ps` as basenames
+      only; six more checks for running interpreters, outside its windows, printed `ps` lines with full paths, the
+      home folder and scratch roots masked: during n-build's W1 (its record 42291), the editor's helper and n-build's
+      two W1 processes, with their parents' command lines up to the app; and five times after (its records 42373,
+      42877, 43238, 43572 and 45253), the editor's helper alone; the pre-push check reads the screens' saved outputs
+      and runs none.
+    - **Five slips:** one Bash call's output (its record 37799), cut by `cut -c`, printed the scratch root with the
+      user's name in part, past the mask, which wanted the separator after the name; the mask gained a form for it
+      from the next call on. One later call (its record 38089), under a mask of its own that matched the name only
+      whole, printed it in part twice more, with a session id in part, in fragments of its command texts cut by a
+      match window. Its message to the pod session on the re-touch proposed `find -newer` for `s8/`, against its own
+      grant v2's item 4 (above), corrected in its next reply. One Bash call (its record 46229) redirected its output
+      to a path mistyped through the system's temporary folder and a `..` step, outside the scratch; the path did not
+      exist, so nothing was written, and the next call wrote to the scratch. And one listing of its transcript's
+      records (its record 46297) printed the user's email address, from the harness's session-context attachment, and
+      a scratch path cut inside the user's name, past the mask, which had no form for an address; the next call's mask
+      gained one, and one for tool-call ids, and 9 of the span's 21 later `Bash` calls carried the address form (seven
+      as a mask, two as a count), six of them the tool-call-id form too; none of the 21 printed an address (the screen
+      above).
+    - **After the listing's span:** a copy of the same listing script, its paths taken from the environment and its
+      identifiers bracketed (`mycmds5.sh`), run after the pass from its transcript's record 46704 to record 48742,
+      lists 183 calls: 80 `Bash`, 45 `Edit`, 34 `Read`, 18 `Write`, 2 task-list updates, one wrap-up, one tool load,
+      one `TaskStop` and the values-check's `Agent` call. None of the struck classes: no interpreter's name and no
+      guard word plain in a command text; no long listing, `stat` or `du`; no removal; no write in the repository or
+      outside its scratch; no git write and no network call. The form changed at its record 47044: from there on, its
+      commands take their paths from the environment and bracket the identifiers in their patterns; before it, 21
+      commands (its records 46711 to 47015) named its scratch, its transcript or the repository by full path, the
+      user's name in each, a full UUID in 19, its own id prefix in 17, n-build's in five and the pod session's in one;
+      after it, one command (its record 47289) still wrote the three sessions' id prefixes plain, as patterns in its
+      `sed` substitutions and an `awk` test. Listings: name-only `ls` of its own scratch's folders and once of
+      n-build's WK1 folder (its record 47953), and `ls` and `ls -d` resolving its own roots. `find` ran in six
+      commands, names and counts only: over its own scratch in three, against the form note "prune anyway" (one pruned
+      at folders named `runs` and `tmp` but not at `ckpt` or `reports`, for named files, its record 46853; one pruned
+      at every `ckpt` and `reports` folder, with an unpruned count of each folder's files to depth one, 47527; and one
+      unpruned, a dated folder's subfolders to depth two, 47532); and over other sessions' scratch in three, each
+      pruned at the folders named `ckpt` and `reports`, to check the account of its record 40062 above: their count
+      under the pod session's scratch, its own, n-build's W1 drafts and one stand-in run of W2 (47289), their paths
+      under the pod session's scratch, four (47302), and their count by type under its pod watch, one symbolic link
+      and three folders (47307), a read of those entries' types, declared. Git, read-only: in command texts, `show` of
+      RESULTS.md and of the list of record v2 at HEAD, `rev-parse --short` of HEAD, its parent and origin's main by
+      its tracking ref, `ls-files --error-unmatch` of six named files and a porcelain status scoped to `results/raw`;
+      in its build's three full runs, `rev-parse` of HEAD and of `<rev>:RESULTS.md` against `hash-object` of its
+      rebuild and of the working RESULTS.md, `log --format=%P` of the BUILD's commit, `ls-files` and `check-ignore
+      --no-index` of the five raws and the four target names, and `show` of the routing raw of 2026-12-08 at
+      `3c85e72`; in the commit gate's smoke run (its record 47891), which ended before its screen of added lines, the
+      values-check raw not yet written, `rev-parse`, `rev-list --parents`, `diff --cached` with item 3's pathspec and
+      the unit's exclusion, `rev-parse` and `cat-file` of index entries against `hash-object`, and `show` of
+      RESULTS.md at HEAD and in the index. No content search over a tree. Reads in the repository, each of a named
+      file outside `data/`: the five raws, by their digests, lines and bytes (the build, and its record 47807); the
+      seat's three by `sed -n`, `awk` and `grep` for their routing sections' items, words and lines (its records
+      47020, 48551 and 48571), and its raw of 2026-12-12 twice by the Read tool; RESULTS.md by `grep -n` and `sed -n`
+      (its records 47003 and 47015) and at HEAD by `git show`. Other sessions' scratch, read by path for its checks:
+      n-build's W1 and W1' scripts (three, by `wc -l`, `grep` counts and lines, and one line by `sed -n`), W2's gate
+      script's address lines, WK1's request (its sha256 and lines, and the Read tool) and the finds above; the pod
+      session's, the finds above; nothing written there. Transcript reads: its own, in 12 commands, four of them
+      `p6frag.sh` runs, and in `vc_prep6.sh` and `vc_recount6.sh`, each through `grep -F`, `sed -n` of a record or a
+      range, or `awk` before `jq`; the checker's, in `vc_prep6.sh` and one command, by `grep -F` before `jq`. Its
+      memory files: none read, edited or written; the four `p6frag.sh` runs (its records 47220, 47264, 47269 and
+      47325), given four of them by file name among their arguments, printed fragments of their earlier Read views
+      from its transcript; the memory folder's segment appears otherwise only in patterns. The first of those runs
+      repeated one file's line, passed the tool's 120 s limit and was moved to the background by the harness; the
+      coordinating session stopped that task by `TaskStop` (its record 47232) and read the start of its output file,
+      in the harness's task folder, by `wc -l` and an `awk` print (its record 47245). During the pass (its records
+      47738 to 48292), 26 calls, listed in the values-check raw. Prints in tool output (by a screen of every result of
+      these calls, `prints7.sh`, for the classes above): the file tool's results, by full path, in 63; the `Agent`
+      call's result, the checker's agent id and its output file's path, with the user's name and the session's id; the
+      harness's two notices on the backgrounded run, the same; Read-tool views of its own files, 14 with a hit: local
+      roots, the user's name, the session's id and residue patterns in its scripts and briefs, the co-author line's
+      address in three, and one reference in the clock form; earlier results re-printed for its checks: the Runpod
+      inputs, with the pod's id once, and `ps` lines with elapsed times and the paths of the editor's helper, the app
+      and n-build's W1 processes (its record 47057); the long listing's result, with its modes, sizes and times of
+      day, the owner masked (47108); its two earlier screens' fragments (46819 and 47193), with the pod's record (its
+      SSH login masked, the provider's proxy host name), PROPOSAL-s v0.2's definition of D_s, `ps` elapsed times and
+      timestamps; and the memory notes' frontmatter timestamps and times of day, by `p6frag.sh`; id prefixes plain in
+      three results' command texts and script lines; and mask patterns in others. Three slips: one call (its record
+      46771), printing the variables behind the roots in 18 earlier commands from its listing's unmasked table, cut at
+      a fixed width, printed five scratch roots with the user's name and a session's UUID (four whole, one in part),
+      each cut before the mask's anchor; one (its record 46819) re-printed the earlier slip's fragment with the user's
+      email address, only its last name masked; and one (its record 48571), printing match windows of earlier command
+      texts, printed the last three letters of the user's name 21 times, past the mask, which matched it only whole.
+      Its calls from record 48743 on, this listing and this commit's build, gate, verify, screen and pre-push check
+      among them, go to its next notes entry.
+  - **Held again for a later notes entry,** the four items `3c85e72`'s entry held: the coordinating session's part
+    since `b2052cd`'s sweep, every sitting's commands since included, which counts the forms above; the wording of its
+    relays at `705fa7f`; the paraphrase of raw (J) §1 item 1 in `e9ca222`'s relays; and the search for the notes
+    folder that `e9ca222`'s values-check noted (its second pass, observation 1).
+  - **Values-check:** one blind pass by a subagent, read-only, with no interpreter but `shasum` and `jq` (and one
+    `awk` run, a line count, a departure it declares), over the entry's draft, the close line on `3c85e72`'s entry,
+    n-build's two close lines, the three routing raws, the message's draft and their placement in a draft of
+    RESULTS.md on `1a60528`: 74 items (52 CONFIRMED, 14 IMPRECISE, 6 FAIL, 2 NOT CHECKABLE) and 7 observations. The
+    six FAIL items are applied in the checker's words: 13, the third block's words, recounted (with the departure sets
+    of its item 6, the coordinating session's own addition); 32, "W2" five times in the seat's raw of 2026-12-12; 47,
+    the one scan whose pattern spells the user's name plain; 56, the prints of its own scripts' lines; 59, the
+    whole-file `jq` reads; and 63, the sixth `ps` check. The fourteen IMPRECISE items are applied in the checker's
+    words: 11 and 12, the first and second blocks' words; 14, the relays' checks; 15, seven files that add one final
+    newline to the text sent; 24, grant v2's keys; 28, the correction of W1's report; 48, the full `local_` ids; 51,
+    52 and 53, the git forms; 54, the content search; 57, the clock-form hits; 60, other sessions' scratch; and 65,
+    the address form. Observations 2–6 are applied: 2 in the first routing raw, 3 in the close line on `3c85e72`'s
+    entry, and 4, 5 and 6 above; 1 is noted, and 7 (`awk`) is for the seat. The NOT CHECKABLE items (67 and 68) are
+    met by the gate, the verify, the pre-push check and the push question. The account of the calls after the
+    listing's span was written after the pass and checked by the coordinating session alone. The report is committed
+    whole, with every disposition, as
+    [`2026-12-12_s-step8-routings-notes_valuescheck.md`](results/raw/2026-12-12_s-step8-routings-notes_valuescheck.md).
+    The checker's own departures are in its report, for the seat to class.
+  - **Committed by path:** the seat's three raws, n-build's two blocks, the three routing raws, the values-check raw,
+    and RESULTS.md with this entry, n-build's close lines on the BUILD's entry and on the lock's entry, and the
+    coordinating session's close line on `3c85e72`'s entry. The commit-time count of the home-folder prefix over the
+    staged diff is 0. The coordinating session ran nothing on a model. Not pushed at commit: item 8 is the PI's word,
+    for the BUILD's commit and for this one.
+
 - 2026-12-12 — **s step 8 — the BUILD (PROPOSAL-s v0.2 §8 step 8), on the PI's routing of 2026-12-11 (the seat's
   answers to n-build's step-8 block): the driver gains the box's four commands (`site`, `gtime`, `gver`,
   `campaign`) and their model-free self-test, and three of the package's modules change, its sha256 moving from
@@ -461,6 +952,107 @@ applied to CLAUDE.md.
     seat's ruling on the block of 2026-12-12 (a new kit and its window first, if it changes the driver); then W3,
     the launch sets (the chain wrapper and the pod session's W1b), frozen before the sitting; the sitting on the
     PI's word, its hourly price stated first. **Not pushed.**
+  - **Close (PI date 2026-12-12, the seat's read of the BUILD and its rulings on n-build's block of 2026-12-12, the
+    eighth sitting of the seat's thread), n-build's: the BUILD stands as committed at
+    `1a60528503d5d90038e81592a94d2864380f103d` on the seat's recount; Code's readings (1)–(12), W1''s four,
+    finding 6's requirement, D1's fresh pair and `PROJECTION_FORMULA` are accepted as declared, each strikable until
+    LOCK-s v1.0; the block's three items are ruled, (B), (i), and the chain with (B) for the records; every
+    departure the seat read is inert.** The seat's
+    [raw](results/raw/2026-12-12_s-step8-build-read-and-block-2-rulings_design-to-code_answers.md) (sha256
+    `222710a943e337c50a7a9b8f9d3d9249be9b7401b1da1cbf80665dc4723d3941`, 23,920 bytes, 81 lines), placed untracked
+    by the seat, is committed by path, unchanged, with this line, in the coordinating session's notes commit on
+    `1a60528`, by that session's order under the PI's item 7. Its §0 gives the short form; §1 the recount; §2 the
+    block's three items, ruled; §3 the readings, the flags and the launch set's forms; §4 the departures, classed;
+    §5 what follows; §6 the routing block. The PI's routing of 2026-12-12, relayed whole by the coordinating
+    session, restates that block item by item and closes "route as given".
+    - **The recount** (item 1; §0, §1): "Nothing differs." The four files at the entry's sha256s and counts; the
+      package `6c9bf2d7…b670` by the seat's own re-implementation of the PIN; the closure's sha256 `287b112e…7d89`
+      by its own sum of the eleven lines; D1's draws by its own run of the three keyed streams over the run order,
+      A+B [2, 150, 30, 139, 39, 58], C [65, 118, 94, 140, 113, 40], D [60, 21, 36, 92, 131, 49]; the pins,
+      `GTIME_CAP_MS` and the blind printer at their lines; W1's and W1''s counts at their lines in the windows raw.
+    - **Item 1, check (a)** (item 2; §2): **(B).** Check (a)'s twelve comparisons pass when the shapes agree and
+      the largest deviation is finite and at most n's bound, 1e-4, a named constant, the deviation recorded in
+      `site.json` as now; the rule sits in a function the laptop's self-test reaches with numpy alone, with a case
+      on each side of the bar, one for unequal shapes, one for a NaN, and a mutant; (b)–(d) stay bitwise. D3's
+      sentence reads, from the seat's raw: "each comparison bitwise equal where it compares computations of one
+      kind, and within n's bound for (a)".
+    - **Item 2, the campaign's rel/TAU** (item 3; §2): **(i).** `run_campaign` prints through G-TIME-s's printer,
+      `rel/TAU <blind> ms`, fail-closed, with a case (a campaign line with a re-computed record prints `<blind>`)
+      and a mutant; the pause lines stay as the runner writes them, and the report keeps its counters.
+    - **Item 3, a G-TIME-s with no end line** (item 4; §2): the chain as the pod session reads it: the wrapper
+      starts `gver` only when `gtime` exited 0, 3 or 5 and `gtime.end` exists; otherwise nothing further, G-VER (s)
+      included, its own end line naming `gtime`'s exit and the missing line, a STOP to the seat, the pod's stop the
+      PI's word. **(B)** for the records: hashed on the box in `sha256sum`'s form by the store's own names, copied
+      back blind by that list, never a listing. The wrapper's case is W3's; nothing changes in the driver.
+    - **The order** (item 5; §5): the kit for items 1 and 2, with its cases and mutants, in its own window and its
+      own commit, before W3. The seat names it W2; W2 is the BUILD's commit window (R:386, and the coordinating
+      session's grant of 2026-12-12), so n-build names the kit's windows WK1, its model-free run (as W1 and W1'
+      were), and WK2, its commit, each on the coordinating session's grant after its notes commit; then W3's launch
+      sets with item 3's case, frozen before the sitting; then the sitting on the PI's word, its hourly price
+      stated first.
+    - **The readings** (item 1; §3), accepted as declared, each strikable until LOCK-s v1.0, which records their
+      standing: (1)–(12) and W1''s four; finding 6, v1.0 naming the package's, the closure's and the driver's
+      sha256s whole; D1's fresh pair, rho taken as form-independent and G-TIME-s's entry showing own_X per form
+      beside it; `PROJECTION_FORMULA`, the formula of record; the launch set's forms from the pod session's
+      section 3.
+    - **Departures** (item 6; §4), each **inert,** no strike: n-build's 1,606 calls through record 178596, V1's,
+      review 1's and the seat's own. The form notes stand and bind n-build's calls from here: "patterns bracketed,
+      scans included; prune anyway; names only everywhere; the file tools for the memory folder; identifiers
+      bracketed or from the environment; a reviewer writes its report alone".
+    - **The window, W2** (the coordinating session's grant on `3c85e72`, form A, after its precheck): n-build's
+      five calls, each once and its own, in the request's order, each exiting 0: `fill_w2.sh` (FILL PASS; HEAD and
+      origin's main `3c85e72`; the entry 441 lines, RESULTS.md 48,425, both at the preview's sha256s by the grant's
+      check before the placement), `place_w2.sh` (PLACE PASS: the four drafts at W1''s manifest, the three raws
+      and RESULTS.md each `cmp`-equal to its source), `gate_w2.sh` (GATE PASS: exactly the
+      eight paths staged, 5 M and 3 A, each blob its source's; 38 untracked; the residual count over the staged
+      diff 0; the message's form), the commit (`git commit --cleanup=verbatim -F`, 8 files, 21,415 insertions, 47
+      deletions) and `verify_w2.sh` (VERIFY PASS: one parent, `3c85e72`; the eight paths, blobs and message the
+      kit's; nothing staged or changed; 38 untracked; origin's main as at the fill, the commit not on it). The end
+      notice gave exit 0. The coordinating session's close check: PASS, its screen of `3c85e72..1a60528` CLEAR,
+      gitleaks 0; its report check: PASS. Its one note, the times of the eight paths' folders, which it could not
+      explain, is its notes entry's. By n-build's transcript and git's commit time, the five subfolders'
+      modification-time value (6 s before the commit's time) and the root's (6 s after) fall where none of
+      n-build's calls was running; the status changes it measured, about 3.4 s before the commit's time, fall inside
+      the commit call's span, which begins before git runs; none of the four scripts sets a time.
+    - **n-build's calls after record 178596** (the entry's account ends there), through record 182580 of its
+      transcript: 401 calls (Bash 216, Edit 83, Read 51, Write 21, SendMessage 3, ToolSearch 2, Agent 1, one read
+      of the coordinating session's transcript by the app's session tool, and 23 of the app's task-list and wrap-up
+      calls). Records 178597–181354, as W2's request declared them: one loop's `grep -o` with a repetition count
+      over `/usr/bin/grep`'s 255 (178747), 834 lines of grep's error and nothing else, redone within the limit
+      (178761); a zsh slip (179493), `set -- $pair` unsplit and a vacuous EQUAL, rerun with explicit arguments
+      (179506), equal; git forms outside item 1's literal, read-only: `log -1 --format=%B` of `7d662bb` and
+      `d38c004` (178961), `log --format=%H --grep=<a subject> -n 1` (179061), `ls-files -- data/s` without item 3's
+      exclusions, piped to a count of ckpt or reports paths, 0 (178733), `show <rev>:<path>` of named files
+      (179061, 180090, 180958); the memory folder read by Bash once (179539, `wc -l` and `grep -n` of one file);
+      identifiers in command text as patterns or mask values: the user's name in bracketed pieces (178616, 178799),
+      ids or fragments of the two sessions' and two subagents' ids, the tool-call id prefix and a saved output's
+      name in 15 (178640, 178799, 178805, 180076, 180108, 180262, 180328, 180361, 180867, 181097, 181110, 181115,
+      181121, 181199, 181326), the subagents' ids whole as a mask's pattern (180076) and a lookup key (180108);
+      three Read views whose text holds guard words (178698, a memory file; 179343 and 179356, two values-check
+      briefs in scratch); the stand-in runs and the fill previews; the values-check's Agent call (179515), its
+      departures in the values-check raw. Records 181355–182580: identifiers in command text as patterns or mask
+      values, n-build's own session id whole or in fragments in 10 (181378, 181411, 181598, 181605, 181635, 181648,
+      181653, 181771, 182081, 182100), with the coordinating session's fragments and the tool-call id prefix in 7
+      of them (all but 181378, 181653 and 181771) and the subagents' fragments and the saved output's name in 4
+      (181598, 181605, 181635, 181648): the request's checks, its account's scans and the report's screens; from
+      record 182450, identifiers from the environment or bracketed; one Read of the memory index (181867) whose
+      text holds guard words and the user's name as the public repository's owner; the coordinating session's
+      transcript read once, its last six messages, by the app's session tool; the environment's variable names
+      listed once (182450; names only, no value printed). Other classes: Code's transcript or a line extract of it
+      named in 19 and 10 commands, and only an index of its calls in 33 and 12, in the two parts; a `cd` in a
+      subshell before `&&` in 9 (180356, 180380, 180792, 180899, 181157, 181182, 181309, 181411, 181771), every
+      other `cd` with `|| exit` or as pattern text; name-only listings; item 1's git forms (`log --format` of ids
+      and commit times, bare porcelain statuses reduced to counts or one name); reads of RESULTS.md and named raws;
+      `wc -c` of one scratch file (182123); the memory folder by the Read and Edit tools (Read 7, Edit 11) and by
+      Bash once (179539); W2's request, end notice and report to the coordinating session; two tool-schema loads.
+      Tool output: the user's name outside the home folder's paths in 5 results (178916, a residue screen's count
+      labels; 178956, 179230 and 179580, a residue pattern printed from a script's text; 181868, the memory index),
+      the attribution address and no other in two of them; guard words in 4, as file text (178698, 179343, 179356,
+      181868). No interpreter, no `rm`, no network command (178616, 181097 and 181359 hold "git push" or "curl" as
+      pattern text), no guard word and no interpreter's name in any command's text; nothing written in the
+      repository but by W2's calls. No blind check has read this account, so it claims no completeness. The calls
+      after record 182580 go to n-build's next account.
+    - Neither `1a60528` nor the notes commit is pushed at this line's commit: item 8, "[yours]", is the PI's word.
 
 - 2026-12-10 — **The coordinating session's notes on the PI's routing of the seat's read of LOCK-s v0.1, draft 1,
   and its recount of 5a (PI date 2026-12-08; "route as given"): the seat's raw, committed here unchanged by path, with
@@ -748,6 +1340,52 @@ applied to CLAUDE.md.
     entry, n-build's close line on the lock's entry and the coordinating session's close line on `87e8bcd`'s entry.
     The commit-time count of the home-folder prefix over the staged diff is 0. The coordinating session ran nothing on
     a model. Not pushed at commit: item 8 is the PI's word, for the lock's commit and for this one.
+  - **Close (PI date 2026-12-11, the seat's close read of LOCK-s v0.1's commit and of this commit, the seventh sitting
+    of the seat's thread), the coordinating session's, on item 5 of that routing, with item 11 of the seat's second
+    routing of that date and item 7 of the routing of 2026-12-12: this commit's verify and screen, the seat's reading
+    of it, the departures this entry declared, its values-check's departures, the seat's three dated notes on its raw
+    of 2026-12-08, and the push.** The seat's raw,
+    [`2026-12-11_s-lock-v0_1-committed-close-read_design-to-code_answers.md`](results/raw/2026-12-11_s-lock-v0_1-committed-close-read_design-to-code_answers.md)
+    (sha256 `dd7a8531ee1821ba3d0418c9a84301aec758d49e825210e1cd8d7f42b2525543`, 25,332 bytes, 89 lines), placed
+    untracked by the seat, is committed by path, unchanged, with this line, in the coordinating session's notes commit
+    on the BUILD's commit `1a60528`, as those items have it (item 11 of the second routing leaving the commit to that
+    session's order). A commit cannot name its own hash; the coordinating session's next notes entry names it in full.
+    - **The verify:** GATE PASS before the commit and VERIFY PASS after it: one parent, `36b3992`, whose one parent is
+      `87e8bcd`; five paths, as wanted (the seat's raw, the routing raw, C1's raw and the values-check raw under
+      `results/raw/`, and RESULTS.md), each at the commit equal to its source; the message equal to its file, with no
+      signature header; 1,642 lines added, none removed, and 0 on the screen classes of the added lines; then nothing
+      staged, no tracked diff, and nothing untracked under `results/raw/`.
+    - **The screen of `36b3992..3c85e72`:** 1 commit, 5 file-diffs, 1,646 added lines with the message; six classes
+      CLEAR, with no match line; gitleaks 0 findings; gl5 exit 0.
+    - **The seat's reading** (its raw's §0 and §2): the commit carries what the routing's item 7 ordered, each file
+      named; "Every figure the seat can recount is equal"; and the entry's reading of the routing "is right": the
+      block the PI pasted is the seat's paste block, worded apart from the raw's §7 by design.
+    - **The departures this entry declared** (item 3; the seat's raw §5, second bullet): each inert, with no strike,
+      with the form notes: nothing written outside the session's scratch, the system's temporary folder included (the
+      `jq` extract redirected into the temporary folder's root); the word kept as the form (the `git ls-files` during
+      n-build's placement window); prune anyway (the `find`s without `-prune`, and one `stat`); a status scoped to a
+      path holds no ckpt or reports folder under it, or carries the exclusion pathspec (the porcelain status scoped to
+      `data/n`, which printed no line); the Read-tool form noted (one Bash `grep -n -i -E` and `wc -l` of a convention
+      file in the memory folder); the `git grep -n -F -e 'rd6'` over `results/raw` without the unit's stage-name
+      exclusion, "a departure in form, inert as to the blind"; prints in tool output, the count the held sweep's; the
+      two slips, the second's persisted output not opened, "as the seat's form has it"; the interpreter only in its
+      two screen windows, in rule. The four items held again stay held.
+    - **Its values-check's departures,** the read-notes checker's (§5, fourth bullet): each inert, with no strike,
+      with the form note restated: patterns bracketed, the first character and not a class before the word (its
+      self-check's `grep` held the guard words and the interpreter's name plain, a class before each word).
+    - **The seat's three dated notes** on its raw of 2026-12-08 (§4; item 4 of the routing), which this commit
+      carries (`beab6edc…ad17`), recorded against it here, the raw not edited: its head line's "two" scripts, where
+      its §5 says three, rightly; its §7 item 2 (a)'s words, which lag its §3 (a)'s, §3 (a) being the ruling, as
+      the record has it; and its §6's attribution of the two searches over the whole of RESULTS.md to L1-B's checker
+      and none to L1-A's, which is right as placed.
+    - **The push:** #43, `87e8bcd..3c85e72` (`36b3992` and `3c85e72`), on the PI's "Push both" (PI date 2026-12-11),
+      the PI's whole message, the word that item 8's "[yours]" asked for the lock's commit and for this one, after the
+      pre-push check passed (PREPUSH PASS, exit 0, run again before the push: origin's main and the tracking ref at
+      `87e8bcd`; no hooks path and no hook but the samples; nothing staged, no tracked diff, nothing untracked under
+      `results/raw/`; two commits, linear; each commit's saved screen six classes CLEAR, none READ, no match line,
+      gitleaks 0 and gl5 exit 0); the push's exit 0; origin's main read back by `ls-remote` as `3c85e72`, the tracking
+      ref and HEAD equal (READ-BACK PASS). The seat's sitting read origin's main at `87e8bcd` first and at `3c85e72`
+      last (its raw's head).
 
 - 2026-12-10 — **s — LOCK-s v0.1 — COMMITTED (PROPOSAL-s v0.2 §3 "LOCK-s v0.1", §8 step 7), on the seat's read of
   draft 1 and the PI's routing of 2026-12-08 ("route as given"): `LOCK-s.md`, sha256 `665c9a5f…79fe`, 1,282 lines,
@@ -1004,6 +1642,45 @@ applied to CLAUDE.md.
       interpreter's name in any command's text; nothing written in the repository but by the window's calls. The
       calls after record 162677 go to n-build's next account.
     - Neither the lock's commit nor this one is pushed at this line's commit: item 8, "[yours]", is the PI's word.
+  - **Close (PI date 2026-12-11, the seat's close read of the lock's commit and of the coordinating session's
+    notes commit on it, the seventh sitting of the seat's thread), n-build's: LOCK-s v0.1 stands as committed at
+    `36b3992`; the six readings are of record as this entry and n-build's close line of 2026-12-08 write them;
+    every departure the seat read is inert, no strike.** The seat's
+    [raw](results/raw/2026-12-11_s-lock-v0_1-committed-close-read_design-to-code_answers.md) (sha256
+    `dd7a8531ee1821ba3d0418c9a84301aec758d49e825210e1cd8d7f42b2525543`, 25,332 bytes, 89 lines), placed untracked by
+    the seat, is committed by path, unchanged, with this line, in the coordinating session's next notes commit, by
+    the PI's item 5. Its §0 gives the short form; §1 recounts the lock's commit; §2 the notes commit `3c85e72`; §3
+    what the record now says; §4 three dated notes on the seat's raw of 2026-12-08; §5 the departures, classed; §6
+    what follows; §7 the routing block. The PI's routing of 2026-12-11, relayed whole by the coordinating session,
+    restates that block item by item and closes " Route as given".
+    - **The recount** (item 1; §0–§2): `LOCK-s.md` at HEAD is draft 1's bytes, `665c9a5f…79fe`, 1,282 lines,
+      106,229 bytes, `cmp`-equal to the draft's raw; the four raws at the sha256s the seat's read of 2026-12-08
+      carried; the lock's commit `36b3992`, 6 files and 7,320 insertions on one parent, `87e8bcd`; the notes commit
+      `3c85e72`, 5 files and 1,642 insertions on it. "Every figure the seat can recount is equal."
+    - **The six** (item 1; §3): "of record as the lock's entry and n-build's close line write them"; G-TIME-s's cap
+      28,800,000 ms, "the seat's default taken as the PI's word, no other figure written"; the campaign's cap LOCK-s
+      v1.0's, the PI's after G-TIME-s. "Nothing to rule." The seat's dated note 2 (§4) holds its §3 (a) as the
+      ruling over its §7 item 2 (a)'s earlier words; this entry and the close line of 2026-12-08 carry §3 (a)'s form.
+    - **Step 8** (item 2; §6): on the coordinating session's windows, the pod session's first window after the push,
+      in the order of the lock's §18 and the notes entry's item 5; the hourly price stated to the PI before any pod
+      start; the seat reads each gate's entry (PI-2's box half, G-TIME-s, G-VER (s)) and LOCK-s v1.0's draft, by D_s
+      2026-12-31.
+    - **Departures** (item 3; §5), each **inert,** no strike: n-build's four spans and the 177 calls after, as this
+      entry and its close line declare them (the seat's R:411–474 and R:549–564, RESULTS.md at `3c85e72`); C1's
+      checker's eight; and, in their own lines, the coordinating session's at `3c85e72`, the read-notes checker's and
+      the seat's own. The notes the seat attaches to n-build's spans: the Read-tool form for the memory folder; hash
+      tails by `cut`, "the seat's own lesson of 2026-12-03"; "prune anyway"; "identifiers in a command text bracketed
+      or taken from the environment, as `acct.sh` has it"; "the record's dates are committer dates (C7's
+      convention)". The routing's item 3 restates the standing ones: "prune anyway; the file tools for the memory
+      folder; writes in the session's scratch only; statuses scoped clear of ckpt and reports folders; the unit's
+      exclusion on any search over `results/raw` before Q-F3's VERDICTS; patterns bracketed by their first
+      character".
+    - **The push** (§2; §6): `36b3992` and `3c85e72` went out in the sitting's span (origin's main `87e8bcd` at its
+      first read, `3c85e72` at its last), as push #43 on the PI's "Push both" (the coordinating session's message of
+      2026-12-11); the coordinating session's entry records it.
+    - n-build's calls after record 162677 of its transcript are not this line's: they go to the step-8 BUILD's
+      entry. This line's commit is the coordinating session's notes commit, not pushed at its commit: item 6,
+      "[yours]", is the PI's word.
 
 - 2026-12-06 — **The coordinating session's notes on the PI's routing of the seat's read of R, A and B (PI date
   2026-12-06; "Route as given", with the PI's line for item 5): the seat's raw, committed here unchanged by path, with
