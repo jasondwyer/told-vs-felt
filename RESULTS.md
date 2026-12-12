@@ -21,6 +21,200 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-12 — **s step 8 — the kit (the seat's items 1 (B) and 2 (i) of its read of step 8's BUILD, PI date
+  2026-12-12, on the PI's "route as given"): check (a) under n's bound and the campaign's lines through G-TIME-s's
+  printer, in the driver alone. WK1, a model-free window granted on `059e1a5`, tested the draft from a scratch
+  overlay of the BUILD's commit: its self-test passed whole (440 of 440), the package's hashes are W1''s, and its
+  mutation pass killed the five mutants after its null mutant passed. The driver is committed here with the windows
+  raw and the values-check raw. Nothing ran on a model, the pod or the volume.**
+  - **The commits this entry names in full:**
+    - `1a60528503d5d90038e81592a94d2864380f103d`, step 8's BUILD: WK1's BASE (the overlay's archive) and the
+      committed driver this commit replaces;
+    - `059e1a54496244a3d87a68451dbee1342635d630`, the coordinating session's notes on the PI's three routings since
+      `3c85e72`, on `1a60528`: this commit's parent, on which WK1 and this commit window were granted.
+  - **The authority,** verbatim from the PI's routing of 2026-12-12, which the coordinating session relayed to
+    n-build whole (n-build's transcript, record 182443) and committed at `059e1a5` as its raw
+    [`2026-12-12_s-step8-build-read_pi-routing.md`](results/raw/2026-12-12_s-step8-build-read_pi-routing.md);
+    from the block's section S, item 2, "Item 1: (B) — check (a) under n's bound 1e-4 (named constant, deviation
+    recorded); (b)–(d) bitwise.", item 3, "Item 2: (i) — the campaign's lines masked by G-TIME-s's printer (case +
+    mutant); pause lines unchanged.", and item 5, "W2 (items 1–2: one kit, its window, its commit) before W3; W3's
+    launch sets with item 3's case; then the sitting on the PI's word, hourly price first."; from section C, item
+    6's form notes, "patterns bracketed in scans too; prune anyway; names only everywhere; file tools for the memory
+    folder; identifiers bracketed; a reviewer writes its report alone"; from section D, item 8, "1a60528 and the
+    notes commit [yours]."; and the PI's words after the block, "route as given".
+  - **The seat's rulings,** verbatim from its raw (§2),
+    [`2026-12-12_s-step8-build-read-and-block-2-rulings_design-to-code_answers.md`](results/raw/2026-12-12_s-step8-build-read-and-block-2-rulings_design-to-code_answers.md)
+    (sha256 `222710a943e337c50a7a9b8f9d3d9249be9b7401b1da1cbf80665dc4723d3941`, 81 lines, 23,920 bytes), placed
+    untracked by the seat and committed by the coordinating session at `059e1a5`, as the routing's item 7 orders:
+    - item 1, check (a), ruled: "(a)'s twelve comparisons pass when the shapes agree and the largest deviation is
+      finite and at most 1e-4, n's bound, a named constant; the deviation recorded in `site.json` as now; the rule
+      in a function the laptop's self-test reaches with numpy alone — a case on each side of the bar, one for
+      unequal shapes, one for a NaN — and a mutant; (b)–(d) bitwise, as ruled."; D3's sentence, as the raw gives
+      it: "each comparison bitwise equal where it compares computations of one kind, and within n's bound for (a)";
+    - item 2, the campaign's rel/TAU, ruled: "`run_campaign` prints through G-TIME-s's printer — the line keeps its
+      launch index, unit, arm, session, read, kinds and duration, `rel/TAU <blind> ms`, fail-closed — with a case
+      (a campaign line with a re-computed record prints `<blind>`) and a mutant. The pause lines stay as the runner
+      writes them (the kind, the read, the bound and the fired value), since a ruling on a pause needs them; the
+      report keeps its counters.";
+    - what changes: "items 1 and 2 change the driver: one kit, W2 (`tiny_compare`'s bound and its four cases; the
+      campaign's printer and its case; a mutant each), in its own window and its own commit, before W3".
+    The seat's "W2" is here the kit's two windows, WK1 (its model-free run) and WK2 (this commit), with WK1' kept
+    for a re-run, since W2 already names the BUILD's commit window (the coordinating session's entry at
+    `059e1a5`, "One name, two windows").
+  - **The file.** `scripts/s_sessions.py` alone changes: the BUILD's `85843756…6217` (2,819 lines) becomes the
+    kit's draft `8b99436d…f5d7` (2,859 lines), 11 hunks, 64 lines in and 24 out (`diff -U0` against the BUILD's).
+    The package (`6c9bf2d7…b670`) and its closure (`287b112e…7d89`) do not change. Line numbers are the committed
+    file's.
+    - Item 1 (B): `TINY_BOUND = 1e-4` (:527), n's bound as a named constant (`valence_core/n/hftiny.py:9-10`),
+      its comment (:523–526) carrying D3's sentence from the seat's raw. `tiny_compare` (:1073–1085) returns
+      "equal" when the shapes agree and the largest absolute deviation is finite and at most `TINY_BOUND` (:1085;
+      it was `np.array_equal`); its shape test (:1080) and finite test (:1083) are unchanged, each with the
+      deviation `None`; numpy alone, so the self-test reaches it; the deviation recorded in `site.json` as before.
+      Four cases (:2394–2408) replace the bitwise one (the BUILD's :2384–2392): below the bar (arrays 2**-14
+      apart: pass, the deviation kept), above it (2**-13: fail, the deviation kept), shapes that differ where they
+      broadcast and the values agree (fail, `None`), and a NaN (fail, `None`); the deviations are powers of two,
+      exact in float32, to which `tiny_compare` casts both arrays (:1079).
+    - Item 2 (i): `run_campaign` (:1695) runs its stage with `out=blind_printer(env.printer)`, so the campaign's
+      lines go through G-TIME-s's printer (`blind_printer`, :1357, its code unchanged: a line naming the field
+      once, that one field masked, prints with "rel/TAU <blind> ms", any other line naming it prints
+      `BLIND_WITHHELD`, a line without it prints as written). One case (:2649–2672): a spy around the printer pairs
+      each line the runner wrote with the line printed, over the toy's session 0, whose reads are re-computed; it
+      holds exit 0, at least one written line with numbers in the field, every printed line the written line with
+      the field masked, and no printed line with the field unmasked. The self-test's saved names gain
+      `blind_printer` (:1974–1975).
+    - Docstrings and comments: `tiny_compare` (:1074–1077), `site_tiny` (:1105–1106), the BLIND comment
+      (:551–553), `blind_printer` (:1358–1361), `run_campaign` (:1660–1662).
+    - Unchanged: the runner (one line per call, `runner.py:281`, and no other line), its report and counters, and
+      the campaign's end line (:1697). The self-test holds 440 checks: the BUILD's 436, less the bitwise case, with
+      the four and the printer's case.
+  - **WK1's steps** (PI date 2026-12-12; granted on `059e1a5` after its verify and screen, on the request
+    `request_wk1.md` (`d4780ecc…f220`, 156 lines), from the kit at `kit.sha256` `57e94985…6f3d`; the
+    coordinating session's precheck PASS): five calls, each `bash "$K/steps.sh" MODE 1` with K from the
+    environment, in order; each as run and as printed in the windows raw (§3).
+    1. place 1: "PASS: ov_1 placed" (the BUILD's archive of nine paths, the draft over its driver, checked
+       against `drafts.sha256`).
+    2. check 1: "checked 5 mutants (+ m00); ALL OK", then "PASS: check ov_1".
+    3. selftest 1: "SELFTEST: ALL PASS (440 of 440)", exit 0, 13 s, stderr empty; 441 lines (`3376e2d4…cf61`),
+       read whole: the package's 271 checks, the driver's 3 and the box's 166, the four (a) cases at its lines
+       395–398 and the printer's case at 432.
+    4. hashes 1: 13 lines, exit 0, equal by cmp to W1''s: the package `6c9bf2d7…b670` (line 1) and the closure
+       `287b112e…7d89` (line 13).
+    5. mutants 1, in the background: "MUTATION PASS: null mutant PASS; 5 KILLED, 0 SURVIVED, 0 ERROR of 5", exit
+       0, 79 s, stderr empty. Each mutant failed its own case alone ("SELFTEST: 1 FAILED (439 of 440 passed)"),
+       its expect met at its first and only FAIL: k1a (:1085 back to `np.array_equal`; item 1's mutant) by the
+       case below the bar, k1b (`TINY_BOUND` 1e-3) by the case above it, k1c (the shape test off) by the shapes
+       case, k1d (the finite test off) by the NaN case, and k2a (the printer dropped at :1695; item 2's mutant) by
+       the printer's case.
+    The end-wait on the pass's PID, a timer task with a 20 min cap, ended on the PID's exit, 80 s after t0, the
+    pass's start by ps's elapsed time; nothing was stopped. The end notice ("WK1 ended: exit 0"), the report, the
+    coordinating session's close check (PASS: the laptop, the kit, the overlay against its own rebuild, the raws,
+    and its own count of the five kills by `jq`) and its check of the report (PASS: the report's figures and
+    account by its own tools, with one addition, ten calls the account had left out, now in the departures below),
+    with its two corrections to that check, are whole in the windows raw (§3, §4).
+  - **For the seat, flagged, not applied** (WK1 ran on Code's defaults; the coordinating session gave the three to
+    the PI for the seat with WK1's grant, and asked that they ride in this entry and its windows raw, unless the PI
+    routed them sooner):
+    1. The pause lines. Item 2 (i) has "The pause lines stay as the runner writes them (the kind, the read, the
+       bound and the fired value)"; s's runner writes no pause line. Its one line is the per-call line
+       (`runner.py:281`); a pause goes to the report (`_new_pause`, `runner.py:305-307`); a record-borne pause's
+       fired value is in its record alone, a binomial's in the report; and n's runner printed the kind and the
+       read (for the binomial, "at the run's end"), with no bound and no value (`valence_core/n/runner.py:483`,
+       `:517`, `:532`). Code's default: nothing changes. A line with the bound and the fired value would be new
+       code (the driver reading the report and the records after the stage, or a runner change that moves the
+       package's sha256), and a fidelity ceiling's fired value is the record's `absdiff` (or a re-run's
+       `margin_absdiff`) against the ceiling, a number of the fidelity record whose `rel` the printer masks.
+       Code's question: does the seat want such a line, from which source, and what does it print for a fidelity
+       pause? With it, the coordinating session's (b) on the pod session's by-name note (its section 3, fourth
+       bullet): if `gtime_report.json` comes back blind, as the seat's item 3 words it, a G-TIME-s that ends PAUSE
+       (exit 3, where `gver` still starts) leaves nothing readable to rule from, since the pause is in the report
+       alone. The coordinating session checked its citations and gave it to the PI with this flag (its check of
+       the report); unless the PI routes it with the flag, Code puts (b) to the seat in a block before W3.
+    2. A reading: `site.json` keeps the key "equal" for check (a), now meaning within n's bound, and for (b)–(d)
+       as bitwise; "the deviation recorded in `site.json` as now" read as the form unchanged.
+    3. Three mutants beyond "a mutant": k1b, k1c and k1d, one for each remaining case, Code's choice, each
+       strikable; "<" for "<=" is equivalent on these inputs and is not listed.
+  - **The raws.**
+    - [`2026-12-12_s-step8-kit_windows.txt`](results/raw/2026-12-12_s-step8-kit_windows.txt)
+      (`fe2fa0c2…2c93`, 1,800 lines): the kit's files by sha256 (§1); WK1's request and the coordinating session's
+      answers on it (§2); the grant, the steps as run and as printed, the end-wait, the app's end notices and the
+      end notice (§3); the report, its checks, the close check and the check of the report with its two
+      corrections (§4); the kit's files whole (§5); the window's raw files (§6); and the masks' counts (§7). By
+      `jq` from this session's transcript (each call by its record, its output by the call's id, each message as
+      sent and as received, the end notices by the task's id), with the background tasks' output files and the
+      kit's files, each whole; assembled with no interpreter, its masks built at assembly from the environment and
+      the transcript. `wk1/raw/hashes_out.txt` is named by its sha256 there, being W1''s file, whole in the BUILD's
+      windows raw.
+    - [`2026-12-12_s-step8-kit_valuescheck.md`](results/raw/2026-12-12_s-step8-kit_valuescheck.md)
+      (`4e849646…d981`, 734 lines): the blind values-check of this entry, the windows raw and the commit
+      message, its report whole, with Code's dispositions.
+  - **The values-check** (blind, read-only):
+    One subagent, V1, on this entry, its windows raw and the commit message as frozen in Code's scratch with the
+    18 files of the tools that build, fill and check them, and on the windows raw's 9 sources: 79 items (67
+    CONFIRMED, 10 IMPRECISE, 1 FAIL, 1 NOT CHECKABLE) and 8 observations. The FAIL, applied: the first span's
+    record for the print of W1''s `steps.sh` stood as 183051 (a bare `cd` with listings) for 183064. The ten
+    IMPRECISE items, applied as proposed: the printer's rule (12); the end-wait's 80 s, after t0, the pass's start
+    (21); the close check's rebuild (23); n's runner's binomial line (26); a fidelity ceiling's fired value, the
+    record's `absdiff` and not a rel/TAU (27: flag 1's premise; its question stands); the coordinating session's
+    (b) (28, 71); two details of the third span (43, 47); and the windows raw's head (65). The NOT CHECKABLE item:
+    the commit-time count (51), the gate's. Observations 3, 6, 7 and 8 applied (6: 184500's command typed the two
+    background tasks' ids, now in the second span), 1, 2, 4 and 5 no change. The brief asked V1 to write its
+    report itself, alone; the app refused the subagent's write, and Code wrote the report out of its hand-back by
+    `jq`, two ways equal byte for byte, at the sha256 and line count V1 gave; V1's own transcript shows no other
+    write. V1's departures are its report's seven. After V1, Code added the coordinating session's check of WK1's
+    report and its two corrections (the windows raw's §4 and head; the second span's ten calls and 184551's
+    bracketed patterns; flag 1's last sentence; the raws bullet; the message's line 5); no blind check has read
+    those changes.
+  - **Departures, for the seat** (Code's, from record 182581 of n-build's transcript, after its close line's
+    account; by `acct.sh` and `locate.sh`, masked counts only; the request and the report, each whole in the
+    windows raw, declare the first two spans, and WK2's request the calls after the third):
+    - 182581–183817 (124 calls), WK1's request's span: two bare `cd`'s in the main shell (183051, 183350), the app
+      resetting its folder after each; 183064 printed W1''s `steps.sh` masked for guard words only, its text naming
+      the home folder's path and the scratch path, the user's name and the session's id among them; a scoped
+      `git status --porcelain -- scripts/s_sessions.py` (183179) without item 3's exclusions, a test that the
+      driver was clean before its copy; results naming the user's name, 30, each inside a path; two scans of
+      Code's own sweep (182587, 182601) with "/memory/" in their patterns; the dry run's git archive of the BUILD
+      into scratch; the transcript read eleven times, for the accounts.
+    - 183818–184565 (77 calls), WK1's span: the steps' calls and the read-only calls between them; six transcript
+      reads; one `find` over scratch for the account tools, whose prunes did not name the marker-named folders;
+      results naming the user's name, 13, each inside a path, one of them (184551, the account tools' text) also
+      in bracketed patterns; the file tools on the request, `steps.sh`, the design log and the memory folder;
+      ToolSearch loading Monitor with TaskStop, unused; and 184500's command, which typed the two background
+      tasks' ids in their output files' paths. Ten Bash calls fell under none of these (the coordinating session's
+      addition at its check of WK1's report, record 186636, with its two corrections, record 186809): before the
+      request was sent, the draft driver searched for its bound and end-line words (183841); `kit.sha256`'s
+      sha256, with the request's quotes counted in the seat's raw and one in `valence_core/n/hftiny.py` (183872);
+      the request's size, widths, form and sha256 lines (183879 and 183902; 183879 wrote those lines to
+      `wk1/tmp/req_hashes.txt` in scratch for `shasum -c` and set the five tools' lines in W1''s `kit.sha256`
+      beside WK1's); the five tools' first 12 lines searched for W1's folders, with the request's last byte
+      (183895); the design log by Bash: its tail (184053) and, after the grant and before step 1, two reads with
+      name-only listings of `wk1`, `w1p` and `w1p/raw` (184303, 184307); and, during step 5, `kills_v2.sh`'s text
+      (184415, 184428).
+    - 184566–186132 (156 calls: Bash 86, Edit 29, Write 16, Read 14, update_plan 9, SendMessage 1, wrap_up 1),
+      WK2's span, from the report's last calls to this entry's freeze for the values-check: the report's sha256
+      list, its writing, its checks and its sending (184591–184641); the design log and the memory folder by the
+      file tools (Edit 3 and Read 3 in the memory folder); the windows raw's indices, extracts and builds, the
+      commit kit, its dry runs on stand-in repositories and this entry, all in scratch. Forms outside item 1's
+      literal: `git rev-parse --short` of HEAD and origin/main (184577) and of HEAD (184733), and `git rev-parse`
+      of three short ids to their full ids (185462); `git show <rev>:<path>` of the BUILD's windows raw (185088,
+      185201, 185228) and of HEAD's driver into scratch (185483, 185496), one copy sent by a misdirected `||` into
+      `sbuild/` in scratch and left there, equal to HEAD's driver by `cmp`; and, inside the stand-in tool,
+      `git show` of RESULTS.md at 3c85e72, 1a60528 and 059e1a5, of the driver at 3c85e72 and 1a60528 and of
+      LOCK-s.md at 3c85e72 for the stand-ins' template, with git's writing commands (`init`, `add`, `commit`,
+      `update-ref`, `commit-tree`) in the stand-in repositories alone, never in the repository. Results naming the
+      user's name, 58, each inside a path; results naming the coordinating session's id: a view of W2's
+      windows-raw builder with its mask lines (184808) and the builder's `bash -x` trace (184987), each also
+      printing that session's title, the index build's listing of the messages (184834), and the app's receipt for
+      the report's message (184625), which names the title too; a leak scan run on a raw not yet built (184955,
+      185003) and the trace's first attempt (184967), their errors printing the scratch path whole; the transcript
+      read 30 times, for the windows raw's slice and indices, the relays and the accounts. No command named an
+      interpreter or a guard word; no bare `cd`, no `rm`, no `find`.
+  - **Committed by path:** the driver, the two raws and this entry. The commit-time count of the home folder's path
+    and of the identifier classes over the staged diff is 0. Nothing ran on a model, the pod or the volume.
+  - **Next:** the coordinating session's verify and screen; the push, the PI's word (item 8, "[yours]"); the seat's
+    word on the three flags (a new kit and WK1' first, if it changes the driver); then W3: the launch sets with item
+    3's case, answering the pod session's section 3 for its W1b, frozen before the sitting; the sitting on the PI's
+    word, its hourly price stated first. **Not pushed.**
+
 - 2026-12-12 — **The coordinating session's notes on the PI's three routings since `3c85e72`: the seat's close read
   of LOCK-s v0.1's commit and of the notes commit on it (PI date 2026-12-11; "Route as given"), its answers to
   n-build's step-8 block (PI date 2026-12-11; "One sitting." before the block, "Route as given" after it), and its

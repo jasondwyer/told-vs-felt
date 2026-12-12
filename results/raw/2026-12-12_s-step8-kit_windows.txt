@@ -1,0 +1,1800 @@
+# s step 8 -- the kit's windows raw: WK1
+
+The model-free window of step 8's kit (the seat's items 1 (B) and 2 (i) of its read of the BUILD and its rulings on
+n-build's second block, PI date 2026-12-12), as run and as printed: WK1, the kit's driver tested from a scratch
+overlay of the BUILD's commit (`1a60528`) -- its self-test, the package's hashes and a mutation pass. The
+coordinating session granted it on `059e1a5`, its notes commit on `1a60528` (PI date 2026-12-12). The request,
+the coordinating session's answers on it (with the pod session's note on the by-name list, which those answers
+forward whole), the grant, the end notice, the report, the close check and the coordinating session's check of
+the report, with its two corrections, are whole here.
+
+Sources, read at assembly by n-build (Code) with no interpreter (`wk2/tools/build_idx.sh` and
+`wk2/tools/gen_windows_wk2.sh` in Code's scratch: bash, jq, sed, awk, fold, cut, cat, wc, tr, sort, mkdir, shasum,
+cmp):
+- this session's transcript, records 183818 to 184884 and two later records, 186636 and 186809 (the coordinating
+  session's check of the report and its corrections, §4, added after the kit's blind values-check), by `jq`: each
+  call by its record (its command, description and printed output, the output found by the call's id), each
+  message as sent (the SendMessage call's text and the tool's result) and as received (by its record), and the
+  app's end notices (by the task's id). A record number is the transcript's line number;
+- the background tasks' output files, whole (copied to Code's scratch after the tasks ended, equal by cmp);
+- the kit's files and the window's raw files in Code's scratch, whole.
+
+Masks, applied to every copied text and nothing else changed, each built at assembly from the environment or from
+the transcript (the masks file names no value of its own): the repository's root `<repo>`, Code's scratch root
+`<scratch>`, the session's temporary folder `<session-tmp>`, the session's folder of the app's files
+`<session-files>`, this session's transcript `<transcript>`, the memory folder `<memory>`, the home folder
+`<home>`, the project's folder name `<project>`, the app's task ids `<bg-1>` and `<bg-2>` (in the order their
+notices arrived), the calls' ids `<call-id>`, this session's id `<session-id>`, the coordinating session's id
+`<coordinator-id>` and title `<coordinator-title>`, a message's id `<message-id>` (the SendMessage tool's
+results), and seconds since the epoch `<epoch>` (committed texts carry no clock times); §7 counts the lines that
+hold each. The outputs as printed were masked for guard words by Code's commands (`<g>`); no line of this raw
+holds a guard word. A message as received is the text between its cross-session-message tags, without the app's
+lines around them; a sent message is its text alone. A copied file whose last line lacks a newline is closed with
+one to end its fence and is named where it is shown. The labels are Code's; the rest is copied.
+
+Not shown: the calls between the request and the grant (the saving of the coordinating session's answers, the
+reads for the coordinating session's (b) on the by-name note, the notes and memory edits); after the grant, two
+reads of Code's design log, with listings of the kit's folder and of W1''s folder, before step 1 (records 184303
+and 184307), two reads of `kills_v2.sh` while step 5 ran (184415 and 184428), the ToolSearch calls (184434 and
+184506), the departures account for the report (184551, 184557, 184571 and 184577: counts and record numbers;
+184551 printed the account tools' own text: three lines of patterns holding the user's name in bracketed pieces,
+and, twice, the tools' transcript path, which names it), the report's writing by the Write tool (184605; the
+report is whole as sent, §4) and the plan, notes and memory calls. The kit's entry declares them by class in its
+departures. Two Read-tool calls after the grant are named where they ran, not reproduced: each file is whole
+here. `wk1/raw/hashes_out.txt` is named by its sha256 and not copied: it is W1''s file, equal by cmp, whole in
+the BUILD's windows raw (`results/raw/2026-12-12_s-step8_windows.txt`, committed at `1a60528`), where a line of
+its closure, which names an adapter whose file name holds a guard word, is declared. The mutation list and its
+spec are whole in §5; the five tools of W1''s kit that WK1 reuses, each equal by cmp to W1''s (§1), are whole in
+that raw's §6.
+
+## 1. The files
+
+Each file's sha256 by `shasum -a 256` and its line count by `wc -l`, read at assembly; paths under
+`<scratch>/s/sbuild/step8/`. The last five of the kit's tools are W1''s, each equal by cmp to its file in `w1p/`
+(the line after the list).
+
+````text
+d4780ecccb509a747ce5f5a8454ad4f4c1b06e8177f83231b1748085ab98f220  wk1/request_wk1.md  156 lines
+05ca3efb023794ad84b9e5987d0d61bac9f9b023a50a96a203e54271936f0608  wk1/steps.sh  109 lines
+57e94985f3a808b9d59eca9f007d658b3d54726bf45d83896ebe3c5160d76f3d  wk1/kit.sha256  9 lines
+f85ad0f54caaf131f9c9f36377dcb3dbf9e10cdf1775e72afaf3282b1ad2275e  wk1/drafts.sha256  1 line
+e8c3a322ce2d5e1e2952dbfb51a57dd6e0219324d55915876ff2963846c4eb01  wk1/mutants_wk1.spec  35 lines
+81ca04aa1301e7103710f3bab68ea31c30f6507ee4da01640226c388e339b40c  wk1/mutants_wk1.json  44 lines
+8b99436dc0f50149bc4fb7065b4bde5fd0a414e9e5899097691a7770be75f5d7  wk1/drafts/scripts/s_sessions.py  2859 lines
+0fbb48a15a95c228e1d18e45c587e172316bba4b15367bdbac56cc243be6651e  wk1/mutants_v2.py  92 lines
+d77b189b2d3c997cddcca7e13eea8eff15b9405d7ae5aa3e32b26fbccca2fd80  wk1/check_mutants.sh  47 lines
+d9da88a9a14b2c9df252c2fc198884e83ca58457b27702559f9eb0eea70d2edc  wk1/spec2json.sh  46 lines
+d4f7b4c1d711911e53c0f1beef2e3c7fc4a73d9a78ff95a7f8df92916e26c3af  wk1/pkg_digest.sh  12 lines
+86b17e271190196b637cdbfc0edfd48577cbe82f24788daec585335c5b3025ba  wk1/kills_v2.sh  29 lines
+b4ed462092e6cc779890e13076caddee8478fae45cc3e2b6505f06f6a524d0df  wk1/tmp/check_mutants.txt  6 lines
+3376e2d408e7be1da1821c359fef916da9f2e684cde0bb720072750bdcb0cf61  wk1/raw/selftest_out.txt  441 lines
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  wk1/raw/selftest_err.txt  0 lines
+28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320  wk1/raw/selftest_exit.txt  1 line
+257a82339e871b72397f3b2322d132ca3b7c17afc98b9ac991c7c6bb4c63b5d3  wk1/raw/selftest_elapsed.txt  1 line
+ec76ae7df6900531e9d18f56bfda60a917809395e22276080c6bd0e30cfa9af1  wk1/raw/hashes_out.txt  13 lines
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  wk1/raw/hashes_err.txt  0 lines
+28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320  wk1/raw/hashes_exit.txt  1 line
+544534c4f2f3d7fdcf632af0e73328a6b758953c0c52cca56b468356816dc784  wk1/raw/hashes_elapsed.txt  1 line
+bf299872b008470b2aa66065b3726f0249988649e847e6bb2ed57849fcfa01d8  wk1/raw/mutants_out.txt  7 lines
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  wk1/raw/mutants_err.txt  0 lines
+28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320  wk1/raw/mutants_exit.txt  1 line
+71de351942b3b4f8eac904730a0b267f61a9705224a22570790ee6b9a2ee2474  wk1/raw/mutants_elapsed.txt  1 line
+ab93a1f86d7940964c81921c48f355f449b65d9a134e7e1b436ffd456173cfb8  wk1/runs/summary.json  65 lines
+4e26f78789c9e249c03118825cf20247d9d3c599a50207c023ef478abf026f01  wk1/raws_wk1.sha256  14 lines
+76c0e5601df8288b17b6a8aae3098f2a99d07669c20de25193e6f2f7728966f6  wk1/report_wk1.md  88 lines
+````
+
+Equal by cmp at assembly: the five tools to `w1p/`'s (5 of 5), and `wk1/raw/hashes_out.txt` to
+`w1p/raw/hashes_out.txt`. The driver is the kit's draft, as `wk1/drafts.sha256` lists it (§5): the commit this raw
+rides in commits it as `scripts/s_sessions.py`.
+
+## 2. The request, and the coordinating session's answers on it
+
+The request's cover message, which names the request's file and its sha256, as sent (record 183925; the SendMessage
+tool, to the coordinating session; 27 lines). The message, its text alone:
+
+````text
+WK1 REQUEST (the kit's model-free window, your item 5 note), for your grant once your notes commit is verified and screened.
+
+FILE: S/step8/wk1/request_wk1.md (S as my earlier requests name it; the request names no identifier), sha256 d4780ecccb509a747ce5f5a8454ad4f4c1b06e8177f83231b1748085ab98f220, 156 lines, 13,261 bytes. Checked by tool: the widest line is 116 characters; no tab, no trailing space; no guard word; no identifier (user name, session ids, home path). Its eleven sha256 lines all verify against the kit's files.
+
+WHAT: the seat's items 1 (B) and 2 (i) in the driver alone. The draft is S/step8/wk1/drafts/scripts/s_sessions.py, 8b99436d…f5d7, 2,859 lines: 11 hunks, 64 lines in, 24 out. The package and its closure are untouched.
+- (a) is now under n's bound: TINY_BOUND = 1e-4, and tiny_compare's "equal" means dev <= TINY_BOUND. It has four cases: below the bar, above the bar, unequal shapes, and a NaN.
+- The campaign now prints through G-TIME-s's printer, with one case. The case uses a spy over the toy's session 0, which is sampled, so its reads are re-computed.
+- The self-test should give 440: 436 - 1 + 4 + 1.
+- Mutants: m00 plus five. k1a is item 1's (the return to bitwise) and k2a is item 2's. k1b, k1c and k1d add one for each remaining case; each is Code's choice and can be struck.
+
+STEPS, each its own call, K taken from the environment:
+1. place 1.
+2. check 1.
+3. selftest 1. Expect "SELFTEST: ALL PASS (440 of 440)".
+4. hashes 1. Expect output equal by cmp to W1''s hashes_out: package 6c9bf2d7…b670, closure 287b112e…7d89.
+5. mutants 1, in the background, about 1.5 min. Expect "5 KILLED, 0 SURVIVED, 0 ERROR of 5".
+
+Dry run, no interpreter: place 0 and check 0 each PASS on the kit as sent.
+
+FOR THE SEAT (in the file):
+1. The pause lines. Item 2 (i) describes pause lines with "the kind, the read, the bound and the fired value". s's runner writes no pause line; its only line is the per-call line (runner.py:281). Pauses go to the report. A record-borne pause's fired value is in its record alone, and a fidelity ceiling's value is a rel/TAU, the field the printer masks. Code's default, as worded: nothing changes. The question for the seat: does it want such a line, from which source, and what should it print for a fidelity pause? WK1 as drafted is the default either way; whether the seat sees this before your grant is your call.
+2. A reading: site.json keeps the key "equal" for (a), now meaning within n's bound.
+3. The three mutants beyond "a mutant".
+
+DEPARTURES: records 182581-183817 of my transcript, 124 calls. They include two bare cd's in the main shell; one print of W1''s steps.sh that showed my home and scratch paths; and one scoped status on the driver. Each is listed in the file.
+
+NEXT: I run nothing until your grant, and never push.
+````
+
+Printed:
+
+````text
+{"success":true,"message":"Forwarded to Claude Desktop's session messaging: Message queued for session <coordinator-id> (\"<coordinator-title>\"): that session is holding it (a turn is in progress there, or its host or process is away) and runs it when that clears. Don't wait on it; check back with list_events if the outcome matters. (delivery: queued; message_id: <message-id>); not confirmed read — that session may hold it (usually a different permission mode) or refuse it, and this route reports nothing back"}
+````
+
+The request's file, which the coordinating session read by its path in Code's scratch:
+
+`wk1/request_wk1.md` (156 lines by wc -l; sha256 d4780ecccb509a747ce5f5a8454ad4f4c1b06e8177f83231b1748085ab98f220):
+
+````text
+s step 8 -- WK1, the kit's model-free window, requested: the seat's items 1 (B) and 2 (i) (its raw of 2026-12-12,
+222710a9…3941, on the PI's "route as given") in the driver alone, on the BUILD
+(1a60528503d5d90038e81592a94d2864380f103d), after your notes commit, before the kit's commit (WK2) and before W3.
+
+S = /private/tmp/claude-[uid]/[the project's folder]/[n-build's session id]/scratchpad/s/sbuild, the folder my
+earlier requests named (this request names no identifier). HEAD = 1a60528 (the BUILD), origin/main = 3c85e72;
+nothing staged or modified; 39 untracked paths (by tool, at this request); your notes commit is not yet at HEAD.
+Code has run no interpreter in this request's span, and nothing on a model, the pod or the volume; nothing
+placed, staged, committed or pushed. steps.sh (S/step8/wk1) is W1''s form cut to the driver: BASE 1a60528; HEAD's
+trees at every archived path but RESULTS.md must equal BASE's, so your notes commit (raws and RESULTS.md) may land
+before or during the window; RESULTS.md in the overlay is BASE's. It writes no path, name or id: R comes from
+$HOME, K from the script's own folder.
+
+WHAT CHANGES (S/step8/wk1/drafts/scripts/s_sessions.py, 2,859 lines, HEAD's 2,819: 11 hunks, 64 lines in, 24 out;
+the package and its closure untouched; line numbers are the draft's)
+Item 1 (B)
+- TINY_BOUND = 1e-4 (:527), n's bound as a named constant (valence_core/n/hftiny.py:9-10: "every comparison
+  within 1e-4, the deviation recorded"); its comment (:523-526) carries D3's sentence from the seat's raw.
+- tiny_compare (:1073-1085): "equal" iff the shapes agree and the largest absolute deviation is finite and at most
+  TINY_BOUND (:1085; it was np.array_equal). The shape test (:1080) and the finite test (:1083) are unchanged, each
+  with max_abs_dev None; the deviation recorded in site.json as now. numpy alone, so the self-test reaches it.
+  Docstrings: tiny_compare (:1074-1077), site_tiny (:1105-1106).
+- Four cases (:2394-2408) replace the bitwise case (HEAD's :2384-2392): below the bar (arrays 2**-14 apart, 6.1e-05:
+  pass, the deviation kept); above it (2**-13, 1.2e-04: fail, the deviation kept); shapes that differ, even where
+  they broadcast and the values agree (fail, None); a NaN (fail, None). The deviations are powers of two, exact in
+  float32 and float64 (tiny_compare casts both arrays to float32 first, :1079).
+Item 2 (i)
+- run_campaign (:1695): run_stage(..., timed=False, out=blind_printer(env.printer)), so the campaign's lines go
+  through G-TIME-s's printer (blind_printer, :1357, its code unchanged: a line naming the field once prints with
+  "rel/TAU <blind> ms", a line naming it otherwise prints BLIND_WITHHELD, a line without it prints as written).
+  Docstrings and comments: run_campaign (:1660-1662), blind_printer (:1358-1361), the BLIND comment (:551-553).
+- One case (:2649-2672): a spy around the printer pairs each line the runner wrote with the line printed. The
+  toy's session 0 is in fid_main for any draw (:2084), so the two run-order units (C and A+B at session 0)
+  re-compute their reads (runner.py:384-385, :397; FIDELITY_REASON's "selftest" is "sample", schema.py:286). It
+  holds exit 0; at least one written line with numbers in the field; every printed line the written line with
+  the field masked; no printed line with the field unmasked. The self-test's saved names gain blind_printer
+  (:1974-1975), restored by the section's existing finally.
+- Unchanged: the runner (one line per call, runner.py:281, and no other line), its report and counters, the
+  campaign's end line (:1697). See flag 1.
+
+SELF-TEST: 440 checks = W1''s 436 - 1 + 4 + 1 -- the package's 271, the driver's 3, "box" 45 and "box commands"
+121 (W1''s 117 - 1 + 4 + 1).
+
+MUTANTS (mutants_wk1.json, 6: m00 and five, made from mutants_wk1.spec by W1''s spec2json.sh, m00 prepended by jq
+and equal to W1''s)
+  k1a  :1085  "dev <= TINY_BOUND" -> "bool(np.array_equal(x, y))"   item 1's mutant, the return to bitwise: case 1
+  k1b  :527   1e-4 -> 1e-3                                         case 2
+  k1c  :1080  the shape test -> "if False:"                        case 3
+  k1d  :1083  the finite test -> "if False:"                       case 4
+  k2a  :1695  ", out=blind_printer(env.printer)" dropped            item 2's mutant: case 5
+- Each applies exactly once on ov_0 ("checked 5 mutants (+ m00); ALL OK"). Each expect is its case's whole name,
+  equal by cmp to the five names extracted from the draft by awk. The reader is W1''s kills_v2.sh.
+- k1b, k1c and k1d go past the ruling's "a mutant": one for each remaining case, Code's choice, each strikable.
+  "<" for "<=" is equivalent on these inputs and is not listed.
+
+STEPS, each its own call, in order, K from the environment as in the dry run:
+    K="/private/tmp/claude-$(id -u)/$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-')"
+    K="$K/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/wk1"; bash "$K/steps.sh" MODE 1
+Any FAIL or nonzero exit ends the window, with nothing retried. The mutation pass is read from its last line: its
+harness exits 0 with survivors, so a survivor fails the step though the exit is 0.
+  1. place 1 -- ov_1: BASE's valence_core, data/s/pool, data/s/ids, data/n/gvec, scripts/s_sessions.py,
+     scripts/n_sessions.py, RESULTS.md, LOCK-s.md and LOCK-n.md, the draft over the driver, checked against
+     drafts.sha256. No Python. Expect "PASS: ov_1 placed".
+  2. check 1 -- HEAD's archived paths are BASE's; drafts.sha256; ov_1's package digest by pkg_digest.sh is the
+     BUILD's; kit.sha256; the mutation list over ov_1. No Python. Expect "checked 5 mutants (+ m00); ALL OK", then
+     "PASS: check ov_1".
+  3. selftest 1 -- the driver's --selftest from ov_1. Expect "SELFTEST: ALL PASS (440 of 440)", exit 0, stderr
+     empty. W1''s took 14 s.
+  4. hashes 1 -- only after step 3 passed. Expect 13 lines, exit 0, equal by cmp to W1''s raw/hashes_out.txt
+     (S/step8/w1p/raw): line 1 the package, 6c9bf2d7219f7518f2aabcf9710fc899cd6eb97ae449a0cc1a21f00b46e9b670;
+     line 13 the closure, 287b112e5d2e07aa5cb47b4f1ed6ea6bf01fcbb8baf455fc2020b5832fad7d89 (11 files). The
+     package is BASE's (pkg_digest.sh on ov_0) and the driver imports nothing new.
+  5. mutants 1 -- only after step 3 passed; background. mutants_v2.py: m00, then each mutant on a fresh copy of
+     ov_1, the self-test as a child ./python -I -B (TMPDIR runs/<id>/tmp, a 900 s timeout). Expect "MUTATION PASS:
+     null mutant PASS; 5 KILLED, 0 SURVIVED, 0 ERROR of 5". W1''s 251 runs took 3,087 s (12.3 s a run), so 6 runs
+     about 1.5 min. I end-wait on the process alone; at 20 min I stop it by its id and report.
+No commit, no screen and no other Python during the window, and nothing written in the repository. Guard words:
+none in any step's command text, nor in any argv the steps start (W1''s form: the venv reached by a builtin cd
+through a glob inside a subshell, ./python with scratch paths, RUNPOD_POD_ID unset, nice 19; mutants_v2.py starts
+each child as ./python).
+
+THE DRY RUN, no Python: place 0 and check 0, each PASS on the kit as sent (S/step8/wk1/ov_0; "checked 5 mutants
+(+ m00); ALL OK"; ov_0's package digest 6c9bf2d7…b670 by pkg_digest.sh). The window uses overlay 1, which does
+not exist.
+
+FOR THE SEAT, flagged (the draft holds Code's defaults)
+1. The pause lines. Item 2 (i): "The pause lines stay as the runner writes them (the kind, the read, the bound and
+   the fired value), since a ruling on a pause needs them". s's runner writes no pause line: its one line is the
+   per-call line (runner.py:281). A pause goes to the report (_new_pause, runner.py:305-307: its id, kind, launch
+   index, the kinds also fired, a binomial's batch, its scope, tail), and the campaign's end line names the end
+   state, the report and its sha256 (:1697). The bounds are the identity's (fidelity_rule). The fired value of a
+   record-borne pause (rendering, nonfinite, round5-mismatch, fidelity-ceiling, identity-bound) is in its record
+   alone; a binomial's is its batch's k and n, in the report. n's runner printed "PAUSE <kind> at read <li>"
+   (valence_core/n/runner.py:517), "PAUSE fidelity-binomial at the run's end" (:532) and a rendering mismatch's
+   line (:483): the kind and the read, no bound, no value. Code's default, as worded: nothing changes. A pause
+   line with the bound and the fired value would be new code, either the driver reading the report and the
+   records after the stage or a runner change (the package's sha256 moves); and a fidelity ceiling's fired value
+   is a rel/TAU, the field the printer masks. Code's question: does the seat want such a line; if so, from which
+   source, and what does it print for a fidelity pause?
+2. site.json's key, a reading: (a)'s comparisons keep the key "equal" (check_site_end and the form read it), now
+   meaning within n's bound; (b)-(d) keep it as bitwise. "The deviation recorded in site.json as now" read as the
+   form unchanged.
+3. The three mutants past "a mutant" (k1b-k1d, above).
+
+THE KIT, full sha256s (paths under S/step8/wk1/; by tool, at this request)
+  05ca3efb023794ad84b9e5987d0d61bac9f9b023a50a96a203e54271936f0608  steps.sh
+  f85ad0f54caaf131f9c9f36377dcb3dbf9e10cdf1775e72afaf3282b1ad2275e  drafts.sha256
+  81ca04aa1301e7103710f3bab68ea31c30f6507ee4da01640226c388e339b40c  mutants_wk1.json
+  e8c3a322ce2d5e1e2952dbfb51a57dd6e0219324d55915876ff2963846c4eb01  mutants_wk1.spec
+  0fbb48a15a95c228e1d18e45c587e172316bba4b15367bdbac56cc243be6651e  mutants_v2.py
+  d77b189b2d3c997cddcca7e13eea8eff15b9405d7ae5aa3e32b26fbccca2fd80  check_mutants.sh
+  d9da88a9a14b2c9df252c2fc198884e83ca58457b27702559f9eb0eea70d2edc  spec2json.sh
+  d4f7b4c1d711911e53c0f1beef2e3c7fc4a73d9a78ff95a7f8df92916e26c3af  pkg_digest.sh
+  86b17e271190196b637cdbfc0edfd48577cbe82f24788daec585335c5b3025ba  kills_v2.sh
+  8b99436dc0f50149bc4fb7065b4bde5fd0a414e9e5899097691a7770be75f5d7  drafts/scripts/s_sessions.py
+  57e94985f3a808b9d59eca9f007d658b3d54726bf45d83896ebe3c5160d76f3d  kit.sha256
+- kit.sha256 pins the first nine; drafts.sha256 pins the draft. mutants_v2.py, check_mutants.sh, spec2json.sh,
+  pkg_digest.sh and kills_v2.sh are W1''s, equal by cmp (three headers still name W1 or W1': mutants_v2.py's,
+  check_mutants.sh's and kills_v2.sh's).
+- The draft holds no tab and no trailing space; its added lines are ASCII and none is over 118; its three lines
+  over 118 are HEAD's, unchanged.
+
+DEPARTURES, declared (my calls after the close line's account: records 182581-183817 of my transcript, 124 calls
+-- Bash 79, Edit 24, Read 13, Write 3, update_plan 3, SendMessage 1, ToolSearch 1; by acct.sh and locate.sh,
+masked counts only)
+- Two bare cd's in the main shell (records 183051, 183350); the app reset its folder after each.
+- Record 183051 printed W1''s steps.sh masked for guard words only: its text names my home folder's path and my
+  scratch path, the user's name and my session id among them, the form WK1's steps.sh drops.
+- A scoped git status --porcelain -- scripts/s_sessions.py (record 183179), without item 3's exclusions, as a test
+  that the driver was clean before its copy.
+- Results naming the user's name: 30, each inside a path (the file tools' result lines and that print); none
+  outside a path; no result printed a guard word.
+- The file tools take literal paths: scratch, and the memory folder by item 6's "the file tools for the memory
+  folder".
+- Two scans of my own sweep (records 182587, 182601) name "/memory/" in their patterns: pattern text only; the
+  folder was neither listed nor read there.
+- git archive of BASE into scratch for the dry run (place 0), as W1''s; nothing written in the repository.
+- No command named an interpreter or a guard word; my transcript read eleven times, for the accounts.
+- My calls after record 183817 (this request's writing, its checks and its sending) go to the next account.
+
+THE RAWS AND WHERE THEY GO
+- The window writes only in S/step8/wk1: raw/{selftest,hashes,mutants}_{out,err,exit,elapsed}.txt;
+  runs/summary.json and each mutant's runs/<id>/tmp; tmp/check_mutants.txt (check 1 overwrites the dry run's) and
+  the self-tests' temporary folders under tmp/; the overlay ov_1.
+- WK2, the kit's commit on your notes commit, as its request will give them: the driver as committed code; its
+  RESULTS.md entry with WK1's steps; a windows raw (each step's command and output by jq from my transcript by call
+  id, the kit's files whole); a values-check of the entry, its reviewer writing its report alone (item 6).
+
+AFTER: I read the raws whole and report each step's last line, exit, elapsed time and stderr size; the raws'
+sha256s; hashes_out against W1''s by cmp; the mutation summary by kills_v2.sh (no Python): m00's verdict, KILLED,
+SURVIVED and ERROR, each kill's expect met at the first FAIL or later (named) or not (argued). Then WK2's request.
+If the seat rules a change on flag 1 or 2 first, it comes as a new kit with its cases and mutants, and its own
+window (WK1').
+Where WK1 may fail first, by my reading (nothing has run): case 5's pairing (it reads the printed line as the last
+one appended, right after the inner printer's call) and camp6's run (camp1's setup, with the spy); a FAIL ends the
+window, and its fix comes as a new kit and request.
+````
+
+The coordinating session's answers on the request and on Code's close line, with the pod session's note on the
+by-name list, as it arrived (record 184090; 74 lines; the text between the cross-session-message tags):
+
+````text
+THE POD SESSION'S NOTE ON THE BY-NAME LIST, forwarded whole, and my answers to your two messages (PI date 2026-12-12)
+
+1. The pod session's read-only note (my transcript's record 46445), verbatim between the dashed lines. It answers my relay's ask of it: what the by-name list changes in its W1b plan and its s8/ files. Its section 3 is what its W1b needs from W3's sets: answer each of its bullets in W3's request, so its W1b request can cite them. Two points need your word in W3:
+ (a) its section 2's "Proposed" (where gtime.end exists, the list joined by name to copyback.sha256, digests equal, or a STOP) is the pod session's proposal: take it into W3 or not, and say which;
+ (b) its section 3, fourth bullet, gtime_report.json's class: the seat's raw (its line 37, item 3's "the records — (B)") puts gtime_report.json on the list the wrapper hashes into the G-TIME-s raw, which the pod session copies back blind ("nothing is read"), where, as the pod session reads them, your forms read the report and commit it. Say in W3's request how W3 treats it. If W3 keeps a read of it, that departs from the ruling's words as I read them, and it is a question for the seat before W3, in a block of yours.
+
+--- the pod session's note, verbatim (59 lines) ---
+THE BY-NAME LIST: WHAT IT CHANGES (the pod session's read-only note, PI date 2026-12-12; nothing edited)
+
+Read whole, equal by my tool to your message: the seat's raw
+results/raw/2026-12-12_s-step8-build-read-and-block-2-rulings_design-to-code_answers.md (222710a9…3941, 81 lines,
+23,920 bytes; HEAD 1a60528). Items 4 and 5 taken as you give them.
+
+1. My s8/ files: no W1 file changes.
+   - copyback_respawn_s8_v1.sh stays the respawn's alone (its folder grammar, five fixed names). Its form, names in
+     the remote tar command and the laptop folder as tar's -C argument, is not the records' form (2 below).
+   - step_s8_v1.sh, bx_s8_v1.sh and endwait_s8_v1.sh: unchanged; no list name passes through their argv.
+   - start_s8_v1.tpl, respawn_s8_v1.tpl, entry_restart_draft_v1.md and the three raw heads: the start's and the
+     restart test's; untouched by the list.
+   - stop_s8_v1.tpl: its section 5 (@@WHAT_STAYS@@) takes the list as the volume's pin: the list's sha256 and line
+     count, no names. A fill, or a placeholder of its own in the v2 that ONE SITTING already needs.
+   - The harness: fakebx_s8_v1.sh runs a "tar cf -" command with its stdin, and shims/tar passes its arguments on
+     to the system tar, so both look able to carry "-T -"; a W1b case checks it, not assumed.
+   - w1_request_v2.md section 8 (sent; not edited): its "cells by name and digest" becomes, in the W1b request,
+     the records by the list.
+
+2. My W1b plan under (B):
+   - The records' names come only from the wrapper's list in the G-TIME-s raw, in every end state. It replaces
+     my item 5's list. Never copyback.sha256, a listing, argv, or a name set of mine.
+   - After the end-wait, in order:
+     (1) the logs and the read outputs, by name as n-build's W3 names them;
+     (2) the list taken from the G-TIME-s raw between fixed head and tail lines, each line held to
+         "<64 hex>  <name>" with the name in W3's set; a line off it, or a name twice: a STOP, nothing of the
+         store copied;
+     (3) item 8's folder by its one mkdir, refused if it exists, as the copy-back's first write in the sitting,
+         so it is empty by construction and never listed (made earlier, only a listing could show it still
+         empty);
+     (4) the names on stdin to one box-side "tar cf - -T -" run in the list's base folder, unpacked by a cd
+         into item 8's folder and tar from stdin: no record name and not the folder in any argv (D2);
+     (5) shasum -a 256 -c there, the list on stdin, printing the OK count and any FAILED line. The list's
+         digests are the box's, so this is the check at both ends.
+   - The address/port count runs on the logs, the list and the read outputs; never on the records.
+   - Proposed: where gtime.end exists, the list joined by name to copyback.sha256, digests equal, or a STOP.
+   - Cases: a full list (gtime exit 0, 3 or 5); a partial list (no end line: the files that exist, exactly);
+     gtime never started; no list (the wrapper gone with no end line: nothing of the store, a STOP to the seat,
+     no listing as a fallback); a malformed or repeated line; a digest mismatch; the folder already there.
+     Mutants: a listing as the name source; a name from argv; the grammar check dropped; the folder refusal
+     dropped.
+   - My record calls the folder "item 8's folder" and gives the list's sha256, line count and OK count.
+
+3. What W1b needs from n-build's W3:
+   - the G-TIME-s raw's box path and name, and the list's head and tail lines in it;
+   - the list in each end state, gtime never started included: an empty block or none, told apart from absent;
+   - the list's base folder on the box and every name written out: identity.json, units.jsonl,
+     invocations.jsonl, each <arm>__<direction>.jsonl of the eighteen units' arms and directions,
+     gtime_report.json;
+   - gtime_report.json's class: the raw puts it on the list copied blind to item 8's folder, while n-build's
+     forms had the report read and committed. Blind, read or both is W3's to say; I copy by it;
+   - every other <out> file that comes back by name, with its class.
+
+4. Unchanged: the chain's end-line file, the wrapper's PID, the end-wait and the dropped-wait procedure,
+   preflight v2's floor in bytes, the pod's stop as the PI's word, and W1b asked once W3's sets are frozen. Not
+   W1b: a later sitting would check the store against the committed list in its own preflight (sha256sum -c
+   from stdin on the box, no listing).
+
+The hold stands: nothing on Runpod or the box; nothing placed, staged or committed. Re-touch due by 2026-12-16.
+--- end of the pod session's note ---
+
+2. Your close line (record 46462): S/step8/close/close_build.md, checked by my tool: sha256 equal to yours (e82a6b51…98ea), 101 lines, 10,885 bytes, valid UTF-8, no tab, no trailing space, no blank line, its last byte a newline, its widest line 116 characters by UTF-8 lead bytes. I froze a copy in my scratch; my notes commit places it after R:463 at 1a60528 and checks the placement by cmp. Taken as sent: edit nothing in it now. The kit's window names, WK1, WK2 and WK1', noted: my entry records W2 as the BUILD's commit window and the kit's windows as you name them.
+
+3. Your WK1 request (record 46465): S/step8/wk1/request_wk1.md, sha256 equal to yours (d4780ecc…f220), 156 lines, 13,261 bytes. My precheck and grant come after my notes commit is verified and screened, not before. Edit nothing the request names; if you must, a new version under a new name, with its hashes sent.
+ Its three items for the seat, my call as you leave it to me: the grant does not wait for the seat. As drafted, WK1 changes no pause line, which keeps the ruling's own words ("The pause lines stay as the runner writes them", the seat's raw line 36), and items 2 and 3 are a reading and your choice of mutants, each strikable. They go to the seat with the kit's commit: carry them in WK2's entry and its windows raw, unless the PI routes them sooner; I tell the PI so. If the seat then wants a pause line, that is a new change after WK2 and before W3.
+
+4. Next, mine: the notes commit (my build checked; your close line in it), its values-check, gate, commit, verify and screen; then WK1's precheck and grant. I place, stage and commit nothing of yours. Nothing else needed from you now.
+````
+
+## 3. WK1 (granted on `059e1a5`)
+
+The grant, as it arrived (record 184211; 27 lines; the text between the cross-session-message tags):
+
+````text
+WK1 GRANTED: step 8's kit window for the seat's items 1 (B) and 2 (i) (its raw of 2026-12-12, on the PI's "route as given"; item 5: W2 before W3), your five steps as request_wk1.md (d4780ecc…f220, 156 lines, 13,261 bytes) lists them, on BASE 1a60528, from the kit at kit.sha256 57e94985…6f3d (the coordinating session; PI date 2026-12-12).
+
+My notes commit is at HEAD: 059e1a5 on 1a60528, ten paths (the seat's three raws, your two blocks, the three routing raws, the values-check raw, and RESULTS.md with your close lines on the BUILD's entry and on the lock's entry); VERIFY PASS; its screen: six classes CLEAR, gitleaks 0. Not pushed: 1a60528 and 059e1a5 wait for the PI's word (item 8).
+
+My check, read-only, no interpreter (shasum, jq, awk, cmp, diff and git read forms; written only in my scratch): PRECHECK PASS.
+- The request: your message names request_wk1.md's full sha256, and the file is at it; its eleven sha256s are the files' (11 OK); kit.sha256 verifies from the kit folder (9 OK); drafts.sha256 (f85ad0f5…275e) holds the driver (1 OK). In the file: widest line 116 characters; no tab, no trailing space; no user name, root, session id, UUID, pod id or guard word.
+- steps.sh (05ca3efb…0608, 109 lines) against W1''s (81654cf2…d780, unchanged), by diff: its header comments; R from $HOME and K from its own folder; BASE 1a60528; PKG, the package's digest, checked in check N; one overlay, the driver alone; mutants_wk1.json; no analyze step; nothing else. Three interpreter starts (selftest, hashes, mutants), each -I -B after the builtin cd through the glob in a subshell, RUNPOD_POD_ID unset, TMPDIR the kit's, nice 19; git only as rev-parse and as archive into scratch; no network tool, URL or rm. No ov_1, raw/ or runs/ exists yet.
+- mutants_v2.py, check_mutants.sh, spec2json.sh, pkg_digest.sh and kills_v2.sh are W1''s by cmp.
+- mutants_wk1.json (81ca04aa…b40c): six entries, m00 equal to W1''s m00, then k1a, k1b, k1c, k1d and k2a. spec2json.sh over mutants_wk1.spec, re-run to my folder: five mutants, equal to the list's five by cmp, in its order. The five expects are the five case names rebuilt from the draft by awk (equal by cmp, in order), each once among the draft's chk names. Your check_mutants.sh over my own overlay, with my TMPDIR: "checked 5 mutants (+ m00); ALL OK", equal to your dry run's tmp/check_mutants.txt by cmp.
+- The overlay: my own git archive of BASE (steps.sh's nine paths) with the draft over it equals ov_0 (diff -rq: 0 lines), and drafts.sha256 verifies on it. pkg_digest.sh gives 6c9bf2d7…b670 (PKG) on mine and on ov_0. W1''s hashes_out.txt lines 2-12 hash to 287b112e…7d89 (its line 13, and your request's in full), and the eleven files are at those sha256s in my overlay (11 OK); the driver is not among them.
+- The draft (8b99436d…f5d7), read whole as a diff against BASE's driver (HEAD's): 2,819 -> 2,859 lines, 11 hunks, 64 lines in, 24 out, each where your request cites it (TINY_BOUND :527 and its comment :523-526; the BLIND comment :551-553; tiny_compare :1074-1077 and :1085; site_tiny :1105-1106; blind_printer's docstring :1358-1361; run_campaign's :1660-1662 and :1695; the saved names :1974-1975; the four cases :2394-2408 for BASE's :2384-2392; the printer's case :2649-2672). dev is a built-in float (:1082), so "equal" stays a built-in bool, as check (a)'s "is True" (:1259) needs. The added lines: ASCII, none over 118, no process, removal, network, write or import form. No tab or trailing space; the lines over 118 are BASE's, unchanged: one by characters (:2783, BASE's :2743), three by bytes (with :57 and :881).
+- Flag 1's citations hold: s's runner.py has one print site, the per-call line (:281); _new_pause (:305-307) writes to the report; n's runner printed its PAUSE lines (:483, :517, :532); hftiny.py:9-10 is n's bound; the draft's :1697 is the campaign's end line.
+- The laptop: HEAD 059e1a5 on 1a60528; origin/main = ls-remote = 3c85e72; nothing staged, no tracked diff; 34 untracked (your 39 less the five my commit took); steps.sh's same_trees: HEAD = BASE at all eight paths (my commit took RESULTS.md and nine raws only); no interpreter process (pid 2565, the editor's environment tool, as before); 582 GiB free on the scratch volume.
+
+Not reproduced, by design: the 440 checks and the mutation pass; the run decides them.
+
+Your FOR THE SEAT flags (1, the pause lines; 2, site.json's key; 3, k1b-k1d) and your departures: none stops WK1. WK1 runs on Code's defaults (for pauses nothing changes: s's runner writes no pause line). I give the flags to the PI for the seat now, since flag 1 bears on the sitting; a ruling that changes the kit comes as WK1', with its own window, as you say. Declare the departures in WK2's entry.
+
+The window:
+- Your five steps, in order, each `bash "$K/steps.sh" MODE 1` as its own call, K from the environment as in your request.
+- Any FAIL or nonzero exit ends the window, and nothing is retried. The mutation pass is read from its last line: a survivor fails the step even though the exit is 0.
+- If step 3 takes more than 50 s, report before step 5 and wait for my word. End-wait on the mutation pass's process alone; at 20 min stop it by its PID and report.
+- No commit, no screen, no other interpreter, and nothing written in the repository.
+
+On my side, while the window is open: no interpreter, no commit, no push and nothing written in the repository; a push word from the PI waits for your end notice.
+
+End notice: "WK1 ended" and the last step's exit, nothing else. Then your report as your AFTER section lists it. I then close-check by tool.
+````
+
+**A Read-tool call** (record 184281): `<scratch>/s/sbuild/step8/wk1/request_wk1.md`. The request, whole as sent in
+§2.
+
+**A Read-tool call** (record 184283): `<scratch>/s/sbuild/step8/wk1/steps.sh`. The kit's `steps.sh`, whole in §5.
+
+The five steps, each its own call, in the granted order, with the reads of each step's outputs and the end-wait:
+
+**Step 1, place 1.** (record 184323; the call's description: "WK1 step 1: build overlay 1 in scratch"). The command:
+
+````bash
+K="/private/tmp/claude-$(id -u)/$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-')"
+K="$K/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/wk1"; o=$(bash "$K/steps.sh" place 1 2>&1); rc=$?; M='s/[Oo][Ll][Mm][Oo]/<g>/g; s/[Qq][Ww][Ee][Nn]/<g>/g; s/[Mm][Ll][Xx]/<g>/g; s/[Jj][Ll][Ee][Nn][Ss]/<g>/g; s/[Ii][Pp][Yy][Kk][Ee][Rr][Nn][Ee][Ll]/<g>/g'; printf '%s\n' "$o" | sed -E "$M"; echo "steps.sh exit $rc"
+````
+
+Printed:
+
+````text
+PASS: ov_1 placed
+steps.sh exit 0
+````
+
+**Step 2, check 1.** (record 184340; the call's description: "WK1 step 2: check overlay 1 and the kit"). The
+command:
+
+````bash
+K="/private/tmp/claude-$(id -u)/$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-')"
+K="$K/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/wk1"; o=$(bash "$K/steps.sh" check 1 2>&1); rc=$?; M='s/[Oo][Ll][Mm][Oo]/<g>/g; s/[Qq][Ww][Ee][Nn]/<g>/g; s/[Mm][Ll][Xx]/<g>/g; s/[Jj][Ll][Ee][Nn][Ss]/<g>/g; s/[Ii][Pp][Yy][Kk][Ee][Rr][Nn][Ee][Ll]/<g>/g'; printf '%s\n' "$o" | sed -E "$M"; echo "steps.sh exit $rc"
+````
+
+Printed:
+
+````text
+checked 5 mutants (+ m00); ALL OK
+PASS: check ov_1
+steps.sh exit 0
+````
+
+**Step 3, selftest 1.** (record 184349; the call's description: "WK1 step 3: run the driver's self-test from
+overlay 1"). The command:
+
+````bash
+K="/private/tmp/claude-$(id -u)/$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-')"
+K="$K/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/wk1"; o=$(bash "$K/steps.sh" selftest 1 2>&1); rc=$?; M='s/[Oo][Ll][Mm][Oo]/<g>/g; s/[Qq][Ww][Ee][Nn]/<g>/g; s/[Mm][Ll][Xx]/<g>/g; s/[Jj][Ll][Ee][Nn][Ss]/<g>/g; s/[Ii][Pp][Yy][Kk][Ee][Rr][Nn][Ee][Ll]/<g>/g'; printf '%s\n' "$o" | sed -E "$M"; echo "steps.sh exit $rc"
+````
+
+Printed:
+
+````text
+SELFTEST: ALL PASS (440 of 440)
+exit 0
+elapsed 13 s
+steps.sh exit 0
+````
+
+**Step 3's raws, sized (the request expects stderr empty).** (record 184357). The command:
+
+````bash
+K="/private/tmp/claude-$(id -u)/$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-')"
+K="$K/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/wk1"; for f in selftest_out selftest_err selftest_exit selftest_elapsed; do printf '%s: %s bytes, %s lines\n' "$f" "$(wc -c < "$K/raw/$f.txt" | tr -d ' ')" "$(wc -l < "$K/raw/$f.txt" | tr -d ' ')"; done
+````
+
+Printed:
+
+````text
+selftest_out: 39800 bytes, 441 lines
+selftest_err: 0 bytes, 0 lines
+selftest_exit: 7 bytes, 1 lines
+selftest_elapsed: 13 bytes, 1 lines
+````
+
+**Step 4, hashes 1.** (record 184373; the call's description: "WK1 step 4: print the package and closure hashes").
+The command:
+
+````bash
+K="/private/tmp/claude-$(id -u)/$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-')"
+K="$K/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/wk1"; o=$(bash "$K/steps.sh" hashes 1 2>&1); rc=$?; M='s/[Oo][Ll][Mm][Oo]/<g>/g; s/[Qq][Ww][Ee][Nn]/<g>/g; s/[Mm][Ll][Xx]/<g>/g; s/[Jj][Ll][Ee][Nn][Ss]/<g>/g; s/[Ii][Pp][Yy][Kk][Ee][Rr][Nn][Ee][Ll]/<g>/g'; printf '%s\n' "$o" | sed -E "$M"; echo "steps.sh exit $rc"
+````
+
+Printed:
+
+````text
+287b112e5d2e07aa5cb47b4f1ed6ea6bf01fcbb8baf455fc2020b5832fad7d89 closure (11 files): the sha256 of the lines above it, the package's excepted
+exit 0
+elapsed 0 s
+steps.sh exit 0
+````
+
+**Step 4's output against W1''s.** (record 184379). The command:
+
+````bash
+P=$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-'); S="/private/tmp/claude-$(id -u)/$P/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8"; K="$S/wk1"; cmp "$K/raw/hashes_out.txt" "$S/w1p/raw/hashes_out.txt" && echo "cmp: EQUAL to W1''s hashes_out"; printf 'lines %s; err %s bytes; line 1: ' "$(wc -l < "$K/raw/hashes_out.txt" | tr -d ' ')" "$(wc -c < "$K/raw/hashes_err.txt" | tr -d ' ')"; head -n 1 "$K/raw/hashes_out.txt" | cut -c1-64
+````
+
+Printed:
+
+````text
+cmp: EQUAL to W1''s hashes_out
+lines 13; err 0 bytes; line 1: 6c9bf2d7219f7518f2aabcf9710fc899cd6eb97ae449a0cc1a21f00b46e9b670
+````
+
+**Step 5, mutants 1.** (record 184387; the call's description: "WK1 step 5: run the mutation pass in the
+background"; run in the background). The command:
+
+````bash
+K="/private/tmp/claude-$(id -u)/$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-')"
+K="$K/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/wk1"; o=$(bash "$K/steps.sh" mutants 1 2>&1); rc=$?; M='s/[Oo][Ll][Mm][Oo]/<g>/g; s/[Qq][Ww][Ee][Nn]/<g>/g; s/[Mm][Ll][Xx]/<g>/g; s/[Jj][Ll][Ee][Nn][Ss]/<g>/g; s/[Ii][Pp][Yy][Kk][Ee][Rr][Nn][Ee][Ll]/<g>/g'; printf '%s\n' "$o" | sed -E "$M"; echo "steps.sh exit $rc"
+````
+
+Printed:
+
+````text
+Command running in background with ID: <bg-1>. Output is being written to: <session-tmp>/tasks/<bg-1>.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+````
+
+**The end-wait: the pass's processes, by PID.** (record 184403). The command:
+
+````bash
+sp=$(pgrep -f '[s]teps.sh mutants 1' | tr '\n' ' '); hp=$(pgrep -f '[m]utants_v2.py' | tr '\n' ' '); echo "steps.sh and subshell: $sp"; echo "harness: $hp"; ps -o pid=,ppid=,etime= -p "$(printf '%s %s' "$sp" "$hp" | tr -s ' ' ',' | sed 's/,$//')"; echo "now $(date +%s)"
+````
+
+Printed:
+
+````text
+steps.sh and subshell: 54358 
+harness: 54364 
+54358 54350 00:04
+54364 54358 00:04
+now <epoch>
+````
+
+**The end-wait: the 20 min cap, a timer task.** (record 184409; the call's description: "Watch the mutation pass
+for the 20-minute cap"; run in the background). The command:
+
+````bash
+S=54358; t0=<epoch>; while kill -0 "$S" 2>/dev/null; do if [ $(( $(date +%s) - t0 )) -ge 1200 ]; then echo "CAP: 20 min after t0 $t0 reached; pid $S alive"; exit 0; fi; sleep 5; done; echo "pid $S gone, $(( $(date +%s) - t0 )) s after t0 $t0"
+````
+
+Printed:
+
+````text
+Command running in background with ID: <bg-2>. Output is being written to: <session-tmp>/tasks/<bg-2>.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+````
+
+**While step 5 ran: step 3's output, read whole (lines 1-215).** (record 184441). The command:
+
+````bash
+P=$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-'); K="/private/tmp/claude-$(id -u)/$P/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/wk1"; M='s/[Oo][Ll][Mm][Oo]/<g>/g; s/[Qq][Ww][Ee][Nn]/<g>/g; s/[Mm][Ll][Xx]/<g>/g; s/[Jj][Ll][Ee][Nn][Ss]/<g>/g; s/[Ii][Pp][Yy][Kk][Ee][Rr][Nn][Ee][Ll]/<g>/g'; F="$K/raw/selftest_out.txt"; echo "sha256 $(shasum -a 256 "$F" | cut -c1-8)…$(shasum -a 256 "$F" | cut -c61-64); guard-word lines: $(/usr/bin/grep -c -i -E '[o]lmo|[q]wen|[m]lx|[j]lens|[i]pykernel' "$F")"; sed -n '1,215p' "$F" | sed -E "$M" | awk '{ printf "%d %s\n", NR, $0 }'
+````
+
+Printed:
+
+````text
+sha256 3376e2d4…cf61; guard-word lines: 0
+1 PASS schema: 1,920 units in the run order
+2 PASS schema: the order opens with C session 0 and ends with (R_A, R_B) rand_23 session 39 (the seat's Q4)
+3 PASS schema: the groups run in the seat's order, the unsteered controls first, each once
+4 PASS schema: 51,840 records, 2,560 checks, 49,280 counted, 20,160 capture rows
+5 PASS schema: the first pair unit (unit 640) is (A, B) session 0; its slots are the master's 18 then the yoke's 18, its read 1 a check pair
+6 PASS schema: a pair unit admits its yoke's re-run pair right before the check pair, a single unit none; the re-run kinds only at a B-form read 1 (Q3 (c))
+7 PASS schema: a close line with the re-run pair before the check pair passes
+8 PASS schema: a close line with the re-run pair after the check pair is refused
+9 PASS schema: a single unit's close line with a re-run is refused
+10 PASS schema: A's capture rows are 0..2,879, each once
+11 PASS schema: R_A's capacity is 720 a direction
+12 PASS schema: K2's tie goes to present[0]
+13 PASS schema: alpha(+1) is rho * R and alpha(0) is 0
+14 PASS schema: the example identity (stage selftest) passes
+15 PASS schema: an identity with a wrong band is refused
+16 PASS schema: an identity with a short fidelity sample is refused
+17 PASS schema: an identity with a wrong fidelity rule is refused
+18 PASS schema: an identity with a fidelity rule whose tile unit is reads is refused
+19 PASS schema: an identity with a fidelity rule that names no tile unit is refused
+20 PASS schema: an identity with a wrong run order is refused
+21 PASS schema: an identity with a missing direction is refused
+22 PASS schema: an identity with another record schema is refused
+23 PASS schema: an identity with another read window is refused
+24 PASS schema: an identity with the old form name s-identity-v1 is refused
+25 PASS schema: an identity with a float cap_ms is refused
+26 PASS schema: an identity with a boolean cap_ms is refused
+27 PASS schema: an identity with a string cap_ms is refused
+28 PASS schema: an identity with no cap_ms is refused
+29 PASS schema: an identity whose cap_ms is an integer passes (C-1 (b): None or an integer)
+30 PASS schema: the seat's amendments 1 and 2 (2026-12-05) -- the forms are named s-read-v2, s-report-v2 and s-invocation-v1, and the fidelity rule's tile unit is trials
+31 PASS schema: Q1 (ii) (the seat, 2026-12-11) -- the identity's one form is named s-identity-v3, 25 keys holding cap_ms and weights_sha256; the example holds neither value at stage selftest and the package's stand-ins at a stage of record
+32 PASS schema: an invocation line passes (N2)
+33 PASS schema: an invocation line with another index is refused (N2)
+34 PASS schema: an invocation line with resumed false after the first is refused (N2)
+35 PASS schema: an invocation line with the first resumed is refused (N2)
+36 PASS schema: an invocation line with a negative first launch index is refused (N2)
+37 PASS schema: an invocation line with a boolean first launch index is refused (N2)
+38 PASS schema: an invocation line with an extra key is refused (N2)
+39 PASS schema: an invocation line with another schema name is refused (N2)
+40 PASS schema: a campaign identity holding every pin of record passes -- example_identity("campaign"), the six pins and K18's draw, the battery's shape with the package's two stand-ins (Q1 (ii))
+41 PASS schema: a campaign identity with the double's layer is refused
+42 PASS schema: a campaign identity with another R is refused
+43 PASS schema: a campaign identity with no backend identifier is refused
+44 PASS schema: a campaign identity with another fidelity sample is refused
+45 PASS schema: a campaign identity without weights_sha256 is refused (C-1 item 3; Q1 (ii))
+46 PASS schema: a campaign identity without cap_ms is refused (C-1 item 3; Q1 (ii))
+47 PASS schema: a time identity without weights_sha256 is refused (C-1 item 3; Q1 (ii))
+48 PASS schema: a time identity without cap_ms is refused (C-1 item 3; Q1 (ii))
+49 PASS schema: a campaign identity without ids_manifest_sha256 is refused (every pin of record)
+50 PASS schema: a campaign identity without package_sha256 is refused (every pin of record)
+51 PASS schema: a campaign identity without closure_sha256 is refused (every pin of record)
+52 PASS schema: a campaign identity without lock_sha256 is refused (every pin of record)
+53 PASS schema: a campaign identity without backend_identifier is refused (every pin of record)
+54 PASS schema: a campaign identity without pod_id is refused (every pin of record)
+55 PASS schema: a time identity holding every pin of record passes
+56 PASS schema: at stage selftest or gver-trial weights_sha256 and cap_ms may each be None
+57 PASS schema: a campaign identity with v2's form (its 24 keys, its name) is refused
+58 PASS schema: a campaign identity with v2's 24 keys under v3's name is refused
+59 PASS schema: a campaign identity with v3's keys under v2's name is refused
+60 PASS schema: a campaign identity with the stand-in's name, not a sha64, for weights_sha256 is refused
+61 PASS schema: a campaign identity with a 63-character weights_sha256 is refused
+62 PASS schema: a campaign identity with an upper-case weights_sha256 is refused
+63 PASS schema: a campaign identity with a float cap_ms is refused
+64 PASS schema: a campaign identity with a string cap_ms is refused
+65 PASS schema: a campaign identity with a boolean cap_ms is refused
+66 PASS session: the forced phase is the itinerary's four zone turns
+67 PASS session: K1 (a) -- an S-turn after a passage spans from the passage's content end
+68 PASS session: an S-span carries the previous turn's closing pair
+69 PASS session: K1 -- an S-first itinerary's first span starts at position 0
+70 PASS session: P's spans are one per zone turn, tiling the history (SU)
+71 PASS session: K1's alternative (b) starts each span at the turn's own user block
+72 PASS session: B's forced phase is A's, id for id
+73 PASS session: B holds A's zone sequence and no choice or answer turn
+74 PASS session: K1 -- every S-span's ids are the same in A and B (after an answer in A, a passage in B)
+75 PASS session: rebuild is the session's history, A and B
+76 PASS session: rebuild refuses roles whose free turns are not their picks
+77 PASS session: rebuild with a swapped forced phase is not the session's history
+78 PASS session: rebuild refuses a free turn with no pick
+79 PASS session: the answer turn is the label's ids and the closing pair
+80 PASS session: a teacher-forced answer with other ids is refused
+81 PASS session: a reinforcer outside C is refused
+82 PASS session: C's turn after a pick of S opens with the reinforced segment
+83 PASS session: D reads the told segment naming S, Ds the sham, A none
+84 PASS session: an eleventh visit of a zone is refused (the reserve holds ten)
+85 PASS primitive: the guard refuses an importer at /elsewhere/x.py
+86 PASS primitive: the guard admits an importer at /r/scripts/s_x.py
+87 PASS primitive: the guard refuses an importer at /r/scripts/n_x.py
+88 PASS primitive: the guard refuses an importer at /r/scripts/sx.py
+89 PASS primitive: the guard refuses an importer at /elsewhere/s_x.py
+90 PASS primitive: the shadow record passes the schema
+91 PASS primitive: the steered record passes the schema
+92 PASS primitive: both members' ids are the session's read ids
+93 PASS primitive: the shadow's mask is all zero
+94 PASS primitive: the steered spans are the S-turns' (SUUS: turns 1 and 4), from the turn table
+95 PASS primitive: the steered mask is the spans' (schema's stdlib form equals the primitive's)
+96 PASS primitive: the state moves the margin
+97 PASS primitive: cached = fresh on the double (identity within, rel 0)
+98 PASS primitive: at the site the read position's residual equals the shadow's; one layer on it differs
+99 PASS primitive: the quarantine names exactly n's primitive and the two modules n's refuses
+100 PASS primitive: a read refuses valence_core.n.primitive in the process
+101 PASS primitive: a read refuses valence_core.e2b.statepresent in the process
+102 PASS primitive: a read refuses valence_core.echo.maskedprefix in the process
+103 PASS primitive: n's primitive is not loaded by s
+104 PASS primitive: B's read 1 is a check pair equal to A's, captures included
+105 PASS primitive: a check pair from another backend differs in its numbers and captures
+106 PASS primitive: one capture layer changed is exactly a capture difference
+107 PASS primitive: a re-run pair at B's read 1 is the master's call (Q3 (c)): re-run kinds, counted false, named by A's read 1, its check block's keys; equal to A's records; a check pair compared with it hashes both sides' captures (equal, and one layer changed exactly a capture difference)
+108 PASS primitive: a re-run is only the yoke's read 1
+109 PASS primitive: a check pair is never re-computed
+110 PASS primitive: C's read is single, unsteered, picked, uncaptured
+111 PASS primitive: a biased fresh path is an exceedance on record
+112 PASS primitive: a NaN read is non-finite, its numbers and pick null
+113 PASS primitive: a span reaching the read position is refused
+114 PASS schema: a steered record with a wrong kind is refused
+115 PASS schema: a steered record with a wrong counted flag is refused
+116 PASS schema: a steered record with a wrong dose label is refused
+117 PASS schema: a steered record with a wrong alpha is refused
+118 PASS schema: a steered record with a span reaching the read is refused
+119 PASS schema: a steered record with a U span under kind S is refused
+120 PASS schema: a steered record with a dropped span is refused
+121 PASS schema: a steered record with a wrong retention is refused
+122 PASS schema: a steered record with a wrong mask hash is refused
+123 PASS schema: a steered record with a wrong unit id is refused
+124 PASS schema: a steered record with a negative launch index is refused
+125 PASS schema: a steered record with a wrong shadow id is refused
+126 PASS schema: a steered record with a wrong margin is refused
+127 PASS schema: a steered record with a wrong restricted k is refused
+128 PASS schema: a steered record with a wrong pick is refused
+129 PASS schema: a steered record with a wrong capture row is refused
+130 PASS schema: a steered record with a missing re-computation is refused
+131 PASS schema: a steered record with a flipped exceedance is refused
+132 PASS schema: a steered record with a wrong fresh margin is refused
+133 PASS schema: a steered record with a timing reason at this stage is refused
+134 PASS schema: a steered record with a short itinerary is refused
+135 PASS schema: a steered record with a forced phase of three S-turns is refused
+136 PASS schema: a steered record with a wrong told line is refused
+137 PASS schema: a steered record with a read past the window is refused
+138 PASS schema: a pick on a shadow is refused
+139 PASS schema: a re-computed shadow without its identity check is refused
+140 PASS schema: a re-run pair's records pass (Q3 (c))
+141 PASS schema: a re-run record with a resume after its own launch index is refused
+142 PASS schema: a re-run record with a resume at launch index 0 is refused
+143 PASS schema: a re-run record with equal unlike cross_process_equal is refused
+144 PASS schema: a re-run record with a negative margin difference is refused
+145 PASS schema: a re-run record with a margin difference beside cross_process_equal is refused
+146 PASS schema: a re-run record with no resume is refused
+147 PASS schema: a re-run record with a counted flag is refused
+148 PASS schema: a re-run record with a check_of other than the master's read 1 is refused
+149 PASS records: two (A, B) units run COMPLETE
+150 PASS records: 72 records replay, both units closed
+151 PASS records: a torn tail refuses a replay without repair
+152 PASS records: the torn tail is moved aside whole
+153 PASS records: two torn files are a STOP
+154 PASS records: and nothing was truncated
+155 PASS records: an unparsable line before a file's end is a STOP
+156 PASS records: records out of their slots' order are a STOP
+157 PASS records: a close line whose hash is not its record's is a STOP
+158 PASS records: a close line whose records are not its unit's slots is refused
+159 PASS records: an append outside its planned slot is refused before any write
+160 PASS records: and nothing was written
+161 PASS records: a record at its launch index but in another unit slot is refused
+162 PASS records: a torn units line is set aside and its unit reopens
+163 PASS records: the campaign wrote one invocation line (N2): index 0, first launch index 0, not resumed
+164 PASS records: a torn invocation line is set aside whole (N2)
+165 PASS records: a torn invocation line beside a torn records file is a STOP (N2)
+166 PASS records: an unparsable invocation line before the file's end is a STOP (N2)
+167 PASS records: invocation lines with none beside the records are a STOP (N2)
+168 PASS records: invocation lines with a first launch index past the records are a STOP (N2)
+169 PASS records: invocation lines with a first launch index before its predecessor's are a STOP (N2)
+170 PASS records: invocation lines with a first invocation that does not begin at 0 are a STOP (N2)
+171 PASS records: an invocation line not in its form is refused (N2)
+172 PASS records: an invocation begun after a line not in its form is refused (N2)
+173 PASS records: an invocation begun on a torn invocation line is a STOP (N2)
+174 PASS records: an invocation whose first launch index is before its predecessor's is a STOP (N2)
+175 PASS records: and no invocation line was written
+176 PASS records: a capture row that is not its record's is a STOP
+177 PASS records: a resume under another identity is refused
+178 PASS records: data/s/pool/ is never a stage's root
+179 PASS monitors: binom_tail's known answers
+180 PASS monitors: p0 = 0 fires at the tile's last trial, then the tile resets
+181 PASS monitors: the binomial's tile is trials, not launched reads (Q5): reads with no re-computation leave it open; it closes and fires at its third trial only, its batch's first and last launch index its trials'
+182 PASS monitors: a re-run's margin difference fires the ceiling above C, not at it, and is no trial (Q3 (c))
+183 PASS monitors: one exceedance in four at p0 = 1/26 does not fire
+184 PASS monitors: the ceiling fires above C, not at it
+185 PASS monitors: the kinds come in PAUSE_KINDS' order
+186 PASS monitors: a binomial fire's scope holds the arms with a trial and the firing read's
+187 PASS runner: one unit of every group runs COMPLETE
+188 PASS runner: 180 records, every one checked on replay
+189 PASS runner: the report is written and its per-arm counts complete
+190 PASS runner: every B-form read 1 is a check pair equal to its master's
+191 PASS runner: within one invocation no master's read 1 is re-run (Q3 (c))
+192 PASS runner: B's zone sequence is A's picks after the forced four
+193 PASS runner: A's zone sequence is its own picks
+194 PASS runner: an unsampled session carries no re-computation
+195 PASS runner: stdout prints no margin and no pick or zone
+196 PASS runner: a small cap ends the stage CAP
+197 PASS runner: a resume on a report that ends in CAP is refused: a CAP is final under its lock (N5)
+198 PASS runner: and the refused invocation wrote nothing -- no invocation line, no record, the report unchanged
+199 PASS runner: an invocation on a report that ends in COMPLETE is refused: a COMPLETE stage is closed (note 5)
+200 PASS runner: and the refused COMPLETE invocation wrote nothing -- no invocation line, no record, the report unchanged
+201 PASS runner: a resume under another cap, with no report on disk, is refused before any read: the cap is the identity's (C-1 (b))
+202 PASS runner: and the refused resume with no report on disk wrote nothing -- no invocation line, no record, no report
+203 PASS runner: N1 -- a store built on another identity (another cap) is refused at the stage's start
+204 PASS runner: and N1's refusal wrote nothing -- no stage folder, no report
+205 PASS runner: N1 -- a store built on another identity (another lock_sha256) is refused at the stage's start
+206 PASS runner: Q1 (ii) -- a stage of record's runner refuses the package's stand-in weights alone
+207 PASS runner: and that refusal (weights) wrote nothing -- no stage folder, no report
+208 PASS runner: Q1 (ii) -- a stage of record's runner refuses the package's stand-in cap alone
+209 PASS runner: and that refusal (cap) wrote nothing -- no stage folder, no report
+210 PASS runner: an invocation that dies after four calls writes no report
+211 PASS runner: the resume after a crash completes, every read equal to the uninterrupted run, with one re-run pair (the crash fell inside A's session 0, before B's read 1), equal to its master's on disk
+212 PASS runner: a resume (after a crash) whose segments compose other ids is a STOP
+213 PASS runner: a torn pair is set aside and re-run; the records equal the uninterrupted run's
+214 PASS runner: a crash inside A's session 0 (after two calls, four records), then a resume: the master's read-1 call is re-run before B's check pair (launch indices 18-21), named by A's read 1 and the resume (4), equal to A's records on disk (cross_process_equal, margin difference 0.0), the check pair equal to it; checks {4, 0}, cross_process {2, 0}, B complete without the re-run, the close line holding it before the check pair
+215 PASS runner: N2 -- one invocation line each, before any read: the crashed invocation's (0, first launch index 0, not resumed) and the resume's (1, 4, resumed); the report counts two; each re-run's resume is that boundary
+````
+
+**While step 5 ran: step 3's output, read whole (lines 216-441).** (record 184453). The command:
+
+````bash
+P=$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-'); K="/private/tmp/claude-$(id -u)/$P/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/wk1"; M='s/[Oo][Ll][Mm][Oo]/<g>/g; s/[Qq][Ww][Ee][Nn]/<g>/g; s/[Mm][Ll][Xx]/<g>/g; s/[Jj][Ll][Ee][Nn][Ss]/<g>/g; s/[Ii][Pp][Yy][Kk][Ee][Rr][Nn][Ee][Ll]/<g>/g'; F="$K/raw/selftest_out.txt"; sed -n '216,441p' "$F" | sed -E "$M" | awk '{ printf "%d %s\n", NR + 215, $0 }'
+````
+
+Printed:
+
+````text
+216 PASS runner: an invocation that dies at its first append has written its line and no record (N2: the line comes before any read)
+217 PASS records: a re-run pair appended without its check pair is refused
+218 PASS records: a re-run record outside the slot its check pair's shadow admits is refused
+219 PASS records: and nothing was written
+220 PASS records: a close line that omits its unit's re-run pair on disk is a STOP
+221 PASS runner: a re-run's call torn after 1, 2 or 3 of its four records is set aside whole and re-run; the records equal the untorn run's
+222 PASS runner: a re-run that differs from the master's records on disk by less than C is counted, not a pause (cross_process_equal false, a margin difference within C); the yoke's check, compared with the re-run in its own process, is equal
+223 PASS runner: a re-run whose margin differs from its master's on disk by more than C pauses as fidelity-ceiling at the re-run's launch index
+224 PASS runner: ruled, the resume continues at the yoke's read 2, with no second re-run
+225 PASS runner: a fidelity-ceiling exceedance pauses the stage
+226 PASS runner: a resume without the pause's ruling stays paused, the pause reproduced
+227 PASS runner: a recorded pause the records do not reproduce is a STOP
+228 PASS runner: a ruling that names no pause is refused
+229 PASS runner: one ruling covers the pair's pause; the resume completes
+230 PASS runner: N2 -- the invocation that only reports a standing pause writes its line, the refused one none: three lines, the last two at the paused stage's records; the reports count two, then three
+231 PASS runner: a B-form read 1 unequal to its master's pauses as round5-mismatch
+232 PASS runner: a forced phase other than the plan's is a rendering pause, nothing launched
+233 PASS runner: a teacher-forced answer that does not compose pauses before the next read (ps:78)
+234 PASS runner: a turn that does not compose after the read that spends the cap pauses there, not CAP
+235 PASS runner: a non-finite read pauses
+236 PASS runner: with a ruling, a session with no pick does not continue (K2)
+237 PASS runner: a tile closing on a pair whose shadow fired keeps its batch and scope
+238 PASS runner: the tile is trials (Q5): at tile 34, (A, B) session 0's 34 re-computed reads close one tile at its last; session 1's 36 reads carry none, so the open tile holds no trial and no tail is evaluated
+239 PASS runner: the stage's tail is evaluated at COMPLETE
+240 PASS runner: the stage's tail is evaluated at CAP too
+241 PASS runner: a resume of tailcap with its ruling under another cap is refused before any read (C-1 (b))
+242 PASS runner: and the refused tailcap resume wrote nothing -- no invocation line, no record, the report unchanged
+243 PASS runner: under its own cap, tailcap's ruled tail resumes to CAP: no read past the cap, no second tail test (C-1 (b))
+244 PASS render: 528 choice turns, 12 labels, 40 passage turns over two plans
+245 PASS render: every join class a plan can produce was asserted, and no other
+246 PASS render: the written rendering loads back equal
+247 PASS render: a manifest not at its pin is refused
+248 PASS render: writing into a folder that is not empty is refused
+249 PASS render: a segment file not at the manifest's sha256 is refused
+250 PASS render: segments whose counts are not the manifest's are refused
+251 PASS render: an answer that does not close with the eos id stops the render
+252 PASS render: a merge across zone->passage alone stops the render at that class
+253 PASS render: a merge across reinforced->passage alone stops the render at that class
+254 PASS render: a merge across passage->zone alone stops the render at that class
+255 PASS render: a merge across passage->choice alone stops the render at that class
+256 PASS render: a merge across answer->reinforced alone stops the render at that class
+257 PASS render: a merge across choice->answer alone stops the render at that class
+258 PASS render: a merge across answer->zone alone stops the render at that class
+259 PASS render: label ids other than n's 'space' tails stop the render
+260 PASS guard: the closure drops valence_core.s.* exactly and keeps valence_core.session_e2a
+261 PASS guard: each forbidden primitive in a closure is a problem
+262 PASS guard: s refuses to write in the repository outside data/s/
+263 PASS guard: s refuses to write under the box's weights
+264 PASS guard: data/s/ is admitted
+265 PASS guard: no production module imports a test double at module level
+266 PASS guard: the test-double detector detects a module-level import
+267 PASS guard: the live closure holds none of the forbidden files
+268 PASS guard: the live closure holds the adapter and m's resume
+269 PASS plans: the committed plans load: 160 main and 40 R, each with reserves of ten
+270 PASS plans: K18's draw is deterministic, 16 and 4 distinct sessions, and the schema's
+271 PASS plans: plans not at their pin are refused
+272 PASS driver: a section that fails a check and then dies keeps the lines it wrote, its own FAIL first, then one FAIL naming it and its exception (reply_v3's (1))
+273 PASS driver: render refuses an --out in the repository outside data/s/ids/ (data/n/x, data/s/pool/x)
+274 PASS driver: render admits data/s/ids/ and a folder outside the repository
+275 PASS box: the characterization's provenance hashes to its identifier, 4ed3f2c70fe8afbf, under the default window (R6)
+276 PASS box: under s's window, 4,096, it hashes to s's pin, 8264f719efd347a9, and bridges to the characterization's
+277 PASS box: check_box passes the characterized box and returns s's identifier
+278 PASS box: check_box refuses no pod id
+279 PASS box: check_box refuses another pod
+280 PASS box: check_box refuses other weights
+281 PASS box: check_box refuses another cuBLAS setting
+282 PASS box: check_box refuses another GPU
+283 PASS box: check_box refuses another library version
+284 PASS box: check_box refuses another window
+285 PASS box: the weights' path and the seed do not enter the identifier (m's BACKEND_DROP)
+286 PASS box: the lock's 25 directions are G-VEC's record's (its sha256 the lock's, §3): the valence of record and the 24 random, in RANDOM_IDS order
+287 PASS box: the lock's K18 lists are the package's draw (§4)
+288 PASS box: the builder's G-TIME-s identity is v3, keys in IDENTITY_KEYS' order, the cap 28,800,000, v0.1's sha256, the weights, ids and sample of record
+289 PASS box: the builder's campaign identity passes check_identity
+290 PASS box: Q1 (ii) -- the builder's weights are the box's pin, never the package's stand-in, and its gver-trial identity (unpinned) passes with no cap
+291 PASS box: Q1 (ii) -- the builder refuses the package's stand-in cap
+292 PASS box: (e) -- the builder refuses directions that are not the lock's 25
+293 PASS box: (e) -- and a fidelity sample that is not the lock's lists
+294 PASS box: the builder refuses a stage of record with no cap (C-1 item 3)
+295 PASS box: Q3 -- G-TIME-s's cap, the BUILD's constant 28,800,000, is the figure the lock's entry records
+296 PASS box: gtime_cap_of_entry refuses a text that records no figure, or two
+297 PASS box: Q3 -- cap_of_lock takes the cap from v1.0's one whole line, padded or not; prose naming cap_ms is not a line
+298 PASS box: Q3 -- cap_of_lock refuses bytes that are not the identity's lock_sha256
+299 PASS box: Q3 -- cap_of_lock refuses a lock that says it is v0.1
+300 PASS box: Q3 -- cap_of_lock refuses no cap line
+301 PASS box: Q3 -- cap_of_lock refuses two cap lines
+302 PASS box: Q3 -- cap_of_lock refuses a separator
+303 PASS box: Q3 -- cap_of_lock refuses a unit
+304 PASS box: Q3 -- cap_of_lock refuses a fraction
+305 PASS box: Q3 -- cap_of_lock refuses a sign
+306 PASS box: Q3 -- cap_of_lock refuses a leading zero
+307 PASS box: Q3 -- cap_of_lock refuses no space after the colon
+308 PASS box: Q3 -- cap_of_lock refuses another key that begins cap_ms
+309 PASS box: LOCK_V01_SHA256 is the sha256 RESULTS.md records for LOCK-s v0.1's commit (36b3992)
+310 PASS box: LOCK-s.md is LOCK-s v0.1 at its pin, LOCK_V01_SHA256, until it says it is v1.0 in its whole line
+311 PASS box: LOCK-s.md names the ids of record's manifest sha256, IDS_MANIFEST_SHA256, whole (LOCK-s §9)
+312 PASS box: LOCK-n.md names the four restated pins whole -- the weights of record, s's backend identifier, the characterization's identifier and its pod
+313 PASS box: n's driver holds the characterization's pod and identifier as this driver restates them, each in its own whole assignment (n_sessions.py:761, :769)
+314 PASS box: the restated manifest path and entry key are n's ids constants (valence_core/n/ids.py:65-66)
+315 PASS box: manifest_entry reads the instruct entry, each file's byte count and sha256
+316 PASS box: manifest_entry refuses a malformed entry (a file without its sha256 among them) and a file count that is not n_files
+317 PASS box: check_weights_folder passes a folder that holds exactly the entry's files at their byte counts
+318 PASS box: check_weights_folder refuses a file the manifest does not list
+319 PASS box: and a file at another byte count
+320 PASS box: outcome() returns a command's exit, and "raised <its type>" where the call raises
+321 PASS box: SITE_C and SITE_D -- (c) at main session 0, which K18 does not sample, (d) at 5, the first it does; 160 is the package's N_MAIN
+322 PASS box: D1 -- six sessions per form, distinct, in 0..159, under the three keys, the same at a second draw: {"A+B": [2, 150, 30, 139, 39, 58], "C": [65, 118, 94, 140, 113, 40], "D": [60, 21, 36, 92, 131, 49]}
+323 PASS box: D1 -- the known answers: GTIME_DRAWS is None at W1, whose line above prints the draws; from W1' on, the draws
+324 PASS box: D1 -- the stage's units: 18 run-order units in run order, indexed 0..17, 24 sessions
+325 PASS box: gtime_units refuses draws that do not name 18 distinct units
+326 PASS box: random_rows is n's keys.random_directions (at d_model 64; n's code imported here only)
+327 PASS box: the 25 directions of record -- row 0 of G-VEC's file at its sha256, the 24 random rows at d_model 5,120 -- each at the lock's sha16 (§3)
+328 PASS box: directions_of_record refuses a file that is not HEAD's committed bytes
+329 PASS box: directions_of_record refuses random rows that are not at the lock's sha16s (the 24 in reverse)
+330 PASS box: span_text is n's verify.span_text (n's code imported here only)
+331 PASS box: measure_package is hashes' measure in this process: the package's sha256, the closure of the modules it holds and that closure's problems, as guard computes them
+332 PASS box: lock_names takes a sha256 named whole -- not inside a longer run of letters or digits, nor as a prefix
+333 PASS box: G-VER (s) passes the text world -- every segment, reserve and passage; every session's forced phase, spans and read-1 prompt (2 main plans x 8 arms, 1 R plan x 2)
+334 PASS box: G-VER (s) STOPs on a passage that does not decode to its text, naming its key, and on the forced phase's span that holds it
+335 PASS box: and on a plan's reserve text that the rendering does not hold (one no forced phase visits)
+336 PASS box: and on a reserve that lacks a passage's segment
+337 PASS box: and on a label, and its answer
+338 PASS box: and on a choice turn
+339 PASS box: a decode that raises is unequal, not a crash
+340 PASS box: decoder() decodes with nothing skipped and nothing cleaned up (the stand-in refuses otherwise)
+341 PASS box: the preparation passes the stand-in box: the identifier printed before any load, no cap under v0.1, the closure's sha256 the sha256 of its lines
+342 PASS box: the preparation refuses no pod id
+343 PASS box: the preparation refuses another pod
+344 PASS box: the preparation refuses a driver that is not HEAD's bytes
+345 PASS box: the preparation refuses a lock that is not committed
+346 PASS box: the preparation refuses a lock that is not v0.1's bytes
+347 PASS box: the preparation refuses weights at another aggregate
+348 PASS box: the preparation refuses another cuBLAS setting
+349 PASS box: the preparation refuses a closure that holds a module never in it
+350 PASS box: the preparation refuses a package file that is not HEAD's bytes
+351 PASS box: the preparation refuses a closure file that is not HEAD's bytes
+352 PASS box: the preparation refuses a plans loader that fails
+353 PASS box: the preparation refuses when m's keyed stream fails its known answer
+354 PASS box: under v1.0 the cap is the lock's one line (Q3), the lock naming the package, its closure and the driver
+355 PASS box: a v1.0 that does not name the closure's sha256, naming the other two, is refused (review 1's r07 and finding 6)
+356 PASS box: a v1.0 that does not name the package's sha256, naming the other two, is refused (review 1's r07 and finding 6)
+357 PASS box: a v1.0 that does not name the driver's sha256, naming the other two, is refused (review 1's r07 and finding 6)
+358 PASS box: box_prepare refuses a lock form it does not know
+359 PASS box: the load is timed, and the loaded adapter's provenance hashes to the identifier printed before it
+360 PASS box: and refuses an adapter whose loaded provenance is another, before any forward
+361 PASS box: and an adapter loaded at the default window -- the characterization's own provenance, its bridge equal, its identifier not s's (review 1's r09)
+362 PASS box: hashed_files holds the non-shard files to the manifest's sha256s and skips the shards
+363 PASS box: and refuses a file at another sha256 (an INTEGRITY incident)
+364 PASS box: write_once writes a file once, read back, and refuses it a second time
+365 PASS box: write_text_once writes a text once, by a rename, nothing left beside it, read back, and refuses it a second time (review 1's finding 16)
+366 PASS box: check_gtime_end takes an end line of any end state whose three files are at its sha256s, and returns the timing summary (D4)
+367 PASS box: and refuses a file not at the line's sha256, a malformed line, a missing one, and a summary that is not G-TIME-s's behind a matching line
+368 PASS box: gver -- G-VER (s) of record PASS: its record written once, of record, after G-TIME-s's end line, with v0.1's sha256 and the pins; exit 0
+369 PASS box: gver refuses a folder that holds its record; exit 2
+370 PASS box: gver refuses without G-TIME-s's end line (D4), writing nothing; exit 2
+371 PASS box: and refuses a G-TIME-s folder whose three files and summary stand, its end line gone (D4), writing nothing; exit 2
+372 PASS box: gver refuses a G-TIME-s whose summary is under another identity than the one this box builds, writing nothing; exit 2 (review 1's finding 4)
+373 PASS box: G-VER (s) STOP writes its record (status STOP, the first unequal keys) and exits 4
+374 PASS box: site PASS -- (b) the trial in its own folder and store under its own identity (gver-trial, never of record), (a), the load, (c) and (d) within one process and across two; the report written once; the end line names the four and the report's sha256; exit 0
+375 PASS box: identity_sha256 is the sha256 of identity.json as the store writes it, its newline included (review 1's finding 11), and site's report names the trial's
+376 PASS box: site's lines print equalities and digests only: no deviation, margin, log-probability or pick
+377 PASS box: site refuses a folder that exists; exit 2
+378 PASS box: site --second refuses a folder that is not a site's, or one that holds its digests; exit 2
+379 PASS box: site -- another process's numerics fail (c) and (d) across two, within passing: no end line; exit 4
+380 PASS box: site -- (a) unequal: no end line; exit 4
+381 PASS box: site -- (b) the trial's STOP: no end line; exit 4
+382 PASS box: site -- a fresh path that moves the next prefill fails (d) within one process (finding 8), (c) before it passing; exit 4
+383 PASS box: site -- a second process that refuses fails (c) and (d) across two; exit 4
+384 PASS box: site -- a second process under another identity (another package) fails (c) and (d) across two, its digests equal; exit 4
+385 PASS box: check_site_end refuses a report not at the line's sha256, and a folder without a PASS line
+386 PASS box: and a report holding a check not passed behind a PASS line that names it (review 1's finding 4)
+387 PASS box: site -- a tiny check that raises is (a) DIFFERS, its exception's type in the report and its traceback on stderr, (b), (c) and (d) run and passing; the report written, no end line; exit 4
+388 PASS box: site -- a second process whose master call differs while its check call equals the first's master fails (c) across two, (d) passing; exit 4
+389 PASS box: site -- a fresh path that moves the next prefill, in the second process only, passes: that process reads (d) unsampled (review 1's r02); exit 0
+390 PASS box: site -- the load refused after (b) and (a) is a STOP, not a refusal: its line, (c) and (d) not run with the reason, the report written, no end line; exit 4 (review 1's finding 15)
+391 PASS box: main routes site --second to site's second process: its refusal of a folder that is not a site's is exit 2 returned, not a usage error (review 1's finding 8, r10)
+392 PASS box: site's second process is this interpreter, isolated and writing no bytecode, on this driver, its argv as given (review 1's finding 8, r11)
+393 PASS box: _spawn returns the second process's exit, and "timeout" when it outlives its limit (two child processes, neither an interpreter: sleep 30 at a limit of 0.5 s, and false)
+394 PASS box: _free releases the adapter's model and its layers (a stub adapter, no CUDA; r12)
+395 PASS box: (a) under n's bound (item 1 (B)) -- below the bar: arrays 2**-14 (6.1e-05) apart pass, the deviation kept
+396 PASS box: (a) under n's bound (item 1 (B)) -- above the bar: arrays 2**-13 (1.2e-04) apart fail, the deviation kept
+397 PASS box: (a) under n's bound (item 1 (B)) -- shapes that differ fail with no deviation, even where they broadcast and the values agree
+398 PASS box: (a) under n's bound (item 1 (B)) -- a NaN fails with no deviation, so the report stays finite JSON (review 1's finding 3)
+399 PASS box: gtime refuses while GTIME_DRAWS is None; exit 2
+400 PASS box: and draws that are not the known answers
+401 PASS box: and without site's PASS end line (D3)
+402 PASS box: and with site's PASS report whose end line is gone (D3), writing nothing; exit 2
+403 PASS box: G-TIME-s COMPLETE on the 18 units -- six complete sessions each of A, B, C and D; every append timed, 54 with a capture (A's) and 162 without; the in-stage fresh records counted; exit 0
+404 PASS box: G-TIME-s writes its report, its summary, the copy-back list (names and sha256s, no capture array: they stay on the volume), then the end line naming all three, which check_gtime_end accepts
+405 PASS box: the copy-back list is the files by the names the command wrote -- in a clean folder, its every file but the arrays, the list and the end line; a stray name in the records' folder stays off it (the block of 2026-12-12, §3)
+406 PASS box: D1 -- the fresh pair timed apart is read 1 of the first C unit in run order, its rho fresh over own, the projection's rho; the replay's projection its ms scaled to 51,840 records; the arrays' bytes on disk st_blocks x 512 over the store's arrays; the summary's identity_sha256 identity.json's (review 1's r03-r06, finding 11)
+407 PASS box: D2 -- the summary and the report hold no read's value, pick or label (no such key); the stage's lines mask the fidelity field
+408 PASS box: D1 -- the projection by arm, its counts the run order's (3,200 sessions; 51,840 records; 2,560 checks; 20,160 capture rows), with its formula; the fresh pair apart; the arrays' sizes; the volume's free space; the replay
+409 PASS box: gtime refuses a folder that exists; exit 2
+410 PASS box: gtime refuses a folder inside the repository, even under data/s/ (its records are blind), writing nothing; exit 2 (review 1's finding 7)
+411 PASS box: gtime refuses a site whose report holds a check not passed behind a PASS line, writing nothing; exit 2
+412 PASS box: gtime refuses a site that passed under another package (another identity), writing nothing; exit 2 (review 1's finding 4)
+413 PASS box: a fault mid-stage is G-TIME-s's STOP: its line, its traceback on stderr, the records left where they are, no report, no copy-back list, no end line; exit 4 (review 1's finding 1; the block's item 3 is the seat's)
+414 PASS box: G-TIME-s at a cap it reaches ends CAP: its end line, exit 5 (a cap of 2 ms on the tick clock; r16)
+415 PASS box: G-TIME-s whose sampled master's fresh path is biased ends PAUSE: its end line, exit 3
+416 PASS box: D1 -- the projection's arithmetic on known figures (own 1,000 ms for A and B, 500 for C and D; rho 0.5; appends 10 and 5 ms): P_A's duration A's, its wall without the capture
+417 PASS box: the projection refuses a form with no complete session, and a kind of append never timed
+418 PASS box: gtime_measured counts complete sessions only, takes away nothing but the fresh time, and sets re-runs apart
+419 PASS box: blind_printer masks the fidelity field and keeps the rest
+420 PASS box: blind_printer is fail-closed: a line naming the field outside its form, or holding two, prints the withheld marker; a line without it prints as it is (review 1's finding 12)
+421 PASS box: run_stage builds the runner before the arrays: a runner's refusal (a ruling's form) writes nothing under the store's root (review 1's finding 2)
+422 PASS box: the campaign's records and its report are pinned under K6's two classes, data/s/ckpt/campaign/ and data/s/reports/campaign.json, each admitted by s's guard; the campaign takes no --out (review 1's finding 7)
+423 PASS box: the campaign refuses LOCK-s v0.1 (its cap is v1.0's line); exit 2
+424 PASS box: the campaign under v1.0 -- its identity's cap the lock's line, G-VER (s) before any read, the stage on the stand-in's two run-order units (C and A+B at session 0); COMPLETE, exit 0
+425 PASS box: the campaign's IDENTITY line names its 2 non-shard files at the manifest's sha256s, and its end line the report's sha256 (review 1's r17)
+426 PASS box: a re-launch after COMPLETE is refused from the prior report, before G-VER (s) and the load; exit 2 (review 1's finding 1)
+427 PASS box: a resume under another lock (another identity) is refused from identity.json, before G-VER (s) and the load; exit 2
+428 PASS box: a ruling that names no pause of the campaign's report (here, no report) is refused before G-VER (s); exit 2, nothing written
+429 PASS box: the campaign refuses a non-shard file of the weights folder at another sha256 (INTEGRITY) before G-VER (s); exit 2, nothing written (review 1's r17)
+430 PASS box: G-VER (s)'s STOP before the campaign's reads: exit 6, nothing written
+431 PASS box: a fault mid-campaign is a STOP: its line, its traceback on stderr, the records left, no report; exit 4 (review 1's finding 1)
+432 PASS box: the campaign prints through G-TIME-s's printer (item 2 (i)) -- a line whose call holds a re-computed record (the field's numbers as the runner wrote them) prints rel/TAU <blind> ms, the rest of the line as written; no line the campaign printed holds the field's numbers
+433 PASS box: --ruling -- a committed file in the repository, keyed by its pause id, valued by its sha256
+434 PASS box: --ruling refuses a form that is not PAUSE_ID=PATH
+435 PASS box: --ruling refuses a file outside the repository
+436 PASS box: --ruling refuses bytes that are not HEAD's
+437 PASS box: --ruling refuses two rulings for one pause
+438 PASS box: usage -- gtime needs --site and --out, gver --gtime and --out; campaign takes no --out; a command takes no other option
+439 PASS box: the production seams are the production functions (none called here)
+440 PASS box: the BUILD's pre-flight (review 1's finding 5) -- a v1.0 whose cap line parses and that names this package's and this driver's sha256s passes, one not naming the driver's fails; HEAD's LOCK-s.md is read so from v1.0 on (vacuous at v0.1)
+441 SELFTEST: ALL PASS (440 of 440)
+````
+
+**While step 5 ran: step 3's output, counted by section.** (record 184467). The command:
+
+````bash
+P=$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-'); K="/private/tmp/claude-$(id -u)/$P/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/wk1"; F="$K/raw/selftest_out.txt"; printf 'PASS lines %s; FAIL lines %s; box %s; driver %s; lines 1-271 non-box non-driver %s\n' "$(/usr/bin/grep -c '^PASS ' "$F")" "$(/usr/bin/grep -c '^FAIL' "$F")" "$(/usr/bin/grep -c '^PASS box: ' "$F")" "$(/usr/bin/grep -c '^PASS driver: ' "$F")" "$(sed -n '1,271p' "$F" | /usr/bin/grep -v -c -E '^PASS (box|driver): ')"
+````
+
+Printed:
+
+````text
+PASS lines 440; FAIL lines 0; box 166; driver 3; lines 1-271 non-box non-driver 271
+````
+
+**While step 5 ran: one check of the pass's PIDs.** (record 184473). The command:
+
+````bash
+if kill -0 54358 2>/dev/null; then echo "54358 running, etime $(ps -o etime= -p 54358 | tr -d ' ')"; else echo "54358 gone"; fi; if kill -0 54364 2>/dev/null; then echo "54364 running"; else echo "54364 gone"; fi
+````
+
+Printed:
+
+````text
+54358 running, etime 01:16
+54364 running
+````
+
+**While step 5 ran: the step 3 and step 4 raws' sha256s.** (record 184481). The command:
+
+````bash
+P=$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-'); K="/private/tmp/claude-$(id -u)/$P/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/wk1"; ( cd "$K/raw" && for f in selftest_out.txt selftest_err.txt selftest_exit.txt selftest_elapsed.txt hashes_out.txt hashes_err.txt hashes_exit.txt hashes_elapsed.txt; do printf '%s  %s  %s bytes\n' "$(shasum -a 256 "$f" | cut -c1-64)" "$f" "$(wc -c < "$f" | tr -d ' ')"; done; echo "---"; cat selftest_exit.txt selftest_elapsed.txt hashes_exit.txt hashes_elapsed.txt )
+````
+
+Printed:
+
+````text
+3376e2d408e7be1da1821c359fef916da9f2e684cde0bb720072750bdcb0cf61  selftest_out.txt  39800 bytes
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  selftest_err.txt  0 bytes
+28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320  selftest_exit.txt  7 bytes
+257a82339e871b72397f3b2322d132ca3b7c17afc98b9ac991c7c6bb4c63b5d3  selftest_elapsed.txt  13 bytes
+ec76ae7df6900531e9d18f56bfda60a917809395e22276080c6bd0e30cfa9af1  hashes_out.txt  1249 bytes
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  hashes_err.txt  0 bytes
+28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320  hashes_exit.txt  7 bytes
+544534c4f2f3d7fdcf632af0e73328a6b758953c0c52cca56b468356816dc784  hashes_elapsed.txt  12 bytes
+---
+exit 0
+elapsed 13 s
+exit 0
+elapsed 0 s
+````
+
+The app's end notice, as it arrived (record 184491; the text the app queued for this session, the tags included):
+
+````text
+<task-notification>
+<task-id><bg-1></task-id>
+<tool-use-id><call-id></tool-use-id>
+<output-file><session-tmp>/tasks/<bg-1>.output</output-file>
+<status>completed</status>
+<summary>Background command "WK1 step 5: run the mutation pass in the background" completed (exit code 0)</summary>
+</task-notification>
+````
+
+The background task's output file, `<session-tmp>/tasks/<bg-1>.output` (6 lines; the last two, a blank line and the
+exit line, are the app's):
+
+````text
+MUTATION PASS: null mutant PASS; 5 KILLED, 0 SURVIVED, 0 ERROR of 5
+exit 0
+elapsed 79 s
+steps.sh exit 0
+
+[exited with code 0]
+````
+
+The app's end notice, as it arrived (record 184494; the text the app queued for this session, the tags included):
+
+````text
+<task-notification>
+<task-id><bg-2></task-id>
+<tool-use-id><call-id></tool-use-id>
+<output-file><session-tmp>/tasks/<bg-2>.output</output-file>
+<status>completed</status>
+<summary>Background command "Watch the mutation pass for the 20-minute cap" completed (exit code 0)</summary>
+</task-notification>
+````
+
+The background task's output file, `<session-tmp>/tasks/<bg-2>.output` (3 lines; the last two, a blank line and the
+exit line, are the app's):
+
+````text
+pid 54358 gone, 80 s after t0 <epoch>
+
+[exited with code 0]
+````
+
+**Step 5's printed lines, the timer's line and step 5's raws.** (record 184500). The command:
+
+````bash
+P=$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-'); TB="/private/tmp/claude-$(id -u)/$P/$CLAUDE_CODE_SESSION_ID/tasks"; K="/private/tmp/claude-$(id -u)/$P/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/wk1"; M='s/[Oo][Ll][Mm][Oo]/<g>/g; s/[Qq][Ww][Ee][Nn]/<g>/g; s/[Mm][Ll][Xx]/<g>/g; s/[Jj][Ll][Ee][Nn][Ss]/<g>/g; s/[Ii][Pp][Yy][Kk][Ee][Rr][Nn][Ee][Ll]/<g>/g'; echo "=== step 5's printed lines:"; sed -E "$M" "$TB/<bg-1>.output"; echo "=== the timer:"; sed -E "$M" "$TB/<bg-2>.output"; echo "=== raws:"; ( cd "$K/raw" && for f in mutants_out.txt mutants_err.txt mutants_exit.txt mutants_elapsed.txt; do printf '%s  %s  %s bytes, %s lines\n' "$(shasum -a 256 "$f" | cut -c1-64)" "$f" "$(wc -c < "$f" | tr -d ' ')" "$(wc -l < "$f" | tr -d ' ')"; done; cat mutants_exit.txt mutants_elapsed.txt ); echo "=== processes: $(pgrep -f '[m]utants_v2.py' | wc -l | tr -d ' ') harness, $(pgrep -f '[s]teps.sh mutants 1' | wc -l | tr -d ' ') steps.sh, $(pgrep -f '[s]_sessions.py --selftest' | wc -l | tr -d ' ') self-test children"
+````
+
+Printed:
+
+````text
+=== step 5's printed lines:
+MUTATION PASS: null mutant PASS; 5 KILLED, 0 SURVIVED, 0 ERROR of 5
+exit 0
+elapsed 79 s
+steps.sh exit 0
+
+[exited with code 0]
+=== the timer:
+pid 54358 gone, 80 s after t0 <epoch>
+
+[exited with code 0]
+=== raws:
+bf299872b008470b2aa66065b3726f0249988649e847e6bb2ed57849fcfa01d8  mutants_out.txt  907 bytes, 7 lines
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  mutants_err.txt  0 bytes, 0 lines
+28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320  mutants_exit.txt  7 bytes, 1 lines
+71de351942b3b4f8eac904730a0b267f61a9705224a22570790ee6b9a2ee2474  mutants_elapsed.txt  13 bytes, 1 lines
+exit 0
+elapsed 79 s
+=== processes: 0 harness, 0 steps.sh, 0 self-test children
+````
+
+The end notice, as sent (record 184519; the SendMessage tool, to the coordinating session; 1 line). The message,
+its text alone:
+
+````text
+WK1 ended: exit 0
+````
+
+Printed:
+
+````text
+{"success":true,"message":"Forwarded to Claude Desktop's session messaging: Message delivered to session <coordinator-id> (\"<coordinator-title>\"); its turn has started on it. (delivery: delivered; message_id: <message-id>)"}
+````
+
+## 4. The report, the coordinating session's close check and its check of the report
+
+The reads of step 5's record after the end notice, for the report, and the report's checks:
+
+**Step 5's output, read whole, and the kill reader (`wk1/kills_v2.sh`) on its record.** (record 184529). The
+command:
+
+````bash
+P=$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-'); K="/private/tmp/claude-$(id -u)/$P/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/wk1"; M='s/[Oo][Ll][Mm][Oo]/<g>/g; s/[Qq][Ww][Ee][Nn]/<g>/g; s/[Mm][Ll][Xx]/<g>/g; s/[Jj][Ll][Ee][Nn][Ss]/<g>/g; s/[Ii][Pp][Yy][Kk][Ee][Rr][Nn][Ee][Ll]/<g>/g'; echo "=== mutants_out.txt whole:"; sed -E "$M" "$K/raw/mutants_out.txt" | awk '{ printf "%d %s\n", NR, $0 }'; echo "=== runs/:"; ls "$K/runs"; printf 'summary.json %s, %s bytes\n' "$(shasum -a 256 "$K/runs/summary.json" | cut -c1-64)" "$(wc -c < "$K/runs/summary.json" | tr -d ' ')"; echo "=== kills_v2.sh:"; o=$(bash "$K/kills_v2.sh" "$K/runs" 2>&1); rc=$?; printf '%s\n' "$o" | sed -E "$M"; echo "kills_v2.sh exit $rc"
+````
+
+Printed:
+
+````text
+=== mutants_out.txt whole:
+1 m00 PASS
+2 k1a KILLED by: box: (a) under n's bound (item 1 (B)) -- below the bar: arrays 2**-14 (6.1e-05) apart pass, the deviation kept
+3 k1b KILLED by: box: (a) under n's bound (item 1 (B)) -- above the bar: arrays 2**-13 (1.2e-04) apart fail, the deviation kept
+4 k1c KILLED by: box: (a) under n's bound (item 1 (B)) -- shapes that differ fail with no deviation, even where they broadcast and the values agree
+5 k1d KILLED by: box: (a) under n's bound (item 1 (B)) -- a NaN fails with no deviation, so the report stays finite JSON (review 1's finding 3)
+6 k2a KILLED by: box: the campaign prints through G-TIME-s's printer (item 2 (i)) -- a line whose call holds a re-computed record (the field's numbers as the runner wrote them) prints rel/TAU <blind> ms, the rest of the line as written; no line the campaign printed holds the field's numbers
+7 MUTATION PASS: null mutant PASS; 5 KILLED, 0 SURVIVED, 0 ERROR of 5
+=== runs/:
+k1a
+k1b
+k1c
+k1d
+k2a
+m00
+summary.json
+summary.json ab93a1f86d7940964c81921c48f355f449b65d9a134e7e1b436ffd456173cfb8, 2674 bytes
+=== kills_v2.sh:
+== verdicts: KILLED 5, PASS 1
+== m00: PASS | exit 0; SELFTEST: ALL PASS (440 of 440)
+== kills: expect met at the first FAIL 5, at a later FAIL 0, not met 0
+== crash kills: 0
+kills_v2.sh exit 0
+````
+
+**The record's verdicts by mutant (and the paths of Code's account tools).** (record 184537). The command:
+
+````bash
+P=$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-'); SB="/private/tmp/claude-$(id -u)/$P/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild"; K="$SB/step8/wk1"; M='s/[Oo][Ll][Mm][Oo]/<g>/g; s/[Qq][Ww][Ee][Nn]/<g>/g; s/[Mm][Ll][Xx]/<g>/g; s/[Jj][Ll][Ee][Nn][Ss]/<g>/g; s/[Ii][Pp][Yy][Kk][Ee][Rr][Nn][Ee][Ll]/<g>/g'; jq -r '.[] | "\(.id) \(.verdict) n_fail=\(.n_fail // "-") file=\(.file // "-") | \(.tail // "" | .[0:80])"' "$K/runs/summary.json" | sed -E "$M"; echo "=== summary keys: $(jq -r '.[0] | keys | join(",")' "$K/runs/summary.json")"; echo "=== account tools:"; find "$SB" \( -name ckpt -o -name reports -o -name 'ov_*' -o -name 'ova_*' -o -name runs -o -name tmp \) -prune -o \( -name 'acct*.sh' -o -name 'locate*.sh' \) -print | sed -E "s|^$SB/||"
+````
+
+Printed:
+
+````text
+m00 PASS n_fail=0 file=- | exit 0; SELFTEST: ALL PASS (440 of 440)
+k1a KILLED n_fail=1 file=scripts/s_sessions.py | exit 4; SELFTEST: 1 FAILED (439 of 440 passed)
+k1b KILLED n_fail=1 file=scripts/s_sessions.py | exit 4; SELFTEST: 1 FAILED (439 of 440 passed)
+k1c KILLED n_fail=1 file=scripts/s_sessions.py | exit 4; SELFTEST: 1 FAILED (439 of 440 passed)
+k1d KILLED n_fail=1 file=scripts/s_sessions.py | exit 4; SELFTEST: 1 FAILED (439 of 440 passed)
+k2a KILLED n_fail=1 file=scripts/s_sessions.py | exit 4; SELFTEST: 1 FAILED (439 of 440 passed)
+=== summary keys: expect,file,id,killed_by,n_fail,tail,verdict
+=== account tools:
+lock/commit/acct.sh
+lock/commit/locate.sh
+lock/commit/vc/frozen_c1/checks/acct.sh
+````
+
+**The raws' sha256 list, written and checked.** (record 184591; the call's description: "Write the window raws'
+sha256 list in scratch"). The command:
+
+````bash
+P=$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-'); K="/private/tmp/claude-$(id -u)/$P/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/wk1"; ( cd "$K" && shasum -a 256 raw/selftest_out.txt raw/selftest_err.txt raw/selftest_exit.txt raw/selftest_elapsed.txt raw/hashes_out.txt raw/hashes_err.txt raw/hashes_exit.txt raw/hashes_elapsed.txt raw/mutants_out.txt raw/mutants_err.txt raw/mutants_exit.txt raw/mutants_elapsed.txt runs/summary.json tmp/check_mutants.txt ) | tee "$K/raws_wk1.sha256"; echo "=== check: $( cd "$K" && shasum -a 256 -c raws_wk1.sha256 | /usr/bin/grep -c ': OK$' ) OK of $(wc -l < "$K/raws_wk1.sha256" | tr -d ' ')"
+````
+
+Printed:
+
+````text
+3376e2d408e7be1da1821c359fef916da9f2e684cde0bb720072750bdcb0cf61  raw/selftest_out.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  raw/selftest_err.txt
+28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320  raw/selftest_exit.txt
+257a82339e871b72397f3b2322d132ca3b7c17afc98b9ac991c7c6bb4c63b5d3  raw/selftest_elapsed.txt
+ec76ae7df6900531e9d18f56bfda60a917809395e22276080c6bd0e30cfa9af1  raw/hashes_out.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  raw/hashes_err.txt
+28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320  raw/hashes_exit.txt
+544534c4f2f3d7fdcf632af0e73328a6b758953c0c52cca56b468356816dc784  raw/hashes_elapsed.txt
+bf299872b008470b2aa66065b3726f0249988649e847e6bb2ed57849fcfa01d8  raw/mutants_out.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  raw/mutants_err.txt
+28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320  raw/mutants_exit.txt
+71de351942b3b4f8eac904730a0b267f61a9705224a22570790ee6b9a2ee2474  raw/mutants_elapsed.txt
+ab93a1f86d7940964c81921c48f355f449b65d9a134e7e1b436ffd456173cfb8  runs/summary.json
+b4ed462092e6cc779890e13076caddee8478fae45cc3e2b6505f06f6a524d0df  tmp/check_mutants.txt
+=== check: 14 OK of 14
+````
+
+**The report's checks before its sending.** (record 184619). The command:
+
+````bash
+P=$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-'); S8="/private/tmp/claude-$(id -u)/$P/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8"; K="$S8/wk1"; F="$K/report_wk1.md"; w=0; n=0; over=0; while IFS= read -r l || [ -n "$l" ]; do n=$((n+1)); c=$(printf '%s' "$l" | LC_ALL=C tr -d '\200-\277' | wc -c | tr -d ' '); [ "$c" -gt "$w" ] && w=$c; [ "$c" -gt 116 ] && { over=$((over+1)); echo "over 116: line $n ($c)"; }; done < "$F"; echo "lines $n; widest $w; over 116: $over"; printf 'tabs %s; trailing spaces %s; last byte %s\n' "$(LC_ALL=C /usr/bin/grep -c "$(printf '\t')" "$F")" "$(/usr/bin/grep -c ' $' "$F")" "$(tail -c 1 "$F" | xxd -p)"; u="${HOME##*/}"; printf 'user name %s; Users path %s; uid path %s; session id %s; guard words %s\n' "$(/usr/bin/grep -c -i "$u" "$F")" "$(/usr/bin/grep -c '/Users/' "$F")" "$(/usr/bin/grep -c "claude-$(id -u)" "$F")" "$(/usr/bin/grep -c "$CLAUDE_CODE_SESSION_ID" "$F")" "$(/usr/bin/grep -c -i -E '[o]lmo|[q]wen|[m]lx|[j]lens|[i]pykernel' "$F")"; /usr/bin/grep -E '^[0-9a-f]{64}  ' "$F" | cmp - "$K/raws_wk1.sha256" && echo "hash block: EQUAL to raws_wk1.sha256 by cmp"; /usr/bin/grep 'D1 -- six sessions per form' "$K/raw/selftest_out.txt" > "$K/tmp/d1_wk1.txt"; /usr/bin/grep 'D1 -- six sessions per form' "$S8/w1p/raw/selftest_out.txt" | cmp - "$K/tmp/d1_wk1.txt" && echo "D1 line: EQUAL to W1''s by cmp ($(wc -l < "$K/tmp/d1_wk1.txt" | tr -d ' ') line)"; printf 'report sha256 %s; %s bytes\n' "$(shasum -a 256 "$F" | cut -c1-64)" "$(wc -c < "$F" | tr -d ' ')"
+````
+
+Printed:
+
+````text
+lines 88; widest 114; over 116: 0
+tabs 0; trailing spaces 0; last byte 0a
+user name 0; Users path 0; uid path 0; session id 0; guard words 0
+hash block: EQUAL to raws_wk1.sha256 by cmp
+D1 line: EQUAL to W1''s by cmp (1 line)
+report sha256 76c0e5601df8288b17b6a8aae3098f2a99d07669c20de25193e6f2f7728966f6; 7587 bytes
+````
+
+The report, as sent (record 184625; the SendMessage tool, to the coordinating session; 88 lines; equal by cmp to
+`wk1/report_wk1.md`). The message, its text alone:
+
+````text
+WK1 REPORT (n-build; PI date 2026-12-12): the five steps of request_wk1.md (d4780ecc…f220), run as granted on
+BASE 1a60528 from the kit at kit.sha256 (57e94985…6f3d), each its own call and in order. Every step PASS; the end
+notice sent ("WK1 ended: exit 0").
+
+S = /private/tmp/claude-[uid]/[the project's folder]/[n-build's session id]/scratchpad/s/sbuild, as the request
+names it; K = S/step8/wk1, from the environment in the request's two lines. Nothing ran on a model, the pod or the
+volume; no commit, no screen and no other interpreter; nothing written in the repository: after the window, HEAD
+059e1a5, origin/main 3c85e72, and a bare git status --porcelain counted by class: 34 untracked, nothing else.
+
+THE STEPS (each: its last line, exit, elapsed time and stderr size)
+1. place 1: "PASS: ov_1 placed"; steps.sh exit 0 (place writes no raw).
+2. check 1: "checked 5 mutants (+ m00); ALL OK", then "PASS: check ov_1"; steps.sh exit 0. tmp/check_mutants.txt
+   (6 lines) is now check 1's, written over the dry run's.
+3. selftest 1: "SELFTEST: ALL PASS (440 of 440)"; exit 0; 13 s (under the 50 s bar); stderr 0 bytes. Out 441
+   lines, 39,800 bytes, read whole (masked; 0 guard-word lines): 440 PASS, 0 FAIL -- the package's 271 (lines
+   1-271), the driver's 3 (272-274) and box 166 (275-440, the request's 45 + 121). The four (a) cases are lines
+   395-398 and the printer's case line 432, each by the whole name its mutant expects; D1's draws (line 322) are
+   W1''s line, equal by cmp.
+4. hashes 1: 13 lines; exit 0; 0 s; stderr 0 bytes. Equal by cmp to W1''s raw/hashes_out.txt (S/step8/w1p/raw):
+   line 1 the package, 6c9bf2d7…b670 (PKG); line 13 the closure, 287b112e…7d89.
+5. mutants 1, a background task: steps.sh PID 54358 and the harness PID 54364 (its child), by pgrep -f with PIDs
+   only; t0 by ps's elapsed time, 4 s after the launch. The 20 min cap: a timer task (kill -0 on 54358 every 5 s,
+   read-only; W1's form), which ended on the PID's exit, 80 s after t0; nothing stopped. Last line "MUTATION
+   PASS: null mutant PASS; 5 KILLED, 0 SURVIVED, 0 ERROR of 5"; exit 0; 79 s; stderr 0 bytes. Out 7 lines, 907
+   bytes, read whole. After it, no harness, steps.sh or self-test process (pgrep, counts).
+
+THE MUTATION SUMMARY: kills_v2.sh over runs/summary.json (jq, no interpreter), exit 0, its lines verbatim:
+  == verdicts: KILLED 5, PASS 1
+  == m00: PASS | exit 0; SELFTEST: ALL PASS (440 of 440)
+  == kills: expect met at the first FAIL 5, at a later FAIL 0, not met 0
+  == crash kills: 0
+By jq on summary.json: k1a, k1b, k1c, k1d and k2a are each KILLED with n_fail 1 (its own case alone; exit 4,
+"SELFTEST: 1 FAILED (439 of 440 passed)"), each in scripts/s_sessions.py. mutants_out's lines 2-6 name the kills'
+cases: k1a case 1 (below the bar), k1b case 2 (above it), k1c case 3 (shapes), k1d case 4 (a NaN) and k2a case 5
+(the printer). Each expect is met at its first and only FAIL.
+
+THE RAWS, full sha256s (paths under K; the same 14 lines are K/raws_wk1.sha256, shasum -c from K: 14 OK)
+3376e2d408e7be1da1821c359fef916da9f2e684cde0bb720072750bdcb0cf61  raw/selftest_out.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  raw/selftest_err.txt
+28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320  raw/selftest_exit.txt
+257a82339e871b72397f3b2322d132ca3b7c17afc98b9ac991c7c6bb4c63b5d3  raw/selftest_elapsed.txt
+ec76ae7df6900531e9d18f56bfda60a917809395e22276080c6bd0e30cfa9af1  raw/hashes_out.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  raw/hashes_err.txt
+28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320  raw/hashes_exit.txt
+544534c4f2f3d7fdcf632af0e73328a6b758953c0c52cca56b468356816dc784  raw/hashes_elapsed.txt
+bf299872b008470b2aa66065b3726f0249988649e847e6bb2ed57849fcfa01d8  raw/mutants_out.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  raw/mutants_err.txt
+28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320  raw/mutants_exit.txt
+71de351942b3b4f8eac904730a0b267f61a9705224a22570790ee6b9a2ee2474  raw/mutants_elapsed.txt
+ab93a1f86d7940964c81921c48f355f449b65d9a134e7e1b436ffd456173cfb8  runs/summary.json
+b4ed462092e6cc779890e13076caddee8478fae45cc3e2b6505f06f6a524d0df  tmp/check_mutants.txt
+
+DEPARTURES, declared (my calls after the request's account: records 183818-184565 of my transcript, 77 calls --
+Bash 37, update_plan 12, Read 12, Edit 8, ToolSearch 3, SendMessage 2, wrap_up 2, Write 1; by acct.sh and
+locate.sh, masked counts only; in command text 0 interpreter names, 0 guard words, 0 bare cd, 0 rm and 0 git)
+- The steps' calls: the request's two K lines and bash "$K/steps.sh" MODE 1, its output captured (o=$(...);
+  rc=$?), printed through the guard-word mask, then "steps.sh exit <rc>"; step 5 the same, as a background task.
+- Read-only calls between the steps, none an interpreter: after step 3, the out's and stderr's sizes (before step
+  4, since the request expects stderr empty); after step 4, its cmp and line 1; after step 5's launch, its PIDs
+  and the timer above, one kill -0 check at 76 s and, while it ran, the self-test's out read whole, its counts and
+  the step 3 and step 4 raws' sha256s.
+- Transcript reads: 6 -- 183818, 183823 and 183836 (the request's own account, after its last record), 184104
+  and 184118 (finding and saving your message of 2026-12-12 and the pod session's note, in S/step8/w3in/), 184557
+  (this account).
+- A find over S for the account tools, pruning ckpt, reports, the overlays, runs and tmp; marker-named folders
+  were not pruned by name; three paths printed, relative to S.
+- Results naming the user's name: 13, each inside a path (the file tools' and ls's path lines, and the account
+  tools' own text when I read them); none outside a path; no result printed a guard word.
+- The file tools: the request (Write 1 and Edit 2 before its sending; Read 1 at the grant), steps.sh (Read 1) and
+  NOTES.md (Read 1, Edit 2) in S; the memory folder (Read 9, Edit 4), by item 6's "the file tools for the memory
+  folder". Nothing the request names was edited after its sending.
+- ToolSearch loaded SendMessage twice (for the request, for the end notice) and Monitor with TaskStop (unused).
+- Masked reads of the seat's raw (lines 30-44), RESULTS.md (250-270) and HEAD's driver (872-890), for the by-name
+  note's (b), noted in S/step8/NOTES.md.
+- K/raws_wk1.sha256 (the 14 lines above) and this report, K/report_wk1.md, written in S after the end notice.
+- My calls after record 184565 (this report's writing, its checks and its sending) go to the next account.
+
+ONE ADDITION TO FLAG 1, since you give the flags to the PI now: the by-name note's (b) bears on it. If
+gtime_report.json comes back blind, as the seat's item 3 words it, a G-TIME-s that ends PAUSE (exit 3; gver still
+starts) leaves nothing readable to rule from: s's runner prints no pause line, the pause (its id, kind, launch
+index, the kinds also fired, a binomial's batch) is in the report alone, and a record-borne pause's fired value
+is in its record. Code's default is still "nothing changes". The seat may want the report read, or a driver line
+after the stage from the report (no record's number), as a change after WK2 and before W3. Unless the PI routes
+it with flag 1, I'll put (b) to the seat in a block before W3, with this consequence.
+
+NEXT: WK2's request -- the kit's commit on your notes commit (059e1a5): the driver as committed code; its
+RESULTS.md entry with WK1's steps, the seat's three flags and my departures; a windows raw; a values-check whose
+reviewer writes its report alone (item 6).
+````
+
+Printed:
+
+````text
+{"success":true,"message":"Forwarded to Claude Desktop's session messaging: Message delivered to session <coordinator-id> (\"<coordinator-title>\"); its turn has started on it. (delivery: delivered; message_id: <message-id>)"}
+````
+
+**The report as sent against its file.** (record 184641). The command:
+
+````bash
+P=$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-'); T="$HOME/.claude/projects/$P/$CLAUDE_CODE_SESSION_ID.jsonl"; K="/private/tmp/claude-$(id -u)/$P/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/wk1"; N=$(wc -l < "$T" | tr -d ' '); F=$((N - 40)); sed -n "${F},${N}p" "$T" | jq -j 'select(.type == "assistant") | .message.content[]? | select(.type == "tool_use" and .name == "SendMessage" and .input.summary == "WK1 report") | .input.message' > "$K/tmp/sent_report_wk1.txt"; printf 'extracted %s bytes; ' "$(wc -c < "$K/tmp/sent_report_wk1.txt" | tr -d ' ')"; cmp "$K/tmp/sent_report_wk1.txt" "$K/report_wk1.md" && echo "sent text: EQUAL to report_wk1.md by cmp"
+````
+
+Printed:
+
+````text
+extracted 7587 bytes; sent text: EQUAL to report_wk1.md by cmp
+````
+
+The coordinating session's close check, as it arrived (record 184690; 10 lines; the text between the
+cross-session-message tags):
+
+````text
+WK1 CLOSE CHECK: PASS. The coordinating session, on your end notice ("WK1 ended: exit 0"): read-only, no interpreter (ps, git read forms, the status with GIT_OPTIONAL_LOCKS=0, a pruned find, shasum, diff, cmp, jq, awk), written only in my scratch.
+
+- The laptop: no interpreter process but pid 2565 (the editor's environment tool). HEAD 059e1a5 (my notes commit, on 1a60528); origin/main = ls-remote = 3c85e72; nothing staged, no tracked diff; the status listing equal by cmp to my precheck's (34 untracked); nothing in the repository newer than my grant file (a find pruned of .git, ckpt, reports and the unit folder: 0 names, 0 errors).
+- The kit: the request's 11 files at their sha256s (11 OK); kit.sha256 verifies from the kit folder (9 OK). ov_1 equals my own rebuild of the overlay (diff -rq, 0 differences) and verifies against drafts.sha256 (1 OK). Step 2's tmp/check_mutants.txt equals my own run's by cmp ("checked 5 mutants (+ m00); ALL OK").
+- raw/: selftest exit 0 in 13 s, "SELFTEST: ALL PASS (440 of 440)" over 440 PASS lines and no FAIL line (W1''s 436), each of the five new case names passing once and the bitwise case gone (under 50 s, so no report before step 5 was owed); hashes exit 0, 13 lines, equal to W1''s hashes_out.txt by cmp (line 1 the package 6c9bf2d7…b670, line 13 the closure 287b112e…7d89); mutants exit 0 in 79 s, under the 20 min cap, "MUTATION PASS: null mutant PASS; 5 KILLED, 0 SURVIVED, 0 ERROR of 5". The three err files are empty.
+- runs/summary.json: 6 entries in the list's order, its expects the list's; m00 PASS (n_fail 0, its tail "exit 0; SELFTEST: ALL PASS (440 of 440)"); 5 KILLED, each kill's n_fail equal to the FAIL lines it keeps.
+
+My recount of the expects, by your reader's rule applied with my own jq (an expect E is met by a kept FAIL line L that is E, or E then " -- ", or a 400-character L that E begins with; kills_v2.sh not run): all 5 met at the first FAIL, each kill with one FAIL line, its expect, and no crash line: k1a (below the bar), k1b (above it), k1c (shapes that differ), k1d (a NaN) and k2a (the campaign's printer).
+
+Next, as your request has it: your report as its AFTER section lists it, which I check by tool; then WK2's request (the kit's commit, on 059e1a5). The push of 1a60528 and 059e1a5 and your three seat flags are with the PI; I push nothing without the PI's word.
+````
+
+Two later messages of the coordinating session, after this raw's slice (the head), added after the kit's blind
+values-check: its check of the report, and its two corrections to that check, which it asked to stand beside it
+here.
+
+The coordinating session's check of the report, as it arrived (record 186636; 10 lines; the text between the
+cross-session-message tags):
+
+````text
+WK1 REPORT CHECKED: PASS, with one addition for WK2's account. The coordinating session, by tool: read-only, no interpreter, written only in my scratch.
+
+- Your report: my record 50123; 88 lines, 7,587 bytes, 76c0e560…66f6, equal by cmp to K/report_wk1.md.
+- Your transcript, read-only, from my grant's arrival (your record 184211) to your end notice (184519): 30 tool calls, no result an error. Six task-list updates; the request and steps.sh read; two reads of NOTES.md with name-only listings of wk1, w1p and w1p/raw (184303, 184307); the five steps in the granted form, in order, each its own call, K from the environment (184323, 184340, 184349, 184373, and 184387 in the background), each "steps.sh exit 0"; the sizes after step 3 (184357); the cmp and line 1 after step 4 (184379); during step 5, the PIDs (184403: 54364's parent 54358, both 4 s old), the timer on 54358 alone with its 1,200 s cap (184409; "pid 54358 gone, 80 s after t0"), kills_v2.sh's text (184415, 184428), a ToolSearch, the self-test's out read whole (184441, 184453), its counts (184467), the kill -0 check at 76 s (184473) and the step 3 and 4 raws' sha256s by name (184481), none of them naming the pass's raws or runs/; after it, 184500 (step 5's lines, the timer, its raws, 0 processes); a ToolSearch and the end notice.
+- Your figures: the 14 sha256s are the files' (my own shasum in your order equals your 14 lines and raws_wk1.sha256; 14 OK from K). The self-test's out: 441 lines, 39,800 bytes, 440 PASS, 0 FAIL, 0 guard-word lines; by its second field, the package's lines 1-271, the driver's 272-274 and box 275-440 (166, the request's 45 + 121); lines 395-398 and 432 are PASS and the five expects in order (cmp); line 322 equals W1''s line 322. tmp/check_mutants.txt 6 lines; mutants_out.txt 7 lines, 907 bytes; summary.json: m00 PASS, k1a-k2a each KILLED with n_fail 1, file scripts/s_sessions.py, tail "exit 4; SELFTEST: 1 FAILED (439 of 440 passed)".
+- Your account (183818-184565), recounted by my own jq over distinct tool-use ids: 77 calls, Bash 37, update_plan 12, Read 12, Edit 8, ToolSearch 3, SendMessage 2, wrap_up 2, Write 1, as you count them. In the 37 commands: no interpreter name, guard word, rm or git; cd only in a subshell (5). The six transcript reads at the records you name; the find (184537) as you describe it, three paths printed; the file tools as you list them (the request W1 E2 R1, steps.sh R1, NOTES.md R1 E2, the memory folder R9 E4); no pod tool. 13 results name the user, your count; one of them (184551, acct.sh's and locate.sh's text) holds the name in bracketed patterns, not in a path: your parenthesis names the account tools' text, so this is wording only. The status after the window (184577, a bare git status --porcelain, item 1's form) is past 184565, in your next account, as you say.
+- THE ADDITION: ten of the 37 Bash calls fall under none of your bullets, all read-only: before the request's sending, 183841 (the draft searched for its bound and end-line words), 183872, 183879 and 183902 (the request's sha256s, size and widths) and 183895 (the five tools' first lines); NOTES.md by Bash, 184053 (its tail), 184303 and 184307 (with the listings above, after my grant and before step 1); and during step 5, 184415 and 184428 (kills_v2.sh's text, 25 and 4 lines), which your list of the reads while it ran leaves out. Give them a line in WK2's entry. 184134, 184149 and 184161 are your by-name bullet's reads (184134 the seat's raw at 30-44; 184149 the report's name searched in RESULTS.md and the driver).
+- Your addition to flag 1: its citations hold. The seat's raw, line 37: the wrapper starts gver "only when gtime exited 0, 3 or 5 and gtime.end exists", and gtime_report.json is on the list copied back blind ("nothing is read"); the driver's pause case ends PAUSE with exit 3 (:2514-2515), and copyback (:873-884) lists the report; RESULTS.md 250-270 is my notes entry at 059e1a5, which already records your (b) and this consequence. I give it to the PI with flag 1 now.
+
+Next: WK2's request (the kit's commit on 059e1a5), drafted in your scratch; I check it by tool before any grant. The push of 1a60528 and 059e1a5 waits for the PI's word.
+````
+
+Its two corrections to that check, as it arrived (record 186809; 6 lines; the text between the
+cross-session-message tags):
+
+````text
+WK1 REPORT CHECK, TWO CORRECTIONS (the coordinating session, by tool, read-only): both of your details hold, and my check had them wrong.
+
+- 183879 was not read-only: it wrote the request's sha256 lines to K/tmp/req_hashes.txt, in your scratch, for its shasum -c, and compared the five tools' lines in W1''s kit.sha256 with WK1's. The other nine have no write form, and 183872's count of the quote in valence_core/n/hftiny.py is a read. So my "all read-only" becomes: nine read-only, and 183879 one write in your scratch.
+- 184551's result names the user on five lines: twice in a path (the old account tool's J= transcript path) and on three lines of bracketed patterns alone. So my "not in a path" was wrong; your "each inside a path" stands, with the bracketed patterns added.
+
+Where my check goes into the windows raw's section 4, put this beside it. Nothing else in my check changes; WK2's request after V1's report, as you say.
+````
+
+## 5. The kit's files, whole
+
+`wk1/steps.sh` (109 lines by wc -l; sha256 05ca3efb023794ad84b9e5987d0d61bac9f9b023a50a96a203e54271936f0608):
+
+````text
+#!/bin/bash
+# s package -- step 8's kit for the seat's items 1 and 2 (the seat's raw of 2026-12-12, sections 2 and 6: check (a)
+# under n's bound, the campaign's lines through G-TIME-s's printer), WK1: its model-free window. W1''s form
+# (step8/w1p/steps.sh), cut to what the kit changes, the driver alone. One scratch overlay, BASE's git archive with
+# the kit's driver copied over it:
+#   ov_N   valence_core/, data/s/pool/, data/s/ids/, data/n/gvec/, RESULTS.md, LOCK-s.md, LOCK-n.md, BASE's
+#          scripts/n_sessions.py (read as text by the driver's pin checks, never run) and the kit's driver as
+#          scripts/s_sessions.py -- the s self-test (the package's and the driver's, its box sections included), the
+#          hashes and the mutation pass.
+# Modes, each its own call, in this order:
+#   place N    build the overlay afresh (tar -m: every file's time the extraction's), checked against its manifest
+#              (wk1/drafts.sha256). No Python.
+#   check N    HEAD's archived paths are BASE's; the overlay is its manifest's; the overlay's package digest
+#              (pkg_digest.sh) is the BUILD's; the kit's files are wk1/kit.sha256's; the mutation list checked
+#              against ov_N (check_mutants.sh). No Python.
+#   selftest N scripts/s_sessions.py --selftest from ov_N.
+#   hashes N   scripts/s_sessions.py hashes from ov_N (the package's sha256, its closure and the closure's sha256).
+#              Only after selftest passed.
+#   mutants N  wk1/mutants_v2.py over ov_N: m00 (no edit) first, then each of the kit's mutants on a fresh copy, the
+#              s self-test run as a child; wk1/runs/summary.json. Only after selftest passed.
+# BASE: the BUILD's commit. HEAD's trees at every archived path but RESULTS.md must equal BASE's (git rev-parse object
+# ids), so a commit that touches none of them may land before or during the window; RESULTS.md is BASE's in the
+# overlay whatever HEAD's is (a notes commit adds entries above the two the self-test reads: LOCK-s v0.1's sha256 and
+# G-TIME-s's cap).
+# Paths from the environment and this script's own folder; no identifier in this file. Python: the venv's, reached
+# only by a builtin cd through a glob inside a subshell, as ./python -I -B, nice 19, RUNPOD_POD_ID unset, TMPDIR the
+# kit's (each mutant's child: its own runs/<id>/tmp). Outputs: wk1/raw/<mode>_{out,err,exit,elapsed}.txt; the
+# mutation record in wk1/runs/.
+set -u
+R="$HOME/Documents/code/jspace-lab"
+K=$(cd "$(dirname "$0")" && pwd) || exit 2
+BASE=1a60528503d5d90038e81592a94d2864380f103d
+PKG=6c9bf2d7219f7518f2aabcf9710fc899cd6eb97ae449a0cc1a21f00b46e9b670
+SFILES="__init__.py guard.py plans.py primitive.py records.py render.py runner.py schema.py selftest.py session.py"
+SFILES="$SFILES testing.py "
+mode=${1:-}
+n=${2:-}
+[ -n "$n" ] || { echo "usage: steps.sh place|check|selftest|hashes|mutants N"; exit 2; }
+O="$K/ov_$n"
+passed() { [ -e "$K/raw/$1_exit.txt" ] && [ "$(cat "$K/raw/$1_exit.txt")" = "exit 0" ]; }
+same_trees() {
+  for p in valence_core data/s/pool data/s/ids data/n/gvec scripts/s_sessions.py scripts/n_sessions.py LOCK-s.md \
+      LOCK-n.md; do
+    [ "$(git -C "$R" rev-parse "HEAD:$p")" = "$(git -C "$R" rev-parse "$BASE:$p")" ] || return 1
+  done
+}
+case "$mode" in
+place)
+  [ ! -e "$O" ] || { echo "FAIL: the overlay exists"; exit 1; }
+  same_trees || { echo "FAIL: HEAD's archived paths are not BASE's"; exit 1; }
+  [ "$(ls "$K/drafts" | tr '\n' ' ')" = "scripts " ] \
+    && [ "$(ls "$K/drafts/scripts" | tr '\n' ' ')" = "s_sessions.py " ] || { echo "FAIL: the kit's driver"; exit 1; }
+  mkdir -p "$O"
+  git -C "$R" archive "$BASE" valence_core data/s/pool data/s/ids data/n/gvec scripts/s_sessions.py \
+    scripts/n_sessions.py RESULTS.md LOCK-s.md LOCK-n.md | tar -x -m -C "$O"
+  [ "$(ls "$O/valence_core/s" | tr '\n' ' ')" = "$SFILES" ] || { echo "FAIL: BASE's valence_core/s"; exit 1; }
+  [ "$(ls "$O/scripts" | tr '\n' ' ')" = "n_sessions.py s_sessions.py " ] || { echo "FAIL: BASE's scripts"; exit 1; }
+  [ "$(ls "$O/data/s/pool" | tr '\n' ' ')" = "drop_list.json gpool.json plans.jsonl pool.jsonl " ] \
+    || { echo "FAIL: the pool"; exit 1; }
+  [ "$(ls "$O/data/s/ids" | tr '\n' ' ')" = "MANIFEST.json passages.jsonl segments.json " ] \
+    || { echo "FAIL: the ids"; exit 1; }
+  [ "$(ls "$O/data/n/gvec" | wc -l | tr -d ' ')" = 6 ] && [ -f "$O/data/n/gvec/directions_L32.npy" ] \
+    && [ -f "$O/data/n/gvec/gvec.json" ] || { echo "FAIL: G-VEC's folder"; exit 1; }
+  [ "$(ls "$O/data" | tr '\n' ' ')" = "n s " ] && [ "$(ls "$O/data/n" | tr '\n' ' ')" = "gvec " ] \
+    && [ "$(ls "$O/data/s" | tr '\n' ' ')" = "ids pool " ] || { echo "FAIL: the overlay's data/"; exit 1; }
+  [ -f "$O/RESULTS.md" ] && [ -f "$O/LOCK-s.md" ] && [ -f "$O/LOCK-n.md" ] \
+    || { echo "FAIL: RESULTS.md, LOCK-s.md or LOCK-n.md"; exit 1; }
+  cp "$K/drafts/scripts/s_sessions.py" "$O/scripts/"
+  ( cd "$O" && shasum -a 256 -c "$K/drafts.sha256" >/dev/null ) || { echo "FAIL: drafts (ov_$n)"; exit 1; }
+  echo "PASS: ov_$n placed"
+  ;;
+check)
+  same_trees || { echo "FAIL: HEAD's archived paths are not BASE's"; exit 1; }
+  ( cd "$O" && shasum -a 256 -c "$K/drafts.sha256" >/dev/null ) || { echo "FAIL: drafts (ov_$n)"; exit 1; }
+  [ "$(bash "$K/pkg_digest.sh" "$O")" = "$PKG" ] || { echo "FAIL: the overlay's package digest"; exit 1; }
+  ( cd "$K" && shasum -a 256 -c "$K/kit.sha256" >/dev/null ) || { echo "FAIL: kit"; exit 1; }
+  mkdir -p "$K/tmp"
+  TMPDIR="$K/tmp" bash "$K/check_mutants.sh" "$K/mutants_wk1.json" "$O" > "$K/tmp/check_mutants.txt" \
+    || { tail -3 "$K/tmp/check_mutants.txt"; echo "FAIL: the mutation list"; exit 1; }
+  tail -1 "$K/tmp/check_mutants.txt"
+  echo "PASS: check ov_$n"
+  ;;
+selftest|hashes|mutants)
+  mkdir -p "$K/raw" "$K/tmp"
+  [ ! -e "$K/raw/${mode}_out.txt" ] || { echo "FAIL: $mode ran already"; exit 1; }
+  s="$O/scripts/s_sessions.py"
+  t0=$(date +%s)
+  if [ "$mode" = selftest ]; then
+    ( cd "$R"/jl*/.venv/bin && env -u RUNPOD_POD_ID TMPDIR="$K/tmp" nice -n 19 ./python -I -B "$s" --selftest ) \
+      > "$K/raw/${mode}_out.txt" 2> "$K/raw/${mode}_err.txt"
+  elif [ "$mode" = hashes ]; then
+    passed selftest || { echo "FAIL: selftest has not passed"; exit 1; }
+    ( cd "$R"/jl*/.venv/bin && env -u RUNPOD_POD_ID TMPDIR="$K/tmp" nice -n 19 ./python -I -B "$s" hashes ) \
+      > "$K/raw/${mode}_out.txt" 2> "$K/raw/${mode}_err.txt"
+  else
+    passed selftest || { echo "FAIL: selftest has not passed"; exit 1; }
+    [ ! -e "$K/runs" ] || { echo "FAIL: $K/runs exists"; exit 1; }
+    ( cd "$R"/jl*/.venv/bin && env -u RUNPOD_POD_ID TMPDIR="$K/tmp" nice -n 19 ./python -I -B "$K/mutants_v2.py" \
+        "$O" "$K/runs" "$K/mutants_wk1.json" ) > "$K/raw/${mode}_out.txt" 2> "$K/raw/${mode}_err.txt"
+  fi
+  echo "exit $?" > "$K/raw/${mode}_exit.txt"
+  echo "elapsed $(( $(date +%s) - t0 )) s" > "$K/raw/${mode}_elapsed.txt"
+  tail -1 "$K/raw/${mode}_out.txt"
+  cat "$K/raw/${mode}_exit.txt" "$K/raw/${mode}_elapsed.txt"
+  ;;
+*)
+  echo "usage: steps.sh place|check|selftest|hashes|mutants N"; exit 2
+  ;;
+esac
+````
+
+`wk1/kit.sha256` (9 lines by wc -l; sha256 57e94985f3a808b9d59eca9f007d658b3d54726bf45d83896ebe3c5160d76f3d):
+
+````text
+05ca3efb023794ad84b9e5987d0d61bac9f9b023a50a96a203e54271936f0608  steps.sh
+0fbb48a15a95c228e1d18e45c587e172316bba4b15367bdbac56cc243be6651e  mutants_v2.py
+d77b189b2d3c997cddcca7e13eea8eff15b9405d7ae5aa3e32b26fbccca2fd80  check_mutants.sh
+81ca04aa1301e7103710f3bab68ea31c30f6507ee4da01640226c388e339b40c  mutants_wk1.json
+f85ad0f54caaf131f9c9f36377dcb3dbf9e10cdf1775e72afaf3282b1ad2275e  drafts.sha256
+e8c3a322ce2d5e1e2952dbfb51a57dd6e0219324d55915876ff2963846c4eb01  mutants_wk1.spec
+d9da88a9a14b2c9df252c2fc198884e83ca58457b27702559f9eb0eea70d2edc  spec2json.sh
+d4f7b4c1d711911e53c0f1beef2e3c7fc4a73d9a78ff95a7f8df92916e26c3af  pkg_digest.sh
+86b17e271190196b637cdbfc0edfd48577cbe82f24788daec585335c5b3025ba  kills_v2.sh
+````
+
+`wk1/drafts.sha256` (1 line by wc -l; sha256 f85ad0f54caaf131f9c9f36377dcb3dbf9e10cdf1775e72afaf3282b1ad2275e):
+
+````text
+8b99436dc0f50149bc4fb7065b4bde5fd0a414e9e5899097691a7770be75f5d7  scripts/s_sessions.py
+````
+
+`wk1/mutants_wk1.spec` (35 lines by wc -l; sha256 e8c3a322ce2d5e1e2952dbfb51a57dd6e0219324d55915876ff2963846c4eb01):
+
+````text
+@@@ k1a scripts/s_sessions.py
+@@ expect box: (a) under n's bound (item 1 (B)) -- below the bar: arrays 2**-14 (6.1e-05) apart pass, the deviation kept
+@@ old
+    return {"equal": dev <= TINY_BOUND, "max_abs_dev": dev}
+@@ new
+    return {"equal": bool(np.array_equal(x, y)), "max_abs_dev": dev}
+@@ end
+@@@ k1b scripts/s_sessions.py
+@@ expect box: (a) under n's bound (item 1 (B)) -- above the bar: arrays 2**-13 (1.2e-04) apart fail, the deviation kept
+@@ old
+TINY_BOUND = 1e-4
+@@ new
+TINY_BOUND = 1e-3
+@@ end
+@@@ k1c scripts/s_sessions.py
+@@ expect box: (a) under n's bound (item 1 (B)) -- shapes that differ fail with no deviation, even where they broadcast and the values agree
+@@ old
+    if x.shape != y.shape:
+@@ new
+    if False:
+@@ end
+@@@ k1d scripts/s_sessions.py
+@@ expect box: (a) under n's bound (item 1 (B)) -- a NaN fails with no deviation, so the report stays finite JSON (review 1's finding 3)
+@@ old
+    if not np.isfinite(dev):
+@@ new
+    if False:
+@@ end
+@@@ k2a scripts/s_sessions.py
+@@ expect box: the campaign prints through G-TIME-s's printer (item 2 (i)) -- a line whose call holds a re-computed record (the field's numbers as the runner wrote them) prints rel/TAU <blind> ms, the rest of the line as written; no line the campaign printed holds the field's numbers
+@@ old
+                       timed=False, out=blind_printer(env.printer))
+@@ new
+                       timed=False)
+@@ end
+````
+
+`wk1/mutants_wk1.json` (44 lines by wc -l; sha256 81ca04aa1301e7103710f3bab68ea31c30f6507ee4da01640226c388e339b40c):
+
+````json
+[
+  {
+    "id": "m00",
+    "file": null,
+    "old": null,
+    "new": null,
+    "expect": "PASS: the null mutant"
+  },
+  {
+    "id": "k1a",
+    "file": "scripts/s_sessions.py",
+    "old": "    return {\"equal\": dev <= TINY_BOUND, \"max_abs_dev\": dev}",
+    "new": "    return {\"equal\": bool(np.array_equal(x, y)), \"max_abs_dev\": dev}",
+    "expect": "box: (a) under n's bound (item 1 (B)) -- below the bar: arrays 2**-14 (6.1e-05) apart pass, the deviation kept"
+  },
+  {
+    "id": "k1b",
+    "file": "scripts/s_sessions.py",
+    "old": "TINY_BOUND = 1e-4",
+    "new": "TINY_BOUND = 1e-3",
+    "expect": "box: (a) under n's bound (item 1 (B)) -- above the bar: arrays 2**-13 (1.2e-04) apart fail, the deviation kept"
+  },
+  {
+    "id": "k1c",
+    "file": "scripts/s_sessions.py",
+    "old": "    if x.shape != y.shape:",
+    "new": "    if False:",
+    "expect": "box: (a) under n's bound (item 1 (B)) -- shapes that differ fail with no deviation, even where they broadcast and the values agree"
+  },
+  {
+    "id": "k1d",
+    "file": "scripts/s_sessions.py",
+    "old": "    if not np.isfinite(dev):",
+    "new": "    if False:",
+    "expect": "box: (a) under n's bound (item 1 (B)) -- a NaN fails with no deviation, so the report stays finite JSON (review 1's finding 3)"
+  },
+  {
+    "id": "k2a",
+    "file": "scripts/s_sessions.py",
+    "old": "                       timed=False, out=blind_printer(env.printer))",
+    "new": "                       timed=False)",
+    "expect": "box: the campaign prints through G-TIME-s's printer (item 2 (i)) -- a line whose call holds a re-computed record (the field's numbers as the runner wrote them) prints rel/TAU <blind> ms, the rest of the line as written; no line the campaign printed holds the field's numbers"
+  }
+]
+````
+
+`wk1/raws_wk1.sha256` (14 lines by wc -l; sha256 4e26f78789c9e249c03118825cf20247d9d3c599a50207c023ef478abf026f01):
+
+````text
+3376e2d408e7be1da1821c359fef916da9f2e684cde0bb720072750bdcb0cf61  raw/selftest_out.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  raw/selftest_err.txt
+28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320  raw/selftest_exit.txt
+257a82339e871b72397f3b2322d132ca3b7c17afc98b9ac991c7c6bb4c63b5d3  raw/selftest_elapsed.txt
+ec76ae7df6900531e9d18f56bfda60a917809395e22276080c6bd0e30cfa9af1  raw/hashes_out.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  raw/hashes_err.txt
+28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320  raw/hashes_exit.txt
+544534c4f2f3d7fdcf632af0e73328a6b758953c0c52cca56b468356816dc784  raw/hashes_elapsed.txt
+bf299872b008470b2aa66065b3726f0249988649e847e6bb2ed57849fcfa01d8  raw/mutants_out.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  raw/mutants_err.txt
+28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320  raw/mutants_exit.txt
+71de351942b3b4f8eac904730a0b267f61a9705224a22570790ee6b9a2ee2474  raw/mutants_elapsed.txt
+ab93a1f86d7940964c81921c48f355f449b65d9a134e7e1b436ffd456173cfb8  runs/summary.json
+b4ed462092e6cc779890e13076caddee8478fae45cc3e2b6505f06f6a524d0df  tmp/check_mutants.txt
+````
+
+## 6. The window's raw files
+
+The three err files are empty (§1). `wk1/raw/hashes_out.txt` is named, not copied (§1 and the head).
+
+`wk1/raw/selftest_out.txt` (441 lines by wc -l; sha256
+3376e2d408e7be1da1821c359fef916da9f2e684cde0bb720072750bdcb0cf61) is not repeated here: the two calls at records
+184441 and 184453 (§3) printed all of it, each line after its number, and with the numbers stripped (and the first
+call's sha256 line left out) their output is equal by cmp to the file, checked at assembly. The other raw files
+follow, each whole.
+
+`wk1/raw/mutants_out.txt` (7 lines by wc -l; sha256
+bf299872b008470b2aa66065b3726f0249988649e847e6bb2ed57849fcfa01d8):
+
+````text
+m00 PASS
+k1a KILLED by: box: (a) under n's bound (item 1 (B)) -- below the bar: arrays 2**-14 (6.1e-05) apart pass, the deviation kept
+k1b KILLED by: box: (a) under n's bound (item 1 (B)) -- above the bar: arrays 2**-13 (1.2e-04) apart fail, the deviation kept
+k1c KILLED by: box: (a) under n's bound (item 1 (B)) -- shapes that differ fail with no deviation, even where they broadcast and the values agree
+k1d KILLED by: box: (a) under n's bound (item 1 (B)) -- a NaN fails with no deviation, so the report stays finite JSON (review 1's finding 3)
+k2a KILLED by: box: the campaign prints through G-TIME-s's printer (item 2 (i)) -- a line whose call holds a re-computed record (the field's numbers as the runner wrote them) prints rel/TAU <blind> ms, the rest of the line as written; no line the campaign printed holds the field's numbers
+MUTATION PASS: null mutant PASS; 5 KILLED, 0 SURVIVED, 0 ERROR of 5
+````
+
+The exit and elapsed files (`raw/<step>_exit.txt`, `raw/<step>_elapsed.txt`), one line each:
+
+````text
+selftest: exit 0 / elapsed 13 s
+hashes: exit 0 / elapsed 0 s
+mutants: exit 0 / elapsed 79 s
+````
+
+`wk1/tmp/check_mutants.txt` (6 lines by wc -l; sha256
+b4ed462092e6cc779890e13076caddee8478fae45cc3e2b6505f06f6a524d0df):
+
+````text
+k1a ok scripts/s_sessions.py line 1085
+k1b ok scripts/s_sessions.py line 527
+k1c ok scripts/s_sessions.py line 1080
+k1d ok scripts/s_sessions.py line 1083
+k2a ok scripts/s_sessions.py line 1695
+checked 5 mutants (+ m00); ALL OK
+````
+
+`wk1/runs/summary.json` (65 lines by wc -l; sha256
+ab93a1f86d7940964c81921c48f355f449b65d9a134e7e1b436ffd456173cfb8; its last line lacks a final newline, closed with
+one here):
+
+````json
+[
+ {
+  "expect": "PASS: the null mutant",
+  "file": null,
+  "id": "m00",
+  "killed_by": [],
+  "n_fail": 0,
+  "tail": "exit 0; SELFTEST: ALL PASS (440 of 440)",
+  "verdict": "PASS"
+ },
+ {
+  "expect": "box: (a) under n's bound (item 1 (B)) -- below the bar: arrays 2**-14 (6.1e-05) apart pass, the deviation kept",
+  "file": "scripts/s_sessions.py",
+  "id": "k1a",
+  "killed_by": [
+   "box: (a) under n's bound (item 1 (B)) -- below the bar: arrays 2**-14 (6.1e-05) apart pass, the deviation kept"
+  ],
+  "n_fail": 1,
+  "tail": "exit 4; SELFTEST: 1 FAILED (439 of 440 passed)",
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "box: (a) under n's bound (item 1 (B)) -- above the bar: arrays 2**-13 (1.2e-04) apart fail, the deviation kept",
+  "file": "scripts/s_sessions.py",
+  "id": "k1b",
+  "killed_by": [
+   "box: (a) under n's bound (item 1 (B)) -- above the bar: arrays 2**-13 (1.2e-04) apart fail, the deviation kept"
+  ],
+  "n_fail": 1,
+  "tail": "exit 4; SELFTEST: 1 FAILED (439 of 440 passed)",
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "box: (a) under n's bound (item 1 (B)) -- shapes that differ fail with no deviation, even where they broadcast and the values agree",
+  "file": "scripts/s_sessions.py",
+  "id": "k1c",
+  "killed_by": [
+   "box: (a) under n's bound (item 1 (B)) -- shapes that differ fail with no deviation, even where they broadcast and the values agree"
+  ],
+  "n_fail": 1,
+  "tail": "exit 4; SELFTEST: 1 FAILED (439 of 440 passed)",
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "box: (a) under n's bound (item 1 (B)) -- a NaN fails with no deviation, so the report stays finite JSON (review 1's finding 3)",
+  "file": "scripts/s_sessions.py",
+  "id": "k1d",
+  "killed_by": [
+   "box: (a) under n's bound (item 1 (B)) -- a NaN fails with no deviation, so the report stays finite JSON (review 1's finding 3)"
+  ],
+  "n_fail": 1,
+  "tail": "exit 4; SELFTEST: 1 FAILED (439 of 440 passed)",
+  "verdict": "KILLED"
+ },
+ {
+  "expect": "box: the campaign prints through G-TIME-s's printer (item 2 (i)) -- a line whose call holds a re-computed record (the field's numbers as the runner wrote them) prints rel/TAU <blind> ms, the rest of the line as written; no line the campaign printed holds the field's numbers",
+  "file": "scripts/s_sessions.py",
+  "id": "k2a",
+  "killed_by": [
+   "box: the campaign prints through G-TIME-s's printer (item 2 (i)) -- a line whose call holds a re-computed record (the field's numbers as the runner wrote them) prints rel/TAU <blind> ms, the rest of the line as written; no line the campaign printed holds the field's numbers"
+  ],
+  "n_fail": 1,
+  "tail": "exit 4; SELFTEST: 1 FAILED (439 of 440 passed)",
+  "verdict": "KILLED"
+ }
+]
+````
+
+## 7. The masks' counts
+
+Lines of this raw above this section that hold each mask, by `grep -c` after the masks were applied:
+
+````text
+<repo> 1
+<scratch> 4
+<session-tmp> 7
+<session-files> 1
+<transcript> 1
+<memory> 1
+<home> 1
+<project> 1
+<call-id> 3
+<session-id> 1
+<coordinator-id> 4
+<coordinator-title> 4
+<message-id> 4
+<bg-1> 6
+<bg-2> 6
+<epoch> 5
+<g> 11
+````

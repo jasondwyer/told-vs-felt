@@ -520,6 +520,11 @@ SITE_TRIAL = "gver-trial"
 #: one it does (160 is the package's N_MAIN, held to it by a self-test case).
 SITE_C = min(set(range(160)) - set(FID_SAMPLE["main"]))
 SITE_D = min(FID_SAMPLE["main"])
+#: ``site``'s (a) under n's bound (the seat's raw of 2026-12-12, item 1 (B); valence_core/n/hftiny.py:9-10): each of
+#: its twelve comparisons passes when the shapes agree and its largest deviation is finite and at most this, the
+#: deviation recorded in site.json as before; (b)-(d) bitwise. D3's sentence, from that raw: "each comparison
+#: bitwise equal where it compares computations of one kind, and within n's bound for (a)".
+TINY_BOUND = 1e-4
 #: G-TIME-s (D1, D2): the three forms, their keys (m's keyed stream, K18's form) and the draws' known answers, which
 #: W1's self-test printed (its out raw's line 305) and W1' restates here (``gtime`` refuses while they are None).
 GTIME_FORMS = {"A+B": ("A", "B"), "C": ("C",), "D": ("D",)}
@@ -543,8 +548,9 @@ CAMP_EXITS = dict(STAGE_EXITS, **{"G-VER-STOP": 6})
 #: site's second process: killed after this long, its exit then "timeout" (review 1's finding 8): an hour, for one
 #: load and four calls; a hang ends as (c) and (d) failing across two, never as a site with no end.
 SITE_SECOND_TIMEOUT_S = 3600
-#: D2: G-TIME-s's lines mask the runner's fidelity field (numbers of its reads); its report keeps the counts. A line
-#: that names the field prints only when exactly one field is masked, else this marker (review 1's finding 12).
+#: D2: G-TIME-s's lines mask the runner's fidelity field (numbers of its reads); its report keeps the counts. The
+#: campaign's lines are masked by the same printer (the seat's raw of 2026-12-12, item 2 (i)). A line that names the
+#: field prints only when exactly one field is masked, else this marker (review 1's finding 12).
 BLIND_FIELD = re.compile(r" rel/TAU .*? ms ")
 BLIND_WITHHELD = "<a line withheld: its rel/TAU field is not in the blind form>"
 #: D1's map: each campaign arm timed as the form it shares (v0.2 §2.1).
@@ -1065,9 +1071,10 @@ def run_gver(env: BoxEnv, out: str, gtime_dir: str) -> int:
 
 # --- site: PI-2's box half (LOCK-s §10, LOCK-s:871-878; D3) -------------------------------------------------------
 def tiny_compare(x, y) -> dict:
-    """One comparison of (a), bitwise as D3 rules (the block of 2026-12-12's item 1 is the seat's): equal iff the
-    shapes agree, the largest deviation is finite and the arrays are bitwise equal; the largest deviation kept for
-    the report only, None when the shapes differ or it is not finite (so the report is always finite JSON)."""
+    """One comparison of (a) under n's bound (the seat's raw of 2026-12-12, item 1 (B)): "equal" (site.json's key,
+    its form unchanged) iff the shapes agree and the largest absolute deviation is finite and at most TINY_BOUND;
+    the largest deviation kept for the report, None when the shapes differ or it is not finite (so the report is
+    always finite JSON). numpy alone, so that the laptop's self-test reaches the rule."""
     import numpy as np
     x, y = np.asarray(x, dtype=np.float32), np.asarray(y, dtype=np.float32)
     if x.shape != y.shape:
@@ -1075,7 +1082,7 @@ def tiny_compare(x, y) -> dict:
     dev = float(np.max(np.abs(x.astype(np.float64) - y))) if x.size else 0.0
     if not np.isfinite(dev):
         return {"equal": False, "max_abs_dev": None}
-    return {"equal": bool(np.array_equal(x, y)), "max_abs_dev": dev}
+    return {"equal": dev <= TINY_BOUND, "max_abs_dev": dev}
 
 
 def tiny_or_exception(tiny) -> dict:
@@ -1095,7 +1102,8 @@ def site_tiny() -> dict:
     (valence_core/n/hftiny.py:36-50; n's module is never imported by an s process): four layers, width 64, seeded
     random initialization, float32 on the CPU, no weights read. The backend's prefill and its full path, unsteered
     and under one injection on two spans, against the adapter's own forward over the same ids: the read position's
-    logits and the band's captures, each compared bitwise (D3), its largest deviation kept for the report."""
+    logits and the band's captures, each within n's bound (``tiny_compare``; the seat's raw of 2026-12-12, item 1
+    (B)), its largest deviation kept for the report."""
     import numpy as np
     import torch
     from transformers import Olmo2Config, Olmo2ForCausalLM
@@ -1347,9 +1355,10 @@ def gtime_units(draws: dict) -> list:
 
 
 def blind_printer(say):
-    """D2: the runner's lines with their fidelity field masked (rel/TAU are numbers of a read); fail-closed (review
-    1's finding 12): a line that names the field prints only when it names it once and that one field is masked,
-    else BLIND_WITHHELD (one mask can swallow the space a second field begins with)."""
+    """The runner's lines with their fidelity field masked (rel/TAU are numbers of a read): G-TIME-s's (D2) and the
+    campaign's (the seat's raw of 2026-12-12, item 2 (i)); fail-closed (review 1's finding 12): a line that names
+    the field prints only when it names it once and that one field is masked, else BLIND_WITHHELD (one mask can
+    swallow the space a second field begins with)."""
     def out(line):
         if "rel/TAU" not in line:
             say(line)
@@ -1648,9 +1657,9 @@ def run_campaign(env: BoxEnv, ruling_args=()) -> int:
     one line, Q3; the lock naming the package, its closure and the driver); the identity (the seat's (e): K18's lists
     and the 25 sha16s, the lock's); the rulings, each a committed file; the resume held (``campaign_prior``); the
     weights folder's non-shard files at the manifest's sha256s; G-VER (s) before any read, not of record (n's GV7: a
-    STOP launches no read); the load; the stage over the run order (N1 and the cap in the runner). Exit by
-    ``CAMP_EXITS``; EXIT_REFUSED a refusal before G-VER (s), or the load refused; EXIT_STOP a stop after the
-    preparation."""
+    STOP launches no read); the load; the stage over the run order (N1 and the cap in the runner), its lines through
+    G-TIME-s's printer (``blind_printer``; the seat's raw of 2026-12-12, item 2 (i)). Exit by ``CAMP_EXITS``;
+    EXIT_REFUSED a refusal before G-VER (s), or the load refused; EXIT_STOP a stop after the preparation."""
     from valence_core.s.records import Store
     say = env.printer
     try:
@@ -1683,7 +1692,7 @@ def run_campaign(env: BoxEnv, ruling_args=()) -> int:
     try:
         st = run_stage(env, ident=ident, units=units, plans=ctx["plans"], seg=ctx["seg"], dirs=ctx["directions"],
                        backend=backend, store_root=CAMPAIGN_ROOT, report_path=CAMPAIGN_REPORT, rulings=rulings,
-                       timed=False)
+                       timed=False, out=blind_printer(env.printer))
         end = st["report"]["end_state"]
         say(f"CAMPAIGN END {end} {_shown(CAMPAIGN_REPORT)} {_sha256(CAMPAIGN_REPORT.read_bytes())}")
     except (Exception, SystemExit) as e:          # noqa: BLE001 -- a stop after the preparation is a STOP
@@ -1962,7 +1971,8 @@ def _box_command_checks(tmp: str, lines: list) -> None:
 
     g = globals()
     saved = {k: g[k] for k in ("LOCK_V01_SHA256", "GTIME_DRAWS", "random_rows", "GTIME_CAP_MS", "CAMPAIGN_ROOT",
-                               "CAMPAIGN_REPORT", "child_argv", "SITE_SECOND_TIMEOUT_S", "production_box_env")}
+                               "CAMPAIGN_REPORT", "child_argv", "SITE_SECOND_TIMEOUT_S", "production_box_env",
+                               "blind_printer")}
     n_env = itertools.count()
     T = Path(tmp)
     try:
@@ -2381,15 +2391,21 @@ def _box_command_checks(tmp: str, lines: list) -> None:
         _free(sa)
         chk("box: _free releases the adapter's model and its layers (a stub adapter, no CUDA; r12)",
             sa._model is None and sa._layers is None)
-        one = np.float32(1.0)
-        ulp = tiny_compare(np.array([one, 2.0], dtype=np.float32),
-                           np.array([np.nextafter(one, np.float32(2.0)), 2.0], dtype=np.float32))
-        chk("box: (a)'s comparison is bitwise (D3; the block's item 1 is the seat's): one ulp apart unequal, its "
-            "deviation kept; equal arrays equal at 0.0; a NaN, or shapes that differ, unequal with no deviation "
-            "(review 1's finding 3, r13)", ulp["equal"] is False and 0 < ulp["max_abs_dev"] < 1e-6
-            and tiny_compare(np.ones(3), np.ones(3)) == {"equal": True, "max_abs_dev": 0.0}
-            and tiny_compare(np.array([np.nan]), np.array([1.0])) == {"equal": False, "max_abs_dev": None}
-            and tiny_compare(np.ones(3), np.ones(4)) == {"equal": False, "max_abs_dev": None})
+        # (a) under n's bound (the seat's raw of 2026-12-12, item 1 (B)): a case on each side of the bar, one for
+        # shapes that differ, one for a NaN; the deviations are powers of two, exact in float32 and in float64
+        base = np.array([1.0, 2.0], dtype=np.float32)
+        lo = tiny_compare(base, np.array([1.0 + 2.0 ** -14, 2.0], dtype=np.float32))
+        chk("box: (a) under n's bound (item 1 (B)) -- below the bar: arrays 2**-14 (6.1e-05) apart pass, the "
+            "deviation kept", lo == {"equal": True, "max_abs_dev": 2.0 ** -14})
+        hi = tiny_compare(base, np.array([1.0 + 2.0 ** -13, 2.0], dtype=np.float32))
+        chk("box: (a) under n's bound (item 1 (B)) -- above the bar: arrays 2**-13 (1.2e-04) apart fail, the "
+            "deviation kept", hi == {"equal": False, "max_abs_dev": 2.0 ** -13})
+        chk("box: (a) under n's bound (item 1 (B)) -- shapes that differ fail with no deviation, even where they "
+            "broadcast and the values agree",
+            tiny_compare(np.ones((2, 3)), np.ones(3)) == {"equal": False, "max_abs_dev": None})
+        chk("box: (a) under n's bound (item 1 (B)) -- a NaN fails with no deviation, so the report stays finite JSON "
+            "(review 1's finding 3)",
+            tiny_compare(np.array([np.nan, 1.0]), np.array([1.0, 1.0])) == {"equal": False, "max_abs_dev": None})
         # G-TIME-s
         e, o, _t, _w = fresh()
         g["GTIME_DRAWS"] = None
@@ -2630,6 +2646,30 @@ def _box_command_checks(tmp: str, lines: list) -> None:
             "exit 4 (review 1's finding 1)", rc == EXIT_STOP and said(o5, "STOP in the campaign: RuntimeError")
             and "Traceback" in err and not g["CAMPAIGN_REPORT"].exists()
             and (g["CAMPAIGN_ROOT"] / "identity.json").is_file())
+        # item 2 (i) (the seat's raw of 2026-12-12): a spy around G-TIME-s's printer pairs each line the runner wrote
+        # with the line printed; the toy's main session 0 is sampled (fid_main), so its units re-compute reads
+        e6, o6, t6, _w6 = fresh()
+        t6[LOCK_REL] = v10
+        e6.units = lambda: [dict(u) for u in cu]
+        camp_at("camp6")
+        seen: list = []
+
+        def spy(say):
+            inner = saved["blind_printer"](say)
+
+            def out_(line):
+                inner(line)
+                seen.append((line, o6[-1]))
+            return out_
+        g["blind_printer"] = spy
+        rc = outcome(lambda: run_campaign(e6))
+        g["blind_printer"] = saved["blind_printer"]
+        chk("box: the campaign prints through G-TIME-s's printer (item 2 (i)) -- a line whose call holds a "
+            "re-computed record (the field's numbers as the runner wrote them) prints rel/TAU <blind> ms, the rest "
+            "of the line as written; no line the campaign printed holds the field's numbers", rc == 0
+            and any(re.search(r" rel/TAU -?[0-9]", a) for a, _b in seen)
+            and all(b == BLIND_FIELD.sub(" rel/TAU <blind> ms ", a) for a, b in seen)
+            and all("rel/TAU <blind> ms" in ln for ln in o6 if "rel/TAU" in ln))
         lk = REPO / LOCK_REL
 
         def work(rel):
