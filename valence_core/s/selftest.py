@@ -204,9 +204,18 @@ def _schema_checks(chk) -> None:
         (schema.RECORD_SCHEMA, runner.REPORT_SCHEMA, schema.INVOCATION_SCHEMA, schema.TILE_UNIT)
         == ("s-read-v2", "s-report-v2", "s-invocation-v1", "trials")
         and ident["record_schema"] == "s-read-v2" and ident["fidelity_rule"]["tile_unit"] == "trials")
-    chk("schema: k8's note 4 (the seat, 2026-12-06) -- the identity's form is named s-identity-v2 and holds cap_ms, "
-        "None in the example", (schema.IDENTITY_SCHEMA, ident["schema"]) == ("s-identity-v2", "s-identity-v2")
-        and "cap_ms" in schema.IDENTITY_KEYS and ident["cap_ms"] is None)
+    chk("schema: Q1 (ii) (the seat, 2026-12-11) -- the identity's one form is named s-identity-v3, 25 keys holding "
+        "cap_ms and weights_sha256; the example holds neither value at stage selftest and the package's stand-ins at "
+        "a stage of record", (schema.IDENTITY_SCHEMA, ident["schema"]) == ("s-identity-v3", "s-identity-v3")
+        and len(schema.IDENTITY_KEYS) == len(set(schema.IDENTITY_KEYS)) == 25
+        and list(ident) == list(schema.IDENTITY_KEYS)
+        and {"cap_ms", "weights_sha256"} <= set(schema.IDENTITY_KEYS) and ident["cap_ms"] is None
+        and ident["weights_sha256"] is None and all(
+            (e["weights_sha256"], e["cap_ms"]) == (schema.STANDIN_WEIGHTS_SHA256, schema.STANDIN_CAP_MS)
+            for e in (schema.example_identity("campaign"), schema.example_identity("time")))
+        and schema.example_identity("gver-trial")["cap_ms"] is None
+        and schema.STANDIN_CAP_MS == 1 and len(schema.STANDIN_WEIGHTS_SHA256) == 64
+        and set(schema.STANDIN_WEIGHTS_SHA256) <= set("0123456789abcdef"))
     good = {"schema": schema.INVOCATION_SCHEMA, "invocation": 1, "first_launch_index": 4, "resumed": True}
     chk.ok("schema: an invocation line passes (N2)", lambda: schema.check_invocation_line(good, 1))
     for nm, mut, idx, text in (
@@ -220,10 +229,12 @@ def _schema_checks(chk) -> None:
         x = dict(good, **mut)
         chk.raises(f"schema: an invocation line with {nm} is refused (N2)",
                    lambda x=x, idx=idx: schema.check_invocation_line(x, idx), schema.SchemaError, text)
-    full = copy.deepcopy(ident)
-    full.update(stage="campaign", ids_manifest_sha256=SHA, package_sha256=SHA, closure_sha256=SHA, lock_sha256=SHA,
+    full = schema.example_identity("campaign")              # the analyzer battery's shape (s_analyze.py:3152-3155)
+    full.update(ids_manifest_sha256=SHA, package_sha256=SHA, closure_sha256=SHA, lock_sha256=SHA,
                 backend_identifier="0123456789abcdef", pod_id="pod", fid_sample=schema.fid_sample_of_record())
-    chk.ok("schema: a campaign identity holding every pin of record passes", lambda: schema.check_identity(full))
+    chk.ok("schema: a campaign identity holding every pin of record passes -- example_identity(\"campaign\"), the "
+           "six pins and K18's draw, the battery's shape with the package's two stand-ins (Q1 (ii))",
+           lambda: schema.check_identity(full))
     for nm, mut, text in (
             ("the double's layer", lambda d: d.update(layer=2, band=list(range(3, 64))), "layer"),
             ("another R", lambda d: d["dose_map"].__setitem__("R", 25.5), "R or the valence"),
@@ -232,6 +243,37 @@ def _schema_checks(chk) -> None:
                 "main", [x for x in range(160) if x not in d["fid_sample"]["main"]][:16]), "K18")):
         x = copy.deepcopy(full)
         mut(x)
+        chk.raises(f"schema: a campaign identity with {nm} is refused", lambda x=x: schema.check_identity(x),
+                   schema.SchemaError, text)
+    # Q1 (ii) (the seat's raw of 2026-12-11, §1): one form. At a stage of record weights_sha256 is a sha64 and cap_ms
+    # an integer, each required (C-1 item 3); at any other stage each may be None; v2 is refused everywhere.
+    for stage in schema.PINNED_STAGES:
+        for k in ("weights_sha256", "cap_ms"):
+            chk.raises(f"schema: a {stage} identity without {k} is refused (C-1 item 3; Q1 (ii))",
+                       lambda x=dict(full, stage=stage, **{k: None}): schema.check_identity(x),
+                       schema.SchemaError, f"{k} is not set at a stage of record")
+    for k in ("ids_manifest_sha256", "package_sha256", "closure_sha256", "lock_sha256", "backend_identifier",
+              "pod_id"):                                     # review 1's r14: each of the six pins, alone
+        chk.raises(f"schema: a campaign identity without {k} is refused (every pin of record)",
+                   lambda x=dict(full, **{k: None}): schema.check_identity(x), schema.SchemaError,
+                   f"{k} is not set at a stage of record")
+    chk.ok("schema: a time identity holding every pin of record passes",
+           lambda: schema.check_identity(dict(full, stage="time")))
+    chk.ok("schema: at stage selftest or gver-trial weights_sha256 and cap_ms may each be None",
+           lambda: [schema.check_identity(dict(ident, stage=s, weights_sha256=None, cap_ms=None))
+                    for s in ("selftest", "gver-trial")])
+    v2 = {k: ("s-identity-v2" if k == "schema" else v) for k, v in full.items() if k != "weights_sha256"}
+    for nm, x, text in (
+            ("v2's form (its 24 keys, its name)", v2, "keys"),
+            ("v2's 24 keys under v3's name", dict(v2, schema="s-identity-v3"), "keys"),
+            ("v3's keys under v2's name", dict(full, schema="s-identity-v2"), "schema, unit or stage"),
+            ("the stand-in's name, not a sha64, for weights_sha256",
+             dict(full, weights_sha256="s-example|weights_sha256"), "weights_sha256"),
+            ("a 63-character weights_sha256", dict(full, weights_sha256="f" * 63), "weights_sha256"),
+            ("an upper-case weights_sha256", dict(full, weights_sha256="F" * 64), "weights_sha256"),
+            ("a float cap_ms", dict(full, cap_ms=28_800_000.0), "cap_ms"),
+            ("a string cap_ms", dict(full, cap_ms="28800000"), "cap_ms"),
+            ("a boolean cap_ms", dict(full, cap_ms=True), "cap_ms")):
         chk.raises(f"schema: a campaign identity with {nm} is refused", lambda x=x: schema.check_identity(x),
                    schema.SchemaError, text)
 
@@ -724,7 +766,7 @@ def _monitor_checks(chk) -> None:
 
 def _runner_checks(chk, tmp) -> None:
     from . import primitive as P, runner, schema, session as S
-    from .records import RecordStop
+    from .records import RecordStop, Store
     from .testing import CausalDouble
     from ..n import schema as nsch
     rep, store, out, (plans, seg, dirs, ident, dbl) = _campaign(tmp, "full")
@@ -785,6 +827,37 @@ def _runner_checks(chk, tmp) -> None:
         died_c and not (Path(tmp) / "capdied.report.json").exists()
         and {p.name: p.read_bytes() for p in root_c.iterdir()} == files_c
         and len(files_c.get("invocations.jsonl", b"").splitlines()) == 1)
+    # N1 (the seat's raw of 2026-12-06 on R, A and B, §2 item 2): the identity the runner holds is the store's,
+    # asserted at the stage's start; a store built on another (here another cap) is refused before anything is
+    # written, so the runner never reads a cap that identity.json does not hold. Every other run here passes it.
+    p1, s1, d1, i1, b1 = _world()
+    root1 = Path(tmp) / "n1"
+    inp1 = runner.StageInputs(identity=dict(i1, cap_ms=40), backend=b1, plans=p1, seg=s1, directions=d1,
+                              store=Store(root1, dict(i1, cap_ms=None), UNITS), out=[].append, units=UNITS,
+                              report_path=str(Path(tmp) / "n1.report.json"))
+    chk.raises("runner: N1 -- a store built on another identity (another cap) is refused at the stage's start",
+               lambda: runner.Runner(inp1).run(), RecordStop, "(N1)")
+    chk("runner: and N1's refusal wrote nothing -- no stage folder, no report",
+        not root1.exists() and not (Path(tmp) / "n1.report.json").exists())
+    root1b = Path(tmp) / "n1b"                             # review 1's r15: N1 holds every key, not the cap alone
+    inp1b = runner.StageInputs(identity=dict(i1, lock_sha256=SHA), backend=b1, plans=p1, seg=s1, directions=d1,
+                               store=Store(root1b, dict(i1), UNITS), out=[].append, units=UNITS,
+                               report_path=str(Path(tmp) / "n1b.report.json"))
+    chk.raises("runner: N1 -- a store built on another identity (another lock_sha256) is refused at the stage's "
+               "start", lambda: runner.Runner(inp1b).run(), RecordStop, "(N1)")
+    # Q1 (ii) inside the package (review 1's finding 14): at a stage of record the runner refuses the package's
+    # stand-in weights, and its stand-in cap, each alone, before anything is written.
+    fullr = schema.example_identity("campaign")
+    fullr.update(ids_manifest_sha256=SHA, package_sha256=SHA, closure_sha256=SHA, lock_sha256=SHA,
+                 backend_identifier="0123456789abcdef", pod_id="pod", fid_sample=schema.fid_sample_of_record())
+    for nm, x in (("weights", dict(fullr, cap_ms=3_600_000)), ("cap", dict(fullr, weights_sha256=SHA))):
+        rootq = Path(tmp) / f"q1_{nm}"
+        inpq = runner.StageInputs(identity=x, backend=b1, plans=p1, seg=s1, directions=d1, store=Store(rootq, x),
+                                  out=[].append, units=None, report_path=str(Path(tmp) / f"q1_{nm}.report.json"))
+        chk.raises(f"runner: Q1 (ii) -- a stage of record's runner refuses the package's stand-in {nm} alone",
+                   lambda inpq=inpq: runner.Runner(inpq), RecordStop, "refuses the package's stand-ins")
+        chk(f"runner: and that refusal ({nm}) wrote nothing -- no stage folder, no report",
+            not rootq.exists() and not (Path(tmp) / f"q1_{nm}.report.json").exists())
     # a resume after a crash equals the uninterrupted run, read for read
     chk("runner: an invocation that dies after four calls writes no report", _crash(tmp, "crashed", 4)
         and not (Path(tmp) / "crashed.report.json").exists())

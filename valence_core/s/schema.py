@@ -39,7 +39,7 @@ from ..n import schema as nsch
 RECORD_SCHEMA = "s-read-v2"                      # the seat's amendment 2 (2026-12-05): the form with the re-run
 UNIT_SCHEMA = "s-unit-v1"
 INVOCATION_SCHEMA = "s-invocation-v1"            # N2 (2026-12-05): one line per invocation, invocations.jsonl
-IDENTITY_SCHEMA = "s-identity-v2"                # k8's note 4 (the seat, 2026-12-06): the form with cap_ms (C-1)
+IDENTITY_SCHEMA = "s-identity-v3"                # Q1 (ii) (the seat, 2026-12-11): v2's form with weights_sha256
 UNIT = "s"
 STAGES = ("campaign", "time", "gver-trial", "selftest")
 PINNED_STAGES = ("campaign", "time")              # the stages whose identity must hold every pin of record
@@ -590,11 +590,18 @@ def planned_records() -> dict:
 # --- the stage identity -----------------------------------------------------------------------------------------
 # cap_ms (C-1 (b), the seat's raw of 2026-12-06, §1): the stage's cap on its records' summed duration_ms, None or an
 # integer. The runner reads its cap here and nowhere else, so a resume under another cap is another identity,
-# refused before any read. Required at a stage of record from step 8, with the box's pins (weights_sha256).
+# refused before any read. weights_sha256 (the seat's ruling of 2026-12-02, §2 item 1): the characterized
+# checkpoint's files aggregate, None or a sha64, a key from step 8; the driver pins its value. A stage of record
+# requires both set, beside the six pins and K18's draw (C-1 item 3; Q1 (ii), the seat's raw of 2026-12-11, §1).
 IDENTITY_KEYS = ("schema", "unit", "stage", "record_schema", "spec_sha256", "plans_sha256", "gpool_sha256",
                  "ids_manifest_sha256", "layer", "band", "n_layers", "d_model", "dose_map", "directions",
                  "fid_sample", "fidelity_rule", "run_order_sha256", "read_window", "package_sha256",
-                 "closure_sha256", "lock_sha256", "backend_identifier", "pod_id", "cap_ms")
+                 "closure_sha256", "lock_sha256", "weights_sha256", "backend_identifier", "pod_id", "cap_ms")
+#: SELFTEST-ONLY stand-ins, ``example_identity``'s (Q1 (ii)): a sha64 this package names, the sha256 of a label and
+#: not a weights hash, and an integer cap of 1 ms, which no real stage carries. The driver builds a stage's identity
+#: from the box's pin and the lock's cap and refuses either stand-in there.
+STANDIN_WEIGHTS_SHA256 = hashlib.sha256(b"s-example|weights_sha256").hexdigest()
+STANDIN_CAP_MS = 1
 
 
 def fid_sample_of_record() -> dict:
@@ -637,7 +644,7 @@ def check_identity(ident: Any, where: str = "identity") -> None:
     if ident["run_order_sha256"] != run_order_sha256():
         _fail(where, "run order")
     for k in ("spec_sha256", "plans_sha256", "gpool_sha256", "ids_manifest_sha256", "package_sha256",
-              "closure_sha256", "lock_sha256"):
+              "closure_sha256", "lock_sha256", "weights_sha256"):
         if ident[k] is not None and not _typed("sha64", ident[k]):
             _fail(where, k)
     if ident["backend_identifier"] is not None and not _typed("sha16", ident["backend_identifier"]):
@@ -655,7 +662,7 @@ def check_identity(ident: Any, where: str = "identity") -> None:
         if dm["R"] != R_OF_RECORD or dirs["valence"] != VALENCE_SHA16:
             _fail(where, "R or the valence direction is not of record")
         for k in ("ids_manifest_sha256", "package_sha256", "closure_sha256", "lock_sha256", "backend_identifier",
-                  "pod_id"):
+                  "pod_id", "weights_sha256", "cap_ms"):          # the last two: C-1 item 3, Q1 (ii)
             if ident[k] is None:
                 _fail(where, f"{k} is not set at a stage of record")
         if fs != fid_sample_of_record():
@@ -665,7 +672,11 @@ def check_identity(ident: Any, where: str = "identity") -> None:
 def example_identity(stage: str = "selftest", *, layer: int = LAYER, n_layers: int = N_LAYERS,
                      d_model: int = D_MODEL, R: float = R_OF_RECORD, fid_main: Sequence[int] = tuple(range(16)),
                      fid_R: Sequence[int] = (0, 1, 2, 3)) -> dict:
-    """SELFTEST-ONLY shapes: the real identity is built from the lock's pins by the driver."""
+    """SELFTEST-ONLY shapes: the real identity is built from the lock's pins by the driver. ``weights_sha256`` and
+    ``cap_ms`` hold the package's stand-ins at a stage of record and None elsewhere (Q1 (ii) as the step-8 block put
+    it, ruled on 2026-12-11: ``example_identity("campaign")`` returns stand-in values for both), so the analyzer's
+    battery, which sets the six pins and K18's draw on that shape, builds a v3 identity this module admits."""
+    pinned = stage in PINNED_STAGES
     dirs = {"valence": VALENCE_SHA16, **{r: f"{i:016x}" for i, r in enumerate(RANDOM_IDS)}}
     return {"schema": IDENTITY_SCHEMA, "unit": UNIT, "stage": stage, "record_schema": RECORD_SCHEMA,
             "spec_sha256": SPEC_SHA256, "plans_sha256": PLANS_SHA256, "gpool_sha256": GPOOL_SHA256,
@@ -675,4 +686,5 @@ def example_identity(stage: str = "selftest", *, layer: int = LAYER, n_layers: i
             "fidelity_rule": {"tau": TAU, "ceiling": C_BOUND, "identity_bound": C_BOUND, "p0_count": P0_COUNT,
                               "p0_n": P0_N, "alpha": ALPHA, "tile": TILE, "tile_unit": TILE_UNIT},
             "run_order_sha256": run_order_sha256(), "read_window": MAX_WINDOW, "package_sha256": None,
-            "closure_sha256": None, "lock_sha256": None, "backend_identifier": None, "pod_id": None, "cap_ms": None}
+            "closure_sha256": None, "lock_sha256": None, "weights_sha256": STANDIN_WEIGHTS_SHA256 if pinned else None,
+            "backend_identifier": None, "pod_id": None, "cap_ms": STANDIN_CAP_MS if pinned else None}

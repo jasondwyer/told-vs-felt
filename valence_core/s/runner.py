@@ -45,6 +45,12 @@ PINs (Code's readings, pending the seat until LOCK-s v0.1 carries them; K3, K4 a
     5, the same raw, §2) and a CAP is final under its lock (N5, the seat's raw of 2026-12-05, §3): an invocation on
     a stage whose report ends in either (``FINAL_STATES``) is refused before its line is written; a PAUSE resumes
     on a ruling; a continuation past the cap is a new lock version.
+  * IDENTITY (N1, the seat's raw of 2026-12-06 on R, A and B, §2 item 2) -- at the stage's start, before anything
+    is written, the identity the runner holds is the store's (m's ``same_json``), so the cap read from it is the
+    one ``identity.json`` holds.
+  * STAND-INS (Q1 (ii), the seat's raw of 2026-12-11, §1; review 1's finding 14) -- at a stage of record the runner
+    refuses an identity holding the package's stand-in weights or its stand-in cap, before anything is written, so
+    the guarantee holds inside the package for every caller, beside the driver's ``stage_identity``.
   * INVOCATIONS (N2, the same raw, §3) -- each invocation appends one line to the stage's ``invocations.jsonl``,
     fsynced, before any read (``records.Store.begin_invocation``): its index, its first launch index and whether it
     resumed (it is not the stage's first); the report counts the lines. The line is written only once the identity,
@@ -229,6 +235,13 @@ def _rulings(raw: Mapping) -> dict:
 class Runner:
     def __init__(self, inp: StageInputs) -> None:
         schema.check_identity(inp.identity)
+        if inp.identity["stage"] in schema.PINNED_STAGES and (
+                inp.identity["weights_sha256"] == schema.STANDIN_WEIGHTS_SHA256
+                or inp.identity["cap_ms"] == schema.STANDIN_CAP_MS):
+            raise RecordStop("a stage of record refuses the package's stand-ins (Q1 (ii)): its weights are the box's "
+                             "pin and its cap the lock's")
+        if not m_resume.same_json(dict(inp.identity), dict(inp.store.identity)):      # N1: one identity, both held
+            raise RecordStop("the runner's identity is not the store's (N1): a stage starts under one identity")
         bad = stream_known_answer()
         if bad:
             raise RecordStop("; ".join(bad))
