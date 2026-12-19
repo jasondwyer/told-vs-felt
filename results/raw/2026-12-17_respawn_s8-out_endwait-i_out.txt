@@ -1,0 +1,2 @@
+ENDED (PID 421 gone)
+integrity.exit: exit=0

@@ -1,0 +1,4 @@
+the artifact: /workspace/models/determinism_base.json, 2819 bytes, sha256 1dd9199fb58c2d8e3f4a1830cd2d8345ae0db77e2d8629fe410288ed9955d3c1
+sha256: equal to the expected 1dd9199fb58c2d8e3f4a1830cd2d8345ae0db77e2d8629fe410288ed9955d3c1
+cmp against the checkout's data/olmo/determinism_base_h100-sxm.json: equal
+IDENTICAL

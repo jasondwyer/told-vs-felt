@@ -1,0 +1,25 @@
+STAGE site (PI-2's box half): PROPOSAL-s v0.2 §8; pod emw1e4embiwe9b
+WEIGHTS allenai/OLMo-2-0325-32B-Instruct revision b96024342a77, files_aggregate_sha256 36f05404dc39ec1759e711f560dc41dcb155f10c0230b671ded9b597fc830fdb: 22 files at /workspace/models/olmo2_instruct, names and byte counts the committed model manifest's (the re-hash: respawn (i))
+DRIVER scripts/s_sessions.py 8b99436dc0f50149bc4fb7065b4bde5fd0a414e9e5899097691a7770be75f5d7: HEAD's bytes
+LOCK-s.md 665c9a5fbeece64ce4c34ba0c0e2e6abaca6b91dce06e36fdbb394a18c9979fe: HEAD's bytes, LOCK-s v0.1's pin
+IDENTIFIER 8264f719efd347a9: s's backend identifier, the pin, before any weights load (R6's bridge to the characterization's 4ed3f2c70fe8afbf)
+PACKAGE valence_core/s 6c9bf2d7219f7518f2aabcf9710fc899cd6eb97ae449a0cc1a21f00b46e9b670; its closure, 11 files, 287b112e5d2e07aa5cb47b4f1ed6ea6bf01fcbb8baf455fc2020b5832fad7d89: HEAD's bytes
+INPUTS 200 plans (fde90fb34ba2fddbcb53a5fbb75c3bcf941603aee405b6394c3c9036c61ebbb5); the rendering (6f4f4d8b44cd0bd5a92d1c2f8148a0870e797a0944c6231ef21e88313937fb26); 25 directions
+IDENTITY gver-trial d1e1a1c86ad5062a4b60eb4348da1295a2825b5cdcedbddf4d17dc2ae8681612 (never of record): its store gver-trial
+G-VER (s) trial: PASS; {"answer": {"checked": 12, "unequal": 0}, "choice": {"checked": 528, "unequal": 0}, "close": {"checked": 1, "unequal": 0}, "forced": {"checked": 1360, "unequal": 0}, "label": {"checked": 12, "unequal": 0}, "passage": {"checked": 4000, "unequal": 0}, "prompt": {"checked": 1360, "unequal": 0}, "reinforced": {"checked": 12, "unequal": 0}, "reserves": {"checked": 400, "unequal": 0}, "span": {"checked": 5440, "unequal": 0}, "zone": {"checked": 12, "unequal": 0}}; first unequal {}
+RECORD /workspace/nsite/work-s8-v1/site/gver-trial/gver.json 8dc05799d59d38f0ae02f2dbf7afdc3a71295f63f889cdf425df579b0eb3d537
+LOAD 22870 ms; the loaded adapter's provenance hashes to 8264f719efd347a9, as before the load
+STAGE site, its second process: PROPOSAL-s v0.2 §8; pod emw1e4embiwe9b
+WEIGHTS allenai/OLMo-2-0325-32B-Instruct revision b96024342a77, files_aggregate_sha256 36f05404dc39ec1759e711f560dc41dcb155f10c0230b671ded9b597fc830fdb: 22 files at /workspace/models/olmo2_instruct, names and byte counts the committed model manifest's (the re-hash: respawn (i))
+DRIVER scripts/s_sessions.py 8b99436dc0f50149bc4fb7065b4bde5fd0a414e9e5899097691a7770be75f5d7: HEAD's bytes
+LOCK-s.md 665c9a5fbeece64ce4c34ba0c0e2e6abaca6b91dce06e36fdbb394a18c9979fe: HEAD's bytes, LOCK-s v0.1's pin
+IDENTIFIER 8264f719efd347a9: s's backend identifier, the pin, before any weights load (R6's bridge to the characterization's 4ed3f2c70fe8afbf)
+PACKAGE valence_core/s 6c9bf2d7219f7518f2aabcf9710fc899cd6eb97ae449a0cc1a21f00b46e9b670; its closure, 11 files, 287b112e5d2e07aa5cb47b4f1ed6ea6bf01fcbb8baf455fc2020b5832fad7d89: HEAD's bytes
+INPUTS 200 plans (fde90fb34ba2fddbcb53a5fbb75c3bcf941603aee405b6394c3c9036c61ebbb5); the rendering (6f4f4d8b44cd0bd5a92d1c2f8148a0870e797a0944c6231ef21e88313937fb26); 25 directions
+LOAD 39593 ms; the loaded adapter's provenance hashes to 8264f719efd347a9, as before the load
+(a) PASS: {"steered: the full path's capture at L2": true, "steered: the full path's capture at L3": true, "steered: the full path's last row": true, "steered: the prefill's capture at L2": true, "steered: the prefill's capture at L3": true, "steered: the prefill's logits": true, "unsteered: the full path's capture at L2": true, "unsteered: the full path's capture at L3": true, "unsteered: the full path's last row": true, "unsteered: the prefill's capture at L2": true, "unsteered: the prefill's capture at L3": true, "unsteered: the prefill's logits": true}
+(b) PASS: {"classes": {"answer": {"checked": 12, "unequal": 0}, "choice": {"checked": 528, "unequal": 0}, "close": {"checked": 1, "unequal": 0}, "forced": {"checked": 1360, "unequal": 0}, "label": {"checked": 12, "unequal": 0}, "passage": {"checked": 4000, "unequal": 0}, "prompt": {"checked": 1360, "unequal": 0}, "reinforced": {"checked": 12, "unequal": 0}, "reserves": {"checked": 400, "unequal": 0}, "span": {"checked": 5440, "unequal": 0}, "zone": {"checked": 12, "unequal": 0}}}
+(c) PASS: {"across": {"exit": 0, "identity_equal": true, "master": "8de33cbf4e1ce8fac4e84bef362143836474826c859bedab8d0d585afaec51a4", "second_check": "8de33cbf4e1ce8fac4e84bef362143836474826c859bedab8d0d585afaec51a4", "second_master": "8de33cbf4e1ce8fac4e84bef362143836474826c859bedab8d0d585afaec51a4"}, "within": {"equal": true, "fields_unequal": []}}
+(d) PASS: {"across": {"exit": 0, "identity_equal": true, "master": "170eaec2f8ccdcf85852873e359955f852ca95178e67cbe85eb6df667fb33904", "second_check": "170eaec2f8ccdcf85852873e359955f852ca95178e67cbe85eb6df667fb33904", "second_master": "170eaec2f8ccdcf85852873e359955f852ca95178e67cbe85eb6df667fb33904"}, "within": {"equal": true, "fields_unequal": []}}
+REPORT /workspace/nsite/work-s8-v1/site/site.json 1198a45c2a39f8048b111d4a5160c8e7ec457441c559c6173a1c6c6a10e9d03c
+SITE PASS (a) (b) (c) (d) site.json 1198a45c2a39f8048b111d4a5160c8e7ec457441c559c6173a1c6c6a10e9d03c

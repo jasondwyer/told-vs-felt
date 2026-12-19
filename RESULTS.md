@@ -21,6 +21,578 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-19 — **s steps 8 and 9 — sitting 1 on n's box (PI dates 2026-12-17 and 2026-12-18; PROPOSAL-s v0.2 §8;
+  D4), in the seat's order (its read of the BUILD, line 60; its read of the kit, line 71). The restart test, the
+  sitting's gate, PASSED on pod emw1e4embiwe9b: integrity 51 of 51 over 5 entries, n's entry 22 of 22 at its
+  aggregate, the determinism artifact byte-identical to the committed one. The chain set v1 (the entry below)
+  passed every stage: the manifest 41 of 41, the self-test 440 of 440, hashes equal to the laptop's, SITE PASS
+  (a)–(d), G-TIME-s END COMPLETE (91,450 ms of the cap's 28,800,000), the list 9 of 9 and G-VER (s) PASS; the
+  copy-back by class joined EQUAL; the pod STOPPED on the PI's word, both read-backs EXITED. G-TIME-s's projection
+  of the campaign under the formula of record: 15,535,883 ms in the cap's measure and 50,364,489 ms of wall time,
+  for the PI's cap (part (c)). The pod session's four records, the restart test's 26 raw files and 22 of the
+  copy-back's 24 files are committed here as raws, all under `results/raw/`; `gtime.log` and `gtime.err` are held
+  unread for the seat's word on W3's flag 8. n-build ran nothing on a model, the pod or the volume, and no
+  interpreter.**
+  - **The commits this entry names in full:**
+    - `979b258542dc0143fc94824c71e39b0dd1172664`: the sync bundle's main (MAIN), HEAD on the laptop through the
+      sitting, and this commit's parent;
+    - `8c68829c834de607f7a93ba5eb5d9e4a4b3ee7f0`: the box copy's commit, at which the driver's two pins (blob
+      `253d7e4d…7599`, sha256 `8b99436d…f5d7`) were checked;
+    - `78cd6eb4192e802475b8b7c78ac27e67068623c2`: the bundle's base (the box's `refs/bundles/n-site16`), 36
+      commits before MAIN;
+    - `ad856f06cdbc58bc3c64bc4b23e47a2006c66cb0`: the box checkout's HEAD, before and after the sync;
+    - `d5d08fae51f1b16c625f7af5cb2be77e4dff9468`: n's characterization of record, whose three pins the BUILD
+      carries (the seat's Q2 (A)).
+  - **The authority.** The sitting's scope, the seat's answers of 2026-12-11 (§5, item 2), as the start record
+    quotes them: "one pod start on the PI's word, the hourly price stated to the PI first (R:173–175), covering
+    the restart test, `site`, G-TIME-s, G-VER (s), the copy-back and the stop at its end, on the coordinating
+    session's window; nothing else on the pod without the PI's word." The PI's words, as the pod session's records
+    give them: "Yes clear to GO. Push whatever you have" (PI date 2026-12-15; its one start call was refused at
+    S3: "There are not enough free GPUs on the host machine to start this pod."); "Yes" (PI date 2026-12-17) to
+    the tries, a start every 30 minutes for up to 24 hours, no stop time named; "Yes" (PI date 2026-12-18) to
+    "Should the pod session stop pod emw1e4embiwe9b now?". The hourly price was stated to the PI before the first
+    word and re-read equal at try 1; no figure is in committed text. The PI's standing word of 2026-12-18 on
+    later sittings, "Yes, auto-stop the pod after a clean copy-back. Put it on record", goes into the coordinating
+    session's next notes commit as a raw (its message, whole in W4's windows raw, §2); it came after this sitting's
+    stop.
+  - **The start** (the start record, PI date 2026-12-17): one list-pods read (the pod EXITED), one pod-action
+    start at try 1 of at most 48 (response RUNNING), one get-pod read-back (RUNNING, an NVIDIA H100 80GB HBM3,
+    data center US-CA-2, the volume at `/workspace`, an SSH mapping). Billing from the start; no stopAt. The pod
+    session's observation, not adjudicated: the gpu block's memory and vcpuCount read 287 and 18 after the start
+    where the stopped pod read 251 and 16, and the host key at the sitting's call 2 is not the key of 2026-11-18;
+    no read says whether the host machine changed. The restart test is the gate (part (a)).
+  - **(a) The restart test, the sitting's gate** (the seat's Q2 (A); the restart record, its 132 lines committed
+    whole; RESULT: PASS). On the box: the probe (the interpreter 3.12.3; torch 2.8.0+cu128, built for CUDA 12.8;
+    one device; driver 595.112.07; no remapped rows, ECC on), the state check (the pod id in both forms, the box
+    idle, `/tmp` local, `/workspace` the network volume), the hook (env.sh sourced by an interactive shell) and the
+    preflight (transformers 5.15.0; the box checkout's HEAD `ad856f0`, clean; `refs/bundles/n-site16` at
+    `78cd6eb`; the four blob ids equal to the laptop HEAD's; the volume 147G available of 466G), each its own call
+    with exit 0. Then (i) INTEGRITY: exit 0, its PASS line, 51 of 51 ok lines over 5 entries; n's entry 22 of its
+    22 files, `files_aggregate_sha256` `36f05404…0fdb`, equal to `d5d08fa`'s pin. (ii) BACKEND: exit 0; the
+    artifact, 2,819 bytes at `1dd9199f…d3c1`, equal by cmp to the checkout's committed H100 artifact
+    ("IDENTICAL"), so the characterization's identifier is `4ed3f2c70fe8afbf` by byte identity. The five files
+    of the respawn folder came back identical at both ends. n's identifier under s's 4,096 window,
+    `8264f719efd347a9`, was printed at the first s load (part (b)).
+    - **n-build's check of the raw against the BUILD's pins,** by tool (W4's pins step, from the driver's blob
+      `253d7e4d…7599`, `scripts/s_sessions.py:62–79` at `8c68829`), each FOUND: the pod in the wrapper's stdout
+      ("RUNPOD_POD_ID: emw1e4embiwe9b (each command checks it)"); the identifier `8264f719efd347a9` in `site.log`
+      at the first load ("IDENTIFIER 8264f719efd347a9: s's backend identifier, the pin, before any weights load
+      (R6's bridge to the characterization's 4ed3f2c70fe8afbf)"; then "LOAD 22870 ms; the loaded adapter's
+      provenance hashes to 8264f719efd347a9, as before the load"); the characterization's identifier and the
+      weights' aggregate in the restart record.
+  - **(b) `site`** (D3; PI-2's box half; LOCK-s §10's four checks), exit 0, 95 s, two loads (22,870 ms; the second
+    process 39,593 ms), each printing the pins before its load: "SITE PASS (a) (b) (c) (d) site.json
+    1198a45c…d03c" (`site.end`, `35f40517…1175`), read after the sitting from `site.json`, `second.json`,
+    `site.end`, `site.log` and the trial's two files.
+    - (a) the HF backend against `adapter.forward`, on a tiny config: PASS, the twelve comparisons each equal
+      (steered and unsteered: the prefill's logits and its captures at L2 and L3; the full path's last row and its
+      captures at L2 and L3). The largest absolute deviation is 0.0 in ten; the prefill's logits deviate by
+      5.960464477539063e-08 (steered) and 8.940696716308594e-08 (unsteered), within n's bound, `TINY_BOUND` = 1e-4,
+      the kit's item 1 (B), recorded in `site.json` as D3's sentence has it.
+    - (b) the decode-only G-VER (s) trial, a stage of its own (`gver-trial`, identity `d1e1a1c8…1612`, never of
+      record): PASS, eleven classes, each 0 unequal: answer 12, choice 528, close 1, forced 1,360, label 12,
+      passage 4,000, prompt 1,360, reinforced 12, reserves 400, span 5,440, zone 12 checked; its record
+      `gver-trial/gver.json` `8dc05799…d537`.
+    - (c) the round-5 pair, within one process and across two: PASS; within equal, no field unequal; across: the
+      second process's exit 0, identity equal, the master, the second check and the second master each
+      `8de33cbf…51a4`.
+    - (d) a sampled master's read-1 call, its fresh path run first, against an unsampled check call, within one
+      process and across two: PASS; within equal; across: exit 0, identity equal, all three `170eaec2…3904`.
+    - `site.json` names session 0 for (c), the first main session outside the fidelity sample, and session 5 for
+      (d), the first inside it (`SITE_C` and `SITE_D`, `s_sessions.py:521–522`); its `load_ms` 22,870.
+      `second.json` (schema `s-site-v1`) holds the second process's two checks and masters, equal to the first's,
+      and the identity's sha256. `site.err`, 5 lines: transformers' warning that the tiny config's
+      `eos_token_id` lies outside its vocabulary (0 to 127; got 50279), two loads' progress bars (707 of 707
+      tensors each), and two deprecation warnings for `crop`.
+  - **(c) G-TIME-s** (D1, D2), on `site`'s PASS end line: exit 0, 324 s; END COMPLETE. Quoted from
+    `gtime_summary.json` (schema `s-gtime-summary-v1`) and `gtime_report.json` (`s-report-v2`) as the box wrote
+    them; any figure n-build derives is marked "n-build's".
+    - `gtime.end`: "G-TIME-s END COMPLETE gtime_report.json 37095577…f8d7 gtime_summary.json d38c83e8…9fc3
+      copyback.sha256 3c236690…1b50" (`b980ef51…e667`).
+    - The units, D1's draws: six (A, B) pair units (A+B|valence 2, 30, 39, 58, 139, 150), six C (C|none 40, 65, 94,
+      113, 118, 140) and six D (D|none 21, 36, 49, 60, 92, 131); keys `s-gtime|A+B`, `s-gtime|C`, `s-gtime|D`.
+    - Measured, the report's 324 records of one invocation, each of the four arms run complete (obtained = planned;
+      the report's six other arms, planned 0, read complete false): A, the contingent form, 6 sessions, 108
+      records, 31,203 ms; B, the yoked form with its probes, 6, 108, 27,712 ms; C, the textual, 6, 54, 15,273 ms;
+      D, the told, 6, 54, 17,262 ms, of which 9 fresh records, 2,754 ms. The cap: 28,800,000 ms, 91,450 used (the
+      four arms' sum). No re-run record; the counters each 0 (fidelity-binomial, fidelity-ceiling, identity-bound,
+      nonfinite, rendering, round5-mismatch); 12 checks equal, 0 unequal; the binomial monitor one evaluation over
+      9 trials, 0 fires. Load 40,495 ms; the stage's wall time 278,488 ms.
+    - D1's fresh pair, timed apart: read 1 of `C|none|40`, fresh 190 ms against own 186 ms, rho
+      1.021505376344086. own_X per form beside it (n-build's, from the measured figures by the formula's second
+      line): A 5,200.5 ms a session, B 4,618.7, C 2,545.5, D 2,418.0 (D's fresh records taken out).
+    - The projection for the 3,200 sessions, by arm, as the summary gives it (duration in the cap's measure; wall
+      time adds the appends and the per-record wall):
+
+      | arm (timed as) | sessions | records | duration_ms | wall_ms |
+      |---|---:|---:|---:|---:|
+      | A (A) | 160 | 2,880 | 917,077 | 5,866,183 |
+      | B (B) | 160 | 2,880 | 806,087 | 821,474 |
+      | C (C) | 160 | 1,440 | 448,884 | 460,481 |
+      | Cs (C) | 160 | 1,440 | 448,884 | 460,481 |
+      | D (D) | 160 | 1,440 | 426,400 | 437,997 |
+      | Ds (D) | 160 | 1,440 | 426,400 | 437,997 |
+      | P_A (A, less the capture) | 160 | 2,880 | 917,077 | 932,464 |
+      | P_B (B) | 160 | 2,880 | 806,087 | 821,474 |
+      | R_A (A) | 960 | 17,280 | 5,502,465 | 35,197,097 |
+      | R_B (B) | 960 | 17,280 | 4,836,522 | 4,928,841 |
+      | total | 3,200 | 51,840 | 15,535,883 | 50,364,489 |
+
+      With 320 sampled sessions, 20,160 capture rows (A and R_A) and 2,560 checks (B, P_B and R_B). The summary's
+      constants: rho 1.021505376344086; the mean append 3,431.6 ms a call with a capture (54 calls, 185,307 ms)
+      and 5.42 ms without one (162 calls, 878 ms); h 2.632 ms a record. Apart from the arms: the arrays' making,
+      441 ms measured, 3,088 projected; a late resume's re-hash, 296 ms over 324 records, 47,360 projected.
+    - The formula of record (the seat's read of the BUILD, line 45), as the summary prints it, verbatim: "Each
+      campaign arm Y is timed as X = PROJECTION_OF[Y]: A, B, C and D as themselves; P_A as A less the capture; R_A
+      as A; P_B and R_B as B; Cs as C; Ds as D." / "own_X = the sum of duration_ms less the sum of
+      duration_ms_fresh over X's complete sessions in G-TIME-s, per session." / "duration_Y = N_Y * own_X + S_Y *
+      own_X * q_Y * rho, in the cap's measure (summed duration_ms): N_Y the arm's sessions; S_Y its sampled
+      sessions (K18: 16 of 160 main; 4 of 40 R per direction); q_Y the share of a session's reads re-computed (8/9
+      on the B form, whose read-1 check call is never re-computed; else 1); rho the fresh pair's fresh_ms /
+      own_ms, timed apart." / "wall_Y = duration_Y + N_Y * 9 * a_Y + records_Y * h: a_Y the mean append per call,
+      with a capture on A and R_A and without one on every other arm (P_A's capture taken out here); h the
+      stage's wall time per record outside its reads and appends." / "Apart from the arms: the arrays' making
+      (G-TIME-s's, scaled by the campaign's nominal bytes) and a late resume's re-hash (G-TIME-s's replay, scaled
+      by the campaign's records). Not in it: a read's own capture share (not separable at six sessions; it stays
+      in P_A's duration, on the high side), re-runs (Q3 (c)), the load, G-VER (s) and the copy-back."
+    - The arrays (D2: on the volume, never copied): 31 files, 1,828,458,368 bytes nominal (128-byte headers; the
+      seat's hand count without them, 1,828,454,400) and 69,344,768 on disk (the seat's, for 108 rows written,
+      68,567,040); the campaign's nominal 12,799,180,800 bytes; the volume's free space 155,569,881,088 bytes.
+    - **The cap's measure beside wall time** (W3's FOR THE PI, the entry below), n-build's arithmetic on the
+      summary's figures, for the PI's cap and the seat's read: the projected 15,535,883 ms is 4.32 h in the cap's
+      measure, 53.9 % of 28,800,000; the projected wall time, 50,364,489 ms, is 13.99 h, before the load, G-VER (s),
+      the copy-back and any re-run. R_A alone projects 35,197,097 ms of wall time (9.78 h), 29,649,155 ms of it its
+      8,640 appends with a capture (960 sessions, 9 a session, 3,431.6 ms each). The seat's "the campaign in one
+      sitting within 8 h" (its read of the kit, line 71) reads 8 h of the cap's measure under this projection; in
+      wall time the projection exceeds it. Nothing in the chain bounds wall time; the end-wait's budget and the
+      rental's length are the PI's word.
+  - **(d) G-VER (s)** (D4), on G-TIME-s's end line (its `after` field that line): exit 0, 20 s; "RECORD
+    /workspace/nsite/work-s8-v1/gver/gver.json 4f41aaf0…34b1", last line "G-VER (s) PASS". `gver.json` (schema
+    `s-gver-v1`): status PASS, of record; the eleven classes as the trial's, each 0 unequal; 8 non-shard files of
+    the weights folder hashed at the model manifest's sha256s (n's GV3); the tokenizer's load 15,803 ms, the decode
+    366 ms; transformers 5.15.0, tokenizers 0.22.2, the interpreter 3.12.3; its pins (the pod, both identifiers,
+    the weights, the driver, the package, the closure, the lock and the ids manifest) each the BUILD's, the driver's
+    excepted: that is the kit's (`8b99436d…f5d7`, at `8c68829`).
+  - **(e) The copy-back** (the chain record's section 7; each mode its own call, the pod session's W1b):
+    - read: the 24 READ and SITE names, each present, each OK by shasum -c; the screen (flag 8) 0 lines; the address
+      and the port 0 in each of the 22 copies counted (the report and the summary at count2);
+    - list: the list of record, `copyback.sha256`, gtime.end having come back: 9 lines (READ 2, BLIND 7), at
+      `3c236690…1b50`, the sha256 G-TIME-s's end line names; its name column equal to W3's prediction (W4's checks,
+      by cmp; 9 names). The seven BLIND names, by the list alone: `records/A__valence.jsonl`,
+      `records/B__valence.jsonl`, `records/C__none.jsonl`, `records/D__none.jsonl`, `records/identity.json`,
+      `records/invocations.jsonl` and `records/units.jsonl`;
+    - mkdir8: `s/` and `s/gtime-v1/` made new in item 8's folder, while it was empty; blind: the seven, 7 of 7 OK
+      by shasum -c, into item 8's folder, unopened (D2: committed by path with the campaign's cells at its close;
+      no session lists, opens or hashes them before then; nothing there listed, opened or hashed by n-build);
+    - join, by the frozen `join_s8_v1.sh`: "JOIN s8 v1: EQUAL: 9 names, each at one sha256 in both lists, the
+      block equal to copyback.sha256 byte for byte" (exit 0), as the chain record gives it; count2: the two READ
+      JSONs at the list's digests, the address and the port 0 in each.
+    - The end lines, verbatim: `chain.end` "CHAIN s8 v1 END: pre PASS; site 0 site.end 35f40517…1175; gtime 0
+      gtime.end b980ef51…e667; list 9 of 9; gver 0 gver.json 4f41aaf0…34b1" (whole in its raw); `chain_v1.exit`
+      "exit 0". The chain ended between 364 s and 545 s after its launch (PID 1002, which led its own group and
+      session; the end-wait's fourth check found it gone); the after-run check found no interpreter job, no
+      `s_sessions.py` process and no GPU compute app, the copy clean and the commands' TMPDIR removed.
+    - Held, for the seat's word on W3's flag 8 (the coordinating session's answer 6.5): `gtime.log`
+      (`70a3ddaf…58ea`) and `gtime.err` (`2e47f093…8244`), copied in and checked at the hand-over list's sha256s,
+      never opened by n-build, out of this commit; the join, which reads `gtime.log`, not re-run on the laptop.
+      The pod session's join result and copy-back checks are cited as given.
+  - **(f) The stop** (the stop record, PI date 2026-12-18): one get-pod read before (RUNNING; nothing ran on the
+    box after the copy-back's blind mode, call 19); pod-action stop, the one write (response EXITED); two fresh
+    read-backs, each EXITED, runtime null. Nothing removed from the volume: the sitting's folders, the respawn
+    folder, the earlier stages', the models, env.sh and the venv; the container disk cleared by the stop, the hook
+    with it. The volume's pin is the list of record, `3c236690…1b50`. The uptime before the stop, 86,645 s, was
+    past the grant's 24 h rental length; the sitting had ended well within it, and the stop waited on the PI's
+    word.
+  - **W4, the copy-in on the laptop** (model-free; no interpreter; the coordinating session's windows):
+    - v1 (PI date 2026-12-18): NOT GRANTED on its precheck's one defect, copyin's form pass, which wanted the
+      copy-back's bare names where the real list gives each under its place folder (`out-s8-v1/` 2,
+      `work-s8-v1/` 22); nothing of v1 ran.
+    - v2 (PI date 2026-12-19), GRANTED after its precheck: seven calls on `979b258`, each PASS with exit 0 and an
+      empty stderr. check; copyin, 54 of 54 files of the hand-over list (`d15b2781…a173`) copied by redirect,
+      each at the list's sha256, with the coordinating session's five figures; checks, the end lines and files
+      above (six NOTEs, next bullet); pins (part (a)); screen, 0 of 9 identifier classes in the 52 files read,
+      guard words counted in 12 files, no line printed; raws, the 52 named copies; seal,
+      `1846344a…3db3`, 138 files.
+    - The six NOTEs: the set's seven sha256s were looked for whole in the four records; `chain_cmd_v1.txt`'s
+      (`e989c1dd…3b19`) is whole in the chain record. The other six are not whole in any: three are there
+      abbreviated, as the record's SET section printed them, first 8 … last 4 (`chain_s8_v1.sh` `f3dc9007…7ce7`,
+      `chain_manifest_v1.txt` `f9fc2877…b528`, `chain_hashes_v1.txt` `ec76ae7d…9af1`, at the chain record's lines
+      28–29, with `chain_cmd_v1.txt` again); the other three stay on the laptop and no record gives their sha256s (the
+      chain record names `chain_files_v1.txt` once, at its line 113, among the pod session's reads):
+      `chain_files_v1.txt` `a25d19eb…d1e8`, `join_s8_v1.sh` `91cce137…b72a`, `chain_note_v1.md` `be9ba106…5e07`. The
+      coordinating session located them; n-build's own count agreed.
+    - The report (`ab423558…32bd`), which the coordinating session's check found to agree with its close check
+      figure for figure, and that check are whole in W4's windows raw.
+  - **For the seat, flagged, not applied:**
+    1. Where the sitting's files go: every file under `results/raw/`, with no `.gitignore` change in this commit
+       (the coordinating session's answer 6.3), a departure from n's form, which admitted `data/n/gtime/` and
+       `data/n/gver/` by name in its `.gitignore`; for the seat to class.
+    2. The `.gitignore` finding (6.4), apart from the sitting's parts: the campaign's two pinned outputs (K6;
+       `s_sessions.py:31`, `:542–545`, `:2583–2584`), `data/s/ckpt/campaign/` and `data/s/reports/campaign.json`, and
+       the analyzer's `data/s/verdicts/` (`s_analyze.py:97`) are ignored (`git check-ignore` at the write-up's plan),
+       as would be any `data/s/ckpt/` path for the seven BLIND records at the campaign's close; n's admits for the
+       same classes stand at `.gitignore:336–379`. n-build's proposal: s's admits named one by one with the campaign's
+       launch set, for the seat's read, since the campaign's raws and checkpoints are committed before its pod stops
+       (v2:132, step 11). Nothing changes now.
+    3. W4's five (its request v2): the restart raws' names carry their folder's tag (`s8-out_`, `s8-box-r1_`), and
+       the two consoles are `s8-endwait-console-1` and `-2` in the list's order, which by their content are 6b's
+       and 6d's end-waits; the copy by a redirect, where the plan said cp (the same bytes, no listed path in any
+       argv); the screen, an addition to the plan's checks; the list's two copies (`in/handover.sha256`,
+       `win/tmp/handover.sha256`) hold the user's name, in the project folder's name, and the pod session's id, and
+       stay in scratch, in no raw.
+    4. W3's flags (the entry below) beside the sitting: 1, C and D under "none" as the list names them; 2, the
+       self-test's last line, "SELFTEST: ALL PASS (440 of 440)", met the wrapper's pinned line (its stdout:
+       "selftest: SELFTEST: ALL PASS (440 of 440), as predicted"); 4, `gtime.end` came back in form and the join ran
+       EQUAL; 8 is held, both files unread by n-build. The pod session's copy-back ran its own screen of the READ
+       copies for flag 8 (0 lines), as its record gives it.
+    5. Two observations, descriptive: `site.err`'s eos warning comes from the tiny config of check (a) (its
+       vocabulary of 128); the appends with a capture, 3,431.6 ms a call against 5.42 ms without, write to arrays
+       on the network volume (`/workspace`, nfs4 by the state check), where `/tmp`, local, had 32,195,645,440
+       bytes available at the launch and the campaign's arrays are 12,799,180,800 nominal. n-build draws nothing
+       from either; D2 puts the arrays on the volume.
+  - **The raws** (each committed here by path; dated by the sitting's day, as their raws' form has it):
+    - the pod session's four records, unchanged, at the hand-over list's sha256s (start `6b5b2abf…f79c`, 72
+      lines; restart `63e3d27e…4dc3`, 132; chain `b4f3edb8…4ddf`, 133; stop `9a560f2f…b65c`, 88; n's form:
+      `95cd461` committed its pod records as raws):
+      [`2026-12-17_s-s8-sitting1_start-record.md`](results/raw/2026-12-17_s-s8-sitting1_start-record.md),
+      [`2026-12-17_s-s8-sitting1_restart-record.md`](results/raw/2026-12-17_s-s8-sitting1_restart-record.md),
+      [`2026-12-17_s-s8-sitting1_chain-record.md`](results/raw/2026-12-17_s-s8-sitting1_chain-record.md),
+      [`2026-12-18_s-s8-sitting1_stop-record.md`](results/raw/2026-12-18_s-s8-sitting1_stop-record.md);
+    - the restart test's raws, 26: the 19 step files of the pod session's `s8/out/` as
+      `2026-12-17_respawn_s8-out_<name>` (`probe`, `state`, `hook`, `preflight`, `ident`, `respawn-i`,
+      `respawn-ii`, `endwait-i` and `endwait-ii`, each `_out.txt` and `_err.txt`, and `hostkey_s8_1.txt`), the
+      five files of the respawn folder as `2026-12-17_respawn_s8-box-r1_<name>` (its dots as hyphens, `.txt`
+      added: `integrity.txt`, `integrity-exit.txt`, `determinism.txt`, `determinism-exit.txt` and the artifact,
+      `determinism_base-new-json.txt`, `1dd9199f…d3c1`), and the two end-wait consoles as
+      `2026-12-17_respawn_s8-endwait-console-1.txt` and `-2.txt`;
+    - the copy-back's 22 (its 24 less the held two) as `2026-12-17_s-s8-chain-v1_<the box's name>`, its slashes as
+      hyphens, each at the sha256 the copy-back recorded: the wrapper's stdout,
+      [`2026-12-17_s-s8-chain-v1_chain_v1_out.txt`](results/raw/2026-12-17_s-s8-chain-v1_chain_v1_out.txt)
+      (`cb68a416…3a64`, 31 lines), with `chain.end` and `chain_v1.exit`; the stages' logs and stderr
+      (`manifest.log`, and `selftest`, `hashes`, `site` and `gver`, each `.log` and `.err`); `site`'s five,
+      [`2026-12-17_s-s8-chain-v1_site-site.json`](results/raw/2026-12-17_s-s8-chain-v1_site-site.json)
+      (`1198a45c…d03c`),
+      [`2026-12-17_s-s8-chain-v1_site-second.json`](results/raw/2026-12-17_s-s8-chain-v1_site-second.json)
+      (`2153569e…a539`), `site-site.end` and the trial's `site-gver-trial-gver.json` and
+      `site-gver-trial-identity.json`; G-TIME-s's four,
+      [`2026-12-17_s-s8-chain-v1_gtime-gtime_report.json`](results/raw/2026-12-17_s-s8-chain-v1_gtime-gtime_report.json)
+      (`37095577…f8d7`),
+      [`2026-12-17_s-s8-chain-v1_gtime-gtime_summary.json`](results/raw/2026-12-17_s-s8-chain-v1_gtime-gtime_summary.json)
+      (`d38c83e8…9fc3`), the list of record,
+      [`2026-12-17_s-s8-chain-v1_gtime-copyback.sha256`](results/raw/2026-12-17_s-s8-chain-v1_gtime-copyback.sha256)
+      (`3c236690…1b50`, 9 lines), and `gtime-gtime.end`; and G-VER (s)'s record,
+      [`2026-12-17_s-s8-chain-v1_gver-gver.json`](results/raw/2026-12-17_s-s8-chain-v1_gver-gver.json)
+      (`4f41aaf0…34b1`). Twelve of the 52 hold a guard word, the model's name, in model and data paths, the
+      model's id, the adapter's name and file name or the pod's name (W4's screen counted them; no line printed),
+      as n's raws do;
+    - [`2026-12-19_s-step8-w4_windows.txt`](results/raw/2026-12-19_s-step8-w4_windows.txt) (`3efbcbb5…4126`,
+      3,541 lines), in the kit's windows-raw form: the files (§1); v1's request as sent, its check, the PI's
+      standing word as the coordinating session relayed it and the precheck (§2); v2's request as sent, its check,
+      the grant, the seven steps as run and as printed and the end notice (§3); the reads and checks for the
+      report, the background check's notice and output, the seal's re-check, the report as sent and the
+      coordinating session's check of it (§4); the window's own files whole (§5); its 30 raw files whole (§6); the
+      masks' counts (§7). Its head names the calls not shown; the list's own two copies are in no raw.
+    - [`2026-12-19_s-s8-sitting1_valuescheck.md`](results/raw/2026-12-19_s-s8-sitting1_valuescheck.md)
+      (`039ffae3…ef6a`, 1,334 lines): the blind values-check of both entries, its two reports (A: E1 and W3's raws;
+      B: E2 and the sitting's raws) whole with n-build's dispositions.
+  - **The values-check** (blind, read-only): two checkers at once, each on its own brief, on the drafts as frozen, the
+    windows raws' sources and the 65 staged raws (the raw's head names the three manifests). A, on E1 and W3's raws:
+    89 items (76 CONFIRMED, 6 IMPRECISE, 3 FAIL, 4 NOT CHECKABLE) and 10 observations. B, on E2, the sitting's raws,
+    W4's windows raw and the message: 54 items (41 CONFIRMED, 10 IMPRECISE, 1 FAIL, 2 NOT CHECKABLE) and 7
+    observations. The four FAIL items: two in W3's entry (a part (g) that this entry does not have) and one in each
+    windows raw's head (W3's: two transcript reads described as other reads; W4's: a read of the memory log counted as
+    a read of the report). Every IMPRECISE and FAIL item is applied, each re-checked by Code at its source first, B's
+    36, 44 and 45 in other words; of the NOT CHECKABLE items, Code checked A 20, 49 and 83 and B 28 at their sources
+    (B 28, with B's observation 6, changes flag 3's wording); A's observations 1, 2, 4–6 and 8–10 and B's 1, 3 and 6
+    are applied, the others answered. Both windows raws are rebuilt from their corrected heads. Neither checker wrote
+    a file. The changes made after the freeze, which no blind check read, are listed in the raw's dispositions.
+  - **Departures, for the seat:**
+    - The pod session's, as its four records declare them (each record's last section, committed whole here), and
+      its note to the coordinating session (`7c01bc46…693b`), which names five files of its own that declare
+      spans and eleven calls that printed its home path, scratch root or session id unmasked, output only; the
+      note and the five files go into the coordinating session's notes commit after this one, with its own departures
+      (its message of PI date 2026-12-18 on the hand-over list).
+    - n-build's, from record 196744 of its transcript (after W3's report's account):
+      - 196744–199810: W4 v1's account, whole in v1's request (W4's windows raw, §2); the coordinating session's
+        precheck recounted it as n-build's.
+      - 199811–200714: W4 v2's account, with its corrections and its departures 13–19, whole in v2's request (§3).
+      - 200715–201152: as v2's request names them by class (d10's and m10's reads, the request's writing, a second
+        tabulation of the span by `jq`, its files block, its checks and its send); not counted.
+      - 201153–201244: the request's check against its file (201170), a check of its files' sha256s (201194), the
+        memory notes' reads and edits and the turn's wrap-up.
+      - 201245–201359: the window, its seven steps as granted (§3).
+      - 201360–201535: after the window, as W4's report names them (§4): the result files read; the out files
+        compared with the steps' consoles in a call the app moved to the background, its task file read by the
+        Read tool; the held two's sha256s from the seal; the memory log's correction; the report's writing, checks
+        and send.
+      - 201536–203512 (193 calls: Bash 102, Read 41, Edit 28, Write 13, the plan 8, the wrap-up 1; by
+        `w3/req/acct_w3.sh`, counts and record numbers only, no blind check of the span's completeness): the
+        report's cmp and the memory notes; the coordinating session's check of the report, saved masked; E1 and E2
+        drafted in scratch; the windows raws, the launch-review raws and the stage built by bash, jq, sed and awk
+        (no interpreter); the scratch re-touch of 2026-12-19, in the background (201728). Departures: two
+        `head -n 0` calls, which macOS's head refused ("illegal line count -- 0"; no line of their input printed); a
+        `git rev-list --count` (36) and a `git check-ignore -v --no-index --stdin` over the 66 raws' planned names
+        (203271; none ignored), each outside item 1's literal; the user's name printed in a path in 69 results: the
+        app's cwd line in 23 Bash results; five other Bash results, each a scratch path that also holds this session's
+        id (202767, 202860 and 203433, a listing and two greps over two or more paths, which print each path; 201728
+        and 203263, two of the app's notes); and 41 file-tool results (Edit 28, Write 13), the app's line naming the
+        file, 36 of them in scratch with this session's id and five in the memory folder; the coordinating session's
+        id in one result, the app's reply to the report's send (201536); the pod session's id unmasked in one print
+        (203026: `w4/hand/path.txt`'s line, the user's name masked, the id not); guard words in four Read-tool results
+        (the restart, stop and start records, read by the Read tool alone, and a memory note); the interpreter's name
+        in five results, each a file's text (W3's request, the restart record, the kit's and G-POOL's raws, W3's two
+        briefs); the coordinating session's id prefix unbracketed in two inputs (201942, in a `jq` test pattern;
+        202873, the Write of `lib_win.sh`, its mask of that prefix and its tool-call-id mask, the forms of the kit's
+        builder, read at 202725); a first windows-raw script, `e/tools/build_w3win.sh`, written and never run (the
+        kit's tools reused instead).
+      - From record 203513, the values-check's freeze: declared in W5's request, as WK2's request declared the
+        kit's last span.
+  - **Committed by path:** RESULTS.md (this entry and the one below) and the raws of both. The commit-time count of
+    the home folder's path and of the identifier classes over the staged diff is 0. gitleaks over the staged changes
+    gives six findings of one class, as the gate requires: the generic rule on the key names of the three tokenizer
+    files' sha256s in the two G-VER records, each value n's tokenizer sha256 in `data/n/ids/MANIFEST.json` (digests,
+    not keys: the class of 5a's three). Nothing ran on a model, the pod or the volume from the laptop.
+  - **Next:** the coordinating session's verify, screen and notes; the push, the PI's word; the seat's reads of the
+    sitting's entries and raws (the restart test's, `site.json`, the report, the summary with the projection,
+    `gver.json`, the two lists) and of W3's request and entry with its flags; the seat's word on flag 8; the PI's
+    cap; LOCK-s v1.0's draft by D_s 2026-12-31; the campaign's sitting, its plan stating the PI's auto-stop word.
+
+- 2026-12-19 — **s step 8 — W3, the chain set v1 in its model-free window (the PI's routing of 2026-12-12, items 4
+  and 5, on the seat's read of the kit; "route as given"), granted by the coordinating session at PI date 2026-12-13
+  on `979b258`, with the kit's commit `8c68829` archived into its overlay: ten steps, each PASS, and the set sealed
+  at `0c423f7e…684d`. The self-test passed whole (440 of 440); hashes equal WK1's and W1''s; `copyback()` returned
+  the wrapper's nine names, its list form equal to the prediction; the manifest checked 41 of 41; the stand-in runs
+  passed 57 of 57 and 30 of 30; the mutation passes killed 60 of 60 and 24 of 24 after their null mutants. The pod
+  session sent the set's four box files to the box and ran them in sitting 1 (the entry above). The set, the
+  windows raw, the request, the report and the two launch reviews are committed here as raws. Nothing ran on a
+  model, the pod or the volume in W3.**
+  - **The commits this entry names in full:**
+    - `8c68829c834de607f7a93ba5eb5d9e4a4b3ee7f0`, the kit: the commit W3's overlay archived and the wrapper pins;
+    - `979b258542dc0143fc94824c71e39b0dd1172664`, the coordinating session's notes on the PI's routing of the
+      seat's read of the kit: HEAD at W3's grant, through the sitting and at this commit, its parent.
+  - **The authority,** verbatim from the PI's routing of 2026-12-12, committed at `979b258` as its raw
+    [`2026-12-12_s-step8-kit-read_pi-routing.md`](results/raw/2026-12-12_s-step8-kit-read_pi-routing.md)
+    (sha256 `4ff3cee4…5e2b`, 51 lines), on the seat's raw
+    [`2026-12-12_s-step8-kit-read-and-three-flags_design-to-code_answers.md`](results/raw/2026-12-12_s-step8-kit-read-and-three-flags_design-to-code_answers.md)
+    (`ca974ba2…f204`); from the routing's section S (its lines 19–34; one backtick pair added in item 4):
+    - item 4, "gtime_report.json's class is D2's — read and committed — in every end, a no-end-line end where it
+      exists included; the wrapper's by-name list names it; blind is the records folder's files (identity.json,
+      units.jsonl, invocations.jsonl, the `<arm>__<direction>.jsonl`). On an end state the copy-back runs by
+      copyback.sha256 and the wrapper's list is compared with it afterwards by name and sha256 (a difference is a
+      STOP to the seat, copied files held unopened); with no end line the wrapper's list is the only list; never a
+      listing. The join (a) is n-build's word in W3 under these bounds.";
+    - item 5, "W3: the launch sets with item 3's case, the classes and the join; W1b the pod session's; frozen
+      before the sitting; then the sitting on the PI's word, hourly price first.";
+    and the PI's words after the block, "route as given".
+  - **The set** (seven files in W3's `set/`, frozen at the seal; each file's rule in the note; committed here, one
+    raw each, byte for byte at the seal's sha256s):
+    - `chain_s8_v1.sh` (`f3dc9007…7ce7`, 297 lines; for the box): the wrapper. W3's fill wrote it from the draft
+      (`7ca7c02b…16c1`, 297 lines), whose pin block held three placeholders: the manifest's sha256, the hashes
+      file's sha256 and the self-test's last line. The diff is those three lines alone (30–32 each way). Its other
+      three pins are the kit's: the commit `8c68829`, the driver's blob `253d7e4d…7599` and its sha256
+      `8b99436d…f5d7`.
+    - `chain_manifest_v1.txt` (`f9fc2877…b528`, 41 lines; for the box), in shasum's form, built from the overlay
+      and checked there, 41 of 41. Its rule, n-build's word: the driver; `scripts/n_sessions.py` (read as text by
+      the driver's pin checks); the package's eleven files; the closure's eleven, as hashes prints them; every file
+      of `data/s/pool/`, `data/s/ids/` and `data/n/gvec/`; the model manifest (the driver's `MODEL_MANIFEST`, :80);
+      LOCK-s.md, LOCK-n.md and RESULTS.md. Each sha256 is read by a redirect, so that no path is in any argv.
+    - `chain_hashes_v1.txt` (`ec76ae7d…9af1`, 13 lines; for the box): hashes' output on the overlay, equal by cmp
+      to WK1's and W1''s: the package `6c9bf2d7…b670` (line 1) and the closure `287b112e…7d89` (line 13).
+    - `chain_cmd_v1.txt` (`e989c1dd…3b19`, one line, 329 bytes; the pod session's, shipped to the box with the three):
+      the launch line, in n's campaign form (launch16).
+    - `chain_files_v1.txt` (`a25d19eb…d1e8`, 62 lines; the pod session's): every file of record as
+      `<CLASS> <OUT|WORK> <name>`: READ 19, SITE 5, BLIND 7, VOLUME 31. The temporaries a kill can leave are in no
+      class, never copied, read or listed.
+    - `join_s8_v1.sh` (`91cce137…b72a`, 122 lines; the copy-back's runner, the pod session's W1b): the join (a), on
+      the laptop's two copies: the wrapper's block against `copyback.sha256`, every name in both at one sha256, no
+      name in one alone, no NUL byte in either file, no line after the list's tail, and the block equal to
+      `copyback.sha256` byte for byte. EQUAL is exit 0; anything else is one STOP line naming every difference,
+      exit 4; a refusal (a bash older than 4.4, the arguments) is exit 2. It runs in the C locale, opens no file
+      the lists name and writes nothing.
+    - `chain_note_v1.md` (`be9ba106…5e07`, 421 lines): the note, twelve sections.
+  - **What W1b needed from W3** (the request's two sections, whole in its raw). The pod session's section 3: its
+    by-name note (`dc980a8c…5e13`) as its item-4 note revised it (`809611fe…a7a0`), in five items: the report's
+    class dropped, the seat's §3 ruling it READ; the G-TIME-s raw's by-name list, its head and tail lines, in every
+    end; both lists' base folder and name form, and the nine names with their classes, C and D under "none"; a
+    name that one list holds and the other does not is a difference, n-build's word; a `copyback.sha256` after a
+    no-end-line end comes back by name as READ and is of no record. The pod session's reading (a) taken for the
+    nine names: the join runs before any read of the report or the summary. The six needs (the BUILD's windows
+    raw, lines 4558–4563): the launch (`chain_cmd_v1.txt`, one line; success read from `chain.end` alone); the PID
+    (the launch's shell under setsid; PID, group and session checked equal; an abort stops the group); the end
+    line (`chain.end`, written last); the folders (four under `/workspace/nsite/`, one under `/tmp`); every file
+    by name and class (`chain_files_v1.txt`); the floors (`/workspace` at least 2,100,000,000 bytes available,
+    `/tmp` at least 1,000,000,000).
+  - **W3's steps** (PI date 2026-12-13; granted on the request, `17805614…8319`, 433 lines, after the coordinating
+    session's precheck, PASS): ten calls, each the request's two W lines (W from the environment) joined by "; " with
+    `bash "$W/win/steps_w3.sh" MODE [N]`, in order; each PASS with exit 0 and an empty stderr; each step's raws in the
+    windows raw (§6: 32 whole, two named there and whole in earlier raws).
+    1. check: "the window's files: 13 of 13 OK", then "PASS: check".
+    2. place 0: "PASS: ov_0 placed: the commit's chain paths; the driver at its sha256 and blob; the package digest
+       the BUILD's" (`git archive` of `8c68829`'s chain paths into `win/ov_0`).
+    3. selftest 0: "SELFTEST: ALL PASS (440 of 440)", 13 s; 441 lines, equal by cmp to WK1's.
+    4. hashes 0: 13 lines at `ec76ae7d…9af1`, equal by cmp to WK1's and W1''s; 0 s.
+    5. names 0: "PASS: names: copyback() returns the wrapper's nine in its order; header 128 bytes; the list form
+       equal"; 0 s. `win/names_w3.py` loaded the overlay's driver as a module and ran `copyback()` itself with
+       G-TIME-s's units over nine files, each holding its own name's bytes: "UNITS 18", "PAIRS A/valence B/valence
+       C/none D/none", "UNIVERSE 9", the nine names in the wrapper's order (`gtime_report.json`,
+       `gtime_summary.json` and seven under `records/`), "COPYBACK_TEXT 9 lines". `names_list.txt` (shasum's
+       output over the nine) and `names_cbtext.txt` (the text of `copyback()`'s pairs, :1609's expression) are each
+       equal by cmp to the prediction, `14581bcc…0838`. Then `CAPTURE capacity 2880 d_model 5120 dtype <f4 band 31
+       (L33..L63)`, `HEADER 128 file 58982528 data 58982400` and `ARRAYS 31 x 58982528 = 1828458368`, need 6's
+       figure.
+    6. fill 0: "PASS: fill": the manifest 41 of 41 OK in `ov_0`; the hashes file and the filled wrapper at the dry
+       run's sha256s; the diff the three pin lines alone.
+    7. standin: "PASS: standin (elapsed 29 s)", after "CASES chain-null: 57 of 57 as expected" and "CASES
+       join-null: 30 of 30 as expected".
+    8. mutants chain, in the background: "MUTANTS chain: 60 KILLED, 0 SURVIVED, 0 ERROR of 60 (+ m00)", 712 s; m00 57
+       of 57. The end-wait on the steps process's PID alone (a timer task, `kill -0` every 5 s, its cap 60 min) ended
+       on the PID's exit; beside it, one `kill -0` check and one `caffeinate -w` on the PID, which returned on its
+       exit; nothing was stopped.
+    9. mutants join: "MUTANTS join: 24 KILLED, 0 SURVIVED, 0 ERROR of 24 (+ m00)", 80 s; m00 30 of 30.
+    10. seal: "PASS: seal (34 files)": `win/raw/seal_out.txt`, `0c423f7e…684d`, 34 lines, no absolute path,
+        over the set, the draft, the window's three files, the stand-in's six and 17 of the window's raws. The
+        other 17 (the exit and elapsed files and the seal's own) are hashed in the report (`23d17485…1bcc`).
+    The end notice: "W3 ended; the last step's exit: 0".
+  - **The coordinating session's checks** (each by tool, read-only, no interpreter; its messages as received are
+    whole in the windows raw, §3 and §4):
+    - The precheck, PASS, with the grant: the request's 27 sha256s the files'; `steps_w3.sh`, `names_w3.py`, the
+      draft wrapper and the join read whole; the stand-in harness read for what it writes and runs; d3's set at the
+      three predicted sha256s; the nine names' list rebuilt in its scratch, equal to the prediction; the request's
+      account recounted (503 and 271 calls, both n-build's counts).
+    - The close check, PASS: the ten exit files and the steps' figures by its own reading; the seal, 34 OK from
+      W3; nothing new in the repository; nothing new under `step8` outside W3.
+    - The check of the report, PASS: the text equal by cmp to the report as sent; the hash blocks, the steps'
+      figures and the ten step calls as the report gives them; the report's account recounted (80 calls).
+    - Two corrections, as n-build gave them in its write-up plan and the coordinating session took them: (1) the
+      report's "every other line is d3's" (the seal against d3's) holds up to both of d3's folders' names, its set
+      under `win/test_set3` and its raws under `win/test_raw3`: 24 lines differ each way before that renaming, two
+      after (`names_out.txt` and `standin_out.txt`); the report named the set's folder alone. (2) The close check's
+      "no interpreter but pid 2565" holds by command name; by arguments two processes carry the interpreter's
+      name, 2565 and 2608, both the editor's and neither the window's (the report's one observation).
+  - **The launch reviews** (blind, read-only subagents, before the request; each committed with its brief, its
+    report as returned and n-build's dispositions, in n's launch-review form):
+    - Review v1 (brief `4c7ed247…1ece`; report `82a16b6c…af70`, 282 lines): BUG 1, RISK 7, NIT 9; 15 mutants, 13
+      likely survivors. The BUG: `win/names_w3.py` loaded the driver without entering it in `sys.modules`, so step
+      5 would have raised as the driver's dataclass resolved its annotations, ending the window with the pins
+      unfilled; the dry runs could not show it (no interpreter). Fixed by one line (:32), the importlib
+      documentation's recipe. Dispositions (`711bf298…63e2`): taken 1, 3, 5, 9–13; taken as note text 2, 4, 14,
+      15 and 17; taken in part 6, 7 and 16; for the seat 8 (flag 8 below). Mutants m45–m55 and jm16–jm18 came
+      from it, with n-build's own m56 and jm19–jm22.
+    - The delta review v2 (brief `04aa9562…3087`; report `2e30f491…edcd`, 177 lines): BUG 0, RISK 2, NIT 8; 8
+      mutants, 6 likely survivors. Its two RISKs: the clean check's parts from v1 had no case (c56 and c57 added);
+      "the two lists cannot differ by construction" was false (corrected in the pod section's item 4, flag 3 and
+      the note's §8). Dispositions (`ef0351b4…d027`): every finding taken, in code, in text or as a flag;
+      m57–m60 and jm24–jm26 added, each killed by its intended case.
+  - **The dry runs** (bash alone, no interpreter, not of record; the three modes that need the interpreter met by
+    hand-written stand-ins): d2, before the delta review's fixes, and d3, on the final bytes. d3: check 13 of 13;
+    its set at the three sha256s W3 then printed; the stand-in runs 57 of 57 and 30 of 30 (29 s); the mutation
+    passes 60 of 60 (686 s) and 24 of 24 (72 s); its seal `62e68ef5…c636`. Before them, the harness's own runs
+    r1–r5, r5 on the final bytes, each new mutant killed by its intended case.
+  - **For the seat, flagged, not applied** (the request's nine, whole, their "you" the seat; each a reading or a
+    choice of n-build's, strikable until LOCK-s v1.0; the coordinating session's grant: "Your FOR THE SEAT flags (1-9)
+    and departures (1-18): none stops W3. Declare the departures in W3's entry; the flags go to the seat with it.").
+    What the sitting showed beside them is in the entry above, its fourth flag for the seat; one backtick pair is
+    added in 1 and one in 8.
+    1. C and D run under the direction "none" (schema.directions_of, schema.py:118-122), so their records are
+       C__none.jsonl and D__none.jsonl: the parenthetical at the seat's raw of 2026-12-12 on the BUILD, line 37
+       ("A, B, C, D under `valence`"), holds for A and B alone. The names follow copyback(); the window checks them
+       against it.
+    2. The self-test's last line is pinned from the laptop (step 3); the self-test has never run on the box. A
+       different count there is a STOP at pre, before any weights load. What the pin rests on: note §4, step 1
+       (the count is its own lines'; no box seam is real in it). No separate preflight: pre is the chain's first
+       step.
+    3. The join's rule is stricter than the seat's minimum ("every name both hold"): a name in one list alone is a
+       difference too, and so are a NUL byte in either file and a line after the list's tail. The two lists can
+       differ on an end state (the delta review's finding 2, correcting my "cannot differ by construction"): a
+       named link (copyback()'s is_file() follows it, :889; the wrapper's list skips it) or a file the wrapper's
+       shasum cannot read is in copyback.sha256 alone. Stand-in c47 (a link) exits 0, and this rule alone stops
+       it; under your minimum it joins EQUAL. Its last check, the block equal to copyback.sha256 byte for byte,
+       cannot fail once the checks before it pass: a guard, its mutant (jm15) equivalent and not in the pass.
+    4. When the join runs (above): on the item-4 note's "gtime.end there", whatever its form. An off-form
+       gtime.end (a defect: the driver writes it whole, by an atomic rename) is a STOP at G-VER (s)'s gate and is
+       joined; reading (b) covers a copyback.sha256 with no gtime.end. The off-form end is the one case where the
+       readings part (the delta review's finding 8): the wrapper says "no end line of its form", and your §3 reads
+       "With no end line, the wrapper's list is the only list". Read so, it is not joined, and its copyback.sha256
+       is READ by name and of no record, as under reading (b); as drafted, it is joined and its copyback.sha256 is
+       of record (note §5). The item-4 note strikes its lines 21-22 ("Never copyback.sha256"), so the list of
+       record on an end state is copyback.sha256, as the seat's §3 has it.
+    5. -u (unbuffered) is n-build's reading: the driver's printer is print (:724), so a killed command's log could
+       lose its last lines. It does not reach site's second process (child_argv gives -I -B alone, :1741-1744):
+       that process's lines are lost if its 3,600 s timeout kills it (note §4).
+    6. The manifest's rule (above) and the end line's "not-started" token are n-build's.
+    7. The wrapper retries nothing: a STOP or a kill at the sitting ends the chain, and a second run needs new
+       folder names, a v2 of the set.
+    8. Review v1's finding 8: the READ class takes gtime.err and gtime.log's plainly printed lines unscreened; the
+       blind printer masks run_stage's lines alone (:1596). Is gtime.err READ after a STOP? n-build's proposal:
+       before any read, a by-tool count of the lines of both that hold rel/TAU anywhere but in the masked form
+       `" rel/TAU <blind> ms "`; any hit holds both files unopened for you. As drafted, both are READ (note §6).
+    9. Review v1's finding 7: the copy's form is W1b's. The wrapper's clean check is git status's, which trusts
+       the index's flags; on a sparse copy (n's form) every path outside the patterns is flagged. The chain does
+       not declare the copy full or check the flags; the code that runs is held by bytes (the manifest; hashes). A
+       count of the assume-unchanged tags would name no path (the delta review's remark on my decline); it is not
+       added, the bytes holding the code: yours to require.
+  - **For the PI** (review v1's finding 4; the coordinating session gave it to the PI with the grant, the hourly price
+    before any start): G-TIME-s's cap is 8 h of the cap's measure, not of wall time: the records' summed
+    `duration_ms`, checked before each launch; the load, the store's opening and its writes fall outside it. n's
+    campaign took 8,050,944 ms of wall time for 3,786,451 ms of its measure. Nothing in the chain bounds wall time.
+    The end-wait's wall-clock budget, the action when it passes, and the rental's length are the PI's word; the hourly
+    price comes first, as item 5 has it.
+  - **The raws** (dated 2026-12-13, W3's date):
+    - the set's seven, each byte for byte at the seal's sha256 (two lines of the manifest, a data path and an
+      adapter path, and one of the hashes file hold a guard word in a path, as n's raws do):
+      [`2026-12-13_s-s8-set-v1_chain_s8_v1.sh`](results/raw/2026-12-13_s-s8-set-v1_chain_s8_v1.sh),
+      [`2026-12-13_s-s8-set-v1_join_s8_v1.sh`](results/raw/2026-12-13_s-s8-set-v1_join_s8_v1.sh),
+      [`2026-12-13_s-s8-set-v1_chain_cmd_v1.txt`](results/raw/2026-12-13_s-s8-set-v1_chain_cmd_v1.txt),
+      [`2026-12-13_s-s8-set-v1_chain_manifest_v1.txt`](results/raw/2026-12-13_s-s8-set-v1_chain_manifest_v1.txt),
+      [`2026-12-13_s-s8-set-v1_chain_hashes_v1.txt`](results/raw/2026-12-13_s-s8-set-v1_chain_hashes_v1.txt),
+      [`2026-12-13_s-s8-set-v1_chain_files_v1.txt`](results/raw/2026-12-13_s-s8-set-v1_chain_files_v1.txt),
+      [`2026-12-13_s-s8-set-v1_chain_note_v1.md`](results/raw/2026-12-13_s-s8-set-v1_chain_note_v1.md);
+    - [`2026-12-13_s-step8-w3_windows.txt`](results/raw/2026-12-13_s-step8-w3_windows.txt) (`d1b0282c…0c7d`,
+      3,318 lines), in the kit's windows-raw form: the files (§1); the request's sending and its check (§2; the
+      request is its own raw); the grant, the ten steps as run and as printed, the end-wait, the calls while step 8
+      ran, the app's two end notices and the end notice (§3); the reads and checks for the report, the timer's
+      output, the close check and the check of the report as received (§4; the report is its own raw); the
+      window's own files whole (§5: `steps_w3.sh`, `names_w3.py`, `w3_files.sha256`, the draft wrapper, the
+      prediction, the stand-in's four files and two mutant lists); the window's 34 raw files (§6: 32 whole, and
+      `selftest_out.txt` and `hashes_out.txt` named, each equal by cmp to WK1's and whole in the kit's or the
+      BUILD's windows raw); the masks' counts (§7). Its head names the calls not shown.
+    - [`2026-12-13_s-step8-w3_request.md`](results/raw/2026-12-13_s-step8-w3_request.md) (`17805614…8319`, 433
+      lines) and [`2026-12-13_s-step8-w3_report.md`](results/raw/2026-12-13_s-step8-w3_report.md)
+      (`a0b89526…dbbd`, 186 lines): the request and the report as sent, each equal by cmp to the text the
+      coordinating session received (the report's copy as received lacks its last newline, which that session's
+      extraction drops; with it, equal).
+    - [`2026-12-13_s-step8-w3_launch-review-v1.md`](results/raw/2026-12-13_s-step8-w3_launch-review-v1.md)
+      (`0a62c0e8…49ed`, 675 lines) and
+      [`2026-12-13_s-step8-w3_launch-review-v2.md`](results/raw/2026-12-13_s-step8-w3_launch-review-v2.md)
+      (`b0c6d760…4d97`, 485 lines), in n's launch-review form: n-build's dispositions, the report as returned and
+      the brief as given, each whole, the brief's two path lines masked (`<repo>`, `<scratch>`).
+  - **Departures, for the seat** (n-build's; the request and the report each declare a span and are committed
+    whole here; the coordinating session recounted both spans by `jq`, by distinct tool-use ids, at its precheck
+    and at its check of the report, at n-build's counts):
+    - 188707–195965 (774 calls; two spans, 503 and 271), the request's departures 1–18, whole in its raw: git forms
+      outside item 1's literal (`git ls-files -- results/raw` without the unit's exclusion, filtered or counted;
+      `git grep` without the `-- .` include over named paths; `git rev-parse` in the `<rev>` form and the
+      `<rev>:<path>` form printed; `git show <rev>:<path>` of the driver, `records.py`, `schema.py` and RESULTS.md;
+      `git archive` of the model manifests' glob into `tar -t`; `git ls-tree -r` without `--name-only`; a scoped
+      status into a count; `git log` with the author date), 1, 15 and 18; two finds without the prune, in scratch (2);
+      prints holding identifiers unmasked (3); the interpreter's name in one command's text, a grep pattern holding
+      the hash-seed variable's name (4); a zsh no-split slip and two commands the app refused on rm with a variable
+      target (5); the two briefs naming R and the scratch folder by absolute path (6); the harness's and the dry runs'
+      bash runs before the grant, and one read of the venv's version line (7, 16); the reviews' own departures (8);
+      two shell errors that printed nothing (9); two long lines, one left by an Edit and one in the stand-in's cases,
+      each fixed (10); one Read of the driver (11); the c56 probes on stand-in repositories and the c57 folder's modes
+      in r3 (12); a probe's stderr file written under the system temp folder and removed by name (13); a zsh no-match
+      (14); my log read once by Bash (17).
+    - 195966–196743 (80 calls), the report's, whole in its raw: the request's fill, checks and send; the sent text's
+      cmp; the window's ten calls and the calls between them (read-only but for the report's draft and WK1's report
+      copied into `rep/`); six transcript reads; the report's folder (`rep/`) written in W3 outside the steps' places;
+      results naming the user's name, 21, each inside a path; guard words in two results, the Reads of
+      `fill_manifest_check.txt` and `hashes_out.txt`, as the request named them; and its other classes, each whole
+      there: this session's id, the coordinating session's id and the local-id prefix, uuids, the interpreter's name,
+      the memory log's two Edits and the seven calls after the end notice.
+    - From record 196744 on: in the entry above, its departures for the seat (n-build's, from record 196744).
+  - **The values-check, the commit and what follows:** in the entry above; one commit carries both entries.
+
 - 2026-12-13 — **The coordinating session's notes on the PI's routing of the seat's read of the kit's commit
   `8c68829` and of the notes commit `059e1a5`, with its rulings on the kit entry's three flags and on
   `gtime_report.json`'s class (PI date 2026-12-12; "route as given"). The seat's raw is committed here unchanged by

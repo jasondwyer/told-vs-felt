@@ -1,0 +1,6 @@
+(absent before restore)
+103:source /workspace/env.sh
+== interactive-shell check
+pod=emw1e4embiwe9b cublas=:4096:8
+(the interactive shell's other output: 12 line(s), not printed: the image's login banner)
+HOOK OK: the line once in the bashrc; an interactive shell sources env.sh

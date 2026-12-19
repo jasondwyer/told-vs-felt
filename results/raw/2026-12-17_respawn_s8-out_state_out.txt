@@ -1,0 +1,6 @@
+the pod: the container's own RUNPOD_POD_ID and env.sh's are both emw1e4embiwe9b
+the container: PID 1's elapsed time 923 s
+GPU: no interpreter job, no compute app, memory used 0 MiB
+mounts: /tmp of type overlay (local); /workspace of type nfs4 (the network volume)
+the respawn folder: /workspace/respawn_2026-12-17_r1 absent (test ! -e and test ! -L)
+STATE OK: the same pod in both forms, the box idle, /tmp local and /workspace the network volume, the folder name free

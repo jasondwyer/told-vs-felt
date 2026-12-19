@@ -1,0 +1,4 @@
+host key record, sitting 1 (known_hosts_s8_1): 1 key line(s)
+  bits 256, fingerprint SHA256:OU0Aug5kCBnKV8vrAAmfkl0WdP+veaucSHCge7g9MKc, type (ED25519)
+  ssh-keygen -lf exit 0
+  equal to the 2026-11-18 key (known_hosts_hopper): no

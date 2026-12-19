@@ -1,0 +1,3318 @@
+# s step 8 -- W3's windows raw: the chain set v1
+
+The model-free window of step 8's chain set v1 (the PI's routing of 2026-12-12, items 4 and 5, on the seat's read
+of the kit; "route as given"), as run and as printed: W3, the set's box files built and tested on the laptop from a
+scratch overlay of the kit's commit (`8c68829`) -- the window's files checked, the overlay placed, the driver's
+self-test and hashes from it, the names check against `copyback()`, the wrapper's three pins filled, the stand-in
+runs of record, the chain's and the join's mutation passes, and the seal. The coordinating session granted it at PI
+date 2026-12-13 with `979b258` at HEAD, its notes commit on the kit's. The grant, the end notice, the close check
+and the coordinating session's check of the report are whole here; the request and the report, as sent, are their
+own raws (`2026-12-13_s-step8-w3_request.md` and `2026-12-13_s-step8-w3_report.md`), and the set's seven files
+are committed byte for byte as `2026-12-13_s-s8-set-v1_<name>`.
+
+Sources, read at assembly by n-build (Code) with no interpreter (`e/tools/idx_e.sh`, the kit's index filters
+unchanged, with `e/tools/lib_win.sh` and `e/tools/gen_w3win_v2.sh`, in Code's scratch: bash, jq, sed, awk, fold,
+cut, cat, wc, tr, sort, shasum, cmp):
+- this session's transcript, records 196143 to 196970 and two later records, 197014 and 197065 (the close check and
+  the coordinating session's check of the report, §4), by `jq`: each call by its record (its command, description
+  and printed output, the output found by the call's id), each message as sent (the SendMessage call's text and the
+  tool's result) and as received (by its record), and the app's end notices (by the task's id). A record number is
+  the transcript's line number;
+- W3's files and the window's raw files in Code's scratch, whole. The two background tasks' output files were no
+  longer in the session's folder at assembly (2026-12-19): their end notices are shown; the timer's output is shown
+  as Code's Read-tool call printed it after the window (§4); step 8 wrote its outputs to its raw files (§6).
+
+Masks, applied to every copied text and nothing else changed, each built at assembly from the environment or from
+the transcript (the masks file names no value of its own): the repository's root `<repo>`, Code's scratch root
+`<scratch>`, the session's temporary folder `<session-tmp>`, the session's folder of the app's files
+`<session-files>`, this session's transcript `<transcript>`, the memory folder `<memory>`, the home folder
+`<home>`, the project's folder name `<project>`, the app's task ids `<bg-1>` and `<bg-2>` (in the order their
+notices arrived), the calls' ids `<call-id>`, this session's id `<session-id>`, the coordinating session's id
+`<coordinator-id>` and title `<coordinator-title>`, a message's id `<message-id>` (the SendMessage tool's
+results), seconds since the epoch `<epoch>` and times of day `<clock>` (committed texts carry no clock times), and
+guard words `<g>`; §7 counts the lines that hold each. The outputs as printed were masked for guard words by Code's
+commands where they could hold one; the `<g>` lines are named in §7. A message as received is the text between its
+cross-session-message tags, without the app's lines around them; a sent message is its text alone. A copied file
+whose last line lacks a newline is closed with one to end its fence and is named where it is shown. The labels are
+Code's; the rest is copied.
+
+Not shown: before the grant, the request's check against its file is shown (§2) and the memory notes' edits, a read
+of the memory index and the turn's wrap-up (records 196166 to 196191) are not; the plan calls throughout. While
+step 8 ran: three reads of the request (a grep for its end-wait lines, 196460, and two Read-tool calls, 196475 and
+196477; the request is its own raw) and a grep of its lines naming the scratch path and the seal (196561); two
+transcript reads, Code's sent messages since record 150000, the first 100 characters of each, for the end notice's
+and the report's forms (196485), and the step calls' times by the transcript's timestamps (196581); their outputs,
+masked at the time, are message heads and per-call times; WK1's sent report copied into Code's scratch as the
+report's model and read (196499 and 196503); two Read-tool calls of the account tools (`req/acct_w3.sh` and
+`req/inspect_w3.sh`, 196537 and 196539); a grep of `steps_w3.sh`'s modes (196555); the report's first draft by the
+Write tool (196595); a ToolSearch call (196601). After step 8's end notice: a Read-tool call of its task's output
+file (196638), which printed the count line, the PASS line and the exit code. After the end notice: a check of the
+machine's processes for the interpreter's name (196710), whose output names two of the code editor's processes
+with their paths (the report describes them, its lines 177 to 179); the departures account for the report (196744,
+196756, 196762 and 196776: counts and record numbers); the report's writing by the Edit tool and three Read-tool
+calls of it (196869, 196895 and 196936; the report is its own raw); and a read of Code's log in the memory folder
+(196970). The eleven Read-tool calls of the window's raw files (eight while step 8 ran, three after the end notice)
+are named where they ran, not reproduced: each file is whole in §6 or named there. W3's entry declares the calls not
+shown by class in its departures.
+
+## 1. The files
+
+Each file's sha256 by `shasum -a 256` and its line count by `wc -l`, read at assembly; paths under
+`<scratch>/s/sbuild/step8/`. The set's seven are committed byte for byte as their own raws; the request and the
+report, as sent, likewise.
+
+````text
+178056143eb8407fb360d6298120307600b7117ed6a4d48147814d27d6008319  w3/req/request_w3_v1.md  433 lines
+cdc0460dcf066c49ed2b1c17f062e0bc6dad3bfcb79c82f74e80654ed76b7a51  w3/win/steps_w3.sh  336 lines
+f75c5eeb2b11afb6baaf1ce65a1a0c54ec86476e6ddf7972efbf7cfc27faaa43  w3/win/names_w3.py  75 lines
+911ce15a81bf6df5e5fb710614c01b200d5ec05e7c3d8ce71a8d611c6dd116bd  w3/win/w3_files.sha256  13 lines
+7ca7c02b007ada03386f77e84a144b00061e13a72a63626f68013f1b450416c1  w3/draft/chain_s8_v1.sh  297 lines
+14581bcc15878df6f51ad4ca1c4b489cf0cae3ca1f94afbf5c79fe81ac7b0838  w3/pred/names_list_pred.txt  9 lines
+ffd87f0e8db7f9c87aafc541d6cb0ca88626fe333e0b4fcaace7a9556e9522f8  w3/standin/interp  139 lines
+37064d6b118a4f86b140b939c11258a3db7898899a023a5371b5b54d9f6b69cf  w3/standin/cases.sh  458 lines
+c5590b40ec1f28b9dbb2d5ea4aa182e37977b6429c0514a44a6dd76a71c580fd  w3/standin/join_cases.sh  158 lines
+fcbd088251e60e405ecc32a6536548ce15cfd574ad4153fdf0691d78f9de4834  w3/standin/mutate.sh  92 lines
+9eaef20fde989ac525f20d8a58e9e6744585f87e9969e1fefc82aea9f9771f1e  w3/standin/mutants.txt  180 lines
+9213058d3567ae97f4e187a13f6f84e32f5729355905a98d670f793e5cd38b48  w3/standin/join_mutants.txt  72 lines
+f3dc9007cfb73097123ccfe525959eeaf7dd09c64ba4ff4843541b555dfa7ce7  w3/set/chain_s8_v1.sh  297 lines
+91cce13726560232055b06453785f865f4195eabde7d117500e082347957b72a  w3/set/join_s8_v1.sh  122 lines
+e989c1dd2a62165aa445b3b8b92826e4963a596e2f3fc61609c23472950a3b19  w3/set/chain_cmd_v1.txt  1 line
+f9fc287759eabf0a14351f3efbf3b1d4d8c25f855cda667404a8992611beb528  w3/set/chain_manifest_v1.txt  41 lines
+ec76ae7df6900531e9d18f56bfda60a917809395e22276080c6bd0e30cfa9af1  w3/set/chain_hashes_v1.txt  13 lines
+a25d19eb677f13d4b1ec3e32e9492ae57bc0014e7c6e1beebb04e8f10e95d1e8  w3/set/chain_files_v1.txt  62 lines
+be9ba106585381dda0e9295d8ebb010cdb58a78008544358fc9818e078535e07  w3/set/chain_note_v1.md  421 lines
+23d17485b783664470ca5084042f574bcc76b6e910955c0a3df3caac40a01bcc  w3/rep/raws_w3.sha256  17 lines
+a0b895260790cbb1e7bafd0a6df2655559851630b16c8cdddc4a149b025ddbbd  w3/rep/report_w3_v1.md  186 lines
+````
+
+Equal by cmp at assembly: `w3/win/raw/selftest_out.txt` to `wk1/raw/selftest_out.txt`, and
+`w3/win/raw/hashes_out.txt` to `wk1/raw/hashes_out.txt`, which is `w1p/raw/hashes_out.txt` (§6).
+
+## 2. The request
+
+The request, as sent (record 196143; the SendMessage tool, to the coordinating session; 433 lines, sha256
+178056143eb8407fb360d6298120307600b7117ed6a4d48147814d27d6008319; equal by cmp to `w3/req/request_w3_v1.md`):
+committed whole as its own raw, `results/raw/2026-12-13_s-step8-w3_request.md`, and not repeated here. The tool's
+result:
+
+````text
+{"success":true,"message":"Forwarded to Claude Desktop's session messaging: Message delivered to session <coordinator-id> (\"<coordinator-title>\"); its turn has started on it. (delivery: delivered; message_id: <message-id>)"}
+````
+
+**The request as sent against its file.** (record 196160; the call's description: "Compare the sent message with
+the request file"). The command:
+
+````bash
+P=$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-'); T="$HOME/.claude/projects/$P/$CLAUDE_CODE_SESSION_ID.jsonl"; W3="/private/tmp/claude-$(id -u)/$P/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/w3"; cd "$W3/req" || exit 2; jq -c --argjson lo 195965 'input_line_number as $n | select($n >= $lo and .type == "assistant") | .message.content[]? | select(.type == "tool_use" and .name == "SendMessage") | {n: $n, id: .id, m: .input.message}' "$T" > sent_w3_records.jsonl; echo "records holding a SendMessage call since 195965: $(wc -l < sent_w3_records.jsonl | tr -d ' '); distinct calls: $(jq -r '.id' sent_w3_records.jsonl | sort -u | wc -l | tr -d ' ')"; echo "record(s): $(jq -r '.n' sent_w3_records.jsonl | tr '\n' ' ')"; head -n 1 sent_w3_records.jsonl | jq -j '.m' > sent_w3_v1.txt; if cmp -- sent_w3_v1.txt request_w3_v1.md; then echo 'cmp EQUAL: the sent message is the request, byte for byte'; fi; echo "sent: $(wc -c < sent_w3_v1.txt | tr -d ' ') bytes, $(wc -l < sent_w3_v1.txt | tr -d ' ') lines; sha256 $(shasum -a 256 < sent_w3_v1.txt | cut -c1-8)…$(shasum -a 256 < sent_w3_v1.txt | cut -c61-64)"
+````
+
+Printed:
+
+````text
+records holding a SendMessage call since 195965: 1; distinct calls: 1
+record(s): 196143 
+cmp EQUAL: the sent message is the request, byte for byte
+sent: 41251 bytes, 433 lines; sha256 17805614…8319
+Shell cwd was reset to <repo>
+````
+
+## 3. W3 (granted with `979b258` at HEAD)
+
+The grant, as it arrived (record 196201; 28 lines; the text between the cross-session-message tags):
+
+````text
+W3 GRANTED: step 8's chain set v1, its model-free window (the PI's routing of PI date 2026-12-12, items 4 and 5, on the seat's read of the kit, ca974ba2…f204, "route as given"), your ten steps as your request lists them, on the kit's commit 8c68829 (the coordinating session; PI date 2026-12-13).
+
+Your request: your message, 433 lines, 41,251 bytes, 17805614…8319, equal by cmp to req/request_w3_v1.md and req/sent_w3_v1.txt.
+
+My check, read-only, no interpreter (shasum, jq, awk, sed, cmp, diff and git read forms; written only in my scratch): PRECHECK PASS.
+- The files: your 27 sha256s are the files' (27 OK), each at the lines and bytes you give; win/w3_files.sha256 (911ce15a…16bd) verifies from W3 (13 OK). set/ holds the four drafted files alone; runs/w3, win/raw and win/ov_0 do not exist.
+- steps_w3.sh (cdc0460d…7a51, 336 lines), read whole: the ten modes as your request lists them, each refusing to run twice; three interpreter starts (selftest, hashes, names), each -I -B -u after the builtin cd through the glob in a subshell, RUNPOD_POD_ID unset, TMPDIR win/tmp, nice 19; git only as rev-parse (the <rev>^{commit} and <rev>:<path> forms), as archive of 8c68829 into win/ov_0 (the model manifest by the glob pathspec; place then requires one manifest and three folders under data/) and as hash-object; every manifest path reaches shasum by a redirect or through the manifest file; writes only in win/raw, win/tmp, win/ov_0, set/ (fill's three files) and runs/w3; no network tool, URL or rm.
+- names_w3.py (f75c5eeb…aa43, 75 lines), read whole: the overlay's driver loaded by importlib's recipe, entered in sys.modules first; a STOP unless the driver, records and schema are the overlay's; it writes only under its new folder (win/tmp/names_0), the array file removed after; no weights, network or box path. The driver's copyback() (:879-890 at 8c68829) only hashes the names that exist and sorts them (is_file :889, sorted :890); run_gtime writes copyback.sha256 at :1609 and gtime.end at :1614, as you cite. The driver in the working tree is 8c68829's (sha256 8b99436d…f5d7, blob 253d7e4d…7599).
+- The stand-in harness, read for what it writes and runs (mutate.sh whole; cases.sh's world, pins and case runner, :1-120 and :255-458; interp :1-60; join_cases.sh :1-40 and :120-158), and its files with the set's scanned for rm, kill, network tools, git writes, /workspace, /tmp, $HOME and mktemp: every write under the run folder; the stand-in world's git (init, add, commit, checkout, config, status) runs only in its own repositories under runs/w3, HOME set to the world; the wrapper runs under env -i with its four folders in the case's folder and the stand-in interpreter; mutants are written as copies, the scripts under test untouched; the one kill is interp's crash case, on itself.
+- The set: the draft wrapper (7ca7c02b…16c1, 297 lines) read whole: its folders are its four arguments; no rm (an rmdir of each of its own new folders), network, git write or background start. The join (91cce137…b72a, 122 lines) read whole: it reads its two files, writes nothing, runs in the C locale and refuses a bash before 4.4. chain_cmd_v1.txt (e989c1dd…3b19) is one line in launch16's form.
+- The predictions: d3's set is at your three sha256s (the manifest f9fc2877…b528, 41 lines; the hashes file ec76ae7d…9af1, 13; the filled wrapper f3dc9007…7ce7, 297), and its diff from the draft is the three pin lines alone. d3's manifest checked in the working tree (HEAD 979b258): 40 OK; the one other, RESULTS.md, is the file 979b258 changed, and ov_d3's RESULTS.md is 8c68829's (blob b8c32375…3bed) at the manifest's sha256 (8582fad3…5eb6). WK1's and W1''s hashes outputs are equal by cmp at ec76ae7d���9af1, and d3's hashes file is WK1's by cmp. pkg_digest.sh is at d4f7b4c1…c3af and gives 6c9bf2d7…b670 on the working tree. Nine files rebuilt in my scratch, each holding its own name's bytes: shasum's output over them equals pred/names_list_pred.txt by cmp (14581bcc…0838, 9 lines, 793 bytes), the nine in C-locale order. The header: D_MODEL 5120 and DTYPE <f4 (schema.py:71, records.py:47), so 58,982,400 data bytes are 2,880 rows; BAND is 31 layers (schema.py:70), so ARRAYS should print 31 x 58982528 = 1828458368, your need 6's figure, if HEADER is 128. d3's seal is at 62e68ef5…c636.
+- Your citations of me and the pod session: the item-4 note in S/step8/w3in (809611fe…a7a0, 49 lines, 3,888 bytes) is the one I sent (my copy, by sha256), and the by-name note there (dc980a8c…5e13, 59 lines) is the pod session's as I received it. The six needs are lines 4558-4563 of the BUILD's windows raw.
+- Your account, recounted from your transcript by jq (distinct tool-use ids): 188707-193314, 503 calls (Bash 218, Edit 170, Read 72, Write 28, update_plan 11, Agent 2, ToolSearch 1, SendMessage 1); 193315-195965, 271 (Bash 137, Edit 82, Read 41, Write 4, update_plan 4, ToolSearch 3): both your counts. The interpreter's name in one Bash command (189394, your departure 4); no marker word and no git write verb in any Bash command of either span; 195098 wrote the probe's stderr under the app's TMPDIR and 195118 removed it by name, as your item 13 says.
+- The laptop: HEAD 979b258 on 8c68829; origin/main 3c85e72 (the local ref); nothing staged, no tracked diff, 34 untracked; no interpreter process but pid 2565 (the editor's environment tool, as before) and no process with a marker word in its arguments; 578 GiB free on the scratch volume.
+
+Not reproduced, by design: the self-test, hashes and names runs, the stand-in runs and the mutation passes; the run decides them.
+
+Your FOR THE SEAT flags (1-9) and departures (1-18): none stops W3. Declare the departures in W3's entry; the flags go to the seat with it. Your FOR THE PI point (the end-wait's wall-clock budget, the action when it passes, the rental's length) goes to the PI now, with the hourly price before any start. FOR W1b: I relay the frozen set to the pod session after your report, with your section 3 and its three needs.
+
+The window:
+- Your ten steps, in order, each `bash "$W/win/steps_w3.sh" MODE [N]` as its own call, W from the environment as your request writes it: check; place 0; selftest 0; hashes 0; names 0; fill 0; standin; mutants chain; mutants join; seal.
+- Any FAIL or nonzero exit ends the window, and nothing is retried. A self-test count other than 440, or a HEADER other than 128, is reported, not a FAIL, as you say.
+- Step 8 in the background: end-wait on its process alone; at 60 min stop it by its id and report. Step 9 starts after step 8's process has ended and its exit is read.
+- No commit, no screen, no other interpreter, and nothing written in the repository.
+
+On my side, while the window is open: no interpreter, no screen, no commit, no push and nothing written in the repository; a push word from the PI waits for your end notice.
+
+End notice: "W3 ended; the last step's exit: N", nothing else. Then your report as your AFTER section lists it. I then close-check by tool.
+````
+
+The ten steps, each its own call, in the granted order, with the end-wait of step 8 and the calls while it ran:
+
+**Step 1, check.** (record 196216; the call's description: "Run W3 step 1: check the window's files"). The command:
+
+````bash
+W="/private/tmp/claude-$(id -u)/$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-')"; W="$W/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/w3"; bash "$W/win/steps_w3.sh" check
+````
+
+Printed:
+
+````text
+the window's files: 13 of 13 OK
+PASS: check
+````
+
+**Step 2, place.** (record 196234; the call's description: "Run W3 step 2: place the commit's overlay"). The
+command:
+
+````bash
+W="/private/tmp/claude-$(id -u)/$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-')"; W="$W/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/w3"; bash "$W/win/steps_w3.sh" place 0
+````
+
+Printed:
+
+````text
+PASS: ov_0 placed: the commit's chain paths; the driver at its sha256 and blob; the package digest the BUILD's
+````
+
+**Step 3, selftest.** (record 196247; the call's description: "Run W3 step 3: the driver's self-test from the
+overlay"). The command:
+
+````bash
+W="/private/tmp/claude-$(id -u)/$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-')"; W="$W/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/w3"; bash "$W/win/steps_w3.sh" selftest 0
+````
+
+Printed:
+
+````text
+selftest: exit 0, elapsed 13 s, stdout 441 lines, stderr 0 lines
+selftest's last line: SELFTEST: ALL PASS (440 of 440)
+PASS: selftest
+````
+
+**Step 4, hashes.** (record 196252; the call's description: "Run W3 step 4: the driver's hashes from the overlay").
+The command:
+
+````bash
+W="/private/tmp/claude-$(id -u)/$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-')"; W="$W/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/w3"; bash "$W/win/steps_w3.sh" hashes 0
+````
+
+Printed:
+
+````text
+hashes: exit 0, elapsed 0 s, stdout 13 lines, stderr 0 lines
+PASS: hashes, equal by cmp to WK1's and W1''s; sha256 ec76ae7df6900531e9d18f56bfda60a917809395e22276080c6bd0e30cfa9af1
+````
+
+**Step 5, names.** (record 196257; the call's description: "Run W3 step 5: the names check against copyback()").
+The command:
+
+````bash
+W="/private/tmp/claude-$(id -u)/$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-')"; W="$W/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/w3"; bash "$W/win/steps_w3.sh" names 0
+````
+
+Printed:
+
+````text
+names: exit 0, elapsed 0 s, stdout 17 lines, stderr 0 lines
+UNITS 18
+PAIRS A/valence B/valence C/none D/none
+UNIVERSE 9
+COPYBACK_TEXT 9 lines
+CAPTURE capacity 2880 d_model 5120 dtype <f4 band 31 (L33..L63)
+HEADER 128 file 58982528 data 58982400
+ARRAYS 31 x 58982528 = 1828458368
+the list form: shasum's output over the nine equal by cmp to copyback.sha256's text; sha256 14581bcc15878df6f51ad4ca1c4b489cf0cae3ca1f94afbf5c79fe81ac7b0838
+PASS: names: copyback() returns the wrapper's nine in its order; header 128 bytes; the list form equal
+````
+
+**Step 6, fill.** (record 196265; the call's description: "Run W3 step 6: fill the wrapper's three pins"). The
+command:
+
+````bash
+W="/private/tmp/claude-$(id -u)/$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-')"; W="$W/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/w3"; bash "$W/win/steps_w3.sh" fill 0
+````
+
+Printed:
+
+````text
+the manifest: 41 paths, 41 of 41 OK in ov_0; sha256 f9fc287759eabf0a14351f3efbf3b1d4d8c25f855cda667404a8992611beb528
+the hashes file: hashes' output byte for byte; sha256 ec76ae7df6900531e9d18f56bfda60a917809395e22276080c6bd0e30cfa9af1
+the self-test's last line: SELFTEST: ALL PASS (440 of 440)
+< MANIFEST_SHA256=@@MANIFEST_SHA256@@
+< HASHES_SHA256=@@HASHES_SHA256@@
+< SELFTEST_LAST='@@SELFTEST_LAST@@'
+> MANIFEST_SHA256=f9fc287759eabf0a14351f3efbf3b1d4d8c25f855cda667404a8992611beb528
+> HASHES_SHA256=ec76ae7df6900531e9d18f56bfda60a917809395e22276080c6bd0e30cfa9af1
+> SELFTEST_LAST='SELFTEST: ALL PASS (440 of 440)'
+the filled wrapper: sha256 f3dc9007cfb73097123ccfe525959eeaf7dd09c64ba4ff4843541b555dfa7ce7, 297 lines
+PASS: fill
+````
+
+**Step 7, standin.** (record 196280; the call's description: "Run W3 step 7: the stand-in runs of record"). The
+command:
+
+````bash
+W="/private/tmp/claude-$(id -u)/$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-')"; W="$W/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/w3"; bash "$W/win/steps_w3.sh" standin
+````
+
+Printed:
+
+````text
+WORLD: commits a248f4a0 a9896451; the test wrapper 436c783aa908cd7094d9e41adeb3a9ccaf6935aed070156a0d3fe34140f62719
+CASES chain-null: 57 of 57 as expected
+CASES join-null: 30 of 30 as expected
+PASS: standin (elapsed 29 s)
+````
+
+**Step 8, mutants chain.** (record 196288; the call's description: "Run W3 step 8: the chain's mutation pass, in
+the background"; run in the background). The command:
+
+````bash
+W="/private/tmp/claude-$(id -u)/$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-')"; W="$W/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/w3"; bash "$W/win/steps_w3.sh" mutants chain
+````
+
+Printed:
+
+````text
+Command running in background with ID: <bg-1>. Output is being written to: <session-tmp>/tasks/<bg-1>.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+````
+
+**While step 8 ran: the raws so far, listed, with their exit and elapsed files.** (record 196304). The command:
+
+````bash
+date '+step 8 launched by %H:%M:%S'; P=$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-'); W3="/private/tmp/claude-$(id -u)/$P/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/w3"; cd "$W3/win/raw" || exit 2; ls | tr '\n' ' '; echo; echo '== exit and elapsed files'; for f in *_exit.txt *_elapsed.txt; do [ -f "$f" ] && printf '%s: %s\n' "$f" "$(cat "$f")"; done; echo '== sizes (bytes, lines)'; for f in *; do [ -f "$f" ] && printf '%s %s %s\n' "$f" "$(wc -c < "$f" | tr -d ' ')" "$(wc -l < "$f" | tr -d ' ')"; done
+````
+
+Printed:
+
+````text
+step 8 launched by <clock>
+check_exit.txt check_out.txt fill_diff.txt fill_exit.txt fill_manifest_check.txt hashes_elapsed.txt hashes_err.txt hashes_exit.txt hashes_out.txt mutants_chain_err.txt mutants_chain_out.txt names_cbtext.txt names_elapsed.txt names_err.txt names_exit.txt names_list.txt names_out.txt place_exit.txt selftest_elapsed.txt selftest_err.txt selftest_exit.txt selftest_out.txt standin_elapsed.txt standin_err.txt standin_exit.txt standin_out.txt 
+== exit and elapsed files
+check_exit.txt: exit 0
+fill_exit.txt: exit 0
+hashes_exit.txt: exit 0
+names_exit.txt: exit 0
+place_exit.txt: exit 0
+selftest_exit.txt: exit 0
+standin_exit.txt: exit 0
+hashes_elapsed.txt: elapsed 0 s
+names_elapsed.txt: elapsed 0 s
+selftest_elapsed.txt: elapsed 13 s
+standin_elapsed.txt: elapsed 29 s
+== sizes (bytes, lines)
+check_exit.txt 7 1
+check_out.txt 305 13
+fill_diff.txt 338 8
+fill_exit.txt 7 1
+fill_manifest_check.txt 1207 41
+hashes_elapsed.txt 12 1
+hashes_err.txt 0 0
+hashes_exit.txt 7 1
+hashes_out.txt 1249 13
+mutants_chain_err.txt 0 0
+mutants_chain_out.txt 0 0
+names_cbtext.txt 793 9
+names_elapsed.txt 12 1
+names_err.txt 0 0
+names_exit.txt 7 1
+names_list.txt 793 9
+names_out.txt 539 17
+place_exit.txt 7 1
+selftest_elapsed.txt 13 1
+selftest_err.txt 0 0
+selftest_exit.txt 7 1
+selftest_out.txt 39800 441
+standin_elapsed.txt 13 1
+standin_err.txt 0 0
+standin_exit.txt 7 1
+standin_out.txt 976 90
+Shell cwd was reset to <repo>
+````
+
+**While step 8 ran: steps 3 to 7's outputs against WK1's, the prediction and dry run d3's.** (record 196310). The
+command:
+
+````bash
+P=$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-'); S8="/private/tmp/claude-$(id -u)/$P/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8"; W3="$S8/w3"; cd "$W3" || exit 2; c() { if cmp -s -- "$1" "$2"; then echo "EQUAL  $1 = $3"; else echo "DIFFER $1 vs $3"; fi; }; c win/raw/selftest_out.txt "$S8/wk1/raw/selftest_out.txt" "WK1's selftest_out.txt"; c win/raw/hashes_out.txt "$S8/wk1/raw/hashes_out.txt" "WK1's hashes_out.txt"; c win/raw/names_list.txt pred/names_list_pred.txt "the prediction"; c win/raw/names_cbtext.txt pred/names_list_pred.txt "the prediction"; for f in check_out.txt fill_diff.txt fill_manifest_check.txt standin_out.txt; do c "win/raw/$f" "win/test_raw3/$f" "d3's $f"; done; for f in chain_s8_v1.sh chain_manifest_v1.txt chain_hashes_v1.txt chain_cmd_v1.txt chain_files_v1.txt chain_note_v1.md join_s8_v1.sh; do c "set/$f" "win/test_set3/$f" "d3's set/$f"; done; echo "set/ holds: $(ls set | tr '\n' ' ')"; echo '== standin_out vs d3: the differing lines'; diff win/test_raw3/standin_out.txt win/raw/standin_out.txt | cut -c1-140
+````
+
+Printed:
+
+````text
+EQUAL  win/raw/selftest_out.txt = WK1's selftest_out.txt
+EQUAL  win/raw/hashes_out.txt = WK1's hashes_out.txt
+EQUAL  win/raw/names_list.txt = the prediction
+EQUAL  win/raw/names_cbtext.txt = the prediction
+EQUAL  win/raw/check_out.txt = d3's check_out.txt
+EQUAL  win/raw/fill_diff.txt = d3's fill_diff.txt
+EQUAL  win/raw/fill_manifest_check.txt = d3's fill_manifest_check.txt
+DIFFER win/raw/standin_out.txt vs d3's standin_out.txt
+EQUAL  set/chain_s8_v1.sh = d3's set/chain_s8_v1.sh
+EQUAL  set/chain_manifest_v1.txt = d3's set/chain_manifest_v1.txt
+EQUAL  set/chain_hashes_v1.txt = d3's set/chain_hashes_v1.txt
+EQUAL  set/chain_cmd_v1.txt = d3's set/chain_cmd_v1.txt
+EQUAL  set/chain_files_v1.txt = d3's set/chain_files_v1.txt
+EQUAL  set/chain_note_v1.md = d3's set/chain_note_v1.md
+EQUAL  set/join_s8_v1.sh = d3's set/join_s8_v1.sh
+set/ holds: chain_cmd_v1.txt chain_files_v1.txt chain_hashes_v1.txt chain_manifest_v1.txt chain_note_v1.md chain_s8_v1.sh join_s8_v1.sh 
+== standin_out vs d3: the differing lines
+1c1
+< WORLD: commits f1a13d97 d648cb85; the test wrapper 7e2b00cec0570bc8074fc4a6d2579bbce6d85b979df63b2b942522f943a0dd59
+---
+> WORLD: commits a248f4a0 a9896451; the test wrapper 436c783aa908cd7094d9e41adeb3a9ccaf6935aed070156a0d3fe34140f62719
+Shell cwd was reset to <repo>
+````
+
+**While step 8 ran: its stand-in world against dry run t3's, listed.** (record 196324). The command:
+
+````bash
+P=$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-'); W3="/private/tmp/claude-$(id -u)/$P/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/w3"; cd "$W3/runs" || exit 2; echo "w3 world: $(ls w3/world | tr '\n' ' ')"; echo "t3 world: $(ls t3/world | tr '\n' ' ')"; for d in w3 t3; do for f in $(ls "$d/world"); do [ -f "$d/world/$f" ] && printf '%s/world/%s %s\n' "$d" "$f" "$(shasum -a 256 < "$d/world/$f" | cut -c1-8)"; done; done
+````
+
+Printed:
+
+````text
+Exit code 1
+w3 world: blob c1 c2 chain_s8_v1.frozen.sh chain_s8_v1.test.sh copy_c1 copy_c2 dsha hashes_of_record.txt home hsha msha origin set 
+t3 world: blob c1 c2 chain_s8_v1.frozen.sh chain_s8_v1.test.sh copy_c1 copy_c2 dsha hashes_of_record.txt home hsha msha origin set 
+w3/world/blob 14a8bf05
+w3/world/c1 53eeeb3d
+w3/world/c2 dfdb0e2a
+w3/world/chain_s8_v1.frozen.sh f3dc9007
+w3/world/chain_s8_v1.test.sh 436c783a
+w3/world/dsha b13c8786
+w3/world/hashes_of_record.txt 4046a438
+w3/world/hsha 90f57d9d
+w3/world/msha 5e2abc2d
+t3/world/blob 14a8bf05
+t3/world/c1 1e0af3fd
+t3/world/c2 40cc35e0
+t3/world/chain_s8_v1.frozen.sh f3dc9007
+t3/world/chain_s8_v1.test.sh 7e2b00ce
+t3/world/dsha b13c8786
+t3/world/hashes_of_record.txt 4046a438
+t3/world/hsha 90f57d9d
+t3/world/msha 5e2abc2d
+````
+
+**While step 8 ran: its stand-in world against dry run t3's, by diff.** (record 196330). The command:
+
+````bash
+P=$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-'); W3="/private/tmp/claude-$(id -u)/$P/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/w3"; cd "$W3/runs" || exit 2; diff t3/world/chain_s8_v1.test.sh w3/world/chain_s8_v1.test.sh | sed -E 's/[0-9a-f]{40}/<40 hex>/g' | cut -c1-120; echo "diff lines: $(diff t3/world/chain_s8_v1.test.sh w3/world/chain_s8_v1.test.sh | /usr/bin/grep -c -e '^[<>]')"; echo "c2 holds the test wrapper's commit pin: w3 $(/usr/bin/grep -c -F -e "$(cat w3/world/c2)" w3/world/chain_s8_v1.test.sh), t3 $(/usr/bin/grep -c -F -e "$(cat t3/world/c2)" t3/world/chain_s8_v1.test.sh)"
+````
+
+Printed:
+
+````text
+27c27
+< COMMIT=<40 hex>
+---
+> COMMIT=<40 hex>
+diff lines: 2
+c2 holds the test wrapper's commit pin: w3 1, t3 1
+Shell cwd was reset to <repo>
+````
+
+**A Read-tool call** (record 196336): `<scratch>/s/sbuild/step8/w3/win/raw/check_out.txt`. While step 8 ran; the
+file is in §6.
+
+**A Read-tool call** (record 196338): `<scratch>/s/sbuild/step8/w3/win/raw/fill_diff.txt`. While step 8 ran; the
+file is in §6.
+
+**A Read-tool call** (record 196340): `<scratch>/s/sbuild/step8/w3/win/raw/fill_manifest_check.txt`. While step 8
+ran; the file is in §6.
+
+**A Read-tool call** (record 196342): `<scratch>/s/sbuild/step8/w3/win/raw/hashes_out.txt`. While step 8 ran; the
+file is in §6.
+
+**A Read-tool call** (record 196344): `<scratch>/s/sbuild/step8/w3/win/raw/names_out.txt`. While step 8 ran; the
+file is in §6.
+
+**A Read-tool call** (record 196346): `<scratch>/s/sbuild/step8/w3/win/raw/names_list.txt`. While step 8 ran; the
+file is in §6.
+
+**A Read-tool call** (record 196362): `<scratch>/s/sbuild/step8/w3/win/raw/standin_out.txt`. While step 8 ran; the
+file is in §6.
+
+**A Read-tool call** (record 196376): `<scratch>/s/sbuild/step8/w3/win/raw/selftest_out.txt`. While step 8 ran; the
+file is in §6.
+
+**The end-wait: the step's process, by name.** (record 196517). The command:
+
+````bash
+P=$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-'); T="$HOME/.claude/projects/$P/$CLAUDE_CODE_SESSION_ID.jsonl"; G='s/[l]ocal_[0-9a-f-]+/<local-id>/g; s/[t]oolu_[A-Za-z0-9]*/<cp>/g; s/[Oo][Ll][Mm][Oo]/<g>/g; s/[Qq][Ww][Ee][Nn]/<g>/g; s/[Mm][Ll][Xx]/<g>/g; s/[Jj][Ll][Ee][Nn][Ss]/<g>/g; s/[Ii][Pp][Yy][Kk][Ee][Rr][Nn][Ee][Ll]/<g>/g; s/[Pp][Yy][Tt][Hh][Oo][Nn]/<interp>/g'; M="s|$HOME|<home>|g; s|claude-$(id -u)|claude-<uid>|g; s|${HOME##*/}|<user>|g; s|$CLAUDE_CODE_SESSION_ID|<sid>|g"; jq -r --argjson lo 194000 'input_line_number as $n | select($n >= $lo and .type == "assistant") | .message.content[]? | select(.type == "tool_use" and .name == "Bash" and (.input.run_in_background == true)) | "\($n) \(.input.command)"' "$T" | sed -E "$G" | sed "$M" | cut -c1-700; echo '== the steps process now'; pgrep -f '[s]teps_w3.sh mutants chain' | tr '\n' ' '; echo; for p in $(pgrep -f '[s]teps_w3.sh mutants chain'); do printf 'pid %s etime %s\n' "$p" "$(ps -o etime= -p "$p" | tr -d ' ')"; done; date '+now %H:%M:%S'
+````
+
+Printed:
+
+````text
+194871 P=$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-'); W3="/private/tmp/claude-$(id -u)/$P/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/w3"; cd "$W3" || exit 2; RUN="$W3/runs/r5"; t0=$(date +%s); bash "$W3/standin/mutate.sh" chain "$RUN" "$W3/standin/mutants.txt" > "$W3/runs/r5-mutants-chain.txt" 2>&1; echo "chain rc $? elapsed $(( $(date +%s) - t0 )) s" > "$W3/runs/r5-mutants-chain.elapsed"; t1=$(date +%s); bash "$W3/standin/mutate.sh" join "$RUN" "$W3/standin/join_mutants.txt" "$W3/set/join_s8_v1.sh" > "$W3/runs/r5-mutants-join.txt" 2>&1; echo "join rc $? elapsed $(( $(date +%s) - t1 )) s" > "$W3/runs/r5-mutants-join.elapsed"; cat "$W3/runs/r5-mutants-chain.elapsed" "
+195293 P=$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-'); W3="/private/tmp/claude-$(id -u)/$P/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/w3"; cd "$W3" || exit 2; export W3_RAW="$W3/win/test_raw3" W3_SET="$W3/win/test_set3" W3_RUN="$W3/runs/t3"; bash "$W3/win/steps_w3.sh" mutants chain > "$W3/runs/t3-mutants-chain-step.txt" 2>&1; rc=$?; echo "steps rc $rc" >> "$W3/runs/t3-mutants-chain-step.txt"; if [ "$rc" = 0 ]; then bash "$W3/win/steps_w3.sh" mutants join > "$W3/runs/t3-mutants-join-step.txt" 2>&1; echo "steps rc $?" >> "$W3/runs/t3-mutants-join-step.txt"; fi; cat "$W3/runs/t3-mutants-chain-step.txt"; [ -f "$W3/runs/t3-mutants-join-step.txt" ] && cat "$W3/runs/t3-mutan
+195840 P=$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-'); W3="/private/tmp/claude-$(id -u)/$P/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/w3"; cd "$W3/runs" || exit 2; until /usr/bin/grep -q -e '^steps rc' t3-mutants-join-step.txt 2>/dev/null; do sleep 2; done; echo 'the join step file has its rc line'
+196288 W="/private/tmp/claude-$(id -u)/$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-')"; W="$W/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/w3"; bash "$W/win/steps_w3.sh" mutants chain
+== the steps process now
+57686 
+pid 57686 etime 02:37
+now <clock>
+````
+
+**The end-wait: the 60 min cap, a timer task.** (record 196523; the call's description: "Watch step 8's process for
+its end or the 60-minute cap"; run in the background). The command:
+
+````bash
+p=57686; e0=$(ps -o etime= -p "$p" | awk -F: '{s=0; for (i = 1; i <= NF; i++) s = s * 60 + $i; print s}'); [ -n "$e0" ] || { echo "PID $p not found at the timer's start"; exit 2; }; ts=$(( $(date +%s) - e0 )); dl=$(( ts + 3600 )); echo "timer: PID $p, ${e0} s elapsed at the timer's start; the cap at $(date -r "$dl" '+%H:%M:%S')"; while kill -0 "$p" 2>/dev/null; do if [ "$(date +%s)" -ge "$dl" ]; then echo "CAP: 60 min since PID $p started, and it is still alive; nothing stopped by the timer"; exit 3; fi; sleep 5; done; echo "PID $p ended, $(( $(date +%s) - ts )) s after its start (by kill -0 every 5 s)"
+````
+
+Printed:
+
+````text
+Command running in background with ID: <bg-2>. Output is being written to: <session-tmp>/tasks/<bg-2>.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+````
+
+**While step 8 ran: step 3's output, counted.** (record 196575). The command:
+
+````bash
+P=$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-'); W3="/private/tmp/claude-$(id -u)/$P/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/w3"; cd "$W3/win/raw" || exit 2; echo "selftest_out: PASS lines $(/usr/bin/grep -c -e '^PASS ' selftest_out.txt), FAIL lines $(/usr/bin/grep -c -e '^FAIL' selftest_out.txt), guard-word lines $(/usr/bin/grep -c -i -E -e '[o]lmo|[q]wen|[m]lx|[j]lens|[i]pykernel' selftest_out.txt), interp-name lines $(/usr/bin/grep -c -i -e '[p]ython' selftest_out.txt)"; echo "standin_out: PASS c $(/usr/bin/grep -c -e '^PASS c[0-9]' standin_out.txt), PASS j $(/usr/bin/grep -c -e '^PASS j[0-9]' standin_out.txt), other non-PASS lines $(/usr/bin/grep -v -c -e '^PASS ' standin_out.txt)"; echo "names_out: $(wc -l < names_out.txt | tr -d ' ') lines, NAME lines $(/usr/bin/grep -c -e '^NAME ' names_out.txt)"; echo "the names' order: names_out's NAME lines vs names_list's names: $(if [ "$(/usr/bin/grep -e '^NAME ' names_out.txt | sed 's/^NAME //')" = "$(awk '{print $2}' names_list.txt)" ]; then echo SAME; else echo DIFFERENT; fi)"; for f in check_out.txt fill_manifest_check.txt; do printf '%s: OK lines %s of %s\n' "$f" "$(/usr/bin/grep -c -e ': OK$' "$f")" "$(wc -l < "$f" | tr -d ' ')"; done; echo "sizes: selftest_out $(wc -c < selftest_out.txt | tr -d ' ') bytes; standin_out $(wc -c < standin_out.txt | tr -d ' ') bytes; names_out $(wc -c < names_out.txt | tr -d ' ') bytes"
+````
+
+Printed:
+
+````text
+selftest_out: PASS lines 440, FAIL lines 0, guard-word lines 0, interp-name lines 0
+standin_out: PASS c 57, PASS j 30, other non-PASS lines 3
+names_out: 17 lines, NAME lines 9
+the names' order: names_out's NAME lines vs names_list's names: SAME
+check_out.txt: OK lines 13 of 13
+fill_manifest_check.txt: OK lines 41 of 41
+sizes: selftest_out 39800 bytes; standin_out 976 bytes; names_out 539 bytes
+Shell cwd was reset to <repo>
+````
+
+**The end-wait: one check of the process.** (record 196616). The command:
+
+````bash
+if kill -0 57686 2>/dev/null; then echo "PID 57686 alive, etime $(ps -o etime= -p 57686 | tr -d ' ')"; else echo "PID 57686 has ended"; fi
+````
+
+Printed:
+
+````text
+PID 57686 alive, etime 05:55
+````
+
+**The end-wait: a wait on the process.** (record 196622; the call's description: "Wait for step 8's process to
+exit"). The command:
+
+````bash
+caffeinate -w 57686; if kill -0 57686 2>/dev/null; then echo "PID 57686 still alive"; else echo "PID 57686 has ended"; fi
+````
+
+Printed:
+
+````text
+PID 57686 has ended
+````
+
+The app's end notice, as it arrived (record 196626; the text the app queued for this session, the tags included).
+Step 8's task; its output file is not shown (the head).
+
+````text
+<task-notification>
+<task-id><bg-1></task-id>
+<tool-use-id><call-id></tool-use-id>
+<output-file><session-tmp>/tasks/<bg-1>.output</output-file>
+<status>completed</status>
+<summary>Background command "Run W3 step 8: the chain's mutation pass, in the background" completed (exit code 0)</summary>
+</task-notification>
+````
+
+The app's end notice, as it arrived (record 196648; the text the app queued for this session, the tags included).
+The timer's task; its output is shown in §4.
+
+````text
+<task-notification>
+<task-id><bg-2></task-id>
+<tool-use-id><call-id></tool-use-id>
+<output-file><session-tmp>/tasks/<bg-2>.output</output-file>
+<status>completed</status>
+<summary>Background command "Watch step 8's process for its end or the 60-minute cap" completed (exit code 0)</summary>
+</task-notification>
+````
+
+**Step 8's exit and elapsed files and its outputs' sizes.** (record 196645). The command:
+
+````bash
+P=$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-'); W3="/private/tmp/claude-$(id -u)/$P/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/w3"; cd "$W3/win/raw" || exit 2; for f in mutants_chain_exit.txt mutants_chain_elapsed.txt; do printf '%s: %s\n' "$f" "$(cat "$f")"; done; echo "mutants_chain_err.txt: $(wc -c < mutants_chain_err.txt | tr -d ' ') bytes; mutants_chain_out.txt: $(wc -l < mutants_chain_out.txt | tr -d ' ') lines, $(wc -c < mutants_chain_out.txt | tr -d ' ') bytes"; pgrep -f '[s]teps_w3.sh' | wc -l | tr -d ' ' | sed 's/^/steps processes now: /'
+````
+
+Printed:
+
+````text
+mutants_chain_exit.txt: exit 0
+mutants_chain_elapsed.txt: elapsed 712 s
+mutants_chain_err.txt: 0 bytes; mutants_chain_out.txt: 62 lines, 3009 bytes
+steps processes now: 0
+Shell cwd was reset to <repo>
+````
+
+**Step 9, mutants join.** (record 196656; the call's description: "Run W3 step 9: the join's mutation pass"). The
+command:
+
+````bash
+W="/private/tmp/claude-$(id -u)/$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-')"; W="$W/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/w3"; bash "$W/win/steps_w3.sh" mutants join
+````
+
+Printed:
+
+````text
+MUTANTS join: 24 KILLED, 0 SURVIVED, 0 ERROR of 24 (+ m00)
+PASS: mutants join (elapsed 80 s)
+````
+
+**Step 10, seal.** (record 196671; the call's description: "Run W3 step 10: seal the set, the harness and the
+raws"). The command:
+
+````bash
+W="/private/tmp/claude-$(id -u)/$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-')"; W="$W/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/w3"; bash "$W/win/steps_w3.sh" seal
+````
+
+Printed:
+
+````text
+f3dc9007cfb73097123ccfe525959eeaf7dd09c64ba4ff4843541b555dfa7ce7  set/chain_s8_v1.sh
+f9fc287759eabf0a14351f3efbf3b1d4d8c25f855cda667404a8992611beb528  set/chain_manifest_v1.txt
+ec76ae7df6900531e9d18f56bfda60a917809395e22276080c6bd0e30cfa9af1  set/chain_hashes_v1.txt
+e989c1dd2a62165aa445b3b8b92826e4963a596e2f3fc61609c23472950a3b19  set/chain_cmd_v1.txt
+a25d19eb677f13d4b1ec3e32e9492ae57bc0014e7c6e1beebb04e8f10e95d1e8  set/chain_files_v1.txt
+91cce13726560232055b06453785f865f4195eabde7d117500e082347957b72a  set/join_s8_v1.sh
+be9ba106585381dda0e9295d8ebb010cdb58a78008544358fc9818e078535e07  set/chain_note_v1.md
+7ca7c02b007ada03386f77e84a144b00061e13a72a63626f68013f1b450416c1  draft/chain_s8_v1.sh
+cdc0460dcf066c49ed2b1c17f062e0bc6dad3bfcb79c82f74e80654ed76b7a51  win/steps_w3.sh
+f75c5eeb2b11afb6baaf1ce65a1a0c54ec86476e6ddf7972efbf7cfc27faaa43  win/names_w3.py
+911ce15a81bf6df5e5fb710614c01b200d5ec05e7c3d8ce71a8d611c6dd116bd  win/w3_files.sha256
+ffd87f0e8db7f9c87aafc541d6cb0ca88626fe333e0b4fcaace7a9556e9522f8  standin/interp
+37064d6b118a4f86b140b939c11258a3db7898899a023a5371b5b54d9f6b69cf  standin/cases.sh
+c5590b40ec1f28b9dbb2d5ea4aa182e37977b6429c0514a44a6dd76a71c580fd  standin/join_cases.sh
+fcbd088251e60e405ecc32a6536548ce15cfd574ad4153fdf0691d78f9de4834  standin/mutate.sh
+9eaef20fde989ac525f20d8a58e9e6744585f87e9969e1fefc82aea9f9771f1e  standin/mutants.txt
+9213058d3567ae97f4e187a13f6f84e32f5729355905a98d670f793e5cd38b48  standin/join_mutants.txt
+cc857bb56f04f2edc85820c9f70416c455f7f14340d61547993f94739b524876  win/raw/check_out.txt
+3376e2d408e7be1da1821c359fef916da9f2e684cde0bb720072750bdcb0cf61  win/raw/selftest_out.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  win/raw/selftest_err.txt
+ec76ae7df6900531e9d18f56bfda60a917809395e22276080c6bd0e30cfa9af1  win/raw/hashes_out.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  win/raw/hashes_err.txt
+ce2ea5a99d6b0562b6b4c065ff42b05933a16ee838d456e7938732b07df568a1  win/raw/names_out.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  win/raw/names_err.txt
+14581bcc15878df6f51ad4ca1c4b489cf0cae3ca1f94afbf5c79fe81ac7b0838  win/raw/names_list.txt
+14581bcc15878df6f51ad4ca1c4b489cf0cae3ca1f94afbf5c79fe81ac7b0838  win/raw/names_cbtext.txt
+eb8aa91c77913e9ec845207a02218595b8e04dc4e6ce0706337c6cc81e968930  win/raw/fill_manifest_check.txt
+a959d74c6ce3f29c438a339bf90c00a0a10ee00954551ac317be273edc1a0a3e  win/raw/fill_diff.txt
+6660d1b155af1c33b2823a88d40564c5cabbd49c35a952084b6806ede705eb2e  win/raw/standin_out.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  win/raw/standin_err.txt
+f2fc753e267908f2edca15a62c620c8ec0f0ce592cdbd1c8fb65b8414a6d7367  win/raw/mutants_chain_out.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  win/raw/mutants_chain_err.txt
+c1dc549e0a3a11af167274874b979c6cd5fb532c733991661333393155256480  win/raw/mutants_join_out.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  win/raw/mutants_join_err.txt
+PASS: seal (34 files)
+````
+
+The end notice, as sent (record 196679; the SendMessage tool, to the coordinating session; 1 line). The message,
+its text alone:
+
+````text
+W3 ended; the last step's exit: 0
+````
+
+Printed:
+
+````text
+{"success":true,"message":"Forwarded to Claude Desktop's session messaging: Message delivered to session <coordinator-id> (\"<coordinator-title>\"); its turn has started on it. (delivery: delivered; message_id: <message-id>)"}
+````
+
+## 4. The report, the coordinating session's close check and its check of the report
+
+The reads of steps 8 to 10's outputs after the end notice, for the report, and the report's checks:
+
+**Steps 8 and 9's outputs against the dry runs'.** (record 196696). The command:
+
+````bash
+P=$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-'); W3="/private/tmp/claude-$(id -u)/$P/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/w3"; cd "$W3" || exit 2; c() { if cmp -s -- "$1" "$2"; then echo "EQUAL  $1 = $2"; else echo "DIFFER $1 vs $2"; fi; }; c win/raw/mutants_chain_out.txt win/test_raw3/mutants_chain_out.txt; c win/raw/mutants_chain_out.txt runs/r5-mutants-chain.txt; c win/raw/mutants_join_out.txt win/test_raw3/mutants_join_out.txt; c win/raw/mutants_join_out.txt runs/r5-mutants-join.txt; for f in mutants_join_exit.txt mutants_join_elapsed.txt; do printf '%s: %s\n' "$f" "$(cat "win/raw/$f")"; done; echo "mutants_join_err: $(wc -c < win/raw/mutants_join_err.txt | tr -d ' ') bytes; mutants_join_out: $(wc -l < win/raw/mutants_join_out.txt | tr -d ' ') lines"; echo "seal_out: $(wc -l < win/raw/seal_out.txt | tr -d ' ') lines, sha256 $(shasum -a 256 < win/raw/seal_out.txt | cut -c1-64)"; echo "== shasum -c of the seal from W"; shasum -a 256 -c win/raw/seal_out.txt | awk '{k[$NF]++} END {for (s in k) printf "  %s %d\n", s, k[s]}'; echo "== the seal against d3's: the differing lines (paths; d3's under test_raw3)"; diff <(sed 's|win/test_raw3/|win/raw/|' win/test_raw3/seal_out.txt) win/raw/seal_out.txt | /usr/bin/grep -e '^[<>]' | awk '{print $1, substr($2,1,8) "…" substr($2,61,4), $3}'; echo "== files in win/raw: $(ls win/raw | wc -l | tr -d ' ')"; ls win/raw | tr '\n' ' '; echo; echo "== processes: steps $(pgrep -f '[s]teps_w3.sh' | wc -l | tr -d ' '); mutate $(pgrep -f '[m]utate.sh' | wc -l | tr -d ' '); interp $(pgrep -f -i '[p]ython' | tr '\n' ' '); guard-word args $(pgrep -f -i '[o]lmo|[q]wen|[m]lx|[j]lens|[i]pykernel' | wc -l | tr -d ' ')"
+````
+
+Printed:
+
+````text
+EQUAL  win/raw/mutants_chain_out.txt = win/test_raw3/mutants_chain_out.txt
+EQUAL  win/raw/mutants_chain_out.txt = runs/r5-mutants-chain.txt
+EQUAL  win/raw/mutants_join_out.txt = win/test_raw3/mutants_join_out.txt
+EQUAL  win/raw/mutants_join_out.txt = runs/r5-mutants-join.txt
+mutants_join_exit.txt: exit 0
+mutants_join_elapsed.txt: elapsed 80 s
+mutants_join_err: 0 bytes; mutants_join_out: 26 lines
+seal_out: 34 lines, sha256 0c423f7e31042ab300fbb015bfe9a017e8cc331ee967220ac4e429fa3bd8684d
+== shasum -c of the seal from W
+  OK 34
+== the seal against d3's: the differing lines (paths; d3's under test_raw3)
+< f3dc9007…7ce7 win/test_set3/chain_s8_v1.sh
+< f9fc2877…b528 win/test_set3/chain_manifest_v1.txt
+< ec76ae7d…9af1 win/test_set3/chain_hashes_v1.txt
+< e989c1dd…3b19 win/test_set3/chain_cmd_v1.txt
+< a25d19eb…d1e8 win/test_set3/chain_files_v1.txt
+< 91cce137…b72a win/test_set3/join_s8_v1.sh
+< be9ba106…5e07 win/test_set3/chain_note_v1.md
+> f3dc9007…7ce7 set/chain_s8_v1.sh
+> f9fc2877…b528 set/chain_manifest_v1.txt
+> ec76ae7d…9af1 set/chain_hashes_v1.txt
+> e989c1dd…3b19 set/chain_cmd_v1.txt
+> a25d19eb…d1e8 set/chain_files_v1.txt
+> 91cce137…b72a set/join_s8_v1.sh
+> be9ba106…5e07 set/chain_note_v1.md
+< a1f238e9…db5e win/raw/names_out.txt
+> ce2ea5a9…68a1 win/raw/names_out.txt
+< 593e2941…b185 win/raw/standin_out.txt
+> 6660d1b1…eb2e win/raw/standin_out.txt
+== files in win/raw: 34
+check_exit.txt check_out.txt fill_diff.txt fill_exit.txt fill_manifest_check.txt hashes_elapsed.txt hashes_err.txt hashes_exit.txt hashes_out.txt mutants_chain_elapsed.txt mutants_chain_err.txt mutants_chain_exit.txt mutants_chain_out.txt mutants_join_elapsed.txt mutants_join_err.txt mutants_join_exit.txt mutants_join_out.txt names_cbtext.txt names_elapsed.txt names_err.txt names_exit.txt names_list.txt names_out.txt place_exit.txt seal_exit.txt seal_out.txt selftest_elapsed.txt selftest_err.txt selftest_exit.txt selftest_out.txt standin_elapsed.txt standin_err.txt standin_exit.txt standin_out.txt 
+== processes: steps 0; mutate 0; interp 2565 2608 ; guard-word args 0
+Shell cwd was reset to <repo>
+````
+
+**A Read-tool call** (record 196716): `<scratch>/s/sbuild/step8/w3/win/raw/mutants_chain_out.txt`. The file is
+whole in §6.
+
+**A Read-tool call** (record 196718): `<scratch>/s/sbuild/step8/w3/win/raw/mutants_join_out.txt`. The file is whole
+in §6.
+
+**A Read-tool call** (record 196720): `<scratch>/s/sbuild/step8/w3/win/raw/names_cbtext.txt`. The file is whole in
+§6.
+
+**A Read-tool call** (record 196722): `<session-tmp>/tasks/<bg-2>.output`. The timer's output file, read after its
+task ended (the file was no longer in the session's temporary folder at assembly). Its output, each line's number
+and tab (the tool's) removed:
+
+````text
+timer: PID 57686, 169 s elapsed at the timer's start; the cap at <clock>
+PID 57686 ended, 715 s after its start (by kill -0 every 5 s)
+
+[exited with code 0]
+````
+
+**The laptop's HEAD and status.** (record 196738). The command:
+
+````bash
+cd "$HOME/Documents/code/jspace-lab" || exit 2; echo "HEAD $(git log -1 --format=%h HEAD); origin/main $(git log -1 --format=%h origin/main)"; git status --porcelain | awk '{print substr($0, 1, 2)}' | sort | uniq -c | sed 's/^ */porcelain class count: /'; echo "staged: $(git diff --cached --name-only | wc -l | tr -d ' '); tracked diff: $(git diff --name-only | wc -l | tr -d ' ')"
+````
+
+Printed:
+
+````text
+HEAD 979b258; origin/main 3c85e72
+porcelain class count: 34 ??
+staged: 0; tracked diff: 0
+````
+
+**The raws outside the seal, listed and checked.** (record 196790; the call's description: "List and check the raws
+outside the seal"). The command:
+
+````bash
+P=$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-'); W3="/private/tmp/claude-$(id -u)/$P/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/w3"; cd "$W3" || exit 2; ls win/raw | sed 's|^|win/raw/|' | awk 'NR == FNR { s[$2] = 1; next } !($0 in s)' win/raw/seal_out.txt - > rep/raws_w3_paths.txt; echo "raws outside the seal: $(wc -l < rep/raws_w3_paths.txt | tr -d ' ')"; while IFS= read -r f; do shasum -a 256 -- "$f"; done < rep/raws_w3_paths.txt > rep/raws_w3.sha256; shasum -a 256 -c rep/raws_w3.sha256 | awk '{k[$NF]++} END {for (s in k) printf "shasum -c: %s %d\n", s, k[s]}'; echo "== contents of the small files (one line each)"; while IFS= read -r f; do [ "$f" = win/raw/seal_out.txt ] || printf '%s: %s\n' "${f#win/raw/}" "$(cat -- "$f")"; done < rep/raws_w3_paths.txt; echo "raws_w3.sha256: $(wc -l < rep/raws_w3.sha256 | tr -d ' ') lines, sha256 $(shasum -a 256 < rep/raws_w3.sha256 | cut -c1-64)"
+````
+
+Printed:
+
+````text
+raws outside the seal: 17
+shasum -c: OK 17
+== contents of the small files (one line each)
+check_exit.txt: exit 0
+fill_exit.txt: exit 0
+hashes_elapsed.txt: elapsed 0 s
+hashes_exit.txt: exit 0
+mutants_chain_elapsed.txt: elapsed 712 s
+mutants_chain_exit.txt: exit 0
+mutants_join_elapsed.txt: elapsed 80 s
+mutants_join_exit.txt: exit 0
+names_elapsed.txt: elapsed 0 s
+names_exit.txt: exit 0
+place_exit.txt: exit 0
+seal_exit.txt: exit 0
+selftest_elapsed.txt: elapsed 13 s
+selftest_exit.txt: exit 0
+standin_elapsed.txt: elapsed 29 s
+standin_exit.txt: exit 0
+raws_w3.sha256: 17 lines, sha256 23d17485b783664470ca5084042f574bcc76b6e910955c0a3df3caac40a01bcc
+Shell cwd was reset to <repo>
+````
+
+**The seal's paths, step 9's outputs and two steps' durations.** (record 196804). The command:
+
+````bash
+P=$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-'); T="$HOME/.claude/projects/$P/$CLAUDE_CODE_SESSION_ID.jsonl"; W3="/private/tmp/claude-$(id -u)/$P/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/w3"; echo "seal_out absolute paths: $(/usr/bin/grep -c -e '  /' "$W3/win/raw/seal_out.txt")"; echo "mutants_join_out: $(wc -l < "$W3/win/raw/mutants_join_out.txt" | tr -d ' ') lines, $(wc -c < "$W3/win/raw/mutants_join_out.txt" | tr -d ' ') bytes"; sed -n '196656,196700p' "$T" | jq -n -r '[inputs] as $all | ($all | map(select(.type == "user")) | map(. as $r | .message.content | if type == "array" then .[] else empty end | select(.type == "tool_result") | {(.tool_use_id): $r.timestamp}) | add) as $rt | $all[] | select(.type == "assistant") | .timestamp as $ct | .message.content[]? | select(.type == "tool_use" and .name == "Bash") | select(.input.command | test("[s]teps_w3[.]sh\" [a-z]")) | (.input.command | capture("[s]teps_w3[.]sh\" (?<m>[a-z]+( [a-z0-9]+)?)").m) as $mode | "\($mode): \((($rt[.id] | sub("\\.[0-9]+Z$"; "Z") | fromdateiso8601) - ($ct | sub("\\.[0-9]+Z$"; "Z") | fromdateiso8601))) s call to result"'
+````
+
+Printed:
+
+````text
+seal_out absolute paths: 0
+mutants_join_out: 26 lines, 920 bytes
+mutants join: 82 s call to result
+seal: 1 s call to result
+````
+
+**The report's hash blocks filled and its form checked.** (record 196861; the call's description: "Fill the
+report's hash blocks and check its form"). The command:
+
+````bash
+P=$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-'); W3="/private/tmp/claude-$(id -u)/$P/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/w3"; cd "$W3" || exit 2; [ -e rep/report_w3_v1_prefill.md ] && { echo "prefill copy exists; stop"; exit 2; }; cp rep/report_w3_v1.md rep/report_w3_v1_prefill.md; SS=$(shasum -a 256 < win/raw/seal_out.txt | cut -c1-64); SA="$(printf '%s' "$SS" | cut -c1-8)…$(printf '%s' "$SS" | cut -c61-64)"; RS=$(shasum -a 256 < rep/raws_w3.sha256 | cut -c1-64); RA="$(printf '%s' "$RS" | cut -c1-8)…$(printf '%s' "$RS" | cut -c61-64)"; awk -v ss="$SS" -v sa="$SA" -v ra="$RA" -v sf="win/raw/seal_out.txt" -v rf="rep/raws_w3.sha256" '$0 == "@SEALBLOCK@" { while ((getline l < sf) > 0) print l; close(sf); next } $0 == "@RAWSBLOCK@" { while ((getline l < rf) > 0) print l; close(rf); next } { gsub(/@SEALSHA@/, ss); gsub(/@SEALABBR@/, sa); gsub(/@RAWSSHA@/, ra); print }' rep/report_w3_v1_prefill.md > rep/report_w3_v1.md; f=rep/report_w3_v1.md; echo "holes: $(/usr/bin/grep -c -E -e '@[A-Z0-9]+@' "$f")"; echo "seal sha256 full in it: $(/usr/bin/grep -c -F -e "$SS" "$f"); seal lines found: $(/usr/bin/grep -c -x -F -f win/raw/seal_out.txt "$f"); raws lines found: $(/usr/bin/grep -c -x -F -f rep/raws_w3.sha256 "$f")"; LC_ALL=C sed $'s/[\x80-\xbf]//g' "$f" | LC_ALL=C awk -v f="$f" 'length($0) > 118 {print "WIDE " f ": " NR ": " length($0)}'; echo "tabs $(/usr/bin/grep -c $'\t' "$f"); CR $(/usr/bin/grep -c $'\r' "$f"); trailing spaces $(/usr/bin/grep -c -e ' $' "$f"); guard words $(/usr/bin/grep -c -i -E -e '[o]lmo|[q]wen|[m]lx|[j]lens|[i]pykernel' "$f"); interp name $(/usr/bin/grep -c -i -e '[p]ython' "$f")"; echo "user name $(/usr/bin/grep -c -F -e "${HOME##*/}" "$f"); home $(/usr/bin/grep -c -F -e "$HOME" "$f"); session id $(/usr/bin/grep -c -F -e "$CLAUDE_CODE_SESSION_ID" "$f"); its first part $(/usr/bin/grep -c -F -e "${CLAUDE_CODE_SESSION_ID%%-*}" "$f"); local id $(/usr/bin/grep -c -e '[l]ocal_' "$f"); call id $(/usr/bin/grep -c -e '[t]oolu_' "$f"); uid path $(/usr/bin/grep -c -F -e "claude-$(id -u)" "$f"); email-shaped $(/usr/bin/grep -c -E -e '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][a-z]{2,}' "$f")"; echo "lines $(wc -l < "$f" | tr -d ' '); bytes $(wc -c < "$f" | tr -d ' '); last byte $(tail -c 1 "$f" | od -An -c | tr -d ' '); sha256 $(shasum -a 256 < "$f" | cut -c1-64)"
+````
+
+Printed:
+
+````text
+holes: 0
+seal sha256 full in it: 2; seal lines found: 34; raws lines found: 17
+WIDE rep/report_w3_v1.md: 68: 164
+tabs 0; CR 0; trailing spaces 0; guard words 0; interp name 0
+user name 0; home 0; session id 0; its first part 0; local id 0; call id 0; uid path 0; email-shaped 0
+lines 182; bytes 16735; last byte 
+; sha256 56f90ce366161c6a97e2e0e7bb560f9f7a3b5df9d7a3adc3ba7d6a41c4bc68dd
+Shell cwd was reset to <repo>
+[This command modified 1 file you've previously read: ../../../../..<scratch>/s/sbuild/step8/w3/rep/report_w3_v1.md. Call Read before editing.]
+````
+
+**The report's checks before its sending (1).** (record 196889). The command:
+
+````bash
+P=$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-'); W3="/private/tmp/claude-$(id -u)/$P/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/w3"; cd "$W3" || exit 2; f=rep/report_w3_v1.md; SS=$(shasum -a 256 < win/raw/seal_out.txt | cut -c1-64); echo "holes: $(/usr/bin/grep -c -E -e '@[A-Z0-9]+@' "$f"); seal sha256 full: $(/usr/bin/grep -c -F -e "$SS" "$f"); seal lines: $(/usr/bin/grep -c -x -F -f win/raw/seal_out.txt "$f"); raws lines: $(/usr/bin/grep -c -x -F -f rep/raws_w3.sha256 "$f")"; LC_ALL=C sed $'s/[\x80-\xbf]//g' "$f" | LC_ALL=C awk -v f="$f" 'length($0) > 118 {print "WIDE " f ": " NR ": " length($0)} END {print "width check done"}'; echo "tabs $(/usr/bin/grep -c $'\t' "$f"); CR $(/usr/bin/grep -c $'\r' "$f"); trailing spaces $(/usr/bin/grep -c -e ' $' "$f"); guard words $(/usr/bin/grep -c -i -E -e '[o]lmo|[q]wen|[m]lx|[j]lens|[i]pykernel' "$f"); interp name $(/usr/bin/grep -c -i -e '[p]ython' "$f"); user name $(/usr/bin/grep -c -F -e "${HOME##*/}" "$f"); session id part $(/usr/bin/grep -c -F -e "${CLAUDE_CODE_SESSION_ID%%-*}" "$f")"; echo "lines $(wc -l < "$f" | tr -d ' '); bytes $(wc -c < "$f" | tr -d ' '); sha256 $(shasum -a 256 < "$f" | cut -c1-64)"
+````
+
+Printed:
+
+````text
+holes: 0; seal sha256 full: 2; seal lines: 34; raws lines: 17
+width check done
+tabs 0; CR 0; trailing spaces 0; guard words 0; interp name 0; user name 0; session id part 0
+lines 183; bytes 16741; sha256 dd7fdb0904a3e1db7bf45cad1b3f31875d7c297d9d3177f5982484700d3a7e1b
+Shell cwd was reset to <repo>
+````
+
+**The report's checks before its sending (2).** (record 196930). The command:
+
+````bash
+P=$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-'); W3="/private/tmp/claude-$(id -u)/$P/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/w3"; cd "$W3" || exit 2; f=rep/report_w3_v1.md; SS=$(shasum -a 256 < win/raw/seal_out.txt | cut -c1-64); echo "holes: $(/usr/bin/grep -c -E -e '@[A-Z0-9]+@' "$f"); seal sha256 full: $(/usr/bin/grep -c -F -e "$SS" "$f"); seal lines: $(/usr/bin/grep -c -x -F -f win/raw/seal_out.txt "$f"); raws lines: $(/usr/bin/grep -c -x -F -f rep/raws_w3.sha256 "$f")"; LC_ALL=C sed $'s/[\x80-\xbf]//g' "$f" | LC_ALL=C awk -v f="$f" 'length($0) > 118 {print "WIDE " f ": " NR ": " length($0)} END {print "width check done"}'; echo "tabs $(/usr/bin/grep -c $'\t' "$f"); CR $(/usr/bin/grep -c $'\r' "$f"); trailing spaces $(/usr/bin/grep -c -e ' $' "$f"); guard words $(/usr/bin/grep -c -i -E -e '[o]lmo|[q]wen|[m]lx|[j]lens|[i]pykernel' "$f"); interp name $(/usr/bin/grep -c -i -e '[p]ython' "$f"); user name $(/usr/bin/grep -c -F -e "${HOME##*/}" "$f"); session id part $(/usr/bin/grep -c -F -e "${CLAUDE_CODE_SESSION_ID%%-*}" "$f"); local id $(/usr/bin/grep -c -e '[l]ocal_' "$f"); email-shaped $(/usr/bin/grep -c -E -e '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][a-z]{2,}' "$f")"; echo "lines $(wc -l < "$f" | tr -d ' '); bytes $(wc -c < "$f" | tr -d ' '); sha256 $(shasum -a 256 < "$f" | cut -c1-64)"
+````
+
+Printed:
+
+````text
+holes: 0; seal sha256 full: 2; seal lines: 34; raws lines: 17
+width check done
+tabs 0; CR 0; trailing spaces 0; guard words 0; interp name 0; user name 0; session id part 0; local id 0; email-shaped 0
+lines 186; bytes 16928; sha256 a0b895260790cbb1e7bafd0a6df2655559851630b16c8cdddc4a149b025ddbbd
+Shell cwd was reset to <repo>
+````
+
+The report, as sent (record 196948; the SendMessage tool, to the coordinating session; 186 lines, sha256
+a0b895260790cbb1e7bafd0a6df2655559851630b16c8cdddc4a149b025ddbbd; equal by cmp to `w3/rep/report_w3_v1.md`):
+committed whole as its own raw, `results/raw/2026-12-13_s-step8-w3_report.md`, and not repeated here. The tool's
+result:
+
+````text
+{"success":true,"message":"Forwarded to Claude Desktop's session messaging: Message delivered to session <coordinator-id> (\"<coordinator-title>\"); its turn has started on it. (delivery: delivered; message_id: <message-id>)"}
+````
+
+**The report as sent against its file.** (record 196964; the call's description: "Compare the sent report with its
+file"). The command:
+
+````bash
+P=$(printf '%s' "$HOME/Documents/code/jspace-lab" | tr '/' '-'); T="$HOME/.claude/projects/$P/$CLAUDE_CODE_SESSION_ID.jsonl"; W3="/private/tmp/claude-$(id -u)/$P/$CLAUDE_CODE_SESSION_ID/scratchpad/s/sbuild/step8/w3"; cd "$W3/rep" || exit 2; jq -c --argjson lo 196744 'input_line_number as $n | select($n >= $lo and .type == "assistant") | .message.content[]? | select(.type == "tool_use" and .name == "SendMessage") | {n: $n, id: .id, m: .input.message}' "$T" > sent_report_records.jsonl; echo "records holding a SendMessage call since 196744: $(wc -l < sent_report_records.jsonl | tr -d ' '); distinct calls: $(jq -r '.id' sent_report_records.jsonl | sort -u | wc -l | tr -d ' '); record(s): $(jq -r '.n' sent_report_records.jsonl | tr '\n' ' ')"; head -n 1 sent_report_records.jsonl | jq -j '.m' > sent_report_w3_v1.txt; if cmp -- sent_report_w3_v1.txt report_w3_v1.md; then echo 'cmp EQUAL: the sent report is the file, byte for byte'; fi; echo "sent: $(wc -c < sent_report_w3_v1.txt | tr -d ' ') bytes, $(wc -l < sent_report_w3_v1.txt | tr -d ' ') lines; sha256 $(shasum -a 256 < sent_report_w3_v1.txt | cut -c1-8)…$(shasum -a 256 < sent_report_w3_v1.txt | cut -c61-64)"
+````
+
+Printed:
+
+````text
+records holding a SendMessage call since 196744: 1; distinct calls: 1; record(s): 196948 
+cmp EQUAL: the sent report is the file, byte for byte
+sent: 16928 bytes, 186 lines; sha256 a0b89526…dbbd
+Shell cwd was reset to <repo>
+````
+
+The coordinating session's close check, as it arrived (record 197014; 15 lines; the text between the
+cross-session-message tags):
+
+````text
+W3 CLOSED: my close check PASS (the coordinating session; PI date 2026-12-13), on your end notice "W3 ended; the last step's exit: 0".
+
+By tool, read-only, no interpreter:
+- The repository: HEAD 979b258 on 8c68829; origin/main 3c85e72 (the local ref); nothing staged, no tracked diff; status (GIT_OPTIONAL_LOCKS=0) equal by cmp to the 34-line listing of WK1's precheck; find -newer the grant in the repository, pruned: 0 names.
+- Processes: no interpreter but pid 2565; no marker word in any process's arguments.
+- The ten exit files: exit 0 each. Elapsed: selftest 13 s, hashes 0 s, names 0 s, standin 29 s, mutants chain 712 s, mutants join 80 s; stderr 0 bytes in each of the five that keep one.
+- check: 13 OK of 13. selftest: 441 lines, 440 PASS, 0 FAIL, the last "SELFTEST: ALL PASS (440 of 440)". hashes: 13 lines at ec76ae7d…9af1, WK1's by cmp.
+- names: OVERLAY; UNITS 18; PAIRS A/valence B/valence C/none D/none; UNIVERSE 9; the nine NAME lines in the wrapper's order; COPYBACK_TEXT 9 lines; CAPTURE capacity 2880 d_model 5120 dtype <f4 band 31 (L33..L63); HEADER 128 file 58982528 data 58982400; ARRAYS 31 x 58982528 = 1828458368. names_list.txt is at 14581bcc…0838, equal by cmp to my rebuild and to names_cbtext.txt; win/tmp/names_0 holds copyback_text.txt and gtime alone (the array file gone).
+- fill: set/ holds the seven files; chain_manifest_v1.txt f9fc2877…b528 (41 lines), chain_hashes_v1.txt ec76ae7d…9af1 (13) and chain_s8_v1.sh f3dc9007…7ce7 (297), each equal by cmp to d3's; fill_diff.txt is the three pin lines each way, the self-test's "SELFTEST: ALL PASS (440 of 440)"; fill_manifest_check 41 OK of 41. The four drafted files are at your request's sha256s.
+- standin: "CASES chain-null: 57 of 57 as expected" and "CASES join-null: 30 of 30 as expected"; 0 FAIL lines.
+- mutants: chain "60 KILLED, 0 SURVIVED, 0 ERROR of 60 (+ m00)", join "24 KILLED, 0 SURVIVED, 0 ERROR of 24 (+ m00)", m00 57 of 57 and 30 of 30; each out file equal by cmp to d3's.
+- seal: seal_out.txt, 34 lines, 0c423f7e…684d, no absolute path; shasum -c from W3: 34 OK.
+- New since the grant outside the window's folders: rep/ (report_w3_v1.md, prior_wk1_report.txt) and the parent folders' times; nothing under step8 outside W3.
+
+The window is closed and the battery free. The set is frozen as sealed. Next from you: your report, which I check by tool with your transcript from the grant to the end notice; then I relay the set to the pod session for W1b by sha256.
+````
+
+The coordinating session's check of the report, as it arrived (record 197065; 12 lines; the text between the
+cross-session-message tags):
+
+````text
+W3 REPORT CHECKED: PASS (the coordinating session; PI date 2026-12-13), your report as sent (your record 196948), by tool, read-only, no interpreter.
+
+- The text: 186 lines, 16,928 bytes, equal by cmp to rep/report_w3_v1.md. My copy as received (my record 56656) is the same bytes but its last newline, which my extraction drops; with it, equal by cmp.
+- The hash blocks: the seal's 34 lines equal win/raw/seal_out.txt by cmp; the 17 raws equal rep/raws_w3.sha256 by cmp (23d17485…1bcc), 17 OK from W; win/raw's 34 names are the two blocks' names; the ten exit files hold "exit 0" (28d3b9e8…c320), and the six elapsed files are as you give them.
+- The steps: check_out equals d3's; selftest_out is 441 lines, 39,800 bytes, equal to WK1's, with no guard-word line; hashes_out's lines 1 and 13 are at 6c9bf2d7…b670 and 287b112e…7d89; names_out is 17 lines; names_list and names_cbtext each equal the prediction; set/'s seven equal test_set3's; standin_out is 90 lines, 976 bytes, and line 1 alone differs from d3's; the two test wrappers (runs/t3/world, 7e2b00ce…dd59; runs/w3/world, 436c783a…2719) differ in line 27 alone (COMMIT=d648cb85… against COMMIT=a9896451…), with the frozen wrapper at f3dc9007…7ce7 in both worlds; the mutants outs are 62 lines, 3,009 bytes and 26 lines, 920 bytes, each equal to d3's and r5's.
+- The seal against d3's: with d3's two folders given W3's names (win/test_set3 as set, win/test_raw3 as win/raw), two lines differ, names_out.txt (a1f238e9…db5e, then ce2ea5a9…68a1) and standin_out.txt (593e2941…b185, then 6660d1b1…eb2e). One wording point for W3's entry: before that renaming 24 lines differ each way, because d3's raws sit under win/test_raw3 (W3_RAW) as its set sits under win/test_set3. "Every other line is d3's" holds up to both folders' names; the report names the set's alone.
+- The ten step calls: 196216, 196234, 196247, 196252, 196257, 196265, 196280, 196288, 196656 and 196671, in your order. Each is the request's lines 107-108 with MODE [N] filled: with MODE [N] restored the ten are one form, equal to the two lines joined by "; ". Step 8 ran in the background and step 9 under a 600,000 ms limit. The end-wait's calls are as you give them: 196517's pgrep for the PID, the timer at 196523 on PID 57686, caffeinate -w 57686 at 196622 under a 600,000 ms limit, and 196645's pgrep before step 9. No TaskStop, no Monitor, and kill only as kill -0. Not checked: the end-wait's times (169 s, 715 s).
+- The account, recounted by jq (distinct tool-use ids): 195966-196743, 80 calls (Bash 38, Read 24, Edit 6, update_plan 6, SendMessage 2, ToolSearch 2, Write 1, wrap_up 1). The spans 195966-196143 (20), 196160-196191 (5), 196214-196679 (48) and 196696-196743 (7) are at your counts by tool, with no call in the gaps between them. In Bash commands: no interpreter name, guard word or rm; git in 196738 alone, as log -1 --format=%h (HEAD, origin/main), status --porcelain, diff --cached --name-only and diff --name-only; 14 cd's, each with || exit 2; your six transcript reads at the records you list. In call inputs: the interpreter's name in 196143 alone; no guard word; your session id in 27; my id in your two sends; the end notice at 196679 exactly as sent. In results: the interpreter's name in three (196096, 196128, 196476, the request's Reads); guard words in two (196341, 196343); the user's name in 21, none outside a home path or the project folder's name; your session id in seven. Not checked: the breakdowns within those counts. The Edits and the Write: the tail draft twice, the request twice (before its send), the memory log and its index line, and the report's draft.
+- The laptop now: HEAD 979b258, origin/main 3c85e72; status equal by cmp to the 34-line listing; nothing staged, no tracked diff; nothing in the repository newer than my close note; no steps, mutate or cases process. Since the grant, under step8 outside W3: closek/tmp alone (five names, your account tools' slices, as declared).
+- Your observation: confirmed. By full arguments two processes carry the interpreter's name, 2565 ("pet", the editor's environment tool) and 2608 ("Code Helper (Plugin)"), both children of 2350 (another "Code Helper (Plugin)", the editor's), each running 19 days; neither is the window's. My close check counted by command name, which shows 2565 alone, so its "no interpreter but pid 2565" holds by command name and reads "2565 and 2608" by arguments.
+
+Next: I relay the set to the pod session for W1b now, by the seal and the set's seven sha256s, with your request's lines 12-104 and 231-274 named by line and lines 276-281 quoted. W3's entry, its commit window and the flags to the seat come with the sitting's record, as you say. Nothing is asked of you now; the set stays frozen; re-touch your scratch by 2026-12-17.
+````
+
+## 5. The window's own files, whole
+
+The steps, the names check, the window's manifest, the draft wrapper (step 6's input; `w3/win/raw/fill_diff.txt`,
+§6, is its diff to the set's wrapper), the prediction, and the stand-in harness with its two mutant lists. The set's
+files are their own raws (§1).
+
+`w3/win/steps_w3.sh` (336 lines by wc -l; sha256 cdc0460dcf066c49ed2b1c17f062e0bc6dad3bfcb79c82f74e80654ed76b7a51):
+
+````bash
+#!/bin/bash
+# win/steps_w3.sh -- W3's window (n-build; the routing of PI date 2026-12-12, items 3-5): the chain set v1's
+# model-free steps on a fresh overlay of the kit's commit, 8c68829. Modes, each its own call, in this order; each
+# refuses to run twice:
+#   check      the window's files at their sha256s (win/w3_files.sha256); the commit and its driver's blob in the
+#              repository; WK1's pkg_digest.sh and hashes output at their sha256s, W1''s equal to WK1's; the draft
+#              wrapper's NAMES lines this script's; set/ the four drafted files alone; no run of record yet. No
+#              <interp>.
+#   place N    the overlay win/ov_N: git archive of the commit's chain paths (ARCH, and the model manifest by a
+#              glob pathspec), tar -m; its folders checked by name; the driver at its two pins; the package digest
+#              the BUILD's (WK1's pkg_digest.sh). No <interp>.
+#   selftest N scripts/s_sessions.py --selftest from ov_N: exit 0, stderr empty, the last line ALL PASS (N of N).
+#   hashes N   scripts/s_sessions.py hashes from ov_N: exit 0, stderr empty, equal by cmp to WK1's and W1''s.
+#   names N    win/names_w3.py on ov_N (the wrapper's nine names on stdin): copyback() itself returns the nine, in
+#              order; 18 units; the pairs A/valence B/valence C/none D/none; UNIVERSE 9; the arrays' header measured;
+#              and the text run_gtime writes into copyback.sha256 (:1609) from copyback()'s pairs, equal by cmp to
+#              shasum's output over the nine in that folder, the wrapper's list form (review v1's finding 5).
+#   fill N     no <interp>: the manifest from ov_N by its rule (below), checked by shasum -c in ov_N, 41 of 41 OK;
+#              the hashes file (hashes' output, byte for byte); the draft wrapper's three placeholders filled into
+#              set/chain_s8_v1.sh; the diff from the draft those three lines alone; bash -n; widths.
+#   standin    no <interp>: the stand-in runs of record on set/ (runs/w3): the world, the chain's 57 cases, the
+#              join's 30 cases.
+#   mutants K  no <interp>: K = chain or join: its mutation pass on runs/w3, the null mutant first.
+#   seal       no <interp>: the sha256 of the set, the draft, the window's files, the harness and the window's raws.
+# The manifest's rule (n-build's word): the driver; scripts/n_sessions.py (read as text by the driver's pin checks);
+# the package's eleven files; the closure's eleven, as hashes prints them; data/s/pool/, data/s/ids/ and
+# data/n/gvec/, each file by name; the model manifest (the driver's MODEL_MANIFEST, :80), by a glob; LOCK-s.md,
+# LOCK-n.md and RESULTS.md. 41 paths, sorted in the C locale, each line "<sha256>  <path>", each sha256 of the
+# overlay's bytes read by a redirect, so that no path is in any argv.
+# <interp>: the venv's, reached only by a builtin cd through a glob inside a subshell, as ./<interp> -I -B -u, nice
+# 19, RUNPOD_POD_ID unset, TMPDIR win/tmp (WK1's form; -u, the wrapper's flag, added). Outputs:
+# win/raw/<mode>_{out,err,exit,elapsed}.txt. Paths from the environment and this script's own folder; no identifier
+# in this file. FAIL lines go to stderr.
+set -u
+set -o pipefail
+R="$HOME/Documents/code/jspace-lab"
+K=$(cd -P -- "$(dirname -- "$0")" && pwd -P) || exit 2
+W3=$(cd -P -- "$K/.." && pwd -P) || exit 2
+S8=$(cd -P -- "$W3/.." && pwd -P) || exit 2
+COMMIT=8c68829c834de607f7a93ba5eb5d9e4a4b3ee7f0
+DRIVER_BLOB=253d7e4dc129aecce71bb8f4a4617e3e5b367599
+DRIVER_SHA256=8b99436dc0f50149bc4fb7065b4bde5fd0a414e9e5899097691a7770be75f5d7
+PKG=6c9bf2d7219f7518f2aabcf9710fc899cd6eb97ae449a0cc1a21f00b46e9b670
+PKG_TOOL_SHA256=d4f7b4c1d711911e53c0f1beef2e3c7fc4a73d9a78ff95a7f8df92916e26c3af
+HASHES_OF_RECORD_SHA256=ec76ae7df6900531e9d18f56bfda60a917809395e22276080c6bd0e30cfa9af1
+SFILES="__init__.py guard.py plans.py primitive.py records.py render.py runner.py schema.py selftest.py session.py"
+SFILES="$SFILES testing.py "
+NAMES1="NAMES='gtime_report.json gtime_summary.json records/A__valence.jsonl records/B__valence.jsonl"
+NAMES1="$NAMES1 records/C__none.jsonl"
+NAMES2="records/D__none.jsonl records/identity.json records/invocations.jsonl records/units.jsonl'"
+NAMES="gtime_report.json gtime_summary.json records/A__valence.jsonl records/B__valence.jsonl records/C__none.jsonl"
+NAMES="$NAMES records/D__none.jsonl records/identity.json records/invocations.jsonl records/units.jsonl"
+ARCH="valence_core data/s/pool data/s/ids data/n/gvec scripts/s_sessions.py scripts/n_sessions.py RESULTS.md"
+ARCH="$ARCH LOCK-s.md LOCK-n.md"
+# W3_RAW, W3_SET and W3_RUN move the raws, the fill's outputs and the stand-in runs for a dry run before the grant
+# (fill with stand-in raws, standin); the window sets none of them. A dry run gives W3_RAW and W3_SET as physical
+# paths under W3 (no link on the way): the seal strips W3's physical prefix from them (review v2's finding 9).
+RAWD=${W3_RAW:-$K/raw}
+SETD=${W3_SET:-$W3/set}
+RUN=${W3_RUN:-$W3/runs/w3}
+JOIN="$W3/set/join_s8_v1.sh"
+mode=${1:-}
+n=${2:-}
+O="$K/ov_$n"
+say() { printf '%s\n' "$*"; }
+fail() { printf 'FAIL: %s\n' "$*" >&2; exit 1; }
+sha() { shasum -a 256 < "$1" | cut -d' ' -f1; }
+lines() { wc -l < "$1" | tr -d ' '; }
+passed() { [ -f "$RAWD/$1_exit.txt" ] && [ "$(cat -- "$RAWD/$1_exit.txt")" = "exit 0" ]; }
+fresh() { [ ! -e "$RAWD/$1_out.txt" ] && [ ! -e "$RAWD/$1_exit.txt" ] || fail "$1 ran already"; }
+done_ok() { echo "exit 0" > "$RAWD/$1_exit.txt"; }
+need_n() { [ -n "$n" ] && [[ $n =~ ^[0-9a-z]+$ ]] || fail "usage: steps_w3.sh $mode N"; }
+interp_run() {
+    # interp_run <mode> <args...>: the venv's interpreter, WK1's form with -u; its exit and seconds in files
+    local m=$1 t0
+    shift
+    mkdir -p -- "$RAWD" "$K/tmp" || fail "mkdir"
+    t0=$(date +%s)
+    ( cd "$R"/jl*/.venv/bin && env -u RUNPOD_POD_ID TMPDIR="$K/tmp" nice -n 19 ./python -I -B -u "$@" ) \
+        > "$RAWD/${m}_out.txt" 2> "$RAWD/${m}_err.txt"
+    echo "exit $?" > "$RAWD/${m}_exit.txt"
+    echo "elapsed $(( $(date +%s) - t0 )) s" > "$RAWD/${m}_elapsed.txt"
+    say "$m: $(cat -- "$RAWD/${m}_exit.txt"), $(cat -- "$RAWD/${m}_elapsed.txt")," \
+        "stdout $(lines "$RAWD/${m}_out.txt") lines, stderr $(lines "$RAWD/${m}_err.txt") lines"
+}
+interp_ok() {
+    passed "$1" || fail "$1: not exit 0"
+    [ ! -s "$RAWD/$1_err.txt" ] || fail "$1: stderr not empty"
+}
+widths() {
+    # characters by UTF-8 lead bytes (macOS awk's length counts bytes); 118 at most, no tab
+    LC_ALL=C awk '{ n = 0; for (i = 1; i <= length($0); i++) { c = substr($0, i, 1)
+            if (c < "\200" || c > "\277") n++ }
+        if (n > 118) bad++ } /\t/ { bad++ } END { exit bad > 0 }' "$1"
+}
+
+case "$mode" in
+check)
+    mkdir -p -- "$RAWD" || fail "mkdir"
+    fresh check
+    ( cd -- "$W3" && shasum -a 256 -c win/w3_files.sha256 ) > "$RAWD/check_out.txt" 2>&1 \
+        || fail "the window's files are not at their sha256s"
+    [ "$(/usr/bin/grep -c -E -e ': OK$' "$RAWD/check_out.txt")" = "$(lines "$W3/win/w3_files.sha256")" ] \
+        && [ "$(lines "$RAWD/check_out.txt")" = "$(lines "$W3/win/w3_files.sha256")" ] \
+        || fail "the window's files: not all OK"
+    say "the window's files: $(lines "$RAWD/check_out.txt") of $(lines "$W3/win/w3_files.sha256") OK"
+    [ "$(git -C "$R" rev-parse --verify --quiet "$COMMIT^{commit}")" = "$COMMIT" ] || fail "the commit"
+    [ "$(git -C "$R" rev-parse "$COMMIT:scripts/s_sessions.py")" = "$DRIVER_BLOB" ] || fail "the driver's blob"
+    [ "$(sha "$S8/wk1/pkg_digest.sh")" = "$PKG_TOOL_SHA256" ] || fail "WK1's pkg_digest.sh"
+    [ "$(sha "$S8/wk1/raw/hashes_out.txt")" = "$HASHES_OF_RECORD_SHA256" ] || fail "WK1's hashes output"
+    cmp -s -- "$S8/wk1/raw/hashes_out.txt" "$S8/w1p/raw/hashes_out.txt" || fail "W1''s hashes output is not WK1's"
+    [ "$(/usr/bin/grep -c -x -F -e "$NAMES1" "$W3/draft/chain_s8_v1.sh")" = 1 ] \
+        && [ "$(/usr/bin/grep -c -x -F -e "$NAMES2" "$W3/draft/chain_s8_v1.sh")" = 1 ] \
+        || fail "the draft wrapper's NAMES lines are not this script's"
+    FOUR="chain_cmd_v1.txt chain_files_v1.txt chain_note_v1.md join_s8_v1.sh "
+    [ "$(LC_ALL=C ls "$SETD" | tr '\n' ' ')" = "$FOUR" ] || fail "set/ is not the four drafted files"
+    [ ! -e "$RUN" ] || fail "runs/w3 exists"
+    done_ok check
+    say "PASS: check"
+    ;;
+place)
+    need_n
+    passed check || fail "check has not passed"
+    fresh place
+    [ ! -e "$O" ] || fail "the overlay exists"
+    mkdir -p -- "$O" "$RAWD" || fail "mkdir"
+    # shellcheck disable=SC2086
+    git -C "$R" archive "$COMMIT" -- $ARCH ':(glob)data/*/manifest.json' | tar -x -m -C "$O" || fail "the archive"
+    [ "$(LC_ALL=C ls "$O" | tr '\n' ' ')" = "LOCK-n.md LOCK-s.md RESULTS.md data scripts valence_core " ] \
+        || fail "the overlay's top folder"
+    [ "$(LC_ALL=C ls "$O/valence_core/s" | tr '\n' ' ')" = "$SFILES" ] || fail "valence_core/s"
+    [ "$(LC_ALL=C ls "$O/scripts" | tr '\n' ' ')" = "n_sessions.py s_sessions.py " ] || fail "scripts/"
+    [ "$(LC_ALL=C ls "$O/data/s/pool" | tr '\n' ' ')" = "drop_list.json gpool.json plans.jsonl pool.jsonl " ] \
+        || fail "data/s/pool/"
+    [ "$(LC_ALL=C ls "$O/data/s/ids" | tr '\n' ' ')" = "MANIFEST.json passages.jsonl segments.json " ] \
+        || fail "data/s/ids/"
+    [ "$(ls "$O/data/n/gvec" | wc -l | tr -d ' ')" = 6 ] && [ -f "$O/data/n/gvec/directions_L32.npy" ] \
+        && [ -f "$O/data/n/gvec/gvec.json" ] || fail "data/n/gvec/"
+    [ "$(ls "$O/data" | wc -l | tr -d ' ')" = 3 ] && [ "$(LC_ALL=C ls "$O/data/s" | tr '\n' ' ')" = "ids pool " ] \
+        && [ "$(ls "$O/data/n" | tr '\n' ' ')" = "gvec " ] || fail "data/"
+    set -- "$O"/data/*/manifest.json
+    [ $# = 1 ] && [ -f "$1" ] || fail "the model manifest: not one file"
+    [ "$(sha "$O/scripts/s_sessions.py")" = "$DRIVER_SHA256" ] || fail "the driver's sha256"
+    [ "$(git hash-object --no-filters -- "$O/scripts/s_sessions.py")" = "$DRIVER_BLOB" ] || fail "the driver's blob"
+    [ "$(bash "$S8/wk1/pkg_digest.sh" "$O")" = "$PKG" ] || fail "the package digest"
+    done_ok place
+    say "PASS: ov_$n placed: the commit's chain paths; the driver at its sha256 and blob; the package digest" \
+        "the BUILD's"
+    ;;
+selftest)
+    need_n
+    passed place || fail "place has not passed"
+    fresh selftest
+    interp_run selftest "$O/scripts/s_sessions.py" --selftest
+    LAST=$(tail -n 1 -- "$RAWD/selftest_out.txt")
+    say "selftest's last line: $LAST"
+    interp_ok selftest
+    [[ $LAST =~ ^SELFTEST:\ ALL\ PASS\ \(([0-9]+)\ of\ ([0-9]+)\)$ ]] \
+        && [ "${BASH_REMATCH[1]}" = "${BASH_REMATCH[2]}" ] || fail "selftest: the last line is not ALL PASS (N of N)"
+    say "PASS: selftest"
+    ;;
+hashes)
+    need_n
+    passed selftest || fail "selftest has not passed"
+    fresh hashes
+    interp_run hashes "$O/scripts/s_sessions.py" hashes
+    interp_ok hashes
+    cmp -s -- "$RAWD/hashes_out.txt" "$S8/wk1/raw/hashes_out.txt" || fail "hashes: not WK1's (cmp)"
+    cmp -s -- "$RAWD/hashes_out.txt" "$S8/w1p/raw/hashes_out.txt" || fail "hashes: not W1''s (cmp)"
+    say "PASS: hashes, equal by cmp to WK1's and W1''s; sha256 $(sha "$RAWD/hashes_out.txt")"
+    ;;
+names)
+    need_n
+    passed hashes || fail "hashes has not passed"
+    fresh names
+    [ ! -e "$K/tmp/names_$n" ] || fail "the names folder exists"
+    mkdir -p -- "$K/tmp" || fail "mkdir"
+    # shellcheck disable=SC2086
+    printf '%s\n' $NAMES > "$K/tmp/names_in_$n.txt"
+    interp_run names "$K/names_w3.py" "$O" "$K/tmp/names_$n" < "$K/tmp/names_in_$n.txt"
+    interp_ok names
+    # shellcheck disable=SC2086
+    [ "$(sed -n 's/^NAME //p' "$RAWD/names_out.txt")" = "$(printf '%s\n' $NAMES)" ] \
+        || fail "copyback()'s names are not the wrapper's nine, in its order"
+    for want in 'UNITS 18' 'PAIRS A/valence B/valence C/none D/none' 'UNIVERSE 9'; do
+        [ "$(/usr/bin/grep -c -x -F -e "$want" "$RAWD/names_out.txt")" = 1 ] || fail "names: no line \"$want\""
+    done
+    [ "$(/usr/bin/grep -c -E -e '^HEADER [0-9]+ file [0-9]+ data [0-9]+$' "$RAWD/names_out.txt")" = 1 ] \
+        || fail "names: no HEADER line"
+    read -r _h HB _f FB _d DB <<< "$(/usr/bin/grep -E -e '^HEADER ' "$RAWD/names_out.txt")"
+    [ $((HB + DB)) = "$FB" ] || fail "names: the header and the data do not make the file"
+    [ "$(/usr/bin/grep -c -x -F -e 'COPYBACK_TEXT 9 lines' "$RAWD/names_out.txt")" = 1 ] \
+        || fail "names: no line \"COPYBACK_TEXT 9 lines\""
+    # the join's two forms on one folder: run_gtime's text (:1609) and the wrapper's list (shasum in the base folder)
+    NF="$K/tmp/names_$n"
+    [ -f "$NF/copyback_text.txt" ] && [ ! -L "$NF/copyback_text.txt" ] || fail "names: no copyback_text.txt"
+    cp -- "$NF/copyback_text.txt" "$RAWD/names_cbtext.txt" || fail "names: cp"
+    # shellcheck disable=SC2086
+    ( cd -- "$NF/gtime" && shasum -a 256 -- $NAMES ) > "$RAWD/names_list.txt" || fail "names: shasum over the nine"
+    [ "$(lines "$RAWD/names_list.txt")" = 9 ] || fail "names: the list is not nine lines"
+    cmp -s -- "$RAWD/names_list.txt" "$RAWD/names_cbtext.txt" \
+        || fail "names: the wrapper's list form is not copyback.sha256's text (:1609)"
+    /usr/bin/grep -E -e '^(UNITS|PAIRS|UNIVERSE|CAPTURE|HEADER|ARRAYS|COPYBACK_TEXT) ' "$RAWD/names_out.txt"
+    say "the list form: shasum's output over the nine equal by cmp to copyback.sha256's text; sha256" \
+        "$(sha "$RAWD/names_list.txt")"
+    say "PASS: names: copyback() returns the wrapper's nine in its order; header $HB bytes; the list form equal"
+    ;;
+fill)
+    need_n
+    passed names || fail "names has not passed"
+    fresh fill
+    for f in chain_manifest_v1.txt chain_hashes_v1.txt chain_s8_v1.sh; do
+        [ ! -e "$SETD/$f" ] || fail "set/$f exists"
+    done
+    mkdir -p -- "$K/tmp" || fail "mkdir"
+    MP="$K/tmp/manifest_paths_$n.txt"
+    [ ! -e "$MP" ] || fail "the manifest's path list exists"
+    [ "$(sed '1d;$d' "$RAWD/hashes_out.txt" | wc -l | tr -d ' ')" = 11 ] || fail "the closure: not 11 paths"
+    {
+        printf '%s\n' scripts/s_sessions.py scripts/n_sessions.py LOCK-s.md LOCK-n.md RESULTS.md
+        for f in $SFILES; do printf 'valence_core/s/%s\n' "$f"; done
+        sed '1d;$d' "$RAWD/hashes_out.txt" | cut -d' ' -f2
+        ( cd -- "$O" && for p in data/s/pool/* data/s/ids/* data/n/gvec/* data/*/manifest.json; do
+            printf '%s\n' "$p"; done )
+    } | LC_ALL=C sort > "$MP" || fail "the manifest's paths"
+    [ "$(lines "$MP")" = 41 ] && [ "$(LC_ALL=C sort -u "$MP" | wc -l | tr -d ' ')" = 41 ] \
+        || fail "the manifest's paths: not 41 distinct"
+    [ "$(/usr/bin/grep -c -E -e '^data/s/pool/' "$MP")" = 4 ] \
+        && [ "$(/usr/bin/grep -c -E -e '^data/s/ids/' "$MP")" = 3 ] \
+        && [ "$(/usr/bin/grep -c -E -e '^data/n/gvec/' "$MP")" = 6 ] \
+        && [ "$(/usr/bin/grep -c -E -e '^data/[^/]+/manifest\.json$' "$MP")" = 1 ] \
+        && [ "$(/usr/bin/grep -c -E -e '^valence_core/s/' "$MP")" = 11 ] || fail "the manifest's paths: the counts"
+    while IFS= read -r p; do
+        [ -f "$O/$p" ] && [ ! -L "$O/$p" ] || fail "the overlay holds no regular file at a manifest path"
+        printf '%s  %s\n' "$(shasum -a 256 < "$O/$p" | cut -d' ' -f1)" "$p"
+    done < "$MP" > "$SETD/chain_manifest_v1.txt"
+    ( cd -- "$O" && shasum -a 256 -c "$SETD/chain_manifest_v1.txt" ) > "$RAWD/fill_manifest_check.txt" 2>&1 \
+        || fail "the manifest: shasum -c in ov_$n"
+    [ "$(/usr/bin/grep -c -E -e ': OK$' "$RAWD/fill_manifest_check.txt")" = 41 ] \
+        && [ "$(lines "$RAWD/fill_manifest_check.txt")" = 41 ] || fail "the manifest: not 41 of 41 OK"
+    cp -- "$RAWD/hashes_out.txt" "$SETD/chain_hashes_v1.txt" \
+        && cmp -s -- "$RAWD/hashes_out.txt" "$SETD/chain_hashes_v1.txt" || fail "the hashes file"
+    MSHA=$(sha "$SETD/chain_manifest_v1.txt")
+    HSHA=$(sha "$SETD/chain_hashes_v1.txt")
+    LAST=$(tail -n 1 -- "$RAWD/selftest_out.txt")
+    case $LAST in *"'"* | *@@* | *\\*) fail "the self-test's last line holds a quote, a backslash or @@" ;; esac
+    Q="'"
+    L1="MANIFEST_SHA256=@@MANIFEST_SHA256@@" L2="HASHES_SHA256=@@HASHES_SHA256@@" \
+        L3="SELFTEST_LAST=${Q}@@SELFTEST_LAST@@${Q}" N1="MANIFEST_SHA256=$MSHA" N2="HASHES_SHA256=$HSHA" \
+        N3="SELFTEST_LAST=${Q}${LAST}${Q}" awk '
+        $0 == ENVIRON["L1"] { print ENVIRON["N1"]; a++; next }
+        $0 == ENVIRON["L2"] { print ENVIRON["N2"]; b++; next }
+        $0 == ENVIRON["L3"] { print ENVIRON["N3"]; c++; next }
+        { print }
+        END { if (a != 1 || b != 1 || c != 1) exit 1 }' "$W3/draft/chain_s8_v1.sh" > "$SETD/chain_s8_v1.sh" \
+        || fail "the fill: the three placeholder lines, not once each"
+    diff -- "$W3/draft/chain_s8_v1.sh" "$SETD/chain_s8_v1.sh" > "$RAWD/fill_diff.txt"
+    [ "$(/usr/bin/grep -c -E -e '^< ' "$RAWD/fill_diff.txt")" = 3 ] \
+        && [ "$(/usr/bin/grep -c -E -e '^> ' "$RAWD/fill_diff.txt")" = 3 ] \
+        || fail "the fill: not three lines each way"
+    [ "$(/usr/bin/grep -c -F -e '@@' "$SETD/chain_s8_v1.sh")" = 0 ] || fail "the fill: a placeholder is left"
+    bash -n "$SETD/chain_s8_v1.sh" || fail "the filled wrapper: bash -n"
+    widths "$SETD/chain_s8_v1.sh" && widths "$SETD/chain_manifest_v1.txt" || fail "a line over 118 or a tab"
+    say "the manifest: 41 paths, 41 of 41 OK in ov_$n; sha256 $MSHA"
+    say "the hashes file: hashes' output byte for byte; sha256 $HSHA"
+    say "the self-test's last line: $LAST"
+    sed -n '/^[<>] /p' "$RAWD/fill_diff.txt"
+    say "the filled wrapper: sha256 $(sha "$SETD/chain_s8_v1.sh"), $(lines "$SETD/chain_s8_v1.sh") lines"
+    done_ok fill
+    say "PASS: fill"
+    ;;
+standin)
+    passed fill || fail "fill has not passed"
+    fresh standin
+    [ ! -e "$RUN" ] || fail "runs/w3 exists"
+    t0=$(date +%s)
+    { bash "$W3/standin/cases.sh" world "$RUN" "$SETD/chain_s8_v1.sh" \
+        && bash "$W3/standin/cases.sh" run "$RUN" "$RUN/world/chain_s8_v1.test.sh" chain-null \
+        && bash "$W3/standin/join_cases.sh" "$RUN" "$JOIN" join-null; } \
+        > "$RAWD/standin_out.txt" 2> "$RAWD/standin_err.txt"
+    rc=$?
+    echo "elapsed $(( $(date +%s) - t0 )) s" > "$RAWD/standin_elapsed.txt"
+    [ "$rc" = 0 ] || fail "standin: exit $rc"
+    [ "$(/usr/bin/grep -c -x -F -e 'CASES chain-null: 57 of 57 as expected' "$RAWD/standin_out.txt")" = 1 ] \
+        && [ "$(/usr/bin/grep -c -x -F -e 'CASES join-null: 30 of 30 as expected' "$RAWD/standin_out.txt")" = 1 ] \
+        || fail "standin: not 57 of 57 and 30 of 30"
+    /usr/bin/grep -E -e '^(WORLD:|CASES) ' "$RAWD/standin_out.txt"
+    done_ok standin
+    say "PASS: standin ($(cat -- "$RAWD/standin_elapsed.txt"))"
+    ;;
+mutants)
+    case $n in
+    chain) MF="$W3/standin/mutants.txt"; WANT='MUTANTS chain: 60 KILLED, 0 SURVIVED, 0 ERROR of 60 (+ m00)' ;;
+    join) MF="$W3/standin/join_mutants.txt"; WANT='MUTANTS join: 24 KILLED, 0 SURVIVED, 0 ERROR of 24 (+ m00)' ;;
+    *) fail "usage: steps_w3.sh mutants chain|join" ;;
+    esac
+    passed standin || fail "standin has not passed"
+    fresh "mutants_$n"
+    t0=$(date +%s)
+    if [ "$n" = chain ]; then
+        bash "$W3/standin/mutate.sh" chain "$RUN" "$MF"
+    else
+        bash "$W3/standin/mutate.sh" join "$RUN" "$MF" "$JOIN"
+    fi > "$RAWD/mutants_${n}_out.txt" 2> "$RAWD/mutants_${n}_err.txt"
+    rc=$?
+    echo "elapsed $(( $(date +%s) - t0 )) s" > "$RAWD/mutants_${n}_elapsed.txt"
+    tail -n 1 -- "$RAWD/mutants_${n}_out.txt"
+    [ "$rc" = 0 ] || fail "mutants $n: exit $rc"
+    [ "$(tail -n 1 -- "$RAWD/mutants_${n}_out.txt")" = "$WANT" ] || fail "mutants $n: not every mutant killed"
+    done_ok "mutants_$n"
+    say "PASS: mutants $n ($(cat -- "$RAWD/mutants_${n}_elapsed.txt"))"
+    ;;
+seal)
+    passed mutants_chain && passed mutants_join || fail "the mutation passes have not passed"
+    fresh seal
+    # the set's and the raws' folders relative to W3 (set/ and win/raw/ in the window; a dry run's own otherwise)
+    S=${SETD#"$W3"/}
+    Q=${RAWD#"$W3"/}
+    [ "$S" != "$SETD" ] && [ "$Q" != "$RAWD" ] || fail "seal: the set's or the raws' folder is outside W3"
+    ( cd -- "$W3" && shasum -a 256 -- "$S/chain_s8_v1.sh" "$S/chain_manifest_v1.txt" "$S/chain_hashes_v1.txt" \
+        "$S/chain_cmd_v1.txt" "$S/chain_files_v1.txt" "$S/join_s8_v1.sh" "$S/chain_note_v1.md" draft/chain_s8_v1.sh \
+        win/steps_w3.sh win/names_w3.py win/w3_files.sha256 standin/interp standin/cases.sh standin/join_cases.sh \
+        standin/mutate.sh standin/mutants.txt standin/join_mutants.txt "$Q/check_out.txt" \
+        "$Q/selftest_out.txt" "$Q/selftest_err.txt" "$Q/hashes_out.txt" "$Q/hashes_err.txt" \
+        "$Q/names_out.txt" "$Q/names_err.txt" "$Q/names_list.txt" "$Q/names_cbtext.txt" \
+        "$Q/fill_manifest_check.txt" "$Q/fill_diff.txt" "$Q/standin_out.txt" "$Q/standin_err.txt" \
+        "$Q/mutants_chain_out.txt" "$Q/mutants_chain_err.txt" "$Q/mutants_join_out.txt" "$Q/mutants_join_err.txt" \
+        ) > "$RAWD/seal_out.txt" || fail "seal"
+    cat -- "$RAWD/seal_out.txt"
+    done_ok seal
+    say "PASS: seal ($(lines "$RAWD/seal_out.txt") files)"
+    ;;
+*)
+    fail "usage: steps_w3.sh check | place N | selftest N | hashes N | names N | fill N | standin | mutants K | seal"
+    ;;
+esac
+````
+
+`w3/win/names_w3.py` (75 lines by wc -l; sha256 f75c5eeb2b11afb6baaf1ce65a1a0c54ec86476e6ddf7972efbf7cfc27faaa43):
+
+````text
+"""W3's window, mode names (n-build, PI date 2026-12-12). Model-free; nothing here loads weights or touches a box.
+
+(1) The chain's by-name list against copyback() itself (scripts/s_sessions.py:879-891). The wrapper's nine names
+    come on stdin, one per line. Each is created under a new gtime folder holding its own name's bytes (so that the
+    nine sha256s differ), with a stray name and a capture array's name beside them, both empty. copyback() runs on
+    that folder with G-TIME-s's units (gtime_units(GTIME_DRAWS)) and a store that has the real Store's path rules
+    (valence_core/s/records.py:121-137), made without the store's constructor: names need no stage identity.
+    UNIVERSE is 5 plus the stage's arm-direction pairs, the driver's own self-test's count of copyback()'s names
+    (s_sessions.py:2455). The text run_gtime writes into copyback.sha256 from those pairs (its own expression,
+    s_sessions.py:1609, encoded as write_text_once encodes, :866) goes to <scratch>/copyback_text.txt, for the
+    window to compare by cmp with shasum's output over the nine in that folder: the join's two forms, compared
+    before the box (review v1's finding 5).
+(2) The capture arrays' header: the store's call (records.py:159, np.lib.format.open_memmap, the store's dtype,
+    [capture_capacity("A"), D_MODEL]) on one file in the scratch folder, removed after.
+The driver is loaded by importlib's recipe for a source file, entered in sys.modules before it runs (review v1's
+finding 1: its dataclasses resolve their string annotations through sys.modules).
+
+Usage: <interp> -I -B -u names_w3.py <overlay> <new scratch folder> < names. Prints lines and writes only in the
+new scratch folder; any failure raises.
+"""
+import importlib.util
+import os
+import sys
+from pathlib import Path
+
+ov = Path(sys.argv[1]).resolve()
+scratch = Path(sys.argv[2])
+names = [ln for ln in sys.stdin.read().splitlines() if ln]
+
+spec = importlib.util.spec_from_file_location("s_sessions_w3", ov / "scripts" / "s_sessions.py")
+drv = importlib.util.module_from_spec(spec)
+sys.modules[spec.name] = drv                 # before it runs: @dataclass reads sys.modules[cls.__module__]
+spec.loader.exec_module(drv)                 # the module's own code: its REPO (the overlay) first on the path
+import numpy as np                           # noqa: E402
+from valence_core.s import records, schema   # noqa: E402
+
+for mod in (drv, records, schema):
+    if not Path(mod.__file__).resolve().is_relative_to(ov):
+        raise SystemExit(f"STOP: {mod.__name__} is not the overlay's")
+print(f"OVERLAY the driver, records and schema are the overlay's ({len(names)} names on stdin)")
+
+units = drv.gtime_units(drv.GTIME_DRAWS)
+pairs = sorted({(a, u["direction_id"]) for u in units for a in u["arms"]})
+scratch.mkdir()                              # refuses if it exists
+gt = scratch / "gtime"
+(gt / "records").mkdir(parents=True)
+for n in names:
+    (gt / n).write_bytes(n.encode("utf-8"))
+(gt / "records" / ".nfs0000000000000001").write_bytes(b"")
+(gt / "records" / "A__valence.L33.npy").write_bytes(b"")
+store = records.Store.__new__(records.Store)
+store.root, store.units = gt / "records", units
+print(f"UNITS {len(units)}")
+print("PAIRS " + " ".join(f"{a}/{d}" for a, d in pairs))
+print(f"UNIVERSE {5 + len(pairs)}")
+cb = drv.copyback(gt, store)
+for _sha, rel in cb:
+    print(f"NAME {rel}")
+text = "".join(f"{sha}  {rel}\n" for sha, rel in cb)          # run_gtime's own expression (s_sessions.py:1609)
+(scratch / "copyback_text.txt").write_bytes(text.encode("utf-8"))   # write_text_once's encoding (:866)
+print(f"COPYBACK_TEXT {len(cb)} lines")
+
+cap = schema.capture_capacity("A")
+dt = np.dtype(records.DTYPE)
+p = scratch / "A__valence.L33.npy.creating"
+arr = np.lib.format.open_memmap(p, mode="w+", dtype=records.DTYPE, shape=(cap, schema.D_MODEL))
+off = int(arr.offset)
+arr.flush()
+del arr
+size = p.stat().st_size
+os.remove(p)
+band = list(schema.BAND)
+print(f"CAPTURE capacity {cap} d_model {schema.D_MODEL} dtype {dt.str} band {len(band)} (L{band[0]}..L{band[-1]})")
+print(f"HEADER {off} file {size} data {cap * schema.D_MODEL * dt.itemsize}")
+print(f"ARRAYS {len(band)} x {size} = {len(band) * size}")
+````
+
+`w3/win/w3_files.sha256` (13 lines by wc -l; sha256
+911ce15a81bf6df5e5fb710614c01b200d5ec05e7c3d8ce71a8d611c6dd116bd):
+
+````text
+7ca7c02b007ada03386f77e84a144b00061e13a72a63626f68013f1b450416c1  draft/chain_s8_v1.sh
+e989c1dd2a62165aa445b3b8b92826e4963a596e2f3fc61609c23472950a3b19  set/chain_cmd_v1.txt
+a25d19eb677f13d4b1ec3e32e9492ae57bc0014e7c6e1beebb04e8f10e95d1e8  set/chain_files_v1.txt
+be9ba106585381dda0e9295d8ebb010cdb58a78008544358fc9818e078535e07  set/chain_note_v1.md
+91cce13726560232055b06453785f865f4195eabde7d117500e082347957b72a  set/join_s8_v1.sh
+cdc0460dcf066c49ed2b1c17f062e0bc6dad3bfcb79c82f74e80654ed76b7a51  win/steps_w3.sh
+f75c5eeb2b11afb6baaf1ce65a1a0c54ec86476e6ddf7972efbf7cfc27faaa43  win/names_w3.py
+ffd87f0e8db7f9c87aafc541d6cb0ca88626fe333e0b4fcaace7a9556e9522f8  standin/interp
+37064d6b118a4f86b140b939c11258a3db7898899a023a5371b5b54d9f6b69cf  standin/cases.sh
+c5590b40ec1f28b9dbb2d5ea4aa182e37977b6429c0514a44a6dd76a71c580fd  standin/join_cases.sh
+fcbd088251e60e405ecc32a6536548ce15cfd574ad4153fdf0691d78f9de4834  standin/mutate.sh
+9eaef20fde989ac525f20d8a58e9e6744585f87e9969e1fefc82aea9f9771f1e  standin/mutants.txt
+9213058d3567ae97f4e187a13f6f84e32f5729355905a98d670f793e5cd38b48  standin/join_mutants.txt
+````
+
+`w3/draft/chain_s8_v1.sh` (297 lines by wc -l; sha256
+7ca7c02b007ada03386f77e84a144b00061e13a72a63626f68013f1b450416c1):
+
+````bash
+#!/usr/bin/env bash
+# chain_s8_v1.sh -- PROPOSAL-s v0.2 section 8, steps 8 and 9, on the characterized box: step 8's chain, launch set v1
+# (n-build's W3, PI date 2026-12-12). One process, launched once and detached by the pod session; every command in
+# the foreground, in order, each awaited; nothing started in the background. In order:
+#   0  the arguments, the tools, the set's two files at their pins, the copy at COMMIT and clean, its driver at the
+#      pins, the work folder and the commands' TMPDIR absent: any failure is a refusal, exit 2, nothing written;
+#   1  pre: the manifest (shasum -c in the copy), the self-test, the hashes (equal to the laptop's), the copy again;
+#   2  site, PI-2's box half (D3);
+#   3  G-TIME-s (gtime), only on site's PASS end line, read by name here, site.json at its sha256 (D3);
+#   4  the by-name list (B) into the G-TIME-s raw, gtime.log, in every case (the seat's raw of 2026-12-12 on the
+#      BUILD, item 3; its raw of 2026-12-12 on the kit, section 3): copyback()'s nine names, each where it exists,
+#      never a listing;
+#   5  G-VER (s) (gver), only when gtime exited 0, 3 or 5 and gtime.end holds one line of its form whose end state
+#      agrees with the exit (D4; item 3); gver checks the three sha256s itself;
+#   6  the copy again, the TMPDIR removed when empty, and the chain's end line, last, in <work>/chain.end.
+# Usage: bash chain_s8_v1.sh <copy> <interpreter> <work> <local tmp>
+#   <copy>         the fresh checkout at COMMIT, where the commands run
+#   <interpreter>  the interpreter's path, an executable file
+#   <work>         the chain's work folder, new: its logs, the commands' folders site/, gtime/ and gver/, chain.end
+#   <local tmp>    a folder on the box's local disk that resolves to itself; the commands' TMPDIR is made in it, new
+# The launch sources /workspace/env.sh; this script never does. Exit: 0 site PASS, gtime COMPLETE and gver PASS;
+# 3 and 5 the same with gtime PAUSE or CAP; 4 any other end (a STOP for the seat); 2 a refusal (no end line).
+set -u
+umask 022
+
+# ---- the pins: the frozen set's values (the stand-in harness rewrites this block alone) ----
+COMMIT=8c68829c834de607f7a93ba5eb5d9e4a4b3ee7f0
+DRIVER_BLOB=253d7e4dc129aecce71bb8f4a4617e3e5b367599
+DRIVER_SHA256=8b99436dc0f50149bc4fb7065b4bde5fd0a414e9e5899097691a7770be75f5d7
+MANIFEST_SHA256=@@MANIFEST_SHA256@@
+HASHES_SHA256=@@HASHES_SHA256@@
+SELFTEST_LAST='@@SELFTEST_LAST@@'
+# ---- end of the pins ----
+
+CUBLAS=:4096:8
+DRIVER=scripts/s_sessions.py
+# copyback()'s names (scripts/s_sessions.py:879-891), relative to gtime's folder, in its order (sorted by name): the
+# report, the timing summary, and the store's (valence_core/s/records.py:121-137) one records file per arm and
+# direction of the stage's eighteen units (A and B under valence; C and D under none: schema.py:118-122), its
+# identity, its invocations and its units. No capture array.
+NAMES='gtime_report.json gtime_summary.json records/A__valence.jsonl records/B__valence.jsonl records/C__none.jsonl
+records/D__none.jsonl records/identity.json records/invocations.jsonl records/units.jsonl'
+N_NAMES=9
+LIST_HEAD='==== BY-NAME LIST s8 v1: begin ===='
+LIST_TAIL='==== BY-NAME LIST s8 v1: end ===='
+HEX64='[0-9a-f]{64}'
+SITE_RE="^SITE PASS \(a\) \(b\) \(c\) \(d\) site\.json ($HEX64)\$"
+GTIME_RE="^G-TIME-s END (COMPLETE|PAUSE|CAP) gtime_report\.json $HEX64 gtime_summary\.json $HEX64"
+GTIME_RE="$GTIME_RE copyback\.sha256 $HEX64\$"
+
+say() { printf '%s\n' "$*"; }
+refuse() { say "REFUSED before the chain: $*"; exit 2; }
+
+plain_path() {
+    # absolute; letters, digits and _ . / - alone; no "//", no "/./", no "..", no trailing "/" or "/."
+    [[ $1 =~ ^/[A-Za-z0-9_./-]+$ ]] || return 1
+    case $1 in *//* | */ | *..* | */./* | */.) return 1 ;; esac
+    return 0
+}
+
+sha_of() {
+    # a regular file's sha256, or nothing
+    local h rest
+    [ -f "$1" ] && [ ! -L "$1" ] || return 1
+    read -r h rest < <(shasum -a 256 -- "$1") || return 1
+    [[ $h =~ ^$HEX64$ ]] || return 1
+    printf '%s' "$h"
+}
+
+one_line() {
+    # a regular file of exactly one newline-terminated line: the line; else nothing, and a failure
+    [ -f "$1" ] && [ ! -L "$1" ] || return 1
+    [ "$(wc -l < "$1" | tr -d ' ')" = 1 ] || return 1
+    [ "$(tail -c 1 -- "$1" | wc -l | tr -d ' ')" = 1 ] || return 1
+    head -n 1 -- "$1"
+}
+
+copy_clean() {
+    # the copy's status, with the global excludes file off, no file-system monitor and no optional lock: no line,
+    # exit 0. Status trusts the index's flags: a path outside a sparse copy's patterns is never reported (the note)
+    local st
+    st=$(git --no-optional-locks -c core.excludesFile=/dev/null -c core.fsmonitor=false -C "$COPY" \
+        status --porcelain --ignored --untracked-files=all 2>&1) || return 1
+    [ -z "$st" ]
+}
+
+# ---- 0: the arguments, the tools, the set, the copy; a refusal writes nothing ----
+[ "$#" -eq 4 ] || refuse "four arguments, <copy> <interpreter> <work> <local tmp>; $# given"
+COPY=$1
+INTERP=$2
+WORK=$3
+LTMP=$4
+for a in "$COPY" "$INTERP" "$WORK" "$LTMP"; do
+    plain_path "$a" || refuse "an argument off the grammar (absolute; letters, digits, _ . / -): $a"
+done
+for t in git shasum cmp head tail wc tr mkdir rmdir dirname basename; do
+    command -v "$t" > /dev/null 2>&1 || refuse "the tool $t is absent"
+done
+SET_DIR=$(cd -P -- "$(dirname -- "$0")" && pwd -P) || refuse "this script's folder does not resolve"
+MANIFEST=$SET_DIR/chain_manifest_v1.txt
+HASHES=$SET_DIR/chain_hashes_v1.txt
+[ "$(sha_of "$MANIFEST")" = "$MANIFEST_SHA256" ] \
+    || refuse "chain_manifest_v1.txt beside this script is not at its pin"
+[ "$(sha_of "$HASHES")" = "$HASHES_SHA256" ] \
+    || refuse "chain_hashes_v1.txt beside this script is not at its pin"
+[ -f "$INTERP" ] && [ -x "$INTERP" ] || refuse "the interpreter is not an executable file: $INTERP"
+[ -d "$COPY" ] && [ ! -L "$COPY" ] || refuse "the copy is not a folder: $COPY"
+HEAD_ID=$(git -C "$COPY" rev-parse --verify -q HEAD 2> /dev/null) || refuse "the copy has no HEAD: $COPY"
+[ "$HEAD_ID" = "$COMMIT" ] || refuse "the copy's HEAD is $HEAD_ID, not $COMMIT"
+BLOB_ID=$(git -C "$COPY" rev-parse --verify -q "HEAD:$DRIVER" 2> /dev/null) \
+    || refuse "the copy has no $DRIVER at HEAD"
+[ "$BLOB_ID" = "$DRIVER_BLOB" ] || refuse "the copy's $DRIVER at HEAD is blob $BLOB_ID, not $DRIVER_BLOB"
+[ "$(sha_of "$COPY/$DRIVER")" = "$DRIVER_SHA256" ] || refuse "the copy's $DRIVER is not at $DRIVER_SHA256"
+copy_clean || refuse "the copy is not clean (status --porcelain --ignored --untracked-files=all): $COPY"
+[ -d "$LTMP" ] && [ ! -L "$LTMP" ] || refuse "the local tmp is not a folder: $LTMP"
+[ "$(cd -P -- "$LTMP" && pwd -P)" = "$LTMP" ] || refuse "the local tmp does not resolve to itself: $LTMP"
+RUN_TMP=$LTMP/s8-tmp-$(basename -- "$WORK")
+[ ! -e "$WORK" ] && [ ! -L "$WORK" ] || refuse "the work folder exists: $WORK"
+[ ! -e "$RUN_TMP" ] && [ ! -L "$RUN_TMP" ] || refuse "the commands' TMPDIR exists: $RUN_TMP"
+[ -d "$(dirname -- "$WORK")" ] || refuse "the work folder's parent is not a folder: $WORK"
+mkdir -- "$WORK" || refuse "mkdir of the work folder failed: $WORK"
+if ! mkdir -- "$RUN_TMP"; then
+    rmdir -- "$WORK"
+    refuse "mkdir of the commands' TMPDIR failed: $RUN_TMP"
+fi
+
+say "chain s8 v1: the work folder $WORK, new; the commands' TMPDIR $RUN_TMP, new, on the local disk"
+say "== 0 the set and the copy"
+say "chain_manifest_v1.txt: sha256 $MANIFEST_SHA256, as pinned"
+say "chain_hashes_v1.txt: sha256 $HASHES_SHA256, as pinned"
+say "$(git --version)"
+say "the copy: HEAD $HEAD_ID; $DRIVER blob $BLOB_ID, sha256 $DRIVER_SHA256, as pinned; clean"
+say "RUNPOD_POD_ID: ${RUNPOD_POD_ID-<unset>} (each command checks it)"
+say "CUBLAS_WORKSPACE_CONFIG before this script: ${CUBLAS_WORKSPACE_CONFIG-<unset>}; exported now as $CUBLAS"
+export CUBLAS_WORKSPACE_CONFIG=$CUBLAS
+export TMPDIR=$RUN_TMP
+
+PRE=PASS
+SITE_E=not-started
+SITE_H=absent
+SITE_OK=0
+GTIME_E=not-started
+GTIME_H=absent
+GVER_E=not-started
+GVER_H=absent
+LIST_K=0
+LIST_BAD=0
+END_CLEAN=1
+
+run_cmd() {
+    # the driver in the copy, isolated, writing no bytecode and unbuffered (its printer is print, so a log holds
+    # every line written before any end, in order): stdout <work>/<name>.log, stderr <work>/<name>.err
+    local name=$1 t0=$SECONDS
+    shift
+    (cd -- "$COPY" && exec "$INTERP" -I -B -u "$DRIVER" "$@") > "$WORK/$name.log" 2> "$WORK/$name.err" < /dev/null
+    RC=$?
+    say "$name: exit $RC, $((SECONDS - t0)) s"
+}
+
+# ---- 1: pre ----
+N_MAN=$(wc -l < "$MANIFEST" | tr -d ' ')
+say "== 1 the manifest: shasum -a 256 -c in the copy, $N_MAN lines"
+(cd -- "$COPY" && shasum -a 256 -c -- "$MANIFEST") > "$WORK/manifest.log" 2>&1
+RC=$?
+N_OK=0
+while IFS= read -r L; do
+    case $L in *': OK') N_OK=$((N_OK + 1)) ;; esac
+done < "$WORK/manifest.log"
+if [ "$RC" -eq 0 ] && [ "$N_MAN" -gt 0 ] && [ "$N_OK" = "$N_MAN" ]; then
+    say "manifest: $N_OK of $N_MAN OK"
+else
+    PRE=STOP
+    say "STOP in the chain: the manifest: exit $RC, $N_OK of $N_MAN OK"
+fi
+if [ "$PRE" = PASS ]; then
+    say "== 2 the self-test (TMPDIR on the local disk)"
+    run_cmd selftest --selftest
+    LAST=$(tail -n 1 -- "$WORK/selftest.log")
+    if [ "$RC" -eq 0 ] && [ "$LAST" = "$SELFTEST_LAST" ]; then
+        say "selftest: $LAST, as predicted"
+    else
+        PRE=STOP
+        say "STOP in the chain: the self-test: exit $RC; its last line: $LAST"
+    fi
+fi
+if [ "$PRE" = PASS ]; then
+    say "== 3 hashes, against the laptop's (cmp)"
+    run_cmd hashes hashes
+    if [ "$RC" -eq 0 ] && cmp -s -- "$WORK/hashes.log" "$HASHES"; then
+        say "hashes: equal to the laptop's"
+    else
+        PRE=STOP
+        say "STOP in the chain: hashes: exit $RC; its output is not the laptop's"
+    fi
+fi
+if [ "$PRE" = PASS ]; then
+    if copy_clean; then
+        say "the copy after the self-test and hashes: clean"
+    else
+        PRE=STOP
+        say "STOP in the chain: the copy is not clean after the self-test and hashes"
+    fi
+fi
+
+# ---- 2: site ----
+if [ "$PRE" = PASS ]; then
+    say "== 4 site (PI-2's box half; D3)"
+    run_cmd site site --out "$WORK/site"
+    SITE_E=$RC
+    if H=$(sha_of "$WORK/site/site.end"); then SITE_H=$H; fi
+    if [ "$SITE_E" = 0 ] && LINE=$(one_line "$WORK/site/site.end") && [[ $LINE =~ $SITE_RE ]] \
+        && [ "$(sha_of "$WORK/site/site.json")" = "${BASH_REMATCH[1]}" ]; then
+        SITE_OK=1
+        say "site: its PASS end line, read by name: $LINE"
+    else
+        say "STOP in the chain: site exit $SITE_E, site.end $SITE_H: no PASS end line; G-TIME-s does not start"
+    fi
+fi
+
+# ---- 3: G-TIME-s ----
+if [ "$SITE_OK" = 1 ]; then
+    say "== 5 G-TIME-s, on site's PASS end line; its stdout the G-TIME-s raw, gtime.log"
+    run_cmd gtime gtime --out "$WORK/gtime" --site "$WORK/site"
+    GTIME_E=$RC
+    if H=$(sha_of "$WORK/gtime/gtime.end"); then GTIME_H=$H; fi
+fi
+
+# ---- 4: the by-name list, in every case ----
+say "== 6 the by-name list into gtime.log: copyback()'s $N_NAMES names, each where it exists, never a listing"
+LOG=$WORK/gtime.log
+if [ -s "$LOG" ] && [ "$(tail -c 1 -- "$LOG" | wc -l | tr -d ' ')" = 0 ]; then
+    printf '\n' >> "$LOG"
+fi
+printf '%s\n' "$LIST_HEAD" >> "$LOG"
+for NAME in $NAMES; do
+    if [ -f "$WORK/gtime/$NAME" ] && [ ! -L "$WORK/gtime/$NAME" ]; then
+        if (cd -- "$WORK/gtime" && shasum -a 256 -- "$NAME") >> "$LOG"; then
+            LIST_K=$((LIST_K + 1))
+        else
+            LIST_BAD=1
+            say "STOP in the chain: the list: shasum failed on $NAME"
+        fi
+    fi
+done
+printf '%s\n' "$LIST_TAIL" >> "$LOG"
+say "the list: $LIST_K of $N_NAMES names"
+
+# ---- 5: G-VER (s) ----
+GVER_GO=0
+STATE=
+if LINE=$(one_line "$WORK/gtime/gtime.end") && [[ $LINE =~ $GTIME_RE ]]; then
+    # gtime exited 0, 3 or 5, its end state the exit's (0 COMPLETE, 3 PAUSE, 5 CAP)
+    STATE=${BASH_REMATCH[1]}
+    case "$GTIME_E:${BASH_REMATCH[1]}" in
+    0:COMPLETE | 3:PAUSE | 5:CAP) GVER_GO=1 ;;
+    esac
+fi
+if [ "$GVER_GO" = 1 ]; then
+    say "== 7 G-VER (s), on G-TIME-s's end line: $LINE"
+    run_cmd gver gver --out "$WORK/gver" --gtime "$WORK/gtime"
+    GVER_E=$RC
+    if H=$(sha_of "$WORK/gver/gver.json"); then GVER_H=$H; fi
+    say "gver's last line: $(tail -n 1 -- "$WORK/gver.log")"
+elif [ -n "$STATE" ]; then
+    say "STOP in the chain: gtime exit $GTIME_E, gtime.end $GTIME_H: an end line of its form, end state $STATE," \
+        "not exit ${GTIME_E}'s; G-VER (s) does not start"
+elif [ "$GTIME_E" != not-started ]; then
+    say "STOP in the chain: gtime exit $GTIME_E, gtime.end $GTIME_H: no end line of its form;" \
+        "G-VER (s) does not start"
+fi
+
+# ---- 6: the end ----
+say "== 8 the end"
+if copy_clean; then
+    say "the copy at the end: clean"
+else
+    END_CLEAN=0
+    say "STOP in the chain: the copy at the end is not clean"
+fi
+if rmdir -- "$RUN_TMP" 2> /dev/null; then
+    say "the commands' TMPDIR removed, empty"
+else
+    say "the commands' TMPDIR left as it is: not empty"
+fi
+CODE=4
+if [ "$PRE" = PASS ] && [ "$SITE_OK" = 1 ] && [ "$GVER_E" = 0 ] && [ "$LIST_BAD" = 0 ] && [ "$END_CLEAN" = 1 ]; then
+    case $GTIME_E in
+    0) CODE=0 ;;
+    3) CODE=3 ;;
+    5) CODE=5 ;;
+    esac
+fi
+END="CHAIN s8 v1 END: pre $PRE; site $SITE_E site.end $SITE_H; gtime $GTIME_E gtime.end $GTIME_H;"
+END="$END list $LIST_K of $N_NAMES; gver $GVER_E gver.json $GVER_H"
+printf '%s\n' "$END" > "$WORK/chain.end"
+say "$END"
+exit "$CODE"
+````
+
+`w3/pred/names_list_pred.txt` (9 lines by wc -l; sha256
+14581bcc15878df6f51ad4ca1c4b489cf0cae3ca1f94afbf5c79fe81ac7b0838):
+
+````text
+3a12bd23646b28ffc93eadb6eb68002dddfa452b9af52838a2d21e45fd626d68  gtime_report.json
+cda395e52a2537b4b8f40fe5720a89b3ad7371d59bef1d3a9d4a11f8b9ccb08e  gtime_summary.json
+95827d37a541fb2d66553e9ff4995c5c6fb59f2f56fe776a323c05683ae7f857  records/A__valence.jsonl
+76f6b75b47952b49cd6dc07d660e4ab979697f76dc3148c5797e75323c9d4fea  records/B__valence.jsonl
+47460785e70775702d30951c72e54dd90caf11c10150976c45596080623500ae  records/C__none.jsonl
+f46a54b5a5c6b31fe4ff88b4a595ee0ebc0b0ffa3dcf681b92846cb4f1a30c46  records/D__none.jsonl
+5634340a2345ede5d4614e621a15a699e64050685b39e8e44c03bf7b86de503c  records/identity.json
+2be39332809e15f0bed6458362664d290377d4d183ab277845e8cddedb0efd2d  records/invocations.jsonl
+11d04ac905fcc38a44f0e465561a98b6a31127997502a7ce00406443d4e98f9c  records/units.jsonl
+````
+
+`w3/standin/interp` (139 lines by wc -l; sha256 ffd87f0e8db7f9c87aafc541d6cb0ca88626fe333e0b4fcaace7a9556e9522f8):
+
+````bash
+#!/usr/bin/env bash
+# standin/interp -- the stand-in interpreter for chain_s8_v1.sh's cases (n-build's W3, PI date 2026-12-12). It acts
+# the driver's five commands by the case's scenario file, $STANDIN_SCENARIO, one line per command, "<command>
+# <behavior>", and appends each call's arguments to $STANDIN_CALLS. Bash and shell tools only: no real interpreter
+# runs, no model, nothing outside the case's folder. It first holds the wrapper to its form: the flags, the driver's
+# path, the folder it runs in, TMPDIR, the cuBLAS setting and each command's options as COMMAND_OPTIONS
+# (scripts/s_sessions.py:2813-2815) has them; any difference is exit 99, which no case expects.
+set -u
+fail() { printf 'STANDIN FAIL: %s\n' "$*" >&2; exit 99; }
+[ "$#" -ge 5 ] || fail "too few arguments: $#"
+[ "$1" = -I ] && [ "$2" = -B ] && [ "$3" = -u ] && [ "$4" = scripts/s_sessions.py ] || fail "the flags or the driver"
+shift 4
+[ "$(pwd -P)" = "$STANDIN_COPY_REAL" ] || fail "the folder is not the copy"
+[ "${TMPDIR-}" = "$STANDIN_TMPDIR" ] && [ -d "$TMPDIR" ] || fail "TMPDIR"
+[ "${CUBLAS_WORKSPACE_CONFIG-}" = ":4096:8" ] || fail "CUBLAS_WORKSPACE_CONFIG"
+[ /dev/stdin -ef /dev/null ] || fail "stdin is not /dev/null"
+CMD=$1
+printf '%s\n' "$*" >> "$STANDIN_CALLS"
+BEH=$(awk -v c="$CMD" '$1 == c { print $2; exit }' "$STANDIN_SCENARIO")
+[ -n "$BEH" ] || fail "an unexpected call: $CMD"
+W=$STANDIN_WORK
+NAMES='gtime_report.json gtime_summary.json records/A__valence.jsonl records/B__valence.jsonl records/C__none.jsonl
+records/D__none.jsonl records/identity.json records/invocations.jsonl records/units.jsonl'
+sha() { shasum -a 256 -- "$1" | cut -d' ' -f1; }
+
+case $CMD in
+--selftest)
+    [ "$#" -eq 1 ] || fail "--selftest takes nothing"
+    case $BEH in
+    pass | dirty)
+        printf 'PASS one\nPASS two\nPASS three\nSELFTEST: ALL PASS (3 of 3)\n'
+        [ "$BEH" = dirty ] && printf 'x\n' > untracked_by_selftest.txt
+        exit 0 ;;
+    fail) printf 'PASS one\nFAIL two\nSELFTEST: 1 FAILED (1 of 2 passed)\n'; exit 4 ;;
+    count) printf 'PASS one\nPASS two\nSELFTEST: ALL PASS (2 of 2)\n'; exit 0 ;;
+    passfail) printf 'PASS one\nPASS two\nPASS three\nSELFTEST: ALL PASS (3 of 3)\n'; exit 1 ;;
+    esac ;;
+hashes)
+    [ "$#" -eq 1 ] || fail "hashes takes nothing"
+    case $BEH in
+    equal) cat -- "$STANDIN_HASHES_OF_RECORD"; exit 0 ;;
+    differ) printf 'not the hashes of record\n'; exit 0 ;;
+    equalfail) cat -- "$STANDIN_HASHES_OF_RECORD"; exit 4 ;;
+    esac ;;
+site)
+    [ "$#" -eq 3 ] && [ "$2" = --out ] && [ "$3" = "$W/site" ] || fail "site's options"
+    O=$3
+    if [ "$BEH" = refused ]; then printf 'REFUSED before site: a stand-in refusal\n'; exit 2; fi
+    [ -e "$O" ] && { printf 'REFUSED before site: site writes a new folder: this one exists\n'; exit 2; }
+    mkdir -- "$O" "$O/gver-trial" || fail "site: mkdir"
+    printf '{"schema": "s-site-v1", "stand-in": true}\n' > "$O/site.json"
+    printf '{"second": true}\n' > "$O/second.json"
+    printf '{"identity": "trial"}\n' > "$O/gver-trial/identity.json"
+    printf '{"gver": "trial"}\n' > "$O/gver-trial/gver.json"
+    S=$(sha "$O/site.json")
+    P="SITE PASS (a) (b) (c) (d) site.json $S"
+    printf 'IDENTITY gver-trial (never of record)\nREPORT site.json %s\n' "$S"
+    case $BEH in
+    pass) printf '%s\n' "$P" > "$O/site.end"; printf '%s\n' "$P"; exit 0 ;;
+    stop) printf 'site: no end line; G-TIME-s does not start (a STOP for the seat)\n'; exit 4 ;;
+    noend0) exit 0 ;;
+    badsha) printf 'SITE PASS (a) (b) (c) (d) site.json %064d\n' 0 > "$O/site.end"; exit 0 ;;
+    twolines) printf '%s\n%s\n' "$P" "$P" > "$O/site.end"; exit 0 ;;
+    junk) printf '%s\nx' "$P" > "$O/site.end"; exit 0 ;;
+    stopwithend) printf '%s\n' "$P" > "$O/site.end"; exit 4 ;;
+    three) printf 'SITE PASS (a) (b) (c) site.json %s\n' "$S" > "$O/site.end"; exit 0 ;;
+    trailing) printf '%s x\n' "$P" > "$O/site.end"; exit 0 ;;
+    esac ;;
+gtime)
+    [ "$#" -eq 5 ] && [ "$2" = --out ] && [ "$3" = "$W/gtime" ] && [ "$4" = --site ] && [ "$5" = "$W/site" ] \
+        || fail "gtime's options"
+    O=$3
+    if [ "$BEH" = refused ]; then printf 'REFUSED before G-TIME-s: a stand-in refusal\n'; exit 2; fi
+    [ -e "$O" ] && { printf 'REFUSED before G-TIME-s: gtime writes a new folder: this one exists\n'; exit 2; }
+    mkdir -- "$O" "$O/records" || fail "gtime: mkdir"
+    printf 'IDENTITY time %064d: cap 28800000 ms; 18 units, 30 sessions\n' 0
+    printf 'launch 0 unit 7 arm A session 2 read 1 kinds shadow,steered rel/TAU <blind> ms 812\n'
+    RECS='identity.json units.jsonl invocations.jsonl A__valence.jsonl B__valence.jsonl C__none.jsonl D__none.jsonl'
+    case $BEH in
+    stop | crash) RECS='identity.json units.jsonl invocations.jsonl A__valence.jsonl B__valence.jsonl' ;;
+    partial) RECS='identity.json units.jsonl invocations.jsonl A__valence.jsonl B__valence.jsonl' ;;
+    esac
+    for N in $RECS; do printf '{"stand-in": "%s"}\n' "$N" > "$O/records/$N"; done
+    for L in 33 34 35; do printf 'npy' > "$O/records/A__valence.L$L.npy"; done
+    [ "$BEH" = stray ] && printf 'stray\n' > "$O/records/A__valence.L36.npy.creating"
+    if [ "$BEH" = link ]; then
+        # a record name left as a link to a regular file beside it: never on the wrapper's list
+        mv -- "$O/records/units.jsonl" "$O/records/units.data" && ln -s -- units.data "$O/records/units.jsonl" \
+            || fail "gtime: the link"
+    fi
+    printf '{"end_state": "stand-in"}\n' > "$O/gtime_report.json"
+    case $BEH in
+    stop) printf 'STOP in G-TIME-s: RuntimeError: a stand-in stop\n'; exit 4 ;;
+    crash) printf 'launch 1 unit 3 arm B session 9 read 4 ki'; kill -9 $$ ;;
+    esac
+    printf '{"schema": "s-gtime-summary-v1"}\n' > "$O/gtime_summary.json"
+    (cd -- "$O" && for N in $NAMES; do [ -f "$N" ] && shasum -a 256 -- "$N"; done) > "$O/copyback.sha256"
+    # a name that exists but cannot be read, after copyback.sha256: the wrapper's shasum fails on it
+    [ "$BEH" = unreadable ] && chmod 000 "$O/records/units.jsonl"
+    STATE=COMPLETE
+    RC=0
+    case $BEH in
+    pause) STATE=PAUSE; RC=3 ;;
+    cap) STATE=CAP; RC=5 ;;
+    mismatch) RC=3 ;;
+    mismatch5) STATE=PAUSE; RC=5 ;;
+    esac
+    HR=$(sha "$O/gtime_report.json")
+    HS=$(sha "$O/gtime_summary.json")
+    HC=$(sha "$O/copyback.sha256")
+    LINE="G-TIME-s END $STATE gtime_report.json $HR gtime_summary.json $HS copyback.sha256 $HC"
+    [ "$BEH" = malformed ] && LINE="G-TIME-s END COMPLETE gtime_report.json $HR gtime_summary.json $HS"
+    [ "$BEH" = malformed2 ] && LINE="G-TIME-s END COMPLETE gtime_report.json $HR copyback.sha256 $HC"
+    [ "$BEH" = trailing ] && LINE="$LINE x"
+    case $BEH in
+    noend) ;;
+    twoline) printf '%s\n%s\n' "$LINE" "$LINE" > "$O/gtime.end" ;;
+    nonl) printf '%s' "$LINE" > "$O/gtime.end" ;;
+    *) printf '%s\n' "$LINE" > "$O/gtime.end" ;;
+    esac
+    while read -r H N; do printf 'COPY-BACK %s %s\n' "$H" "$N"; done < "$O/copyback.sha256"
+    printf '%s\n' "$LINE"
+    exit "$RC" ;;
+gver)
+    [ "$#" -eq 5 ] && [ "$2" = --out ] && [ "$3" = "$W/gver" ] && [ "$4" = --gtime ] && [ "$5" = "$W/gtime" ] \
+        || fail "gver's options"
+    O=$3
+    if [ "$BEH" = refused ]; then printf 'REFUSED before G-VER (s): a stand-in refusal\n'; exit 2; fi
+    mkdir -p -- "$O" || fail "gver: mkdir"
+    printf '{"schema": "s-gver-v1", "status": "%s"}\n' "$BEH" > "$O/gver.json"
+    printf 'RECORD %s %s\n' "$O/gver.json" "$(sha "$O/gver.json")"
+    case $BEH in
+    pass) printf 'G-VER (s) PASS\n'; exit 0 ;;
+    passdirty) printf 'x\n' > "$STANDIN_COPY_REAL/untracked_by_gver.txt"; printf 'G-VER (s) PASS\n'; exit 0 ;;
+    passtmp) printf 'x\n' > "$TMPDIR/left_by_gver.txt"; printf 'G-VER (s) PASS\n'; exit 0 ;;
+    stop) printf 'G-VER (s) STOP: a STOP for the seat; LOCK-s v1.0 waits on it\n'; exit 4 ;;
+    esac ;;
+esac
+fail "no behavior $BEH for $CMD"
+````
+
+`w3/standin/cases.sh` (458 lines by wc -l; sha256 37064d6b118a4f86b140b939c11258a3db7898899a023a5371b5b54d9f6b69cf):
+
+````bash
+#!/usr/bin/env bash
+# standin/cases.sh -- chain_s8_v1.sh's stand-in cases (n-build's W3, PI date 2026-12-12). Bash and shell tools only;
+# the stand-in interpreter (standin/interp) acts the driver; every file is written under the run folder, in scratch.
+#   bash cases.sh world <run> <wrapper>       build the stand-in world in <run>/world from the wrapper as drafted:
+#                                            a git repo of two commits (stand-in identity), the set's two files,
+#                                            and the test wrapper, the wrapper with its pin block alone rewritten
+#   bash cases.sh run <run> <wrapper> <label> [first]
+#                                            run every case against <wrapper> (the test wrapper, or a mutant of
+#                                            it), each in <run>/<label>/<case>; one line per case, then the total;
+#                                            "first": stop at the first case not as expected
+# Every case that ends with a gtime.end, whatever its form or gtime's exit, also runs the set's join
+# (../set/join_s8_v1.sh) on its two files, as the note's section 8 runs it: EQUAL, or the case's STOP line. With no
+# gtime.end there is no join (a copyback.sha256 there is not of record). Each case may also name a line the out file
+# must hold once (E_HAS) and a line it must not hold (E_LACKS).
+# The run folder must not exist before "world"; a label's folder must not exist before "run".
+set -u
+MODE=${1-}
+RUN=${2-}
+HERE=$(cd -P -- "$(dirname -- "$0")" && pwd -P)
+JOIN=$(cd -P -- "$HERE/../set" && pwd -P)/join_s8_v1.sh
+JOIN_EQ='JOIN s8 v1: EQUAL: 9 names, each at one sha256 in both lists, the block equal to copyback.sha256 byte for'
+JOIN_EQ="$JOIN_EQ byte"
+NAMES='gtime_report.json gtime_summary.json records/A__valence.jsonl records/B__valence.jsonl records/C__none.jsonl
+records/D__none.jsonl records/identity.json records/invocations.jsonl records/units.jsonl'
+LIST_HEAD='==== BY-NAME LIST s8 v1: begin ===='
+LIST_TAIL='==== BY-NAME LIST s8 v1: end ===='
+LAST='SELFTEST: ALL PASS (3 of 3)'
+PIN_KEYS='COMMIT:2 DRIVER_BLOB:2 DRIVER_SHA256:2 HASHES_SHA256:2 MANIFEST_SHA256:2 SELFTEST_LAST:2 '
+die() { printf 'CASES STOP: %s\n' "$*"; exit 3; }
+sha() { shasum -a 256 -- "$1" | cut -d' ' -f1; }
+hof() { if [ -f "$1" ] && [ ! -L "$1" ]; then sha "$1"; else printf 'absent'; fi; }
+BASH5=$(command -v bash)
+"$BASH5" -c '[ "${BASH_VERSINFO[0]}" -ge 5 ]' || die "bash 5 is not first on PATH"
+case $RUN in /*) ;; *) die "the run folder by an absolute path" ;; esac
+[ -f "$JOIN" ] || die "no join beside the harness: $JOIN"
+export HOME=$RUN/world/home
+
+build_world() {
+    local wrapper=$1 W=$RUN/world c1 c2 blob dsha msha hsha
+    [ ! -e "$RUN" ] || die "the run folder exists"
+    mkdir -p -- "$W/origin" "$W/set" "$RUN/shim" "$W/home" || die "mkdir"
+    ln -s -- "$BASH5" "$RUN/shim/bash" || die "the shim"
+    (
+        cd -- "$W/origin" || exit 1
+        export HOME=$W/home
+        git -c init.defaultBranch=main init -q . || exit 1
+        mkdir -p scripts data/s valence_core/s || exit 1
+        printf '# the stand-in driver\n' > scripts/s_sessions.py
+        printf 'the stand-in lock\n' > LOCK-s.md
+        printf '{}\n' > data/s/a.json
+        printf '# a stand-in module\n' > valence_core/s/x.py
+        git add -A && git -c user.name=standin -c user.email=standin commit -q -m one || exit 1
+        printf '{"b": 1}\n' > data/s/b.json
+        git add -A && git -c user.name=standin -c user.email=standin commit -q -m two || exit 1
+    ) || die "the origin repo"
+    c2=$(git -C "$W/origin" rev-parse HEAD)
+    c1=$(git -C "$W/origin" rev-parse HEAD~1)
+    blob=$(git -C "$W/origin" rev-parse HEAD:scripts/s_sessions.py)
+    dsha=$(sha "$W/origin/scripts/s_sessions.py")
+    (cd -- "$W/origin" && shasum -a 256 -- LOCK-s.md data/s/a.json data/s/b.json scripts/s_sessions.py \
+        valence_core/s/x.py) > "$W/set/chain_manifest_v1.txt" || die "the manifest"
+    printf 'stand-in hashes of record\n%s valence_core/s/x.py\n' "$(sha "$W/origin/valence_core/s/x.py")" \
+        > "$W/set/chain_hashes_v1.txt"
+    cp -- "$W/set/chain_hashes_v1.txt" "$W/hashes_of_record.txt" || die "cp"
+    msha=$(sha "$W/set/chain_manifest_v1.txt")
+    hsha=$(sha "$W/set/chain_hashes_v1.txt")
+    printf '%s\n' "$c1" > "$W/c1"
+    printf '%s\n' "$c2" > "$W/c2"
+    printf '%s\n' "$blob" > "$W/blob"
+    printf '%s\n' "$dsha" > "$W/dsha"
+    printf '%s\n' "$msha" > "$W/msha"
+    printf '%s\n' "$hsha" > "$W/hsha"
+    cp -R -- "$W/origin" "$W/copy_c2" && git -C "$W/copy_c2" checkout -q --detach "$c2" || die "copy_c2"
+    cp -R -- "$W/origin" "$W/copy_c1" && git -C "$W/copy_c1" checkout -q --detach "$c1" || die "copy_c1"
+    pins "$wrapper" "$W/chain_s8_v1.test.sh" "$c2" "$blob" "$dsha" "$msha" "$hsha" "$LAST"
+    cp -- "$wrapper" "$W/chain_s8_v1.frozen.sh" || die "cp"
+    printf 'WORLD: commits %s %s; the test wrapper %s\n' "${c1:0:8}" "${c2:0:8}" "$(sha "$W/chain_s8_v1.test.sh")"
+}
+
+pins() {
+    # the wrapper with its six pin lines rewritten, between the block's two marker lines, and nothing else
+    local src=$1 dst=$2 n
+    P_COMMIT=$3 P_BLOB=$4 P_DSHA=$5 P_MSHA=$6 P_HSHA=$7 P_LAST=$8 awk '
+        /^# ---- the pins: / { inb = 1; print; next }
+        /^# ---- end of the pins ----$/ { inb = 0; print; next }
+        inb && /^COMMIT=/ { print "COMMIT=" ENVIRON["P_COMMIT"]; n++; next }
+        inb && /^DRIVER_BLOB=/ { print "DRIVER_BLOB=" ENVIRON["P_BLOB"]; n++; next }
+        inb && /^DRIVER_SHA256=/ { print "DRIVER_SHA256=" ENVIRON["P_DSHA"]; n++; next }
+        inb && /^MANIFEST_SHA256=/ { print "MANIFEST_SHA256=" ENVIRON["P_MSHA"]; n++; next }
+        inb && /^HASHES_SHA256=/ { print "HASHES_SHA256=" ENVIRON["P_HSHA"]; n++; next }
+        inb && /^SELFTEST_LAST=/ { print "SELFTEST_LAST='"'"'" ENVIRON["P_LAST"] "'"'"'"; n++; next }
+        { print }
+        END { if (n != 6) exit 1 }' "$src" > "$dst" || die "the pins: not six lines rewritten in $dst"
+    n=$(diff -- "$src" "$dst" | awk '/^[<>] / { c++ } END { print c + 0 }')
+    [ "$n" -le 12 ] || die "the pins: $n lines differ"
+}
+
+# ---- the cases: name, then what each sets ----
+CASES='c01 c02 c03 c04 c05 c06 c07 c08 c09 c10 c11 c12 c13 c14 c15 c16 c17 c18 c19 c20 c21 c22 c23 c24 c25 c26
+c27 c28 c29 c30 c31 c32 c33 c34 c35 c36 c37 c38 c39 c40 c41 c42 c43 c44 c45 c46 c47 c48 c49 c50 c51 c52 c53 c54 c55
+c56 c57'
+NOFORM=': no end line of its form; G-VER (s) does not start'
+ALL5='--selftest pass
+hashes equal
+site pass
+gtime complete
+gver pass'
+def() {
+    # SCEN: the scenario; SETUP: one keyword; EXP: exit, calls, pre, site, gtime, gver, k; REASON: a refusal's;
+    # E_TMP: the TMPDIR removed or left; E_HAS: a line the out file holds once; E_LACKS: a line it does not hold;
+    # E_LISTSTOP: a list STOP expected; E_JOIN: on a gtime.end, EQUAL or the join's STOP line (none, the join
+    # skipped: no case uses it)
+    SCEN=$ALL5 SETUP=none REASON= E_EXIT=0 E_CALLS='--selftest hashes site gtime gver' E_PRE=PASS E_SITE=0
+    E_GTIME=0 E_GVER=0 E_K=9 E_TMP=removed E_HAS= E_LACKS= E_LISTSTOP=0 E_JOIN=EQUAL DESC=
+    case $1 in
+    c01) DESC='the whole chain: site PASS, G-TIME-s COMPLETE, G-VER (s) PASS' ;;
+    c02) DESC='G-TIME-s PAUSE, G-VER (s) PASS'; SCEN=${ALL5/gtime complete/gtime pause}; E_EXIT=3; E_GTIME=3 ;;
+    c03) DESC='G-TIME-s CAP, G-VER (s) PASS'; SCEN=${ALL5/gtime complete/gtime cap}; E_EXIT=5; E_GTIME=5 ;;
+    c04) DESC='G-VER (s) STOP'; SCEN=${ALL5/gver pass/gver stop}; E_EXIT=4; E_GVER=4 ;;
+    c05) DESC='G-VER (s) refused'; SCEN=${ALL5/gver pass/gver refused}; E_EXIT=4; E_GVER=2 ;;
+    c06) DESC='G-TIME-s STOP after its preparation: no end line; the report and part of the store exist'
+        SCEN=${ALL5/gtime complete/gtime stop}; E_EXIT=4; E_GTIME=4; E_GVER=not-started; E_K=6
+        E_CALLS='--selftest hashes site gtime' ;;
+    c07) DESC='G-TIME-s killed mid-line (SIGKILL): no end line; the block on a line of its own'
+        SCEN=${ALL5/gtime complete/gtime crash}; E_EXIT=4; E_GTIME=137; E_GVER=not-started; E_K=6
+        E_CALLS='--selftest hashes site gtime' ;;
+    c08) DESC='G-TIME-s refused: nothing of it written; an empty block after its line'
+        SCEN=${ALL5/gtime complete/gtime refused}; E_EXIT=4; E_GTIME=2; E_GVER=not-started; E_K=0
+        E_CALLS='--selftest hashes site gtime' ;;
+    c09) DESC='G-TIME-s exit 3 with a COMPLETE end line: G-VER (s) does not start; joined'
+        SCEN=${ALL5/gtime complete/gtime mismatch}; E_EXIT=4; E_GTIME=3; E_GVER=not-started
+        E_CALLS='--selftest hashes site gtime'
+        E_HAS=': an end line of its form, end state COMPLETE, not exit 3'"'"'s' ;;
+    c10) DESC='G-TIME-s exit 0 with no gtime.end: G-VER (s) does not start'
+        SCEN=${ALL5/gtime complete/gtime noend}; E_EXIT=4; E_GVER=not-started
+        E_CALLS='--selftest hashes site gtime'; E_HAS=$NOFORM ;;
+    c11) DESC='G-TIME-s exit 0, its end line without its copyback part: G-VER (s) does not start; joined, EQUAL'
+        SCEN=${ALL5/gtime complete/gtime malformed}; E_EXIT=4; E_GVER=not-started
+        E_CALLS='--selftest hashes site gtime'; E_HAS=$NOFORM ;;
+    c12) DESC='G-TIME-s COMPLETE with two records files absent: the list holds the seven that exist'
+        SCEN=${ALL5/gtime complete/gtime partial}; E_K=7 ;;
+    c13) DESC='a stray file and the arrays in the records folder: never on the list'
+        SCEN=${ALL5/gtime complete/gtime stray} ;;
+    c14) DESC='site STOP, no site.end: G-TIME-s does not start; an empty block in a new gtime.log; no no-form STOP'
+        SCEN=${ALL5/site pass/site stop}; E_EXIT=4; E_SITE=4; E_GTIME=not-started; E_GVER=not-started; E_K=0
+        E_CALLS='--selftest hashes site'; E_LACKS=$NOFORM ;;
+    c15) DESC='site refused'; SCEN=${ALL5/site pass/site refused}; E_EXIT=4; E_SITE=2; E_GTIME=not-started
+        E_GVER=not-started; E_K=0; E_CALLS='--selftest hashes site' ;;
+    c16) DESC='site exit 0 with no site.end'; SCEN=${ALL5/site pass/site noend0}; E_EXIT=4; E_GTIME=not-started
+        E_GVER=not-started; E_K=0; E_CALLS='--selftest hashes site' ;;
+    c17) DESC='site.end naming another sha256 than site.json'"'"'s'; SCEN=${ALL5/site pass/site badsha}; E_EXIT=4
+        E_GTIME=not-started; E_GVER=not-started; E_K=0; E_CALLS='--selftest hashes site' ;;
+    c18) DESC='site.end of two lines'; SCEN=${ALL5/site pass/site twolines}; E_EXIT=4; E_GTIME=not-started
+        E_GVER=not-started; E_K=0; E_CALLS='--selftest hashes site' ;;
+    c19) DESC='site.end with junk after its line, no final newline'; SCEN=${ALL5/site pass/site junk}; E_EXIT=4
+        E_GTIME=not-started; E_GVER=not-started; E_K=0; E_CALLS='--selftest hashes site' ;;
+    c20) DESC='site exit 4 with a PASS end line'; SCEN=${ALL5/site pass/site stopwithend}; E_EXIT=4; E_SITE=4
+        E_GTIME=not-started; E_GVER=not-started; E_K=0; E_CALLS='--selftest hashes site' ;;
+    c21) DESC='pre: a manifest line at a wrong sha256; no no-form STOP'; SETUP=manifest_bad; E_EXIT=4; E_PRE=STOP
+        E_SITE=not-started; E_GTIME=not-started; E_GVER=not-started; E_K=0; E_CALLS=; E_LACKS=$NOFORM ;;
+    c22) DESC='pre: a manifest line off the form (shasum warns, every listed file OK)'; SETUP=manifest_junk
+        E_EXIT=4; E_PRE=STOP; E_SITE=not-started; E_GTIME=not-started; E_GVER=not-started; E_K=0; E_CALLS= ;;
+    c23) DESC='pre: the self-test fails'; SCEN=${ALL5/--selftest pass/--selftest fail}; E_EXIT=4; E_PRE=STOP
+        E_SITE=not-started; E_GTIME=not-started; E_GVER=not-started; E_K=0; E_CALLS='--selftest' ;;
+    c24) DESC='pre: the self-test passes with another count'; SCEN=${ALL5/--selftest pass/--selftest count}
+        E_EXIT=4; E_PRE=STOP; E_SITE=not-started; E_GTIME=not-started; E_GVER=not-started; E_K=0
+        E_CALLS='--selftest' ;;
+    c25) DESC='pre: hashes differ from the laptop'"'"'s'; SCEN=${ALL5/hashes equal/hashes differ}; E_EXIT=4
+        E_PRE=STOP; E_SITE=not-started; E_GTIME=not-started; E_GVER=not-started; E_K=0; E_CALLS='--selftest hashes' ;;
+    c26) DESC='pre: the self-test leaves a file in the copy'; SCEN=${ALL5/--selftest pass/--selftest dirty}
+        E_EXIT=4; E_PRE=STOP; E_SITE=not-started; E_GTIME=not-started; E_GVER=not-started; E_K=0
+        E_CALLS='--selftest hashes' ;;
+    c27) DESC='refused: three arguments'; SETUP=argc; E_EXIT=2; REASON='four arguments' ;;
+    c28) DESC='refused: an argument with ..'; SETUP=dotdot; E_EXIT=2; REASON='an argument off the grammar' ;;
+    c29) DESC='refused: the work folder exists'; SETUP=work_exists; E_EXIT=2; REASON='the work folder exists' ;;
+    c30) DESC='refused: the TMPDIR exists'; SETUP=tmp_exists; E_EXIT=2; REASON="the commands' TMPDIR exists" ;;
+    c31) DESC='refused: the copy at another commit'; SETUP=head; E_EXIT=2; REASON="the copy's HEAD is" ;;
+    c32) DESC='refused: an untracked file in the copy'; SETUP=copy_dirty; E_EXIT=2; REASON='the copy is not clean' ;;
+    c33) DESC='refused: the blob pin'; SETUP=pin_blob; E_EXIT=2
+        REASON="the copy's scripts/s_sessions.py at HEAD is blob" ;;
+    c34) DESC='refused: the driver sha256 pin'; SETUP=pin_sha; E_EXIT=2
+        REASON="the copy's scripts/s_sessions.py is not at" ;;
+    c35) DESC='refused: the set'"'"'s manifest altered'; SETUP=set_manifest; E_EXIT=2
+        REASON='chain_manifest_v1.txt beside this script is not at its pin' ;;
+    c36) DESC='refused: the set'"'"'s hashes altered'; SETUP=set_hashes; E_EXIT=2
+        REASON='chain_hashes_v1.txt beside this script is not at its pin' ;;
+    c37) DESC='refused: the interpreter not executable'; SETUP=interp_noexec; E_EXIT=2
+        REASON='the interpreter is not an executable file' ;;
+    c38) DESC='refused: the local tmp through a linked folder'; SETUP=ltmp_link; E_EXIT=2
+        REASON='the local tmp does not resolve to itself' ;;
+    c39) DESC='the wrapper as drafted, its pins unrewritten: refused (the pins are live)'; SETUP=frozen; E_EXIT=2
+        REASON='chain_manifest_v1.txt beside this script is not at its pin' ;;
+    c40) DESC='the test wrapper differs from the wrapper as drafted in the six pin lines alone'; SETUP=static ;;
+    c41) DESC='site.end naming three checks'; SCEN=${ALL5/site pass/site three}; E_EXIT=4; E_GTIME=not-started
+        E_GVER=not-started; E_K=0; E_CALLS='--selftest hashes site' ;;
+    c42) DESC='G-VER (s) PASS, the copy not clean at the end'; SCEN=${ALL5/gver pass/gver passdirty}; E_EXIT=4 ;;
+    c43) DESC='G-TIME-s exit 0, its end line without its summary part: G-VER (s) does not start; joined, EQUAL'
+        SCEN=${ALL5/gtime complete/gtime malformed2}; E_EXIT=4; E_GVER=not-started
+        E_CALLS='--selftest hashes site gtime'; E_HAS=$NOFORM ;;
+    c44) DESC='G-VER (s) leaves a file in the TMPDIR: the TMPDIR left, said so; the exit unchanged'
+        SCEN=${ALL5/gver pass/gver passtmp}; E_TMP=left; E_HAS="the commands' TMPDIR left as it is: not empty" ;;
+    c45) DESC='a records name that exists, unreadable: the list'"'"'s STOP, the name off the list; the join STOPs'
+        SCEN=${ALL5/gtime complete/gtime unreadable}; E_EXIT=4; E_K=8; E_LISTSTOP=1
+        E_HAS='STOP in the chain: the list: shasum failed on records/units.jsonl'
+        E_JOIN='JOIN s8 v1: STOP: a name in copyback.sha256 alone: records/units.jsonl' ;;
+    c46) DESC='refused: an ignored file in the copy (the copy'"'"'s own exclude file)'; SETUP=copy_ignored; E_EXIT=2
+        REASON='the copy is not clean' ;;
+    c47) DESC='a records name left as a link: never on the list; the join STOPs on it'
+        SCEN=${ALL5/gtime complete/gtime link}; E_K=8
+        E_JOIN='JOIN s8 v1: STOP: a name in copyback.sha256 alone: records/units.jsonl' ;;
+    c48) DESC='G-TIME-s exit 0, text after its end line'"'"'s last sha256: G-VER (s) does not start; joined, EQUAL'
+        SCEN=${ALL5/gtime complete/gtime trailing}; E_EXIT=4; E_GVER=not-started
+        E_CALLS='--selftest hashes site gtime'; E_HAS=$NOFORM ;;
+    c49) DESC='G-TIME-s exit 5 with a PAUSE end line: G-VER (s) does not start; joined'
+        SCEN=${ALL5/gtime complete/gtime mismatch5}; E_EXIT=4; E_GTIME=5; E_GVER=not-started
+        E_CALLS='--selftest hashes site gtime'
+        E_HAS=': an end line of its form, end state PAUSE, not exit 5'"'"'s' ;;
+    c50) DESC='refused: an argument with //'; SETUP=dslash; E_EXIT=2; REASON='an argument off the grammar' ;;
+    c51) DESC='pre: hashes print the laptop'"'"'s bytes and exit 4'; SCEN=${ALL5/hashes equal/hashes equalfail}
+        E_EXIT=4; E_PRE=STOP; E_SITE=not-started; E_GTIME=not-started; E_GVER=not-started; E_K=0
+        E_CALLS='--selftest hashes' ;;
+    c52) DESC='pre: the self-test prints the pinned last line and exits 1'
+        SCEN=${ALL5/--selftest pass/--selftest passfail}; E_EXIT=4; E_PRE=STOP; E_SITE=not-started
+        E_GTIME=not-started; E_GVER=not-started; E_K=0; E_CALLS='--selftest' ;;
+    c53) DESC='site.end with text after its sha256, on its one line'; SCEN=${ALL5/site pass/site trailing}
+        E_EXIT=4; E_GTIME=not-started; E_GVER=not-started; E_K=0; E_CALLS='--selftest hashes site' ;;
+    c54) DESC='G-TIME-s exit 0, gtime.end of two lines: G-VER (s) does not start; joined, EQUAL'
+        SCEN=${ALL5/gtime complete/gtime twoline}; E_EXIT=4; E_GVER=not-started
+        E_CALLS='--selftest hashes site gtime'; E_HAS=$NOFORM ;;
+    c55) DESC='G-TIME-s exit 0, gtime.end with no final newline: G-VER (s) does not start; joined, EQUAL'
+        SCEN=${ALL5/gtime complete/gtime nonl}; E_EXIT=4; E_GVER=not-started
+        E_CALLS='--selftest hashes site gtime'; E_HAS=$NOFORM ;;
+    c56) DESC='refused: a tracked file changed after a status, the copy'"'"'s own monitor hook answering "nothing"'
+        SETUP=copy_fsmonitor; E_EXIT=2; REASON='the copy is not clean' ;;
+    c57) DESC='refused: an untracked folder in the copy that git cannot open (its warning, no status line)'
+        SETUP=copy_unreadable; E_EXIT=2; REASON='the copy is not clean' ;;
+    *) die "no case $1" ;;
+    esac
+}
+
+run_case() {
+    local name=$1 wrapper=$2 C=$3 W=$RUN/world copy ltmp work interp out rc got want calls k f H
+    def "$name"
+    mkdir -p -- "$C/set" "$C/out" "$C/ltmp" "$C/home" || die "mkdir $C"
+    if [ "$SETUP" = static ]; then
+        diff -- "$W/chain_s8_v1.frozen.sh" "$W/chain_s8_v1.test.sh" > "$C/pins.diff"
+        got=$(awk '/^[<>] / { c++ } END { print c + 0 }' "$C/pins.diff")
+        want=$(awk '/^[<>] / { print substr($0, 3) }' "$C/pins.diff" | awk -F= '{ print $1 }' | LC_ALL=C sort \
+            | uniq -c | awk '{ printf "%s:%s ", $2, $1 }')
+        [ "$got" = 12 ] && [ "$want" = "$PIN_KEYS" ] && return 0
+        printf 'the diff: %s lines (%s)' "$got" "$want"
+        return 1
+    fi
+    copy=$C/copy
+    if [ "$SETUP" = head ]; then
+        cp -R -- "$W/copy_c1" "$copy" || die "cp copy"
+    else
+        cp -R -- "$W/copy_c2" "$copy" || die "cp copy"
+    fi
+    cp -- "$W/set/chain_manifest_v1.txt" "$W/set/chain_hashes_v1.txt" "$C/set/" || die "cp set"
+    case $SETUP in
+    pin_blob)
+        pins "$wrapper" "$C/set/chain_s8_v1.sh" "$(cat -- "$W/c2")" "$(printf '%040d' 0)" "$(cat -- "$W/dsha")" \
+            "$(cat -- "$W/msha")" "$(cat -- "$W/hsha")" "$LAST" ;;
+    pin_sha)
+        pins "$wrapper" "$C/set/chain_s8_v1.sh" "$(cat -- "$W/c2")" "$(cat -- "$W/blob")" "$(printf '%064d' 0)" \
+            "$(cat -- "$W/msha")" "$(cat -- "$W/hsha")" "$LAST" ;;
+    frozen) cp -- "$W/chain_s8_v1.frozen.sh" "$C/set/chain_s8_v1.sh" ;;
+    *) cp -- "$wrapper" "$C/set/chain_s8_v1.sh" ;;
+    esac || die "the case's wrapper"
+    interp=$C/interp
+    cp -- "$HERE/interp" "$interp" && chmod 755 "$interp" || die "cp interp"
+    printf '%s\n' "$SCEN" > "$C/scenario.txt"
+    : > "$C/calls.txt"
+    ltmp=$C/ltmp
+    work=$C/work
+    case $SETUP in
+    manifest_bad)
+        awk 'NR == 1 { printf "%064d  %s\n", 0, $2; next } { print }' "$W/set/chain_manifest_v1.txt" \
+            > "$C/set/chain_manifest_v1.txt"
+        repin "$C" ;;
+    manifest_junk)
+        { cat -- "$W/set/chain_manifest_v1.txt"; printf 'not a line of the form\n'; } > "$C/set/chain_manifest_v1.txt"
+        repin "$C" ;;
+    work_exists) mkdir -- "$work" && printf 'marker\n' > "$work/marker.txt" ;;
+    tmp_exists) mkdir -- "$ltmp/s8-tmp-work" ;;
+    copy_dirty) printf 'x\n' > "$copy/untracked.txt" ;;
+    copy_ignored) mkdir -p -- "$copy/.git/info" && printf 'ignored_by_exclude.txt\n' >> "$copy/.git/info/exclude" \
+        && printf 'x\n' > "$copy/ignored_by_exclude.txt" ;;
+    copy_fsmonitor)
+        # a hook (version 2) that answers "nothing changed" to every query. Two plain statuses write the monitor's
+        # bits into the copy's index: the first refreshes every entry's stat data (the copy's files are new), and
+        # git marks a refreshed entry not valid; the second finds them current and writes them valid. Then a
+        # tracked file changes, and a status that asks the hook must not see it (checked here), or the case
+        # tests nothing
+        { printf '%s\n' '#!/bin/sh' "printf 'tok\\000'" > "$C/fsmon_hook" && chmod 755 "$C/fsmon_hook" \
+            && git -C "$copy" config core.fsmonitor "$C/fsmon_hook" \
+            && git -C "$copy" status --porcelain > /dev/null 2>&1 \
+            && git -C "$copy" status --porcelain > /dev/null 2>&1 \
+            && printf 'changed\n' >> "$copy/LOCK-s.md" \
+            && [ -z "$(git --no-optional-locks -C "$copy" status --porcelain 2>&1)" ]; } \
+            || die "the case's setup: $SETUP" ;;
+    copy_unreadable)
+        # a status with its warnings dropped must print nothing here (checked), or the case tests nothing
+        { mkdir -- "$copy/sealed" && chmod 000 "$copy/sealed" \
+            && [ -z "$(git --no-optional-locks -c core.excludesFile=/dev/null -c core.fsmonitor=false -C "$copy" \
+                status --porcelain --ignored --untracked-files=all 2> /dev/null)" ]; } \
+            || die "the case's setup: $SETUP" ;;
+    set_manifest) printf '%064d  LOCK-s.md\n' 0 >> "$C/set/chain_manifest_v1.txt" ;;
+    set_hashes) printf 'x\n' >> "$C/set/chain_hashes_v1.txt" ;;
+    interp_noexec) chmod 644 "$interp" ;;
+    ltmp_link) mkdir -- "$C/real" "$C/real/ltmp" && ln -s -- real "$C/lnk" && ltmp=$C/lnk/ltmp ;;
+    esac
+    local a1=$copy a2=$interp a3=$work a4=$ltmp argc=4
+    [ "$SETUP" = dotdot ] && a2=$C/set/../interp
+    [ "$SETUP" = dslash ] && a2=$C//interp
+    [ "$SETUP" = argc ] && argc=3
+    (
+        cd -- "$C" || exit 1
+        if [ "$argc" = 4 ]; then set -- "$a1" "$a2" "$a3" "$a4"; else set -- "$a1" "$a2" "$a3"; fi
+        env -i PATH="$RUN/shim:/usr/bin:/bin:/usr/sbin:/sbin" HOME="$C/home" RUNPOD_POD_ID=standin-pod \
+            STANDIN_SCENARIO="$C/scenario.txt" STANDIN_CALLS="$C/calls.txt" STANDIN_WORK="$work" \
+            STANDIN_COPY_REAL="$(cd -P -- "$copy" && pwd -P)" STANDIN_TMPDIR="$ltmp/s8-tmp-work" \
+            STANDIN_HASHES_OF_RECORD="$W/hashes_of_record.txt" \
+            "$BASH5" "$C/set/chain_s8_v1.sh" "$@" > "$C/out/chain_v1_out.txt" 2>&1 < "$C/scenario.txt"
+        printf 'exit %s\n' "$?" > "$C/out/chain_v1.exit"
+    )
+    # c57's folder made readable again, so that the run folder can be removed later
+    if [ "$SETUP" = copy_unreadable ]; then chmod 755 "$copy/sealed" || die "chmod"; fi
+    out=$C/out/chain_v1_out.txt
+    got=$(cat -- "$C/out/chain_v1.exit")
+    [ "$got" = "exit $E_EXIT" ] || { printf '%s, expected exit %s' "$got" "$E_EXIT"; return 1; }
+    if [ "$E_EXIT" = 2 ]; then
+        got=$(tail -n 1 -- "$out")
+        case $got in "REFUSED before the chain: $REASON"*) ;; *) printf 'the refusal line'; return 1 ;; esac
+        [ "$(wc -l < "$out" | tr -d ' ')" = 1 ] || { printf 'lines before the refusal'; return 1; }
+        [ ! -s "$C/calls.txt" ] || { printf 'a command ran'; return 1; }
+        if [ "$SETUP" = work_exists ]; then
+            [ "$(cat -- "$work/marker.txt")" = marker ] && [ ! -e "$work/chain.end" ] \
+                && [ ! -e "$work/manifest.log" ] || { printf 'the work folder written'; return 1; }
+        else
+            [ ! -e "$work" ] || { printf 'the work folder made'; return 1; }
+        fi
+        if [ "$SETUP" = tmp_exists ]; then
+            [ -d "$ltmp/s8-tmp-work" ] || { printf 'the TMPDIR gone'; return 1; }
+        else
+            [ ! -e "$ltmp/s8-tmp-work" ] || { printf 'the TMPDIR made'; return 1; }
+        fi
+        return 0
+    fi
+    calls=$(awk '{ printf "%s%s", (NR > 1 ? " " : ""), $1 }' "$C/calls.txt")
+    [ "$calls" = "$E_CALLS" ] || { printf 'calls [%s], expected [%s]' "$calls" "$E_CALLS"; return 1; }
+    for f in "$work"/*.err; do
+        [ -e "$f" ] || continue
+        case $(cat -- "$f") in
+        *'STANDIN FAIL'*) printf 'the stand-in refused the call (%s)' "${f##*/}"; return 1 ;;
+        esac
+    done
+    want="CHAIN s8 v1 END: pre $E_PRE; site $E_SITE site.end $(hof "$work/site/site.end"); gtime $E_GTIME gtime.end"
+    want="$want $(hof "$work/gtime/gtime.end"); list $E_K of 9; gver $E_GVER gver.json $(hof "$work/gver/gver.json")"
+    [ -f "$work/chain.end" ] && [ "$(wc -l < "$work/chain.end" | tr -d ' ')" = 1 ] \
+        || { printf 'chain.end'; return 1; }
+    [ "$(cat -- "$work/chain.end")" = "$want" ] || { printf 'the end line'; return 1; }
+    [ "$(tail -n 1 -- "$out")" = "$want" ] || { printf "the out file's last line"; return 1; }
+    if [ "$E_LISTSTOP" != 1 ]; then
+        case $(cat -- "$out") in *'STOP in the chain: the list'*) printf 'a list STOP'; return 1 ;; esac
+    fi
+    if [ -n "$E_HAS" ]; then
+        [ "$(/usr/bin/grep -c -F -e "$E_HAS" "$out")" = 1 ] \
+            || { printf 'the out file: not one line "%s"' "$E_HAS"; return 1; }
+    fi
+    if [ -n "$E_LACKS" ]; then
+        [ "$(/usr/bin/grep -c -F -e "$E_LACKS" "$out")" = 0 ] \
+            || { printf 'the out file: a line "%s"' "$E_LACKS"; return 1; }
+    fi
+    [ "$(awk -v h="$LIST_HEAD" '$0 == h { c++ } END { print c + 0 }' "$work/gtime.log")" = 1 ] \
+        && [ "$(awk -v t="$LIST_TAIL" '$0 == t { c++ } END { print c + 0 }' "$work/gtime.log")" = 1 ] \
+        || { printf 'the head and tail lines'; return 1; }
+    awk -v h="$LIST_HEAD" -v t="$LIST_TAIL" '$0 == t { inb = 0 } inb { print } $0 == h { inb = 1 }' \
+        "$work/gtime.log" > "$C/block.txt"
+    : > "$C/block_want.txt"
+    k=0
+    for f in $NAMES; do
+        # each name that exists as a regular file, not a link, and can be read
+        if [ -f "$work/gtime/$f" ] && [ ! -L "$work/gtime/$f" ] && [ -r "$work/gtime/$f" ]; then
+            printf '%s  %s\n' "$(sha "$work/gtime/$f")" "$f" >> "$C/block_want.txt"
+            k=$((k + 1))
+        fi
+    done
+    [ "$k" = "$E_K" ] || { printf 'the files that exist: %s, expected %s' "$k" "$E_K"; return 1; }
+    cmp -s -- "$C/block.txt" "$C/block_want.txt" || { printf 'the block'; return 1; }
+    if [ -f "$work/gtime/gtime.end" ] && [ "$E_JOIN" != none ]; then
+        # the join (a) as the set has it, on this end's two files: EQUAL over the names that exist, or a STOP
+        "$BASH5" "$JOIN" "$work/gtime.log" "$work/gtime/copyback.sha256" > "$C/join.txt" 2>&1
+        rc=$?
+        if [ "$E_JOIN" = EQUAL ]; then
+            [ "$rc" = 0 ] && [ "$(cat -- "$C/join.txt")" = "${JOIN_EQ/9 names/$E_K names}" ] \
+                || { printf 'the join'; return 1; }
+        else
+            [ "$rc" = 4 ] && [ "$(cat -- "$C/join.txt")" = "$E_JOIN" ] || { printf 'the join'; return 1; }
+        fi
+    elif [ "$E_JOIN" != EQUAL ] && [ ! -f "$work/gtime/gtime.end" ]; then
+        printf 'no gtime.end, the case expects one'
+        return 1
+    fi
+    if [ "$E_GTIME" = not-started ] && [ "$(wc -l < "$work/gtime.log" | tr -d ' ')" != 2 ]; then
+        printf 'gtime.log beyond the empty block'
+        return 1
+    fi
+    if [ "$E_TMP" = left ]; then
+        [ -d "$ltmp/s8-tmp-work" ] && [ -f "$ltmp/s8-tmp-work/left_by_gver.txt" ] \
+            || { printf 'the TMPDIR or its file gone'; return 1; }
+    else
+        [ ! -e "$ltmp/s8-tmp-work" ] || { printf 'the TMPDIR left'; return 1; }
+    fi
+    if [ "$name" != c26 ] && [ "$name" != c42 ]; then
+        [ -z "$(git --no-optional-locks -c core.excludesFile=/dev/null -c core.fsmonitor=false -C "$copy" status \
+            --porcelain --ignored --untracked-files=all 2>&1)" ] || { printf 'the copy not clean'; return 1; }
+    fi
+    return 0
+}
+
+repin() {
+    # a case whose manifest differs: the case's wrapper re-pinned to it (its pin block alone)
+    local C=$1 W=$RUN/world
+    pins "$C/set/chain_s8_v1.sh" "$C/set/chain_s8_v1.re.sh" "$(cat -- "$W/c2")" "$(cat -- "$W/blob")" \
+        "$(cat -- "$W/dsha")" "$(sha "$C/set/chain_manifest_v1.txt")" "$(sha "$C/set/chain_hashes_v1.txt")" "$LAST"
+    mv -- "$C/set/chain_s8_v1.re.sh" "$C/set/chain_s8_v1.sh" || die "mv"
+}
+
+case $MODE in
+world)
+    [ "$#" -eq 3 ] || die "world <run> <wrapper>"
+    build_world "$3" ;;
+run)
+    [ "$#" -eq 4 ] || [ "$#" -eq 5 ] || die "run <run> <wrapper> <label> [first]"
+    FIRST=${5-}
+    [ -z "$FIRST" ] || [ "$FIRST" = first ] || die "the fifth argument is first, or nothing"
+    [ -d "$RUN/world" ] || die "no world"
+    [ -f "$3" ] || die "no wrapper $3"
+    [ ! -e "$RUN/$4" ] || die "the label's folder exists"
+    mkdir -- "$RUN/$4" || die "mkdir"
+    PASSED=0
+    TOTAL=0
+    for c in $CASES; do
+        TOTAL=$((TOTAL + 1))
+        if why=$(run_case "$c" "$3" "$RUN/$4/$c"); then
+            PASSED=$((PASSED + 1))
+            printf 'PASS %s\n' "$c"
+        else
+            printf 'FAIL %s: %s\n' "$c" "$why"
+            [ "$FIRST" = first ] && break
+        fi
+    done
+    printf 'CASES %s: %s of %s as expected\n' "$4" "$PASSED" "$TOTAL"
+    [ "$PASSED" = "$TOTAL" ] ;;
+*) die "world or run" ;;
+esac
+````
+
+`w3/standin/join_cases.sh` (158 lines by wc -l; sha256
+c5590b40ec1f28b9dbb2d5ea4aa182e37977b6429c0514a44a6dd76a71c580fd):
+
+````bash
+#!/usr/bin/env bash
+# standin/join_cases.sh -- join_s8_v1.sh's stand-in cases (n-build's W3, PI date 2026-12-12). Bash and shell tools
+# only; each case's two files are written under the run folder, in scratch, with stand-in digests (the sha256 of each
+# name's own text).
+#   bash join_cases.sh <run> <join> <label> [first]   each case in <run>/<label>/<case>: its two files, the join's
+#                                                    stdout, stderr and exit; one line per case, then the total
+set -u
+RUN=${1-}
+JOIN=${2-}
+LABEL=${3-}
+FIRST=${4-}
+die() { printf 'CASES STOP: %s\n' "$*"; exit 3; }
+[ "$#" -eq 3 ] || [ "$#" -eq 4 ] || die "<run> <join> <label> [first]"
+[ -z "$FIRST" ] || [ "$FIRST" = first ] || die "the fourth argument is first, or nothing"
+case $RUN in /*) ;; *) die "the run folder by an absolute path" ;; esac
+[ -f "$JOIN" ] || die "no join $JOIN"
+[ ! -e "$RUN/$LABEL" ] || die "the label's folder exists"
+BASH5=$(command -v bash)
+"$BASH5" -c '[ "${BASH_VERSINFO[0]}" -ge 5 ]' || die "bash 5 is not first on PATH"
+mkdir -p -- "$RUN/$LABEL" || die "mkdir"
+NAMES='gtime_report.json gtime_summary.json records/A__valence.jsonl records/B__valence.jsonl records/C__none.jsonl
+records/D__none.jsonl records/identity.json records/invocations.jsonl records/units.jsonl'
+HEADL='==== BY-NAME LIST s8 v1: begin ===='
+TAILL='==== BY-NAME LIST s8 v1: end ===='
+dig() { printf '%s' "$1" | shasum -a 256 | cut -c1-64; }
+line() { printf '%s  %s\n' "$(dig "$1")" "$1"; }
+other() { printf '%s  %s\n' "$(dig "other $1")" "$1"; }
+mk() {
+    # copyback()'s names' lines in its order: those named in $1 left out, those named in $2 at another digest
+    local n
+    for n in $NAMES; do
+        case " $1 " in *" $n "*) continue ;; esac
+        case " $2 " in *" $n "*) other "$n" ;; *) line "$n" ;; esac
+    done
+}
+before() {
+    printf 'IDENTITY time %064d: cap 28800000 ms\n' 0
+    printf 'launch 0 unit 7 arm A session 2 read 1 kinds shadow,steered rel/TAU <blind> ms 812\n'
+    printf 'SUMMARY {"stand-in": true}\n'
+    printf 'G-TIME-s END COMPLETE gtime_report.json %064d gtime_summary.json %064d copyback.sha256 %064d\n' 1 2 3
+}
+block() { printf '%s\n' "$HEADL"; mk "$1" "$2"; printf '%s\n' "$TAILL"; }
+EQ='JOIN s8 v1: EQUAL: 9 names, each at one sha256 in both lists, the block equal to copyback.sha256 byte for byte'
+ST='JOIN s8 v1: STOP:'
+CD='records/C__none.jsonl records/D__none.jsonl'
+
+one() {
+    # $1 the case: writes $C/gtime.log and $C/copyback.sha256 (A and B); sets E_EXIT and E_LINE
+    local c=$1 A=$C/gtime.log B=$C/copyback.sha256 L
+    E_EXIT=4
+    case $c in
+    j01) { before; block '' ''; } > "$A"; mk '' '' > "$B"; E_EXIT=0; E_LINE=$EQ ;;
+    j02) { before; block "$CD" ''; } > "$A"; mk "$CD" '' > "$B"; E_EXIT=0; E_LINE=${EQ/9 names/7 names} ;;
+    j03) block '' '' > "$A"; mk '' records/C__none.jsonl > "$B"
+        E_LINE="$ST a sha256 differs: records/C__none.jsonl" ;;
+    j04) block records/D__none.jsonl '' > "$A"; mk '' '' > "$B"
+        E_LINE="$ST a name in copyback.sha256 alone: records/D__none.jsonl" ;;
+    j05) block '' '' > "$A"; mk records/D__none.jsonl '' > "$B"
+        E_LINE="$ST a name in the list alone: records/D__none.jsonl" ;;
+    j06) L="$(dig gtime_report.json) gtime_report.json"
+        { printf '%s\n%s\n' "$HEADL" "$L"; mk gtime_report.json ''; printf '%s\n' "$TAILL"; } > "$A"; mk '' '' > "$B"
+        E_LINE="$ST the list: a line off the form: $L" ;;
+    j07) L="$(dig gtime_report.json) *gtime_report.json"
+        block '' '' > "$A"; { printf '%s\n' "$L"; mk gtime_report.json ''; } > "$B"
+        E_LINE="$ST copyback.sha256: a line off the form: $L" ;;
+    j08) { printf '%s\n' "$HEADL"; mk '' ''; line records/A__valence.L33.npy; printf '%s\n' "$TAILL"; } > "$A"
+        mk '' '' > "$B"
+        E_LINE="$ST the list: a name off copyback()'s nine: records/A__valence.L33.npy" ;;
+    j09) { printf '%s\n' "$HEADL"; mk '' ''; line records/units.jsonl; printf '%s\n' "$TAILL"; } > "$A"
+        mk '' '' > "$B"
+        E_LINE="$ST the list: a name twice, or out of copyback()'s order: records/units.jsonl" ;;
+    j10) block '' '' > "$A"
+        { line gtime_summary.json; line gtime_report.json; mk 'gtime_report.json gtime_summary.json' ''; } > "$B"
+        E_LINE="$ST copyback.sha256: a name twice, or out of copyback()'s order: gtime_report.json" ;;
+    j11) { printf '%s\n' "$HEADL"; block '' ''; } > "$A"; mk '' '' > "$B"
+        E_LINE="$ST the list's head and tail lines: 2 and 1, not one each" ;;
+    j12) { before; printf '%s\n' "$HEADL"; mk '' ''; } > "$A"; mk '' '' > "$B"
+        E_LINE="$ST the list's head and tail lines: 1 and 0, not one each" ;;
+    j13) { printf '%s\n%s\n' "$TAILL" "$HEADL"; mk '' ''; } > "$A"; mk '' '' > "$B"
+        E_LINE="$ST the list's tail line before its head line" ;;
+    j14) before > "$A"; mk '' '' > "$B"
+        E_LINE="$ST the list's head and tail lines: 0 and 0, not one each" ;;
+    j15) block '' '' > "$A"; mk '' '' | awk '{ printf "%s%s", (NR > 1 ? "\n" : ""), $0 }' > "$B"
+        E_LINE="$ST copyback.sha256's last line has no newline" ;;
+    j16) printf '%s\n%s\n' "$HEADL" "$TAILL" > "$A"; : > "$B"
+        E_LINE="$ST copyback.sha256 names nothing" ;;
+    j17) block records/units.jsonl 'gtime_report.json records/B__valence.jsonl' > "$A"; mk '' '' > "$B"
+        E_LINE="$ST a sha256 differs: gtime_report.json; a sha256 differs: records/B__valence.jsonl; a name in"
+        E_LINE="$E_LINE copyback.sha256 alone: records/units.jsonl" ;;
+    j18) mk '' '' > "$B"; E_EXIT=2
+        E_LINE='JOIN s8 v1: REFUSED: two arguments, <gtime.log> <copyback.sha256>; 1 given' ;;
+    j19) mk '' '' > "$B"; E_EXIT=2; E_LINE="JOIN s8 v1: REFUSED: not a regular file: $A" ;;
+    j20) L="$(dig gtime_report.json | tr 'a-f' 'A-F')  gtime_report.json"
+        { printf '%s\n%s\n' "$HEADL" "$L"; mk gtime_report.json ''; printf '%s\n' "$TAILL"; } > "$A"; mk '' '' > "$B"
+        E_LINE="$ST the list: a line off the form: $L" ;;
+    j21) { block '' ''; printf '%s' 'launch 9 unit 1 ar'; } > "$A"; mk '' '' > "$B"
+        E_LINE="$ST the G-TIME-s raw's last line has no newline" ;;
+    j22) L="$(line gtime_report.json)"
+        block '' '' > "$A"; { printf '%s\r\n' "$L"; mk gtime_report.json ''; } > "$B"
+        E_LINE="$ST copyback.sha256: a line off the form: $L"$'\r' ;;
+    j23) { printf '%s\n\n' "$HEADL"; mk '' ''; printf '%s\n' "$TAILL"; } > "$A"; mk '' '' > "$B"
+        E_LINE="$ST the list: a line off the form: " ;;
+    j24) { before; block '' ''; } > "$A"; mk '' '' > "$B"; ln -s -- copyback.sha256 "$C/copyback.link"
+        E_EXIT=2; E_LINE="JOIN s8 v1: REFUSED: not a regular file: $C/copyback.link" ;;
+    j25) { before; block '' ''; } > "$A"; mk '' '' > "$B"; E_EXIT=2
+        E_LINE="JOIN s8 v1: REFUSED: bash 4.4 or later; this is $OLDV" ;;
+    j26) { before; block '' ''; printf 'a line after the tail\n'; } > "$A"; mk '' '' > "$B"
+        E_LINE="$ST the G-TIME-s raw: 1 line(s) after the list's tail line" ;;
+    j27) block '' '' > "$A"
+        { printf '%s  gtime_re\000port.json\n' "$(dig gtime_report.json)"; mk gtime_report.json ''; } > "$B"
+        E_LINE="$ST copyback.sha256 holds a NUL byte" ;;
+    j28) { printf '%s\n' "$HEADL"; printf '%s  gtime_re\000port.json\n' "$(dig gtime_report.json)"
+        mk gtime_report.json ''; printf '%s\n' "$TAILL"; } > "$A"; mk '' '' > "$B"
+        E_LINE="$ST the G-TIME-s raw holds a NUL byte" ;;
+    j29) { before; printf 'a raw line with a byte that is not UTF-8: \377\n'; block '' ''; } > "$A"; mk '' '' > "$B"
+        E_EXIT=0; E_LINE=$EQ ;;
+    j30) { before; block '' ''; printf '\n'; } > "$A"; mk '' '' > "$B"
+        E_LINE="$ST the G-TIME-s raw: 1 line(s) after the list's tail line" ;;
+    *) die "no case $c" ;;
+    esac
+}
+
+# j25 runs the join under the system's bash, which must be older than 4.4 (the laptop's /bin/bash, 3.2)
+OLDB=/bin/bash
+OLDV=$("$OLDB" -c 'printf %s "$BASH_VERSION"')
+OLDT='[ "${BASH_VERSINFO[0]}" -lt 4 ] || { [ "${BASH_VERSINFO[0]}" -eq 4 ] && [ "${BASH_VERSINFO[1]}" -lt 4 ]; }'
+"$OLDB" -c "$OLDT" || die "j25 needs $OLDB older than 4.4; it is $OLDV"
+CASES='j01 j02 j03 j04 j05 j06 j07 j08 j09 j10 j11 j12 j13 j14 j15 j16 j17 j18 j19 j20 j21 j22 j23 j24 j25 j26 j27'
+CASES="$CASES j28 j29 j30"
+PASSED=0
+TOTAL=0
+for c in $CASES; do
+    TOTAL=$((TOTAL + 1))
+    C=$RUN/$LABEL/$c
+    mkdir -- "$C" || die "mkdir $C"
+    one "$c"
+    case $c in
+    j18) "$BASH5" "$JOIN" "$C/copyback.sha256" > "$C/stdout.txt" 2> "$C/stderr.txt" ;;
+    j24) "$BASH5" "$JOIN" "$C/gtime.log" "$C/copyback.link" > "$C/stdout.txt" 2> "$C/stderr.txt" ;;
+    j25) "$OLDB" "$JOIN" "$C/gtime.log" "$C/copyback.sha256" > "$C/stdout.txt" 2> "$C/stderr.txt" ;;
+    *) "$BASH5" "$JOIN" "$C/gtime.log" "$C/copyback.sha256" > "$C/stdout.txt" 2> "$C/stderr.txt" ;;
+    esac
+    RC=$?
+    WHY=
+    [ "$RC" = "$E_EXIT" ] || WHY="exit $RC, expected $E_EXIT"
+    [ -n "$WHY" ] || [ "$(wc -l < "$C/stdout.txt" | tr -d ' ')" = 1 ] || WHY="not one line out"
+    [ -n "$WHY" ] || [ "$(cat -- "$C/stdout.txt")" = "$E_LINE" ] || WHY="the line"
+    [ -n "$WHY" ] || [ ! -s "$C/stderr.txt" ] || WHY="stderr not empty"
+    if [ -z "$WHY" ]; then
+        PASSED=$((PASSED + 1))
+        printf 'PASS %s\n' "$c"
+    else
+        printf 'FAIL %s: %s\n' "$c" "$WHY"
+        [ "$FIRST" = first ] && break
+    fi
+done
+printf 'CASES %s: %s of %s as expected\n' "$LABEL" "$PASSED" "$TOTAL"
+[ "$PASSED" = "$TOTAL" ]
+````
+
+`w3/standin/mutate.sh` (92 lines by wc -l; sha256 fcbd088251e60e405ecc32a6536548ce15cfd574ad4153fdf0691d78f9de4834):
+
+````bash
+#!/usr/bin/env bash
+# standin/mutate.sh -- the mutation pass over W3's two scripts (n-build's W3, PI date 2026-12-12), the null mutant
+# first. A mutant replaces one line of the script under test, found exactly once by exact match, and the script's
+# cases run on it, stopping at the first failing case: KILLED when a case fails, SURVIVED when every case passes,
+# ERROR when the mutant cannot be built or its cases stop. The null mutant (m00) is the script unchanged, every case
+# run: it must pass them all, or the pass stops.
+#   bash mutate.sh chain <run> <mutants>          on <run>/world/chain_s8_v1.test.sh, cases.sh's cases on each
+#   bash mutate.sh join <run> <mutants> <join>    on <join>, join_cases.sh's cases on each
+set -u
+KIND=${1-}
+RUN=${2-}
+MUT=${3-}
+HERE=$(cd -P -- "$(dirname -- "$0")" && pwd -P)
+die() { printf 'MUTATE STOP: %s\n' "$*"; exit 3; }
+case $KIND in
+chain) [ "$#" -eq 3 ] || die "chain <run> <mutants>"; TARGET=$RUN/world/chain_s8_v1.test.sh ;;
+join) [ "$#" -eq 4 ] || die "join <run> <mutants> <join>"; TARGET=$4 ;;
+*) die "chain or join" ;;
+esac
+case $RUN in /*) ;; *) die "the run folder by an absolute path" ;; esac
+[ -f "$TARGET" ] || die "no script under test: $TARGET"
+[ -f "$MUT" ] || die "no mutants file: $MUT"
+OUT=$RUN/mutants-$KIND
+[ ! -e "$OUT" ] || die "the mutants' folder exists: $OUT"
+mkdir -p -- "$OUT" || die "mkdir"
+
+cases() {
+    # $1 the script under test, $2 the label, $3 "first" or nothing: the kind's cases on it, their lines on stdout
+    if [ "$KIND" = chain ]; then
+        bash "$HERE/cases.sh" run "$RUN" "$1" "$2" ${3:+"$3"}
+    else
+        bash "$HERE/join_cases.sh" "$RUN" "$1" "$2" ${3:+"$3"}
+    fi
+}
+
+field() {
+    # $1 the mutant's id, $2 "-" or "+": that line of the mutant, its first character dropped
+    ID=$1 SIGN=$2 awk 'f == 1 && substr($0, 1, 1) == ENVIRON["SIGN"] { print substr($0, 2); exit }
+        f == 1 && substr($0, 1, 1) != "-" && substr($0, 1, 1) != "+" { exit }
+        $1 == "@@" && $2 == ENVIRON["ID"] { f = 1 }' "$MUT"
+}
+
+IDS=()
+while IFS= read -r L; do
+    case $L in
+    '@@ '*) id=${L#@@ }; IDS+=("${id%% *}") ;;
+    -* | +*) ;;
+    *) die "a line of the mutants file off its form: $L" ;;
+    esac
+done < "$MUT"
+[ "${#IDS[@]}" -gt 0 ] || die "no mutant"
+[ "$(printf '%s\n' "${IDS[@]}" | sort | uniq -d | wc -l | tr -d ' ')" = 0 ] || die "a mutant's id twice"
+
+cases "$TARGET" "$KIND-m00" "" > "$OUT/m00.txt"
+RC=$?
+if [ "$RC" -ne 0 ] || [ "$(/usr/bin/grep -c -e '^FAIL ' "$OUT/m00.txt")" != 0 ]; then
+    cat -- "$OUT/m00.txt"
+    die "the null mutant (m00) does not pass every case: exit $RC"
+fi
+printf 'm00 (the script unchanged): %s\n' "$(tail -n 1 -- "$OUT/m00.txt")"
+
+K=0
+S=0
+E=0
+for id in "${IDS[@]}"; do
+    MINUS=$(field "$id" -)
+    PLUS=$(field "$id" +)
+    HITS=$(M="$MINUS" awk '$0 == ENVIRON["M"] { c++ } END { print c + 0 }' "$TARGET")
+    if [ -z "$MINUS" ] || [ "$MINUS" = "$PLUS" ] || [ "$HITS" != 1 ]; then
+        E=$((E + 1))
+        printf 'ERROR %s: its line found %s times, or no change\n' "$id" "$HITS"
+        continue
+    fi
+    M="$MINUS" P="$PLUS" awk '$0 == ENVIRON["M"] { print ENVIRON["P"]; next } { print }' "$TARGET" > "$OUT/$id.sh"
+    cases "$OUT/$id.sh" "$KIND-$id" first > "$OUT/$id.txt"
+    RC=$?
+    if /usr/bin/grep -q -e 'CASES STOP' "$OUT/$id.txt"; then
+        E=$((E + 1))
+        printf 'ERROR %s: %s\n' "$id" "$(/usr/bin/grep -e 'CASES STOP' "$OUT/$id.txt" | head -n 1)"
+    elif [ "$RC" -ne 0 ] && /usr/bin/grep -q -e '^FAIL ' "$OUT/$id.txt"; then
+        K=$((K + 1))
+        printf 'KILLED %s by %s\n' "$id" "$(/usr/bin/grep -e '^FAIL ' "$OUT/$id.txt" | head -n 1 | cut -c6-)"
+    elif [ "$RC" -eq 0 ]; then
+        S=$((S + 1))
+        printf 'SURVIVED %s\n' "$id"
+    else
+        E=$((E + 1))
+        printf 'ERROR %s: exit %s with no failing case\n' "$id" "$RC"
+    fi
+done
+printf 'MUTANTS %s: %s KILLED, %s SURVIVED, %s ERROR of %s (+ m00)\n' "$KIND" "$K" "$S" "$E" "${#IDS[@]}"
+[ "$S" = 0 ] && [ "$E" = 0 ]
+````
+
+`w3/standin/mutants.txt` (180 lines by wc -l; sha256
+9eaef20fde989ac525f20d8a58e9e6744585f87e9969e1fefc82aea9f9771f1e):
+
+````text
+@@ m01 the argument count dropped
+-[ "$#" -eq 4 ] || refuse "four arguments, <copy> <interpreter> <work> <local tmp>; $# given"
++true
+@@ m02 the grammar's call dropped
+-    plain_path "$a" || refuse "an argument off the grammar (absolute; letters, digits, _ . / -): $a"
++    true
+@@ m03 the grammar's "..", "//", "/./" and trailing forms dropped
+-    case $1 in *//* | */ | *..* | */./* | */.) return 1 ;; esac
++    true
+@@ m04 the work folder's refusal dropped (mkdir's failure refuses instead)
+-[ ! -e "$WORK" ] && [ ! -L "$WORK" ] || refuse "the work folder exists: $WORK"
++true
+@@ m05 the TMPDIR's refusal dropped (mkdir's failure refuses instead)
+-[ ! -e "$RUN_TMP" ] && [ ! -L "$RUN_TMP" ] || refuse "the commands' TMPDIR exists: $RUN_TMP"
++true
+@@ m06 the HEAD pin dropped
+-[ "$HEAD_ID" = "$COMMIT" ] || refuse "the copy's HEAD is $HEAD_ID, not $COMMIT"
++true
+@@ m07 the driver's blob pin dropped
+-[ "$BLOB_ID" = "$DRIVER_BLOB" ] || refuse "the copy's $DRIVER at HEAD is blob $BLOB_ID, not $DRIVER_BLOB"
++true
+@@ m08 the driver's sha256 pin dropped
+-[ "$(sha_of "$COPY/$DRIVER")" = "$DRIVER_SHA256" ] || refuse "the copy's $DRIVER is not at $DRIVER_SHA256"
++true
+@@ m09 the copy's clean check before the chain dropped
+-copy_clean || refuse "the copy is not clean (status --porcelain --ignored --untracked-files=all): $COPY"
++true
+@@ m10 the manifest's pin dropped
+-[ "$(sha_of "$MANIFEST")" = "$MANIFEST_SHA256" ] \
++true \
+@@ m11 the hashes file's pin dropped
+-[ "$(sha_of "$HASHES")" = "$HASHES_SHA256" ] \
++true \
+@@ m12 the interpreter's check dropped
+-[ -f "$INTERP" ] && [ -x "$INTERP" ] || refuse "the interpreter is not an executable file: $INTERP"
++true
+@@ m13 the local tmp's resolution check dropped
+-[ "$(cd -P -- "$LTMP" && pwd -P)" = "$LTMP" ] || refuse "the local tmp does not resolve to itself: $LTMP"
++true
+@@ m14 the TMPDIR's name without the work folder's
+-RUN_TMP=$LTMP/s8-tmp-$(basename -- "$WORK")
++RUN_TMP=$LTMP/s8-tmp
+@@ m15 TMPDIR not exported
+-export TMPDIR=$RUN_TMP
++true
+@@ m16 the cuBLAS setting not exported
+-export CUBLAS_WORKSPACE_CONFIG=$CUBLAS
++true
+@@ m17 the interpreter without -u
+-    (cd -- "$COPY" && exec "$INTERP" -I -B -u "$DRIVER" "$@") > "$WORK/$name.log" 2> "$WORK/$name.err" < /dev/null
++    (cd -- "$COPY" && exec "$INTERP" -I -B "$DRIVER" "$@") > "$WORK/$name.log" 2> "$WORK/$name.err" < /dev/null
+@@ m18 the manifest's OK count dropped (its exit alone)
+-if [ "$RC" -eq 0 ] && [ "$N_MAN" -gt 0 ] && [ "$N_OK" = "$N_MAN" ]; then
++if [ "$RC" -eq 0 ]; then
+@@ m19 the self-test's last line dropped (its exit alone)
+-    if [ "$RC" -eq 0 ] && [ "$LAST" = "$SELFTEST_LAST" ]; then
++    if [ "$RC" -eq 0 ]; then
+@@ m20 the hashes' cmp dropped (its exit alone)
+-    if [ "$RC" -eq 0 ] && cmp -s -- "$WORK/hashes.log" "$HASHES"; then
++    if [ "$RC" -eq 0 ]; then
+@@ m21 the copy's check after the self-test and hashes dropped
+-    if copy_clean; then
++    if true; then
+@@ m22 site's exit dropped from G-TIME-s's start
+-    if [ "$SITE_E" = 0 ] && LINE=$(one_line "$WORK/site/site.end") && [[ $LINE =~ $SITE_RE ]] \
++    if LINE=$(one_line "$WORK/site/site.end") && [[ $LINE =~ $SITE_RE ]] \
+@@ m23 site.json's sha256 dropped from G-TIME-s's start
+-        && [ "$(sha_of "$WORK/site/site.json")" = "${BASH_REMATCH[1]}" ]; then
++        && true; then
+@@ m24 site's PASS line weakened to any line naming a sha256
+-SITE_RE="^SITE PASS \(a\) \(b\) \(c\) \(d\) site\.json ($HEX64)\$"
++SITE_RE="^SITE PASS .* ($HEX64)\$"
+@@ m25 an end-line file of more than one line taken by its first
+-    [ "$(wc -l < "$1" | tr -d ' ')" = 1 ] || return 1
++    true
+@@ m26 an end-line file without its final newline taken
+-    [ "$(tail -c 1 -- "$1" | wc -l | tr -d ' ')" = 1 ] || return 1
++    true
+@@ m27 G-TIME-s started without site's PASS
+-if [ "$SITE_OK" = 1 ]; then
++if true; then
+@@ m28 G-TIME-s's end line: its report and summary parts weakened to anything
+-GTIME_RE="^G-TIME-s END (COMPLETE|PAUSE|CAP) gtime_report\.json $HEX64 gtime_summary\.json $HEX64"
++GTIME_RE="^G-TIME-s END (COMPLETE|PAUSE|CAP) .*"
+@@ m29 the exit's agreement with the end state dropped
+-    0:COMPLETE | 3:PAUSE | 5:CAP) GVER_GO=1 ;;
++    *) GVER_GO=1 ;;
+@@ m30 G-VER (s) started on any end
+-GVER_GO=0
++GVER_GO=1
+@@ m31 the list's head only when G-TIME-s started
+-printf '%s\n' "$LIST_HEAD" >> "$LOG"
++[ "$GTIME_E" = not-started ] || printf '%s\n' "$LIST_HEAD" >> "$LOG"
+@@ m32 the list's tail dropped
+-printf '%s\n' "$LIST_TAIL" >> "$LOG"
++true
+@@ m33 a listing as the list's name source
+-for NAME in $NAMES; do
++for NAME in $(cd -- "$WORK/gtime" 2> /dev/null && find . -type f ! -name '*.npy' | sed 's|^\./||' | sort); do
+@@ m34 the newline before the head dropped
+-    printf '\n' >> "$LOG"
++    true
+@@ m35 "where it exists" dropped
+-    if [ -f "$WORK/gtime/$NAME" ] && [ ! -L "$WORK/gtime/$NAME" ]; then
++    if true; then
+@@ m36 the exit's conditions reduced to G-VER (s)'s exit
+-if [ "$PRE" = PASS ] && [ "$SITE_OK" = 1 ] && [ "$GVER_E" = 0 ] && [ "$LIST_BAD" = 0 ] && [ "$END_CLEAN" = 1 ]; then
++if [ "$GVER_E" = 0 ]; then
+@@ m37 a STOP's exit 0
+-CODE=4
++CODE=0
+@@ m38 no end-line file
+-printf '%s\n' "$END" > "$WORK/chain.end"
++true
+@@ m39 the TMPDIR left in place
+-if rmdir -- "$RUN_TMP" 2> /dev/null; then
++if true; then
+@@ m40 the commands' stdin inherited
+-    (cd -- "$COPY" && exec "$INTERP" -I -B -u "$DRIVER" "$@") > "$WORK/$name.log" 2> "$WORK/$name.err" < /dev/null
++    (cd -- "$COPY" && exec "$INTERP" -I -B -u "$DRIVER" "$@") > "$WORK/$name.log" 2> "$WORK/$name.err"
+@@ m41 the commands run outside the copy
+-    (cd -- "$COPY" && exec "$INTERP" -I -B -u "$DRIVER" "$@") > "$WORK/$name.log" 2> "$WORK/$name.err" < /dev/null
++    (exec "$INTERP" -I -B -u "$DRIVER" "$@") > "$WORK/$name.log" 2> "$WORK/$name.err" < /dev/null
+@@ m42 the interpreter without -I
+-    (cd -- "$COPY" && exec "$INTERP" -I -B -u "$DRIVER" "$@") > "$WORK/$name.log" 2> "$WORK/$name.err" < /dev/null
++    (cd -- "$COPY" && exec "$INTERP" -B -u "$DRIVER" "$@") > "$WORK/$name.log" 2> "$WORK/$name.err" < /dev/null
+@@ m43 the list's count not kept
+-            LIST_K=$((LIST_K + 1))
++            true
+@@ m44 G-TIME-s's end line: its copyback part and its end anchor dropped
+-GTIME_RE="$GTIME_RE copyback\.sha256 $HEX64\$"
++true
+@@ m45 the TMPDIR removed whole, not only when empty
+-if rmdir -- "$RUN_TMP" 2> /dev/null; then
++if rm -rf -- "$RUN_TMP" 2> /dev/null; then
+@@ m46 a list failure not marked
+-            LIST_BAD=1
++            true
+@@ m47 the clean check without ignored files
+-        status --porcelain --ignored --untracked-files=all 2>&1) || return 1
++        status --porcelain --untracked-files=all 2>&1) || return 1
+@@ m48 a linked name hashed into the list
+-    if [ -f "$WORK/gtime/$NAME" ] && [ ! -L "$WORK/gtime/$NAME" ]; then
++    if [ -f "$WORK/gtime/$NAME" ]; then
+@@ m49 G-TIME-s's end line: its end anchor alone dropped
+-GTIME_RE="$GTIME_RE copyback\.sha256 $HEX64\$"
++GTIME_RE="$GTIME_RE copyback\.sha256 $HEX64"
+@@ m50 exit 5 with a PAUSE line taken
+-    0:COMPLETE | 3:PAUSE | 5:CAP) GVER_GO=1 ;;
++    0:COMPLETE | 3:PAUSE | 5:CAP | 5:PAUSE) GVER_GO=1 ;;
+@@ m51 the grammar's "//" alone dropped
+-    case $1 in *//* | */ | *..* | */./* | */.) return 1 ;; esac
++    case $1 in */ | *..* | */./* | */.) return 1 ;; esac
+@@ m52 the hashes' exit dropped (the cmp alone)
+-    if [ "$RC" -eq 0 ] && cmp -s -- "$WORK/hashes.log" "$HASHES"; then
++    if cmp -s -- "$WORK/hashes.log" "$HASHES"; then
+@@ m53 the self-test's exit dropped (its last line alone)
+-    if [ "$RC" -eq 0 ] && [ "$LAST" = "$SELFTEST_LAST" ]; then
++    if [ "$LAST" = "$SELFTEST_LAST" ]; then
+@@ m54 site's PASS line: its end anchor alone dropped
+-SITE_RE="^SITE PASS \(a\) \(b\) \(c\) \(d\) site\.json ($HEX64)\$"
++SITE_RE="^SITE PASS \(a\) \(b\) \(c\) \(d\) site\.json ($HEX64)"
+@@ m55 gtime.end read by its first line, not as one line
+-if LINE=$(one_line "$WORK/gtime/gtime.end") && [[ $LINE =~ $GTIME_RE ]]; then
++if LINE=$(head -n 1 -- "$WORK/gtime/gtime.end" 2> /dev/null) && [[ $LINE =~ $GTIME_RE ]]; then
+@@ m56 an end line of its form with a disagreeing exit, said as no end line
+-elif [ -n "$STATE" ]; then
++elif false; then
+@@ m57 the copy's status without the monitor override (review v2's m57)
+-    st=$(git --no-optional-locks -c core.excludesFile=/dev/null -c core.fsmonitor=false -C "$COPY" \
++    st=$(git --no-optional-locks -c core.excludesFile=/dev/null -C "$COPY" \
+@@ m58 the copy's status with git's warnings dropped (review v2's m58)
+-        status --porcelain --ignored --untracked-files=all 2>&1) || return 1
++        status --porcelain --ignored --untracked-files=all 2> /dev/null) || return 1
+@@ m59 the no-form STOP said when gtime never started (review v2's m59)
+-elif [ "$GTIME_E" != not-started ]; then
++elif true; then
+@@ m60 the gate's state set before any end line is read (review v2's m60)
+-STATE=
++STATE=COMPLETE
+````
+
+`w3/standin/join_mutants.txt` (72 lines by wc -l; sha256
+9213058d3567ae97f4e187a13f6f84e32f5729355905a98d670f793e5cd38b48):
+
+````text
+@@ jm01 the sha256 comparison dropped
+-        if [ "$a" = "$b" ]; then K=$((K + 1)); else DIFF="$DIFF; a sha256 differs: $n"; fi
++        K=$((K + 1))
+@@ jm02 the first difference stops alone
+-        if [ "$a" = "$b" ]; then K=$((K + 1)); else DIFF="$DIFF; a sha256 differs: $n"; fi
++        if [ "$a" = "$b" ]; then K=$((K + 1)); else stop "a sha256 differs: $n"; fi
+@@ jm03 a name in the list alone taken
+-        DIFF="$DIFF; a name in the list alone: $n"
++        true
+@@ jm04 a name in copyback.sha256 alone taken
+-        DIFF="$DIFF; a name in copyback.sha256 alone: $n"
++        true
+@@ jm05 the line's form weakened to any spaces
+-LINE_RE='^([0-9a-f]{64})  ([A-Za-z0-9_./]+)$'
++LINE_RE='^([0-9a-f]{64}) +([A-Za-z0-9_./]+)$'
+@@ jm06 a name off the nine taken
+-        i=$(index_of "${BASH_REMATCH[2]}") || stop "$label: a name off copyback()'s nine: ${BASH_REMATCH[2]}"
++        i=$(index_of "${BASH_REMATCH[2]}") || i=99
+@@ jm07 a name twice, or out of order, taken
+-        [ "$i" -gt "$last" ] || stop "$label: a name twice, or out of copyback()'s order: ${BASH_REMATCH[2]}"
++        true
+@@ jm08 the head and tail counts dropped
+-[ "$NH" = 1 ] && [ "$NT" = 1 ] || stop "the list's head and tail lines: $NH and $NT, not one each"
++true
+@@ jm09 a tail before the head taken
+-        [ "$INB" = 1 ] || stop "the list's tail line before its head line"
++        true
+@@ jm10 copyback.sha256's last newline not required
+-ends_in_newline "$2" || stop "copyback.sha256's last line has no newline"
++true
+@@ jm11 the G-TIME-s raw's last newline not required
+-ends_in_newline "$1" || stop "the G-TIME-s raw's last line has no newline"
++true
+@@ jm12 an empty copyback.sha256 taken
+-[ "${#CB[@]}" -gt 0 ] || stop "copyback.sha256 names nothing"
++true
+@@ jm13 the regular-file check dropped
+-    [ -f "$f" ] && [ ! -L "$f" ] || refuse "not a regular file: $f"
++    true
+@@ jm14 the argument count dropped
+-[ "$#" -eq 2 ] || refuse "two arguments, <gtime.log> <copyback.sha256>; $# given"
++true
+@@ jm16 the tail line ends nothing
+-        INB=0
++        true
+@@ jm17 the line's form without its end anchor
+-LINE_RE='^([0-9a-f]{64})  ([A-Za-z0-9_./]+)$'
++LINE_RE='^([0-9a-f]{64})  ([A-Za-z0-9_./]+)'
+@@ jm18 a name twice taken, the order kept
+-        [ "$i" -gt "$last" ] || stop "$label: a name twice, or out of copyback()'s order: ${BASH_REMATCH[2]}"
++        [ "$i" -ge "$last" ] || stop "$label: a name twice, or out of copyback()'s order: ${BASH_REMATCH[2]}"
+@@ jm19 an older bash taken
+-    refuse "bash 4.4 or later; this is $BASH_VERSION"
++    true
+@@ jm20 lines after the tail taken
+-[ "$AFTER" = 0 ] || stop "the G-TIME-s raw: $AFTER line(s) after the list's tail line"
++true
+@@ jm21 a NUL in copyback.sha256 taken
+-nul_free "$2" || stop "copyback.sha256 holds a NUL byte"
++true
+@@ jm22 a NUL in the G-TIME-s raw taken
+-nul_free "$1" || stop "the G-TIME-s raw holds a NUL byte"
++true
+@@ jm24 an empty file fails the newline check (review v2's jm24)
+-ends_in_newline() { [ ! -s "$1" ] || [ "$(tail -c 1 -- "$1" | wc -l | tr -d ' ')" = 1 ]; }
++ends_in_newline() { [ "$(tail -c 1 -- "$1" | wc -l | tr -d ' ')" = 1 ]; }
+@@ jm25 empty lines after the tail taken (review v2's jm25)
+-    if [ "$INB" = 1 ]; then BLOCK+=("$L"); elif [ "$NT" -gt 0 ]; then AFTER=$((AFTER + 1)); fi
++    if [ "$INB" = 1 ]; then BLOCK+=("$L"); elif [ "$NT" -gt 0 ] && [ -n "$L" ]; then AFTER=$((AFTER + 1)); fi
+@@ jm26 the join in a UTF-8 locale (review v2's jm26)
+-export LC_ALL=C
++export LC_ALL=en_US.UTF-8
+````
+
+## 6. The window's raw files
+
+The 34 files of `w3/win/raw/`, in name order, each whole but two. The six err files are empty.
+
+`w3/win/raw/check_exit.txt` (1 line by wc -l; sha256
+28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320):
+
+````text
+exit 0
+````
+
+`w3/win/raw/check_out.txt` (13 lines by wc -l; sha256
+cc857bb56f04f2edc85820c9f70416c455f7f14340d61547993f94739b524876):
+
+````text
+draft/chain_s8_v1.sh: OK
+set/chain_cmd_v1.txt: OK
+set/chain_files_v1.txt: OK
+set/chain_note_v1.md: OK
+set/join_s8_v1.sh: OK
+win/steps_w3.sh: OK
+win/names_w3.py: OK
+standin/interp: OK
+standin/cases.sh: OK
+standin/join_cases.sh: OK
+standin/mutate.sh: OK
+standin/mutants.txt: OK
+standin/join_mutants.txt: OK
+````
+
+`w3/win/raw/fill_diff.txt` (8 lines by wc -l; sha256
+a959d74c6ce3f29c438a339bf90c00a0a10ee00954551ac317be273edc1a0a3e):
+
+````text
+30,32c30,32
+< MANIFEST_SHA256=@@MANIFEST_SHA256@@
+< HASHES_SHA256=@@HASHES_SHA256@@
+< SELFTEST_LAST='@@SELFTEST_LAST@@'
+---
+> MANIFEST_SHA256=f9fc287759eabf0a14351f3efbf3b1d4d8c25f855cda667404a8992611beb528
+> HASHES_SHA256=ec76ae7df6900531e9d18f56bfda60a917809395e22276080c6bd0e30cfa9af1
+> SELFTEST_LAST='SELFTEST: ALL PASS (440 of 440)'
+````
+
+`w3/win/raw/fill_exit.txt` (1 line by wc -l; sha256
+28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320):
+
+````text
+exit 0
+````
+
+`w3/win/raw/fill_manifest_check.txt` (41 lines by wc -l; sha256
+eb8aa91c77913e9ec845207a02218595b8e04dc4e6ce0706337c6cc81e968930):
+
+````text
+LOCK-n.md: OK
+LOCK-s.md: OK
+RESULTS.md: OK
+data/n/gvec/directions_L31.npy: OK
+data/n/gvec/directions_L32.npy: OK
+data/n/gvec/directions_alt_L31.npy: OK
+data/n/gvec/directions_alt_L32.npy: OK
+data/n/gvec/gvec.json: OK
+data/n/gvec/gvec_cosines.json: OK
+data/<g>/manifest.json: OK
+data/s/ids/MANIFEST.json: OK
+data/s/ids/passages.jsonl: OK
+data/s/ids/segments.json: OK
+data/s/pool/drop_list.json: OK
+data/s/pool/gpool.json: OK
+data/s/pool/plans.jsonl: OK
+data/s/pool/pool.jsonl: OK
+scripts/n_sessions.py: OK
+scripts/s_sessions.py: OK
+valence_core/__init__.py: OK
+valence_core/adapters/__init__.py: OK
+valence_core/adapters/base.py: OK
+valence_core/adapters/<g>_hf.py: OK
+valence_core/m/__init__.py: OK
+valence_core/m/keys.py: OK
+valence_core/m/resume.py: OK
+valence_core/n/__init__.py: OK
+valence_core/n/schema.py: OK
+valence_core/n/sessions.py: OK
+valence_core/s/__init__.py: OK
+valence_core/s/guard.py: OK
+valence_core/s/plans.py: OK
+valence_core/s/primitive.py: OK
+valence_core/s/records.py: OK
+valence_core/s/render.py: OK
+valence_core/s/runner.py: OK
+valence_core/s/schema.py: OK
+valence_core/s/selftest.py: OK
+valence_core/s/session.py: OK
+valence_core/s/testing.py: OK
+valence_core/session_e2a.py: OK
+````
+
+`w3/win/raw/hashes_elapsed.txt` (1 line by wc -l; sha256
+544534c4f2f3d7fdcf632af0e73328a6b758953c0c52cca56b468356816dc784):
+
+````text
+elapsed 0 s
+````
+
+`w3/win/raw/hashes_err.txt`: empty (0 bytes).
+
+`w3/win/raw/hashes_exit.txt` (1 line by wc -l; sha256
+28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320):
+
+````text
+exit 0
+````
+
+`w3/win/raw/hashes_out.txt` (13 lines by wc -l; sha256
+ec76ae7df6900531e9d18f56bfda60a917809395e22276080c6bd0e30cfa9af1) is named, not copied: equal by cmp to WK1's and
+W1''s (§1), whole in the BUILD's windows raw (`results/raw/2026-12-12_s-step8_windows.txt`, committed at `1a60528`),
+where a line of its closure, which names an adapter whose file name holds a guard word, is declared.
+
+`w3/win/raw/mutants_chain_elapsed.txt` (1 line by wc -l; sha256
+44cef1e75ff16ccafd439f84106b08093c3a46f4f5c9ab84c647b0d137ea0550):
+
+````text
+elapsed 712 s
+````
+
+`w3/win/raw/mutants_chain_err.txt`: empty (0 bytes).
+
+`w3/win/raw/mutants_chain_exit.txt` (1 line by wc -l; sha256
+28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320):
+
+````text
+exit 0
+````
+
+`w3/win/raw/mutants_chain_out.txt` (62 lines by wc -l; sha256
+f2fc753e267908f2edca15a62c620c8ec0f0ce592cdbd1c8fb65b8414a6d7367):
+
+````text
+m00 (the script unchanged): CASES chain-m00: 57 of 57 as expected
+KILLED m01 by c27: exit 1, expected exit 2
+KILLED m02 by c28: exit 0, expected exit 2
+KILLED m03 by c28: exit 0, expected exit 2
+KILLED m04 by c29: the refusal line
+KILLED m05 by c30: the refusal line
+KILLED m06 by c31: exit 4, expected exit 2
+KILLED m07 by c33: exit 0, expected exit 2
+KILLED m08 by c34: exit 0, expected exit 2
+KILLED m09 by c32: exit 4, expected exit 2
+KILLED m10 by c35: exit 4, expected exit 2
+KILLED m11 by c36: exit 4, expected exit 2
+KILLED m12 by c37: exit 4, expected exit 2
+KILLED m13 by c38: exit 0, expected exit 2
+KILLED m14 by c01: exit 4, expected exit 0
+KILLED m15 by c01: exit 4, expected exit 0
+KILLED m16 by c01: exit 4, expected exit 0
+KILLED m17 by c01: exit 4, expected exit 0
+KILLED m18 by c22: exit 0, expected exit 4
+KILLED m19 by c24: exit 0, expected exit 4
+KILLED m20 by c25: exit 0, expected exit 4
+KILLED m21 by c26: calls [--selftest hashes site gtime gver], expected [--selftest hashes]
+KILLED m22 by c20: exit 0, expected exit 4
+KILLED m23 by c17: exit 0, expected exit 4
+KILLED m24 by c41: exit 0, expected exit 4
+KILLED m25 by c18: exit 0, expected exit 4
+KILLED m26 by c19: exit 0, expected exit 4
+KILLED m27 by c14: calls [--selftest hashes site gtime gver], expected [--selftest hashes site]
+KILLED m28 by c43: exit 0, expected exit 4
+KILLED m29 by c09: exit 3, expected exit 4
+KILLED m30 by c06: calls [--selftest hashes site gtime gver], expected [--selftest hashes site gtime]
+KILLED m31 by c14: the head and tail lines
+KILLED m32 by c01: the head and tail lines
+KILLED m33 by c01: the end line
+KILLED m34 by c07: the head and tail lines
+KILLED m35 by c06: a list STOP
+KILLED m36 by c42: exit 0, expected exit 4
+KILLED m37 by c04: exit 0, expected exit 4
+KILLED m38 by c01: chain.end
+KILLED m39 by c01: the TMPDIR left
+KILLED m40 by c01: exit 4, expected exit 0
+KILLED m41 by c01: exit 4, expected exit 0
+KILLED m42 by c01: exit 4, expected exit 0
+KILLED m43 by c01: the end line
+KILLED m44 by c11: exit 0, expected exit 4
+KILLED m45 by c44: the out file: not one line "the commands' TMPDIR left as it is: not empty"
+KILLED m46 by c45: exit 0, expected exit 4
+KILLED m47 by c46: exit 0, expected exit 2
+KILLED m48 by c47: the end line
+KILLED m49 by c48: exit 0, expected exit 4
+KILLED m50 by c49: exit 5, expected exit 4
+KILLED m51 by c50: exit 0, expected exit 2
+KILLED m52 by c51: exit 0, expected exit 4
+KILLED m53 by c52: exit 0, expected exit 4
+KILLED m54 by c53: exit 0, expected exit 4
+KILLED m55 by c54: exit 0, expected exit 4
+KILLED m56 by c09: the out file: not one line ": an end line of its form, end state COMPLETE, not exit 3's"
+KILLED m57 by c56: exit 4, expected exit 2
+KILLED m58 by c57: exit 0, expected exit 2
+KILLED m59 by c14: the out file: a line ": no end line of its form; G-VER (s) does not start"
+KILLED m60 by c10: the out file: not one line ": no end line of its form; G-VER (s) does not start"
+MUTANTS chain: 60 KILLED, 0 SURVIVED, 0 ERROR of 60 (+ m00)
+````
+
+`w3/win/raw/mutants_join_elapsed.txt` (1 line by wc -l; sha256
+e5bf02941342b1d144ed63188d6f941d868a6a1a813d722a1ca76023c25e1ee0):
+
+````text
+elapsed 80 s
+````
+
+`w3/win/raw/mutants_join_err.txt`: empty (0 bytes).
+
+`w3/win/raw/mutants_join_exit.txt` (1 line by wc -l; sha256
+28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320):
+
+````text
+exit 0
+````
+
+`w3/win/raw/mutants_join_out.txt` (26 lines by wc -l; sha256
+c1dc549e0a3a11af167274874b979c6cd5fb532c733991661333393155256480):
+
+````text
+m00 (the script unchanged): CASES join-m00: 30 of 30 as expected
+KILLED jm01 by j03: the line
+KILLED jm02 by j17: the line
+KILLED jm03 by j05: the line
+KILLED jm04 by j04: the line
+KILLED jm05 by j06: the line
+KILLED jm06 by j08: the line
+KILLED jm07 by j09: the line
+KILLED jm08 by j11: exit 0, expected 4
+KILLED jm09 by j13: exit 0, expected 4
+KILLED jm10 by j15: the line
+KILLED jm11 by j21: exit 0, expected 4
+KILLED jm12 by j16: the line
+KILLED jm13 by j19: exit 4, expected 2
+KILLED jm14 by j18: exit 1, expected 2
+KILLED jm16 by j26: the line
+KILLED jm17 by j22: the line
+KILLED jm18 by j09: the line
+KILLED jm19 by j25: exit 0, expected 2
+KILLED jm20 by j26: exit 0, expected 4
+KILLED jm21 by j27: the line
+KILLED jm22 by j28: exit 0, expected 4
+KILLED jm24 by j16: the line
+KILLED jm25 by j30: exit 0, expected 4
+KILLED jm26 by j29: exit 4, expected 0
+MUTANTS join: 24 KILLED, 0 SURVIVED, 0 ERROR of 24 (+ m00)
+````
+
+`w3/win/raw/names_cbtext.txt` (9 lines by wc -l; sha256
+14581bcc15878df6f51ad4ca1c4b489cf0cae3ca1f94afbf5c79fe81ac7b0838):
+
+````text
+3a12bd23646b28ffc93eadb6eb68002dddfa452b9af52838a2d21e45fd626d68  gtime_report.json
+cda395e52a2537b4b8f40fe5720a89b3ad7371d59bef1d3a9d4a11f8b9ccb08e  gtime_summary.json
+95827d37a541fb2d66553e9ff4995c5c6fb59f2f56fe776a323c05683ae7f857  records/A__valence.jsonl
+76f6b75b47952b49cd6dc07d660e4ab979697f76dc3148c5797e75323c9d4fea  records/B__valence.jsonl
+47460785e70775702d30951c72e54dd90caf11c10150976c45596080623500ae  records/C__none.jsonl
+f46a54b5a5c6b31fe4ff88b4a595ee0ebc0b0ffa3dcf681b92846cb4f1a30c46  records/D__none.jsonl
+5634340a2345ede5d4614e621a15a699e64050685b39e8e44c03bf7b86de503c  records/identity.json
+2be39332809e15f0bed6458362664d290377d4d183ab277845e8cddedb0efd2d  records/invocations.jsonl
+11d04ac905fcc38a44f0e465561a98b6a31127997502a7ce00406443d4e98f9c  records/units.jsonl
+````
+
+`w3/win/raw/names_elapsed.txt` (1 line by wc -l; sha256
+544534c4f2f3d7fdcf632af0e73328a6b758953c0c52cca56b468356816dc784):
+
+````text
+elapsed 0 s
+````
+
+`w3/win/raw/names_err.txt`: empty (0 bytes).
+
+`w3/win/raw/names_exit.txt` (1 line by wc -l; sha256
+28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320):
+
+````text
+exit 0
+````
+
+`w3/win/raw/names_list.txt` (9 lines by wc -l; sha256
+14581bcc15878df6f51ad4ca1c4b489cf0cae3ca1f94afbf5c79fe81ac7b0838):
+
+````text
+3a12bd23646b28ffc93eadb6eb68002dddfa452b9af52838a2d21e45fd626d68  gtime_report.json
+cda395e52a2537b4b8f40fe5720a89b3ad7371d59bef1d3a9d4a11f8b9ccb08e  gtime_summary.json
+95827d37a541fb2d66553e9ff4995c5c6fb59f2f56fe776a323c05683ae7f857  records/A__valence.jsonl
+76f6b75b47952b49cd6dc07d660e4ab979697f76dc3148c5797e75323c9d4fea  records/B__valence.jsonl
+47460785e70775702d30951c72e54dd90caf11c10150976c45596080623500ae  records/C__none.jsonl
+f46a54b5a5c6b31fe4ff88b4a595ee0ebc0b0ffa3dcf681b92846cb4f1a30c46  records/D__none.jsonl
+5634340a2345ede5d4614e621a15a699e64050685b39e8e44c03bf7b86de503c  records/identity.json
+2be39332809e15f0bed6458362664d290377d4d183ab277845e8cddedb0efd2d  records/invocations.jsonl
+11d04ac905fcc38a44f0e465561a98b6a31127997502a7ce00406443d4e98f9c  records/units.jsonl
+````
+
+`w3/win/raw/names_out.txt` (17 lines by wc -l; sha256
+ce2ea5a99d6b0562b6b4c065ff42b05933a16ee838d456e7938732b07df568a1):
+
+````text
+OVERLAY the driver, records and schema are the overlay's (9 names on stdin)
+UNITS 18
+PAIRS A/valence B/valence C/none D/none
+UNIVERSE 9
+NAME gtime_report.json
+NAME gtime_summary.json
+NAME records/A__valence.jsonl
+NAME records/B__valence.jsonl
+NAME records/C__none.jsonl
+NAME records/D__none.jsonl
+NAME records/identity.json
+NAME records/invocations.jsonl
+NAME records/units.jsonl
+COPYBACK_TEXT 9 lines
+CAPTURE capacity 2880 d_model 5120 dtype <f4 band 31 (L33..L63)
+HEADER 128 file 58982528 data 58982400
+ARRAYS 31 x 58982528 = 1828458368
+````
+
+`w3/win/raw/place_exit.txt` (1 line by wc -l; sha256
+28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320):
+
+````text
+exit 0
+````
+
+`w3/win/raw/seal_exit.txt` (1 line by wc -l; sha256
+28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320):
+
+````text
+exit 0
+````
+
+`w3/win/raw/seal_out.txt` (34 lines by wc -l; sha256
+0c423f7e31042ab300fbb015bfe9a017e8cc331ee967220ac4e429fa3bd8684d):
+
+````text
+f3dc9007cfb73097123ccfe525959eeaf7dd09c64ba4ff4843541b555dfa7ce7  set/chain_s8_v1.sh
+f9fc287759eabf0a14351f3efbf3b1d4d8c25f855cda667404a8992611beb528  set/chain_manifest_v1.txt
+ec76ae7df6900531e9d18f56bfda60a917809395e22276080c6bd0e30cfa9af1  set/chain_hashes_v1.txt
+e989c1dd2a62165aa445b3b8b92826e4963a596e2f3fc61609c23472950a3b19  set/chain_cmd_v1.txt
+a25d19eb677f13d4b1ec3e32e9492ae57bc0014e7c6e1beebb04e8f10e95d1e8  set/chain_files_v1.txt
+91cce13726560232055b06453785f865f4195eabde7d117500e082347957b72a  set/join_s8_v1.sh
+be9ba106585381dda0e9295d8ebb010cdb58a78008544358fc9818e078535e07  set/chain_note_v1.md
+7ca7c02b007ada03386f77e84a144b00061e13a72a63626f68013f1b450416c1  draft/chain_s8_v1.sh
+cdc0460dcf066c49ed2b1c17f062e0bc6dad3bfcb79c82f74e80654ed76b7a51  win/steps_w3.sh
+f75c5eeb2b11afb6baaf1ce65a1a0c54ec86476e6ddf7972efbf7cfc27faaa43  win/names_w3.py
+911ce15a81bf6df5e5fb710614c01b200d5ec05e7c3d8ce71a8d611c6dd116bd  win/w3_files.sha256
+ffd87f0e8db7f9c87aafc541d6cb0ca88626fe333e0b4fcaace7a9556e9522f8  standin/interp
+37064d6b118a4f86b140b939c11258a3db7898899a023a5371b5b54d9f6b69cf  standin/cases.sh
+c5590b40ec1f28b9dbb2d5ea4aa182e37977b6429c0514a44a6dd76a71c580fd  standin/join_cases.sh
+fcbd088251e60e405ecc32a6536548ce15cfd574ad4153fdf0691d78f9de4834  standin/mutate.sh
+9eaef20fde989ac525f20d8a58e9e6744585f87e9969e1fefc82aea9f9771f1e  standin/mutants.txt
+9213058d3567ae97f4e187a13f6f84e32f5729355905a98d670f793e5cd38b48  standin/join_mutants.txt
+cc857bb56f04f2edc85820c9f70416c455f7f14340d61547993f94739b524876  win/raw/check_out.txt
+3376e2d408e7be1da1821c359fef916da9f2e684cde0bb720072750bdcb0cf61  win/raw/selftest_out.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  win/raw/selftest_err.txt
+ec76ae7df6900531e9d18f56bfda60a917809395e22276080c6bd0e30cfa9af1  win/raw/hashes_out.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  win/raw/hashes_err.txt
+ce2ea5a99d6b0562b6b4c065ff42b05933a16ee838d456e7938732b07df568a1  win/raw/names_out.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  win/raw/names_err.txt
+14581bcc15878df6f51ad4ca1c4b489cf0cae3ca1f94afbf5c79fe81ac7b0838  win/raw/names_list.txt
+14581bcc15878df6f51ad4ca1c4b489cf0cae3ca1f94afbf5c79fe81ac7b0838  win/raw/names_cbtext.txt
+eb8aa91c77913e9ec845207a02218595b8e04dc4e6ce0706337c6cc81e968930  win/raw/fill_manifest_check.txt
+a959d74c6ce3f29c438a339bf90c00a0a10ee00954551ac317be273edc1a0a3e  win/raw/fill_diff.txt
+6660d1b155af1c33b2823a88d40564c5cabbd49c35a952084b6806ede705eb2e  win/raw/standin_out.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  win/raw/standin_err.txt
+f2fc753e267908f2edca15a62c620c8ec0f0ce592cdbd1c8fb65b8414a6d7367  win/raw/mutants_chain_out.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  win/raw/mutants_chain_err.txt
+c1dc549e0a3a11af167274874b979c6cd5fb532c733991661333393155256480  win/raw/mutants_join_out.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  win/raw/mutants_join_err.txt
+````
+
+`w3/win/raw/selftest_elapsed.txt` (1 line by wc -l; sha256
+257a82339e871b72397f3b2322d132ca3b7c17afc98b9ac991c7c6bb4c63b5d3):
+
+````text
+elapsed 13 s
+````
+
+`w3/win/raw/selftest_err.txt`: empty (0 bytes).
+
+`w3/win/raw/selftest_exit.txt` (1 line by wc -l; sha256
+28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320):
+
+````text
+exit 0
+````
+
+`w3/win/raw/selftest_out.txt` (441 lines by wc -l; sha256
+3376e2d408e7be1da1821c359fef916da9f2e684cde0bb720072750bdcb0cf61) is named, not copied: equal by cmp to WK1's
+`wk1/raw/selftest_out.txt` (§1), whole in the kit's windows raw (`results/raw/2026-12-12_s-step8-kit_windows.txt`,
+committed at `8c68829`), whose two calls at records 184441 and 184453 printed it.
+
+`w3/win/raw/standin_elapsed.txt` (1 line by wc -l; sha256
+a0f428e9b15b69cdc80e199868702e30cb8bf57e99ac7aec16054faf750c9ef0):
+
+````text
+elapsed 29 s
+````
+
+`w3/win/raw/standin_err.txt`: empty (0 bytes).
+
+`w3/win/raw/standin_exit.txt` (1 line by wc -l; sha256
+28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320):
+
+````text
+exit 0
+````
+
+`w3/win/raw/standin_out.txt` (90 lines by wc -l; sha256
+6660d1b155af1c33b2823a88d40564c5cabbd49c35a952084b6806ede705eb2e):
+
+````text
+WORLD: commits a248f4a0 a9896451; the test wrapper 436c783aa908cd7094d9e41adeb3a9ccaf6935aed070156a0d3fe34140f62719
+PASS c01
+PASS c02
+PASS c03
+PASS c04
+PASS c05
+PASS c06
+PASS c07
+PASS c08
+PASS c09
+PASS c10
+PASS c11
+PASS c12
+PASS c13
+PASS c14
+PASS c15
+PASS c16
+PASS c17
+PASS c18
+PASS c19
+PASS c20
+PASS c21
+PASS c22
+PASS c23
+PASS c24
+PASS c25
+PASS c26
+PASS c27
+PASS c28
+PASS c29
+PASS c30
+PASS c31
+PASS c32
+PASS c33
+PASS c34
+PASS c35
+PASS c36
+PASS c37
+PASS c38
+PASS c39
+PASS c40
+PASS c41
+PASS c42
+PASS c43
+PASS c44
+PASS c45
+PASS c46
+PASS c47
+PASS c48
+PASS c49
+PASS c50
+PASS c51
+PASS c52
+PASS c53
+PASS c54
+PASS c55
+PASS c56
+PASS c57
+CASES chain-null: 57 of 57 as expected
+PASS j01
+PASS j02
+PASS j03
+PASS j04
+PASS j05
+PASS j06
+PASS j07
+PASS j08
+PASS j09
+PASS j10
+PASS j11
+PASS j12
+PASS j13
+PASS j14
+PASS j15
+PASS j16
+PASS j17
+PASS j18
+PASS j19
+PASS j20
+PASS j21
+PASS j22
+PASS j23
+PASS j24
+PASS j25
+PASS j26
+PASS j27
+PASS j28
+PASS j29
+PASS j30
+CASES join-null: 30 of 30 as expected
+````
+
+## 7. The masks' counts
+
+Lines of this raw above this section that hold each mask, by `grep -c` after the masks were applied:
+
+````text
+<repo> 13
+<scratch> 15
+<session-tmp> 6
+<session-files> 1
+<transcript> 1
+<memory> 1
+<home> 2
+<project> 1
+<call-id> 3
+<session-id> 1
+<coordinator-id> 4
+<coordinator-title> 4
+<message-id> 4
+<bg-1> 4
+<bg-2> 5
+<epoch> 1
+<clock> 4
+<g> 5
+````
+
+The lines holding `<g>`, besides the head's two: two lines of `w3/win/raw/fill_manifest_check.txt` (§6), the
+manifest's data path and adapter path, masked at assembly (the manifest itself is committed byte for byte as the
+set's raw `2026-12-13_s-s8-set-v1_chain_manifest_v1.txt`, where the two lines are whole), and one command as run
+(§3, record 196517), whose own mask text names `<g>`. Besides the head's, the line holding `<home>` is the same
+command's mask text, and the three holding `<clock>` are printed lines (records 196304 and 196517, and the timer's
+output, §4).

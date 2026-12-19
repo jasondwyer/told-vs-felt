@@ -1,0 +1,31 @@
+chain s8 v1: the work folder /workspace/nsite/work-s8-v1, new; the commands' TMPDIR /tmp/s8-tmp-work-s8-v1, new, on the local disk
+== 0 the set and the copy
+chain_manifest_v1.txt: sha256 f9fc287759eabf0a14351f3efbf3b1d4d8c25f855cda667404a8992611beb528, as pinned
+chain_hashes_v1.txt: sha256 ec76ae7df6900531e9d18f56bfda60a917809395e22276080c6bd0e30cfa9af1, as pinned
+git version 2.43.0
+the copy: HEAD 8c68829c834de607f7a93ba5eb5d9e4a4b3ee7f0; scripts/s_sessions.py blob 253d7e4dc129aecce71bb8f4a4617e3e5b367599, sha256 8b99436dc0f50149bc4fb7065b4bde5fd0a414e9e5899097691a7770be75f5d7, as pinned; clean
+RUNPOD_POD_ID: emw1e4embiwe9b (each command checks it)
+CUBLAS_WORKSPACE_CONFIG before this script: :4096:8; exported now as :4096:8
+== 1 the manifest: shasum -a 256 -c in the copy, 41 lines
+manifest: 41 of 41 OK
+== 2 the self-test (TMPDIR on the local disk)
+selftest: exit 0, 21 s
+selftest: SELFTEST: ALL PASS (440 of 440), as predicted
+== 3 hashes, against the laptop's (cmp)
+hashes: exit 0, 0 s
+hashes: equal to the laptop's
+the copy after the self-test and hashes: clean
+== 4 site (PI-2's box half; D3)
+site: exit 0, 95 s
+site: its PASS end line, read by name: SITE PASS (a) (b) (c) (d) site.json 1198a45c2a39f8048b111d4a5160c8e7ec457441c559c6173a1c6c6a10e9d03c
+== 5 G-TIME-s, on site's PASS end line; its stdout the G-TIME-s raw, gtime.log
+gtime: exit 0, 324 s
+== 6 the by-name list into gtime.log: copyback()'s 9 names, each where it exists, never a listing
+the list: 9 of 9 names
+== 7 G-VER (s), on G-TIME-s's end line: G-TIME-s END COMPLETE gtime_report.json 37095577e3a10c866df1a4bb342645f7286bc1fa54596c6e751907bfbafbf8d7 gtime_summary.json d38c83e894d0fc9390065453375ad59593281c9e6de8bc595fadaea7e6839fc3 copyback.sha256 3c23669091bd1167be8e21802c8d842256fa078241be1cdc7827e977c7221b50
+gver: exit 0, 20 s
+gver's last line: G-VER (s) PASS
+== 8 the end
+the copy at the end: clean
+the commands' TMPDIR removed, empty
+CHAIN s8 v1 END: pre PASS; site 0 site.end 35f4051707fc518e704fcce82bd4b43317174a097ec533c04bf5b7f85e241175; gtime 0 gtime.end b980ef512b6d68ef59b1a18508a3b38a80f92bc2b4931c5c81e083f7a95ce667; list 9 of 9; gver 0 gver.json 4f41aaf0f0903cf9bf7cd6042653196b8d32afa5a1fc741aab3d78493bdd34b1

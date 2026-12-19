@@ -1,0 +1,12 @@
+step endwait-i (sitting 1): box script endwait_s8_v1.sh, sha256 4fe86143801b24ab146e28dd23aef82eb630667c5df1732023b5df13544dbce9
+step endwait-i: the box step's exit 0
+count endwait-i_out.txt: lines 2, address 0, port 0
+count endwait-i_err.txt: lines 0, address 0, port 0
+count: address 0 and port 0 in each of 2 file(s)
+---- endwait-i_out.txt ----
+ENDED (PID 421 gone)
+integrity.exit: exit=0
+---- endwait-i_err.txt (0 line(s)) ----
+---- end of step endwait-i: exit 0 ----
+
+[exited with code 0]

@@ -1,0 +1,60 @@
+== the probe (one python invocation, -B, plain shell)
+python 3.12.3
+torch 2.8.0+cu128 | built for CUDA 12.8
+torch.cuda.is_available(): True
+torch.cuda.device_count(): 1
+probe exit=0
+== nvidia-smi -q, top lines
+Driver Version                                         : 595.112.07
+CUDA Version                                           : 13.2
+Attached GPUs                                          : 1
+== nvidia-smi -q, state sections
+    Product Name                                       : NVIDIA H100 80GB HBM3
+    Persistence Mode                                   : Enabled
+    MIG Mode
+        Current                                        : Disabled
+        Pending                                        : Disabled
+    Compute Mode                                       : Default
+    ECC Mode
+        Current                                        : Enabled
+        Pending                                        : Enabled
+    Retired Pages
+        Single Bit ECC                                 : N/A
+        Double Bit ECC                                 : N/A
+        Pending Page Blacklist                         : N/A
+    Remapped Rows
+        Correctable Error                              : 0
+        Inactive Correctable Error                     : 0
+        Uncorrectable Error                            : 0
+        Inactive Uncorrectable Error                   : 0
+        Pending                                        : No
+        Remapping Failure Occurred                     : No
+        Bank Remap Availability Histogram
+            Max                                        : 2560 bank(s)
+            High                                       : 0 bank(s)
+            Partial                                    : 0 bank(s)
+            Low                                        : 0 bank(s)
+            None                                       : 0 bank(s)
+    Fabric
+        State                                          : Completed
+        Status                                         : Success
+        Health
+            Summary                                    : N/A
+            Bandwidth                                  : N/A
+            Route Recovery in progress                 : N/A
+            Route Unhealthy                            : N/A
+            Access Timeout Recovery                    : N/A
+            Incorrect Configuration                    : N/A
+            Partition Assigned                         : N/A
+== every nvidia-smi -q line naming Pending
+        Pending                                        : Disabled
+        Pending                                        : N/A
+        Pending                                        : N/A
+        Pending                                        : N/A
+        Pending                                        : Enabled
+        Channel Repair Pending                         : No
+        TPC Repair Pending                             : No
+        Pending Page Blacklist                         : N/A
+        Pending                                        : No
+== end
+PROBE OK: the probe exited 0; cuda available; one device

@@ -1,0 +1,21 @@
+interpreter jobs: 0
+GPU compute apps: 0
+pod=emw1e4embiwe9b cublas=:4096:8
+env.sh sha16 f5174faa745eca6e
+bashrc hook lines: 1
+python 3.12.3 | torch 2.8.0+cu128 | transformers 5.15.0 | cuda True 12.8
+NVIDIA H100 80GB HBM3, 595.112.07, 0 MiB, 81559 MiB, 0 %
+models: a1_repair_base.json a1_repair_dpo.json a1_repair_instruct.json a1_repair_sft.json a1_tagscreen_base.json a1_tagscreen_dpo.json a1_tagscreen_instruct.json a1_tagscreen_sft.json a2_baserates_base.json a2_baserates_dpo.json a2_baserates_instruct.json a2_baserates_sft.json a3_axes_base.json a3_axes_base.npz a3_axes_dpo.json a3_axes_dpo.npz a3_axes_instruct.json a3_axes_instruct.npz a3_axes_sft.json a3_axes_sft.npz a4_hijack_base.json a4_hijack_dpo.json a4_hijack_instruct.json a4_hijack_sft.json a4_instrument_base.json a4_instrument_base.npz a4_instrument_dpo.json a4_instrument_dpo.npz a4_instrument_instruct.json a4_instrument_instruct.npz a4_instrument_sft.json a4_instrument_sft.npz base cached_gen_dpo.json cached_gen_instruct.json cached_gen_sft.json cached_gen_smoke_base.json cached_gen_v3.json cached_gen_v3b.json cast_equality_sft.json checkpoint_hashes.txt determinism_base.json dpo instruct manifest.json olmo2_instruct rl_base.json rl_dpo.json rl_instruct.json rl_sft.json scaffold_base.json scaffold_dpo.json scaffold_instruct.json scaffold_sft.json sft 
+box HEAD ad856f06cdbc58bc3c64bc4b23e47a2006c66cb0
+branch: main
+status lines (the bare form): 0
+refs/bundles/n-site16 78cd6eb4192e802475b8b7c78ac27e67068623c2
+== blob ids at the checkout's HEAD, against the laptop HEAD's
+equal 66174d4087d6de67f229b41c2f487a362a71cf72 data/olmo/manifest.json
+equal db80f1f47fea3471ecb9fbcc779b1f96b5a8d11e scripts/box_respawn_check.py
+equal e086b7b200ecf2b02a048eb3606737d2f7460e4a scripts/box_determinism.py
+equal ba65a8601d6fb65e32dd83746a17b05bcd6ed840 data/olmo/determinism_base_h100-sxm.json
+models/determinism_base.json sha256 1dd9199fb58c2d8e3f4a1830cd2d8345ae0db77e2d8629fe410288ed9955d3c1
+the volume: 147G available of 466G
+== end
+PREFLIGHT OK: every check above holds
