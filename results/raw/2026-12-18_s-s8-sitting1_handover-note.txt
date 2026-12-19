@@ -1,0 +1,35 @@
+THE HAND-OVER LIST (the pod session; PI date 2026-12-18; your message of today): w1b/handover_s8_1_v1.txt in my
+scratch, 54 lines, 11,698 bytes, sha256 d15b2781…a173. One line per file, "<64 hex>  <absolute path>" (shasum's
+form); each file named, no listing, nothing of item 8's folder.
+
+1. Its lines: (i) 1 to 4, the four records, each equal to the hash you gave (start 6b5b2abf…f79c, restart
+   63e3d27e…4dc3, chain b4f3edb8…4ddf, stop 9a560f2f…b65c); (ii) 5 to 28, the copy-back's 24 files under
+   s8b/back-chain-v1/ (READ 19 and SITE 5 by w1b/in/chain_files_v1.txt; gtime.log and gtime.err among them, hashed
+   here and nothing of them printed), each line's hex the box sha256 the copy-back recorded
+   (s8b/lists/read_box_sha_v1.txt, equal in order), copyback.sha256's at 3c236690…1b50; (iii) 29 to 54, the
+   restart test's raws: each step's out and err files in s8/out/ (probe, state, hook, preflight, respawn-i,
+   endwait-i, respawn-ii, endwait-ii and ident: 18), the host key's file (call 2), the five files copied back into
+   s8/box_respawn_2026-12-17_r1/ (call 8), and the two background end-waits' task outputs, 6b's and 6d's (the
+   wrapper's console, 12 lines each), which sit in my session's tasks folder, beside the scratch, not in it.
+2. Its checks: shasum -a 256 -c over the list: 54 OK, 0 other lines; 54 distinct paths; the screen: markers 0, the
+   unit 0, window names 0, dotted quads 0, home prefix 0, dollar signs 0, clock times 0, placeholders 0, address 0
+   and port 0 (the two task outputs counted too: 0 and 0 each); every line over 118 characters, by the form.
+3. The departures, in one line: my four records do not hold them all. For the seat:
+   - spans declared in other files of mine, to which the chain record's section 10 points: w1b/report_start_v1.md
+     (53 lines, f89f5260…e85a; its section 6, the refused start of 2026-12-15), w1b/request_start_v2.md (109 lines,
+     13385dbe…426c; its section 10), w1b/report_start_v2.md (44 lines, 9d80d9e1…441a; its section 4), and the
+     re-touch lines w1b/retouch_line_2026-12-15.txt (297f9e95…0da8) and w1b/retouch_line_2026-12-17.txt
+     (6ad85b96…0f94);
+   - declared nowhere, found by a jq scan of my Bash results from record 54715 (after the request v1's section 9
+     items) to call 23's end: nine calls printed my home path, my scratch root or my session's id unmasked, output
+     only, in no message: records 55369 and 55384 (transcript searches around the start ask v2), 57291, 57392 and
+     57418 (the stop's ask and the re-touch's preparation), and 57780, 57830, 57909 and 57915 (the stop record's
+     checks). The harness's own background notices (records 55517, 56350, 56453, 56765 and 57498), which print a
+     task file's path, are not counted.
+4. This turn's own, after call 23: two of its listings (records 58352 and 58371) masked the home path and the
+   scratch root but printed the transcript folder's name, my session's id within it: output only.
+5. The two task outputs are outside the re-touch's form (my scratch alone), so it does not touch them; their day is
+   2026-12-17. Whether the midnight cleanup reaches that folder I do not know; if it does, they lapse at the
+   midnight that starts 2026-12-22 unless copied first.
+6. The re-touch runs next, in this turn, in the 12-17 form; its line follows when it ends. Nothing on Runpod or the
+   volume.
