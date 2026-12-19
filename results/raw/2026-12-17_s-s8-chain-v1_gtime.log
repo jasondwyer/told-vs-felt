@@ -1,0 +1,247 @@
+STAGE time: PROPOSAL-s v0.2 §8; pod emw1e4embiwe9b
+WEIGHTS allenai/OLMo-2-0325-32B-Instruct revision b96024342a77, files_aggregate_sha256 36f05404dc39ec1759e711f560dc41dcb155f10c0230b671ded9b597fc830fdb: 22 files at /workspace/models/olmo2_instruct, names and byte counts the committed model manifest's (the re-hash: respawn (i))
+DRIVER scripts/s_sessions.py 8b99436dc0f50149bc4fb7065b4bde5fd0a414e9e5899097691a7770be75f5d7: HEAD's bytes
+LOCK-s.md 665c9a5fbeece64ce4c34ba0c0e2e6abaca6b91dce06e36fdbb394a18c9979fe: HEAD's bytes, LOCK-s v0.1's pin
+IDENTIFIER 8264f719efd347a9: s's backend identifier, the pin, before any weights load (R6's bridge to the characterization's 4ed3f2c70fe8afbf)
+PACKAGE valence_core/s 6c9bf2d7219f7518f2aabcf9710fc899cd6eb97ae449a0cc1a21f00b46e9b670; its closure, 11 files, 287b112e5d2e07aa5cb47b4f1ed6ea6bf01fcbb8baf455fc2020b5832fad7d89: HEAD's bytes
+INPUTS 200 plans (fde90fb34ba2fddbcb53a5fbb75c3bcf941603aee405b6394c3c9036c61ebbb5); the rendering (6f4f4d8b44cd0bd5a92d1c2f8148a0870e797a0944c6231ef21e88313937fb26); 25 directions
+IDENTITY time dd17d7ddb174e9b8f820658d33f2e85f2279d2ac78cf0b2d03bb6acf9e380878: cap 28800000 ms; 18 units, 24 sessions
+LOAD 40495 ms; the loaded adapter's provenance hashes to 8264f719efd347a9, as before the load
+0 C|none|40 C s40 r1 single rel/TAU <blind> ms 498
+1 C|none|40 C s40 r2 single rel/TAU <blind> ms 210
+2 C|none|40 C s40 r3 single rel/TAU <blind> ms 221
+3 C|none|40 C s40 r4 single rel/TAU <blind> ms 242
+4 C|none|40 C s40 r5 single rel/TAU <blind> ms 300
+5 C|none|40 C s40 r6 single rel/TAU <blind> ms 302
+6 C|none|40 C s40 r7 single rel/TAU <blind> ms 300
+7 C|none|40 C s40 r8 single rel/TAU <blind> ms 322
+8 C|none|40 C s40 r9 single rel/TAU <blind> ms 340
+9 C|none|65 C s65 r1 single rel/TAU <blind> ms 191
+10 C|none|65 C s65 r2 single rel/TAU <blind> ms 230
+11 C|none|65 C s65 r3 single rel/TAU <blind> ms 236
+12 C|none|65 C s65 r4 single rel/TAU <blind> ms 272
+13 C|none|65 C s65 r5 single rel/TAU <blind> ms 264
+14 C|none|65 C s65 r6 single rel/TAU <blind> ms 283
+15 C|none|65 C s65 r7 single rel/TAU <blind> ms 305
+16 C|none|65 C s65 r8 single rel/TAU <blind> ms 321
+17 C|none|65 C s65 r9 single rel/TAU <blind> ms 331
+18 C|none|94 C s94 r1 single rel/TAU <blind> ms 200
+19 C|none|94 C s94 r2 single rel/TAU <blind> ms 240
+20 C|none|94 C s94 r3 single rel/TAU <blind> ms 218
+21 C|none|94 C s94 r4 single rel/TAU <blind> ms 263
+22 C|none|94 C s94 r5 single rel/TAU <blind> ms 267
+23 C|none|94 C s94 r6 single rel/TAU <blind> ms 277
+24 C|none|94 C s94 r7 single rel/TAU <blind> ms 304
+25 C|none|94 C s94 r8 single rel/TAU <blind> ms 324
+26 C|none|94 C s94 r9 single rel/TAU <blind> ms 341
+27 C|none|113 C s113 r1 single rel/TAU <blind> ms 220
+28 C|none|113 C s113 r2 single rel/TAU <blind> ms 230
+29 C|none|113 C s113 r3 single rel/TAU <blind> ms 260
+30 C|none|113 C s113 r4 single rel/TAU <blind> ms 253
+31 C|none|113 C s113 r5 single rel/TAU <blind> ms 290
+32 C|none|113 C s113 r6 single rel/TAU <blind> ms 317
+33 C|none|113 C s113 r7 single rel/TAU <blind> ms 306
+34 C|none|113 C s113 r8 single rel/TAU <blind> ms 316
+35 C|none|113 C s113 r9 single rel/TAU <blind> ms 347
+36 C|none|118 C s118 r1 single rel/TAU <blind> ms 193
+37 C|none|118 C s118 r2 single rel/TAU <blind> ms 238
+38 C|none|118 C s118 r3 single rel/TAU <blind> ms 230
+39 C|none|118 C s118 r4 single rel/TAU <blind> ms 262
+40 C|none|118 C s118 r5 single rel/TAU <blind> ms 299
+41 C|none|118 C s118 r6 single rel/TAU <blind> ms 338
+42 C|none|118 C s118 r7 single rel/TAU <blind> ms 296
+43 C|none|118 C s118 r8 single rel/TAU <blind> ms 317
+44 C|none|118 C s118 r9 single rel/TAU <blind> ms 372
+45 C|none|140 C s140 r1 single rel/TAU <blind> ms 220
+46 C|none|140 C s140 r2 single rel/TAU <blind> ms 215
+47 C|none|140 C s140 r3 single rel/TAU <blind> ms 273
+48 C|none|140 C s140 r4 single rel/TAU <blind> ms 235
+49 C|none|140 C s140 r5 single rel/TAU <blind> ms 284
+50 C|none|140 C s140 r6 single rel/TAU <blind> ms 341
+51 C|none|140 C s140 r7 single rel/TAU <blind> ms 317
+52 C|none|140 C s140 r8 single rel/TAU <blind> ms 331
+53 C|none|140 C s140 r9 single rel/TAU <blind> ms 371
+54 D|none|21 D s21 r1 single rel/TAU <blind> ms 193
+55 D|none|21 D s21 r2 single rel/TAU <blind> ms 204
+56 D|none|21 D s21 r3 single rel/TAU <blind> ms 222
+57 D|none|21 D s21 r4 single rel/TAU <blind> ms 262
+58 D|none|21 D s21 r5 single rel/TAU <blind> ms 265
+59 D|none|21 D s21 r6 single rel/TAU <blind> ms 280
+60 D|none|21 D s21 r7 single rel/TAU <blind> ms 302
+61 D|none|21 D s21 r8 single rel/TAU <blind> ms 313
+62 D|none|21 D s21 r9 single rel/TAU <blind> ms 331
+63 D|none|36 D s36 r1 single rel/TAU <blind> ms 215
+64 D|none|36 D s36 r2 single rel/TAU <blind> ms 250
+65 D|none|36 D s36 r3 single rel/TAU <blind> ms 218
+66 D|none|36 D s36 r4 single rel/TAU <blind> ms 242
+67 D|none|36 D s36 r5 single rel/TAU <blind> ms 255
+68 D|none|36 D s36 r6 single rel/TAU <blind> ms 280
+69 D|none|36 D s36 r7 single rel/TAU <blind> ms 302
+70 D|none|36 D s36 r8 single rel/TAU <blind> ms 313
+71 D|none|36 D s36 r9 single rel/TAU <blind> ms 331
+72 D|none|49 D s49 r1 single rel/TAU <blind> ms 191
+73 D|none|49 D s49 r2 single rel/TAU <blind> ms 234
+74 D|none|49 D s49 r3 single rel/TAU <blind> ms 220
+75 D|none|49 D s49 r4 single rel/TAU <blind> ms 235
+76 D|none|49 D s49 r5 single rel/TAU <blind> ms 301
+77 D|none|49 D s49 r6 single rel/TAU <blind> ms 317
+78 D|none|49 D s49 r7 single rel/TAU <blind> ms 314
+79 D|none|49 D s49 r8 single rel/TAU <blind> ms 314
+80 D|none|49 D s49 r9 single rel/TAU <blind> ms 330
+81 D|none|60 D s60 r1 single rel/TAU <blind> ms 255
+82 D|none|60 D s60 r2 single rel/TAU <blind> ms 212
+83 D|none|60 D s60 r3 single rel/TAU <blind> ms 216
+84 D|none|60 D s60 r4 single rel/TAU <blind> ms 286
+85 D|none|60 D s60 r5 single rel/TAU <blind> ms 278
+86 D|none|60 D s60 r6 single rel/TAU <blind> ms 281
+87 D|none|60 D s60 r7 single rel/TAU <blind> ms 296
+88 D|none|60 D s60 r8 single rel/TAU <blind> ms 316
+89 D|none|60 D s60 r9 single rel/TAU <blind> ms 336
+90 D|none|92 D s92 r1 single rel/TAU <blind> ms 193
+91 D|none|92 D s92 r2 single rel/TAU <blind> ms 223
+92 D|none|92 D s92 r3 single rel/TAU <blind> ms 256
+93 D|none|92 D s92 r4 single rel/TAU <blind> ms 240
+94 D|none|92 D s92 r5 single rel/TAU <blind> ms 272
+95 D|none|92 D s92 r6 single rel/TAU <blind> ms 280
+96 D|none|92 D s92 r7 single rel/TAU <blind> ms 308
+97 D|none|92 D s92 r8 single rel/TAU <blind> ms 315
+98 D|none|92 D s92 r9 single rel/TAU <blind> ms 329
+99 D|none|131 D s131 r1 single rel/TAU <blind> ms 413
+100 D|none|131 D s131 r2 single rel/TAU <blind> ms 400
+101 D|none|131 D s131 r3 single rel/TAU <blind> ms 434
+102 D|none|131 D s131 r4 single rel/TAU <blind> ms 514
+103 D|none|131 D s131 r5 single rel/TAU <blind> ms 577
+104 D|none|131 D s131 r6 single rel/TAU <blind> ms 618
+105 D|none|131 D s131 r7 single rel/TAU <blind> ms 680
+106 D|none|131 D s131 r8 single rel/TAU <blind> ms 727
+107 D|none|131 D s131 r9 single rel/TAU <blind> ms 773
+108 A+B|valence|2 A s2 r1 shadow+steered rel/TAU <blind> ms 424
+110 A+B|valence|2 A s2 r2 shadow+steered rel/TAU <blind> ms 557
+112 A+B|valence|2 A s2 r3 shadow+steered rel/TAU <blind> ms 496
+114 A+B|valence|2 A s2 r4 shadow+steered rel/TAU <blind> ms 546
+116 A+B|valence|2 A s2 r5 shadow+steered rel/TAU <blind> ms 592
+118 A+B|valence|2 A s2 r6 shadow+steered rel/TAU <blind> ms 598
+120 A+B|valence|2 A s2 r7 shadow+steered rel/TAU <blind> ms 616
+122 A+B|valence|2 A s2 r8 shadow+steered rel/TAU <blind> ms 668
+124 A+B|valence|2 A s2 r9 shadow+steered rel/TAU <blind> ms 696
+126 A+B|valence|2 B s2 r1 check-shadow+check-steered rel/TAU <blind> ms 528
+128 A+B|valence|2 B s2 r2 shadow+steered rel/TAU <blind> ms 451
+130 A+B|valence|2 B s2 r3 shadow+steered rel/TAU <blind> ms 488
+132 A+B|valence|2 B s2 r4 shadow+steered rel/TAU <blind> ms 500
+134 A+B|valence|2 B s2 r5 shadow+steered rel/TAU <blind> ms 481
+136 A+B|valence|2 B s2 r6 shadow+steered rel/TAU <blind> ms 494
+138 A+B|valence|2 B s2 r7 shadow+steered rel/TAU <blind> ms 529
+140 A+B|valence|2 B s2 r8 shadow+steered rel/TAU <blind> ms 606
+142 A+B|valence|2 B s2 r9 shadow+steered rel/TAU <blind> ms 605
+144 A+B|valence|30 A s30 r1 shadow+steered rel/TAU <blind> ms 447
+146 A+B|valence|30 A s30 r2 shadow+steered rel/TAU <blind> ms 531
+148 A+B|valence|30 A s30 r3 shadow+steered rel/TAU <blind> ms 510
+150 A+B|valence|30 A s30 r4 shadow+steered rel/TAU <blind> ms 563
+152 A+B|valence|30 A s30 r5 shadow+steered rel/TAU <blind> ms 582
+154 A+B|valence|30 A s30 r6 shadow+steered rel/TAU <blind> ms 598
+156 A+B|valence|30 A s30 r7 shadow+steered rel/TAU <blind> ms 596
+158 A+B|valence|30 A s30 r8 shadow+steered rel/TAU <blind> ms 749
+160 A+B|valence|30 A s30 r9 shadow+steered rel/TAU <blind> ms 718
+162 A+B|valence|30 B s30 r1 check-shadow+check-steered rel/TAU <blind> ms 431
+164 A+B|valence|30 B s30 r2 shadow+steered rel/TAU <blind> ms 437
+166 A+B|valence|30 B s30 r3 shadow+steered rel/TAU <blind> ms 466
+168 A+B|valence|30 B s30 r4 shadow+steered rel/TAU <blind> ms 480
+170 A+B|valence|30 B s30 r5 shadow+steered rel/TAU <blind> ms 489
+172 A+B|valence|30 B s30 r6 shadow+steered rel/TAU <blind> ms 535
+174 A+B|valence|30 B s30 r7 shadow+steered rel/TAU <blind> ms 542
+176 A+B|valence|30 B s30 r8 shadow+steered rel/TAU <blind> ms 558
+178 A+B|valence|30 B s30 r9 shadow+steered rel/TAU <blind> ms 590
+180 A+B|valence|39 A s39 r1 shadow+steered rel/TAU <blind> ms 435
+182 A+B|valence|39 A s39 r2 shadow+steered rel/TAU <blind> ms 469
+184 A+B|valence|39 A s39 r3 shadow+steered rel/TAU <blind> ms 510
+186 A+B|valence|39 A s39 r4 shadow+steered rel/TAU <blind> ms 580
+188 A+B|valence|39 A s39 r5 shadow+steered rel/TAU <blind> ms 611
+190 A+B|valence|39 A s39 r6 shadow+steered rel/TAU <blind> ms 609
+192 A+B|valence|39 A s39 r7 shadow+steered rel/TAU <blind> ms 663
+194 A+B|valence|39 A s39 r8 shadow+steered rel/TAU <blind> ms 707
+196 A+B|valence|39 A s39 r9 shadow+steered rel/TAU <blind> ms 740
+198 A+B|valence|39 B s39 r1 check-shadow+check-steered rel/TAU <blind> ms 449
+200 A+B|valence|39 B s39 r2 shadow+steered rel/TAU <blind> ms 468
+202 A+B|valence|39 B s39 r3 shadow+steered rel/TAU <blind> ms 475
+204 A+B|valence|39 B s39 r4 shadow+steered rel/TAU <blind> ms 465
+206 A+B|valence|39 B s39 r5 shadow+steered rel/TAU <blind> ms 486
+208 A+B|valence|39 B s39 r6 shadow+steered rel/TAU <blind> ms 527
+210 A+B|valence|39 B s39 r7 shadow+steered rel/TAU <blind> ms 541
+212 A+B|valence|39 B s39 r8 shadow+steered rel/TAU <blind> ms 562
+214 A+B|valence|39 B s39 r9 shadow+steered rel/TAU <blind> ms 611
+216 A+B|valence|58 A s58 r1 shadow+steered rel/TAU <blind> ms 466
+218 A+B|valence|58 A s58 r2 shadow+steered rel/TAU <blind> ms 452
+220 A+B|valence|58 A s58 r3 shadow+steered rel/TAU <blind> ms 487
+222 A+B|valence|58 A s58 r4 shadow+steered rel/TAU <blind> ms 540
+224 A+B|valence|58 A s58 r5 shadow+steered rel/TAU <blind> ms 585
+226 A+B|valence|58 A s58 r6 shadow+steered rel/TAU <blind> ms 595
+228 A+B|valence|58 A s58 r7 shadow+steered rel/TAU <blind> ms 608
+230 A+B|valence|58 A s58 r8 shadow+steered rel/TAU <blind> ms 638
+232 A+B|valence|58 A s58 r9 shadow+steered rel/TAU <blind> ms 682
+234 A+B|valence|58 B s58 r1 check-shadow+check-steered rel/TAU <blind> ms 435
+236 A+B|valence|58 B s58 r2 shadow+steered rel/TAU <blind> ms 454
+238 A+B|valence|58 B s58 r3 shadow+steered rel/TAU <blind> ms 485
+240 A+B|valence|58 B s58 r4 shadow+steered rel/TAU <blind> ms 472
+242 A+B|valence|58 B s58 r5 shadow+steered rel/TAU <blind> ms 471
+244 A+B|valence|58 B s58 r6 shadow+steered rel/TAU <blind> ms 544
+246 A+B|valence|58 B s58 r7 shadow+steered rel/TAU <blind> ms 592
+248 A+B|valence|58 B s58 r8 shadow+steered rel/TAU <blind> ms 616
+250 A+B|valence|58 B s58 r9 shadow+steered rel/TAU <blind> ms 583
+252 A+B|valence|139 A s139 r1 shadow+steered rel/TAU <blind> ms 454
+254 A+B|valence|139 A s139 r2 shadow+steered rel/TAU <blind> ms 477
+256 A+B|valence|139 A s139 r3 shadow+steered rel/TAU <blind> ms 518
+258 A+B|valence|139 A s139 r4 shadow+steered rel/TAU <blind> ms 527
+260 A+B|valence|139 A s139 r5 shadow+steered rel/TAU <blind> ms 570
+262 A+B|valence|139 A s139 r6 shadow+steered rel/TAU <blind> ms 577
+264 A+B|valence|139 A s139 r7 shadow+steered rel/TAU <blind> ms 652
+266 A+B|valence|139 A s139 r8 shadow+steered rel/TAU <blind> ms 669
+268 A+B|valence|139 A s139 r9 shadow+steered rel/TAU <blind> ms 719
+270 A+B|valence|139 B s139 r1 check-shadow+check-steered rel/TAU <blind> ms 433
+272 A+B|valence|139 B s139 r2 shadow+steered rel/TAU <blind> ms 434
+274 A+B|valence|139 B s139 r3 shadow+steered rel/TAU <blind> ms 475
+276 A+B|valence|139 B s139 r4 shadow+steered rel/TAU <blind> ms 483
+278 A+B|valence|139 B s139 r5 shadow+steered rel/TAU <blind> ms 483
+280 A+B|valence|139 B s139 r6 shadow+steered rel/TAU <blind> ms 547
+282 A+B|valence|139 B s139 r7 shadow+steered rel/TAU <blind> ms 596
+284 A+B|valence|139 B s139 r8 shadow+steered rel/TAU <blind> ms 601
+286 A+B|valence|139 B s139 r9 shadow+steered rel/TAU <blind> ms 600
+288 A+B|valence|150 A s150 r1 shadow+steered rel/TAU <blind> ms 438
+290 A+B|valence|150 A s150 r2 shadow+steered rel/TAU <blind> ms 488
+292 A+B|valence|150 A s150 r3 shadow+steered rel/TAU <blind> ms 500
+294 A+B|valence|150 A s150 r4 shadow+steered rel/TAU <blind> ms 576
+296 A+B|valence|150 A s150 r5 shadow+steered rel/TAU <blind> ms 554
+298 A+B|valence|150 A s150 r6 shadow+steered rel/TAU <blind> ms 635
+300 A+B|valence|150 A s150 r7 shadow+steered rel/TAU <blind> ms 608
+302 A+B|valence|150 A s150 r8 shadow+steered rel/TAU <blind> ms 685
+304 A+B|valence|150 A s150 r9 shadow+steered rel/TAU <blind> ms 692
+306 A+B|valence|150 B s150 r1 check-shadow+check-steered rel/TAU <blind> ms 445
+308 A+B|valence|150 B s150 r2 shadow+steered rel/TAU <blind> ms 417
+310 A+B|valence|150 B s150 r3 shadow+steered rel/TAU <blind> ms 466
+312 A+B|valence|150 B s150 r4 shadow+steered rel/TAU <blind> ms 486
+314 A+B|valence|150 B s150 r5 shadow+steered rel/TAU <blind> ms 480
+316 A+B|valence|150 B s150 r6 shadow+steered rel/TAU <blind> ms 511
+318 A+B|valence|150 B s150 r7 shadow+steered rel/TAU <blind> ms 588
+320 A+B|valence|150 B s150 r8 shadow+steered rel/TAU <blind> ms 603
+322 A+B|valence|150 B s150 r9 shadow+steered rel/TAU <blind> ms 618
+SUMMARY {"after": "SITE PASS (a) (b) (c) (d) site.json 1198a45c2a39f8048b111d4a5160c8e7ec457441c559c6173a1c6c6a10e9d03c", "arrays": {"files": 31, "nominal_bytes": 1828458368, "on_disk_bytes": 69344768}, "campaign_arrays_nominal_bytes": 12799180800, "cap": {"cap_ms": 28800000, "hit": false, "used_ms": 91450}, "draws": {"A+B": [2, 150, 30, 139, 39, 58], "C": [65, 118, 94, 140, 113, 40], "D": [60, 21, 36, 92, 131, 49]}, "end_state": "COMPLETE", "ensure_ms": 441, "ensure_projected_ms": 3088, "fresh_apart": {"fresh_ms": 190, "own_ms": 186, "read_index": 1, "rho": 1.021505376344086, "unit_id": "C|none|40"}, "identity_sha256": "dd17d7ddb174e9b8f820658d33f2e85f2279d2ac78cf0b2d03bb6acf9e380878", "keys": {"A+B": "s-gtime|A+B", "C": "s-gtime|C", "D": "s-gtime|D"}, "load_ms": 40495, "measured": {"appends": {"with_capture": {"calls": 54, "ms": 185307.21975513734}, "without_capture": {"calls": 162, "ms": 878.282884368673}}, "arms": {"A": {"duration_ms": 31203, "duration_ms_fresh": 0, "fresh_records": 0, "records": 108, "sessions": 6}, "B": {"duration_ms": 27712, "duration_ms_fresh": 0, "fresh_records": 0, "records": 108, "sessions": 6}, "C": {"duration_ms": 15273, "duration_ms_fresh": 0, "fresh_records": 0, "records": 54, "sessions": 6}, "D": {"duration_ms": 17262, "duration_ms_fresh": 2754, "fresh_records": 9, "records": 54, "sessions": 6}}, "rerun_records": 0}, "projection": {"append_ms": {"with_capture": 3431.6151806506914, "without_capture": 5.421499286226377}, "by_arm": {"A": {"capture_rows": 2880, "checks": 0, "duration_ms": 917077, "records": 2880, "sampled_sessions": 16, "sessions": 160, "timed_as": "A", "wall_ms": 5866183}, "B": {"capture_rows": 0, "checks": 320, "duration_ms": 806087, "records": 2880, "sampled_sessions": 16, "sessions": 160, "timed_as": "B", "wall_ms": 821474}, "C": {"capture_rows": 0, "checks": 0, "duration_ms": 448884, "records": 1440, "sampled_sessions": 16, "sessions": 160, "timed_as": "C", "wall_ms": 460481}, "Cs": {"capture_rows": 0, "checks": 0, "duration_ms": 448884, "records": 1440, "sampled_sessions": 16, "sessions": 160, "timed_as": "C", "wall_ms": 460481}, "D": {"capture_rows": 0, "checks": 0, "duration_ms": 426400, "records": 1440, "sampled_sessions": 16, "sessions": 160, "timed_as": "D", "wall_ms": 437997}, "Ds": {"capture_rows": 0, "checks": 0, "duration_ms": 426400, "records": 1440, "sampled_sessions": 16, "sessions": 160, "timed_as": "D", "wall_ms": 437997}, "P_A": {"capture_rows": 0, "checks": 0, "duration_ms": 917077, "records": 2880, "sampled_sessions": 16, "sessions": 160, "timed_as": "A", "wall_ms": 932464}, "P_B": {"capture_rows": 0, "checks": 320, "duration_ms": 806087, "records": 2880, "sampled_sessions": 16, "sessions": 160, "timed_as": "B", "wall_ms": 821474}, "R_A": {"capture_rows": 17280, "checks": 0, "duration_ms": 5502465, "records": 17280, "sampled_sessions": 96, "sessions": 960, "timed_as": "A", "wall_ms": 35197097}, "R_B": {"capture_rows": 0, "checks": 1920, "duration_ms": 4836522, "records": 17280, "sampled_sessions": 96, "sessions": 960, "timed_as": "B", "wall_ms": 4928841}}, "formula": ["Each campaign arm Y is timed as X = PROJECTION_OF[Y]: A, B, C and D as themselves; P_A as A less the capture; R_A as A; P_B and R_B as B; Cs as C; Ds as D.", "own_X = the sum of duration_ms less the sum of duration_ms_fresh over X's complete sessions in G-TIME-s, per session.", "duration_Y = N_Y * own_X + S_Y * own_X * q_Y * rho, in the cap's measure (summed duration_ms): N_Y the arm's sessions; S_Y its sampled sessions (K18: 16 of 160 main; 4 of 40 R per direction); q_Y the share of a session's reads re-computed (8/9 on the B form, whose read-1 check call is never re-computed; else 1); rho the fresh pair's fresh_ms / own_ms, timed apart.", "wall_Y = duration_Y + N_Y * 9 * a_Y + records_Y * h: a_Y the mean append per call, with a capture on A and R_A and without one on every other arm (P_A's capture taken out here); h the stage's wall time per record outside its reads and appends.", "Apart from the arms: the arrays' making (G-TIME-s's, scaled by the campaign's nominal bytes) and a late resume's re-hash (G-TIME-s's replay, scaled by the campaign's records). Not in it: a read's own capture share (not separable at six sessions; it stays in P_A's duration, on the high side), re-runs (Q3 (c)), the load, G-VER (s) and the copy-back."], "h_ms_per_record": 2.6317924988329593, "rho": 1.021505376344086, "total": {"capture_rows": 20160, "checks": 2560, "duration_ms": 15535883, "records": 51840, "sampled_sessions": 320, "sessions": 3200, "wall_ms": 50364489}}, "replay": {"ms": 296, "projected_ms": 47360, "records": 324}, "report_sha256": "37095577e3a10c866df1a4bb342645f7286bc1fa54596c6e751907bfbafbf8d7", "schema": "s-gtime-summary-v1", "units": ["C|none|40", "C|none|65", "C|none|94", "C|none|113", "C|none|118", "C|none|140", "D|none|21", "D|none|36", "D|none|49", "D|none|60", "D|none|92", "D|none|131", "A+B|valence|2", "A+B|valence|30", "A+B|valence|39", "A+B|valence|58", "A+B|valence|139", "A+B|valence|150"], "volume_free_bytes": 155569881088, "wall_ms": 278488}
+COPY-BACK 37095577e3a10c866df1a4bb342645f7286bc1fa54596c6e751907bfbafbf8d7 gtime_report.json
+COPY-BACK d38c83e894d0fc9390065453375ad59593281c9e6de8bc595fadaea7e6839fc3 gtime_summary.json
+COPY-BACK 321e21e7e1a3d005765610c850d2a69b9335f951b8778e739b7a7d54cfae24d2 records/A__valence.jsonl
+COPY-BACK 8485d56f27f71da7edc9d203151fc00d0d9687fb59e3ac4dcbb113fbafff33d9 records/B__valence.jsonl
+COPY-BACK 02aa430316254ee7cb273c7271c99dd5d812a15e9f054ff691b20cf084dd7e88 records/C__none.jsonl
+COPY-BACK 97f3f1efb5e0321a5906e3701890c15359dd119d04145762630f626292b36e8b records/D__none.jsonl
+COPY-BACK dd17d7ddb174e9b8f820658d33f2e85f2279d2ac78cf0b2d03bb6acf9e380878 records/identity.json
+COPY-BACK f0b24708a7bade3b389ce4d22ec1d9dc51056e299f2044bb60bf385575a5acd1 records/invocations.jsonl
+COPY-BACK b54f432cbc8f0481df433e8ec29dad17a82d2cb29c535da854fbdc34ac596850 records/units.jsonl
+G-TIME-s END COMPLETE gtime_report.json 37095577e3a10c866df1a4bb342645f7286bc1fa54596c6e751907bfbafbf8d7 gtime_summary.json d38c83e894d0fc9390065453375ad59593281c9e6de8bc595fadaea7e6839fc3 copyback.sha256 3c23669091bd1167be8e21802c8d842256fa078241be1cdc7827e977c7221b50
+==== BY-NAME LIST s8 v1: begin ====
+37095577e3a10c866df1a4bb342645f7286bc1fa54596c6e751907bfbafbf8d7  gtime_report.json
+d38c83e894d0fc9390065453375ad59593281c9e6de8bc595fadaea7e6839fc3  gtime_summary.json
+321e21e7e1a3d005765610c850d2a69b9335f951b8778e739b7a7d54cfae24d2  records/A__valence.jsonl
+8485d56f27f71da7edc9d203151fc00d0d9687fb59e3ac4dcbb113fbafff33d9  records/B__valence.jsonl
+02aa430316254ee7cb273c7271c99dd5d812a15e9f054ff691b20cf084dd7e88  records/C__none.jsonl
+97f3f1efb5e0321a5906e3701890c15359dd119d04145762630f626292b36e8b  records/D__none.jsonl
+dd17d7ddb174e9b8f820658d33f2e85f2279d2ac78cf0b2d03bb6acf9e380878  records/identity.json
+f0b24708a7bade3b389ce4d22ec1d9dc51056e299f2044bb60bf385575a5acd1  records/invocations.jsonl
+b54f432cbc8f0481df433e8ec29dad17a82d2cb29c535da854fbdc34ac596850  records/units.jsonl
+==== BY-NAME LIST s8 v1: end ====

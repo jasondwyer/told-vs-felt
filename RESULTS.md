@@ -21,6 +21,23 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-19 — **s step 8 — sitting 1's two G-TIME-s logs, READ at flag 8's screen and committed by path (the seat's
+  read of sitting 1, PI date 2026-12-19, its §2 item 8; item 2 of the PI's routing of it, "Route as given", lines
+  23–26 of the routing raw committed in `542ae06`)**
+  - **The two raws,** byte for byte the copies that E2, `9b15b52`'s entry on sitting 1, held unopened, "copied in
+    and checked at the hand-over list's sha256s" by W4, the copy-in on the laptop (R:601; E2's line "Held, for the
+    seat's word on W3's flag 8", R:590–593 at `367f2dc`):
+    `results/raw/2026-12-17_s-s8-chain-v1_gtime.log` (`70a3ddaf…58ea`, 247 lines) and
+    `results/raw/2026-12-17_s-s8-chain-v1_gtime.err` (`2e47f093…8244`, 2 lines). Their names follow `9b15b52`'s
+    form for the chain's top-level files (`…_site.log`, `…_site.err`, `…_gver.log`, `…_gver.err` and the rest).
+  - **The screen, the read and the join** are recorded in n-build's close line on E2 (after E2's last line,
+    committed in `542ae06`): both counts 0 in each file and the wider form 0; each file READ whole; the join re-run
+    on the two laptop copies it reads, W4's `gtime.log` and `copyback.sha256`, EQUAL. This commit's window ran the
+    screen again over these bytes in its first call, where a count above 0, of the two or of the wider form's two,
+    in either file ends the window before anything is placed: 0 and 0, and the wider form 0 and 0, in each file.
+  - Nothing else is in this commit: the two raws and this entry. Nothing ran on a model, the pod or the volume, and
+    no interpreter ran but shasum. Not pushed at commit; a push is the PI's word.
+
 - 2026-12-19 — **The coordinating session's notes on the PI's routing of the seat's read of sitting 1, of W3 and of
   `367f2dc` (PI date 2026-12-19; "Route as given"), and on push #45 before it: the seat's raw and the routing record,
   committed by path; the pod session's five window reports, committed as raws at the seat's ask, one path masked in
