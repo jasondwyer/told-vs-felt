@@ -21,6 +21,485 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-20 — **The coordinating session's notes on its notes commit `ac13e4b` and push #46, on n-build's windows W7
+  (LOCK-s v1.0's draft placed for the seat's read) and W8 (LOCK-s v1.0's commit `1ed724a`), and on the seat's read of
+  draft 1 and the PI's routing of it (PI date 2026-12-20; "route as given"): the seat's raw and the routing raw,
+  committed by path; n-build's close line on v1.0's entry and its five window raws, each as n-build sent it; the
+  coordinating session's close line on `ac13e4b`'s entry; and the coordinating session's own departures since that
+  entry, declared for the seat.** The entry below this one is v1.0's (R:24–135 at `1ed724a`), with n-build's close
+  line after its last line; `ac13e4b`'s follows it (R:137–444 at `1ed724a`), with the coordinating session's.
+  - **The commits this entry names in full:** `ac13e4b7d0b7d5ca1c3e0f03fa0ba9e283fd8ee1`, the coordinating session's
+    notes on `542ae06` and on W6, on `f09c89b`: W7's and W8's base; and `1ed724a011970b84816d97faf8f0433e5bd9c2fb`,
+    n-build's LOCK-s v1.0 commit, on `ac13e4b`: this commit's parent.
+  - **`ac13e4b` (records 78565 to 78607):** staged by path (record 78565: the values-check raw and RESULTS.md placed,
+    each equal by `cmp` to its source, and the two staged); the gate (78573): GATE PASS, two paths as wanted,
+    RESULTS.md from 51,398 to 51,707 lines with the entry at lines 24–332 and the rest the parent's byte for byte, 835
+    lines added (the values-check raw's 526 and the entry's 309) and none removed, 0 on every class, the message ASCII
+    in 3 lines with the co-author line last, and the home-folder prefix over the staged diff 0; the commit (78580), on
+    `f09c89b`; the verify (78593): VERIFY PASS, one parent, `f09c89b`, whose one parent is `542ae06`, the two paths
+    each equal at the commit to its source, the message equal to its file with no signature header, 835 added and
+    none removed, 0 on every class, then nothing staged, no tracked diff and nothing untracked under `results/raw/`;
+    the screen of `f09c89b..ac13e4b` (78600): 1 commit, 2 file-diffs, 839 added lines with the message, six classes
+    CLEAR, gitleaks 0 findings, gl5 exit 0; and the pre-push check (78607, `prepush13.sh`, `2dec2dec…d1d7`): PREPUSH
+    PASS, the three commits linear on `367f2dc`, each screen clear, the refspec naming `ac13e4b`. The notices to
+    n-build and the pod session (records 78674 and 78675; `d6dec45a…1d73`, 7 lines, 1,243 bytes, and
+    `607c982e…b8dc`, 3 lines, 706 bytes) were each sent equal to its file by `cmp` (record 78693).
+  - **The two sessions' notes on `ac13e4b` (the app's notes of their turns, record 79180):** the pod session checked
+    its close line on E2 at R:1541–1651 at `ac13e4b`, equal to its frozen file (`76f0c1c5…d51b`), 326 lines lower
+    (E3's 17 and the entry's 309); its pod stays stopped, its next scratch re-touch due by 2026-12-22. n-build sent
+    W7's request (below), with two departures of its own after the send for its next account: a Bash line count of a
+    memory file and an empty extraction file overwritten in place.
+  - **The push and W7's place (item 10 of the routing of 2026-12-19, "[yours]"):** the push of `542ae06`, `f09c89b`
+    and `ac13e4b` was asked of the PI in three closing messages (records 78775, 79176 and 79255), the last two with
+    W7's question, and in the wrap-up questions of 78769 (the push) and 79171 and 79249 (the place): the draft at
+    `results/raw/2026-12-19_s-lock-v1_0_draft-1.md`, n-build's lean, or at the root, and its values-check raw beside
+    it or not. **The PI's word, "Yes to all."** (record 79268, a user record of the human kind, 11 bytes, equal by
+    `cmp` to `pi_word_w7.txt`), answered 79255's two questions: the place under `results/raw/` with the raw beside it,
+    and the push now.
+  - **Push #46 (records 79331 to 79473):** the state read first (79331: HEAD `ac13e4b`; origin's main `367f2dc` by the
+    tracking ref and `ls-remote`; the porcelain's 34 untracked lines equal to the precheck's listing, nothing staged,
+    no stash; the three destination names absent; the three commits linear on `367f2dc`); the pre-push check run
+    again (79443, `prepush13.sh`: PREPUSH PASS, exit 0); the push (79453): `367f2dc..ac13e4b`, exit 0; the read-back
+    (79473): `ls-remote`, the tracking ref and HEAD `ac13e4b`, none ahead or behind, the porcelain as before, four
+    tags, no stash. The pod session was told with W7's grant (below).
+  - **W7, the placement window: the request (record 78779) and the precheck:** n-build's message, 292 lines, 27,139
+    bytes, `0e6b7a7a…15c5`, equal by `cmp` to its send (its record 219746, by `jq -j`; 27,140 bytes, `bd9142a6…c423`,
+    raw d below) but the final newline, which delivery drops. The precheck (`pre7.sh`, `63a758fb…e22d`, 235 lines,
+    seven cuts, on six lines, that ran before the mask removed from it first, its first copy kept, record 78900; run
+    at 78908, its output `758c1c9a…59bb`, 195 lines), read-only on the repository, no interpreter: 37 checks ok and
+    none NO, its last line "PRECHECK DONE"; the flagged lines then read by tool (records 78922 to 79117) and the
+    findings kept (`pre7_findings.txt`, `11a88311…17f3`, 52 lines); PRECHECK PASS is the grant's verdict (its line
+    11). The repository: HEAD `ac13e4b`, origin's main `367f2dc`; 34 untracked lines, equal to W6's status after; the
+    three destination names absent, not in the tree, not ignored; RESULTS.md's three hunks since `367f2dc`, 898 lines,
+    as the request gives them. The kit: 28 hash lines equal to the request's, `shasum -c` 28 OK. The draft
+    (`82738adc…bb89`, 1,893 lines, 159,217 bytes) equal to its second generation, its lines 612 on equal to
+    `LOCK-s.md` at `ac13e4b` by blob id, differing from the draft built at `542ae06` in its line 6 alone; the
+    values-check raw (`15d0cca5…6914`, 2,488 lines, 218,998 bytes) at the request's ranges byte for byte, each brief
+    its `Agent` prompt (n-build's records 211143, 212849 and 214658), each report its hand-back, the three checkers'
+    tools Bash and the hand-back only, no write; `place_v2.sh` read whole, no interpreter, `rm`, network tool or git
+    write, its tests 49 of 49, the previews CHECK PASS; n-build's account, records 217543 to 219285, 165 calls by tool
+    as it counts them, and 39 calls after it to the send, as it narrates them. Three observations went to the grant:
+    the head's line 3, the builder's sha256, changed with the builder and is not named among the differences; 42
+    results with the user's name by the name's pieces against its 41, the 42nd declared under its other results; and
+    its two departures after the send.
+  - **W7's grant (record 79639):** `grant_w7_v1.txt`, `86de8506…4be1`, 35 lines, 6,333 bytes, sent equal to its file
+    by `cmp` (record 79660): the four calls on `ac13e4b` with PI date 2026-12-19, the draft at
+    `results/raw/2026-12-19_s-lock-v1_0_draft-1.md` and its values-check raw at
+    `results/raw/2026-12-19_s-lock-v1_0_valuescheck.md`, on the PI's word; any FAIL or nonzero exit ends the window,
+    nothing retried; nothing staged or committed, no push and no other write in R, no interpreter but `shasum`,
+    nothing on a model, the pod or the volume; on the coordinating session's side no commit, no screen, nothing
+    written in the repository and no push while the window was open. It re-checked the state at the grant (HEAD and
+    origin's main `ac13e4b`, the porcelain the precheck's, the kit 28 OK at record 79418) and told n-build of push
+    #46. The notice of push #46 to the pod session (record 79640; `pushed46_pod_v1.txt`, `b8f80ee7…077d`, 3 lines, 544
+    bytes) was sent equal to its file by `cmp` (79660).
+  - **W7's close check (n-build's end notice, record 79751, "W7 ended; the last call's exit: 0"; record 79812):**
+    `close7.sh` (`1277321b…a319`, 42 lines; its output `c96e7363…203a`, 29 lines): 27 checks ok and none NO, CLOSE
+    CHECK PASS, exit 0 — both files placed as regular files at the grant's sha256s, lines and bytes, each equal by
+    `cmp` to its source, the sources unchanged; neither ignored or in the tree; HEAD, the tracking ref and
+    `ls-remote` `ac13e4b`; nothing staged, no tracked diff; the porcelain 36 untracked lines, the 34 in order and the
+    two names; the refs the precheck's but origin's main. The four window calls (n-build's records 219974, 219994,
+    220003 and 220012), extracted from its transcript (record 79838): each its own call, no result with the error
+    flag, each file's CHECK PASS, then its PLACED line and PLACE PASS; each call equal to the request's lines with
+    the leading spaces stripped on both sides (79858; the first compare stripped one side, slip (9)).
+  - **W7's report (record 79939):** 141 lines, 13,065 bytes, `2db6f87c…32b5`, equal to its send (220407) and to its
+    file (`f6c57d45…db03`, 13,066 bytes, raw e below) but the final newline. Checked by tool (`chk_rep7.sh`,
+    `7f242e2c…df72`, 91 lines, run at 80026; its output `87a6341b…f4d6`, 57 lines, its last line "CHECK REP7: no NO
+    line"), the flagged lists then read: one IMPRECISE for n-build's next account ("The transcript read on its path,
+    built from the environment, in 11 calls": 14 calls hold its path, three reading it by the path written out) and
+    two observations (the word `cd` counted by a word class, 6 against 5, none ran; the file in the system temporary
+    folder, left where it is, as declared). The answer (record 80237; `ans_rep_w7_v1.txt`, `8dfc748d…61dd`, 31 lines,
+    5,585 bytes) was sent equal to its file by `cmp` (80253).
+  - **The seat's read of draft 1 and the PI's routing of it (PI date 2026-12-20):** the seat's raw, placed untracked
+    (`1443ac41…804c`, 98 lines, 24,472 bytes by the coordinating session's hash at record 80422), read whole at 80442.
+    The PI pasted its routing to n-build directly (n-build's record 220579, a user record of the human kind), not to
+    the coordinating session, which found it in n-build's transcript (record 80494) and extracted it by `jq -j`
+    (80506): 2,870 bytes in 38 lines, the last without a newline, `45db4d15…386c`, no paste markup. It is committed as
+    the [routing raw](results/raw/2026-12-20_s-lock-v1_0-read_pi-routing.md) (`cfa12b22…55c9`, 50 lines), the message
+    whole in one fence with a newline added. The PI's words are the block's last line, "PI: route as given", the
+    seat's "PI: ___" filled in: each item routed as the block gives it, items 2 and 4 [go], 5 [as routed] and 8
+    [yours].
+  - **The block against the seat's §7:** the PI's block is the seat's routing block worded apart. Its head gives the
+    raw's path, sha256, lines and bytes, what the raw reads (the draft by path, `82738adc…bb89` and 1,893 lines, its
+    values-check raw, and the delta `542ae06`, `f09c89b`, `ac13e4b`), who commits and who adds close lines (n-build,
+    the pod session and the coordinating session) and "HEAD read: ac13e4b"; it leaves out the seat's "No new version
+    of PROPOSAL-s." Its four group headers (S, P, C and D) stand plain, each letter with a dash and a name. Item 1
+    adds "on the seat's recount"; item 2 "at ac13e4b" and "(the campaign's lock_sha256)"; item 4 "with its own names",
+    ".gitignore admits named one by one" and "a blind launch review"; item 5 "five-number form"; item 6 names the two
+    spans (70307–72083 and 73754–76404) and words the readings. It keeps the brackets of items 2, 4, 5 and 8 ([go],
+    [go], [as routed], [yours]) and leaves out those of items 1, 3, 6 and 7 ([adopt], [accept], [inert], [route]).
+  - **Item 7 (n-build's question, record 80349; the answer, record 80641):** n-build asked whether the seat's raw
+    rides in v1.0's commit or in the notes commit after it (its message, 736 bytes, equal to its send, its record
+    221397). The answer (`ans_q7_v1.txt`, `44a91e63…2dac`, 15 lines, 2,190 bytes; sent equal to its file by `cmp`,
+    80661): in this notes commit, by path, unchanged, as v0.1's rode in `3c85e72` after `36b3992`, with the PI's block
+    as a routing raw extracted by `jq -j` from n-build's record 220579; n-build's kit to stand as built, the raw
+    untracked through its window.
+  - **The pod session and the block (for the seat):** the block's head names the pod session among those who add close
+    lines; its item 7 names two, n-build's on v1.0's entry and the coordinating session's on its notes entry; item 5,
+    the sitting request, is the pod session's. The PI gave the block to n-build alone (the pod session's transcript
+    holds no record of human origin after its record 55000, by a script at record 80583); the coordinating session
+    relayed it to no one and asked the PI whether to forward it to the pod session, in four closing messages (records
+    80797, 81375, 81680 and 81881) and two wrap-up questions (80792, 81369), with no answer in the span. The pod
+    session has no close line in this commit.
+  - **W8, LOCK-s v1.0's commit window: the request (record 80803) and the precheck:** n-build's message, 393 lines,
+    38,546 bytes, `1c28feb3…f6cf`, equal by `cmp` to its send (its record 223414; 38,547 bytes, `7f40e9a7…d645`, raw
+    b below) but the final newline. The precheck, read-only on the repository, written only in the coordinating
+    session's scratch, no interpreter, gitleaks only on copies in that scratch: four scripts, each printing no NO line
+    (`chk_a.sh`, `8dbfe637…d5b8`, the repository and the kit, run at 80853; `chk_b.sh`, `96f4e259…2664`, the lock, the
+    raws and the entry, 80906; `chk_d.sh`, `2482d579…8e85`, the gate's class table, the identifier classes, gitleaks
+    and the screen recomputed on the would-be staged versions, 80983; `chk_e.sh`, `4b35610f…4980`, n-build's account
+    over the calls `ext_e.sh` extracted, 81020 and 81040); PRECHECK PASS is the grant's verdict. The repository: HEAD
+    and origin's main `ac13e4b`; nothing staged or modified; 37 untracked lines, W7's 36 with the seat's raw; no
+    stash; 6 refs. The kit: `kit_c10.sha256` (`f1664338…200e`, 37 lines) equal to the request's 37 hash lines,
+    `shasum -c` 37 OK. The lock: the placed draft against the kit's `LOCK-s.md`, one hunk, lines 3–4, the draft's
+    lines 596–597 (in its §13) less their two-space indent, which joined by one space are the seat's status line (its
+    raw's line 51); from line 612, HEAD's `LOCK-s.md` by `cmp`. The two placed raws at their sha256s; W5's and W6's
+    requests and reports equal to n-build's sources and to the coordinating session's received copies; W6's
+    values-check raw's head, report and dispositions equal to their sources; the entry's form (one date token, no
+    line over 118 characters, the lock's sha256 whole on one line); the four scripts read whole; n-build's account,
+    records 220408 to 223019, 251 calls by tool as it counts them.
+  - **W8's grant (record 81175):** `grant_w8_v1.txt`, `9cadcaa0…4fbc`, 43 lines, 8,505 bytes, sent equal to its file
+    by `cmp` (record 81176): the five calls on `ac13e4b` with PI date 2026-12-20, call 4 only on call 3's GATE PASS;
+    any FAIL or nonzero exit ends the window, nothing retried; no push and no other write in R, no interpreter but
+    `shasum`, nothing on a model, the pod or the volume; on the coordinating session's side no commit, no screen in
+    R, nothing written in the repository and no push while the window was open. It cites the PI's word as n-build's
+    record 220579 and its item 2, answers n-build's FOR YOU (the entry's values-check, the request and the report to
+    ride in this notes commit beside the seat's raw, the PI's block and n-build's close line) and gives five
+    observations for its report.
+  - **W8's close check (n-build's end notice, record 81380, "W8 ended; the last call's exit: 0"; records 81479 to
+    81626):** `close8.sh` (`36417f64…d067`, 83 lines; its output `190caade…a90c`, 76 lines): 59 checks ok and none NO,
+    CLOSE CHECK PASS, exit 0 — `1ed724a`, one parent `ac13e4b`; the name-status equal to the kit's expected status,
+    all nine paths at mode 100644, 6,283 lines added and none removed; the six blobs from the kit and the two placed
+    raws at their sha256s; `LOCK-s.md` at `bbfd3a7b…a356` (the campaign's `lock_sha256`); RESULTS.md equal to the
+    coordinating session's own build (51,820 lines; the entry at lines 24–136, its closing blank line counted); the
+    message the kit's, byte for byte; nothing staged, no tracked diff; the porcelain 35 untracked lines, the
+    precheck's 37 less the two placed raws, the seat's raw among them; main `1ed724a`, the tracking ref and
+    `ls-remote` `ac13e4b`; no stash; the kit 37 OK. The window's calls (`win8.sh`, `10e838ad…3816`, run at 81525): the
+    grant's receipt (n-build's record 223586) and the five calls (223632, 223641, 223666, 223684 and 223696), each the
+    request's two lines and its call, byte for byte. The screen of `ac13e4b..1ed724a` (81626, `screen_w8.sh`): 1
+    commit, 9 file-diffs, 6,291 added lines with the message, six classes CLEAR, gitleaks 0 findings, gl5 exit 0.
+  - **W8's report (record 81685):** 187 lines, 15,557 bytes, `285accf8…23f8`, equal to its send (223877) and to its
+    file (`4900c298…e6bb`, 15,558 bytes, raw c below) but the final newline. Checked by tool (`chk_rep8.sh`,
+    `950ae21d…d33b`, 149 lines, run at 81759; its output `1354741c…2936`, 144 lines): 0 FAIL, 0 IMPRECISE; its two NO
+    lines, read, are one observation of class: of the three failed commands n-build names, only 221202's result
+    carries the error flag, 220844's and 221003's commands failing inside calls that exited 0. The answer (record
+    81832; `ans_rep_w8_v1.txt`, `5ff2a73d…d6c3`, 33 lines, 7,426 bytes; sent equal to its file by `cmp`, 81833) gave
+    the observation, n-build's calls after its send for its next account, and what this notes commit asks of it: its
+    close line; three raws with their counts (the entry's values-check, W8's request and its report), under names it
+    proposed; and its view on W7's request and report riding here, those two with their counts if yes.
+  - **n-build's close line and the five raws (its message, record 81886):** its close line on v1.0's entry
+    (`close_e4_v1.md`, `40ac556a…cded`, 138 lines, 14,691 bytes), to sit after the entry's last line, and five raws
+    under the names the coordinating session proposed: a, the entry's values-check (`84d27f85…54f6`, 584 lines,
+    51,872 bytes; its brief masked by the four rules on 3 lines, the masked prompt `c3b72b84…4cd3`); b and c, W8's
+    request and report; d and e, W7's request and report, with its yes on the two riding here (every window's request
+    and report of record as a raw). Copied by path (`in_copy.sh`, `b9a4ff2d…4f2e`, run at 81941: COPY PASS, each at
+    its stated sha256, lines and bytes). Checked by tool (`chk_in11.sh`, `5ae6d385…f2f8`, 169 lines; its first
+    version kept as `chk_in11_v1.sh`; run at 82204 with six NO lines, five from three forms of its own — a path
+    pattern catching prose (one), the hand-back's two-space indent (one), brackets on continuation lines (three) —
+    and one on the close line's anchor; five Edits (82318 to 82326) fixed the forms, made the anchor's line an
+    IMPRECISE line and reworded the observation's; run again at 82328, its output `157a454c…a997`, 188 lines,
+    "CHECK: no NO line"): the close line's widest line 116 characters and the ten classes 0; the raws' classes and
+    widths as n-build gives them; b to e each equal to n-build's file and, less its final newline, to the copy
+    delivered to the coordinating session, and c, d and e to n-build's sent copies; a's parts each equal to its
+    source (the head; the masked trial; the report, the hand-back less the harness's indent; the dispositions), the
+    brief equal to the `Agent` prompt (n-build's record 221848); the close line's hashes, quotes of 12 characters or
+    more, counts and anchors found in their sources but one anchor; n-build's account recounted (45 calls in two
+    spans, the compaction at 224076). One IMPRECISE: v1's "(d:331–332)", the seat's anchor for `site.json` and
+    `second.json` (its raw's line 32), which sit at d:334 and d:335; d:331–332 hold the table's rule and the restart
+    test's row. One observation, for the seat: the seat's "(d:489–491)", on its line 32, for the two package sha256s,
+    which sit at d:492 (`0fead8c7…4ad1`) and d:493 (`6c9bf2d7…b670`, also at d:56 and 291). The answer (record 82384;
+    `ans_in11_v1.txt`, `f0e18dcd…0149`, 17 lines, 4,942 bytes; sent equal to its file by `cmp`, 82385) offered the fix
+    "(d:334–335; the seat's raw gives d:331–332)" and left the choice to n-build: v1 kept, or a v2 under a new name.
+  - **n-build's close line, v2 (its message sent at its record 224675; by `jq -j` from its transcript, 27 lines, 2,024
+    bytes, `ff50db08…e513`):** "Please place v2, not v1": `close_e4_v2.md`, `2a41cc69…4bfa`, 139 lines, 14,778 bytes,
+    made from v1 by one Edit, its message says, with the fix as offered and the two package sha256s' anchors,
+    "(d:291)" and "its §10 comparing them (d:492–493)"; the five raws standing as sent. Copied by path
+    (`in_copy_v2.sh`, COPY PASS: at its stated sha256, lines and bytes; v1 in n-build's scratch unchanged and equal to
+    the copy here) and checked by tool (`chk_v2.sh`, `751e365c…36e5`, 60 lines; its output `d9b7ef53…d08a`, 49 lines,
+    "CHECK V2: no NO line"; its first run's one NO line its own test, which wanted a full form where d:492 gives
+    `0fead8c7…4ad1` abbreviated): one hunk, v1's lines 26–28 to v2's 26–29, the rest equal; widest line 116, no tab or
+    trailing space, one final newline, the ten classes and the identifier classes 0, no clock shape; the anchors at
+    their lines in the draft raw at HEAD (`site.json` d:334, `second.json` d:335; `6c9bf2d7…b670` d:291 in §4,
+    d:269–324; `0fead8c7…4ad1` d:492 only, in d:1–611, beside `6c9bf2d7…` at d:493, both in §10, d:454–527); the
+    message's quotes in v2, its sha256, lines and bytes v2's. Its message reached the coordinating session during the
+    values-check (record 85386): 2,023 bytes, equal by `cmp` to the extract less its final newline. v2 is placed here,
+    as n-build asks; v1 stays in both scratches.
+  - **For the seat:** (1) the PI's block's head names the pod session among those who add close lines, its item 7 two
+    (the bullet on the pod session above); (2) the seat's raw's line 32 cites d:331–332 for `site.json` and
+    `second.json`, which sit at d:334–335, and d:489–491 for the two package sha256s, which sit at d:492–493
+    (`6c9bf2d7…b670` also at d:291, in §4); n-build's v2 carries the first's fix and the second's anchors; (3) the
+    seat's §5 names records 70307–72083 and 73754–76404 and anchors them at R:448–562 and R:148–310 at `ac13e4b`,
+    ranges that also hold each entry's account of the calls after its listing, records 72084–73753, 146 calls
+    (R:498–562), and 76405–77965, 128 calls (R:236–310); the close line on `ac13e4b`'s entry asks whether "inert"
+    covers them; (4) slip (7) below corrects a sentence of the W7 grant, sent to n-build and not committed; the word
+    and its answer stand as the grant quotes them.
+  - **The coordinating session's own calls, records 77966 to 82555** (`ac13e4b`'s entry declared them through record
+    77965), listed by `mycmds13.sh`, classed by `cls14.sh` and their results screened by `prints15.sh` (the notes-10
+    tools under new names, their folder changed), with two examination scripts of its own (`ex11.sh`, `ex11b.sh`): 425
+    calls — Bash 225, Read 48, Edit 43, Write 42, update_plan 40, wrap_up 10, SendMessage 9, ToolSearch 5 (four
+    loading SendMessage's schema, each after a compaction, and one TaskStop's), TaskStop 2 (80093 and 80190, slip
+    (8)), ReadNotifications 1 (81659, "No queued notifications."); its context compacted six times in the span (its
+    records 78361, 78972, 79289, 80369, 81230 and 82024). They ran the listing of records 76405 to 77965 and its
+    checks for `ac13e4b`'s account; the values-check raw's fills and head, three fixes to the head on its own check
+    (78441 to 78516); `ac13e4b`'s final build, stage, gate, commit, verify, screen and pre-push check; the notices and
+    their check; W7's precheck and its findings; push #46; W7's grant, close check and report check; the reading of
+    the seat's raw and of the PI's block; the answer on item 7; W8's precheck, grant, close check, screen and report
+    check; the copy and check of n-build's close line and raws; this listing's preparation and first run (82549,
+    82555); and the memory edits by the file tools. No interpreter in any command's text; the screens' runs of
+    `screen4` and `gl5` only in their two screen windows (78600: `screen_notes10.sh` on `ac13e4b`; 81626:
+    `screen_w8.sh` on `1ed724a`), in rule. No guard word of the five, the interpreter's name, the campaign folder's
+    name or the stage name plain in a command; item 3's two exclusions in one pathspec (78640). `cd` in 43 commands:
+    into the repository in 20 (77966, 78565, 78573, 78580, 78593, 78600, 78607, 78624, 78640, 78646, 79331, 79453,
+    79473, 81108, 81833, 82247, 82253, 82269, 82275, 82385), into its own scratch in 17 (79413, 79498, 79505, 79782,
+    80494, 80506, 80530, 80563, 80583, 80634, 80661, 80819, 80842, 80926, 81176, 81833, 82385; seven of them by the
+    typed path, slip (1)), into n-build's scratch in eight, read only (79397, 79413, 79418, 79969 and 81444 in a
+    subshell, 81114 inside a command substitution, 80872 and 80932 at the command's top level), and once into the
+    system's per-user temporary folder, in a subshell, for a names listing filtered to one pattern (80052, W7's report
+    check); the harness reset the shell's folder after 13 of them (the seven typed, 80819, 80842, 80872, 80926, 80932,
+    81176). Its scripts' `cd`s: into the repository in nine (`build10.sh`, `chkres10.sh`, `common10.sh` (sourced by
+    the stage, gate and verify scripts), `prepush13.sh`, `pre7.sh`, `close7.sh`, `close8.sh` and `chk_in11.sh` at
+    their top level, `chk_b.sh` in a subshell), into its own scratch in four (`prints14.sh`; the stage, gate and
+    verify scripts into their own folder, in a subshell), and into n-build's scratch in four, each in a subshell or a
+    command substitution for a kit's `shasum -c` (`pre7.sh`, `chk_rep7.sh`, `chk_a.sh`, `close8.sh`). `mkdir` in seven
+    commands (78819, 79838, 79969, 80819, 81403, 81556, 81701), `cp` in four (78311, 78516, 78900, 82300), `sed -i` in
+    two (78900 and 82555, on its own scripts) and `tee` in one (81941, an output file), each in its own scratch. No
+    `rm`, `mv`, `touch`, `ln` or `chmod` run, their names only in patterns and labels, as `cp`'s is outside its four
+    runs (77985 and 78125, and in patterns in eight more: 78936, 78942, 79864, 80032, 80046, 81468, 81556, 81743); no
+    `stat` (82459's is `git show`'s `--stat`). `find`: five without `-prune` in four commands (slip (6)) and one
+    pruned (81997, n-build's folders, pruning `ckpt`, `reports`, the overlays (`ov_*`, `ova_*`, `overlay*`), `tmp*`,
+    `standin*`, `fx` and the guard-named paths, files counted only). Long listings in five commands: three of its own
+    scratch (79397, 79505, 80099), the seat's raw in the repository (80422, its mode and size) and n-build's kit
+    commit folder (81428); none of a `ckpt` or `reports` folder. `kill` in two commands (80212, 80221): a 20-second
+    poll by `kill -0` on its own background screen and a stop by its process id if still running, neither needed. Git
+    in commands: the commit (78580) and the push (79453); `ls-remote` twice (79331, 79473); read forms (`show` in 13
+    commands, `diff` in six, `status` in six, `rev-parse` in five, `log` in two, `stash list` in three, `tag` and
+    `rev-list` once (79473), `for-each-ref` once (80593), `blame --porcelain` once (81108)); one content search by
+    named paths, `git grep -c` at `ac13e4b` over RESULTS.md, LOCK-s.md, LOCK-n.md and the PROPOSAL-s files for the
+    pod's id prefix in a bracketed pattern (79026), no folder named; git words otherwise only as label or pattern text
+    (78005, 78019, 78922, 79027, 79864, 79870, 79886, 80052, 81468, 81556). Git in its scripts: the stage script's
+    `add` by path (78565), their one write; `ls-remote` in the pre-push, precheck and close-check scripts; read forms
+    (`cat-file`, `check-ignore`, `config --get`, `diff` with `--cached`, `--quiet`, `--name-only`, `--name-status`,
+    `--numstat` and `--no-index`, `for-each-ref`, `hash-object`, `log`, `ls-files` by path and, in `build10.sh` (its
+    line 29), over the tree with item 3's pathspec; `ls-tree --name-only` and, in `close8.sh` (its line 27, run at
+    81479), `ls-tree` in its full form over the commit's nine paths, its modes and types counted, against the seat's
+    `--name-only`/`--object-only` form (a slip); `merge-base --is-ancestor`, `reflog`, `rev-list`, `rev-parse`,
+    `show`, `stash list`, `status --porcelain`); `commit`, `push`, `fetch` and `pull` only as pattern or label text.
+    Transcripts: its own by its bracketed glob in 31 commands; n-build's in 21 and in the scripts of its checks, read
+    only; the pod session's once, by a script (80583: its records of human origin after its record 55000, none).
+    n-build's scratch named in 39 commands by its bracketed glob, read only, every redirect in those commands writing
+    into its own scratch. The memory folder: by the file tools (Read 25, Edit 24, Write 1) and by Bash twice (slip
+    (3)); its name in one `jq` substitution over the transcript's paths (78005), not a command on it. Three commands
+    exited 1 on their last test, a `grep -c` of 0 or a `cmp -s` of a difference (81468, 82186, 82485), and one
+    task-list update, `{"advance":false}` (78563), was refused for its form; the next, at 78622, advanced the plan.
+    - **Slips, found at this account:** (1) the user's name and the session's id plain in nine commands (80457, 80494,
+      80506, 80530, 80563, 80583, 80593, 80634, 80661): its scratch path typed whole (an `ls` of two folders, seven
+      `cd`s into the routing folder, and the two assignments of a status check), against "identifiers bracketed or
+      from the environment", each after the seat's raw, read at 80442, restated that form; and pieces of the user's
+      name plain in one `grep` pattern (78019); (2) the first parts of local ids plain: in a loop's list of the send
+      check (79660) and in four screen patterns (80052, 80066, 80099, 80184), against "patterns bracketed"; (3) Bash
+      on the memory folder twice, by explicit path (79202 and 82405: a line count and a `grep` of the routing log's
+      bullet heads), where the file tools are the form, the second after the seat's raw restated it; (4) prints of
+      identifiers in tool output, none in a sent or committed text: a `shasum -c` error line with n-build's scratch
+      path whole, the kit list named at the wrong level (79397; re-run at 79418, 28 OK); a `cmp` line with its own
+      scratch path (79591); the send check's first 14 characters of each recipient's local id, a cut before the mask
+      (79660); a `grep` of a screen script's pattern lines without the mask, printing its local-path pattern, which
+      holds the home folder's path (82294); a `grep -n` over two script files printing their full paths on 12 lines
+      (82549); (5) output caps not stated, by a text test (a `cut -c` range other than a hash abbreviation's, or a
+      `head` or `tail` count above 1, and no statement of a cap in the command's text), in 100 commands, 83 of them
+      after record 80442, where the seat's raw restated "output caps stated": 80456, 80457, 80494, 80506, 80530,
+      80563, 80583, 80593, 80634, 80661, 80819, 80842, 80853, 80872, 80906, 80926, 80932, 80983, 81007, 81020, 81040,
+      81056, 81070, 81084, 81090, 81108, 81158, 81176, 81387, 81403, 81408, 81422, 81428, 81444, 81479, 81499, 81525,
+      81550, 81570, 81576, 81601, 81610, 81626, 81701, 81717, 81725, 81759, 81765, 81781, 81802, 81833, 81902, 81941,
+      81961, 81977, 81983, 82003, 82140, 82148, 82164, 82177, 82186, 82204, 82227, 82233, 82247, 82253, 82275, 82289,
+      82294, 82300, 82328, 82385, 82405, 82459, 82485, 82491, 82497, 82511, 82527, 82533, 82549, 82555; (6) five
+      `find`s without `-prune` in four commands, against "prune anyway": two depth-bounded name searches (79413,
+      n-build's lock folder and its own W7 folder), one at depth 2 in n-build's W7 folder (79969), its own whole
+      scratch for small files (80926) and n-build's kit files folder (81444), none over a `ckpt` or `reports` folder;
+      (7) the W7 grant (its line 3) said that no user record of its turn carries the PI's "Yes to all.", citing the
+      API request's copy (record 79305) and the last-prompt record (79308): wrong; record 79268, a user record of the
+      human kind, holds it, before the compaction at 79289, and the search for the words began at record 79280
+      (79367), while a scan from record 78000 (79387) took only user records whose content is a string, and 79268's is
+      an array of one text part; the word and its answer are as the grant quotes them; (8) two one-line screens hung
+      in zsh (80066, 80184: an `echo` with six or more `grep` substitutions), each moved to the background at the
+      120-second limit and stopped by its own task id (80093, 80190), then run as a bash script (`scr7.sh`); (9) one
+      check failed to parse in zsh (79870: an `awk` program's pattern closed the single quote early, nothing ran),
+      redone with the `awk` programs in files; and the first compare of W7's four calls stripped the leading spaces on
+      one side only (79844: DIFFERS on indentation alone), redone on both sides (79858); (10) W8's precheck compared
+      the four window records in a zsh loop that relied on an unquoted parameter to split each pair, which zsh does
+      not do (80932): each pair printed NO with an empty second path, nothing compared; redone with explicit pairs,
+      all equal (80938); (11) the first draft of `close8.sh` held a no-op test against a full sha256 written out from
+      its abbreviation, removed by Edit (81466) before the script ran; (12) the check of the brief's stage-name lines
+      for `ac13e4b`'s values-check cut before the masks, printing the campaign folder's name in two pieces across two
+      context lines (78496); (13) `find_pi.sh` echoes an exit status after a pipe, `jq`'s, its line never read; (14)
+      the W7 answer's first draft quoted a `grep` pattern holding a dollar sign, reworded before the send (80219);
+      (15) the answer to W8's report (its line 3) gave the report as 186 lines, its newline count; it has 187, the
+      last without a newline, as above.
+    - **Results naming identifiers:** the Write (42) and Edit (43) receipts, each with the file's path whole (the
+      user's name in all 85; this session's id in 41 Writes and 19 Edits, those on memory files holding none); the
+      nine SendMessage receipts (the recipient's id, its session title and a message id; the pod session's title, in
+      the two to it (78675, 79640), holds a guard word); the harness's notices: its reset of the shell's folder in 13
+      results (80494, 80506, 80530, 80563, 80583, 80634, 80661, 80819, 80842, 80872, 80926, 80932, 81176), each with
+      the home folder's path; a file changed since read (78900) and two commands moved to the background (80066,
+      80184), each with a path in the system's temporary folder holding the user's name and this session's id; the
+      push's output (79453), origin's URL holding the account name; the prints of slip (4); and the Read views of
+      memory files: the user's name in the memory index's three (its line naming the public repository), a UUID in two
+      (a routing-log view and one memory note's), and two local ids and three unmasked path roots, in the path
+      patterns the log writes, in one routing-log view. Clock-shaped text: citation forms and the lock's own deadline
+      form (a day's last second, in UTC) in two Bash results (79026, 79071) and in the findings file's Read view
+      (79522), and old time stamps written in three routing-log views and in one memory note's. Pattern text, not
+      identifiers: the mask's and the screens' class patterns in Bash results (77985, 77991, 78019, 78496, 78795,
+      78841, 78855, 78908, 79026, 79057, 79565, 82247, 82275, 82527), in the first TaskStop's result (80093) and in
+      the Read view of that task's output (80071), the user's first and last names in a bracketed pattern among them
+      (78019, 78841, 78855); the co-author address in two Bash results (78340, 80853) and in the Read view of
+      n-build's gate script (80958). Guard-class words in results: the Read views of the memory index (78733 and
+      80263: twelve of the five, the stage name three times and the interpreter's name once each), of the routing log
+      (78712, 78717, 79209, 79690, 80733, 81287, 81303, 81333, 82419; 81303 with the interpreter's name 18 times), of
+      one memory note (79085), of `prepush13.sh` (79423: the campaign folder's name three times and the stage name
+      twice, in its pathspec forms), of the values-check head's source (78460) and of the seat's raw (80442, 82110),
+      the stage name once each; the two SendMessage receipts above; two prints of a screen script's lines naming the
+      interpreter (81585, 82289); and a print of a script's `ls-files` line with item 3's pathspec and the campaign's
+      and the unit's exclusions (81923). The Read view of an extract of n-build's record 221569 holds a local id in a
+      link (80553).
+    - **After the listing:** a copy of the same listing script (`mycmds14.sh`, its output under a new name), with
+      copies of its classer (`cls15.sh`) and its result screen (`prints16.sh`) and four examination scripts of its own
+      (`ex12.sh` to `ex12d.sh`), run after the pass over its transcript's records 82556 to 86247 (the listing's own
+      run, 86239, the span's last call), lists 320 calls: 229 `Bash`, 50 `Edit`, 23 `Write`, 11 `Read`, two task-list
+      updates (85079; 85822, the plan sent whole after a compaction), two wrap-ups (85378, 85427), two
+      `ReadNotifications` (83014, 83594, each "No queued notifications.") and the values-check's `Agent` call (85152);
+      its context was compacted four times in the span (its records 82781, 83543, 84534 and 85746). They ran the
+      classing and screen of the listing of records 77966 to 82555 (82588, 82609) and three examinations of its
+      flagged records (`ex11.sh`, `facts11.sh`, `ex11b.sh`: 82752, 83117, 83277); the entry's source and its edits;
+      the routing raw's build (83493); the extraction, copy and check of n-build's close line v2 (83943 to 84034); two
+      reads by line range, of RESULTS.md and of the seat's raw (84327, 84340), and `ac13e4b`'s RESULTS.md lines
+      (84362); the close line's source; the rewrap tool and its runs (84423 to 84806); the message's source; the build
+      script and its three pre runs (84870, 85033, 85073); the values-check's brief, frozen copies and call (85123 to
+      85152); this commit's scripts (85248 to 85280); the values-check raw's head (85315); the compare of n-build's
+      delivered v2 (85393, 85408); the report's extraction (85890 to 85936); the recounts of its findings (86003
+      to 86042) and their edits (86073 to 86135); the rewrap of the edited bullets (86164); the anchors check at
+      `1ed724a` (86199); and the listing tools' copies and this listing's run (86239). No message of the PI's arrives
+      in the span: its user records other than tool results are the four compaction summaries, n-build's message
+      (85386, its close line v2), the app's note that n-build had ended its turn (85436) and the hand-back's delivery
+      (85725); the coordinating session sent no message. No question was put to the PI: the two wrap-ups carry none,
+      and their closing messages report the values-check running and nothing committed or pushed. Struck classes, by
+      tool and by reading: no guard word of the five, interpreter's name, user's name, session id or prefix, or pod's
+      id plain in any command's text; the campaign folder's name and the stage name plain only in the campaign's and
+      the unit raws' exclusions beside item 3's pathspec, in four commands (82702, 84675, 84937, 84943); no long
+      listing, `stat`, `rm`, `mv`, `touch`, `ln` or `chmod` run, `ls -l` only as pattern text (83876). `find` run in
+      seven commands: six pruned, five over the two date folders of its own scratch, pruning `ckpt`, `reports` and the
+      listing's command folders (84675, 84757, 84901, 84963, 85097), and one over its whole scratch, pruning `ckpt`,
+      `reports`, the guard-named paths and the screen folders (85995); one without a prune, over its own W7 folder,
+      files only (84763), against "prune anyway", a slip; the name only as pattern or label text in four (83322,
+      83336, 83876, 84234). One recursive `grep -r -l` over three folders of its own scratch (82681), no folder
+      excluded, against the same rule, a slip; no `ckpt` or `reports` name under its scratch's two date folders, by a
+      pruned traversal at this account. `cd` in 25 commands: into the repository in 21 (82681, 82702, 82879, 82892,
+      82974, 82988, 82994, 83187, 83207, 83227, 83241, 83347, 83407, 84675, 84691, 84732, 84937, 84943, 84957,
+      86034, 86199) and into its own scratch in six (82681 at the command's top level, back into the repository before
+      its end; 83099 at its top level, after which the harness reset the shell's folder, its notice naming the home
+      folder's path, a slip; 85143, 85824, 86034 and 86213 in subshells). `cp` in nine commands (84034, 84432, 84470,
+      84651, 84657, 84806, 85033, 85068, 85143: an output kept aside, the rewrapped drafts and their copies before the
+      rewrap, and the values-check's frozen copies), `mkdir` in one (83493), `sed -i` in one (83270, on its own
+      script, pointing its temporary files into its scratch before its run) and `tee` in one (84019, an output file),
+      each in its own scratch; writes by redirect in its own scratch only (the routing raw, 83493; the abbreviation
+      index, 84675; the frozen copies' manifest, 85143; the running list of slips, created at 82927 and appended in
+      three, 85335, 85415 and 85928; and extracts and outputs in its notes folders), besides the scripts' own outputs
+      in their folders. 23 `Write`s (the three examination scripts; the entry's, the close line's and the message's
+      sources; v2's copy and check scripts; the rewrap tool and the wrap program; the build script; the brief and the
+      prompt; the six commit scripts; the values-check raw's head; the report's extraction script; the recount script;
+      and the rewrap script) and 50 `Edit`s (46 of the entry's source, one of them refused, 86089, its old string
+      spanning a line break, redone at 86124; one each of v2's check script, the build script, the close line's source
+      and the extraction script); 11 `Read`s: the entry's source four times (84135, 84163, 84255, 85981), the close
+      line's source (86126), the report (85952), an examination's output (83627), the last values-check's brief
+      (85081) and `build10.sh` (84484) in its scratch, and RESULTS.md (84327) and the seat's raw (84340) in the
+      repository, by line range. Scripts run: the earlier span's classer and screen (82588, 82609); `ex11.sh`,
+      `facts11.sh` and `ex11b.sh` (82752, 83117, 83277); `in_copy_v2.sh` and `chk_v2.sh` (84019) and `chk_v2.sh` again
+      (84034); `reflow.sh` in six commands (84432, 84470, 84651, 84657, 84806, 85033); `build11.sh pre` three times
+      (84870, 85033, 85073); `vcx11.sh` twice (85892, 85936); `rc11.sh` (86020); `rf11.sh` (86164); `mycmds14.sh`
+      (86239); `bash -n` in 16 commands; no interpreter. Git: no write run; content searches over the tree with item
+      3's pathspec and the campaign's and the unit's exclusions in two (82702: `git grep -n -F` for the W7 grant's
+      record number and words; 84937: `git grep -c` for the system temporary folder's root, names and counts printed),
+      over two date globs of raws with the same exclusions in one (84943, `git grep -c`), and by named paths in one
+      (84732: RESULTS.md and the raws of 2026-12-10 to 2026-12-19); `ls-files` with item 3's pathspec and the
+      exclusions, and `git show` of each listed path at HEAD, hashed into the abbreviation index (84675); `git show`
+      of `ac13e4b`'s RESULTS.md lines (84362), of the draft's raw at HEAD (84691) and of `1ed724a`'s RESULTS.md, three
+      times, for the anchors (86199); `log --diff-filter=A` and `git show` of named paths (84957); `diff --no-index`
+      of two scratch files (83814: the seat's section 7 against the PI's block); git words otherwise only as pattern
+      or label text (83347, 83522, 83890, 86034); and, in the build's runs, `rev-parse`, `log`, `hash-object`,
+      `ls-files` and `git show` of RESULTS.md, the seat's raw of 2026-12-19 and HEAD's files, into files or hashed.
+      Other sessions' scratch: n-build's named in 29 commands by its bracketed glob, in 28 only for its session id in
+      the mask, and in 84675 beside the pod session's, both assigned and neither used; nothing read or written there
+      by a command; in the scripts run, read by path, nothing written there: v2's copy (`in_copy_v2.sh`) and the
+      build's `cmp` of the six copies with n-build's files; v2's check script and the examination scripts name it only
+      for its session id (the mask, a screen pattern and counts). Transcript reads: its own in 62 commands and in
+      seven of the scripts run; n-build's in three commands (83943, 83957, 83963: v2's extraction) and in the build's
+      runs (its record 220579, the PI's block); the checker's in one command (85852) and in `vcx11.sh`'s two runs, for
+      the report's extraction; the pod session's in none. Memory: no command on its folder and no file tool on it in
+      the span. Between the `Agent` call and the hand-back's delivery (its records 85152 to 85725), 25 calls, listed
+      in the values-check raw. Prints in tool output (by `prints16.sh`'s screen of every result of these calls, and a
+      count of guard-class words in the same results): the file tools' receipts by full path in 72 (the user's name
+      and this session's id in each; the refused Edit's error holds neither); the harness's notices: the `Agent`
+      call's output file, with the user's name, the session's id and the checker's agent id (85152), the reset above
+      (83099), and a file modified since read (83270), its relative path holding the user's name and this session's
+      id; slips: the check of the typed `cd` paths printing seven cut copies of its scratch path, the user's name and
+      the first 23 characters of its session id, its mask run after a 90-character cut (82913); v2's extraction
+      printing the record's row with the coordinating session's own local id and a UUID (83957); an `awk` check
+      printing `FILENAME`, two full scratch paths (84833); the first compare of n-build's delivered v2 reading the
+      queue-operation record (85384), an empty extract, with `cmp`'s lines printing two scratch paths (85393), redone
+      on the delivery (85408); a `grep` for the port class in the screen tool printing its lines 31–32, the pod values
+      table, addresses and ports (85922), nothing committed; and the check of the listing tools' copies in a zsh loop
+      that relied on an unquoted parameter to split each pair (86239), three error pairs printing full scratch paths,
+      the copies standing by the names-left counts in the same command, redone in its next call; the lock's deadline
+      form (a day's last second, in UTC) in the results of nine calls (83085, 83910, 84320, 84409, 84697, 84711,
+      84718, 84890, 84985: the entry's draft, since reworded, check labels and lines of committed texts) and in the
+      entry source's Read view (84255), after the routing brought "no times in output", a slip; the co-author address
+      in five results (84499, 84833, 84917, 85171, 85176) and in `build10.sh`'s Read view; the mask's own patterns and
+      path-pattern labels in eight (82588, 82609, 82615, 83916, 84917, 85171, 85176, 85341); guard-class words: the
+      five words in file names of two `git grep -c` outputs (84937, 84943); the interpreter's name in two prints of
+      screen scripts (84979, 85198); the campaign folder's name and the stage name, in their pathspec forms, in the
+      Read views of `build10.sh` (84484) and the last brief (85081) and in prints of the notes-10 and notes-9 commit
+      scripts (85171, 85190, 85198); and the stage name once each in two results (83241, 85846). Errors: a zsh loop
+      over an unsplit list printed NOT FOUND (84067), redone with the split form (84073); `reflow.sh` on a bullet at
+      line 1 gave `head -n 0`, refused (84651), its output unaffected; in `rc11.sh`'s run (86020), a pattern beginning
+      with a hyphen read as an option, redone with `-e` (86042), and a bracket expression holding an en dash matching
+      nothing under `/usr/bin/grep`, redone with a wildcard (86034). Output caps: by the listing's text test, not
+      stated in 66 commands, all after record 80442 (82569, 82575, 82588, 82594, 82609, 82615, 82629, 82635, 82649,
+      82655, 82669, 82675, 82681, 82694, 82702, 82708, 82721, 82727, 82733, 82752, 82856, 82873, 82947, 82953, 82974,
+      82988, 83008, 83039, 83059, 83073, 83079, 83085, 83099, 83117, 83141, 83147, 83181, 83207, 83277, 83283, 83296,
+      83302, 83316, 83322, 83336, 83341, 83347, 83361, 83367, 83373, 83387, 83393, 83407, 83413, 83427, 83453, 83467,
+      83473, 83487, 83522, 85073, 85282, 85301, 85393, 85852, 86233), and two `awk` `substr` caps outside the test,
+      one not stated (84346, at 110) and one stated wrongly (84607: at 100, its label saying 120), slips; inside the
+      scripts run, by the same test per line, 19 lines in nine scripts (`cls14.sh`, `prints15.sh`, `ex11.sh`,
+      `facts11.sh`, `ex11b.sh`, `vcx11.sh`, `rc11.sh`, `mycmds14.sh`, `rf11.sh`) with no statement on their line or
+      the line before, slips. Its calls from record 86248 on, this listing's classing and screen and the four
+      examinations among them, the values-check raw's fills and this commit's build, gate, verify, screen and pre-push
+      check, go to its next notes entry.
+  - **The values-check:** one blind pass by a subagent, read-only, its tools the text class, `shasum` and utilities,
+    with no interpreter, over the entry's draft, the close line's, the routing raw's and the message's, and their
+    placement in a draft of RESULTS.md on `1ed724a`: 93 items (73 CONFIRMED, 14 IMPRECISE, 0 FAIL, 6 NOT CHECKABLE)
+    and 6 observations. The fourteen IMPRECISE items are applied in the checker's words, each new figure recounted
+    first, with a change of form in item 50 (the input as the record holds it) and a change on the coordinating
+    session's recount in item 74 (line 124's pathspec is the one raw a sets for content searches, not item 3's).
+    Observation 1 is applied as slip (15); 2 in W7's question and the pod session's bullets; 3 in the `find` clause,
+    the overlays' forms named on the coordinating session's recount; 5 in the v2 bullet; 6 in the close check's
+    clause; 4 needed no change. The NOT CHECKABLE items are met by the gate, the verify and the push question (76, 78,
+    86, 91 and 93), and 79, the next steps, is kept as written. The account of the calls after the listing's span was
+    written after the pass and checked by the coordinating session alone. The report is committed whole, with every
+    disposition and the coordinating session's screen of the checker's commands, as
+    [`2026-12-20_s-lock-v1_0-read-notes_valuescheck.md`](results/raw/2026-12-20_s-lock-v1_0-read-notes_valuescheck.md).
+    The checker's own departures are in its report, for the seat to class.
+  - **Committed by path:** the seat's raw, unchanged; the routing raw; n-build's five raws (a to e), byte for byte as
+    it sent them; the values-check raw; and RESULTS.md, with this entry, n-build's close line (v2) after v1.0's
+    entry's last line (R:135 at `1ed724a`) and the coordinating session's close line after `ac13e4b`'s entry's last
+    line (R:444 at `1ed724a`). The gate's classes count form text in three of n-build's raws, each hit declared in its
+    table by file, line and class, and read: in a, the pathspec its line 124 sets for content searches, its three
+    exclusions `ckpt`, `reports` and the raws named by the campaign folder's name and the lock's deadline form (its
+    line 191); in b and in d, the scratch folder's form, bracketed (line 5 of each), and a command's path built from
+    the environment (b's line 121, d's line 71), the two forms W6's request holds as `1ed724a` committed it; every
+    other count 0, and the coordinating session's own texts 0 on every class. The commit-time count of the home-folder
+    prefix over the staged diff is 0. The coordinating session ran nothing on a model. Not pushed at commit: the push
+    of `1ed724a` and this commit is the PI's word (item 8, "[yours]").
+  - **Next:** n-build's launch set (item 4) in its scratch, its window request after this commit; the pod session's
+    sitting request (item 5), the block not relayed to it, the PI asked; the push of `1ed724a` and this commit on the
+    PI's own word.
+
 - 2026-12-20 — **s — LOCK-s v1.0 — COMMITTED (PROPOSAL-s v0.2 §3 "LOCK-s v1.0", §8 step 10), on the seat's read of
   draft 1 and the PI's routing of 2026-12-20 ("route as given"): `LOCK-s.md`, sha256 `bbfd3a7b…a356`, 1,893 lines,
   is draft 1's bytes with its lines 3–4 replaced by the two status lines of its §13, and nothing else. Draft 1 and
@@ -133,6 +612,145 @@ applied to CLAUDE.md.
     The v0.1 stages refuse at this commit by design, and none re-runs (v1.0 §12).
   - Nothing else is in this commit: `LOCK-s.md`, the seven raws and this entry. Not pushed at commit; the push of
     this commit and of that notes commit is the PI's word (item 8).
+  - **Close (PI date 2026-12-20, the seat's read of LOCK-s v1.0's draft 1 and its values-check raw and of the delta
+    `542ae06`, `f09c89b` and `ac13e4b`, the third sitting of the seat's thread), n-build's: LOCK-s v1.0 stands as
+    committed at `1ed724a011970b84816d97faf8f0433e5bd9c2fb`, draft 1 adopted as drafted on the seat's recount, the
+    committed `LOCK-s.md` at `bbfd3a7bfe426375672d5e5ab510e46a838bf16db91b6c506957c3f8a250a356`, the campaign's
+    `lock_sha256`; Code's readings (1)–(7) are accepted, none struck; flag 8 is closed; every departure the seat
+    read is inert.** The seat's
+    [raw](results/raw/2026-12-20_s-lock-v1_0-draft-1-read_design-to-code_answers.md) (sha256
+    `1443ac4170be591d4dd09e232c4f77d3dd428c0f26255815303461380cae804c`, 24,472 bytes, 98 lines), placed untracked
+    by the seat, is committed by path, unchanged, with this line, in the coordinating session's notes commit that
+    follows v1.0's, by that session's order under the PI's item 7. Its §0 gives the short form; §1 the draft
+    recounted; §2 the draft against the seat's list of 2026-12-19, item by item; §3 Code's readings, the status
+    lines and the commit; §4 the notes commits read, with the readings; §5 the departures, classed; §6 what
+    follows; §7 the routing block. The PI's routing of 2026-12-20, given to n-build (its record 220579) and
+    committed as a routing raw in the same notes commit, restates that block item by item, in places in other
+    words, the seat's brackets kept at items 2, 4, 5 and 8; the PI's words after it are "PI: route as given".
+    Anchors d:N are the draft raw's lines, as in the seat's raw.
+    - **The recount** (item 1; §0–§2): "Nothing differs." The seat recounted draft 1 against v0.1 and its list:
+      the v0.1 part byte-identical to `LOCK-s.md` at `36b3992` (`diff` empty; `665c9a5f…79fe`, 1,282 lines); one
+      `cap_ms` line, `cap_ms: 28800000`, and one `lock: LOCK-s v1.0` line, v0.1's own lock line standing inside
+      its text (d:1758), which `cap_of_lock` and the analyzer's `lock_problems` tolerate; the documents table's
+      eleven rows; the PI's items 4–7 and "Route as given" verbatim; every figure and code anchor of §1–§12 at
+      HEAD; and the values-check raw's three blind checks (81, 27 and 43 items; no FAIL; every IMPRECISE applied in
+      the checker's words, recounted first), D3's changes and the placed draft's line 6 read by the seat itself, no
+      blind check having read them. The list's seven parts are met item by item (§2), §10's width taken by Code's
+      reading (7). Two observations of the seat's, descriptive: the draft's §4 names the package's sha256 as
+      `6c9bf2d7…b670` (d:291) where v0.1's was `0fead8c7…4ad1`, its §10 comparing them (d:492–493), step 8's BUILD
+      and kit standing on the seat's reads ("the lock names what runs"); and the report's `cross_process` counts
+      are 0 / 0, there being no re-run, the cross-process checks of record being `site`'s (c) and (d), which the
+      draft cites rightly (d:334–335; the seat's raw gives d:331–332).
+    - **Code's readings (1)–(7)** (item 3; §3): accepted, none struck. The strikable readings the list does not
+      name stand from the commit, as the draft's §7 and §11 (1) list them (v0.1 §7's; sitting 1's launch forms; the
+      join (a)); "plain" is a whole line alone; N2's invariant is written in v1.0 §1; the anchors are RESULTS.md's
+      at `367f2dc`; the draft's place, a raw under `results/raw/` with its values-check raw beside it, named for
+      the PI date of item 5's go, is s's form, as v0.1's was (`36b3992`); where the PI's block and the seat's
+      differ, the PI's (the abort's wait); §10's width, taken.
+    - **The status lines and the commit** (items 1–2; §3): the status lines are the draft's §13's, Code's words
+      verbatim, in place of the draft's lines 3–4; the drafting paragraph stays as history, LOCK-n v1.0's
+      precedent; nothing else of the draft changed. The committed file's sha256, which differs from the draft
+      raw's by those two lines, is the campaign's `lock_sha256`, named whole in v1.0's entry; the draft raw
+      (`82738adc…bb89`) and its values-check raw (`15d0cca5…6914`) are committed as placed, so the record shows the
+      two lines the commit set. The v0.1 stages refuse at that HEAD by design (d:576–580); none re-runs.
+    - **The window, W8** (the coordinating session's grant on `ac13e4b`, after its precheck, PRECHECK PASS; PI
+      date 2026-12-20): n-build's five calls, each once and its own, in the request's order, each exiting 0:
+      `fill_c10.sh` (FILL PASS: the base and origin's main `ac13e4b`; the entry 113 lines, RESULTS.md 51,820),
+      `place_c10.sh` (PLACE PASS: `LOCK-s.md`, RESULTS.md and the five raws placed, the two raws W7 placed left as
+      they were; 37 untracked before), `gate_c10.sh` (GATE PASS: the nine identifier classes over the staged diff
+      0; the class table as declared; gitleaks no finding; nine paths staged, as expected), the commit
+      (`git commit --cleanup=verbatim -F`, 9 files, 6,283 insertions) and `verify_c10.sh` (VERIFY PASS: one
+      parent, `ac13e4b`; the nine paths, their blobs and the message the kit's; `LOCK-s.md` at the lock's sha256;
+      nothing staged or changed; 35 untracked; origin's main as at the fill, the commit not on it). The end notice
+      gave exit 0. The coordinating session's close check: PASS, no line NO; its screen of `ac13e4b..1ed724a`: the
+      six classes CLEAR, gitleaks 0; its report check: 0 FAIL, 0 IMPRECISE, with one observation, a class: of the
+      three failed commands the request's account names, only 221202's result carries the error flag, 220844 and
+      221003 having failed inside calls whose exit was 0.
+    - **The values-check of the entry** (the entry's Values-check bullet): its brief as sent, masked by the four
+      rules, its report whole and n-build's dispositions are the
+      [raw](results/raw/2026-12-20_s-lock-v1_0-commit_valuescheck.md) (sha256
+      `84d27f85d5965abad79c60119df024e3df99b2eec5fe76a6c894235fa93f54f6`, 584 lines), committed with this line, in
+      LOCK-s v1.0's values-check raw form for one check, W6's: the masked brief `c3b72b84…4cd3` (109 lines, three
+      of them masked, 3, 10 and 15; its line 88, the raw's 124, quotes item 3's pathspec as the brief gives it);
+      the report `4ef33e80…40b3` (57 items: 51 CONFIRMED, 3 IMPRECISE, 1 FAIL, 2 NOT CHECKABLE; 13 observations);
+      the dispositions `3216c3da…daef`, read by no blind check. Beside it, byte for byte as n-build sent them: W8's
+      [request](results/raw/2026-12-20_s-lock-v1_0-commit_request.md) (`7f40e9a7…d645`, 393 lines) and
+      [report](results/raw/2026-12-20_s-lock-v1_0-commit_report.md) (`4900c298…e6bb`, 187 lines); and W7's, the
+      placement window of the draft raw and its values-check raw (PI date 2026-12-19), which no commit carried
+      before: [request](results/raw/2026-12-19_s-lock-v1_0-placement_request.md) (`bd9142a6…c423`, 292 lines)
+      and [report](results/raw/2026-12-19_s-lock-v1_0-placement_report.md) (`f6c57d45…db03`, 141 lines).
+    - **The launch set** (item 4; §6): next, in n-build's scratch: the chain's v2 with its own names; the campaign
+      command under v1.0 (its `cap_of_lock`, the three sha256s named, the `lock:` line); the `.gitignore` admits
+      named one by one; the classes; the join; the captures' copy at the close; the restart test first; its
+      stand-in tests and a blind launch review; frozen before the sitting. Its window is requested after the
+      coordinating session's notes commit lands, so that no window of n-build's overlaps that session's; the seat
+      reads its request and its entry.
+    - **The sitting and the readings** (items 5–6; §4, §6): the pod session's sitting request as routed (rental
+      30 h; end-wait 86,400 s; message 5's auto-stop quoted; the hourly price first; the start on the PI's word
+      once v1.0 is committed and both sets are frozen). The readings of §4 are accepted: W1b's report with one path
+      masked, in rule; "the abort's wait" in n-build's close line on E2, the seat's own wording, noted, nothing
+      changes; the pod session's two readings as ruled on 2026-12-19. Flag 8 is closed; its screen is the form for
+      the campaign's logs.
+    - **Departures** (item 6; §5), each **inert,** no strike: the coordinating session's records 70307–72083 (167
+      calls) and 73754–76404 (220 calls, four compactions), with their slips (1)–(8); n-build's W6 and the draft's
+      generation; the pod session's; the six checkers'; the seat's own. The form notes stand: identifiers
+      bracketed or from the environment; the file tools for the memory folder; output caps stated; no times in
+      output. The form of a generated lock, each quotation found in its source by tool and each anchor checked
+      against a string its line holds, is the one the seat "asked of v0.1's draft and gets here".
+    - **The order** (item 7; the coordinating session's answer on it and its W8 grant): v1.0's commit, n-build's,
+      in W8; then the coordinating session's notes commit, with the seat's raw and the PI's block by path, this
+      line, the five raws above and that session's own close line on its notes entry; then n-build's windows for
+      the launch set.
+    - **n-build's calls after record 223793** (W8's report's account ends there; its last paragraph covers the
+      calls to the report's sending, 223877), from record 223878 through record 224413 of its transcript: 45 calls
+      in two spans, by `acct_w3.sh`, `cd_count.sh` and masked listings, counts and record numbers only.
+      - 223878–223939, after the report's sending, as the coordinating session's report check lists them: 7 calls
+        (update_plan 1, Bash 1, Edit 3, Read 1, wrap_up 1): the plan (223878); the report's sent copy by `jq -j`
+        into W8's folder and `cmp`, EQUAL (223894); NOTES10.md's Edit (223910); the memory folder by the file tools
+        (MEMORY.md's lines 84–86, 223912; Edit 2: MEMORY.md's index line, 223929, and my s-build log, 223931); the
+        wrap-up (223939).
+      - 223961–224413, this line's, from the coordinating session's message (223956), with one compaction
+        (224076): 38 calls (Bash 21, Read 10, Write 3, update_plan 2, ToolSearch 1, TaskStop 1), each read-only or
+        in scratch. Read: my close line on E2 and its message (223993, 223995, 224136), RESULTS.md at my close line
+        on v0.1's entry (224016, 224032), W6's raw builder (224049), the seat's raw whole (224134), NOTES10.md's
+        lines 262–297 (224194) and the request's THE VALUES-CHECK and FOR YOU (224213, 224215). Write, in a new
+        folder of the commit kit's, `close/`: `screen_c.sh` (224237; the gate's nine identifier classes and ten
+        classes per file, widths, tabs), the raw's head (224295) and its builder, `build_vcraw_c10e4.sh` (224310;
+        `build_vcraw_c10.sh` with the inputs, sha256s, changed lines and names changed). Bash: the close-line
+        files by `shasum`, `wc` and their first lines' places in RESULTS.md (223963, 223980, 224011); the gate's
+        classes and W6's raw form (224034, 224063, 224167, 224223); the check's files by `shasum`, `wc`, `cmp` and
+        masked lines (224063, 224167, 224271, 224279); the screens (224243, 224324, 224333); the masked trial by
+        the four rules' `sed` (224257); the build, VCRAW PASS (224324); the request's lines naming the values-check
+        (224196); the account tools' places, the account, the listings and the scans of error flags and output caps
+        (224333, 224349, 224355, 224361, 224375, 224389, 224405), 224389 also searching W4's two requests for
+        "BLIND" (no line) and printing the draft raw's lines 5–16 (60 characters each) and the line of W7's report
+        naming its PI date. Git: `git show HEAD:<path>` of two
+        committed raws (224257: v0.1's commit values-check raw's first two lines; 224271 and 224279: LOCK-s v1.0's
+        values-check raw, piped to `grep`, `sed` and `cmp`, and copied into `close/vc/`) and of RESULTS.md (224389,
+        lines 134–137), outside item 1's literal; nothing written in the repository. A `find` over the s track's
+        scratch (224138), pruning every `ckpt` and `reports` folder and the overlay names, hashed each `.md` and
+        `.txt` file by `shasum` to find W7's two by their sha256s, printing only the matches: it outran the call's
+        120 s and the app moved it to the background, its notice (224147) printing the output file's path whole;
+        it printed the four matches, and TaskStop stopped it (224192), the schema loaded by ToolSearch (224165).
+      - Results naming identifiers: the user's name in 7, the file tools' receipts (Edit 3: 223911, 223930,
+        223932; Write 3: 224239, 224296, 224311), inside paths, and the app's notice at 224147; this session's id in
+        5 of them (223911, 224147, 224239, 224296, 224311). The coordinating session's id in the send's receipt
+        (223887), with its message id (a UUID). The local-id prefix as text in 3: that receipt, TaskStop's result
+        (224193: the app's task type, the prefix then "bash") and the account tool's class label (224356). Calls
+        naming the user's name: 17, each a file tool's path (Read 11, Edit 3, Write 3); this session's id in the 11
+        of them in scratch; neither in any Bash call's text.
+      - Both spans: no interpreter, and no guard word or interpreter's name in any command or result; `cd` in no
+        command, the counter's three matches being the word in labels of the account's two calls (224355 twice,
+        224405); `mkdir` 3 (224257, 224355, and the builder's at 224324) and `mv` 1 (the builder's), in scratch; no
+        `rm`, `cp` or `touch`. No result carries the error flag. A departure: output capped by `head` or `cut -c`,
+        the cap not stated in the output, in eight commands (223963, 223980, 224011, 224034, 224063, 224167,
+        224196, 224333), against the form "a cap in a visible line"; and 223963's label stated a cut at 90
+        characters where its command cut at 100. The transcript read by `jq` or `sed` in 9 calls (223894, 224223,
+        224324, 224349, 224355, 224361, 224375, 224389, 224405), the builder's at 224324 for the mask's identifiers,
+        written nowhere. No blind check has read this account, so it claims no completeness. The calls after
+        record 224413 go to n-build's next account.
+    - `1ed724a` is not on origin's main (`ac13e4b`); neither it nor the notes commit carrying this line is pushed at
+      its commit: item 8, "[yours]", is the PI's word.
 
 - 2026-12-19 — **The coordinating session's notes on its notes commit `542ae06` and on n-build's window W6, the two
   logs' commit `f09c89b` (PI date 2026-12-19; the seat's read of sitting 1, its section 2 item 8, and item 2 of the
@@ -442,6 +1060,39 @@ applied to CLAUDE.md.
     grant; LOCK-s v1.0's commit window after the seat's read (by D_s 2026-12-31), with the seven window records from
     its kit as agreed; the campaign's launch set; the pod session's campaign sitting request, the hourly price to the
     PI first, the start on the PI's word.
+  - **Close (PI date 2026-12-20, the seat's read of `542ae06`, `f09c89b` and this entry's commit `ac13e4b`, routed as
+    given), the coordinating session's: this entry's readings accepted; flag 8 closed; every departure of the
+    coordinating session's inert, no strike.** The seat's
+    [raw](results/raw/2026-12-20_s-lock-v1_0-draft-1-read_design-to-code_answers.md) (sha256
+    `1443ac4170be591d4dd09e232c4f77d3dd428c0f26255815303461380cae804c`, 24,472 bytes, 98 lines), placed untracked by
+    the seat, is committed by path, unchanged, with this line, in the coordinating session's notes commit on
+    `1ed724a`, by the PI's item 7, and the [routing raw](results/raw/2026-12-20_s-lock-v1_0-read_pi-routing.md) with
+    it. Its §4 reads this entry at R:24–332 (at `ac13e4b`), with `542ae06`'s and `f09c89b`'s entries.
+    - **The readings (§4):** for the seat (R:118–124 at `ac13e4b`), n-build's close line on E2, its line 66, with "the
+      abort's wait", which the PI's block of 2026-12-19 lacks: one of sitting 1's five numbers, which item 7 keeps by
+      "sitting 1's five-number form otherwise"; the close line stays frozen as placed, nothing changes. The seven
+      files (R:125–147): the proposal and the answer accepted as the seat's §3 has them; they are in `1ed724a`. The
+      push: `542ae06` and `f09c89b` went to origin's main with `ac13e4b` (push #46); item 10 is met. `542ae06`'s
+      entry: the routing raw's reading, the relays, the two close lines on E2, flag 8 as n-build's close line records
+      it, and the five window reports as raws, W1b's with one path masked, in rule. **Flag 8 is closed** (`f09c89b`,
+      E3): the form stands for the campaign's logs. The pod session's close line's two readings, as the seat ruled on
+      2026-12-19, accepted.
+    - **Departures (§5):** the coordinating session's, records 70307–72083 (R:448–562 at `ac13e4b`: 167 calls) and
+      73754–76404 (R:148–310: 220 calls, four compactions), each **inert,** no strike: the campaign folder's name in
+      pathspec exclusions only; the `cd`s into the repository; the git read forms, its two commits and push #45 in
+      their windows; the slips (1)–(8) of each span — the campaign folder's and the unit's names plain in two
+      patterns, a local id plain in five sent-message checks, the user's name and the project folder's name in one
+      typed path and two memory-folder paths, a session id's pieces in one pattern, commands without the mask, clock
+      values re-printed, output caps not stated, the zero-count `head` and `tail` no-ops, one `cmp` line with two
+      scratch paths, Bash on the memory folder twice, and W6's precheck's first account classes over JSON text. The
+      forms restated, binding the coordinating session's calls from here: identifiers bracketed or from the
+      environment; the file tools for the memory folder; output caps stated; no times in output. The six checkers'
+      departures, `542ae06`'s and this entry's notes checks among them, inert; every IMPRECISE applied. For the seat:
+      R:448–562 and R:148–310 run to the ends of `542ae06`'s entry's and this entry's accounts of the calls after
+      their listings, records 72084–73753, 146 calls (R:498–562), and 76405–77965, 128 calls (R:236–310), which the
+      spans' record numbers do not name; whether "inert" covers them is the seat's.
+    - Push #46, on the PI's "Yes to all." (PI date 2026-12-19), moved origin's main `367f2dc..ac13e4b`; the notes
+      commit carrying this line is not pushed at its commit: item 8, "[yours]", is the PI's word.
 
 - 2026-12-19 — **s step 8 — sitting 1's two G-TIME-s logs, READ at flag 8's screen and committed by path (the seat's
   read of sitting 1, PI date 2026-12-19, its §2 item 8; item 2 of the PI's routing of it, "Route as given", lines
