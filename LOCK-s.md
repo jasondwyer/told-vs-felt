@@ -1,3 +1,614 @@
+# LOCK-s.md — v1.0 (PROPOSAL-s's lock for the campaign, unit s; PROPOSAL-s v0.2 §3 "LOCK-s v1.0", §8 step 10)
+
+**Status: LOCK-s v1.0 — COMMITTED at PROPOSAL-s v0.2 §8 step 10 (commit named in its entry), by D_s 2026-12-31;
+of record from that commit, superseding LOCK-s v0.1; the lock the campaign follows.**
+
+*Drafted by Code (the n-build session) at HEAD `ac13e4b`, on the PI's routing of the seat's read of step 8's
+sitting 1 (PI date 2026-12-19, "Route as given", rt:64; its item 5, rt:31–35; v1.0 §0). Its form is a lock's,
+"re-issued above the prior version's text kept verbatim" (WORKFLOW.md:43), as LOCK-n v1.0's is: a v1.0 part above
+v0.1's text. A tool at that HEAD placed each file's sha256, line count and last commit from the file it names, tracked
+and clean there (the seat's raw of 2026-12-19 among them), and RESULTS.md's as committed at `367f2dc` from that
+commit's blob; the pins and figures from the committed records; the tables of v1.0 §2 and the package's manifest by
+its own derivation, each checked against the records and the driver; and v0.1's text below from its committed bytes.
+A tool found every quotation and block in its source, and checked every line this part cites outside them against a
+string that line holds. Code typed the prose. No stage has run under this file; nothing ran on a model to draft it.*
+
+## v1.0 §0. What v1.0 carries
+
+- v2:80, verbatim:
+
+  > **LOCK-s v1.0.** Projections, the cap, D_s, the hashes.
+
+- The PI's routing of the seat's raw (PI date 2026-12-19; the routing raw, `rt` in the table below): the block as
+  the PI pasted it, items 4 to 7 (rt:29–43), verbatim, then the PI's words after it (rt:64). The block is the seat's
+  routing block (sit:99–121) worded apart; the coordinating session's notes entry on the routing, at `542ae06`, names
+  the main differences, not each one, and reads it: under "Route as given" each item is routed as the block gives it,
+  the cap at the bracketed default, the PI having written no other figure (v1.0 §1). Wherever the two blocks differ,
+  this part follows the PI's (Code's reading (6), v1.0 §11).
+
+```text
+ 4. THE CAP: cap_ms: 28800000 — 8 h in the cap's measure, 1.854 × the projection [28,800,000; or the PI's figure,
+    e.g. 32,400,000 (2×, rounded up to the hour)].
+ 5. LOCK-s v1.0: n-build drafts it from v0.1 with the raw's §4 seven-part list (the cap line; the sitting's
+    artifacts by committed path and sha256; the three pins + the five sha256s whole; D1's draws, own_X, the
+    projection table and PROJECTION_FORMULA verbatim; the six readings now of record + D3's sentence; the
+    readings standing; the campaign's sitting and the auto-stop rule), placed untracked for the seat's read; one
+    commit after the read; by D_s 2026-12-31 [go].
+ 6. The campaign's launch set after v1.0's draft: the chain's v2 with its own names, the cap line's check, the
+    admits, the classes, the join, the captures' copy at the close; frozen before the sitting [go].
+
+P — the pod session
+ 7. THE CAMPAIGN'S SITTING, the PI's amendment of v0.2 §0.9 (5)'s 8 h budget: one sitting, every arm, run as
+    timed (≈ 15 h wall); rental [30 h]; end-wait budget [86,400 s]; sitting 1's five-number form otherwise;
+    message 5's auto-stop quoted in the grant; hourly price first; the start on the PI's word once v1.0 is
+    committed and both sets are frozen.
+```
+
+```text
+ Route as given
+```
+
+- The seat's §4, the list in full (sit:61–69), verbatim:
+
+  > - **LOCK-s v1.0 — n-build's draft from v0.1's committed text, the seat's read before its commit, by D_s 2026-12-31 (v1.0's committer date).** It carries, each whole:
+  >   1. the line `cap_ms: 28800000` (or the PI's figure), exactly once, and the hours beside it in prose;
+  >   2. the sitting's artifacts of record by committed path and sha256: the restart test's artifact `1dd9199f…d3c1` and record `63e3d27e…4dc3`; `site.json` `1198a45c…d03c` and `second.json` `2153569e…a539`; `gtime_report.json` `37095577…f8d7`, `gtime_summary.json` `d38c83e8…9fc3`, `copyback.sha256` `3c236690…1b50`, `gtime.end` `b980ef51…e667`; `gver.json` `4f41aaf0…34b1`; the chain's stdout `cb68a416…3a64`; the set's seven at the seal's sha256s;
+  >   3. the three pins of `d5d08fa` (`emw1e4embiwe9b`, `8264f719efd347a9`, `36f05404…0fdb`) with the characterization's `4ed3f2c70fe8afbf`, and the five sha256s whole: the package `6c9bf2d7…b670`, the closure `287b112e…7d89`, the driver `8b99436d…f5d7`, the analyzer `a3708492…d593`, the ids manifest `6f4f4d8b…fb26`; the lock's own `lock_sha256` rule (v0.1's `665c9a5f…79fe` in G-TIME-s's and G-VER (s)'s records, v1.0's committed sha256 in the campaign's);
+  >   4. D1's draws and keys as the summary gives them; the measured own_X per form; the projection's table and constants, with `PROJECTION_FORMULA` verbatim, as the cap's basis; the wall-time figure and the PI's word on the rental and the end-wait;
+  >   5. the six readings of v0.1 §16, each now of record: (a) G-TIME-s under its own cap 28,800,000 — met at 91,450; (b) `s-identity-v3` at step 8 — built; (c) one lock line; (d) v0.1's sha256 for G-TIME-s and G-VER (s), v1.0's for the campaign — the two records hold it; (e)'s two assertions; (f) docstrings unchanged; and D3's sentence of record ("each comparison bitwise equal where it compares computations of one kind, and within n's bound for (a)"), with `TINY_BOUND`'s value;
+  >   6. the readings accepted strikable until v1.0, now standing: Code's (1)–(12) and W1''s four, finding 6, the fresh pair, the formula, the kit's flags 2 and 3, W3's nine as §2 rules them, the report's class (D2), the classes of the sitting's files (the BUILD's entry, R:2460–2464's form), the screen of flag 8, the campaign's `.gitignore` admits named with its launch set;
+  >   7. the campaign's sitting: one pod session, every arm, no looks (v2:82); the auto-stop rule in the PI's words; the raws and checkpoints committed before the pod stops; the captures copied to the laptop with hashes at the close; the end states and their rulings (a PAUSE ruled after from the report, the raw's line and the lock's bounds; a CAP final; a STOP a block).
+  >   Nothing else of v0.1 changes. A line of v0.1 that v1.0 must contradict is listed in the draft's "what changed", with the reading or ruling that moved it.
+
+- Here:
+  - v1.0 §1, the cap (the list's item 1);
+  - v1.0 §2, the projection, its constants and the wall time (item 4);
+  - v1.0 §3, D_s;
+  - v1.0 §4, the hashes of record: the box's pins, the five sha256s whole, the package and its closure, and the
+    lock's own `lock_sha256` (item 3);
+  - v1.0 §5, the sitting's artifacts of record (item 2);
+  - v1.0 §6, v0.1 §16's six readings, now of record, and D3's sentence (item 5);
+  - v1.0 §7, the readings now standing (item 6);
+  - v1.0 §8, the campaign's sitting (item 7);
+  - v1.0 §9, the lock's line;
+  - v1.0 §10, what changed: each line of v0.1 that v1.0 contradicts, or whose quoted code step 8 changed, with the
+    reading or ruling that moved it, then v0.1's anchors into that code that step 8 moved, with their lines at this
+    HEAD;
+  - v1.0 §11, Code's readings in this draft, and what its commit closes;
+  - v1.0 §12, how the campaign cites this file;
+  - v1.0 §13, what follows.
+- Then v0.1's text follows, verbatim: `LOCK-s.md` as committed at `36b3992`, 1282 lines, sha256
+  `665c9a5fbeece64ce4c34ba0c0e2e6abaca6b91dce06e36fdbb394a18c9979fe`. Nothing else of v0.1 changes (sit:69).
+- **The documents v1.0 cites,** each committed at this HEAD (the commit is the last to touch the path), but `R`,
+  RESULTS.md as committed at `367f2dc`, the version the seat read (v1.0 §11 (4)):
+
+| short form | path | sha256 | lines | commit |
+|---|---|---|---|---|
+| `v2` | `PROPOSAL-s-operant-in-bk-apparatus-v0_2.md` | `4a9ab6a70edff49299fd33a2334d5fa0257879895ec53babff0ef1c5f784305a` | 165 | `26243fb` |
+| `sit` | `results/raw/2026-12-19_s-sitting1-read-w3-flags-cap-and-v1_0-list_design-to-code_answers.md` | `cd5b8caa189d12da861805be353620f8e7b168395e0689c4f9bf8134e89f3df8` | 121 | `542ae06` |
+| `rt` | `results/raw/2026-12-19_s-sitting1-read_pi-routing.md` | `f8414ee2244d489f964cb4abcead79ebd43a9c0b91c461988343ddd4987ef18f` | 65 | `542ae06` |
+| `raw11a` | `results/raw/2026-12-11_s-lock-v0_1-committed-close-read_design-to-code_answers.md` | `dd7a8531ee1821ba3d0418c9a84301aec758d49e825210e1cd8d7f42b2525543` | 89 | `059e1a5` |
+| `raw11b` | `results/raw/2026-12-11_s-step8-block-answers_design-to-code_answers.md` | `2dab2305f04d3dd427df98bbdea01c3330f92cfc0653500b6ba01eab1fd1a4ed` | 73 | `059e1a5` |
+| `raw12` | `results/raw/2026-12-12_s-step8-build-read-and-block-2-rulings_design-to-code_answers.md` | `222710a943e337c50a7a9b8f9d3d9249be9b7401b1da1cbf80665dc4723d3941` | 81 | `059e1a5` |
+| `rk` | `results/raw/2026-12-12_s-step8-kit-read-and-three-flags_design-to-code_answers.md` | `ca974ba240e406af9306585de9a81d68464da448f7cc4c12213ef1d483b1f204` | 93 | `979b258` |
+| `pw` | `results/raw/2026-12-18_s-s8-sitting1_pi-words.md` | `b79a6e7b7695899d37c2f558e5c22cb1ee2909789f95fe884c6670c132da2439` | 47 | `367f2dc` |
+| WORKFLOW.md | `WORKFLOW.md` | `e7195706efee2704abc6d4e5bae984118e6add58013c9fbf3bdb1da971c6b061` | 61 | `dd0bb89` |
+| LOCK-n.md | `LOCK-n.md` | `59e0b1bcb364af06630753ba09fde127518c451e0aa679cea1d979d0ec9900aa` | 1453 | `098218c` |
+| `R` | `RESULTS.md` at `367f2dc` | `0c16b0044b5018d6a353575d3591c96f1609256ee24bd0d7ff203a78351649cd` | 50,809 | `367f2dc` |
+
+- **Conventions.** `R:N` is RESULTS.md's line N at `367f2dc`, the commit the seat read (its raw's anchors); the
+  seat's `E1:N` and `E2:N` are lines of those two entries in the same numbering. `v01:N` is v0.1's line N as
+  committed, this file's line N + 611. `sit:N`, `rt:N`, `raw11a:N`, `raw11b:N`, `raw12:N`, `rk:N`, `pw:N`
+  and `v2:N` are lines of the documents above: the seat's raw of 2026-12-19 and the PI's routing of it, the seat's
+  raws of 2026-12-11 (its close read of v0.1; its answers to n-build's step-8 block) and of 2026-12-12 (its read of
+  step 8's BUILD; its read of the kit), the PI's words of sitting 1, and PROPOSAL-s v0.2. A file named with a
+  line, `schema.py:N`, `runner.py:N` and `selftest.py:N` (under `valence_core/s/`), `s_sessions.py:N` or
+  `s_analyze.py:N` (under `scripts/`), `WORKFLOW.md:N` or `LOCK-n.md:N` (at the root), is that file at the HEAD
+  above, except a line marked at `87e8bcd` (v1.0 §6 (f) and §10), which is that commit's.
+  Inside a quotation the quoted raw's own short forms stand (the seat's `R:N` is at the commit it read). "v1.0 §N"
+  is this part's section N, "v0.1 §N" v0.1's. "Code's reading" is Code's construction, declared for the seat, not
+  a ruling.
+
+## v1.0 §1. The cap (the list's item 1; sit:59; the PI's item 4, rt:29–30)
+
+- The campaign's cap, in the cap's measure (the summed `duration_ms` of the campaign's records, C-1 (b)), in one
+  whole line, plain, as the lock's line is (raw11b:29; v1.0 §9):
+
+```text
+cap_ms: 28800000
+```
+
+- 28,800,000 ms is **8 h**. It is the seat's default (sit:59, below), the bracketed 28,800,000 of
+  the PI's item 4 (rt:29–30), taken under the PI's "Route as given" (rt:64) with no other figure written, as
+  raw11a:47 read G-TIME-s's cap of the same figure: "the seat's default taken as the PI's word by the routing's
+  signature, no other figure written". sit:59, verbatim:
+
+  > - **The cap — the seat's default, under the cap principle: `cap_ms: 28800000`.** Reasons: it is v0.2 §0.9 (5)'s 8 h in the cap's measure, the same figure as G-TIME-s's cap; 1.854 × the projection covers re-runs (Q3 (c); none fired in G-TIME-s) and a slower box (every start a respawn; this one changed host and held the characterization); a CAP end is final under its lock (N5), so the margin is wanted and 1.85 is enough. The alternative the PI may write instead: 2 × the projection rounded up to the hour, 32,400,000 ms (9 h). Either figure is one whole line in v1.0, `cap_ms: <digits>`, the prose stating the hours beside.
+
+- **The line's form,** Q3 accepted (raw11b:29), verbatim:
+
+  > - **Accepted as proposed:** one whole line `cap_ms: <digits>` — the PI's cap in milliseconds, an integer with no separator, sign, unit or fraction — exactly once in the file; plain, as the lock line is. The campaign command binds the lock's bytes it is given to its identity's `lock_sha256` (the committed file's sha256, which the BUILD sets), requires the whole line `lock: LOCK-s v1.0`, takes `cap_ms` from the cap line and asserts it equal to its identity's `cap_ms` (C-1 (c)); it refuses a lock without the line, with two, or with another form, each refusal a self-test case and a mutant beside C-1 (c)'s. The lock's prose may state the cap in hours beside; the line is the value of record.
+
+  The campaign command reads it in `cap_of_lock` (s_sessions.py:122–138), verbatim:
+
+```text
+def cap_of_lock(lock: bytes, lock_sha256: str) -> int:
+    """The campaign's cap, from the lock its identity pins and nowhere else (C-1 (c); Q3): the bytes hash to the
+    identity's ``lock_sha256``; the file says it is LOCK-s v1.0; one line, stripped, begins ``cap_ms`` and it is
+    ``cap_ms: <digits>`` whole. A lock without the line, with two, or with another form is refused."""
+    if hashlib.sha256(lock).hexdigest() != lock_sha256:
+        raise SystemExit("the lock's bytes are not its identity's lock_sha256 (C-1 (c))")
+    lines = [ln.strip() for ln in lock.decode("utf-8").splitlines()]
+    if LOCK_LINE_V10 not in lines:
+        raise SystemExit(f"the lock does not say it is LOCK-s v1.0 (the whole line '{LOCK_LINE_V10}'): the campaign "
+                         "runs under v1.0 alone")
+    caps = [ln for ln in lines if ln.startswith("cap_ms")]
+    if len(caps) != 1:
+        raise SystemExit(f"the lock holds {len(caps)} cap lines, not one (Q3)")
+    m = CAP_LINE.fullmatch(caps[0])
+    if m is None:
+        raise SystemExit("the lock's cap line is not 'cap_ms: <digits>' (Q3)")
+    return int(m.group(1))
+```
+
+  A tool counted this file's lines, v0.1's text below included, that begin `cap_ms` once their blanks are
+  stripped: 1, the line above.
+- **G-TIME-s's cap, beside it** ("v1.0 writes the figure beside the campaign's", raw11b:30): G-TIME-s ran under
+  28,800,000 ms, the BUILD's constant `GTIME_CAP_MS` (s_sessions.py:85), which a self-test case holds to the lock's
+  entry's figure (s_sessions.py:426–427), and used 91,450 ms of it, `cap.hit` false, end state COMPLETE
+  (`gtime_report.json`'s `cap` and `end_state`, v1.0 §5).
+- **The cap against the projection** (v1.0 §2): the projected 15,535,883 ms in the cap's measure is
+  4.32 h, 53.9 % of the cap, which is 1.854 × the projection; sit:59 gives the
+  margin's reasons, re-runs (Q3 (c)) and a slower box.
+- **A CAP is final under this lock** (N5, v01:760): a continuation past it is a new lock version with the PI's cap,
+  under which the evaluated tail is final.
+- **N2's invariant, the runner's** ("N2 goes to LOCK-s v1.0 as the runner's invariant", raw11b:7; v01:752): the
+  report's `cap.cap_ms` equals the identity's `cap_ms` by construction. The runner takes its cap from the identity in
+  one assignment (runner.py:250; runner.py:240 reads the identity's `cap_ms` only to refuse the package's
+  stand-in at a stage of record), and writes it to the report (runner.py:584); the analyzer, unchanged
+  (v1.0 §4), does not cross-check the two.
+
+## v1.0 §2. The projection, its constants and the wall time (the list's item 4; sit:58; sit:60)
+
+- **D1's draws and keys, as the summary gives them** (`gtime_summary.json`'s `keys` and `draws`, v1.0 §5), equal
+  to the driver's `GTIME_KEYS` and `GTIME_DRAWS` (s_sessions.py:531, :533), one key per
+  form, six units each (raw11b:34; the A+B draws are six (A, B) pair units by session, R:2344–2345):
+
+| form | key | the six units drawn, in draw order (session index) |
+|---|---|---|
+| A+B | `s-gtime|A+B` | 2, 150, 30, 139, 39, 58 |
+| C | `s-gtime|C` | 65, 118, 94, 140, 113, 40 |
+| D | `s-gtime|D` | 60, 21, 36, 92, 131, 49 |
+
+- **The measured `own_X` per form** ("G-TIME-s's entry shows own_X per form beside it", raw12:44), from the summary's
+  `measured.arms` by the formula's second line (below), each form's six complete sessions:
+
+| form | sessions | records | duration_ms | of it, fresh re-computations | own_X, ms a session |
+|---|---:|---:|---:|---:|---:|
+| A | 6 | 108 | 31,203 | 0 (0 records) | 5,200.5 |
+| B | 6 | 108 | 27,712 | 0 (0 records) | 4,618.7 |
+| C | 6 | 54 | 15,273 | 0 (0 records) | 2,545.5 |
+| D | 6 | 54 | 17,262 | 2,754 (9 records) | 2,418.0 |
+
+  D1's fresh pair, timed apart (the summary's `fresh_apart`): read 1 of `C|none|40`, fresh
+  190 ms against own 186 ms, rho 1.021505376344086.
+- **The projection for the 3,200 sessions, by arm,** as the summary gives it (`projection.by_arm` and
+  `projection.total`; `duration_ms` in the cap's measure, `wall_ms` adding the appends and the per-record wall;
+  P_A is timed as A less the capture, the formula's first line):
+
+| arm | timed as | sessions | sampled | records | capture rows | checks | duration_ms | wall_ms |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| A | A | 160 | 16 | 2,880 | 2,880 | 0 | 917,077 | 5,866,183 |
+| B | B | 160 | 16 | 2,880 | 0 | 320 | 806,087 | 821,474 |
+| C | C | 160 | 16 | 1,440 | 0 | 0 | 448,884 | 460,481 |
+| Cs | C | 160 | 16 | 1,440 | 0 | 0 | 448,884 | 460,481 |
+| D | D | 160 | 16 | 1,440 | 0 | 0 | 426,400 | 437,997 |
+| Ds | D | 160 | 16 | 1,440 | 0 | 0 | 426,400 | 437,997 |
+| P_A | A | 160 | 16 | 2,880 | 0 | 0 | 917,077 | 932,464 |
+| P_B | B | 160 | 16 | 2,880 | 0 | 320 | 806,087 | 821,474 |
+| R_A | A | 960 | 96 | 17,280 | 17,280 | 0 | 5,502,465 | 35,197,097 |
+| R_B | B | 960 | 96 | 17,280 | 0 | 1,920 | 4,836,522 | 4,928,841 |
+| **total** | | 3,200 | 320 | 51,840 | 20,160 | 2,560 | 15,535,883 | 50,364,489 |
+
+  A tool recomputed each arm's `duration_ms` and `wall_ms` from `own_X`, rho and the constants by the formula below:
+  the largest difference from the summary's figures is 0.48 ms (the summary keeps whole ms).
+- **The constants** (the summary's): rho 1.021505376344086; h 2.632 ms a record (`h_ms_per_record`
+  2.6317924988329593); the mean append 3,431.6 ms a call with a capture (54 calls, 185,307 ms) and 5.42 ms
+  without one (162 calls, 878 ms). Apart from the arms: the arrays' making,
+  441 ms measured and 3,088 projected; a late resume's re-hash, 296 ms over
+  324 records, 47,360 projected. G-TIME-s's arrays, which stay on the volume (D2, raw11b:35):
+  31 files, 1,828,458,368 bytes nominal and 69,344,768 on disk; the campaign's nominal
+  12,799,180,800 bytes; the volume's free space 155,569,881,088 bytes.
+- **`PROJECTION_OF` and `PROJECTION_FORMULA`** (s_sessions.py:556–574), verbatim, "accepted as the formula of record"
+  (raw12:45). The summary's `projection.formula` is the tuple's five strings, equal by a tool's comparison:
+
+```text
+#: D1's map: each campaign arm timed as the form it shares (v0.2 §2.1).
+PROJECTION_OF = {"A": "A", "B": "B", "C": "C", "D": "D", "Cs": "C", "Ds": "D", "P_A": "A", "P_B": "B",
+                 "R_A": "A", "R_B": "B"}
+PROJECTION_FORMULA = (
+    "Each campaign arm Y is timed as X = PROJECTION_OF[Y]: A, B, C and D as themselves; P_A as A less the "
+    "capture; R_A as A; P_B and R_B as B; Cs as C; Ds as D.",
+    "own_X = the sum of duration_ms less the sum of duration_ms_fresh over X's complete sessions in G-TIME-s, per "
+    "session.",
+    "duration_Y = N_Y * own_X + S_Y * own_X * q_Y * rho, in the cap's measure (summed duration_ms): N_Y the arm's "
+    "sessions; S_Y its sampled sessions (K18: 16 of 160 main; 4 of 40 R per direction); q_Y the share of a "
+    "session's reads re-computed (8/9 on the B form, whose read-1 check call is never re-computed; else 1); rho "
+    "the fresh pair's fresh_ms / own_ms, timed apart.",
+    "wall_Y = duration_Y + N_Y * 9 * a_Y + records_Y * h: a_Y the mean append per call, with a capture on A and "
+    "R_A and without one on every other arm (P_A's capture taken out here); h the stage's wall time per record "
+    "outside its reads and appends.",
+    "Apart from the arms: the arrays' making (G-TIME-s's, scaled by the campaign's nominal bytes) and a late "
+    "resume's re-hash (G-TIME-s's replay, scaled by the campaign's records). Not in it: a read's own capture share "
+    "(not separable at six sessions; it stays in P_A's duration, on the high side), re-runs (Q3 (c)), the load, "
+    "G-VER (s) and the copy-back.")
+```
+
+- **The cap's basis:** "The PI's cap rests on the summary's numbers under this formula" (raw12:45): 15,535,883 ms in
+  the cap's measure, 4.32 h, against the cap of v1.0 §1.
+- **The wall time:** the projected 50,364,489 ms, 13.99 h, is the arms' alone: it leaves out
+  the arrays' making and a late resume's re-hash (which the formula's fifth string, above, sets apart from the arms),
+  the load, G-VER (s), the records' copy-back and the captures' copy to the laptop at the close (v1.0 §8); with them,
+  "About 15 h of wall time for the campaign's sitting" (sit:58, below). Re-runs are in neither figure: the formula's
+  fifth string leaves them out of the projection, and sit:58 names none outside the arms; in the cap's measure the
+  cap's margin covers them (sit:59). The PI's word on the rental and the end-wait is the PI's item 7 under "Route as
+  given" (rt:40–43; v1.0 §0): the sitting's rental **30 h**, amending v0.2 §0.9 (5)'s pod budget of 8 h, and the
+  end-wait budget **86,400 s** (24 h), the hourly price first (v1.0 §8). The seat's account of G-TIME-s (sit:58) and
+  its default for the PI (sit:60), verbatim:
+
+  > - **What G-TIME-s says.** In the cap's measure (the records' summed `duration_ms`, C-1 (b)): 15,535,883 ms, 4.32 h, 53.9 % of 28,800,000. In wall time: 50,364,489 ms, 13.99 h, of which the appends with a capture 34,590,681 ms (9.61 h; R_A's 8,640 at 3,431.6 ms are 29,649,155 of it), the reads 15.5 M, the per-record wall 0.14 M; outside the arms, the load (40 s), G-VER (s) (20 s), the arrays' making (3 s), a late resume's re-hash (47 s), the records' copy-back (small) and the captures' copy to the laptop at the close (12.8 GB; v2:64's ≈ 14 min). **About 15 h of wall time for the campaign's sitting.** v0.2 §2.6 estimated the appends at ≤ 2.5 h and the whole at ≈ 6–7.3 h, under a proposed pod budget of 8 h, "G-TIME-s times it", and ruled: "if G-TIME-s projects above 7 h, Code asks the seat and the PI for the cap before LOCK-s v1.0 rather than trimming an arm". It did; Code asked (E1:929–934). The two figures were never one: the cap bounds the reads, the budget the rental.
+
+  > - **The wall time — for the PI, v0.2 §2.6's ask.** The seat's default: **run the campaign as timed, in one sitting, every arm** — the PI's amendment of §0.9 (5)'s pod budget from 8 h to the sitting's rental, **30 h**, with the chain's **end-wait budget 86,400 s (24 h)**, the abort's wait and the five-number form of sitting 1 otherwise, and **message 5's auto-stop after a clean copy-back** (R:59–70), so no idle hour follows the copy-back; the hourly price stated first, as every start. Not taken: a package change to the store's appends (one sync per call across the 31 layer files would cut the 9.6 h to minutes, but `records.py` is in the package and the analyzer reads the layer files — a new package sha256, the battery again, the kit's windows again and a G-TIME-s re-timed in a second sitting, against D_s 2026-12-31, for the price of ten pod hours); a trim of any arm (the design; §2.6 forbids it by default); local disk for the arrays (§3, item 5). If the PI prefers the engineering, it is a v0.3 of PROPOSAL-s and a lock bump, and the seat writes it — but not before the paper's clock allows.
+
+## v1.0 §3. D_s
+
+- D_s **2026-12-31**, the day inclusive to 23:59:59 UTC; this file's committer date decides, by C7's convention;
+  not locked by its date → NOT-RUN with no recourse (v2:125, quoted at v01:957; the unit's outcome, v2:94, quoted
+  at v01:599). The PI's item 5 (rt:35): "by D_s 2026-12-31".
+
+## v1.0 §4. The hashes of record (the list's item 3)
+
+- **The box's pins,** from n's characterization of record (`d5d08fa`, s_sessions.py:58), as the driver
+  holds them and G-VER (s)'s record carries them (`gver.json`'s `pins`, v1.0 §5), each equal by a tool's
+  comparison:
+
+| pin | value | the driver's constant |
+|---|---|---|
+| `pod_id` | `emw1e4embiwe9b` | `CHARACTERIZED_POD`, s_sessions.py:62 |
+| `backend_identifier` | `8264f719efd347a9` | `BACKEND_IDENTIFIER`, s_sessions.py:74 |
+| `weights_sha256` | `36f05404dc39ec1759e711f560dc41dcb155f10c0230b671ded9b597fc830fdb` | `WEIGHTS_SHA256`, s_sessions.py:79 |
+| the characterization's identifier | `4ed3f2c70fe8afbf` | `CHARACTERIZED_IDENTIFIER`, s_sessions.py:70 |
+
+  They fill v0.1 §8's HOLE (v01:743–745); raw11b:25, verbatim:
+
+  > - **The HOLEs** of LOCK-s §8 fill from these: `weights_sha256` `36f05404…0fdb`, `backend_identifier` `8264f719efd347a9`, `pod_id` `emw1e4embiwe9b`; LOCK-s v1.0 names the three with the cap.
+
+- **The five sha256s, whole** (finding 6, raw12:43: "v1.0's draft carries the three with the analyzer's and the ids
+  manifest's"):
+
+| what | sha256 | where else it is pinned |
+|---|---|---|
+| the package, `valence_core/s` (m's form) | `6c9bf2d7219f7518f2aabcf9710fc899cd6eb97ae449a0cc1a21f00b46e9b670` | `gver.json`'s `package_sha256`; `hashes.log`'s line 1; the shell's derivation at this HEAD |
+| its closure (eleven files) | `287b112e5d2e07aa5cb47b4f1ed6ea6bf01fcbb8baf455fc2020b5832fad7d89` | `gver.json`'s `closure_sha256`; `hashes.log`'s line 13 |
+| the driver, `scripts/s_sessions.py` (2859 lines, `8c68829`) | `8b99436dc0f50149bc4fb7065b4bde5fd0a414e9e5899097691a7770be75f5d7` | `gver.json`'s `driver_sha256` |
+| the analyzer, `scripts/s_analyze.py` (4915 lines, `9e530fd`) | `a3708492443c3974447cfe06036b31dc74264314ed929513a9bfaeefd8cad593` | v0.1 §7 (v01:551) |
+| the ids' manifest, `data/s/ids/MANIFEST.json` (`7d662bb`) | `6f4f4d8b44cd0bd5a92d1c2f8148a0870e797a0944c6231ef21e88313937fb26` | `IDS_MANIFEST_SHA256`, s_sessions.py:88; `gver.json` |
+
+- **The package at this lock:** its eleven modules and the driver, each file's sha256 at this HEAD in `sha256sum`'s
+  form (a tool's), each equal to the set's manifest line for the same path (`chain_manifest_v1.txt`, v1.0 §5), so
+  the box ran these bytes. Since v0.1's manifest (v01:806–817) four changed: `runner.py`, `schema.py`, `selftest.py`
+  and the driver.
+
+```text
+790012d52e289770ea23493fbf997d44d5ee6a948b9f8b8e7534da9b72bc4ccc  valence_core/s/__init__.py
+a6cb4005bc4e1c9c168140ea4f8a016fe2820d6a3f47595e74bcfee423fb2aaa  valence_core/s/guard.py
+1bfaf8bb767a9f43f600ab163a8870355a87cbb56a8eb3844b8b48cb7246c5ad  valence_core/s/plans.py
+d28f42cd230d7ecff286834352d94c7f19cdf22ca1656a00aedf8687913779bc  valence_core/s/primitive.py
+bed1b653842ec0db6425300ff2d3b9d4d7414e81519ed1b6aef2e3a010e5bef9  valence_core/s/records.py
+e82c073e4708d656c9b0b0f03c5961d671888c0675f952cb80e1165946f5deb3  valence_core/s/render.py
+6adf280898a19636891638d657cb4bf7e76a03a4531659ab520fc68a4df6caaf  valence_core/s/runner.py
+7a7965890f2b132e177758fe9f173eb0379f5a65ba92910cda23d2be0fec7c03  valence_core/s/schema.py
+08818ae60508a05290d7da08be2ea4c62960d376c279be9e6a74629b1fb6d3f9  valence_core/s/selftest.py
+f5f88b388f96d2956d19cae162c0fdc5f7d99e771fc2bfe87ef5bba19f6632ca  valence_core/s/session.py
+319b95ce4a7d81221540dc6837435b12937dc5b815aa6e519c6e23f219ef8508  valence_core/s/testing.py
+8b99436dc0f50149bc4fb7065b4bde5fd0a414e9e5899097691a7770be75f5d7  scripts/s_sessions.py
+```
+
+- **The closure** is v0.1's: its eleven files at v0.1's sha256s (v01:825–835), each equal at this HEAD.
+  `hashes.log`'s lines 2–12 equal those lines byte for byte (a tool compared them); its line 13 gives the closure's
+  sha256, the sha256 of those eleven lines; its line 1, the package's. The ids of record are v0.1's (v01:842–844).
+- **The lock's own `lock_sha256`:** v0.1's, `665c9a5fbeece64ce4c34ba0c0e2e6abaca6b91dce06e36fdbb394a18c9979fe`, is the
+  `lock_sha256` of G-TIME-s's identity (`gtime_report.json`) and of G-VER (s)'s record (`gver.json`'s `pins`), as a
+  tool read them; this file's committed sha256 is the campaign's (v1.0 §12). A lock cannot name its own sha256: "its
+  sha256 is the stage's `lock_sha256` and the entry names it" (WORKFLOW.md:43).
+
+## v1.0 §5. The sitting's artifacts of record (the list's item 2; sit:50)
+
+- Each by its committed path and sha256; the files stay where they are committed (sit:50, the sitting's flag 1:
+  "A committed path is of record; nothing moves").
+
+| artifact | committed path | sha256 | commit |
+|---|---|---|---|
+| the restart test's artifact | `results/raw/2026-12-17_respawn_s8-box-r1_determinism_base-new-json.txt` | `1dd9199fb58c2d8e3f4a1830cd2d8345ae0db77e2d8629fe410288ed9955d3c1` | `9b15b52` |
+| the restart record | `results/raw/2026-12-17_s-s8-sitting1_restart-record.md` | `63e3d27e76237a92bbb17b4599ec3d53b71854424fc7471f9060979248924dc3` | `9b15b52` |
+| `site.json` | `results/raw/2026-12-17_s-s8-chain-v1_site-site.json` | `1198a45c2a39f8048b111d4a5160c8e7ec457441c559c6173a1c6c6a10e9d03c` | `9b15b52` |
+| `second.json` | `results/raw/2026-12-17_s-s8-chain-v1_site-second.json` | `2153569e6afcf8fe042f706cc6847027ebde0f55a9fbdcc4bbdec5015403a539` | `9b15b52` |
+| `gtime_report.json` | `results/raw/2026-12-17_s-s8-chain-v1_gtime-gtime_report.json` | `37095577e3a10c866df1a4bb342645f7286bc1fa54596c6e751907bfbafbf8d7` | `9b15b52` |
+| `gtime_summary.json` | `results/raw/2026-12-17_s-s8-chain-v1_gtime-gtime_summary.json` | `d38c83e894d0fc9390065453375ad59593281c9e6de8bc595fadaea7e6839fc3` | `9b15b52` |
+| `copyback.sha256` | `results/raw/2026-12-17_s-s8-chain-v1_gtime-copyback.sha256` | `3c23669091bd1167be8e21802c8d842256fa078241be1cdc7827e977c7221b50` | `9b15b52` |
+| `gtime.end` | `results/raw/2026-12-17_s-s8-chain-v1_gtime-gtime.end` | `b980ef512b6d68ef59b1a18508a3b38a80f92bc2b4931c5c81e083f7a95ce667` | `9b15b52` |
+| `gver.json` | `results/raw/2026-12-17_s-s8-chain-v1_gver-gver.json` | `4f41aaf0f0903cf9bf7cd6042653196b8d32afa5a1fc741aab3d78493bdd34b1` | `9b15b52` |
+| the chain's stdout | `results/raw/2026-12-17_s-s8-chain-v1_chain_v1_out.txt` | `cb68a416a70269e39f69d0f59d1be58eb5806d0da5aadb27c08c94d2318a3a64` | `9b15b52` |
+| `hashes.log` (v1.0 §4) | `results/raw/2026-12-17_s-s8-chain-v1_hashes.log` | `ec76ae7df6900531e9d18f56bfda60a917809395e22276080c6bd0e30cfa9af1` | `9b15b52` |
+
+- **The set's seven, at the seal's sha256s:** the seal is the W3 report's 34 lines
+  72–105 (`results/raw/2026-12-13_s-step8-w3_report.md`, `a0b89526…dbbd`; their sha256
+  `0c423f7e…684d`, as the report's line 71 gives it), whose first seven, lines
+  72–78, are the set's; each committed file below equals its seal line (a tool compared them):
+
+| the set's file | committed path | sha256 | commit |
+|---|---|---|---|
+| `chain_s8_v1.sh` | `results/raw/2026-12-13_s-s8-set-v1_chain_s8_v1.sh` | `f3dc9007cfb73097123ccfe525959eeaf7dd09c64ba4ff4843541b555dfa7ce7` | `9b15b52` |
+| `chain_manifest_v1.txt` | `results/raw/2026-12-13_s-s8-set-v1_chain_manifest_v1.txt` | `f9fc287759eabf0a14351f3efbf3b1d4d8c25f855cda667404a8992611beb528` | `9b15b52` |
+| `chain_hashes_v1.txt` | `results/raw/2026-12-13_s-s8-set-v1_chain_hashes_v1.txt` | `ec76ae7df6900531e9d18f56bfda60a917809395e22276080c6bd0e30cfa9af1` | `9b15b52` |
+| `chain_cmd_v1.txt` | `results/raw/2026-12-13_s-s8-set-v1_chain_cmd_v1.txt` | `e989c1dd2a62165aa445b3b8b92826e4963a596e2f3fc61609c23472950a3b19` | `9b15b52` |
+| `chain_files_v1.txt` | `results/raw/2026-12-13_s-s8-set-v1_chain_files_v1.txt` | `a25d19eb677f13d4b1ec3e32e9492ae57bc0014e7c6e1beebb04e8f10e95d1e8` | `9b15b52` |
+| `join_s8_v1.sh` | `results/raw/2026-12-13_s-s8-set-v1_join_s8_v1.sh` | `91cce13726560232055b06453785f865f4195eabde7d117500e082347957b72a` | `9b15b52` |
+| `chain_note_v1.md` | `results/raw/2026-12-13_s-s8-set-v1_chain_note_v1.md` | `be9ba106585381dda0e9295d8ebb010cdb58a78008544358fc9818e078535e07` | `9b15b52` |
+
+## v1.0 §6. v0.1 §16's six readings, now of record (the list's item 5), and D3's sentence
+
+v0.1 §16 (v01:1181–1217) declared the six; raw11a:8 put them of record and raw11a:49 had v1.0 write them with the
+HOLEs filled:
+
+- **(a)** G-TIME-s under its own cap, 28,800,000 ms: met at 91,450 ms, `cap.hit`
+  false, end state COMPLETE (v1.0 §1).
+- **(b)** `s-identity-v3` at step 8: built. `IDENTITY_SCHEMA = "s-identity-v3"` (schema.py:42), and
+  `weights_sha256` in `IDENTITY_KEYS` (schema.py:599); G-TIME-s's identity is of that form
+  (`gtime_report.json`'s `identity.schema`, s-identity-v3).
+- **(c)** One lock line: v1.0 §9.
+- **(d)** v0.1's sha256 for G-TIME-s and G-VER (s), v1.0's for the campaign: the two records hold v0.1's (v1.0 §4);
+  the campaign's identity will hold this file's (v1.0 §12).
+- **(e)** The two assertions, `assert_lock_pins` (s_sessions.py:258–264): the identity's
+  `fid_sample` equal to v0.1 §4's lists (`FID_SAMPLE`, s_sessions.py:100) and its `directions` equal to v0.1
+  §3's 25 sha16s (`DIRECTIONS_SHA16`, s_sessions.py:90), each with its case and mutant (raw11a:8).
+- **(f)** The docstrings unchanged: the clause v0.1 cited at runner.py:159–160 and :33–34 and selftest.py:721, lines
+  at `87e8bcd` (v01:1214–1216), stands in the same words at this HEAD's runner.py:165–166 ("the arm of the read it
+  fired at") and runner.py:33–34 and selftest.py:763 ("and the firing read's"); step 8's changes moved the first
+  and the third, and the second stands at the same lines (v1.0 §10's last item lists the moves).
+- **D3's sentence of record** (raw12:35; the kit's flag 2, rk:8: "LOCK-s v1.0 carries D3's sentence of record so the
+  key reads from the lock"): "each comparison bitwise equal where it compares computations of one kind, and within n's
+  bound for (a)", with `TINY_BOUND`'s value, **1e-4** (s_sessions.py:527), the bound of (a) in `tiny_compare`
+  (s_sessions.py:1073–1085): (a)'s comparison is equal when the shapes agree and its largest absolute deviation is
+  finite and at most the bound (rk:35). The driver's comment, verbatim:
+
+```text
+#: ``site``'s (a) under n's bound (the seat's raw of 2026-12-12, item 1 (B); valence_core/n/hftiny.py:9-10): each of
+#: its twelve comparisons passes when the shapes agree and its largest deviation is finite and at most this, the
+#: deviation recorded in site.json as before; (b)-(d) bitwise. D3's sentence, from that raw: "each comparison
+#: bitwise equal where it compares computations of one kind, and within n's bound for (a)".
+TINY_BOUND = 1e-4
+```
+
+## v1.0 §7. The readings now standing (the list's item 6)
+
+The list's item 6 names them, "the readings accepted strikable until v1.0, now standing" (sit:67): readings accepted
+as declared ("each strikable until LOCK-s v1.0, which records their standing", raw12:42; rk:35; sit:36) and the seat's
+rulings among them (W3's flags 4 and 8, the latter the screen of flag 8, sit:40 and sit:44; the report's class, rk:41;
+the second of the sitting's five flags, the `.gitignore` admits, sit:51). From this file's commit each stands:
+
+- Code's readings (1)–(12) (R:2412–2425) and W1''s four (R:2425–2428), as raw12:42 accepted them;
+- finding 6 (R:2440–2441; raw12:43), met in v1.0 §4;
+- D1's fresh pair, rho taken as form-independent, with `own_X` shown per form (raw12:44; v1.0 §2);
+- `PROJECTION_FORMULA`, the formula of record (raw12:45; v1.0 §2);
+- the kit's flags 2 and 3 (rk:35, rk:36): `site.json`'s "equal" as declared, under D3's sentence (v1.0 §6); the
+  three mutants k1b, k1c and k1d;
+- W3's nine flags as the seat's §2 rules them (sit:36–45): 1–3, 5–7 and 9 as declared, 4 and 8 as ruled there;
+- the report's class, D2's in every end (rk:41);
+- the classes of the sitting's files, in the BUILD's entry's form (R:2460–2465);
+- the screen of flag 8 (sit:44; rt:23–26, item 2), the form for every READ log of a stage that holds campaign
+  sessions;
+- the campaign's `.gitignore` admits, named one by one with its launch set (rt:27–28, item 3); the seat's ruling on
+  the second of the sitting's five flags (sit:51), verbatim:
+
+  > 2. **The `.gitignore` finding — n-build's proposal accepted:** s's admits (`data/s/ckpt/campaign/`, `data/s/reports/campaign.json`, `data/s/verdicts/`, and the campaign's BLIND records' paths at the close) named one by one with the campaign's launch set, for the seat's read before the sitting; the campaign's raws and checkpoints are committed before its pod stops (v2:132, step 11), so no ignore rule may stand against them at that commit.
+
+## v1.0 §8. The campaign's sitting (the list's item 7)
+
+- v2:82, verbatim:
+
+  > **The campaign.** One pod session, all arms, no looks; raws and checkpoints committed before the pod stops; the captures copied to the laptop with hashes (A-n1 §6.2's rule).
+
+- **The PI's amendment of v0.2 §0.9 (5)'s 8 h budget,** the PI's item 7 under "Route as given" (rt:40–43; v1.0
+  §0): one sitting, every arm, run as timed (≈ 15 h of wall time, v1.0 §2), no looks (v2:82); the rental 30 h; the
+  end-wait budget 86,400 s; sitting 1's five-number form otherwise; message 5's auto-stop quoted in the grant
+  (below); the hourly price first; the start on the PI's word once this file is committed and both sets are frozen.
+  The seat's item 7 (sit:112) and its default (sit:60) also name the abort's wait beside sitting 1's form; the PI's
+  block does not (the notes entry at `542ae06` notes it).
+- **The auto-stop, in the PI's words** (pw:46, the PI's message 5, PI date 2026-12-18): "Yes, auto-stop the pod after
+  a clean copy-back. Put it on record". How it binds, as the coordinating session's relay states it for the seat
+  (R:62–68), verbatim:
+
+  > from the next sitting on, at the point where the sitting request's early-end clause asked the PI, the pod session stops the sitting's pod itself, with no ask, then reads back until EXITED and writes the stop record; clean means all three of every stage ended with its end line, the copy-back's verify by tool all OK against the box's list, and the record written; anything else holds the pod RUNNING and comes to the coordinating session as a block for the PI; it covers the stop alone (a start, terminate, update or clean-up each still needs its own word, the hourly price first for a start); each sitting's grant quotes the words.
+
+- **The raws and checkpoints** are committed before the pod stops (v2:82; v2:132's step 11), and no ignore rule
+  stands against them at that commit (sit:51, v1.0 §7).
+- **The captures** are copied to the laptop with hashes at the close (v2:82, A-n1 §6.2's rule): 12.8 GB, v2:64's
+  ≈ 14 min (sit:58). Through the sitting the arrays stay on the volume, not on the container's disk (sit:54; D2).
+- **The end states and their rulings:** a PAUSE is ruled after the sitting, from the report, the raw's per-call line
+  at its launch index and the lock's bounds (rk:8; rk:33), and resumes on a ruling (v01:766–767); a CAP is final
+  under this lock (N5, v01:760; v1.0 §1); a STOP is a block to the seat.
+
+## v1.0 §9. The lock's line
+
+```text
+lock: LOCK-s v1.0
+```
+
+- One whole line, as v0.1's is (v01:1146–1148; v0.1 §16 (c)), and no route line. The analyzer's `verdicts` asks of
+  the campaign's lock this line and its own sha256, named whole in v1.0 §4 (`lock_problems`, quoted at
+  v01:1165–1178); the campaign command asks this line, the cap line (v1.0 §1) and the package's, the closure's and
+  the driver's sha256s named whole (s_sessions.py:807; v1.0 §4). A tool counted this file's lines that
+  are this line once their blanks are stripped: 1.
+
+## v1.0 §10. What changed
+
+Each line of v0.1 that v1.0 contradicts, or whose quoted code step 8 changed, with the reading or ruling that moved
+it, then v0.1's anchors into that code that step 8 moved, with their lines at this HEAD (the last item); v0.1's text
+stands below as committed (WORKFLOW.md:43):
+
+- **v01:3–4, the status:** this file's commit supersedes v0.1, as v0.1's status says it will.
+- **v01:284–286, the known answer asserted "at the runner's start (runner.py:232–234), just after `check_identity`":**
+  at this HEAD the assertion is runner.py:245–247, still at the runner's start, but `check_identity` is
+  runner.py:237, and the two checks step 8 added stand between them
+  (runner.py:238–244; the v01:726–737 item below).
+- **v01:564–566, "accepted as declared, strikable until LOCK-s v1.0":** from this file's commit those readings stand,
+  on Code's reading (v1.0 §11).
+- **v01:667, `IDENTITY_SCHEMA = "s-identity-v2"`** (in the block v01:661 anchors): the name is `"s-identity-v3"`
+  (schema.py:42), by Q1 (ii), the seat's answer of 2026-12-11 (raw11b:7), on v0.1 §16 (b)'s reading
+  (v01:1192–1198).
+- **v01:686–696, the identity's keys:** at this HEAD schema.py:590–599, the comment
+  rewritten for `weights_sha256` and the key in `IDENTITY_KEYS` (schema.py:599), built at step 8 by the
+  seat's ruling quoted at v01:741 and by Q1 (ii) (raw11b:7).
+- **v01:699–716, what a stage of record must hold:** at this HEAD schema.py:656–669. Its loop
+  (v01:710–713), which v01:1203 also cites by its lines at `87e8bcd`, is schema.py:664–667
+  and adds `weights_sha256` and `cap_ms` (schema.py:665), as C-1's item 3 (v01:724) and Q1 (ii)
+  have it (raw11b:7; the ruling, raw11b:17: "at a pinned stage `weights_sha256` is a sha64 and `cap_ms` an integer");
+  `lock_sha256`, for which v01:1203 cites it, is required at a stage of record as before.
+- **v01:726–737, the runner's `__init__`, "The runner reads it there and nowhere else":** at this HEAD
+  runner.py:236–250. Before the assignment (runner.py:250) it adds two checks: the refusal, at a stage of record, of
+  the package's stand-ins, which Q1 (ii) put in `example_identity` (raw11b:7; runner.py:238–242),
+  reading the identity's `cap_ms` to compare it with the stand-in; and N1's check of one identity, the assertion
+  v01:750 rules for step 8 (runner.py:243–244). The assignment stays the one place the
+  runner takes its cap (v1.0 §1).
+- **v01:743–745, the HOLE:** filled, the box's three pins in v1.0 §4 (raw11b:25) and `cap_ms` in v1.0 §1.
+- **v01:744, :1208, :1265 and :1271, the driver's note as v0.1 cites it,** at its lines 14–15 (v01:744, :1265) or at
+  its line 14 (v01:1208, :1271) at `87e8bcd`: the note that the box's commands, `gver`, `gtime` and `campaign`,
+  come at step 8 and none runs there. The commands are built (s_sessions.py:16–33), four of
+  them, `site` beside the three (D3, raw11b:36); v1.0 §12.
+- **v01:748, Kit9's reading (2) as v0.1 quotes it, "the cap read once, at `runner.py:237`, with no caller field":** at
+  this HEAD the runner takes its cap once, at runner.py:250, with no caller field, and reads the identity's `cap_ms`
+  once more, at runner.py:240, only to compare it with the stand-in (the v01:726–737 item).
+- **v01:799–817 and v01:824, the package as it stood at v0.1** (its digest `0fead8c7…4ad1`; the manifest of its files;
+  the closure's first line, the package's): the package is `6c9bf2d7…b670`, and `runner.py`, `schema.py`,
+  `selftest.py` and the driver stand at step 8's sha256s (v1.0 §4), by step 8's BUILD (`1a60528`) and kit (`8c68829`),
+  each standing on the seat's read (raw12:7; rk:7). The closure's eleven files do not change.
+- **v01:961, v2:33 (5)'s "the pod budget **8 h**":** for the campaign's sitting the PI amended §0.9 (5)'s budget to
+  the sitting's rental, 30 h, with the end-wait budget 86,400 s (sit:60; rt:40–43; v1.0 §8). v01:1188–1189 ("within
+  the pod budget of 8 h") held for G-TIME-s's sitting and does not reach the campaign's.
+- **v01:1188, G-TIME-s's cap "which the coordinating session's window for it names on the PI's word":** the figure was
+  the PI's word (raw11a:47), carried by the BUILD's constant `GTIME_CAP_MS`, which a self-test case holds to the
+  lock's entry's figure, with no line to parse (raw11b:30; s_sessions.py:426–427).
+- **v01:1253, the self-test identity's docstring:** at this HEAD schema.py:675, extended for the
+  package's stand-ins of Q1 (ii) (raw11b:7).
+- **v01:1259–1271, v0.1 §18, what follows:** done through G-VER (s) (E2, R:419–753); what follows is v1.0 §13.
+- **v0.1's anchors into the four files step 8 changed** are lines at v0.1's HEAD, `87e8bcd` (v01:95), and stand
+  there; the four files did not change from `87e8bcd` to `36b3992`. A tool compared every such anchor in v0.1's
+  text, its quotations left out and a continuation of an anchor counted under its file, 47 in all, with
+  the same lines at this HEAD: 17 hold the same lines; 10 changed, each in an item above
+  (v01:661, :686, :699, :726, :744, :1203, :1208, :1253, :1265 and :1271); 20 hold their lines whole at other lines,
+  each range once below, with the v0.1 lines that cite it:
+  - schema.py:600–604 at `87e8bcd` (v01:320): at this HEAD, lines 607–611
+  - schema.py:622–625 at `87e8bcd` (v01:253): at this HEAD, lines 629–632
+  - schema.py:633–636 at `87e8bcd` (v01:490): at this HEAD, lines 640–643
+  - schema.py:637–638 at `87e8bcd` (v01:439, :1254): at this HEAD, lines 644–645
+  - schema.py:649 at `87e8bcd` (v01:1254): at this HEAD, line 656
+  - schema.py:649–654 at `87e8bcd` (v01:149): at this HEAD, lines 656–661
+  - schema.py:661–662 at `87e8bcd` (v01:286, :354, :1254): at this HEAD, lines 668–669
+  - runner.py:75–78 at `87e8bcd` (v01:661): at this HEAD, lines 81–84
+  - runner.py:76–77 at `87e8bcd` (v01:754): at this HEAD, lines 82–83
+  - runner.py:158–167 at `87e8bcd` (v01:528): at this HEAD, lines 164–173
+  - runner.py:159–160 at `87e8bcd` (v01:1214): at this HEAD, lines 165–166
+  - runner.py:205–217 at `87e8bcd` (v01:254, :263): at this HEAD, lines 211–223
+  - runner.py:231 at `87e8bcd` (v01:355): at this HEAD, line 237
+  - runner.py:232–234 at `87e8bcd` (v01:285): at this HEAD, lines 245–247
+  - runner.py:287–289 at `87e8bcd` (v01:529): at this HEAD, lines 300–302
+  - selftest.py:721 at `87e8bcd` (v01:1216): at this HEAD, line 763
+
+## v1.0 §11. Code's readings in this draft, and what its commit closes
+
+- **Code's readings, for the seat** (each the seat's to strike at its read):
+  - **(1) The strikable readings the list does not name** stand from this file's commit, as the list's do: v0.1
+    §7's (v01:564–566: the G-ANL-s pre-build block's readings and b4's (a)–(g)), sitting 1's launch set's forms
+    from the pod session's section 3 (raw12:46; raw12:9), and the join (a), n-build's word in W3, accepted as a form
+    strikable until v1.0 (rk:43). This file strikes none.
+  - **(2) "Plain"** (raw11b:29) is read as a whole line with nothing else on it: the cap line and the lock line
+    each stand alone in a `text` block, as v0.1's lock line does (v01:1146–1148). The driver and the analyzer read
+    stripped lines (`cap_of_lock`, above; `lock_problems`, v01:1170–1178), so the fences touch neither.
+  - **(3) N2's invariant** (v1.0 §1) is written here because v0.1 left it to v1.0 (v01:752) and raw11b:7 sent it
+    here; the seat's list does not name it.
+  - **(4) The anchors** are RESULTS.md's at `367f2dc`, the commit the seat read, whatever commit this file is
+    drafted or committed at, so the seat's raw and this file cite one numbering.
+  - **(5) The draft's place:** untracked for the seat's read (rt:34). `LOCK-s.md` is tracked and stays v0.1 until
+    the commit. Two precedents stand. v0.1's own draft was placed as a raw,
+    `results/raw/2026-12-07_s-lock-v0_1_draft-1.md` (`665c9a5f…79fe`, 1282 lines, v0.1's bytes as
+    committed), and committed beside `LOCK-s.md` at v0.1's commit, `36b3992`. LOCK-n v1.0's draft, routed
+    "placed untracked at root under the lock's name" (LOCK-n.md:23), went to the root as a new untracked file,
+    `LOCK-n-v1.0-draft.md`, on the PI's "New untracked file", with `LOCK-n.md` "unchanged until step 13's commit
+    places the draft's bytes over it by path" (R:12470–12473). The window that places this draft names its place on
+    the PI's word; Code's lean is s's own form, a raw in `results/raw/` with its values-check raw beside it. v0.1's
+    draft and values-check raws carry 2026-12-07, the date of its go (R:2824) and of the rider window (R:2829), and
+    were placed untracked on 2026-12-08 (R:3176); this draft's would carry the PI's date of item 5's go, as
+    `2026-12-19_s-lock-v1_0_draft-1.md`.
+  - **(6) The PI's word** is the block as the PI pasted it, with the words after it, "Route as given" (rt:64), read
+    as the coordinating session's notes entry at `542ae06` reads it: each item as the block gives it, the cap at its
+    bracketed default. Where the PI's block and the seat's (sit:99–121) differ, this part follows the PI's (v1.0 §0;
+    v1.0 §8 on the abort's wait).
+  - **(7) v1.0 §10 is wider than sit:69 asks:** besides each line of v0.1 that v1.0 must contradict, it lists each
+    line whose quoted or anchored code step 8 changed, with the reading or ruling behind the change, and each
+    anchor step 8 moved, with its lines at this HEAD and no reading or ruling, the lines it anchors being unchanged,
+    so that v0.1's citations of code are read against this HEAD in one place. It strikes nothing.
+- **What v0.1 left to v1.0, and where this part closes it:** the cap (v01:722–724; v01:743–745), in
+  v1.0 §1, with G-TIME-s's figure beside it (raw11b:30); N2's invariant (v01:752), in v1.0 §1; the HOLE's three pins
+  (v01:743–745), in v1.0 §4; the six readings with the HOLEs filled (raw11a:49), in v1.0 §6; D_s (v01:963), in v1.0
+  §3, by this file's committer date; the readings' standing (v01:565–566; raw12:42), in v1.0 §7 and (1) above;
+  v1.0's own line (v01:1150–1152), in v1.0 §9; finding 6's three sha256s (raw12:43), in v1.0 §4; D3's sentence
+  (rk:8), in v1.0 §6; D1's keys (raw11b:34), in v1.0 §2.
+
+## v1.0 §12. How the campaign cites this file
+
+- **From this file's commit its committed sha256 is the campaign's lock.** Each of the four box commands prepares
+  through `box_prepare` (s_sessions.py:758), which reads `LOCK-s.md` as HEAD's committed bytes and takes their
+  sha256 (s_sessions.py:781–784; W1''s reading,
+  R:2428: "lock_sha256 is the committed file's sha256"). The campaign's form, "v1.0" (s_sessions.py:1666), binds
+  those bytes and takes the cap (`cap_of_lock`, s_sessions.py:792; v1.0 §1) and requires the three
+  sha256s named (s_sessions.py:807); the campaign's identity carries the sha256 as `lock_sha256` and the
+  cap as `cap_ms` (C-1 (c)); the analyzer's `verdicts` refuses a lock that is not the one that identity names
+  (v01:1156–1161). Nothing in the code pins v1.0's sha256, so no driver change follows this commit.
+- **The v0.1 stages refuse at a HEAD whose `LOCK-s.md` is this file:** `gver`, `site` (with its second process) and
+  `gtime` prepare in the "v0.1" form (s_sessions.py:1054, :1244, :1312,
+  :1579), which refuses a `LOCK-s.md` that is not at `LOCK_V01_SHA256`
+  (s_sessions.py:786). Their records stand under v0.1 (v1.0 §6 (d)); none re-runs under v1.0. The
+  campaign runs its own G-VER (s) before any read, not of record, and on a STOP launches no read
+  (s_sessions.py:1679–1685; its docstring, s_sessions.py:1659–1660).
+
+## v1.0 §13. What follows
+
+- **Before the commit,** this draft is placed untracked for the seat's read (rt:34), which reads it against v0.1
+  and the seat's §4 list (sit:97; the list, sit:61–69); a window of the coordinating session's places it (its place,
+  v1.0 §11 (5)), and the window's report gives its sha256 and line count.
+- **The commit, v2:132's step 10** ("LOCK-s v1.0 with D_s."), by path, by D_s 2026-12-31 (v1.0 §3), on the PI's
+  routing: `LOCK-s.md` becomes this file as the seat's read leaves it, of record from that commit, and the entry
+  names its sha256 (v1.0 §4). At the commit the status line above (this file's lines 3–4) becomes these two lines
+  (Code's words, for the seat to set, as LOCK-n v1.0's were, LOCK-n.md:376–377):
+
+  ```text
+  **Status: LOCK-s v1.0 — COMMITTED at PROPOSAL-s v0.2 §8 step 10 (commit named in its entry), by D_s 2026-12-31;
+  of record from that commit, superseding LOCK-s v0.1; the lock the campaign follows.**
+  ```
+
+  The drafting paragraph below it stays as history.
+- **Then the campaign's launch set** (rt:36–37, item 6): the chain's v2 with its own names, the cap line's check, the
+  admits, the classes, the join and the captures' copy at the close, frozen before the sitting. The chain's v2 runs
+  the restart test and `campaign`, not the v0.1 stages (v1.0 §12).
+- **Then the campaign's sitting** on the PI's word (v1.0 §8; v2:132's step 11), G-READ-s from the captures (step
+  12), and VERDICTS with the seat's full read (step 13).
+
+---
+
+Where v0.1's text below, or the text it carries, differs from v1.0, v1.0 is of record (as LOCK-n v1.0 ends its
+part, LOCK-n.md:393–394).
+
 # LOCK-s.md — v0.1 (PROPOSAL-s's first lock; PROPOSAL-s v0.2 §3 "LOCK-s v0.1", §8 step 7)
 
 **Status: LOCK-s v0.1 — of record from its commit at PROPOSAL-s v0.2 §8 step 7 (the commit named in its entry)

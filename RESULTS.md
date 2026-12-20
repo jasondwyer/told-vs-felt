@@ -21,6 +21,119 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-20 — **s — LOCK-s v1.0 — COMMITTED (PROPOSAL-s v0.2 §3 "LOCK-s v1.0", §8 step 10), on the seat's read of
+  draft 1 and the PI's routing of 2026-12-20 ("route as given"): `LOCK-s.md`, sha256 `bbfd3a7b…a356`, 1,893 lines,
+  is draft 1's bytes with its lines 3–4 replaced by the two status lines of its §13, and nothing else. Draft 1 and
+  its values-check raw, as W7 placed them, and the seven records of n-build's windows W5 and W6, in five raws (their
+  requests and reports, and W6's values-check: its prompt, report and dispositions in one raw), are committed by path
+  with it, with this entry. Nothing ran on a model, the pod or the volume; no interpreter ran but `shasum`.**
+  - **Headline:** LOCK-s v1.0 is of record from this commit, superseding LOCK-s v0.1 (`665c9a5f…79fe`, kept verbatim
+    as its lines 612–1893). `LOCK-s.md`, sha256
+    `bbfd3a7bfe426375672d5e5ab510e46a838bf16db91b6c506957c3f8a250a356`, 1,893 lines, 159,205 bytes, is the lock the
+    campaign follows: from this commit that sha256 is the campaign's `lock_sha256`, as v1.0 §12 has it ("the
+    campaign's identity carries the sha256 as `lock_sha256`"). D_s is 2026-12-31, the day inclusive to 23:59:59 UTC,
+    and this commit's committer date decides (v1.0 §3; v2:125). The base is
+    `ac13e4b7d0b7d5ca1c3e0f03fa0ba9e283fd8ee1`, the coordinating session's notes commit on its notes commit `542ae06`
+    and on W6.
+  - **The routing** (PI date 2026-12-20): the seat's raw of that date, whose §7 is the block with the seat's defaults
+    in brackets, and the PI's block of eight items, pasted to n-build by the PI (2,870 bytes, 38 lines with no final
+    newline, sha256 `45db4d15…386c`, as `jq` extracts it from n-build's transcript), its last line "PI: route as
+    given". Items 1–3, the words the PI's and the line breaks the entry's:
+
+    > 1. LOCK-s v1.0 DRAFT 1 ADOPTED AS DRAFTED: the v0.1 part verbatim; one cap line cap_ms: 28800000; one lock
+    > line; every figure and anchor equal on the seat's recount. The status lines at the commit as the draft's §13
+    > gives them, Code's words verbatim; the drafting paragraph kept as history.
+    > 2. THE COMMIT (v2:132 step 10): one commit by path, n-build's, in the coordinating session's window — LOCK-s.md
+    > = the draft's bytes with lines 3–4 replaced by the status lines; the draft raw and its values-check raw as
+    > placed; W5's and W6's requests and reports and W6's values-check raw as agreed (R:125–147 at ac13e4b); the entry
+    > names the committed sha256 (the campaign's lock_sha256). By D_s 2026-12-31. [go]
+    > 3. Code's readings (1)–(7) accepted; the strikable readings stand from the commit as the draft's §7 and §11 (1)
+    > list them.
+
+  - **The seat's read** (PI date 2026-12-20, the third sitting of its thread), its raw named in full:
+    `results/raw/2026-12-20_s-lock-v1_0-draft-1-read_design-to-code_answers.md`, sha256
+    `1443ac4170be591d4dd09e232c4f77d3dd428c0f26255815303461380cae804c`, 24,472 bytes, 98 lines, placed untracked by
+    the seat. By the coordinating session's order under item 7 (its answer to n-build, 2026-12-20), it goes
+    by path, unchanged, in that session's notes commit, which follows this one, as `3c85e72` carried the seat's read
+    of LOCK-s v0.1's draft after v0.1's commit; this commit leaves it untracked. The seat read draft 1's v1.0 part
+    whole and its v0.1 part by `diff`, the values-check raw at its head, its three reports' tallies and Code's
+    dispositions, and the delta `542ae06`, `f09c89b`, `ac13e4b`.
+    - **Adopted as drafted** (item 1; its §0–§2): every sha256, count, draw, constant and projection figure equal to
+      the committed artifacts, every code anchor holding at HEAD, the PI's items 4–7 of 2026-12-19 quoted byte for
+      byte, the seat's list of 2026-12-19 met item by item; "Nothing differs." Two observations of its own,
+      descriptive: the package's sha256 that v1.0 names, `6c9bf2d7…b670` where v0.1 named `0fead8c7…4ad1`, is step
+      8's BUILD and kit, standing on the seat's reads ("the lock names what runs"); and the report's `cross_process`
+      counts are 0 and 0, there being no re-run, the cross-process checks of record being `site`'s (c) and (d).
+    - **The status lines** (its §3): set as the draft's §13 gives them, Code's words verbatim, in place of the
+      draft's lines 3–4; the drafting paragraph stays as history; nothing else of the draft changes.
+    - **Code's readings (1)–(7)** (item 3; its §3): accepted, none struck. The strikable readings stand from this
+      commit, as the draft's §7 and §11 (1) list them; the draft's place, a raw under `results/raw/` with its
+      values-check raw beside it, is s's form (reading (5)).
+    - **Its §4 and §5** (item 6): flag 8 closed; the readings of its §4 accepted (the abort's wait in n-build's close
+      line on E2 noted, nothing changes); every departure of its §5 inert, none struck, n-build's in W6 and in the
+      draft's generation among them.
+  - **The status lines.** Draft 1's lines 3–4 (its status as a draft for the seat's read) are replaced by the two
+    lines of its §13's text block (its lines 596–597), without the block's two-space indent; the drafting paragraph
+    (its lines 6–14) stays as history. The words, with the entry's line breaks:
+
+    > **Status: LOCK-s v1.0 — COMMITTED at PROPOSAL-s v0.2 §8 step 10 (commit named in its entry), by D_s
+    > 2026-12-31; of record from that commit, superseding LOCK-s v0.1; the lock the campaign follows.**
+
+    `diff` of draft 1 against `LOCK-s.md` is one hunk, `3,4c3,4`; the committed file is 12 bytes shorter than draft 1
+    (159,205 against 159,217), and its lines 612–1893 are `LOCK-s.md` as `36b3992` committed it, byte for byte.
+  - **As the driver and the analyzer read it** (stripped lines; the seat's §1, its second row): one line begins
+    `cap_ms`, and it is `cap_ms: 28800000` whole; one line is `lock: LOCK-s v1.0`; one is `lock: LOCK-s v0.1`,
+    v0.1's own, at line 1758, which neither `cap_of_lock` nor `lock_problems` refuses: of lock lines, each asks only
+    that v1.0's be present (the seat's §0 and §1).
+  - **The files committed with the lock,** each byte for byte from its source, its sha256 checked at the fill and
+    the placement and its blob at the gate and the verify:
+    - draft 1, the bytes the seat read, and its values-check raw (three blind checks: each prompt as sent, masked;
+      each report byte for byte; Code's dispositions of each; and T, the generator's files and the extractor, whole,
+      but for one line masked by one rule more, as its lines 28–30 say), both placed untracked on 2026-12-19 in W7,
+      the coordinating session's window (its close check PASS):
+      [`2026-12-19_s-lock-v1_0_draft-1.md`](results/raw/2026-12-19_s-lock-v1_0_draft-1.md),
+      `82738adc…bb89`, 1,893 lines, 159,217 bytes;
+      [`2026-12-19_s-lock-v1_0_valuescheck.md`](results/raw/2026-12-19_s-lock-v1_0_valuescheck.md),
+      `15d0cca5…6914`, 2,488 lines, 218,998 bytes;
+    - W5's request and report (the write-up's commit, `9b15b52`) and W6's (sitting 1's two logs, `f09c89b`), each as
+      sent, named for the PI date of its window's grant, 2026-12-19, in the form of W3's records:
+      [`2026-12-19_s-step8-w5_request.md`](results/raw/2026-12-19_s-step8-w5_request.md),
+      `b67dca94…ee98`, 293 lines;
+      [`2026-12-19_s-step8-w5_report.md`](results/raw/2026-12-19_s-step8-w5_report.md),
+      `314d6cc7…0c13`, 182 lines;
+      [`2026-12-19_s-step8-w6_request.md`](results/raw/2026-12-19_s-step8-w6_request.md),
+      `389e99f2…65dd`, 274 lines;
+      [`2026-12-19_s-step8-w6_report.md`](results/raw/2026-12-19_s-step8-w6_report.md),
+      `8299ba40…47a4`, 161 lines;
+    - W6's values-check, one raw in the form of LOCK-s v1.0's values-check raw (the prompt as sent, masked, and the
+      report, each in a fence, then the dispositions; R:130 has "v0.1's values-check raw form"): its prompt as sent
+      (`b348b915…803d`; W6's request's "96 lines, no final newline" and the raw head's "97 lines with no final
+      newline" count the same file, its last line unterminated) masked by `build_vcraw10.sh`'s four rules (7 lines
+      changed; the masked prompt `537ea714…d780`), its report (`fa057d6c…135b`) and Code's dispositions
+      (`56569b80…cf8f`) byte for byte:
+      [`2026-12-19_s-step8-w6_valuescheck.md`](results/raw/2026-12-19_s-step8-w6_valuescheck.md),
+      `8c2f633b…aec5`, 268 lines.
+
+    As n-build proposed and the coordinating session answered (R:125–147 at `ac13e4b`). Each request names the
+    temporary folder on two lines, line 5's bracketed description of Code's scratch and the calls' command form
+    (W5's line 61, W6's line 51), neither naming an identifier, and one line where a sha256 of its kit holds a
+    model-size guard form (W5's line 226, W6's line 177); W6's values-check raw holds the campaign folder's name on
+    its line 108, the prompt's line 76 (the content-search pathspec), which the mask leaves. Neither `LOCK-s.md` nor
+    any of the seven raws holds any of W6's nine identifier classes.
+  - **The window,** the coordinating session's, on `ac13e4b`: the fill (the base, origin's main, the tree, the kit;
+    this entry at the Log's head); the placement (`LOCK-s.md` and RESULTS.md over the tree's, the five raws new); the
+    gate (the nine paths staged by a pathspec file, each blob its source's, the staged `LOCK-s.md` ending in v0.1's
+    text, the untracked set; W6's nine identifier classes over the staged diff, each 0; per path, the lines each
+    declared class adds, as declared; gitleaks over the staged changes, no finding; the message's form); the commit;
+    the verify (the parent, the paths, each blob, the committed `LOCK-s.md` at the lock's sha256, the message, the
+    status, origin's main). A FAIL at any call ends the window, so this commit exists only on a passed gate.
+  - **What follows:** the coordinating session's notes commit, with the seat's raw, the PI's block as its routing raw
+    and n-build's close line on this entry (item 7); the campaign's launch set (item 4), read by the seat; the pod
+    session's sitting request (item 5).
+    The v0.1 stages refuse at this commit by design, and none re-runs (v1.0 §12).
+  - Nothing else is in this commit: `LOCK-s.md`, the seven raws and this entry. Not pushed at commit; the push of
+    this commit and of that notes commit is the PI's word (item 8).
+
 - 2026-12-19 — **The coordinating session's notes on its notes commit `542ae06` and on n-build's window W6, the two
   logs' commit `f09c89b` (PI date 2026-12-19; the seat's read of sitting 1, its section 2 item 8, and item 2 of the
   PI's routing of it, "Route as given"): `542ae06`'s stage, gate, verify, screen and pre-push check; the push asked of
