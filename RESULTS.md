@@ -21,6 +21,27 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-23 — **WORKFLOW.md v2.0 ADOPTED, on the PI's routing of the seat's raw of that date ("Route as given").** It
+  replaces v1.0 whole (now `archive/WORKFLOW-v1_0.md`, `e7195706…b061`) and retires the list of record v2's items 6–9;
+  items 1–5 stand as its §3.2. No scientific rule changes. `WORKFLOW.md` is `cc1d17c8…483b`.
+  - **Dated note: the PI's amendment of 2026-12-23,** in the words of the routing raw's item 2:
+    > (a) the PI's dates for writing and posting are goals, never rules of record; (b) Macar-blind retired;
+    > (c) N-lap's Clock 2027-01-15 (PROPOSAL-n v0.2) retired — N-lap runs when its lock is committed; no future
+    > proposal carries a calendar clock; (d) Q-F3's POSTING v1 seal kept, revisited 2027-01-15 (if v1 has not posted,
+    > one addendum unseals and v1 reports); (e) routing by decision, reads without one seat → Code directly;
+    > (f) pushes by default after each commit's gate, a hold the PI's word.
+  - **The seat's block of 2026-12-21 stands as given** (item 3): LOCK-s v1.0 and the launch set v2 stand; the admits
+    and the store's `-diff` line go in one commit before the sitting. The sitting's numbers: END_WAIT_BUDGET_S
+    100,800 s in one wait, ON_BUDGET_PASSED in sitting 1's form, ABORT_WAIT_S 120 s, rental 30 h, the auto-stop
+    after the close's commit. The start is the PI's word, with the price first.
+  - **Committed with it, in `results/raw/`:** the seat's
+    `2026-12-23_workflow-v2_0-the-cut-list-and-the-pi-amendment_design-to-code_answers.md` (`ef4d579e…4f17`) and
+    `2026-12-21_s-v1_0-committed-launch-set-v2-and-sitting-request-read_design-to-code_answers.md` (`c68aca90…a698`);
+    the PI's words, `2026-12-23_workflow-v2_0_pi-routing.md` (`590f9c9e…5269`) and
+    `2026-12-21_s-launch-set-v2-read_pi-routing.md` (`c71b6bd5…af0a`); the pod session's sitting request v1,
+    `2026-12-20_s-step11-sitting_request-v1.md` (`546a2128…2f3a`).
+  - **Next:** the admits' commit (n-build); the kit and the bundle (the pod session); the start's ask to the PI.
+
 - 2026-12-20 — **The coordinating session's notes on its notes commit `ac13e4b` and push #46, on n-build's windows W7
   (LOCK-s v1.0's draft placed for the seat's read) and W8 (LOCK-s v1.0's commit `1ed724a`), and on the seat's read of
   draft 1 and the PI's routing of it (PI date 2026-12-20; "route as given"): the seat's raw and the routing raw,
