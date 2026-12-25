@@ -21,6 +21,21 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-24 — **s — step 11: sitting 2's pod stopped on message 5 after the close `7311dbc` landed; its stop record
+  committed. The campaign waits for the seat's ruling on pause 0.**
+  - **The stop:** pod emw1e4embiwe9b, by the pod session, with no ask (message 5: "Yes, auto-stop the pod after a
+    clean copy-back. Put it on record"), once every condition of the launch set's note had been read as held. EXITED
+    in the stop's own response, in the pod session's two read-backs, and in the coordinating session's read after
+    them. The record: `results/raw/2026-12-24_s-s11-sitting2_stop-record.md` (`388de07d…31e0`, 59 lines). Its item 7
+    repeats the departure that the close's entry declares.
+  - **The close's placement took two calls.** The first placed the list's 6 files and copied 16 raws, then stopped:
+    the coordinating session's script tried to copy the seat's block, already in place, onto itself. RESULTS.md was
+    not yet written and nothing was staged. The script was corrected, tried on scratch clones, and finished from
+    there; the gate and the commit followed. The commit's bytes are as its entry gives them.
+  - **Next:** the seat's ruling, on Q1 to Q4 of
+    `results/raw/2026-12-24_s-step11-campaign-pause-0_code-to-design_STOP.md`. Nothing is built for a resume before
+    it, and a new start is the PI's word. The 775 arrays, the copy and the store stay on the volume.
+
 - 2026-12-24 — **s — step 11: the campaign PAUSED under LOCK-s v1.0 (the chain's exit 3) on pod emw1e4embiwe9b,
   sitting 2: the list of record's 6 files placed and committed before the pod stops, with the sitting's raws.**
   - **The authority:** the PI's "Start it" (PI date 2026-12-24; the start record, its section 1), given after the
