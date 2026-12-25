@@ -21,6 +21,26 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-23 — **s — step 11: the launch set v2's admits and the store's `-diff` line COMMITTED before the sitting
+  (flags 3 and 14): the seat's block of 2026-12-21, item 3 ("[go]"), standing by the PI's routing of 2026-12-23.**
+  - **Why before the sitting:** HEAD's `.gitattributes` now holds `/data/s/ckpt/** -diff`, so `diff`, `log -p` and
+    `show` print no store file's bytes from the close's commit on (flag 14), and `.gitignore` admits by name the 60
+    files the close commits (the store's 59 and the report) and the VERDICTS' three (flag 8): the placement's
+    refusals without them are met. The box still runs `1c6487c` (flag 11): this commit changes nothing the box runs.
+  - **The set's seal:** `70a6c5c95a2f37b30e6745782d1329c01759e560b9b2a5635f77d518e75641d6`, `seal_out.txt`'s sha256.
+  - **`.gitignore`:** 461 lines (blob `33cdc2d7…0490`) + `gitignore_admits_v2.txt`'s 83 = 544 (blob `378e126c…8e43`).
+  - **`.gitattributes`:** 21 lines (blob `3c8fcb2a…4738`) + `gitattributes_s_v2.txt`'s 4 = 25 (blob `ed26449b…6a63`).
+  - **Checked at the commit** (the gate on the staged tree, the verify at HEAD): the 63 admitted names not ignored;
+    the store's 59 `diff: unset` in the tree's view and in HEAD's; the report and the VERDICTS' three not `-diff`.
+    Flag 14's limits stand: no `show <commit>:<path>`, `blame`, `diff --text`, `log -p -a`, external diff or binary
+    patch on the store before VERDICTS; `format-patch` (a binary patch by default) only with `--no-binary`.
+  - **The raws,** in `results/raw/` as placed: `2026-12-20_s-step11-w9_request.md` (`2ce59045…c559`),
+    `2026-12-20_s-step11-w9_report.md` (`e8fd9f95…5dd5`), `2026-12-20_s-step11-w10_rm-scan.md` (`e1226160…e7ad`).
+  - **For the seat:** the join's mutation pass was 54 of 54 (W9's report, its line 84), not 24 of 24 as the seat's
+    raw of 2026-12-21 has it (§0, §2); 24 of 24 is the request's figure for d0's place stand-in (its line 152).
+  - **Next:** the pod session's kit and bundle (laptop work, no window; their outputs committed with the sitting's
+    entry); the start's ask to the PI, the price first; the sitting in its window on the PI's word.
+
 - 2026-12-23 — **WORKFLOW.md v2.0 ADOPTED, on the PI's routing of the seat's raw of that date ("Route as given").** It
   replaces v1.0 whole (now `archive/WORKFLOW-v1_0.md`, `e7195706…b061`) and retires the list of record v2's items 6–9;
   items 1–5 stand as its §3.2. No scientific rule changes. `WORKFLOW.md` is `cc1d17c8…483b`.

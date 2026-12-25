@@ -19,3 +19,7 @@
 # PROPOSAL-n (valence_core/n): everything under data/n/ckpt/ (the stages' cells, whose records carry each read's
 # margin and the restricted read's pick) never renders in a diff or a log -p (n §4's blinding, n :130; m:318's form).
 /data/n/ckpt/** -diff
+
+# PROPOSAL-s (valence_core/s): everything under data/s/ckpt/ (the campaign's store, whose records carry each read's
+# margin and pick) never renders in a diff or a log -p (s v0.2 §4's blinding, valence_core/s/runner.py; m:318's form).
+/data/s/ckpt/** -diff
