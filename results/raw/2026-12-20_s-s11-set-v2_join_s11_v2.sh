@@ -1,0 +1,170 @@
+#!/usr/bin/env bash
+# join_s11_v2.sh -- the join of the campaign's chain, launch set v2 (n-build, PI date 2026-12-20; sitting 1's join
+# (a) in the campaign's form): on the laptop, after the copy-back and after flag 8's screen of campaign.log and
+# campaign.err counted 0 (the seat's ruling on W3's flag 8), the wrapper's list of record and its end line are held
+# to the campaign's own lines. The campaign writes no copy-back list (s_sessions.py:1654-1700), so the driver's own
+# digests are its two printed lines: the END line's report sha256 and the IDENTITY line's identity sha256, which is
+# identity.json's (s_sessions.py:827-831). EQUAL when:
+#   campaign.log holds exactly one IDENTITY line of the campaign's form, with the lock's cap and no ruling, and
+#   exactly one END line of its form (s_sessions.py:1676-1677, :1697);
+#   the list of record holds lines of shasum's form, its names among the 60, in C byte order, each once; at COMPLETE
+#   all 60; its report line at the END line's sha256 and its identity.json line at the IDENTITY line's;
+#   the captures' list holds the 775 names in C byte order, each once (the store makes every array when it opens,
+#   records.py:140-166, so an END line means all 775);
+#   chain.end is one line of its form: pre PASS; the campaign's exit and state 0 COMPLETE, 3 PAUSE or 5 CAP, its state
+#   the END line's; the report the END line's sha256; the two counts the lists'; the copy clean; the chain's exit the
+#   campaign's.
+# Anything else is a STOP to the seat (a refusal too), the copied files held as they are, unopened, nothing
+# re-copied. With no END line in campaign.log there is no join: the list is the only list (the seat's ruling on W3's
+# flag 4, sit:40, read for the campaign); the join says so and exits 4. It reads the four files it is given, by path,
+# and nothing else: it opens no file the lists name, prints no line of campaign.log (a line off its form is named by
+# its count, never shown) and writes nothing. One line out. It runs in the C locale (its ranges are bytes) and
+# refuses a bash older than 4.4. No file may hold a NUL byte; each ends in a newline.
+# Usage: bash join_s11_v2.sh <campaign.log> <campaign_list.sha256> <captures_list.sha256> <chain.end>
+#   (the laptop's copies of the four READ files, bash 5)
+# Exit: 0 EQUAL; 4 STOP; 2 refused (the bash, the arguments).
+set -u
+export LC_ALL=C
+CAMP=data/s/ckpt/campaign
+REPORT=data/s/reports/campaign.json
+RANDS='00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 23'
+NAMES=()
+for S_ in A__valence B__valence C__none Cs__none D__none Ds__none P_A__valence P_B__valence; do
+    NAMES+=("$CAMP/$S_.jsonl")
+done
+for A_ in R_A R_B; do
+    for D_ in $RANDS; do NAMES+=("$CAMP/${A_}__rand_$D_.jsonl"); done
+done
+NAMES+=("$CAMP/identity.json" "$CAMP/invocations.jsonl" "$CAMP/units.jsonl" "$REPORT")
+CAPS=()
+for S_ in A__valence $(for D_ in $RANDS; do printf 'R_A__rand_%s ' "$D_"; done); do
+    for ((L_ = 33; L_ <= 63; L_++)); do CAPS+=("$CAMP/$S_.L$L_.npy"); done
+done
+HEX64='[0-9a-f]{64}'
+LINE_RE="^($HEX64)  ([A-Za-z0-9_./]+)\$"
+IDENT_RE="^IDENTITY campaign ($HEX64): cap 28800000 ms; rulings \\[\\]; [1-9][0-9]* non-shard files at the manifest's"
+IDENT_RE="$IDENT_RE sha256s\$"
+END_RE="^CAMPAIGN END (COMPLETE|PAUSE|CAP) data/s/reports/campaign\\.json ($HEX64)\$"
+CEND_RE="^CHAIN s11 v2 END: pre PASS; campaign ([035]) (COMPLETE|PAUSE|CAP); report ($HEX64); list ([0-9]+) of 60;"
+CEND_RE="$CEND_RE captures ([0-9]+) of 775; copy clean; exit ([035])\$"
+
+say() { printf '%s\n' "$*"; }
+refuse() { say "JOIN s11 v2: REFUSED: $*"; exit 2; }
+stop() { say "JOIN s11 v2: STOP: $*"; exit 4; }
+
+if [ "${BASH_VERSINFO[0]}" -lt 4 ] || { [ "${BASH_VERSINFO[0]}" -eq 4 ] && [ "${BASH_VERSINFO[1]}" -lt 4 ]; }; then
+    refuse "bash 4.4 or later; this is $BASH_VERSION"
+fi
+[ "${#NAMES[@]}" = 60 ] && [ "${#CAPS[@]}" = 775 ] || refuse "the names: ${#NAMES[@]} and ${#CAPS[@]}, not 60 and 775"
+[ "$#" -eq 4 ] || refuse "four arguments, <campaign.log> <campaign_list.sha256> <captures_list.sha256> <chain.end>;" \
+    "$# given"
+for f in "$1" "$2" "$3" "$4"; do
+    [ -f "$f" ] && [ ! -L "$f" ] || refuse "not a regular file: $f"
+done
+
+# no NUL byte in any file: bash's read drops one, so a NUL would pass the checks below unseen; each ends in a newline
+nul_free() { tr -d '\000' < "$1" | cmp -s - "$1"; }
+ends_in_newline() { [ ! -s "$1" ] || [ "$(tail -c 1 -- "$1" | wc -l | tr -d ' ')" = 1 ]; }
+for f in "$1" "$2" "$3" "$4"; do  # the bytes
+    nul_free "$f" || stop "$(basename -- "$f") holds a NUL byte"
+    ends_in_newline "$f" || stop "$(basename -- "$f")'s last line has no newline"
+done
+
+# campaign.log: its IDENTITY and END lines, counted; no line of it is ever printed
+NI=0
+NE=0
+IDENT_H=
+END_S=
+END_H=
+while IFS= read -r L; do
+    case $L in
+    'IDENTITY campaign '*)
+        NI=$((NI + 1))
+        if [[ $L =~ $IDENT_RE ]]; then IDENT_H=${BASH_REMATCH[1]}; else IDENT_H=; fi
+        ;;
+    'CAMPAIGN END '*)
+        NE=$((NE + 1))
+        if [[ $L =~ $END_RE ]]; then END_S=${BASH_REMATCH[1]}; END_H=${BASH_REMATCH[2]}; else END_S=; END_H=; fi
+        ;;
+    esac
+done < "$1"
+[ "$NE" -gt 0 ] || stop "campaign.log holds no END line: no join (the list is the only list; sit:40, read so)"
+[ "$NE" = 1 ] || stop "campaign.log holds $NE lines beginning 'CAMPAIGN END ', not one"
+[ -n "$END_H" ] || stop "campaign.log's END line is off its form"
+[ "$NI" = 1 ] || stop "campaign.log holds $NI lines beginning 'IDENTITY campaign ', not one"
+[ -n "$IDENT_H" ] || stop "campaign.log's IDENTITY line is off its form (the cap 28800000 ms, no ruling)"
+
+held_to_form() {
+    # $1 a label, $2 the file, the rest the allowed names in order: each line "<64 hex>  <name>", the name among
+    # them, in their order, each once. Sets HELD to the count; a line off the form is named by its number alone
+    local label=$1 file=$2 last=-1 n=0 i L
+    shift 2
+    local -A at=()
+    i=0
+    for L in "$@"; do at[$L]=$i; i=$((i + 1)); done
+    while IFS= read -r L; do  # the list's lines
+        n=$((n + 1))
+        [[ $L =~ $LINE_RE ]] || stop "$label: line $n is off the form"
+        i=${at[${BASH_REMATCH[2]}]-}
+        [ -n "$i" ] || stop "$label: line $n names a path off its names"
+        [ "$i" -gt "$last" ] || stop "$label: line $n names a path twice, or out of C byte order"
+        last=$i
+    done < "$file"
+    HELD=$n
+}
+held_to_form "campaign_list.sha256" "$2" "${NAMES[@]}"
+K=$HELD
+held_to_form "captures_list.sha256" "$3" "${CAPS[@]}"
+M=$HELD
+
+digest_in() {
+    # $1 a name, $2 a list file: the name's sha256 there, or nothing
+    local L
+    while IFS= read -r L; do  # the name's line
+        if [[ $L =~ $LINE_RE ]] && [ "${BASH_REMATCH[2]}" = "$1" ]; then
+            printf '%s' "${BASH_REMATCH[1]}"
+            return 0
+        fi
+    done < "$2"
+    return 0
+}
+DIFF=
+RH=$(digest_in "$REPORT" "$2")
+IH=$(digest_in "$CAMP/identity.json" "$2")
+[ -n "$RH" ] || DIFF="$DIFF; the list names no report"
+[ -z "$RH" ] || [ "$RH" = "$END_H" ] || DIFF="$DIFF; the list's report sha256 is not the END line's"
+[ -n "$IH" ] || DIFF="$DIFF; the list names no identity.json"
+[ -z "$IH" ] || [ "$IH" = "$IDENT_H" ] || DIFF="$DIFF; the list's identity.json sha256 is not the IDENTITY line's"
+[ "$END_S" != COMPLETE ] || [ "$K" = 60 ] || DIFF="$DIFF; COMPLETE with $K of the 60 names"
+[ "$M" = 775 ] || DIFF="$DIFF; the captures' list holds $M names, not 775"
+
+# chain.end: one line of its form, agreeing with the rest
+NC=0
+CL=
+while IFS= read -r L; do NC=$((NC + 1)); CL=$L; done < "$4"
+[ "$NC" = 1 ] || DIFF="$DIFF; chain.end holds $NC lines, not one"
+if [ "$NC" = 1 ]; then
+    if [[ $CL =~ $CEND_RE ]]; then
+        CE=${BASH_REMATCH[1]}
+        CS=${BASH_REMATCH[2]}
+        CH=${BASH_REMATCH[3]}
+        CK=${BASH_REMATCH[4]}
+        CM=${BASH_REMATCH[5]}
+        CX=${BASH_REMATCH[6]}
+        case "$CE:$CS" in
+        0:COMPLETE | 3:PAUSE | 5:CAP) ;;
+        *) DIFF="$DIFF; chain.end's exit $CE with state $CS" ;;
+        esac
+        [ "$CS" = "$END_S" ] || DIFF="$DIFF; chain.end's state is not the END line's"
+        [ "$CH" = "$END_H" ] || DIFF="$DIFF; chain.end's report is not the END line's sha256"
+        [ "$CK" = "$K" ] || DIFF="$DIFF; chain.end's list count $CK, the list's $K"
+        [ "$CM" = "$M" ] || DIFF="$DIFF; chain.end's captures count $CM, the captures' list's $M"
+        [ "$CX" = "$CE" ] || DIFF="$DIFF; chain.end's exit $CX is not the campaign's $CE"
+    else
+        DIFF="$DIFF; chain.end is off its form (pre PASS, a final or PAUSE state, the copy clean, exit 0, 3 or 5)"
+    fi
+fi
+[ -z "$DIFF" ] || stop "${DIFF#; }"
+say "JOIN s11 v2: EQUAL: $END_S; the report and identity.json at the campaign's own sha256s; $K of the 60 names and" \
+    "775 captures, each once, in C byte order; chain.end agrees"
+exit 0

@@ -1,0 +1,6 @@
+git --version: git version 2.43.0
+the probe: /workspace/nsite/probe-s11-v2 at <MUST> 1c6487c78c79c5e82fae437f5d83434f189acb32, detached, sparse in n's patterns: /* !/data/m[f]3/ !/data/*/ckpt/ !/data/*/reports/ 
+run 1: exit 0, 0 line(s)
+run 2: exit 0, 1 line(s)
+  | !! data/s/ckpt/stray.json
+PROBE OK: the end form on the box's git: no line with the store and the report excluded; one line '!! data/s/ckpt/stray.json' with a stray; the probe's folder stays

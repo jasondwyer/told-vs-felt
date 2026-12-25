@@ -1,0 +1,29 @@
+chain s11 v2: the work folder /workspace/nsite/work-s11-v2, new; the commands' TMPDIR /tmp/s11-tmp-work-s11-v2, new, on the local disk
+== 0 the set and the copy
+chain_manifest_v2.txt: sha256 9a2259962d5de14c2aa6a47920a338ade64c82a6f3ec71ef3e04bb89a2cc4b8a, as pinned
+chain_hashes_v2.txt: sha256 ec76ae7df6900531e9d18f56bfda60a917809395e22276080c6bd0e30cfa9af1, as pinned; the package 6c9bf2d7219f7518f2aabcf9710fc899cd6eb97ae449a0cc1a21f00b46e9b670, the closure 287b112e5d2e07aa5cb47b4f1ed6ea6bf01fcbb8baf455fc2020b5832fad7d89
+git version 2.43.0
+the copy: HEAD 1c6487c78c79c5e82fae437f5d83434f189acb32; scripts/s_sessions.py blob 253d7e4dc129aecce71bb8f4a4617e3e5b367599, sha256 8b99436dc0f50149bc4fb7065b4bde5fd0a414e9e5899097691a7770be75f5d7, as pinned; data/s/ckpt/campaign and data/s/reports/campaign.json absent; clean
+RUNPOD_POD_ID: emw1e4embiwe9b (the campaign checks it)
+CUBLAS_WORKSPACE_CONFIG before this script: :4096:8; exported now as :4096:8
+== 1 the manifest: shasum -a 256 -c in the copy, 41 lines
+manifest: 41 of 41 OK
+== 2 the self-test (TMPDIR on the local disk)
+selftest: exit 0, 21 s
+selftest: SELFTEST: ALL PASS (440 of 440), as predicted
+== 3 hashes, against the window's (cmp)
+hashes: exit 0, 0 s
+hashes: equal to the window's
+the copy after the self-test and hashes: clean
+== 4 the lock: LOCK-s.md in the copy (LOCK-s v1.0 sections 1, 9 and 12)
+the lock: sha256 bbfd3a7bfe426375672d5e5ab510e46a838bf16db91b6c506957c3f8a250a356, as pinned; 1 cap line(s), 1 of them 'cap_ms: 28800000'; 'lock: LOCK-s v1.0' 1 time(s); the package's, the closure's and the driver's sha256s each named whole
+== 5 the campaign under LOCK-s v1.0: no --out; in the copy, data/s/ckpt/campaign/ and data/s/reports/campaign.json
+campaign: exit 3, 551 s
+campaign: its END line, the report at its sha256: CAMPAIGN END PAUSE data/s/reports/campaign.json 664333629e4f3724d856cb7f04014431771a76ad4fc96b69bb863147a8d60ab3
+== 6 the lists, each name where it exists, never a listing: the list of record's 60, the captures' 775
+the list of record: 6 of 60 names
+the captures' list: 775 of 775 names
+== 7 the end
+the copy at the end, outside data/s/ckpt/campaign and data/s/reports/campaign.json: clean
+the commands' TMPDIR removed, empty
+CHAIN s11 v2 END: pre PASS; campaign 3 PAUSE; report 664333629e4f3724d856cb7f04014431771a76ad4fc96b69bb863147a8d60ab3; list 6 of 60; captures 775 of 775; copy clean; exit 3

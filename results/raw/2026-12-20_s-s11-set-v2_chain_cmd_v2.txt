@@ -1,0 +1,1 @@
+( source /workspace/env.sh || { echo 'env.sh returned non-zero'; exit 97; }; bash /workspace/nsite/s11-set-v2/chain_s11_v2.sh /workspace/nsite/copy-s11-1c6487c /workspace/venv/bin/python /workspace/nsite/work-s11-v2 /tmp ) > /workspace/nsite/out-s11-v2/chain_v2_out.txt 2>&1; echo "exit $?" > /workspace/nsite/out-s11-v2/chain_v2.exit

@@ -21,6 +21,144 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-24 — **s — step 11: the campaign PAUSED under LOCK-s v1.0 (the chain's exit 3) on pod emw1e4embiwe9b,
+  sitting 2: the list of record's 6 files placed and committed before the pod stops, with the sitting's raws.**
+  - **The authority:** the PI's "Start it" (PI date 2026-12-24; the start record, its section 1), given after the
+    hourly price was stated (no figure here); message 5, "Yes, auto-stop the pod after a clean copy-back. Put it on
+    record" (LOCK-s v1.0 section 8); the five numbers as the grant quotes them: the end-wait's budget 100,800 s,
+    one wait (the PI's routing of 2026-12-23, its item 3; LOCK-s v1.0 section 8 has 86,400 s); on its lapse, sitting
+    1's form; the abort's wait 120 s; the rental 30 h; the stop, message 5's, once this commit has landed.
+  - **Commits:** the box ran `1c6487c78c79c5e82fae437f5d83434f189acb32`, the bundle's MAIN, 7 commits after
+    `979b258542dc0143fc94824c71e39b0dd1172664`; the admits and the store's `-diff` line are
+    `14973bf7790fbf217338ad39e1162f5c56ec1afa`'s, before the sitting; this commit's parent is
+    `14973bf7790fbf217338ad39e1162f5c56ec1afa`.
+  - **The pod session's laptop work** (model-free, no window; WORKFLOW v2.0 section 5), by sha256, none of it
+    committed: the kit's seal `dd973f07a14a8d53d99844c6531fb5d8fa9b9ce3f1f0892d3c824882e4e7f314` (36 lines); the
+    sitting's table `d2ce8be60ddb99977f9a5bc2463d876d5c53fdcda1a3f281393191787a7411a0` (39 lines); the bundle
+    `42135c2efccb402e4baf78e013469f4899f42d8a3a7d7a5218b2d7d036c9b4d5` (802,038 bytes); the call list
+    `b554e595d7e07984dccd65681778e7474e6d0853926e942a950f89108c66af6e` (102 lines) and its filled copy
+    `20fde1012de9f4c6f0868333563de79d7f406d7ec65048ad5b47b39bebfdcaf4` (104 lines); the kit's review
+    `f7685578d3f9013f62e71cf389433eaff09d2a2b2931924e12e5c9f3e4cc51d1` and its dispositions
+    `54a3aa95c006a78534217cd0870a4115f0524d8c6ddf67e7b617574a2dff3c31`; the step wrapper `step_s8_v1.sh`
+    `3fa9ece74fdb1b3fd1362e67a468dfbe370416a8adce06421e72bcd4d4332918` (it holds a local path).
+  - **The copy-back's verify at both ends** is the design the seat's read of 2026-12-21 accepted (the launch set's
+    flag 5).
+  - **(a) The restart test,** the sitting's gate before the chain (the chain note, section 3), as the restart record
+    gives it: PASS. (i) INTEGRITY exit=0 with its PASS line, 51 of the manifest's 51 ok lines over
+    5 entries, n's entry 22 of its 22 at its files_aggregate_sha256 `36f05404…0fdb`; (ii) BACKEND
+    exit=0, the artifact `1dd9199f…d3c1` IDENTICAL to HEAD's `data/olmo/determinism_base_h100-sxm.json`, so the
+    identifier `4ed3f2c70fe8afbf` by byte identity; the pod id emw1e4embiwe9b in both forms; in
+    `/workspace/respawn_2026-12-24_r1/`.
+  - **(b) The set-up** (calls 9-15; each step's line in the chain record, sections 1-6): the bundle at its sha256 on
+    the box; SYNC OK, `refs/bundles/s11-sync-v2` at MAIN, the box's checkout on main and clean before and after;
+    COPY OK, `copy-s11-1c6487c/` at MAIN, sparse in n's patterns, clean four ways, the index's flags 2,017 tagged
+    H and 0 others, the driver at blob `253d7e4d…7599` and sha256 `8b99436d…f5d7`, the store and the report
+    absent; the set's four files at their pins (`chain_s11_v2.sh` `9aab6774…568a`, `chain_cmd_v2.txt`
+    `ec94f745…8be9`); PROBE OK on the box's git 2.43.0 (the end form: no line with the store and the report
+    excluded, one line with a stray); PREFLIGHT OK, 153,344,802,816 bytes available on /workspace and
+    32,195,645,440 on /tmp, the pod id emw1e4embiwe9b through env.sh; LAUNCH OK, PID 1081 leading its own
+    group and session.
+  - **(c) The run** (the READ files, raws below; `campaign.log` and `campaign.err` read after the screen of W3's flag
+    8 (LOCK-s v1.0 section 7) counted 0, the report after the join's EQUAL): the wrapper's out file, 29 lines: the
+    manifest 41 of 41 OK; the self-test exit 0 in 21 s, its last line `SELFTEST: ALL PASS (440 of 440)`, as predicted;
+    `hashes` exit 0 in 0 s, equal to the window's; the copy clean after both; the lock `bbfd3a7b…a356` as pinned, one
+    cap line, `cap_ms: 28800000`; the campaign exit 3 in 551 s, its END line at the report's sha256; the list of
+    record 6 of 60 names and the captures' 775 of 775; the copy clean at the end outside the store and the report; the
+    commands' TMPDIR removed, empty; `chain.end` and `chain_v2.exit` agree (exit 3).
+  - **`campaign.log`** (1,530 lines; that screen 0 in it and in `campaign.err`, 2 lines): the
+    driver `8b99436d…f5d7`, the lock `bbfd3a7b…a356` (v1.0; its cap line 28800000 ms) and the package `6c9bf2d7…b670`,
+    its closure of 11 files `287b112e…7d89`, each HEAD's bytes; the identifier `8264f719efd347a9` before any
+    weights load (its bridge to `4ed3f2c70fe8afbf`); the identity
+    `89683682a275414a7ae65a66b9642d4f36062b0a71e51a00439a4ca6f4d8c2f2` (cap 28800000 ms, rulings [],
+    8 non-shard files at the manifest's sha256s); G-VER (s) PASS before any read (not of record); the
+    load in 24,479 ms, the provenance at the identifier; 1,519 per-call lines, each in the masked form
+    `rel/TAU <blind> ms`, over launch indices 0 to 1,518, each once (the report's 1,519 records); the END
+    line, `CAMPAIGN END PAUSE`.
+  - **The report** (`data/s/reports/campaign.json`, placed here at
+    `664333629e4f3724d856cb7f04014431771a76ad4fc96b69bb863147a8d60ab3`; read by named field
+    from back/'s copy, count2's): schema `s-report-v2`; end_state `PAUSE`; 1,519 records over
+    1 invocation; by arm, obtained of planned: A 0 of 2,880, B 0 of 2,880,
+    C 1,440 of 1,440, Cs 79 of 1,440, D 0 of 1,440, Ds 0 of 1,440,
+    P_A 0 of 2,880, P_B 0 of 2,880, R_A 0 of 17,280,
+    R_B 0 of 17,280 (1 of the 10 complete); checks 0 equal and
+    0 unequal; cross-process 0 equal and 0 unequal; the binomial monitor's
+    1 evaluation and 1 fire; 1 standing pause; 0 set aside; the
+    cap's measure 469,653 ms of 28,800,000 (1.6 %), hit `false`.
+  - **The standing pause** (the report's `standing`, pause id 0): `fidelity-binomial` at launch index
+    1,518, its per-call line `campaign.log`'s line 1,529. Its batch: 29 of 160 trials above TAU, launch indices 45 to
+    1,518, arms C and Cs, against the lock's p0 = 1/26 at alpha 0.01. No other monitor fired.
+    The ruling is the seat's, from the report, the raw's per-call line at its launch index and the lock's bounds
+    (LOCK-s v1.0 section 8, the list's item 7); this entry adjudicates nothing. The comparisons and the questions
+    are in the coordinating session's block for the seat, committed here:
+    `results/raw/2026-12-24_s-step11-campaign-pause-0_code-to-design_STOP.md` (`d6d905f3…9f00`).
+  - **Reads:** the report's pause entry, counters, counts and cap were read from the copy in the copy-back folder,
+    on the join's EQUAL (the chain note's section 13 (4)), by the pod session and by the coordinating session. No
+    per-read value was printed.
+  - **(d) The close, by step** (calls 16-22, the pod session's; call 23, `captures`, is not made at a PAUSE; the chain
+    record, sections 7-9): the end-wait on PID 1081 alone, every 180 s, ended at check 5 (725 s; every check
+    answered); the after-run CLEAR (no interpreter job, no `s_sessions.py` process, no GPU compute app); `read`, the
+    12 READ names of the out and work folders back by name, each OK by `shasum -c` against the box's sha256, the
+    address and port 0 in ten of them, and in `campaign.log` and `campaign.err` at `screen`; `stage`, the list of
+    record's 6 files into the staging folder, 6 of 6 OK at both ends; `screen`, W3's flag 8's count 0; `join`, EQUAL
+    (`PAUSE`; the report and `identity.json` at the campaign's own sha256s; 6 of the 60 names and the 775 captures,
+    each once, in C byte order; `chain.end` agrees); `count2`, the report at the list's digest in the staging folder
+    and in back/; no `captures` at a PAUSE: the arrays stay on the volume with the copy and the store, for the ruling.
+  - **The placement and this commit** (the coordinating session's, in its window): `place_s11_v2.sh`
+    (`1d21ecd5…ea0d`, bash 5) placed the list's 6 files at their paths, each at the list's sha256; this commit
+    holds them, the raws below and this entry, by path, before the pod stops ("raws and checkpoints committed before
+    the pod stops", LOCK-s v1.0 section 8); no array is staged; `.gitignore` and `.gitattributes` do not change.
+  - **What stays on the box,** nothing removed (the chain record, section 12; the restart record, section 8): on the
+    volume, `s11-set-v2/`, `sync-s11-v2/` (its ref, `refs/bundles/s11-sync-v2`, is in the box's checkout), the copy
+    `copy-s11-1c6487c/` with its store (the 775 arrays among it) and its report, `probe-s11-v2/`, `out-s11-v2/` and
+    `work-s11-v2/` under `/workspace/nsite/`, and `/workspace/respawn_2026-12-24_r1/`, and the models folder's
+    `determinism_base.json` as (ii) wrote it; the commands' TMPDIR removed by the chain itself. The list of record
+    `bf2c1bb7acce150a3dbc9af409b67fd81d9808268417dfa6ebe7197684fe70b3` and the captures' list
+    `f3ef4a2c95925faa5ceaa2e5faeeab4e60c9eaf18772751d61519a52a6251a8d` pin the volume's files.
+  - **The raws,** under `results/raw/`, each byte for byte as the pod session's laptop holds it (the READ files at the
+    box's sha256s): the start, restart and chain records, the end check's probe's record and the 12 READ files; with
+    them the coordinating session's block for the seat, as placed, the launch set v2, and the values-check's report:
+    - `2026-12-24_s-s11-sitting2_start-record.md` (`ac3b2e24…1361`, 52 lines)
+    - `2026-12-24_s-s11-sitting2_restart-record.md` (`06f78221…6e54`, 97 lines)
+    - `2026-12-24_s-s11-sitting2_chain-record.md` (`07f599af…ce63`, 101 lines)
+    - `2026-12-24_s-s11-s8-out_endprobe-s11_out.txt` (`603f07f6…c100`, 6 lines)
+    - `2026-12-24_s-s11-chain-v2_chain_v2_out.txt` (`b3518c74…5f9a`, 29 lines)
+    - `2026-12-24_s-s11-chain-v2_chain_v2.exit` (`09f04881…8425`, 1 line)
+    - `2026-12-24_s-s11-chain-v2_chain.end` (`ce675400…8e27`, 1 line)
+    - `2026-12-24_s-s11-chain-v2_manifest.log` (`eb8aa91c…8930`, 41 lines)
+    - `2026-12-24_s-s11-chain-v2_selftest.log` (`3376e2d4…cf61`, 441 lines)
+    - `2026-12-24_s-s11-chain-v2_selftest.err` (`e3b0c442…b855`, 0 lines)
+    - `2026-12-24_s-s11-chain-v2_hashes.log` (`ec76ae7d…9af1`, 13 lines)
+    - `2026-12-24_s-s11-chain-v2_hashes.err` (`e3b0c442…b855`, 0 lines)
+    - `2026-12-24_s-s11-chain-v2_campaign.log` (`537d8c39…9abc`, 1,530 lines)
+    - `2026-12-24_s-s11-chain-v2_campaign.err` (`fd163cbb…8f35`, 2 lines)
+    - `2026-12-24_s-s11-chain-v2_campaign_list.sha256` (`bf2c1bb7…70b3`, 6 lines)
+    - `2026-12-24_s-s11-chain-v2_captures_list.sha256` (`f3ef4a2c…1a8d`, 775 lines)
+    - `2026-12-24_s-step11-campaign-pause-0_code-to-design_STOP.md` (`d6d905f3…9f00`, 50 lines)
+    - the launch set v2, whole, as sitting 1's was at `9b15b52`: ten files, byte for byte as frozen (W9's papers):
+    - `2026-12-20_s-s11-set-v2_chain_cmd_v2.txt` (`ec94f745…8be9`, 1 line)
+    - `2026-12-20_s-s11-set-v2_chain_files_v2.txt` (`f2f5527c…0206`, 847 lines)
+    - `2026-12-20_s-s11-set-v2_chain_hashes_v2.txt` (`ec76ae7d…9af1`, 13 lines)
+    - `2026-12-20_s-s11-set-v2_chain_manifest_v2.txt` (`9a225996…4b8a`, 41 lines)
+    - `2026-12-20_s-s11-set-v2_chain_note_v2.md` (`e4d9c1a6…d7dc`, 593 lines)
+    - `2026-12-20_s-s11-set-v2_chain_s11_v2.sh` (`9aab6774…568a`, 364 lines)
+    - `2026-12-20_s-s11-set-v2_gitattributes_s_v2.txt` (`f3d49596…37df`, 4 lines)
+    - `2026-12-20_s-s11-set-v2_gitignore_admits_v2.txt` (`29105626…1c29`, 83 lines)
+    - `2026-12-20_s-s11-set-v2_join_s11_v2.sh` (`a3b554a6…2a70`, 170 lines)
+    - `2026-12-20_s-s11-set-v2_place_s11_v2.sh` (`1d21ecd5…ea0d`, 145 lines)
+    - `2026-12-24_s-step11-campaign-close_valuescheck.md` (`2e34f25f…77a6`, 52 lines)
+  - **Values-check** (WORKFLOW v2.0 section 6): one, blind, on this entry as first filled (`d7c7a841…bb07`): 86 items,
+    78 CONFIRMED, 4 IMPRECISE, 1 FAIL, 3 NOT CHECKABLE, and 5 observations. The five corrections are made and the
+    observations taken; the lines changed after it were checked against their sources by the coordinating session.
+  - **Departures** (WORKFLOW v2.0 section 4): one, the pod session's (the first kind). After the chain's record was
+    written, its script for the stop's conditions ran one `git rev-parse <commit>:<path>` naming one store path of the
+    list of record, at a commit that does not hold it. No blind file was opened or hashed, and the name was not
+    printed; the step is removed. The chain's record says "none", true when it was written; the stop record will
+    repeat this. The start and restart records each declare none. Beside it: the coordinating session's set-up for
+    this commit tested once that the staging folder exists; nothing in it was listed or opened before the placement.
+  - **Next:** the pod's stop on message 5 once this commit has landed, with the pod session's stop record; then
+    the seat's ruling on the PAUSE (LOCK-s v1.0 section 8); then a resume on the PI's word for a new start, as a
+    v3 of the launch set, not this set's (the chain note, section 14).
+
 - 2026-12-23 — **s — step 11: the launch set v2's admits and the store's `-diff` line COMMITTED before the sitting
   (flags 3 and 14): the seat's block of 2026-12-21, item 3 ("[go]"), standing by the PI's routing of 2026-12-23.**
   - **Why before the sitting:** HEAD's `.gitattributes` now holds `/data/s/ckpt/** -diff`, so `diff`, `log -p` and

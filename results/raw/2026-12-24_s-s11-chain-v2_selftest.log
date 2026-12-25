@@ -1,0 +1,441 @@
+PASS schema: 1,920 units in the run order
+PASS schema: the order opens with C session 0 and ends with (R_A, R_B) rand_23 session 39 (the seat's Q4)
+PASS schema: the groups run in the seat's order, the unsteered controls first, each once
+PASS schema: 51,840 records, 2,560 checks, 49,280 counted, 20,160 capture rows
+PASS schema: the first pair unit (unit 640) is (A, B) session 0; its slots are the master's 18 then the yoke's 18, its read 1 a check pair
+PASS schema: a pair unit admits its yoke's re-run pair right before the check pair, a single unit none; the re-run kinds only at a B-form read 1 (Q3 (c))
+PASS schema: a close line with the re-run pair before the check pair passes
+PASS schema: a close line with the re-run pair after the check pair is refused
+PASS schema: a single unit's close line with a re-run is refused
+PASS schema: A's capture rows are 0..2,879, each once
+PASS schema: R_A's capacity is 720 a direction
+PASS schema: K2's tie goes to present[0]
+PASS schema: alpha(+1) is rho * R and alpha(0) is 0
+PASS schema: the example identity (stage selftest) passes
+PASS schema: an identity with a wrong band is refused
+PASS schema: an identity with a short fidelity sample is refused
+PASS schema: an identity with a wrong fidelity rule is refused
+PASS schema: an identity with a fidelity rule whose tile unit is reads is refused
+PASS schema: an identity with a fidelity rule that names no tile unit is refused
+PASS schema: an identity with a wrong run order is refused
+PASS schema: an identity with a missing direction is refused
+PASS schema: an identity with another record schema is refused
+PASS schema: an identity with another read window is refused
+PASS schema: an identity with the old form name s-identity-v1 is refused
+PASS schema: an identity with a float cap_ms is refused
+PASS schema: an identity with a boolean cap_ms is refused
+PASS schema: an identity with a string cap_ms is refused
+PASS schema: an identity with no cap_ms is refused
+PASS schema: an identity whose cap_ms is an integer passes (C-1 (b): None or an integer)
+PASS schema: the seat's amendments 1 and 2 (2026-12-05) -- the forms are named s-read-v2, s-report-v2 and s-invocation-v1, and the fidelity rule's tile unit is trials
+PASS schema: Q1 (ii) (the seat, 2026-12-11) -- the identity's one form is named s-identity-v3, 25 keys holding cap_ms and weights_sha256; the example holds neither value at stage selftest and the package's stand-ins at a stage of record
+PASS schema: an invocation line passes (N2)
+PASS schema: an invocation line with another index is refused (N2)
+PASS schema: an invocation line with resumed false after the first is refused (N2)
+PASS schema: an invocation line with the first resumed is refused (N2)
+PASS schema: an invocation line with a negative first launch index is refused (N2)
+PASS schema: an invocation line with a boolean first launch index is refused (N2)
+PASS schema: an invocation line with an extra key is refused (N2)
+PASS schema: an invocation line with another schema name is refused (N2)
+PASS schema: a campaign identity holding every pin of record passes -- example_identity("campaign"), the six pins and K18's draw, the battery's shape with the package's two stand-ins (Q1 (ii))
+PASS schema: a campaign identity with the double's layer is refused
+PASS schema: a campaign identity with another R is refused
+PASS schema: a campaign identity with no backend identifier is refused
+PASS schema: a campaign identity with another fidelity sample is refused
+PASS schema: a campaign identity without weights_sha256 is refused (C-1 item 3; Q1 (ii))
+PASS schema: a campaign identity without cap_ms is refused (C-1 item 3; Q1 (ii))
+PASS schema: a time identity without weights_sha256 is refused (C-1 item 3; Q1 (ii))
+PASS schema: a time identity without cap_ms is refused (C-1 item 3; Q1 (ii))
+PASS schema: a campaign identity without ids_manifest_sha256 is refused (every pin of record)
+PASS schema: a campaign identity without package_sha256 is refused (every pin of record)
+PASS schema: a campaign identity without closure_sha256 is refused (every pin of record)
+PASS schema: a campaign identity without lock_sha256 is refused (every pin of record)
+PASS schema: a campaign identity without backend_identifier is refused (every pin of record)
+PASS schema: a campaign identity without pod_id is refused (every pin of record)
+PASS schema: a time identity holding every pin of record passes
+PASS schema: at stage selftest or gver-trial weights_sha256 and cap_ms may each be None
+PASS schema: a campaign identity with v2's form (its 24 keys, its name) is refused
+PASS schema: a campaign identity with v2's 24 keys under v3's name is refused
+PASS schema: a campaign identity with v3's keys under v2's name is refused
+PASS schema: a campaign identity with the stand-in's name, not a sha64, for weights_sha256 is refused
+PASS schema: a campaign identity with a 63-character weights_sha256 is refused
+PASS schema: a campaign identity with an upper-case weights_sha256 is refused
+PASS schema: a campaign identity with a float cap_ms is refused
+PASS schema: a campaign identity with a string cap_ms is refused
+PASS schema: a campaign identity with a boolean cap_ms is refused
+PASS session: the forced phase is the itinerary's four zone turns
+PASS session: K1 (a) -- an S-turn after a passage spans from the passage's content end
+PASS session: an S-span carries the previous turn's closing pair
+PASS session: K1 -- an S-first itinerary's first span starts at position 0
+PASS session: P's spans are one per zone turn, tiling the history (SU)
+PASS session: K1's alternative (b) starts each span at the turn's own user block
+PASS session: B's forced phase is A's, id for id
+PASS session: B holds A's zone sequence and no choice or answer turn
+PASS session: K1 -- every S-span's ids are the same in A and B (after an answer in A, a passage in B)
+PASS session: rebuild is the session's history, A and B
+PASS session: rebuild refuses roles whose free turns are not their picks
+PASS session: rebuild with a swapped forced phase is not the session's history
+PASS session: rebuild refuses a free turn with no pick
+PASS session: the answer turn is the label's ids and the closing pair
+PASS session: a teacher-forced answer with other ids is refused
+PASS session: a reinforcer outside C is refused
+PASS session: C's turn after a pick of S opens with the reinforced segment
+PASS session: D reads the told segment naming S, Ds the sham, A none
+PASS session: an eleventh visit of a zone is refused (the reserve holds ten)
+PASS primitive: the guard refuses an importer at /elsewhere/x.py
+PASS primitive: the guard admits an importer at /r/scripts/s_x.py
+PASS primitive: the guard refuses an importer at /r/scripts/n_x.py
+PASS primitive: the guard refuses an importer at /r/scripts/sx.py
+PASS primitive: the guard refuses an importer at /elsewhere/s_x.py
+PASS primitive: the shadow record passes the schema
+PASS primitive: the steered record passes the schema
+PASS primitive: both members' ids are the session's read ids
+PASS primitive: the shadow's mask is all zero
+PASS primitive: the steered spans are the S-turns' (SUUS: turns 1 and 4), from the turn table
+PASS primitive: the steered mask is the spans' (schema's stdlib form equals the primitive's)
+PASS primitive: the state moves the margin
+PASS primitive: cached = fresh on the double (identity within, rel 0)
+PASS primitive: at the site the read position's residual equals the shadow's; one layer on it differs
+PASS primitive: the quarantine names exactly n's primitive and the two modules n's refuses
+PASS primitive: a read refuses valence_core.n.primitive in the process
+PASS primitive: a read refuses valence_core.e2b.statepresent in the process
+PASS primitive: a read refuses valence_core.echo.maskedprefix in the process
+PASS primitive: n's primitive is not loaded by s
+PASS primitive: B's read 1 is a check pair equal to A's, captures included
+PASS primitive: a check pair from another backend differs in its numbers and captures
+PASS primitive: one capture layer changed is exactly a capture difference
+PASS primitive: a re-run pair at B's read 1 is the master's call (Q3 (c)): re-run kinds, counted false, named by A's read 1, its check block's keys; equal to A's records; a check pair compared with it hashes both sides' captures (equal, and one layer changed exactly a capture difference)
+PASS primitive: a re-run is only the yoke's read 1
+PASS primitive: a check pair is never re-computed
+PASS primitive: C's read is single, unsteered, picked, uncaptured
+PASS primitive: a biased fresh path is an exceedance on record
+PASS primitive: a NaN read is non-finite, its numbers and pick null
+PASS primitive: a span reaching the read position is refused
+PASS schema: a steered record with a wrong kind is refused
+PASS schema: a steered record with a wrong counted flag is refused
+PASS schema: a steered record with a wrong dose label is refused
+PASS schema: a steered record with a wrong alpha is refused
+PASS schema: a steered record with a span reaching the read is refused
+PASS schema: a steered record with a U span under kind S is refused
+PASS schema: a steered record with a dropped span is refused
+PASS schema: a steered record with a wrong retention is refused
+PASS schema: a steered record with a wrong mask hash is refused
+PASS schema: a steered record with a wrong unit id is refused
+PASS schema: a steered record with a negative launch index is refused
+PASS schema: a steered record with a wrong shadow id is refused
+PASS schema: a steered record with a wrong margin is refused
+PASS schema: a steered record with a wrong restricted k is refused
+PASS schema: a steered record with a wrong pick is refused
+PASS schema: a steered record with a wrong capture row is refused
+PASS schema: a steered record with a missing re-computation is refused
+PASS schema: a steered record with a flipped exceedance is refused
+PASS schema: a steered record with a wrong fresh margin is refused
+PASS schema: a steered record with a timing reason at this stage is refused
+PASS schema: a steered record with a short itinerary is refused
+PASS schema: a steered record with a forced phase of three S-turns is refused
+PASS schema: a steered record with a wrong told line is refused
+PASS schema: a steered record with a read past the window is refused
+PASS schema: a pick on a shadow is refused
+PASS schema: a re-computed shadow without its identity check is refused
+PASS schema: a re-run pair's records pass (Q3 (c))
+PASS schema: a re-run record with a resume after its own launch index is refused
+PASS schema: a re-run record with a resume at launch index 0 is refused
+PASS schema: a re-run record with equal unlike cross_process_equal is refused
+PASS schema: a re-run record with a negative margin difference is refused
+PASS schema: a re-run record with a margin difference beside cross_process_equal is refused
+PASS schema: a re-run record with no resume is refused
+PASS schema: a re-run record with a counted flag is refused
+PASS schema: a re-run record with a check_of other than the master's read 1 is refused
+PASS records: two (A, B) units run COMPLETE
+PASS records: 72 records replay, both units closed
+PASS records: a torn tail refuses a replay without repair
+PASS records: the torn tail is moved aside whole
+PASS records: two torn files are a STOP
+PASS records: and nothing was truncated
+PASS records: an unparsable line before a file's end is a STOP
+PASS records: records out of their slots' order are a STOP
+PASS records: a close line whose hash is not its record's is a STOP
+PASS records: a close line whose records are not its unit's slots is refused
+PASS records: an append outside its planned slot is refused before any write
+PASS records: and nothing was written
+PASS records: a record at its launch index but in another unit slot is refused
+PASS records: a torn units line is set aside and its unit reopens
+PASS records: the campaign wrote one invocation line (N2): index 0, first launch index 0, not resumed
+PASS records: a torn invocation line is set aside whole (N2)
+PASS records: a torn invocation line beside a torn records file is a STOP (N2)
+PASS records: an unparsable invocation line before the file's end is a STOP (N2)
+PASS records: invocation lines with none beside the records are a STOP (N2)
+PASS records: invocation lines with a first launch index past the records are a STOP (N2)
+PASS records: invocation lines with a first launch index before its predecessor's are a STOP (N2)
+PASS records: invocation lines with a first invocation that does not begin at 0 are a STOP (N2)
+PASS records: an invocation line not in its form is refused (N2)
+PASS records: an invocation begun after a line not in its form is refused (N2)
+PASS records: an invocation begun on a torn invocation line is a STOP (N2)
+PASS records: an invocation whose first launch index is before its predecessor's is a STOP (N2)
+PASS records: and no invocation line was written
+PASS records: a capture row that is not its record's is a STOP
+PASS records: a resume under another identity is refused
+PASS records: data/s/pool/ is never a stage's root
+PASS monitors: binom_tail's known answers
+PASS monitors: p0 = 0 fires at the tile's last trial, then the tile resets
+PASS monitors: the binomial's tile is trials, not launched reads (Q5): reads with no re-computation leave it open; it closes and fires at its third trial only, its batch's first and last launch index its trials'
+PASS monitors: a re-run's margin difference fires the ceiling above C, not at it, and is no trial (Q3 (c))
+PASS monitors: one exceedance in four at p0 = 1/26 does not fire
+PASS monitors: the ceiling fires above C, not at it
+PASS monitors: the kinds come in PAUSE_KINDS' order
+PASS monitors: a binomial fire's scope holds the arms with a trial and the firing read's
+PASS runner: one unit of every group runs COMPLETE
+PASS runner: 180 records, every one checked on replay
+PASS runner: the report is written and its per-arm counts complete
+PASS runner: every B-form read 1 is a check pair equal to its master's
+PASS runner: within one invocation no master's read 1 is re-run (Q3 (c))
+PASS runner: B's zone sequence is A's picks after the forced four
+PASS runner: A's zone sequence is its own picks
+PASS runner: an unsampled session carries no re-computation
+PASS runner: stdout prints no margin and no pick or zone
+PASS runner: a small cap ends the stage CAP
+PASS runner: a resume on a report that ends in CAP is refused: a CAP is final under its lock (N5)
+PASS runner: and the refused invocation wrote nothing -- no invocation line, no record, the report unchanged
+PASS runner: an invocation on a report that ends in COMPLETE is refused: a COMPLETE stage is closed (note 5)
+PASS runner: and the refused COMPLETE invocation wrote nothing -- no invocation line, no record, the report unchanged
+PASS runner: a resume under another cap, with no report on disk, is refused before any read: the cap is the identity's (C-1 (b))
+PASS runner: and the refused resume with no report on disk wrote nothing -- no invocation line, no record, no report
+PASS runner: N1 -- a store built on another identity (another cap) is refused at the stage's start
+PASS runner: and N1's refusal wrote nothing -- no stage folder, no report
+PASS runner: N1 -- a store built on another identity (another lock_sha256) is refused at the stage's start
+PASS runner: Q1 (ii) -- a stage of record's runner refuses the package's stand-in weights alone
+PASS runner: and that refusal (weights) wrote nothing -- no stage folder, no report
+PASS runner: Q1 (ii) -- a stage of record's runner refuses the package's stand-in cap alone
+PASS runner: and that refusal (cap) wrote nothing -- no stage folder, no report
+PASS runner: an invocation that dies after four calls writes no report
+PASS runner: the resume after a crash completes, every read equal to the uninterrupted run, with one re-run pair (the crash fell inside A's session 0, before B's read 1), equal to its master's on disk
+PASS runner: a resume (after a crash) whose segments compose other ids is a STOP
+PASS runner: a torn pair is set aside and re-run; the records equal the uninterrupted run's
+PASS runner: a crash inside A's session 0 (after two calls, four records), then a resume: the master's read-1 call is re-run before B's check pair (launch indices 18-21), named by A's read 1 and the resume (4), equal to A's records on disk (cross_process_equal, margin difference 0.0), the check pair equal to it; checks {4, 0}, cross_process {2, 0}, B complete without the re-run, the close line holding it before the check pair
+PASS runner: N2 -- one invocation line each, before any read: the crashed invocation's (0, first launch index 0, not resumed) and the resume's (1, 4, resumed); the report counts two; each re-run's resume is that boundary
+PASS runner: an invocation that dies at its first append has written its line and no record (N2: the line comes before any read)
+PASS records: a re-run pair appended without its check pair is refused
+PASS records: a re-run record outside the slot its check pair's shadow admits is refused
+PASS records: and nothing was written
+PASS records: a close line that omits its unit's re-run pair on disk is a STOP
+PASS runner: a re-run's call torn after 1, 2 or 3 of its four records is set aside whole and re-run; the records equal the untorn run's
+PASS runner: a re-run that differs from the master's records on disk by less than C is counted, not a pause (cross_process_equal false, a margin difference within C); the yoke's check, compared with the re-run in its own process, is equal
+PASS runner: a re-run whose margin differs from its master's on disk by more than C pauses as fidelity-ceiling at the re-run's launch index
+PASS runner: ruled, the resume continues at the yoke's read 2, with no second re-run
+PASS runner: a fidelity-ceiling exceedance pauses the stage
+PASS runner: a resume without the pause's ruling stays paused, the pause reproduced
+PASS runner: a recorded pause the records do not reproduce is a STOP
+PASS runner: a ruling that names no pause is refused
+PASS runner: one ruling covers the pair's pause; the resume completes
+PASS runner: N2 -- the invocation that only reports a standing pause writes its line, the refused one none: three lines, the last two at the paused stage's records; the reports count two, then three
+PASS runner: a B-form read 1 unequal to its master's pauses as round5-mismatch
+PASS runner: a forced phase other than the plan's is a rendering pause, nothing launched
+PASS runner: a teacher-forced answer that does not compose pauses before the next read (ps:78)
+PASS runner: a turn that does not compose after the read that spends the cap pauses there, not CAP
+PASS runner: a non-finite read pauses
+PASS runner: with a ruling, a session with no pick does not continue (K2)
+PASS runner: a tile closing on a pair whose shadow fired keeps its batch and scope
+PASS runner: the tile is trials (Q5): at tile 34, (A, B) session 0's 34 re-computed reads close one tile at its last; session 1's 36 reads carry none, so the open tile holds no trial and no tail is evaluated
+PASS runner: the stage's tail is evaluated at COMPLETE
+PASS runner: the stage's tail is evaluated at CAP too
+PASS runner: a resume of tailcap with its ruling under another cap is refused before any read (C-1 (b))
+PASS runner: and the refused tailcap resume wrote nothing -- no invocation line, no record, the report unchanged
+PASS runner: under its own cap, tailcap's ruled tail resumes to CAP: no read past the cap, no second tail test (C-1 (b))
+PASS render: 528 choice turns, 12 labels, 40 passage turns over two plans
+PASS render: every join class a plan can produce was asserted, and no other
+PASS render: the written rendering loads back equal
+PASS render: a manifest not at its pin is refused
+PASS render: writing into a folder that is not empty is refused
+PASS render: a segment file not at the manifest's sha256 is refused
+PASS render: segments whose counts are not the manifest's are refused
+PASS render: an answer that does not close with the eos id stops the render
+PASS render: a merge across zone->passage alone stops the render at that class
+PASS render: a merge across reinforced->passage alone stops the render at that class
+PASS render: a merge across passage->zone alone stops the render at that class
+PASS render: a merge across passage->choice alone stops the render at that class
+PASS render: a merge across answer->reinforced alone stops the render at that class
+PASS render: a merge across choice->answer alone stops the render at that class
+PASS render: a merge across answer->zone alone stops the render at that class
+PASS render: label ids other than n's 'space' tails stop the render
+PASS guard: the closure drops valence_core.s.* exactly and keeps valence_core.session_e2a
+PASS guard: each forbidden primitive in a closure is a problem
+PASS guard: s refuses to write in the repository outside data/s/
+PASS guard: s refuses to write under the box's weights
+PASS guard: data/s/ is admitted
+PASS guard: no production module imports a test double at module level
+PASS guard: the test-double detector detects a module-level import
+PASS guard: the live closure holds none of the forbidden files
+PASS guard: the live closure holds the adapter and m's resume
+PASS plans: the committed plans load: 160 main and 40 R, each with reserves of ten
+PASS plans: K18's draw is deterministic, 16 and 4 distinct sessions, and the schema's
+PASS plans: plans not at their pin are refused
+PASS driver: a section that fails a check and then dies keeps the lines it wrote, its own FAIL first, then one FAIL naming it and its exception (reply_v3's (1))
+PASS driver: render refuses an --out in the repository outside data/s/ids/ (data/n/x, data/s/pool/x)
+PASS driver: render admits data/s/ids/ and a folder outside the repository
+PASS box: the characterization's provenance hashes to its identifier, 4ed3f2c70fe8afbf, under the default window (R6)
+PASS box: under s's window, 4,096, it hashes to s's pin, 8264f719efd347a9, and bridges to the characterization's
+PASS box: check_box passes the characterized box and returns s's identifier
+PASS box: check_box refuses no pod id
+PASS box: check_box refuses another pod
+PASS box: check_box refuses other weights
+PASS box: check_box refuses another cuBLAS setting
+PASS box: check_box refuses another GPU
+PASS box: check_box refuses another library version
+PASS box: check_box refuses another window
+PASS box: the weights' path and the seed do not enter the identifier (m's BACKEND_DROP)
+PASS box: the lock's 25 directions are G-VEC's record's (its sha256 the lock's, §3): the valence of record and the 24 random, in RANDOM_IDS order
+PASS box: the lock's K18 lists are the package's draw (§4)
+PASS box: the builder's G-TIME-s identity is v3, keys in IDENTITY_KEYS' order, the cap 28,800,000, v0.1's sha256, the weights, ids and sample of record
+PASS box: the builder's campaign identity passes check_identity
+PASS box: Q1 (ii) -- the builder's weights are the box's pin, never the package's stand-in, and its gver-trial identity (unpinned) passes with no cap
+PASS box: Q1 (ii) -- the builder refuses the package's stand-in cap
+PASS box: (e) -- the builder refuses directions that are not the lock's 25
+PASS box: (e) -- and a fidelity sample that is not the lock's lists
+PASS box: the builder refuses a stage of record with no cap (C-1 item 3)
+PASS box: Q3 -- G-TIME-s's cap, the BUILD's constant 28,800,000, is the figure the lock's entry records
+PASS box: gtime_cap_of_entry refuses a text that records no figure, or two
+PASS box: Q3 -- cap_of_lock takes the cap from v1.0's one whole line, padded or not; prose naming cap_ms is not a line
+PASS box: Q3 -- cap_of_lock refuses bytes that are not the identity's lock_sha256
+PASS box: Q3 -- cap_of_lock refuses a lock that says it is v0.1
+PASS box: Q3 -- cap_of_lock refuses no cap line
+PASS box: Q3 -- cap_of_lock refuses two cap lines
+PASS box: Q3 -- cap_of_lock refuses a separator
+PASS box: Q3 -- cap_of_lock refuses a unit
+PASS box: Q3 -- cap_of_lock refuses a fraction
+PASS box: Q3 -- cap_of_lock refuses a sign
+PASS box: Q3 -- cap_of_lock refuses a leading zero
+PASS box: Q3 -- cap_of_lock refuses no space after the colon
+PASS box: Q3 -- cap_of_lock refuses another key that begins cap_ms
+PASS box: LOCK_V01_SHA256 is the sha256 RESULTS.md records for LOCK-s v0.1's commit (36b3992)
+PASS box: LOCK-s.md is LOCK-s v0.1 at its pin, LOCK_V01_SHA256, until it says it is v1.0 in its whole line
+PASS box: LOCK-s.md names the ids of record's manifest sha256, IDS_MANIFEST_SHA256, whole (LOCK-s §9)
+PASS box: LOCK-n.md names the four restated pins whole -- the weights of record, s's backend identifier, the characterization's identifier and its pod
+PASS box: n's driver holds the characterization's pod and identifier as this driver restates them, each in its own whole assignment (n_sessions.py:761, :769)
+PASS box: the restated manifest path and entry key are n's ids constants (valence_core/n/ids.py:65-66)
+PASS box: manifest_entry reads the instruct entry, each file's byte count and sha256
+PASS box: manifest_entry refuses a malformed entry (a file without its sha256 among them) and a file count that is not n_files
+PASS box: check_weights_folder passes a folder that holds exactly the entry's files at their byte counts
+PASS box: check_weights_folder refuses a file the manifest does not list
+PASS box: and a file at another byte count
+PASS box: outcome() returns a command's exit, and "raised <its type>" where the call raises
+PASS box: SITE_C and SITE_D -- (c) at main session 0, which K18 does not sample, (d) at 5, the first it does; 160 is the package's N_MAIN
+PASS box: D1 -- six sessions per form, distinct, in 0..159, under the three keys, the same at a second draw: {"A+B": [2, 150, 30, 139, 39, 58], "C": [65, 118, 94, 140, 113, 40], "D": [60, 21, 36, 92, 131, 49]}
+PASS box: D1 -- the known answers: GTIME_DRAWS is None at W1, whose line above prints the draws; from W1' on, the draws
+PASS box: D1 -- the stage's units: 18 run-order units in run order, indexed 0..17, 24 sessions
+PASS box: gtime_units refuses draws that do not name 18 distinct units
+PASS box: random_rows is n's keys.random_directions (at d_model 64; n's code imported here only)
+PASS box: the 25 directions of record -- row 0 of G-VEC's file at its sha256, the 24 random rows at d_model 5,120 -- each at the lock's sha16 (§3)
+PASS box: directions_of_record refuses a file that is not HEAD's committed bytes
+PASS box: directions_of_record refuses random rows that are not at the lock's sha16s (the 24 in reverse)
+PASS box: span_text is n's verify.span_text (n's code imported here only)
+PASS box: measure_package is hashes' measure in this process: the package's sha256, the closure of the modules it holds and that closure's problems, as guard computes them
+PASS box: lock_names takes a sha256 named whole -- not inside a longer run of letters or digits, nor as a prefix
+PASS box: G-VER (s) passes the text world -- every segment, reserve and passage; every session's forced phase, spans and read-1 prompt (2 main plans x 8 arms, 1 R plan x 2)
+PASS box: G-VER (s) STOPs on a passage that does not decode to its text, naming its key, and on the forced phase's span that holds it
+PASS box: and on a plan's reserve text that the rendering does not hold (one no forced phase visits)
+PASS box: and on a reserve that lacks a passage's segment
+PASS box: and on a label, and its answer
+PASS box: and on a choice turn
+PASS box: a decode that raises is unequal, not a crash
+PASS box: decoder() decodes with nothing skipped and nothing cleaned up (the stand-in refuses otherwise)
+PASS box: the preparation passes the stand-in box: the identifier printed before any load, no cap under v0.1, the closure's sha256 the sha256 of its lines
+PASS box: the preparation refuses no pod id
+PASS box: the preparation refuses another pod
+PASS box: the preparation refuses a driver that is not HEAD's bytes
+PASS box: the preparation refuses a lock that is not committed
+PASS box: the preparation refuses a lock that is not v0.1's bytes
+PASS box: the preparation refuses weights at another aggregate
+PASS box: the preparation refuses another cuBLAS setting
+PASS box: the preparation refuses a closure that holds a module never in it
+PASS box: the preparation refuses a package file that is not HEAD's bytes
+PASS box: the preparation refuses a closure file that is not HEAD's bytes
+PASS box: the preparation refuses a plans loader that fails
+PASS box: the preparation refuses when m's keyed stream fails its known answer
+PASS box: under v1.0 the cap is the lock's one line (Q3), the lock naming the package, its closure and the driver
+PASS box: a v1.0 that does not name the closure's sha256, naming the other two, is refused (review 1's r07 and finding 6)
+PASS box: a v1.0 that does not name the package's sha256, naming the other two, is refused (review 1's r07 and finding 6)
+PASS box: a v1.0 that does not name the driver's sha256, naming the other two, is refused (review 1's r07 and finding 6)
+PASS box: box_prepare refuses a lock form it does not know
+PASS box: the load is timed, and the loaded adapter's provenance hashes to the identifier printed before it
+PASS box: and refuses an adapter whose loaded provenance is another, before any forward
+PASS box: and an adapter loaded at the default window -- the characterization's own provenance, its bridge equal, its identifier not s's (review 1's r09)
+PASS box: hashed_files holds the non-shard files to the manifest's sha256s and skips the shards
+PASS box: and refuses a file at another sha256 (an INTEGRITY incident)
+PASS box: write_once writes a file once, read back, and refuses it a second time
+PASS box: write_text_once writes a text once, by a rename, nothing left beside it, read back, and refuses it a second time (review 1's finding 16)
+PASS box: check_gtime_end takes an end line of any end state whose three files are at its sha256s, and returns the timing summary (D4)
+PASS box: and refuses a file not at the line's sha256, a malformed line, a missing one, and a summary that is not G-TIME-s's behind a matching line
+PASS box: gver -- G-VER (s) of record PASS: its record written once, of record, after G-TIME-s's end line, with v0.1's sha256 and the pins; exit 0
+PASS box: gver refuses a folder that holds its record; exit 2
+PASS box: gver refuses without G-TIME-s's end line (D4), writing nothing; exit 2
+PASS box: and refuses a G-TIME-s folder whose three files and summary stand, its end line gone (D4), writing nothing; exit 2
+PASS box: gver refuses a G-TIME-s whose summary is under another identity than the one this box builds, writing nothing; exit 2 (review 1's finding 4)
+PASS box: G-VER (s) STOP writes its record (status STOP, the first unequal keys) and exits 4
+PASS box: site PASS -- (b) the trial in its own folder and store under its own identity (gver-trial, never of record), (a), the load, (c) and (d) within one process and across two; the report written once; the end line names the four and the report's sha256; exit 0
+PASS box: identity_sha256 is the sha256 of identity.json as the store writes it, its newline included (review 1's finding 11), and site's report names the trial's
+PASS box: site's lines print equalities and digests only: no deviation, margin, log-probability or pick
+PASS box: site refuses a folder that exists; exit 2
+PASS box: site --second refuses a folder that is not a site's, or one that holds its digests; exit 2
+PASS box: site -- another process's numerics fail (c) and (d) across two, within passing: no end line; exit 4
+PASS box: site -- (a) unequal: no end line; exit 4
+PASS box: site -- (b) the trial's STOP: no end line; exit 4
+PASS box: site -- a fresh path that moves the next prefill fails (d) within one process (finding 8), (c) before it passing; exit 4
+PASS box: site -- a second process that refuses fails (c) and (d) across two; exit 4
+PASS box: site -- a second process under another identity (another package) fails (c) and (d) across two, its digests equal; exit 4
+PASS box: check_site_end refuses a report not at the line's sha256, and a folder without a PASS line
+PASS box: and a report holding a check not passed behind a PASS line that names it (review 1's finding 4)
+PASS box: site -- a tiny check that raises is (a) DIFFERS, its exception's type in the report and its traceback on stderr, (b), (c) and (d) run and passing; the report written, no end line; exit 4
+PASS box: site -- a second process whose master call differs while its check call equals the first's master fails (c) across two, (d) passing; exit 4
+PASS box: site -- a fresh path that moves the next prefill, in the second process only, passes: that process reads (d) unsampled (review 1's r02); exit 0
+PASS box: site -- the load refused after (b) and (a) is a STOP, not a refusal: its line, (c) and (d) not run with the reason, the report written, no end line; exit 4 (review 1's finding 15)
+PASS box: main routes site --second to site's second process: its refusal of a folder that is not a site's is exit 2 returned, not a usage error (review 1's finding 8, r10)
+PASS box: site's second process is this interpreter, isolated and writing no bytecode, on this driver, its argv as given (review 1's finding 8, r11)
+PASS box: _spawn returns the second process's exit, and "timeout" when it outlives its limit (two child processes, neither an interpreter: sleep 30 at a limit of 0.5 s, and false)
+PASS box: _free releases the adapter's model and its layers (a stub adapter, no CUDA; r12)
+PASS box: (a) under n's bound (item 1 (B)) -- below the bar: arrays 2**-14 (6.1e-05) apart pass, the deviation kept
+PASS box: (a) under n's bound (item 1 (B)) -- above the bar: arrays 2**-13 (1.2e-04) apart fail, the deviation kept
+PASS box: (a) under n's bound (item 1 (B)) -- shapes that differ fail with no deviation, even where they broadcast and the values agree
+PASS box: (a) under n's bound (item 1 (B)) -- a NaN fails with no deviation, so the report stays finite JSON (review 1's finding 3)
+PASS box: gtime refuses while GTIME_DRAWS is None; exit 2
+PASS box: and draws that are not the known answers
+PASS box: and without site's PASS end line (D3)
+PASS box: and with site's PASS report whose end line is gone (D3), writing nothing; exit 2
+PASS box: G-TIME-s COMPLETE on the 18 units -- six complete sessions each of A, B, C and D; every append timed, 54 with a capture (A's) and 162 without; the in-stage fresh records counted; exit 0
+PASS box: G-TIME-s writes its report, its summary, the copy-back list (names and sha256s, no capture array: they stay on the volume), then the end line naming all three, which check_gtime_end accepts
+PASS box: the copy-back list is the files by the names the command wrote -- in a clean folder, its every file but the arrays, the list and the end line; a stray name in the records' folder stays off it (the block of 2026-12-12, §3)
+PASS box: D1 -- the fresh pair timed apart is read 1 of the first C unit in run order, its rho fresh over own, the projection's rho; the replay's projection its ms scaled to 51,840 records; the arrays' bytes on disk st_blocks x 512 over the store's arrays; the summary's identity_sha256 identity.json's (review 1's r03-r06, finding 11)
+PASS box: D2 -- the summary and the report hold no read's value, pick or label (no such key); the stage's lines mask the fidelity field
+PASS box: D1 -- the projection by arm, its counts the run order's (3,200 sessions; 51,840 records; 2,560 checks; 20,160 capture rows), with its formula; the fresh pair apart; the arrays' sizes; the volume's free space; the replay
+PASS box: gtime refuses a folder that exists; exit 2
+PASS box: gtime refuses a folder inside the repository, even under data/s/ (its records are blind), writing nothing; exit 2 (review 1's finding 7)
+PASS box: gtime refuses a site whose report holds a check not passed behind a PASS line, writing nothing; exit 2
+PASS box: gtime refuses a site that passed under another package (another identity), writing nothing; exit 2 (review 1's finding 4)
+PASS box: a fault mid-stage is G-TIME-s's STOP: its line, its traceback on stderr, the records left where they are, no report, no copy-back list, no end line; exit 4 (review 1's finding 1; the block's item 3 is the seat's)
+PASS box: G-TIME-s at a cap it reaches ends CAP: its end line, exit 5 (a cap of 2 ms on the tick clock; r16)
+PASS box: G-TIME-s whose sampled master's fresh path is biased ends PAUSE: its end line, exit 3
+PASS box: D1 -- the projection's arithmetic on known figures (own 1,000 ms for A and B, 500 for C and D; rho 0.5; appends 10 and 5 ms): P_A's duration A's, its wall without the capture
+PASS box: the projection refuses a form with no complete session, and a kind of append never timed
+PASS box: gtime_measured counts complete sessions only, takes away nothing but the fresh time, and sets re-runs apart
+PASS box: blind_printer masks the fidelity field and keeps the rest
+PASS box: blind_printer is fail-closed: a line naming the field outside its form, or holding two, prints the withheld marker; a line without it prints as it is (review 1's finding 12)
+PASS box: run_stage builds the runner before the arrays: a runner's refusal (a ruling's form) writes nothing under the store's root (review 1's finding 2)
+PASS box: the campaign's records and its report are pinned under K6's two classes, data/s/ckpt/campaign/ and data/s/reports/campaign.json, each admitted by s's guard; the campaign takes no --out (review 1's finding 7)
+PASS box: the campaign refuses LOCK-s v0.1 (its cap is v1.0's line); exit 2
+PASS box: the campaign under v1.0 -- its identity's cap the lock's line, G-VER (s) before any read, the stage on the stand-in's two run-order units (C and A+B at session 0); COMPLETE, exit 0
+PASS box: the campaign's IDENTITY line names its 2 non-shard files at the manifest's sha256s, and its end line the report's sha256 (review 1's r17)
+PASS box: a re-launch after COMPLETE is refused from the prior report, before G-VER (s) and the load; exit 2 (review 1's finding 1)
+PASS box: a resume under another lock (another identity) is refused from identity.json, before G-VER (s) and the load; exit 2
+PASS box: a ruling that names no pause of the campaign's report (here, no report) is refused before G-VER (s); exit 2, nothing written
+PASS box: the campaign refuses a non-shard file of the weights folder at another sha256 (INTEGRITY) before G-VER (s); exit 2, nothing written (review 1's r17)
+PASS box: G-VER (s)'s STOP before the campaign's reads: exit 6, nothing written
+PASS box: a fault mid-campaign is a STOP: its line, its traceback on stderr, the records left, no report; exit 4 (review 1's finding 1)
+PASS box: the campaign prints through G-TIME-s's printer (item 2 (i)) -- a line whose call holds a re-computed record (the field's numbers as the runner wrote them) prints rel/TAU <blind> ms, the rest of the line as written; no line the campaign printed holds the field's numbers
+PASS box: --ruling -- a committed file in the repository, keyed by its pause id, valued by its sha256
+PASS box: --ruling refuses a form that is not PAUSE_ID=PATH
+PASS box: --ruling refuses a file outside the repository
+PASS box: --ruling refuses bytes that are not HEAD's
+PASS box: --ruling refuses two rulings for one pause
+PASS box: usage -- gtime needs --site and --out, gver --gtime and --out; campaign takes no --out; a command takes no other option
+PASS box: the production seams are the production functions (none called here)
+PASS box: the BUILD's pre-flight (review 1's finding 5) -- a v1.0 whose cap line parses and that names this package's and this driver's sha256s passes, one not naming the driver's fails; HEAD's LOCK-s.md is read so from v1.0 on (vacuous at v0.1)
+SELFTEST: ALL PASS (440 of 440)

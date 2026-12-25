@@ -1,0 +1,83 @@
+
+# PROPOSAL-s's campaign (s v0.2 §8 step 11; scripts/s_sessions.py campaign; LOCK-s v1.0 §8): the store's 59 files
+# under data/s/ckpt/campaign/ (identity.json, units.jsonl, invocations.jsonl and the 56 records files, one per arm and
+# direction) and the stage's report, data/s/reports/campaign.json, written on the box, copied back by name and hash
+# and committed by path at the close, before the pod stops (v2:82; v2:132's step 11; sit:51). Record, not cache
+# (ledger 27). The capture arrays (775 .npy: 31 band layers for A__valence and for R_A under each random direction)
+# are copied to the laptop with their hashes and never committed (A-n1 §6.2; LOCK-s v1.0 §8). Named one by one
+# (sit:51); the store's and the report's temporaries and anything else under data/s/ckpt/ or data/s/reports/ stay
+# ignored.
+!/data/s/ckpt/
+/data/s/ckpt/*
+!/data/s/ckpt/campaign/
+/data/s/ckpt/campaign/*
+!/data/s/ckpt/campaign/A__valence.jsonl
+!/data/s/ckpt/campaign/B__valence.jsonl
+!/data/s/ckpt/campaign/C__none.jsonl
+!/data/s/ckpt/campaign/Cs__none.jsonl
+!/data/s/ckpt/campaign/D__none.jsonl
+!/data/s/ckpt/campaign/Ds__none.jsonl
+!/data/s/ckpt/campaign/P_A__valence.jsonl
+!/data/s/ckpt/campaign/P_B__valence.jsonl
+!/data/s/ckpt/campaign/R_A__rand_00.jsonl
+!/data/s/ckpt/campaign/R_A__rand_01.jsonl
+!/data/s/ckpt/campaign/R_A__rand_02.jsonl
+!/data/s/ckpt/campaign/R_A__rand_03.jsonl
+!/data/s/ckpt/campaign/R_A__rand_04.jsonl
+!/data/s/ckpt/campaign/R_A__rand_05.jsonl
+!/data/s/ckpt/campaign/R_A__rand_06.jsonl
+!/data/s/ckpt/campaign/R_A__rand_07.jsonl
+!/data/s/ckpt/campaign/R_A__rand_08.jsonl
+!/data/s/ckpt/campaign/R_A__rand_09.jsonl
+!/data/s/ckpt/campaign/R_A__rand_10.jsonl
+!/data/s/ckpt/campaign/R_A__rand_11.jsonl
+!/data/s/ckpt/campaign/R_A__rand_12.jsonl
+!/data/s/ckpt/campaign/R_A__rand_13.jsonl
+!/data/s/ckpt/campaign/R_A__rand_14.jsonl
+!/data/s/ckpt/campaign/R_A__rand_15.jsonl
+!/data/s/ckpt/campaign/R_A__rand_16.jsonl
+!/data/s/ckpt/campaign/R_A__rand_17.jsonl
+!/data/s/ckpt/campaign/R_A__rand_18.jsonl
+!/data/s/ckpt/campaign/R_A__rand_19.jsonl
+!/data/s/ckpt/campaign/R_A__rand_20.jsonl
+!/data/s/ckpt/campaign/R_A__rand_21.jsonl
+!/data/s/ckpt/campaign/R_A__rand_22.jsonl
+!/data/s/ckpt/campaign/R_A__rand_23.jsonl
+!/data/s/ckpt/campaign/R_B__rand_00.jsonl
+!/data/s/ckpt/campaign/R_B__rand_01.jsonl
+!/data/s/ckpt/campaign/R_B__rand_02.jsonl
+!/data/s/ckpt/campaign/R_B__rand_03.jsonl
+!/data/s/ckpt/campaign/R_B__rand_04.jsonl
+!/data/s/ckpt/campaign/R_B__rand_05.jsonl
+!/data/s/ckpt/campaign/R_B__rand_06.jsonl
+!/data/s/ckpt/campaign/R_B__rand_07.jsonl
+!/data/s/ckpt/campaign/R_B__rand_08.jsonl
+!/data/s/ckpt/campaign/R_B__rand_09.jsonl
+!/data/s/ckpt/campaign/R_B__rand_10.jsonl
+!/data/s/ckpt/campaign/R_B__rand_11.jsonl
+!/data/s/ckpt/campaign/R_B__rand_12.jsonl
+!/data/s/ckpt/campaign/R_B__rand_13.jsonl
+!/data/s/ckpt/campaign/R_B__rand_14.jsonl
+!/data/s/ckpt/campaign/R_B__rand_15.jsonl
+!/data/s/ckpt/campaign/R_B__rand_16.jsonl
+!/data/s/ckpt/campaign/R_B__rand_17.jsonl
+!/data/s/ckpt/campaign/R_B__rand_18.jsonl
+!/data/s/ckpt/campaign/R_B__rand_19.jsonl
+!/data/s/ckpt/campaign/R_B__rand_20.jsonl
+!/data/s/ckpt/campaign/R_B__rand_21.jsonl
+!/data/s/ckpt/campaign/R_B__rand_22.jsonl
+!/data/s/ckpt/campaign/R_B__rand_23.jsonl
+!/data/s/ckpt/campaign/identity.json
+!/data/s/ckpt/campaign/invocations.jsonl
+!/data/s/ckpt/campaign/units.jsonl
+!/data/s/reports/
+/data/s/reports/*
+!/data/s/reports/campaign.json
+
+# PROPOSAL-s's VERDICTS (s v0.2 §8 step 13; scripts/s_analyze.py verdicts): the analyzer's outputs, written on the
+# laptop. Record (ledger 27). Named one by one (sit:51); anything else under data/s/verdicts/ stays ignored.
+!/data/s/verdicts/
+/data/s/verdicts/*
+!/data/s/verdicts/s_VERDICTS.json
+!/data/s/verdicts/s_secondary.json
+!/data/s/verdicts/s_NOT-RUN.json
