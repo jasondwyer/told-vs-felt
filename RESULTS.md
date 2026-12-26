@@ -21,6 +21,53 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-25 — **ADDENDUM-m3 v0.3 — COMMITTED: PROPOSAL-m v1.11's addendum, "Q-F3's VERDICTS session released from the
+  `POSTING v1` entry; Q-F3's outcomes enter the posting they reach", as the seat placed it, on the PI's routing of
+  2026-12-25 ("Route as given — the seat's defaults stand on every item").**
+  - **The file:** `ADDENDUM-m3-qf3-verdicts-at-the-posting-they-reach-v0_3.md` at root, sha256
+    `960f1520d625ecfaea72c4f480533bb7dd99f7a4cf724e87a6565020db041421`, 19,907 bytes, 68 lines. v0.1
+    (`3a8d9e83…8ced`) and v0.2 (`87d4c2e1…6223`) are withdrawn and stay untracked. PROPOSAL-m v1.11, ADDENDUM-m1 and
+    ADDENDUM-p1 stand where it does not speak.
+  - **The record of decision (17), of the round and of the hit branch: the PI's routing, verbatim** (its section M;
+    the whole message is `results/raw/2026-12-25_addendum-m3-v0_3_pi-routing.md`):
+    > 1. [decision] Decision (17) ADOPTED (v0.3 §1); item (d) of the 2026-12-23 amendment superseded.
+    > 2. [decision] The round GOES as v0.3 §2.5 has it: commit (a) the edits; commit (b) both artifacts and
+    >    their entries; the seat's build read after (b).
+    > 3. [decision] The preprint of record for v2 stays PRIVATE: one untracked, frozen file at
+    >    paper/PREPRINT-v2-sentences-of-record.md — a page of the claim-bearing sentences in the form I
+    >    intend to post, placed by me before LOCK-m-F3 v1.1 is drafted (my notes draft at the same path if
+    >    the page is not written when the round closes). Its sha256, bytes and lines go into LOCK-m-F3 v1.1
+    >    and the table; the table is committed as the reader requires.
+    > 4. [decision] On a hit: the first posting under Fallback-2 with the hit reported, by hand,
+    >    values-checked (v0.3 §1, second paragraph).
+    > 5. [decision] The two declared texts of v0.3 §2.2 ACCEPTED as written.
+    > 6. No word for the VERDICTS session yet; it comes after LOCK-m-F3 v1.1's commit.
+    > 7. Commit v0.3 by path with the seat's two raws of 2026-12-24 and Code's two m3 blocks; then
+    >    v0.3 §2.5 (6)'s order.
+  - **No `PROPOSAL-m Q-F3 — VERDICTS` entry exists at this commit,** and no Q-F3 VERDICTS output is at HEAD.
+  - **Dated notes (§2.4); no file is edited.** Superseded by decision (17): LOCK-m-F3 v1.0's "the VERDICTS session
+    waits for `POSTING v1` (10′)" (its lines 9 and 317); ADDENDUM-p1 §1's last sentence, where it says the same of
+    Q-F3; WORKFLOW.md v2.0 §9's clause that keeps the seal; item (d) of the PI's amendment of 2026-12-23. ADDENDUM-p1
+    §1's clause on §8.2's v1 text is superseded by §2.2 (a).
+  - **Code's referent check of v0.3 (§5): PASS.** The lines, sha256s, commits and quotations it names read as it says,
+    the PI's words of 2026-12-24 in §0.2 apart: they were said to the seat, and Code cannot check them. v0.1 and v0.2
+    were each a STOP; Code's two blocks and the seat's two answers are below.
+  - **Three readings, Code's, for the seat's build read:**
+    - §2.5 item 1 and §4 still say "v0.2" where they mean the document committed here. The analyzer will pin the
+      sha256 above, and this entry's title says v0.3.
+    - §2.5 item 3 names `binding.analyzer_sha256` and `binding.lock_amendment`. The reader's outputs have no `binding`
+      object: `analyzer_sha256` is a field at the top level, and `lock_amendment` goes beside it.
+    - §2.6 has the preprint's page at root. The PI's item 3 puts it at `paper/PREPRINT-v2-sentences-of-record.md`,
+      untracked, and that governs.
+  - **Committed with it, in `results/raw/`:** the routing raw above (`ce4801ac…2d38`); Code's blocks
+    `2026-12-24_addendum-m3-v0_1-refcheck_code-to-design.md` (`79822667…9c9c`) and
+    `2026-12-24_addendum-m3-v0_2-refcheck_code-to-design.md` (`2081003e…f6f2`); the seat's answers
+    `2026-12-24_addendum-m3-v0_1-refcheck-answer-and-v0_2_design-to-code_answers.md` (`e769d0be…aeec`) and
+    `2026-12-24_addendum-m3-v0_2-refcheck-answer-and-v0_3_design-to-code_answers.md` (`c074efb4…27d7`).
+  - **Next,** in §2.5 (6)'s order: the analyzers' edits (commit (a)); both gates' artifacts and entries (commit (b));
+    the seat's build read; the PI's page; LOCK-m-F3 v1.1; then the PI's own word for the VERDICTS session. The s
+    campaign stays paused for the seat's ruling (the routing's item 8).
+
 - 2026-12-24 — **s — step 11: sitting 2's pod stopped on message 5 after the close `7311dbc` landed; its stop record
   committed. The campaign waits for the seat's ruling on pause 0.**
   - **The stop:** pod emw1e4embiwe9b, by the pod session, with no ask (message 5: "Yes, auto-stop the pod after a
