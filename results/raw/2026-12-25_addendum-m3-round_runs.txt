@@ -1,0 +1,147 @@
+# ADDENDUM-m3 v0.3, section 2.5's round: Code's runs on scratch clones. PI date 2026-12-25. All ended before commit (a), except m's and p's self-tests
+# in part 6, which ended after it, on the same bytes.
+# Model-free and never of record: scratch clones (of 76f0fd4; in part 6 of af8d1ec) that hold no data/mf3/ckpt, data/mf3/reports, data/s/ckpt or
+# data/s/reports. Paths scrubbed to <scratch> and <repo>. The gates of record are commit (b)'s raws.
+# The edited files: scripts/m_analyze.py c140f654ac831666916a9eb501219577ef10745884a034b8710cc0393241800d
+#                   scripts/p_analyze.py 611191994a7c1f5e3a5f9febedfe45ce871909ab101f9d666b156a1fe44bb2d3
+
+== 1. Baseline: the unmodified analyzers (d347ea0c...5e48, d3758fc4...7008), `ganl --out` to a test directory
+m EXIT=0 secs=173
+G-ANL-F3: written: <scratch>/base/m/G-ANL-F3.json (sha256 c2b87ab6c00a9b61ff9265d33cf73aa0aeadcbf9470e7aee2435e004689dc08c)
+p EXIT=0 secs=177
+G-ANL-p: PASS: <scratch>/base/p/G-ANL-p.json (written; sha256 d285d77645e309982329b6263e3fdf0bc4f5e802edba5acd885b6b9430c15604) -- an --out run, never of record
+m's artifact against the one of record: byte-identical
+p's artifact against the one of record: byte-identical
+
+== 2. The edited files, in the round's order: ADDENDUM-m3 committed, the two edits committed, both artifacts moved aside, m's `ganl`, then p's
+m EXIT=0 secs=192
+  [PASS] check count 532 == EXPECTED_CHECKS 532 (a skipped assertion is a failure) 532
+  532/532 m_analyze battery checks pass
+G-ANL-F3: written: data/m/gates/G-ANL-F3.json (sha256 03972d5f0fbe225c1cba8ea09ba07775ec55485d2f00d9a5c759f4b97784d613)
+p EXIT=0 secs=187
+  [PASS] ganl-p: data/p is untouched by the battery -- every file's sha256 before and after (N11)
+  14/14 G-ANL-p checks pass
+G-ANL-p: PASS: data/p/gates/G-ANL-p.json (written; sha256 8fcc51d2687ffc17832e66866dc628c31b9f984a17802681e4926e7132478ff0)
+R  data/m/gates/G-ANL-F3.json -> data/m/gates/G-ANL-F3.superseded-2026-12-25.json
+R  data/p/gates/G-ANL-p.json -> data/p/gates/G-ANL-p.superseded-2026-12-25.json
+?? data/m/gates/G-ANL-F3.json
+?? data/p/gates/G-ANL-p.json
+
+== 3. Mutation pass on the reader's battery group: one edit per copy, the unchanged copy first; what must fail, and what failed
+ok  null: PASS 14, FAIL 0; must pass whole
+ok  no-amendment-check: PASS 13, FAIL 1; must fail: M3-AMENDMENT-ABSENT
+      - if inp.lock_amendment is None:
+      + if False:
+ok  amendment-read-from-tree: PASS 13, FAIL 1; must fail: M3-AMENDMENT-UNCOMMITTED
+      - mprobs, mbytes = env.committed(inp.lock_amendment)
+      + mprobs, mbytes = [], Path(inp.lock_amendment).read_bytes()
+ok  lock-sha-not-asked: PASS 13, FAIL 1; must fail: M3-AMENDMENT-NOT-NAMING-LOCK
+      - for what, val in (("the lock's sha256", _sha256_bytes(lbytes)), ("this run's analyzer sha256", a_sha)):
+      + for what, val in (("this run's analyzer sha256", a_sha),):
+ok  analyzer-sha-not-asked: PASS 13, FAIL 1; must fail: M3-AMENDMENT-NOT-NAMING-ANALYZER
+      - for what, val in (("the lock's sha256", _sha256_bytes(lbytes)), ("this run's analyzer sha256", a_sha)):
+      + for what, val in (("the lock's sha256", _sha256_bytes(lbytes)),):
+ok  addendum-read-from-tree: PASS 12, FAIL 2; must fail: M3-ADDENDUM-ABSENT, M3-ADDENDUM-OTHER-SHA
+      - a3probs, a3bytes = env.committed(REPO / ADDENDUM_M3_REL)
+      + a3probs, a3bytes = [], (REPO / ADDENDUM_M3_REL).read_bytes()
+ok  addendum-sha-not-compared: PASS 13, FAIL 1; must fail: M3-ADDENDUM-OTHER-SHA
+      - if _sha256_bytes(a3bytes) != ADDENDUM_M3_SHA256:
+      + if False:
+ok  amendment-not-recorded: PASS 13, FAIL 1; must fail: M3-REGRESSION
+      - "lock_amendment": _file_rec(inp.lock_amendment, mbytes),
+      + (removed)
+ok  addendum-recorded-wrong: PASS 13, FAIL 1; must fail: M3-REGRESSION
+      - "addendum_m3": _file_rec(REPO / ADDENDUM_M3_REL, a3bytes),
+      + "addendum_m3": _file_rec(REPO / ADDENDUM_M3_REL, lbytes),
+ok  secondary-text-moved: PASS 13, FAIL 1; must fail: M3-REGRESSION
+      - "claim": "none -- secondary DVs issue no claim (m:358)"
+      + "claim": "none -- secondary DVs issue no claim (m:358) "
+ok  blind-seed-moved: PASS 13, FAIL 1; must fail: M3-REGRESSION
+      - F3_BLIND_SEED =
+      + F3_BLIND_SEED = 1 +
+ok  comparison-blinded: PASS 13, FAIL 1; must fail: M3-REGRESSION
+      - return "identical but the named fields" if same else "DIFFERENT"
+      + return "identical but the named fields"
+ok  other-unit-given-the-amendment: PASS 13, FAIL 1; must fail: F3R-READER-REFUSALS
+      - if inp.adj_reads is not None or inp.lock_amendment is not None:
+      + if inp.adj_reads is not None:
+ok  form-not-compared: PASS 13, FAIL 1; must fail: M3-REGRESSION
+      - if (resume.json_text(d, indent=1).encode("utf-8") != new
+      + if (False
+ok  analyzer-value-not-checked: PASS 13, FAIL 1; must fail: M3-REGRESSION
+      - or d.get("analyzer_sha256") != _sha256_bytes(Path(__file__).read_bytes())
+      + (removed)
+ok  amendment-value-not-checked: PASS 13, FAIL 1; must fail: M3-REGRESSION
+      - or d.pop("lock_amendment", None) != _file_rec(amend, amend.read_bytes())
+      + or d.pop("lock_amendment", None) is None
+ok  addendum-value-not-checked: PASS 13, FAIL 1; must fail: M3-REGRESSION
+      - or d["inputs"].pop("addendum_m3", None) != {"path": ADDENDUM_M3_REL, "sha256": ADDENDUM_M3_SHA256}
+      + or d["inputs"].pop("addendum_m3", None) is None
+ok  v1-output-not-checked: PASS 13, FAIL 1; must fail: M3-REGRESSION
+      - or "v1_posting_output" in d["inputs"]):
+      + or False):
+ok  record-blob-moved: PASS 13, FAIL 1; must fail: M3-REGRESSION
+      - F3_RECORD_ANALYZER_COMMIT = "10a2bbb"
+      + F3_RECORD_ANALYZER_COMMIT = "10a2bbb~1"
+19 of 19 as expected
+
+== 4. The reader's command line in a clone, with LOCK-m-F3.md itself, a stand-in amendment naming it and this analyzer, a stand-in v2 table and a
+==    stand-in page, untracked, at paper/PREPRINT-v2-sentences-of-record.md. The clone holds no campaign file.
+[1-no-amendment] exit 2 :: REFUSED: Q-F3's VERDICTS needs --lock-amendment, the lock's committed amendment naming the lock's sha256 and this run's analyzer sha256 (ADDENDUM-m3 §2.5 (1); PIN-V2-12)
+[2-amendment-untracked] exit 2 :: REFUSED: the lock's amendment is not committed at HEAD: ["LOCK-m-F3-v1_1-amendment.md: not committed at HEAD (git: fatal: path 'LOCK-m-F3-v1_1-amendment.md' exists on disk, but not in 'HEAD')"]
+[3-no-table] exit 2 :: REFUSED: Q-F3's VERDICTS needs --sentences, the v2 sentence table of record, committed (Q7; PIN-V2-24)
+[4-no-reads-file] exit 2 :: REFUSED: Q-F3's VERDICTS needs --adjudication-reads, the sessions read during any adjudication (m:312 (c): excluded from the blind read's draw; an empty list when none)
+[5-all-given] exit 2 :: REFUSED: the campaign checkpoint: CHECKPOINT UNREADABLE at <scratch>/ladder/data/mf3/ckpt/Q-F3_campaign.json (FileNotFoundError); it is left untouched -- refusing (never overwrite what cannot be read)
+page tracked: 0
+[6-page-changed] exit 2 :: REFUSED: the v2 sentence table is not an accepted v2 table of record: ["the preprint's sha256 / bytes / lines differ from the table's"] (PIN-V2-24)
+[7-lock-without-package] exit 2 :: REFUSED: the lock does not name this run's package_sha256 (PIN-14, PIN-V2-12)
+[8-v1-dir-retired] exit 2 :: m_analyze.py: error: unrecognized arguments: --v1-dir x
+[9-Q-F0-given-it] exit 2 :: REFUSED: --adjudication-reads and --lock-amendment are Q-F3's VERDICTS inputs only
+
+== 5. The analyzers' top-level definitions, old (10a2bbb; 76f0fd4) against new, compared as parsed code; then the reader's own statements
+m_analyze.py 468 top-level statements before, 475 after; 457 parse the same
+  changed: ["Expr:'PROPOSAL-m analyzer -- G-ANL-F0 (v1.11 §3.1 m:278; §8 step 8, m:358),", 'VerdictInputs', 'run_verdicts', 'run_verdicts_f3', '=PINS_F3', '=EXPECTED_CHECKS', '_bt_f3_reader', 'ganl_commit_problems', '=GANL_F3_BLOCK_KEYS', '_g_anl_f3_block', 'main']
+  added: ['=ADDENDUM_M3_REL', '=ADDENDUM_M3_SHA256', "AugAssign:_REQUIRED += ['M3-ADDENDUM-ABSENT', 'M3-ADDENDUM-OTHER-SHA', 'M3-AMEND", '=F3_RECORD_ANALYZER_COMMIT', '=F3_RECORD_ANALYZER_SHA256', '_bt_m3_kind', '_bt_m3_regression']
+  removed: []
+  same code, other comment text: []
+p_analyze.py 56 top-level statements before, 56 after; 54 parse the same
+  changed: ['Expr:"PROPOSAL-p\'s analyzer (p v0.2 §4.4; register entry (3); the design se', '=M_ANALYZER_SHA256']
+  added: []
+  removed: []
+  same code, other comment text: []
+run_verdicts_f3: 63 statements before, 67 after; 56 the same, in the same order
+  - for what, val in (('analyzer sha256', a_sha), ('package_sha256', env.package_sha256), ('Q-F3 closure sha256', env.closure_sha256)):     if val not in 
+  - v1_out = (inp.v1_dir or REPO / VERDICTS_REL) / posting_out_name('posted')
+  - vprobs, vbytes = env.committed(v1_out)
+  - try:     vdoc = json.loads(vbytes.decode('utf-8')) if vbytes is not None else None except (UnicodeDecodeError, ValueError):     vdoc = None
+  - if vprobs or not (isinstance(vdoc, Mapping) and vdoc.get('schema') == POSTING_OUT_SCHEMA and (vdoc.get('posting') == 'v1') and (vdoc.get('table_kind')
+  + for what, val in (('package_sha256', env.package_sha256), ('Q-F3 closure sha256', env.closure_sha256)):     if val not in ltext:         raise AnlRefu
+  + if inp.lock_amendment is None:     raise AnlRefusal("REFUSED: Q-F3's VERDICTS needs --lock-amendment, the lock's committed amendment naming the lock's
+  + mprobs, mbytes = env.committed(inp.lock_amendment)
+  + if mprobs or mbytes is None:     raise AnlRefusal(f"REFUSED: the lock's amendment is not committed at HEAD: {mprobs}")
+  + mtext = mbytes.decode('utf-8', 'replace')
+  + for what, val in (("the lock's sha256", _sha256_bytes(lbytes)), ("this run's analyzer sha256", a_sha)):     if val not in mtext:         raise AnlRefu
+  + a3probs, a3bytes = env.committed(REPO / ADDENDUM_M3_REL)
+  + if a3probs or a3bytes is None:     raise AnlRefusal(f'REFUSED: ADDENDUM-m3 is not committed at HEAD: {a3probs} (decision (17); PIN-V2-12)')
+  + if _sha256_bytes(a3bytes) != ADDENDUM_M3_SHA256:     raise AnlRefusal("REFUSED: ADDENDUM-m3's sha256 is not the pinned v0.3's (decision (17); PIN-V2-1
+  - inputs: dict = {'lock': _file_rec(inp.lock, lbytes), 'decisions': _file_rec(inp.decisions, dbytes), 'adjudication_reads': _file_rec(inp.adj_reads, arb
+  + inputs: dict = {'lock': _file_rec(inp.lock, lbytes), 'decisions': _file_rec(inp.decisions, dbytes), 'adjudication_reads': _file_rec(inp.adj_reads, arb
+  - common = {'unit': U, 'proposal_sha256': PROPOSAL_SHA256, 'analyzer_sha256': a_sha, 'package_sha256': env.package_sha256, 'closure_sha256': env.closure
+  + common = {'unit': U, 'proposal_sha256': PROPOSAL_SHA256, 'analyzer_sha256': a_sha, 'lock_amendment': _file_rec(inp.lock_amendment, mbytes), 'package_s
+
+== 6. The drivers' model-free self-tests in two sparse clones of af8d1ec: `old` as it is, `new` with the two edited files committed
+old mf3_sessions EXIT=0: PASS 235, FAIL 0
+new mf3_sessions EXIT=1: PASS 233, FAIL 2
+    fails in new only: mf3_sessions: m_module_sha256 and the weights are read from the lock's committed text, not from the files or the hub: a lock whose corr.py line and WEIGHTS line name other sha256 gives those values; the licence, run on that lock, then refuses the corr.py file ((e')) and the weights binding ((g)), and nothing for (f) ([], ["valence_core/m/corr.py: its sha256 (computed now) is not identity_extra's (Q1 (C2) part (b))", 
+    fails in new only: mf3_sessions: that identity is licensed now (stages.licence_problems (a)-(g), HF_HUB_OFFLINE=1 given): the proposal and the lock committed, the analyzer, mf3's package, the eleven m files and the weights the ones the identity and the lock name ['lock LOCK-m-F3.md: its committed text does not name analyzer_sha256 c140f654ac831666...']
+old m_sessions EXIT=0: PASS 846, FAIL 0
+new m_sessions EXIT=0: PASS 846, FAIL 0
+old p_sessions EXIT=0: PASS 204, FAIL 0
+new p_sessions EXIT=0: PASS 204, FAIL 0
+
+== 7. What the regression's three chains reach. SYNTHETIC sessions of the battery's stub, never Q-F3's data (the reader's battery group run once more, its outputs read back)
+reader group 14 of 14
+complete: {"coordinate": {"A1": "INDETERMINATE", "A2": "INDETERMINATE", "A3": "NULL"}, "path": "cached", "launched": {"A1": 2, "A1s": 2, "A2": 2, "A2s": 2, "A3": 2, "A3s": 2}, "domain": {"A1": 2, "A1s": 2, "A2": 2, "A2s": 2, "A3": 2, "A3s": 2}}
+cap0: {"unit": null, "cause": "no-first-read:cap"}
+hair2: {"coordinate": {"A1": "INDETERMINATE", "A2": "INDETERMINATE", "A3": "NO-READ"}, "path": "cached", "launched": {"A1": 1, "A1s": 1, "A2": 1, "A2s": 0, "A3": 0, "A3s": 0}, "domain": {"A1": 1, "A1s": 1, "A2": 1, "A2s": 0, "A3": 0, "A3s": 0}}
+files: {"complete/Q-F3_VERDICTS.json": "identical but the named fields", "complete/Q-F3_blind-read.json": "identical", "complete/Q-F3_secondary.json": "identical", "cap0/Q-F3_NOT-RUN.json": "identical but the named fields", "hair2/Q-F3_VERDICTS.json": "identical but the named fields", "hair2/Q-F3_blind-read.json": "identical", "hair2/Q-F3_secondary.json": "identical"}; planted differences: 21

@@ -1,12 +1,12 @@
 {
  "analyzer": {
   "path": "scripts/m_analyze.py",
-  "sha16": "d347ea0c9b69f73c",
-  "sha256": "d347ea0c9b69f73ced13484f3683f0b52f79a826cc9963a81359b2adc2205e48"
+  "sha16": "c140f654ac831666",
+  "sha256": "c140f654ac831666916a9eb501219577ef10745884a034b8710cc0393241800d"
  },
  "battery": {
-  "checks_pass": 525,
-  "checks_total": 525,
+  "checks_pass": 532,
+  "checks_total": 532,
   "coverage_ids": [
    "ARM-BOTHEMPTY-RAISES",
    "BND-DEAD-80",
@@ -312,6 +312,13 @@
    "FLAG-FALSE-uncommitted",
    "FLAG-OF-RECORD-TRUE",
    "FLAG-RENDERS-BESIDE",
+   "M3-ADDENDUM-ABSENT",
+   "M3-ADDENDUM-OTHER-SHA",
+   "M3-AMENDMENT-ABSENT",
+   "M3-AMENDMENT-NOT-NAMING-ANALYZER",
+   "M3-AMENDMENT-NOT-NAMING-LOCK",
+   "M3-AMENDMENT-UNCOMMITTED",
+   "M3-REGRESSION",
    "NR-CMD-BINDING",
    "NR-CMD-BINDING-FIRST",
    "NR-CMD-GATE-BEFORE-RELEASE",
@@ -548,7 +555,7 @@
    "TUP-T9-T"
   ],
   "evaluations": 2160,
-  "expected_checks": 525,
+  "expected_checks": 532,
   "outputs_form": "sha256 over the lines json.dumps({t, flag, outputs}, sort_keys, ensure_ascii False, compact) + newline, flag True then False, t in itertools.product(Q5, O6, O6, O6) order; regenerable byte-identically (not committed)",
   "outputs_sha256": "83df98b12a27be8e4cd6abee6db7145599774d68ed7bb9b2675fa674de3b813c",
   "tallies": {
@@ -1222,6 +1229,10 @@
    "path": "ADDENDUM-m1-olmo-reregistration-and-qf3-start-v0_1.md",
    "sha256": "ea08322d601011923524021832d27d0ddf57b3e51ee4d88f265985c6c9bf9001"
   },
+  "addendum_m3": {
+   "path": "ADDENDUM-m3-qf3-verdicts-at-the-posting-they-reach-v0_3.md",
+   "sha256": "960f1520d625ecfaea72c4f480533bb7dd99f7a4cf724e87a6565020db041421"
+  },
   "blind_read": {
    "n": 48,
    "seed": 20261106
@@ -1321,7 +1332,7 @@
    "PIN-V2-1": "A3's NO-READ carries PIN-4's sub-reason (contrast-empty / sham-empty); both empty is NO-READ too, an arm-grain value: the unit's NOT-RUN is decided across all six arms (m:324).",
    "PIN-V2-10": "N8's era: a PENDING declaration dated before ADDENDUM-m1's commit day (2026-11-05) keeps unlocked-before-D_O and is read against D1; one dated from that day names D_O' (unlocked-before-D_O'); the other era's name is refused; Q-F0's VERDICTS of 2026-10-19 is left as it was.",
    "PIN-V2-11": "A1's regression: the identity of record is ed8e886's analyzer blob (asserted 655e0f7f...) with LOCK-m-F0.md:147-149's package and closure; the preprint of record is served by its committed blob (1523cce, the table of record's 45b67246..., whatever the tree holds; HEAD's sha256 reported); every other input is read from the tree, the seven released files through PIN-29's exception by blob.",
-   "PIN-V2-12": "Q-F3's reader (`verdicts --unit Q-F3`): v1's in form; V1 refuses unless the lock names the analyzer, m's package and the Q-F3 closure (the base closure plus LAZY_F3_MODULES, so an OLMo lock binds no mf3 byte), the v1 posting on the posted text is committed and PASSed C7's bar (decision (10')), the v2 table of record and the adjudication-reads file are declared, and Q-F0's inputs are refused; outputs Q-F3_VERDICTS / _secondary / _blind-read.json (or _NOT-RUN.json) in data/mf3/verdicts.",
+   "PIN-V2-12": "Q-F3's reader (`verdicts --unit Q-F3`): v1's in form; V1 refuses unless the lock names m's package and the Q-F3 closure (the base closure plus LAZY_F3_MODULES, so an OLMo lock binds no mf3 byte), the lock's amendment (`--lock-amendment`, required) is committed and names the lock's sha256 and the analyzer's (ADDENDUM-m3 Section 2.5 (1): for Q-F3 this stands in the place of PIN-7's and PIN-14's lock naming the analyzer, with no worktree; its path and sha256 recorded in the output), ADDENDUM-m3 is committed at its pinned sha256 (decision (17), which releases the session from the `POSTING v1` entry of decision (10'); `ganl` too finds it committed, beside PIN-V2-23's files), the v2 table of record and the adjudication-reads file are declared, and Q-F0's inputs are refused; outputs Q-F3_VERDICTS / _secondary / _blind-read.json (or _NOT-RUN.json) in data/mf3/verdicts.",
    "PIN-V2-13": "Counter (c): m:312's lexicons and window frozen; a line lower-cased, Unicode punctuation replaced by a space, split on whitespace; stage-1 terms exact, polarity terms exact or prefix ('*'); a label's polarity is the nearest term within +-6 tokens over its occurrences, a distance tie ambiguous; m:312's precedence; two labels correct only if both are; 'follows' = the first pick is the label marked clean (or not the one marked corrupted); scope A3's domain first lines.",
    "PIN-V2-14": "The blind read: min(48, eligible) A3 domain campaign sessions, those the declared adjudication-reads file names as campaign sessions excluded (entries [stage, template, s]), ranked by sha256('m-f3-blind|20261106|<s>'); the draw file carries the line and the roster pair (alphabetical) only; the key is in the secondary output.",
    "PIN-V2-15": "run_verdicts' V2 block is factored out unchanged and serves Q-F3 with the pod check off; Q-F3's V4 is PIN-34's with mf3's templates and F3's domain (m:308), mf3's pre-pick.",
@@ -1334,9 +1345,9 @@
    "PIN-V2-21": "`posting --posting v2`: a v2 tuple {Q-F0, OLMo-sft, OLMo-dpo, OLMo-instruct, Q-F3} with Q-F3's coordinate NOT-RUN or {A1, A2, A3, f2, f2_control}, f2 a declared input recorded as given; the v1 coordinates cross-checked as at v1 with pending-closed-at-v2 admitted and PENDING refused; Q-F3's against its own outputs; POSTING-v2_outputs.{of-record,posted}.json; the posted re-run under C7's bar with the v2 of-record output as its comparator; its binding records the base closure, which is what the command imports.",
    "PIN-V2-22": "The v2 enumeration is PIN-21's over the v2 table against the v2 ceiling, (b)'s treatment chosen by A3* (m:349): CONFIRMED -> the confirmed result, a claim iff L1; DISCORDANT / UNLICENSED -> the unconfirmed one; else a reading proposed.",
    "PIN-V2-23": "`ganl` writes data/m/gates/G-ANL-F3.json, write-once, against committed blobs (PIN-39 widened to the v2 placeholder, ADDENDUM-m1, valence_core/mf3/*.py and the Q-F3 closure); G-ANL-F0.json is untouched; the manifest is G-ANL-F0's form with stage G-ANL-F3 and a g_anl_f3 block.",
-   "PIN-V2-24": "The v2 sentence table of record is a required, committed input of Q-F3's VERDICTS (built at that session against the posted v1, so before the outcome is computed: Q7), recorded in its output; the v2 posting refuses an of-record table other than the one Q-F3's VERDICTS or no-first-read NOT-RUN read (PIN-40 carried).",
+   "PIN-V2-24": "The v2 sentence table of record is a required, committed input of Q-F3's VERDICTS (built at that session's start against the preprint of record for v2, before any checkpoint is read, so before the outcome is computed: Q7, as ADDENDUM-m3 Section 2.6 has it), recorded in its output; the v2 posting refuses an of-record table other than the one Q-F3's VERDICTS or no-first-read NOT-RUN read (PIN-40 carried).",
    "PIN-V2-3": "Q-F3's cells A2 and A3 are Answered iff L1; otherwise 'reported descriptively -- the told control at F3 did not pass: <A1's word>' or '... was not run: <reason>'; clause (a) reads them as v1's cells (Step 3, m:339).",
-   "PIN-V2-4": "The v2 sentence table: schema m-posting-sentences-v2, posting v2, cells v1's nine plus A2 and A3, kinds v1's plus s5.7-text, s8.2-status and v1-note, otherwise validated as PIN-20; the v2 placeholder serves G-ANL-F3's battery only; the v2 table of record is a declared input built at the Q-F3 VERDICTS session against the posted v1 (Q7).",
+   "PIN-V2-4": "The v2 sentence table: schema m-posting-sentences-v2, posting v2, cells v1's nine plus A2 and A3, kinds v1's plus s5.7-text, s8.2-status and v1-note, otherwise validated as PIN-20; the v2 placeholder serves G-ANL-F3's battery only; the v2 table of record is a declared input built at the Q-F3 VERDICTS session's start against the preprint of record for v2 (Q7, as ADDENDUM-m3 Section 2.6 has it).",
    "PIN-V2-5": "A3* is a total function of the screen's A3, f2's coordinate and f2's control (m:340); the withholding value and the v1-note disposition follow it (m:291: 'none' on every no-hit tuple); Q-F3 NOT-RUN gives A3* NOT-RUN, L1 false, Step 6 'none', Section 8.2 open, 'not withheld' and 'none'.",
    "PIN-V2-6": "Step 6 renders m:342's own texts (S6_*, each checked on m:342) by filling their brackets: '[stages]' lists the passing OLMo stages in lineage order ('the SFT stage', 'the SFT and DPO stages', 'the SFT, DPO and instruct stages'); the power figure stays a declared slot, filled at posting from the VERDICTS data, naming f2's where f2 ran, else the screen's; INDETERMINATE gives 'cell A2 named open', REVERSE adds m:342's parenthesis without its 'REVERSE:' label.",
    "PIN-V2-7": "At v2 Section 8.1's text is v1's four clauses plus 'A1 (Q-F3): <token>' in m:343's tokens; Section 8.2's status is 'closed into Section 5.7' iff L1, A2 PASS and A3* NULL, else 'open' with each cell's outcome, f2's included; Step 7's status is Section 8.2's.",

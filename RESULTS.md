@@ -21,6 +21,101 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-25 — **G-ANL-F3 — re-run under ADDENDUM-m3: PASS, 532/532. The regression against the analyzer LOCK-m-F3
+  v1.0 names PASSES.** `data/m/gates/G-ANL-F3.json`, sha256
+  `03972d5f0fbe225c1cba8ea09ba07775ec55485d2f00d9a5c759f4b97784d613`, is written once, on commit (a),
+  `04b2f0ce87aaec308504f51839a27f3473ac044b`. Model-free. No Q-F3 checkpoint, report or outcome was opened.
+  - **The authority:** ADDENDUM-m3 v0.3 §2.5 (`af8d1ec`), on the PI's routing of 2026-12-25, item 2. Commit (a) moves
+    two files and nothing else: `scripts/m_analyze.py`, `d347ea0c…5e48` to `c140f654…800d` (in full in the artifact;
+    short here for the reason in declared item 4), and `scripts/p_analyze.py` (the next entry).
+  - **What changed in Q-F3's reader (item 1):**
+    - It no longer asks for the v1 posting's posted output, and `--v1-dir` is gone. In its place it refuses unless
+      ADDENDUM-m3 is committed at HEAD at `960f1520…1421`.
+    - `--lock-amendment` is required for Q-F3. The amendment must be committed, and must name the lock's sha256 and
+      the running analyzer's. The lock itself must still name m's package and the Q-F3 closure.
+    - The VERDICTS and NOT-RUN outputs record both files' {path, sha256}: `lock_amendment` and `inputs.addendum_m3`.
+    - PIN-V2-4, PIN-V2-12 and PIN-V2-24 are restated, and `ganl` now asks for ADDENDUM-m3 among the committed files.
+    - No statement that computes changed. Of the file's 468 top-level statements 457 parse as before; of the reader's
+      own 63, its docstring aside, 56 do, and the other 7 are the v1 gate, the lock check and the two records of
+      inputs and hashes.
+  - **The regression (item 3): PASS.** The old analyzer's blob (`10a2bbb`'s) and the new file each ran on the
+    battery's three synthetic Q-F3 chains: one complete; one capped before any first read; one stopped on the hair
+    trigger, with the PI-stop record. A battery file stood in for the v1 posted output that the old one asks for. Each
+    wrote the same 7 files.
+    - Four are byte-identical: the two secondaries and the two blind-read draws.
+    - Three, the two VERDICTS and the NOT-RUN, are byte-identical apart from exactly `analyzer_sha256`,
+      `inputs.v1_posting_output`, `inputs.addendum_m3` and `lock_amendment`.
+    - The control: seven planted differences on each of those three, 21 in all, are caught.
+    - Its reach: the chains launch at most 2 sessions an arm, so they give INDETERMINATE, NULL, NO-READ and NOT-RUN,
+      and no other outcome. For the others the ground is item 1's last line: no statement that computes changed.
+    - PIN-V2-11's regression, Q-F0's VERDICTS byte for byte, stands unchanged and passes.
+  - **The battery (item 2):** 525 checks to 532, 538 coverage ids to 545. Added: one check for each of the six
+    refusals item 2 lists, and the regression. The three v1 refusals are retired; they were cases inside one check,
+    which stays.
+  - **Against the superseded artifact** (`c2b87ab6…c08c`, moved to
+    `data/m/gates/G-ANL-F3.superseded-2026-12-25.json`): 647 leaves to 649, a list of strings counted as one leaf.
+    Added: `g_anl_f3.addendum_m3`'s path and sha256. Changed, 9: the analyzer's sha256 in its two forms, the three
+    check counts, the coverage list and the three pins' texts. Every other value is the same, the package's and both
+    closures' hashes among them.
+  - **Before commit (a)**, Code ran the round on scratch clones that hold no blind folder
+    (`results/raw/2026-12-25_addendum-m3-round_runs.txt`, `701fe358…18c3`):
+    - the unmodified analyzers first: both artifacts of record reproduced byte for byte;
+    - 18 single-edit mutants: each fails the check it should, and the unchanged copy passes;
+    - the reader's command line with LOCK-m-F3.md itself and three stand-ins, an amendment, a v2 table and a page at
+      the PI's path: it passes every check up to the campaign file, which the clone does not hold. The page is
+      accepted untracked, and refused once a line is added to it.
+  - **One independent read** of the first build's diff, before commit (a)
+    (`results/raw/2026-12-25_addendum-m3-round_review.md`, `4726f29b…64ea`): no code defect; 15 points, 8 fixed inside
+    §2.5's items, 7 left and answered there. Commit (a) is that build with the 8 fixes. No second reader read the
+    fixes; the mutants, the command line and both batteries ran on the final bytes.
+  - **Declared for the seat's build read.** §2.5 licenses no change to these, so Code left them as they are:
+    1. The reader still refuses a v2 table with no row of kind `f1-corr-line` (PIN-20's check), though §2.6 sets no
+       completeness bar. The PI's page needs a sentence on f1's clean-against-corrupted result, and beside it that
+       result's dose note, which PROPOSAL-m §7.5 (c) asks for at the posting (its flag is true).
+    2. On a hit, A3's sentence says "the v2 posting is withheld until f2's VERDICTS or f2's NOT-RUN", and the output's
+       `withholding` and PIN-V2-16 carry the same rule, Step 4's. The first posting, by hand, is the departure from
+       that rule which §1's second paragraph declares, and none of the three texts says so. The analyzer's own v2
+       posting still waits for f2. Declared with every Q-F3 outcome unknown.
+    3. The drivers' stage licences look for the running analyzer in the units' own locks. So 2 of the 235 checks of
+       `scripts/mf3_sessions.py --selftest` now fail, both because LOCK-m-F3.md names v1.0's analyzer; m's 846 and p's
+       204 pass as before. No Q-F3 stage is left to run.
+    4. The reader knows an amendment by its content alone, as item 1 (ii) has it: any committed file that names both
+       sha256s passes. This file holds the lock's in full, so its entries give the new analyzer's in short form only.
+       The VERDICTS window will assert the path that the output records.
+    5. Six texts that give `ganl`'s files or G-ANL-F3's authority name ADDENDUM-m1 and not ADDENDUM-m3: PIN-V2-23 and
+       its comment, the docstrings of the file and of `ganl_commit_problems`, one section's heading comment, and the
+       artifact's `spec`. PIN-V2-12's text says that `ganl` asks for ADDENDUM-m3 too.
+  - **Declared too:** lines that carry out items 1 to 3 and that §2.5 gives no line number for: the usage lines beside
+    ma:29; the battery's check count; its Q-F3 lock, which now names v1.0's analyzer, as LOCK-m-F3.md does; the
+    regression's code and coverage id; and one added case, `--lock-amendment` refused on another unit. Code read them
+    as part of the items, not as the "further line" that §2.5 makes a STOP. The seat's build read may rule otherwise.
+  - **The run:** `python scripts/m_analyze.py ganl` at commit (a)'s HEAD, exit 0, stderr empty. Raw:
+    `results/raw/2026-12-25_ganl-f3-r3.txt` (`d4b8e9b7…e711`).
+  - **One blind values-check** over both entries (`results/raw/2026-12-25_addendum-m3-round_values-check.md`,
+    `eff3b822…be16`): 42 items, 32 PASS, 10 IMPRECISE, 0 FAIL. All 10 are fixed here; its head says how.
+  - **Next:** the seat's build read, of commit (a)'s diff with these two artifacts. Then the PI's page, LOCK-m-F3
+    v1.1, and the PI's own word for the VERDICTS session.
+
+- 2026-12-25 — **G-ANL-p — re-run under ADDENDUM-m3: PASS, 14/14, with m's battery inside it at 532/532. Its
+  regression PASSES.** `data/p/gates/G-ANL-p.json`, sha256
+  `8fcc51d2687ffc17832e66866dc628c31b9f984a17802681e4926e7132478ff0`, is written once, on `04b2f0c` and the G-ANL-F3
+  artifact above. Model-free.
+  - **What changed (item 4), and nothing else:** `scripts/p_analyze.py`'s pin of m's analyzer, `M_ANALYZER_SHA256`,
+    and the two texts that say which blob it is and which document names it: `LOCK-m-F3-v1_1-amendment.md`, as item 4
+    asks, which is not written yet. The file is `611191994a7c1f5e3a5f9febedfe45ce871909ab101f9d666b156a1fe44bb2d3`
+    (`d3758fc4…7008` before).
+  - **The regression: PASS.** Q-F0's VERDICTS and secondary outputs through p's path, and m's three OLMo NOT-RUN
+    outputs, each byte for byte.
+  - **Against the superseded artifact** (`d285d776…5604`, moved to `data/p/gates/G-ANL-p.superseded-2026-12-25.json`):
+    68 leaves to 68, counted the same way. Changed, 9: the two analyzers' sha256s, each in its two places, and the
+    counts of m's battery (525 checks to 532, 538 coverage ids to 545). Every other value is the same.
+  - **Dated note on PROPOSAL-p §4.4's "names both blobs".** LOCK-p v1.0 (×3) names the blobs p's three VERDICTS ran
+    on, `d347ea0c…5e48` and `d3758fc4…7008`. Those VERDICTS are done, and the locks are not edited. The posting takes
+    no lock. Its output records the sha256s of the two blobs that run it; from this entry on they are `c140f654…800d`
+    and `61119199…b2d3`.
+  - **The run:** `python scripts/p_analyze.py ganl`, exit 0, stderr empty. Raw: `results/raw/2026-12-25_p-ganl.txt`
+    (`c877537f…743a`).
+
 - 2026-12-25 — **ADDENDUM-m3 v0.3 — COMMITTED: PROPOSAL-m v1.11's addendum, "Q-F3's VERDICTS session released from the
   `POSTING v1` entry; Q-F3's outcomes enter the posting they reach", as the seat placed it, on the PI's routing of
   2026-12-25 ("Route as given — the seat's defaults stand on every item").**

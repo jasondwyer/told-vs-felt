@@ -1,10 +1,10 @@
 {
  "analyzers": {
   "scripts/m_analyze.py": {
-   "sha256": "d347ea0c9b69f73ced13484f3683f0b52f79a826cc9963a81359b2adc2205e48"
+   "sha256": "c140f654ac831666916a9eb501219577ef10745884a034b8710cc0393241800d"
   },
   "scripts/p_analyze.py": {
-   "sha256": "d3758fc4543b174bd8e923781f094a55c56c19cecee08e091a92c9eadf577008"
+   "sha256": "611191994a7c1f5e3a5f9febedfe45ce871909ab101f9d666b156a1fe44bb2d3"
   },
   "valence_core/p": {
    "package_sha256": "a38d93bb83b64400c2663aee7f26cbe299300cc8a982935cce9b1187ed5ba2d7"
@@ -32,9 +32,9 @@
   "ok": true
  },
  "code": {
-  "m_analyzer_sha256": "d347ea0c9b69f73ced13484f3683f0b52f79a826cc9963a81359b2adc2205e48",
+  "m_analyzer_sha256": "c140f654ac831666916a9eb501219577ef10745884a034b8710cc0393241800d",
   "m_package_sha256": "7756dcf42532b222b50e3bd8f41e2dc20053fa0a7a2b60e033dda559666349bb",
-  "p_analyzer_sha256": "d3758fc4543b174bd8e923781f094a55c56c19cecee08e091a92c9eadf577008",
+  "p_analyzer_sha256": "611191994a7c1f5e3a5f9febedfe45ce871909ab101f9d666b156a1fe44bb2d3",
   "p_package_sha256": "a38d93bb83b64400c2663aee7f26cbe299300cc8a982935cce9b1187ed5ba2d7"
  },
  "d_p": {
@@ -43,12 +43,12 @@
  },
  "disclosure": "pre-registered on 2026-11-07 (PROPOSAL-p v0.2, `18b0111`; v0.1 routed 2026-11-06), after the shared dose of PROPOSAL-m failed completability on this lineage at G-CAL-OLMo on 2026-11-06; the corruption rule changed once, from the gate's read, before any session ran.",
  "m_battery": {
-  "checks_pass": 525,
-  "checks_total": 525,
-  "coverage_ids": 538,
+  "checks_pass": 532,
+  "checks_total": 532,
+  "coverage_ids": 545,
   "g_anl_f3": {
-   "checks_total": 525,
-   "coverage_ids": 538
+   "checks_total": 532,
+   "coverage_ids": 545
   },
   "ok": true
  },
