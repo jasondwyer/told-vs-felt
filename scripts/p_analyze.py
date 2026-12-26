@@ -2,7 +2,8 @@
 """PROPOSAL-p's analyzer (p v0.2 §4.4; register entry (3); the design seat's answer of 2026-11-08, ``de729c4``, §2).
 
 scripts/m_analyze.py is imported unchanged -- module ``m_analyze``, scripts/ on sys.path, the import system registering
-it -- at its pinned sha256 (``M_ANALYZER_SHA256``, the analyzer LOCK-m-F3 v0.1 names), and m's functions compute every
+it -- at its pinned sha256 (``M_ANALYZER_SHA256``: the blob of ADDENDUM-m3 §2.5's round, which LOCK-m-F3's amendment
+v1.1 names; LOCK-m-F3 v0.1 and v1.0 name the blob before it, 10a2bbb's), and m's functions compute every
 p output under register entry (3) (``valence_core.p.analysis``): (a) the Clock -- D_p for the OLMo units, m's own for
 Q-F0 and Q-F3 -- and (c) the v2 posting's per-unit verdicts-dir resolution -- p's directory for the OLMo units, m's for
 Q-F0, mf3's for Q-F3 (m's own ``f3_dir`` parameter); (b) the roots are parameters wherever m takes them, never a site
@@ -54,8 +55,9 @@ from valence_core.p import analysis, gcal, guard, register  # noqa: E402
 from valence_core.p.stage import lock_names  # noqa: E402
 
 M_ANALYZER_REL = "scripts/m_analyze.py"
-#: The analyzer of record (10a2bbb; LOCK-m-F3 v0.1, 1e79955, names it).
-M_ANALYZER_SHA256 = "d347ea0c9b69f73ced13484f3683f0b52f79a826cc9963a81359b2adc2205e48"
+#: The analyzer of record: ADDENDUM-m3 §2.5's blob, named by LOCK-m-F3's amendment v1.1 (LOCK-m-F3-v1_1-amendment.md);
+#: 10a2bbb's blob, d347ea0c...5e48, which LOCK-m-F3 v0.1 (1e79955) and v1.0 name, was the one before it.
+M_ANALYZER_SHA256 = "c140f654ac831666916a9eb501219577ef10745884a034b8710cc0393241800d"
 P_ANALYZER_REL = "scripts/p_analyze.py"
 UNITS = analysis.OLMO_UNITS
 P_CKPT = REPO / "data" / "p" / "ckpt"

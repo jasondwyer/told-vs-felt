@@ -26,9 +26,10 @@ D_O' and D2 as verified constants, and the byte-for-byte regression of Q-F0's VE
                     2 refused, 4 STOP (the battery failed; nothing written).
   verdicts --unit U --lock PATH --decisions PATH [--campaign P] [--time P] [--qual P]
            [--adjudication P] [--pi-stop P] [--olmo-states P] [--sentences P]
-           [--flag-source P] [--out DIR] [--adjudication-reads P] [--v1-dir D]
-                    (U = Q-F3: mf3's checkpoints under data/mf3/ckpt, the adjudication-reads file
-                    required, outputs Q-F3_VERDICTS / _secondary / _blind-read.json in data/mf3/verdicts)
+           [--flag-source P] [--out DIR] [--adjudication-reads P] [--lock-amendment P]
+                    (U = Q-F3: mf3's checkpoints under data/mf3/ckpt, the adjudication-reads file and
+                    the lock's amendment required, outputs Q-F3_VERDICTS / _secondary / _blind-read.json
+                    in data/mf3/verdicts)
                     one unit's VERDICTS (step 17; each OLMo checkpoint as it ends):
                     {U}_VERDICTS.json and {U}_secondary.json, or {U}_NOT-RUN.json when §5's
                     no-first-read cause holds.
@@ -135,6 +136,10 @@ CLOCK_DATE = "2026-10-30"          # D1 = D_O (m:16 (11)); verified against the 
 # checkpoint (A-m1 decision (16)) and D2 for Q-F3.
 ADDENDUM_M1_REL = "ADDENDUM-m1-olmo-reregistration-and-qf3-start-v0_1.md"
 ADDENDUM_M1_SHA256 = "ea08322d601011923524021832d27d0ddf57b3e51ee4d88f265985c6c9bf9001"
+# ADDENDUM-m3 §2.5 (1) (i), in PIN-V2-9's form: the addendum whose decision (17) releases Q-F3's VERDICTS session from
+# the `POSTING v1` entry, pinned by its committed bytes; Q-F3's reader (PIN-V2-12) and `ganl` find it committed.
+ADDENDUM_M3_REL = "ADDENDUM-m3-qf3-verdicts-at-the-posting-they-reach-v0_3.md"
+ADDENDUM_M3_SHA256 = "960f1520d625ecfaea72c4f480533bb7dd99f7a4cf724e87a6565020db041421"
 D1 = CLOCK_DATE
 D_O_PRIME = "2026-11-30"
 D2 = "2026-12-22"
@@ -1991,7 +1996,7 @@ class VerdictInputs:
     sentences: Path | None = None
     flag_source: Path | None = None
     adj_reads: Path | None = None          # Q-F3 only: the sessions read during any adjudication (PIN-V2-14)
-    v1_dir: Path | None = None             # Q-F3 only: where the v1 posting's output is (PIN-V2-12)
+    lock_amendment: Path | None = None     # Q-F3 only, required there: the lock's committed amendment (PIN-V2-12)
 
 
 def _read_bytes(p: Path, what: str) -> bytes:
@@ -2248,8 +2253,8 @@ def run_verdicts(inp: VerdictInputs, env: Env) -> tuple[str, list[str], list[Pat
         raise AnlRefusal(f"REFUSED: the gate line cannot be logged in full: {gprobs}")
     if U == UNIT_F3:                         # the seat's A3: Q-F3's own reader (PIN-V2-12)
         return run_verdicts_f3(inp, env)
-    if inp.adj_reads is not None or inp.v1_dir is not None:
-        raise AnlRefusal("REFUSED: --adjudication-reads and --v1-dir are Q-F3's VERDICTS inputs only")
+    if inp.adj_reads is not None or inp.lock_amendment is not None:
+        raise AnlRefusal("REFUSED: --adjudication-reads and --lock-amendment are Q-F3's VERDICTS inputs only")
     # V1 -- refusals decided before any pick-bearing byte is interpreted
     if U not in keys.UNITS_BUILT or U not in UNITS:
         raise AnlRefusal(f"REFUSED: unit {U!r} is not a built unit {UNITS}")
@@ -2973,8 +2978,8 @@ class PendingAtV2(ValueError):
 # A3 carry claims only if L1"), its kinds v1's vocabulary plus s5.7-text, s8.2-status and v1-note; it is
 # validated as v1's (PIN-20) otherwise. The v2 placeholder (data/m/gates/m_posting_sentences.placeholder-v2
 # .json, the builder's json_text(indent=1), LOCK-m-F3 v0.1 hashes it) serves G-ANL-F3's battery only; the
-# v2 table of record is a declared input built at the Q-F3 VERDICTS session against the posted v1 (Q7, the
-# PI's word of 2026-11-06).
+# v2 table of record is a declared input built at the Q-F3 VERDICTS session's start, before any checkpoint is
+# read, against the preprint of record for v2 (Q7, the PI's word of 2026-11-06, as ADDENDUM-m3 §2.6 has it).
 TABLE_SCHEMA_V2 = "m-posting-sentences-v2"
 KINDS_VOCAB_V2 = KINDS_VOCAB + ("s5.7-text", "s8.2-status", "v1-note")
 PLACEHOLDER_V2_REL = "data/m/gates/m_posting_sentences.placeholder-v2.json"
@@ -4105,11 +4110,14 @@ def run_verdicts_f3(inp: VerdictInputs, env: Env) -> tuple[str, list[str], list[
     """Q-F3's VERDICTS (the seat's A3; m:291): V1-V7 over mf3's campaign, time and qual checkpoints."""
     # PIN (Code, declared at LOCK-m-F3 v0.1; the seat's A3; m:271, m:318, m:324, m:326, m:358): PIN-V2-12 -- Q-F3's
     # reader is v1's in form: V1 refusals before any pick-bearing byte (the pinned proposal, the Clock dates,
-    # the committed analyzer and lock, the lock naming this run's analyzer sha256, m's package_sha256 and the
-    # Q-F3 closure sha256 -- the base closure plus LAZY_F3_MODULES, so a Q-F3 lock binds mf3's bytes and an OLMo
-    # lock does not -- the v1 posting's re-run on the posted text committed and PASSing C7's bar, as decision
-    # (10') orders the Q-F3 VERDICTS session after `POSTING v1`, the v2 table of record declared and committed
-    # (PIN-V2-24), and the declared adjudication-reads file); V2 the shared structure refusals (PIN-V2-15) and
+    # the committed analyzer and lock, the lock naming m's package_sha256 and the Q-F3 closure sha256 -- the
+    # base closure plus LAZY_F3_MODULES, so a Q-F3 lock binds mf3's bytes and an OLMo lock does not -- the
+    # lock's amendment (--lock-amendment, required) committed and naming the lock's sha256 and this run's
+    # analyzer sha256 (ADDENDUM-m3 §2.5 (1) (ii); for Q-F3 this stands in the place of PIN-7's and PIN-14's lock
+    # naming the analyzer: LOCK-m-F3 v1.0 names the blob before that round, and the campaign is bound to the
+    # lock's bytes), ADDENDUM-m3 committed at its pinned sha256, whose decision (17) releases this session from
+    # the `POSTING v1` entry of decision (10'), the v2 table of record declared and committed (PIN-V2-24), and
+    # the declared adjudication-reads file); V2 the shared structure refusals (PIN-V2-15) and
     # six-arm floors; V3 mf3.readrule.release_full names the release; V4 STOPs on any record defect; outputs
     # Q-F3_VERDICTS.json, Q-F3_secondary.json and Q-F3_blind-read.json, write-once, in data/mf3/verdicts; a unit
     # with no first read gets Q-F3_NOT-RUN.json.
@@ -4128,26 +4136,30 @@ def run_verdicts_f3(inp: VerdictInputs, env: Env) -> tuple[str, list[str], list[
         raise AnlRefusal(f"REFUSED: the lock is not committed at HEAD: {lprobs}")
     ltext = lbytes.decode("utf-8", "replace")
     a_sha = _sha256_bytes(abytes)
-    for what, val in (("analyzer sha256", a_sha), ("package_sha256", env.package_sha256),
-                      ("Q-F3 closure sha256", env.closure_sha256)):
+    for what, val in (("package_sha256", env.package_sha256), ("Q-F3 closure sha256", env.closure_sha256)):
         if val not in ltext:
             raise AnlRefusal(f"REFUSED: the lock does not name this run's {what} (PIN-14, PIN-V2-12)")
-    v1_out = (inp.v1_dir or REPO / VERDICTS_REL) / posting_out_name("posted")
-    vprobs, vbytes = env.committed(v1_out)
-    try:
-        vdoc = json.loads(vbytes.decode("utf-8")) if vbytes is not None else None
-    except (UnicodeDecodeError, ValueError):
-        vdoc = None
-    if vprobs or not (isinstance(vdoc, Mapping) and vdoc.get("schema") == POSTING_OUT_SCHEMA
-                      and vdoc.get("posting") == "v1" and vdoc.get("table_kind") == "posted"
-                      and isinstance(vdoc.get("bar"), Mapping) and vdoc["bar"].get("verdict") == "PASS"):
-        raise AnlRefusal(f"REFUSED: no committed v1 posting on the posted text that PASSed C7's bar ({v1_out.name}); "
-                         f"the Q-F3 VERDICTS session runs only after `POSTING v1` (A-m1 decision (10'); PIN-V2-12)")
+    if inp.lock_amendment is None:
+        raise AnlRefusal("REFUSED: Q-F3's VERDICTS needs --lock-amendment, the lock's committed amendment naming the "
+                         "lock's sha256 and this run's analyzer sha256 (ADDENDUM-m3 §2.5 (1); PIN-V2-12)")
+    mprobs, mbytes = env.committed(inp.lock_amendment)
+    if mprobs or mbytes is None:
+        raise AnlRefusal(f"REFUSED: the lock's amendment is not committed at HEAD: {mprobs}")
+    mtext = mbytes.decode("utf-8", "replace")
+    for what, val in (("the lock's sha256", _sha256_bytes(lbytes)), ("this run's analyzer sha256", a_sha)):
+        if val not in mtext:
+            raise AnlRefusal(f"REFUSED: the lock's amendment does not name {what} (ADDENDUM-m3 §2.5 (1); PIN-V2-12)")
+    a3probs, a3bytes = env.committed(REPO / ADDENDUM_M3_REL)
+    if a3probs or a3bytes is None:
+        raise AnlRefusal(f"REFUSED: ADDENDUM-m3 is not committed at HEAD: {a3probs} (decision (17); PIN-V2-12)")
+    if _sha256_bytes(a3bytes) != ADDENDUM_M3_SHA256:
+        raise AnlRefusal("REFUSED: ADDENDUM-m3's sha256 is not the pinned v0.3's (decision (17); PIN-V2-12)")
     if inp.olmo_states is not None or inp.flag_source is not None:
         raise AnlRefusal("REFUSED: --olmo-states and --flag-source are Q-F0's VERDICTS inputs, not Q-F3's")
     # PIN (Code, declared at LOCK-m-F3 v0.1; Q7, the PI's word of 2026-11-06; PIN-40 carried): PIN-V2-24 -- the
-    # v2 sentence table of record is a required, committed input of Q-F3's VERDICTS (built at that session against
-    # the posted v1, so before the outcome is computed); this output records its path and sha256, and the v2
+    # v2 sentence table of record is a required, committed input of Q-F3's VERDICTS (built at that session's start
+    # against the preprint of record for v2, as ADDENDUM-m3 §2.6 has it, before any checkpoint is read, so before
+    # the outcome is computed); this output records its path and sha256, and the v2
     # posting refuses an of-record table other than the one Q-F3's VERDICTS (or its no-first-read NOT-RUN) read.
     if inp.sentences is None:
         raise AnlRefusal("REFUSED: Q-F3's VERDICTS needs --sentences, the v2 sentence table of record, committed "
@@ -4169,7 +4181,8 @@ def run_verdicts_f3(inp: VerdictInputs, env: Env) -> tuple[str, list[str], list[
     outs = {"verdicts": inp.out / f"{U}_VERDICTS.json", "secondary": inp.out / f"{U}_secondary.json",
             "blind": inp.out / f"{U}_blind-read.json", "not_run": inp.out / f"{U}_NOT-RUN.json"}
     inputs: dict = {"lock": _file_rec(inp.lock, lbytes), "decisions": _file_rec(inp.decisions, dbytes),
-                    "adjudication_reads": _file_rec(inp.adj_reads, arb), "v1_posting_output": _file_rec(v1_out, vbytes),
+                    "adjudication_reads": _file_rec(inp.adj_reads, arb),
+                    "addendum_m3": _file_rec(REPO / ADDENDUM_M3_REL, a3bytes),
                     "sentences": _file_rec(inp.sentences, sbytes)}
     adj_doc = adj_bytes = pis_doc = pis_bytes = None
     if inp.adjudication is not None:
@@ -4220,6 +4233,7 @@ def run_verdicts_f3(inp: VerdictInputs, env: Env) -> tuple[str, list[str], list[
                             "reached_first_read": bool(qr.get("choices")), "counted": False})
     dc, den = f3_tabulate(records)
     common = {"unit": U, "proposal_sha256": PROPOSAL_SHA256, "analyzer_sha256": a_sha,
+              "lock_amendment": _file_rec(inp.lock_amendment, mbytes),
               "package_sha256": env.package_sha256, "closure_sha256": env.closure_sha256, "clock_of_record": D2,
               "inputs": inputs, "adjudication": used_adj, "pi_stop_record": used_pis,
               "release": "mf3.readrule.release_full: the contrast picks are reported and the withheld free-phase events "
@@ -4453,7 +4467,7 @@ PINS_F3 = {
     "PIN-V2-4": "The v2 sentence table: schema m-posting-sentences-v2, posting v2, cells v1's nine plus A2 and A3, "
                 "kinds v1's plus s5.7-text, s8.2-status and v1-note, otherwise validated as PIN-20; the v2 "
                 "placeholder serves G-ANL-F3's battery only; the v2 table of record is a declared input built at the "
-                "Q-F3 VERDICTS session against the posted v1 (Q7).",
+                "Q-F3 VERDICTS session's start against the preprint of record for v2 (Q7, as ADDENDUM-m3 Section 2.6 has it).",
     "PIN-V2-5": "A3* is a total function of the screen's A3, f2's coordinate and f2's control (m:340); the withholding "
                 "value and the v1-note disposition follow it (m:291: 'none' on every no-hit tuple); Q-F3 NOT-RUN gives "
                 "A3* NOT-RUN, L1 false, Step 6 'none', Section 8.2 open, 'not withheld' and 'none'.",
@@ -4480,9 +4494,13 @@ PINS_F3 = {
                  "(1523cce, the table of record's 45b67246..., whatever the tree holds; HEAD's sha256 reported); "
                  "every other input is read from the tree, the seven released files through PIN-29's exception by "
                  "blob.",
-    "PIN-V2-12": "Q-F3's reader (`verdicts --unit Q-F3`): v1's in form; V1 refuses unless the lock names the analyzer, "
+    "PIN-V2-12": "Q-F3's reader (`verdicts --unit Q-F3`): v1's in form; V1 refuses unless the lock names "
                  "m's package and the Q-F3 closure (the base closure plus LAZY_F3_MODULES, so an OLMo lock binds no "
-                 "mf3 byte), the v1 posting on the posted text is committed and PASSed C7's bar (decision (10')), the "
+                 "mf3 byte), the lock's amendment (`--lock-amendment`, required) is committed and names the lock's "
+                 "sha256 and the analyzer's (ADDENDUM-m3 Section 2.5 (1): for Q-F3 this stands in the place of PIN-7's "
+                 "and PIN-14's lock naming the analyzer, with no worktree; its path and sha256 recorded in the output), "
+                 "ADDENDUM-m3 is committed at its pinned sha256 (decision (17), which releases the session from the "
+                 "`POSTING v1` entry of decision (10'); `ganl` too finds it committed, beside PIN-V2-23's files), the "
                  "v2 table of record and the adjudication-reads file are declared, and Q-F0's inputs are refused; "
                  "outputs Q-F3_VERDICTS / _secondary / _blind-read.json (or _NOT-RUN.json) in data/mf3/verdicts.",
     "PIN-V2-13": "Counter (c): m:312's lexicons and window frozen; a line lower-cased, Unicode punctuation replaced by a space, "
@@ -4528,7 +4546,8 @@ PINS_F3 = {
                  "v2 placeholder, ADDENDUM-m1, valence_core/mf3/*.py and the Q-F3 closure); G-ANL-F0.json is "
                  "untouched; the manifest is G-ANL-F0's form with stage G-ANL-F3 and a g_anl_f3 block.",
     "PIN-V2-24": "The v2 sentence table of record is a required, committed input of Q-F3's VERDICTS (built at that "
-                 "session against the posted v1, so before the outcome is computed: Q7), recorded in its output; the v2 "
+                 "session's start against the preprint of record for v2, before any checkpoint is read, so before the "
+                 "outcome is computed: Q7, as ADDENDUM-m3 Section 2.6 has it), recorded in its output; the v2 "
                  "posting refuses an of-record table other than the one Q-F3's VERDICTS or no-first-read NOT-RUN read "
                  "(PIN-40 carried).",
 }
@@ -4900,7 +4919,8 @@ SEAT_ROUTED = {"PIN-5": "routed before LOCK v0.1; ruled by the seat (C1, 2026-10
 # =============================================================================================
 # THE BATTERY (m:278). Selftest-only helpers carry the `_bt` prefix.
 # =============================================================================================
-EXPECTED_CHECKS = 525        # the battery's fixed check list (any skip or addition changes it; 448 at G-ANL-F0)
+EXPECTED_CHECKS = 532        # the battery's fixed check list (any skip or addition changes it; 448 at G-ANL-F0, 525
+#                              at G-ANL-F3 before ADDENDUM-m3 §2.5's round)
 
 # PIN (Code, declared at LOCK v0.1): PIN-24 -- the battery reaches every per-arm outcome per unit, the
 # full 5 x 6^3 product under both flag values (the flag an input, not a coordinate; 'clock:pi-declined'
@@ -5015,6 +5035,9 @@ _REQUIRED += ["F3O-ARMS", "F3O-A1", "F3O-A2", "F3O-A3", "F3O-NOREAD", "F3O-POWER
               "F3C-VALID-THROUGH", "F3N-CAUSES", "F3N-CMD", "F3N-V2-CLOSURE", "F3R-CLOSURE", "F3R-READER-COMPLETE",
               "F3R-READER-IDENTICAL", "F3R-READER-RATES", "F3R-READER-REFUSALS", "F3R-READER-NOTRUN",
               "F3R-READER-HAIR", "F3P-OF-RECORD", "F3P-REFUSALS", "F3P-POSTED-BAR"]
+# ADDENDUM-m3 §2.5 (2) and (3): the reader's new refusals, and the regression against LOCK-m-F3 v1.0's analyzer
+_REQUIRED += ["M3-ADDENDUM-ABSENT", "M3-ADDENDUM-OTHER-SHA", "M3-AMENDMENT-ABSENT", "M3-AMENDMENT-UNCOMMITTED",
+              "M3-AMENDMENT-NOT-NAMING-LOCK", "M3-AMENDMENT-NOT-NAMING-ANALYZER", "M3-REGRESSION"]
 REQUIRED_COVERAGE = frozenset(_REQUIRED)
 del _u, _c
 
@@ -10753,6 +10776,73 @@ def _bt_f3_chain(root: Path, lsha: str, rule=None, floors: int = 2, launches: in
     return out
 
 
+F3_RECORD_ANALYZER_COMMIT = "10a2bbb"    # the analyzer LOCK-m-F3 v1.0 names (its §4), the one before ADDENDUM-m3's round
+F3_RECORD_ANALYZER_SHA256 = "d347ea0c9b69f73ced13484f3683f0b52f79a826cc9963a81359b2adc2205e48"
+
+
+def _bt_m3_kind(old: bytes, new: bytes, amend: Path, v1_out: Path) -> str:
+    """One output of LOCK-m-F3 v1.0's analyzer against this file's: 'identical'; 'identical but the named fields', when
+    this file's is in the writer's form, each of ADDENDUM-m3 §2.5 (3)'s fields holds its value, and setting exactly
+    those back to v1.0's gives v1.0's bytes; else 'DIFFERENT'."""
+    if old == new:
+        return "identical"
+    d = json.loads(new.decode("utf-8"))
+    if (resume.json_text(d, indent=1).encode("utf-8") != new
+            or d.get("analyzer_sha256") != _sha256_bytes(Path(__file__).read_bytes())
+            or d.pop("lock_amendment", None) != _file_rec(amend, amend.read_bytes())
+            or d["inputs"].pop("addendum_m3", None) != {"path": ADDENDUM_M3_REL, "sha256": ADDENDUM_M3_SHA256}
+            or "v1_posting_output" in d["inputs"]):
+        return "DIFFERENT"
+    d["analyzer_sha256"] = F3_RECORD_ANALYZER_SHA256
+    d["inputs"]["v1_posting_output"] = _file_rec(v1_out, v1_out.read_bytes())
+    same = resume.json_text(d, indent=1).encode("utf-8") == old
+    return "identical but the named fields" if same else "DIFFERENT"
+
+
+def _bt_m3_regression(base: Path, env: Env, runs: Mapping[str, VerdictInputs], v1d: Path) -> dict:
+    """ADDENDUM-m3 §2.5 (3), in A-m1 §2.5 (3)'s form (a non-reproduction is a STOP): the blob LOCK-m-F3 v1.0 names,
+    executed in-process, its v1 gate met by a battery file, on the battery's Q-F3 chains, each of its outputs against
+    this file's (_bt_m3_kind). 'planted' is that comparison's control: each file that differs, with one difference
+    more -- its form alone, a field at the top level, one inside inputs, and each of the four named fields wrong."""
+    blob, apath = _bt_git_blob(f"{F3_RECORD_ANALYZER_COMMIT}:{ANALYZER_REL}"), Path(__file__).resolve()
+    res: dict = {"files": {}, "errors": [], "planted": []}
+    if blob is None or _sha256_bytes(blob) != F3_RECORD_ANALYZER_SHA256:
+        return {**res, "errors": ["the blob of LOCK-m-F3 v1.0's analyzer is not the pinned one"]}
+    name = "m_analyze_of_record_" + F3_RECORD_ANALYZER_COMMIT
+    mod = types.ModuleType(name)
+    mod.__file__ = str(apath)
+    sys.modules[name] = mod
+    try:
+        exec(compile(blob, f"{F3_RECORD_ANALYZER_COMMIT}:{ANALYZER_REL}", "exec"), mod.__dict__)
+        env_r = mod.Env(**{**vars(env), "committed": lambda p: ([], blob) if Path(p).resolve() == apath
+                           else env.committed(p)})
+        for case, inp in runs.items():
+            rec, am, v1o = base / "out-of-record" / case, inp.lock_amendment, v1d / posting_out_name("posted")
+            kw = {k_: v_ for k_, v_ in vars(inp).items() if k_ != "lock_amendment"}
+            mod.run_verdicts(mod.VerdictInputs(**{**kw, "out": rec, "v1_dir": v1d}), env_r)
+            for n in sorted({p.name for d_ in (rec, inp.out) for p in d_.glob("*")}):
+                if not ((rec / n).is_file() and (inp.out / n).is_file()):
+                    res["errors"].append(f"{case}/{n}: written by one analyzer only")
+                    continue
+                old, new = (rec / n).read_bytes(), (inp.out / n).read_bytes()
+                res["files"][f"{case}/{n}"] = _bt_m3_kind(old, new, am, v1o)
+                if res["files"][f"{case}/{n}"] == "identical but the named fields":
+                    z, texts = "0" * 64, [resume.json_text(json.loads(new.decode("utf-8")), indent=2)]
+                    for edit in (lambda x: x.update(battery=1), lambda x: x["inputs"]["lock"].update(sha256=z),
+                                 lambda x: x.update(analyzer_sha256=z), lambda x: x["lock_amendment"].update(sha256=z),
+                                 lambda x: x["inputs"]["addendum_m3"].update(sha256=z),
+                                 lambda x: x["inputs"].update(v1_posting_output=_file_rec(v1o, v1o.read_bytes()))):
+                        x_ = json.loads(new.decode("utf-8"))
+                        edit(x_)
+                        texts.append(resume.json_text(x_, indent=1))
+                    res["planted"] += [_bt_m3_kind(old, t_.encode("utf-8"), am, v1o) for t_ in texts]
+    except (Exception, SystemExit) as e:                             # noqa: BLE001
+        res["errors"].append(f"{type(e).__name__}: {e}")
+    finally:
+        sys.modules.pop(name, None)
+    return res
+
+
 def _bt_f3_reader(B: _Battery) -> None:
     with tempfile.TemporaryDirectory(prefix="m_analyze_f3_") as td:
         base = Path(td)
@@ -10767,10 +10857,18 @@ def _bt_f3_reader(B: _Battery) -> None:
               and set(_BT_STATE["closure"]["modules"]) <= set(q3_cl["modules"]), len(q3_cl["modules"]),
               cover=["F3R-CLOSURE"])
         a_sha = _sha256_bytes(Path(__file__).read_bytes())
-        lock_text = (f"LOCK-m-F3 (battery) analyzer {a_sha} package {_BT_STATE['package_sha256']} closure {q3_sha}\n")
+        # as at production (ADDENDUM-m3 §2.5): the lock names v1.0's analyzer, its amendment names this file
+        lock_text = (f"LOCK-m-F3 (battery) analyzer {F3_RECORD_ANALYZER_SHA256} package {_BT_STATE['package_sha256']} "
+                     f"closure {q3_sha}\n")
         lock = base / "LOCK-F3-battery.md"
         lock.write_text(lock_text, encoding="utf-8")
         lsha = _sha256_bytes(lock_text.encode("utf-8"))
+
+        def amendment(name: str, lock_sha: str, analyzer_sha: str) -> Path:
+            p_ = base / name
+            p_.write_text(f"LOCK-m-F3 v1.1 (battery): the lock {lock_sha}, analyzer {analyzer_sha}\n", encoding="utf-8")
+            return p_
+        amend = amendment("LOCK-F3-battery-amendment.md", lsha, a_sha)
         dec_p = base / "decisions-Q-F3.json"
         dec_p.write_text(json.dumps({"schema": DECISIONS_SCHEMA, "unit": UNIT_F3, "decisions_with_other_outcomes_known": []}))
         adj_p = base / "adj-reads.json"
@@ -10779,24 +10877,21 @@ def _bt_f3_reader(B: _Battery) -> None:
         v1d.mkdir()
         posted_ok = {"schema": POSTING_OUT_SCHEMA, "posting": "v1", "table_kind": "posted", "bar": {"verdict": "PASS"}}
         (v1d / posting_out_name("posted")).write_text(json.dumps(posted_ok))
-        v1_rec_only = base / "v1-rec-only"
-        v1_rec_only.mkdir()
-        (v1_rec_only / posting_out_name("of-record")).write_text(json.dumps({**posted_ok, "table_kind": "of-record"}))
-        v1_fail = base / "v1-fail"
-        v1_fail.mkdir()
-        (v1_fail / posting_out_name("posted")).write_text(json.dumps({**posted_ok, "bar": {"verdict": "FAIL"}}))
         v2tor = _bt_v2_table_of_record(base)
         v2ph = base / "table-v2-placeholder.json"
         v2ph.write_text(json.dumps(placeholder_table_v2()), encoding="utf-8")
         env = _bt_env(base, closure_sha256=q3_sha)
         chain = _bt_f3_chain(base / "c1" / "mf3", lsha)
 
+        runs: dict = {}
+
         def V(ch, out_name, env_=None, **kw):
             inp = VerdictInputs(unit=UNIT_F3, lock=kw.pop("lock", lock), decisions=kw.pop("decisions", dec_p),
                                 campaign=kw.pop("campaign", ch["campaign"]), time=kw.pop("time", ch["time"]),
                                 qual=kw.pop("qual", ch["qual"]), out=base / "out" / out_name,
-                                adj_reads=kw.pop("adj_reads", adj_p), v1_dir=kw.pop("v1_dir", v1d),
+                                adj_reads=kw.pop("adj_reads", adj_p), lock_amendment=kw.pop("lock_amendment", amend),
                                 sentences=kw.pop("sentences", v2tor), **kw)
+            runs[out_name] = inp
             try:
                 st, lines, paths = run_verdicts(inp, env_ or env)
                 return ("ok", st, lines, paths)
@@ -10829,41 +10924,62 @@ def _bt_f3_reader(B: _Battery) -> None:
               len(doc.get("counter_rates") or []), cover=["F3R-READER-RATES"])
         refs = {
             "closure-not-in-lock": V(chain, "r1", env_=_bt_env(base)),
-            "no-v1-posting": V(chain, "r2", v1_dir=base / "no-v1"),
             "no-adj-reads": V(chain, "r3", adj_reads=None),
             "wrong-unit-time": V(chain, "r4", time=chain["campaign"]),
             "stub-refused": V(chain, "r5", env_=_bt_env(base, closure_sha256=q3_sha, allow_stub=False)),
-            "v1-of-record-only": V(chain, "r7", v1_dir=v1_rec_only),
-            "v1-posted-FAIL": V(chain, "r8", v1_dir=v1_fail),
             "no-v2-table": V(chain, "r9", sentences=None),
             "v2-placeholder-table": V(chain, "r10", sentences=v2ph),
             "q-f0-input": V(chain, "r11", olmo_states=adj_p),
         }
-        try:
-            run_verdicts(VerdictInputs(unit="Q-F0", lock=lock, decisions=dec_p, campaign=chain["campaign"],
-                                       time=chain["time"], qual=chain["qual"], out=base / "out" / "r12",
-                                       adj_reads=adj_p), env)
-            refs["v1-unit-q-f3-input"] = ("ok", "", [], [])
-        except AnlRefusal as e:
-            refs["v1-unit-q-f3-input"] = ("refused", B.clean(str(e)), [], [])
+        for k_, kw_ in (("v1-unit-q-f3-input", {"adj_reads": adj_p}), ("v1-unit-lock-amendment", {"lock_amendment": amend})):
+            try:
+                run_verdicts(VerdictInputs(unit="Q-F0", lock=lock, decisions=dec_p, campaign=chain["campaign"],
+                                           time=chain["time"], qual=chain["qual"], out=base / "out" / "r12", **kw_), env)
+                refs[k_] = ("ok", "", [], [])
+            except AnlRefusal as e:
+                refs[k_] = ("refused", B.clean(str(e)), [], [])
         (base / "other-lock.md").write_text(lock_text + "x\n", encoding="utf-8")
-        refs["lock-sha"] = V(chain, "r6", lock=base / "other-lock.md")
+        refs["lock-sha"] = V(chain, "r6", lock=base / "other-lock.md", lock_amendment=amendment(
+            "other-lock-amendment.md", _sha256_bytes((lock_text + "x\n").encode("utf-8")), a_sha))
         why_ = {"closure-not-in-lock": "the lock does not name this run's Q-F3 closure sha256",
-                "no-v1-posting": "no committed v1 posting on the posted text", "no-adj-reads": "--adjudication-reads",
+                "no-adj-reads": "--adjudication-reads",
                 "wrong-unit-time": "the time checkpoint is not an ended Q-F3/time gate stage",
                 "stub-refused": "self-test stub", "lock-sha": "lock_sha256 is not the lock's sha256",
-                "v1-of-record-only": "no committed v1 posting on the posted text",
-                "v1-posted-FAIL": "no committed v1 posting on the posted text", "no-v2-table": "needs --sentences",
+                "no-v2-table": "needs --sentences",
                 "v2-placeholder-table": "not an accepted v2 table of record", "q-f0-input": "Q-F0's VERDICTS inputs",
-                "v1-unit-q-f3-input": "Q-F3's VERDICTS inputs only"}
+                "v1-unit-q-f3-input": "Q-F3's VERDICTS inputs only",
+                "v1-unit-lock-amendment": "Q-F3's VERDICTS inputs only"}
         B.chk("Q-F3 reader refusals, each before any pick is interpreted and each for its own reason: the lock not naming the Q-F3 closure (a base-"
-              "closure env); no committed v1 posting on the posted text that PASSed C7's bar (absent, the of-record "
-              "output alone, a FAIL; decision (10')); no v2 table of record, or a placeholder (PIN-V2-24); Q-F0's "
+              "closure env); no v2 table of record, or a placeholder (PIN-V2-24); Q-F0's "
               "inputs given; no adjudication-reads file; a gate checkpoint of the wrong stage; stub provenance outside "
               "the battery path (PIN-30); the campaign's lock sha not the lock's; and a Q-F0 run given Q-F3's inputs",
               all(r_ is not None and r_[0] == "refused" and why_[k_] in r_[1] for k_, r_ in refs.items()),
               {k_: (r_[0], r_[1][:60]) for k_, r_ in refs.items() if not (r_[0] == "refused" and why_[k_] in r_[1])},
               cover=["F3R-READER-REFUSALS"])
+
+        def env_at(at: Path, probs: list[str], data: bytes | None) -> Env:
+            return _bt_env(base, closure_sha256=q3_sha, committed=lambda p: (list(probs), data)
+                           if Path(p).resolve() == Path(at).resolve() else env.committed(p))
+        a3_ = REPO / ADDENDUM_M3_REL
+        for id_, name_, want_, kw_ in (
+                ("M3-ADDENDUM-ABSENT", "ADDENDUM-m3 absent at HEAD", "ADDENDUM-m3 is not committed at HEAD",
+                 {"env_": env_at(a3_, ["absent"], None)}),
+                ("M3-ADDENDUM-OTHER-SHA", "ADDENDUM-m3 committed at another sha256",
+                 "ADDENDUM-m3's sha256 is not the pinned v0.3's", {"env_": env_at(a3_, [], b"another text\n")}),
+                ("M3-AMENDMENT-ABSENT", "no --lock-amendment", "needs --lock-amendment",
+                 {"lock_amendment": None}),
+                ("M3-AMENDMENT-UNCOMMITTED", "an amendment in the tree and not committed",
+                 "the lock's amendment is not committed at HEAD", {"env_": env_at(amend, ["not at HEAD"], None)}),
+                ("M3-AMENDMENT-NOT-NAMING-LOCK", "an amendment naming this file and another lock",
+                 "the lock's amendment does not name the lock's sha256",
+                 {"lock_amendment": amendment("amendment-other-lock.md", "0" * 64, a_sha)}),
+                ("M3-AMENDMENT-NOT-NAMING-ANALYZER", "an amendment naming the lock and LOCK-m-F3 v1.0's analyzer",
+                 "the lock's amendment does not name this run's analyzer sha256",
+                 {"lock_amendment": amendment("amendment-other-analyzer.md", lsha, F3_RECORD_ANALYZER_SHA256)})):
+            r_ = V(chain, id_, **kw_)
+            B.chk(f"Q-F3 reader refusal (ADDENDUM-m3 §2.5 (2)): {name_}, refused for its own reason, nothing written",
+                  r_[0] == "refused" and want_ in r_[1] and not runs[id_].out.exists(), (r_[0], r_[1][:80]), cover=[id_])
+
         def a1_forced_v2(t, s, kind, i, call):
             if t == "A1" and s == 0 and kind == "forced" and i == 0:
                 time.sleep(0.02)                 # the session's recorded time passes the 1e-9 h cap
@@ -10889,6 +11005,23 @@ def _bt_f3_reader(B: _Battery) -> None:
         B.chk("Q-F3 reader: a scaffold hair-trigger STOP on a contrast reasoning line (mf3's writer) is refused without "
               "a PI-stop record (PIN-8 at F3) and analyzed as obtained with one", vs[0] == "refused" and vs2[0] == "ok",
               (vs[0], vs2[0], vs2[1] if vs2[0] != "ok" else ""), cover=["F3R-READER-HAIR"])
+        reg = _bt_m3_regression(base, env, {k_: runs[k_] for k_ in ("complete", "cap0", "hair2")}, v1d)
+        kinds_ = sorted(reg["files"].values())
+        B.chk("regression (ADDENDUM-m3 §2.5 (3), in A-m1 §2.5 (3)'s form): the analyzer LOCK-m-F3 v1.0 names (d347ea0c..., "
+              "10a2bbb's blob, executed in-process) and this file write the same Q-F3_VERDICTS, _secondary, "
+              "_blind-read and _NOT-RUN.json on the battery's chains (complete; capped with no first read; a hair-trigger "
+              "STOP with its PI-stop record), byte for byte apart from exactly analyzer_sha256, inputs.v1_posting_output, "
+              "inputs.addendum_m3 and lock_amendment; on each file that differs, seven planted differences are caught: its "
+              "form alone, one more field at the top level, one inside inputs, each of the four named fields wrong (a "
+              "difference is a STOP)",
+              reg["errors"] == [] and sorted(reg["files"]) == [
+                  "cap0/Q-F3_NOT-RUN.json", "complete/Q-F3_VERDICTS.json", "complete/Q-F3_blind-read.json",
+                  "complete/Q-F3_secondary.json", "hair2/Q-F3_VERDICTS.json", "hair2/Q-F3_blind-read.json",
+                  "hair2/Q-F3_secondary.json"]
+              and kinds_ == ["identical"] * 4 + ["identical but the named fields"] * 3 and reg["planted"] == ["DIFFERENT"] * 21,
+              (reg["errors"][:2], {k_: kinds_.count(k_) for k_ in sorted(set(kinds_))},
+               {k_: reg["planted"].count(k_) for k_ in sorted(set(reg["planted"]))}),
+              cover=["M3-REGRESSION"])
         _BT_STATE["f3_chain"] = chain
         _BT_STATE["f3_doc"] = doc
 
@@ -11064,7 +11197,7 @@ def ganl_commit_problems(committed: Callable[[Path], tuple[list[str], bytes | No
             + sorted(_repo_rel(f) for f in (REPO / "valence_core" / "m").glob("*.py"))
             + sorted(cl["modules"]) + sorted(cl["data"]))
     if f3_cl is not None:
-        rels += ([PLACEHOLDER_V2_REL, ADDENDUM_M1_REL]
+        rels += ([PLACEHOLDER_V2_REL, ADDENDUM_M1_REL, ADDENDUM_M3_REL]
                  + sorted(_repo_rel(f) for f in (REPO / "valence_core" / "mf3").glob("*.py"))
                  + sorted(set(f3_cl["modules"]) - set(cl["modules"])) + sorted(set(f3_cl["data"]) - set(cl["data"])))
     return [x for rel in rels for x in committed(REPO / rel)[0]]
@@ -11130,7 +11263,7 @@ GANL_KEYS = ("analyzer", "battery", "closure", "closure_sha256", "counters", "de
              "flag_of_record", "g_anl_f3", "gate_stop_stages", "not_run_vocabulary", "package_sha256",
              "pending_substates", "pins", "placeholder", "proposal", "schema", "seat_routed", "spec", "stage",
              "templates", "verdict")
-GANL_F3_BLOCK_KEYS = ("addendum", "blind_read", "clock", "counter_c", "counters_q_f3", "f3_closure",
+GANL_F3_BLOCK_KEYS = ("addendum", "addendum_m3", "blind_read", "clock", "counter_c", "counters_q_f3", "f3_closure",
                       "f3_closure_sha256", "gate_stop_stages_q_f3", "pending_unlocked_by_era", "pins",
                       "placeholder_v2", "regression", "regression_report", "seat_ruled", "v1_unchanged", "v2")
 REGRESSION_REPORT = {
@@ -11145,6 +11278,7 @@ def _g_anl_f3_block(res: Mapping) -> dict:
     ad = (REPO / ADDENDUM_M1_REL).read_bytes()
     return {"placeholder_v2": {"path": PLACEHOLDER_V2_REL, "sha256": _sha256_bytes(p2)},
             "addendum": {"path": ADDENDUM_M1_REL, "sha256": _sha256_bytes(ad)},
+            "addendum_m3": {"path": ADDENDUM_M3_REL, "sha256": _sha256_bytes((REPO / ADDENDUM_M3_REL).read_bytes())},
             "clock": {"D1": D1, "D_O_prime": D_O_PRIME, "D2": D2, "era_boundary": ADDENDUM_M1_DATE},
             "f3_closure": res.get("f3_closure"), "f3_closure_sha256": res.get("f3_closure_sha256"),
             "regression": res.get("regression"), "regression_report": REGRESSION_REPORT,
@@ -11277,7 +11411,7 @@ def main(argv: list[str] | None = None) -> int:
     v.add_argument("--lock", required=True)
     v.add_argument("--decisions", required=True)
     for a in ("campaign", "time", "qual", "adjudication", "pi-stop", "olmo-states", "sentences", "flag-source", "out",
-              "adjudication-reads", "v1-dir"):
+              "adjudication-reads", "lock-amendment"):
         v.add_argument(f"--{a}", default=None)
     n = sub.add_parser("not-run", help="a Clock / dose NOT-RUN record")
     n.add_argument("--unit", required=True)
@@ -11325,7 +11459,7 @@ def main(argv: list[str] | None = None) -> int:
                                 sentences=_cli_path(args.sentences) if args.sentences else None,
                                 flag_source=_cli_path(args.flag_source) if args.flag_source else None,
                                 adj_reads=_cli_path(args.adjudication_reads) if args.adjudication_reads else None,
-                                v1_dir=_cli_path(args.v1_dir) if args.v1_dir else None)
+                                lock_amendment=_cli_path(args.lock_amendment) if args.lock_amendment else None)
             st, lines, _ = run_verdicts(inp, env)
         elif args.cmd == "not-run":
             st, lines, _ = run_not_run(args.unit, _cli_path(args.record, True), _cli_path(args.time) if args.time else None,
