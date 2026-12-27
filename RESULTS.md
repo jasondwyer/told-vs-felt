@@ -21,6 +21,22 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-27 — **The seat's read of LOCK-m-F3 v1.1's draft and its answers on G-FID-s's pre-read block, both routed by
+  the PI: "Route as given. I am not yet done with the page".** Notes only. Nothing ran on the pod; no blind file was
+  opened.
+  - **The PI's words, the authority:** `results/raw/2026-12-27_m-v1_1-draft-read-and-s-gfid_pi-routing.md`
+    (`87975287…3204`).
+  - **m:** the draft stands (`results/raw/2026-12-27_lock-m-f3-v1_1-draft-read_design-to-code_answers.md`,
+    `4748713f…da05`, which answers Code's `results/raw/2026-12-26_lock-m-f3-v1_1-draft_code-to-design.md`,
+    `a8b11775…2aa6`; both committed here). The final is the draft with its preprint row filled and nothing else
+    changed. The decisions file gains one item, item (d) of the PI's amendment of 2026-12-23, in four entries. v1.1's
+    commit is the PI's word once the page is final, and the VERDICTS session a separate word after it.
+  - **s:** G-FID-s is GO with the start on the PI's word, the hourly price first: the cap 6,000,000 ms, α 0.01/31 per
+    test, p0 and the intraclass correlation per arm group, and the ceiling from the calibration's fifth-largest
+    level. Its records stay blind until s's VERDICTS. The seat's answers and Code's block are committed with the
+    package, before the sitting (the routing's item 17).
+  - **Next:** G-FID-s's package; the PI's page.
+
 - 2026-12-26 — **The seat's build read of ADDENDUM-m3's round and its ruling on the s pause 0, both routed by the PI:
   "Route as given — the seat's defaults stand on every item."** Notes only. Nothing ran on the pod; no blind file was
   opened.
