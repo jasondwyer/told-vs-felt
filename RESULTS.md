@@ -21,6 +21,23 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-26 — **The seat's build read of ADDENDUM-m3's round and its ruling on the s pause 0, both routed by the PI:
+  "Route as given — the seat's defaults stand on every item."** Notes only. Nothing ran on the pod; no blind file was
+  opened.
+  - **Routed:** `results/raw/2026-12-26_addendum-m3-round-build-read_design-to-code_answers.md` (`fa9e764d…7792`),
+    which answers Code's block `results/raw/2026-12-25_addendum-m3-round_code-to-design.md` (`72d87c9c…0be5`), and
+    `results/raw/2026-12-26_s-step11-pause-0-ruling_design-to-code_answers.md` (`c1897765…c85f`). The PI's words, the
+    authority: `results/raw/2026-12-26_m3-build-read-and-s-pause-0_pi-routing.md` (`1901bfff…7ceb`).
+  - **m:** the round's build, `04b2f0c` and `5c2efc7`, stands. LOCK-m-F3 v1.1 is to be drafted with its preprint line
+    pending the PI's page, and goes to the seat for its read; its commit is the PI's word. On a hit only, one dated
+    sentence in the VERDICTS entry. The `f1-corr-line` bar stays. The seat's dated notes go in v1.1's entry.
+  - **s:** pause 0 is not cleared, no arm goes out and no ruling file is written. v1.0's campaign ends at it, and its
+    1,519 records are archived blind at the close's hashes and never read. G-FID-s, the fidelity calibration, is GO:
+    Code's pre-read block, the seat's read, then a start on the PI's word, the price first. LOCK-s v1.1 is GO with the
+    fidelity rule those numbers pick, then G-ANL-s again and sitting 3 from the first read. The tool of Q3 is not
+    licensed now. n's ledger (90) carries to s.
+  - **Next:** the draft of LOCK-m-F3 v1.1, and G-FID-s's pre-read block, each to the seat.
+
 - 2026-12-25 — **G-ANL-F3 — re-run under ADDENDUM-m3: PASS, 532/532. The regression against the analyzer LOCK-m-F3
   v1.0 names PASSES.** `data/m/gates/G-ANL-F3.json`, sha256
   `03972d5f0fbe225c1cba8ea09ba07775ec55485d2f00d9a5c759f4b97784d613`, is written once, on commit (a),
