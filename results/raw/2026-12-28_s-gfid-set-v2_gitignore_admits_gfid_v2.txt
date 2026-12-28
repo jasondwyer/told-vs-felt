@@ -1,0 +1,87 @@
+
+# PROPOSAL-s's G-FID-s (the seat's answers of 2026-12-27 and its answers on the false pauses of that day;
+# scripts/s_sessions.py gfid; LOCK-s v1.0 as committed): its set of record, data/s/gfid/set/ (the 200 plans under
+# s-gfid| keys, the two position lists and the list of record, spread, made by scripts/s_gfid_set.py) and
+# data/s/gfid/ids/ (the set's rendering, with MANIFEST.json), committed with the package; its readable report,
+# data/s/gfid/gfid_report.json, and under data/s/ckpt/gfid/ the store's 59 files (identity.json, units.jsonl,
+# invocations.jsonl and the 56 records files, one per arm and direction) with the stage's two blind outputs beside
+# them (gfid_tables.json and gfid_stage.json, blind with the records until s's VERDICTS), written on the box, copied
+# back by name and hash and committed by path at the close, before the pod stops. Record, not cache (ledger 27). The
+# capture arrays (775 .npy) stay on the volume, named by sha256 in captures_list.sha256, and are never committed.
+# Named one by one; anything else under data/s/gfid/ or data/s/ckpt/gfid/ stays ignored.
+!/data/s/gfid/
+/data/s/gfid/*
+!/data/s/gfid/set/
+/data/s/gfid/set/*
+!/data/s/gfid/set/plans.jsonl
+!/data/s/gfid/set/positions.json
+!/data/s/gfid/set/units_spread.json
+!/data/s/gfid/ids/
+/data/s/gfid/ids/*
+!/data/s/gfid/ids/MANIFEST.json
+!/data/s/gfid/ids/segments.json
+!/data/s/gfid/ids/passages.jsonl
+!/data/s/gfid/gfid_report.json
+!/data/s/ckpt/gfid/
+/data/s/ckpt/gfid/*
+!/data/s/ckpt/gfid/A__valence.jsonl
+!/data/s/ckpt/gfid/B__valence.jsonl
+!/data/s/ckpt/gfid/C__none.jsonl
+!/data/s/ckpt/gfid/Cs__none.jsonl
+!/data/s/ckpt/gfid/D__none.jsonl
+!/data/s/ckpt/gfid/Ds__none.jsonl
+!/data/s/ckpt/gfid/P_A__valence.jsonl
+!/data/s/ckpt/gfid/P_B__valence.jsonl
+!/data/s/ckpt/gfid/R_A__rand_00.jsonl
+!/data/s/ckpt/gfid/R_A__rand_01.jsonl
+!/data/s/ckpt/gfid/R_A__rand_02.jsonl
+!/data/s/ckpt/gfid/R_A__rand_03.jsonl
+!/data/s/ckpt/gfid/R_A__rand_04.jsonl
+!/data/s/ckpt/gfid/R_A__rand_05.jsonl
+!/data/s/ckpt/gfid/R_A__rand_06.jsonl
+!/data/s/ckpt/gfid/R_A__rand_07.jsonl
+!/data/s/ckpt/gfid/R_A__rand_08.jsonl
+!/data/s/ckpt/gfid/R_A__rand_09.jsonl
+!/data/s/ckpt/gfid/R_A__rand_10.jsonl
+!/data/s/ckpt/gfid/R_A__rand_11.jsonl
+!/data/s/ckpt/gfid/R_A__rand_12.jsonl
+!/data/s/ckpt/gfid/R_A__rand_13.jsonl
+!/data/s/ckpt/gfid/R_A__rand_14.jsonl
+!/data/s/ckpt/gfid/R_A__rand_15.jsonl
+!/data/s/ckpt/gfid/R_A__rand_16.jsonl
+!/data/s/ckpt/gfid/R_A__rand_17.jsonl
+!/data/s/ckpt/gfid/R_A__rand_18.jsonl
+!/data/s/ckpt/gfid/R_A__rand_19.jsonl
+!/data/s/ckpt/gfid/R_A__rand_20.jsonl
+!/data/s/ckpt/gfid/R_A__rand_21.jsonl
+!/data/s/ckpt/gfid/R_A__rand_22.jsonl
+!/data/s/ckpt/gfid/R_A__rand_23.jsonl
+!/data/s/ckpt/gfid/R_B__rand_00.jsonl
+!/data/s/ckpt/gfid/R_B__rand_01.jsonl
+!/data/s/ckpt/gfid/R_B__rand_02.jsonl
+!/data/s/ckpt/gfid/R_B__rand_03.jsonl
+!/data/s/ckpt/gfid/R_B__rand_04.jsonl
+!/data/s/ckpt/gfid/R_B__rand_05.jsonl
+!/data/s/ckpt/gfid/R_B__rand_06.jsonl
+!/data/s/ckpt/gfid/R_B__rand_07.jsonl
+!/data/s/ckpt/gfid/R_B__rand_08.jsonl
+!/data/s/ckpt/gfid/R_B__rand_09.jsonl
+!/data/s/ckpt/gfid/R_B__rand_10.jsonl
+!/data/s/ckpt/gfid/R_B__rand_11.jsonl
+!/data/s/ckpt/gfid/R_B__rand_12.jsonl
+!/data/s/ckpt/gfid/R_B__rand_13.jsonl
+!/data/s/ckpt/gfid/R_B__rand_14.jsonl
+!/data/s/ckpt/gfid/R_B__rand_15.jsonl
+!/data/s/ckpt/gfid/R_B__rand_16.jsonl
+!/data/s/ckpt/gfid/R_B__rand_17.jsonl
+!/data/s/ckpt/gfid/R_B__rand_18.jsonl
+!/data/s/ckpt/gfid/R_B__rand_19.jsonl
+!/data/s/ckpt/gfid/R_B__rand_20.jsonl
+!/data/s/ckpt/gfid/R_B__rand_21.jsonl
+!/data/s/ckpt/gfid/R_B__rand_22.jsonl
+!/data/s/ckpt/gfid/R_B__rand_23.jsonl
+!/data/s/ckpt/gfid/gfid_stage.json
+!/data/s/ckpt/gfid/gfid_tables.json
+!/data/s/ckpt/gfid/identity.json
+!/data/s/ckpt/gfid/invocations.jsonl
+!/data/s/ckpt/gfid/units.jsonl

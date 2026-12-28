@@ -21,6 +21,26 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-28 — **s — step 11: G-FID-s's launch set v2, filled at `4944193` and COMMITTED before the sitting**
+  (the package's entry, below; items 13 and 15 of the PI's first routing of 2026-12-27). Laptop only; nothing ran on
+  the pod.
+  - **The fill:** `fill_gfid_v2.sh` at `4944193`: the wrapper's eight pins and one line of the command; the
+    manifest's 48 paths from the commit's archive, where `hashes` was equal to the set's and the self-test passed
+    (571 of 571).
+  - **The set,** each file at `results/raw/2026-12-28_s-gfid-set-v2_<name>`, the seal `a57dbb47…e80f`
+    (the sha256 of their nine `shasum` lines):
+    - `chain_cmd_gfid_spread_v2.txt` (`7f6227c6…cd12`, 1 line)
+    - `chain_files_gfid_v2.txt` (`38fb5362…d5a0`, 849 lines)
+    - `chain_gfid_v2.sh` (`a5030d30…9769`, 390 lines)
+    - `chain_hashes_gfid_v2.txt` (`6b78cc57…aca9`, 13 lines)
+    - `chain_manifest_gfid_v2.txt` (`6b99bea7…2d72`, 48 lines)
+    - `chain_note_gfid_v2.md` (`909168a6…a530`, 398 lines)
+    - `gitignore_admits_gfid_v2.txt` (`ad637562…53e7`, 87 lines)
+    - `join_gfid_v2.sh` (`232c7e40…d9da`, 196 lines)
+    - `place_gfid_v2.sh` (`d0da21fe…34d4`, 148 lines)
+  - **Next:** the sitting on the PI's word, the hourly price first; the box runs `4944193`, on the list
+    spread.
+
 - 2026-12-28 — **s — step 11: G-FID-s's package, on the PI's two routings of 2026-12-27 (section S, items 6–14 and 17,
   of the seat's answers of that day; section S, items 1–8, of its answers on the false pauses): the set of 200 plans,
   its positions and its list, spread, on 136 sessions; stage `gfid`; its report as one pure function over the trials,
