@@ -21,6 +21,18 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-28 — **s — step 11: G-FID-s's pod stopped on message 5 after the close `86779db` landed; its stop record
+  committed. LOCK-s v1.1 waits for the seat's read of G-FID-s's numbers.** Notes only; no blind file was opened.
+  - **The stop:** pod emw1e4embiwe9b, by the pod session, with no ask (message 5: "Yes, auto-stop the pod after a
+    clean copy-back. Put it on record"), once every condition of the launch set's note had been read as held. EXITED
+    in the stop's own response, in the pod session's two read-backs, and in the coordinating session's read after
+    them. The record: `results/raw/2026-12-28_s-gfid-start3_stop-record.md` (`1865029a…23fb`, 60 lines). It declares
+    no departure. Nothing on the volume was removed: the copy, the store and the 775 arrays stay there.
+  - **Next:** the seat's read of G-FID-s's report in full, and its answers to Q1 to Q4 of Code's block
+    `results/raw/2026-12-28_s-gfid-numbers_code-to-design.md` (`b4108956…b1f1`), placed untracked for it and
+    committed with them. Beside that read Code builds v1.1's code in scratch, as the block declares: nothing of it is
+    committed, and no lock text is written, before the answer to Q1. A new start is the PI's word.
+
 - 2026-12-28 — **s — step 11: G-FID-s, the fidelity calibration, COMPLETE under LOCK-s v1.0 as committed (the chain's
   exit 0) on pod emw1e4embiwe9b, start 3: the list of record's 62 files placed and committed before the pod stops,
   with the sitting's raws.**
