@@ -21,6 +21,23 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-28 — **The seat's read of the side thread's working paper, routed by the PI: "Route as given. Seat's
+  defaults"; and the PI's go-ahead for G-FID-s's start.** Notes only; no blind file was opened.
+  - **The PI's words, the authority:** `results/raw/2026-12-28_working-paper-seat-read_pi-routing.md`
+    (`6c127c34…b926`), both messages.
+  - **The raw,** committed here (its §9 item 6):
+    `results/raw/2026-12-28_working-paper-seat-read-and-values-check_design-to-code_answers.md` (`b22714e2…a419`).
+  - **Items 1 and 2, at the seat's defaults:** the working paper is a write-up in the class of the Research Note of
+    2026-10-27 and not a posting, so decision (17) stands. It is posted only after the raw's §2 A1 to A4 are changed,
+    §4's values-check has run on the bytes to be posted, and §5's dated note is committed and pushed.
+  - **Items 3 and 4, later:** the values-check on the PI's word, after the side thread's changes; then the dated note.
+  - **Item 5 is open:** a release of `main` for a Zenodo version is left to the PI's own yes or no.
+  - **For A2, the date of the flip:** the repository has been public since 2026-11-04, the PI's calendar date
+    (`results/raw/2026-11-04_note-release-zenodo.md`, its head and section 1, committed at `e0693ea`).
+  - **G-FID-s's start:** Code had told the PI, with the hourly price, that it was ready and waited on their go-ahead
+    alone; the second message covers it. The sitting's record is its close's entry.
+  - **Next:** G-FID-s's sitting; the side thread's changes.
+
 - 2026-12-28 — **s — step 11: G-FID-s's launch set v2, filled at `4944193` and COMMITTED before the sitting**
   (the package's entry, below; items 13 and 15 of the PI's first routing of 2026-12-27). Laptop only; nothing ran on
   the pod.
