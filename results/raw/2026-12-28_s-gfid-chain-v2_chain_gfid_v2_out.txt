@@ -1,0 +1,29 @@
+chain gfid v2: the list spread; the work folder /workspace/nsite/work-gfid-v2, new; the commands' TMPDIR /tmp/gfid-tmp-work-gfid-v2, new, on the local disk
+== 0 the set and the copy
+chain_manifest_gfid_v2.txt: sha256 6b99bea749270b064ad9e4ab9fe4f0fbebe56f2d1eb552cea57b60dc14fe2d72, as pinned
+chain_hashes_gfid_v2.txt: sha256 6b78cc57497f568881b1e9e29f907904f2a55e2a3933c7b0f3bba5da7f67aca9, as pinned; the package 14b81969a69c0143e950060b3da0e82448699c47e1e1ba434c1e6b214177f726, the closure 287b112e5d2e07aa5cb47b4f1ed6ea6bf01fcbb8baf455fc2020b5832fad7d89
+git version 2.43.0
+the copy: HEAD 49441931263e846de118faf93704fc6f20e6ecb6; scripts/s_sessions.py blob 1249a77a0dd079ab24f791b55274581816b5d98a, sha256 52e918f9713b8b83540a5b85362171f8a671c312a0578c2d991ac9b1ba72160c, as pinned; data/s/gfid/set/units_spread.json at 0a12687d916d91cd20e17791401fed0b5198f24acd422b2bc738866abbd05bc1, as pinned; data/s/ckpt/gfid and the three outputs absent; clean
+RUNPOD_POD_ID: emw1e4embiwe9b (the stage checks it)
+CUBLAS_WORKSPACE_CONFIG before this script: :4096:8; exported now as :4096:8
+== 1 the manifest: shasum -a 256 -c in the copy, 48 lines
+manifest: 48 of 48 OK
+== 2 the self-test (TMPDIR on the local disk)
+selftest: exit 0, 33 s
+selftest: SELFTEST: ALL PASS (571 of 571), as predicted
+== 3 hashes, against the set's (cmp)
+hashes: exit 0, 0 s
+hashes: equal to the set's
+the copy after the self-test and hashes: clean
+== 4 the lock: LOCK-s.md in the copy (LOCK-s v1.0 as committed, the seat's Q8)
+the lock: sha256 bbfd3a7bfe426375672d5e5ab510e46a838bf16db91b6c506957c3f8a250a356, as pinned; 'lock: LOCK-s v1.0' 1 time(s)
+== 5 G-FID-s: gfid --list spread, in the copy, data/s/ckpt/gfid/ with its two blind outputs and data/s/gfid/'s report
+gfid: exit 0, 7498 s
+gfid: its END line, the list spread and the three outputs at their sha256s: G-FID-s END COMPLETE list spread 0a12687d916d91cd20e17791401fed0b5198f24acd422b2bc738866abbd05bc1 gfid_report.json 5c08e1fc37a163cda7a05fb45b20767a4ee6f2d330a22380db92f35c91ad198c gfid_tables.json 71083f7a435ebc45037ffabdd04719189e6888a676affecb8cf2336a7a0d293a gfid_stage.json c0c0ed81f7462d5a07eb370315991da509e248695d957c1d08ac7c936cd4af30
+== 6 the lists, each name where it exists, never a listing: the list of record's 62, the captures' 775
+the list of record: 62 of 62 names
+the captures' list: 775 of 775 names
+== 7 the end
+the copy at the end, outside data/s/ckpt/gfid and data/s/gfid/gfid_report.json: clean
+the commands' TMPDIR removed, empty
+CHAIN gfid v2 END: pre PASS; gfid 0 COMPLETE; list spread; report 5c08e1fc37a163cda7a05fb45b20767a4ee6f2d330a22380db92f35c91ad198c; tables 71083f7a435ebc45037ffabdd04719189e6888a676affecb8cf2336a7a0d293a; stage c0c0ed81f7462d5a07eb370315991da509e248695d957c1d08ac7c936cd4af30; record 62 of 62; captures 775 of 775; copy clean; exit 0

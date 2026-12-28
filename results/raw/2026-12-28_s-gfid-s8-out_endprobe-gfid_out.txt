@@ -1,0 +1,6 @@
+git --version: git version 2.43.0
+the probe: /workspace/nsite/probe-gfid-v2 at <MUST> 49441931263e846de118faf93704fc6f20e6ecb6, detached, sparse in n's patterns: /* !/data/m[f]3/ !/data/*/ckpt/ !/data/*/reports/ 
+run 1: exit 0, 0 line(s)
+run 2: exit 0, 1 line(s)
+  | !! data/s/gfid/stray.json
+PROBE OK: the end form on the box's git: no line with the store and the report excluded; one line '!! data/s/gfid/stray.json' with a stray; the probe's folder stays

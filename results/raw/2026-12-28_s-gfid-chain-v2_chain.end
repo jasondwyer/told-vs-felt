@@ -1,0 +1,1 @@
+CHAIN gfid v2 END: pre PASS; gfid 0 COMPLETE; list spread; report 5c08e1fc37a163cda7a05fb45b20767a4ee6f2d330a22380db92f35c91ad198c; tables 71083f7a435ebc45037ffabdd04719189e6888a676affecb8cf2336a7a0d293a; stage c0c0ed81f7462d5a07eb370315991da509e248695d957c1d08ac7c936cd4af30; record 62 of 62; captures 775 of 775; copy clean; exit 0

@@ -21,6 +21,131 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-28 — **s — step 11: G-FID-s, the fidelity calibration, COMPLETE under LOCK-s v1.0 as committed (the chain's
+  exit 0) on pod emw1e4embiwe9b, start 3: the list of record's 62 files placed and committed before the pod stops,
+  with the sitting's raws.**
+  - **The authority:** the PI's two routings of 2026-12-27
+    (`results/raw/2026-12-27_m-v1_1-draft-read-and-s-gfid_pi-routing.md`, items 6 to 17, as
+    `results/raw/2026-12-27_s-gfid-false-pauses_pi-routing.md` amends them) and the PI's start word, "Start the pod"
+    (PI date 2026-12-28), typed in the pod session after the hourly price was stated (no figure here). An earlier
+    start call, made on the PI's message of that day as relayed (the routing raw at `c97b879`), was refused by the pod
+    session's own app before it reached Runpod and changed nothing (the start record, section 1). Message 5, "Yes,
+    auto-stop the pod after a clean copy-back. Put it on record" (LOCK-s v1.0 section 8). The sitting's other numbers
+    are the grant's (the coordinating session's): the end-wait's budget 21600 s, one wait, on its lapse a report and
+    the PI's word; the abort's wait 120 s; the rental 9 h.
+  - **Commits:** the box ran `49441931263e846de118faf93704fc6f20e6ecb6`, the package's commit and the bundle's MAIN,
+    10 commits after `1c6487c78c79c5e82fae437f5d83434f189acb32`; the launch set as filled is the nine raws of
+    `404195c53a9fcf217e66c57b2db43da076b212f5`, before the sitting; this commit's parent is
+    `c97b879500ed97af977f1c150c8d6ddbd894c417`.
+  - **The pod session's laptop work** (model-free; WORKFLOW v2.0 section 5), by sha256, none of it committed: the kit
+    gfid v2's seal `2bc32d77daa04b0620b8a897976e0df2c16ea1bc7a4a5a54efdbdb516791988f` (40 files); the bundle
+    `fa1e5033d7b757e3f8c477d1c832c2412762f4b5e6b51db7c4a127d7c6838026` (1,309,496 bytes); the filled call list
+    `c6b25f9163c6c59082c13cdd54a1d767d9af6c3b0b11f838f30017138670e85a` (120 lines).
+  - **(a) The restart test,** the sitting's gate before the chain (the set's note, section 3), as the restart record
+    gives it: PASS. (i) INTEGRITY exit=0 with its PASS line, 51 of the manifest's 51 ok lines over 5 entries, n's
+    entry 22 of its 22 at its files_aggregate_sha256 `36f05404…0fdb`; (ii) BACKEND exit=0, the artifact
+    `1dd9199f…d3c1` IDENTICAL to HEAD's `data/olmo/determinism_base_h100-sxm.json`, so the identifier
+    `4ed3f2c70fe8afbf` by byte identity; the pod id emw1e4embiwe9b in both forms; in
+    `/workspace/respawn_2026-12-28_r1/`.
+  - **(b) The set-up** (calls 9-15; the chain record, sections 1-6): the bundle at its sha256 on the box; SYNC OK,
+    `refs/bundles/gfid-sync-v2` at MAIN, the box's checkout on main and clean before and after; COPY OK,
+    `copy-gfid-4944193/` at MAIN, the index's flags 2098 tagged H and 0 others, the driver at blob `1249a77a…d98a` and
+    sha256 `52e918f9…160c`, the store and the report absent; the set's four files at their pins; PROBE OK on the box's
+    git 2.43.0; PREFLIGHT OK, 151,124,967,424 bytes available on /workspace (the package's entry expected about 140
+    GB) and 32,195,645,440 on /tmp; LAUNCH OK, PID 1082 leading its own group and session.
+  - **(c) The run** (the READ files, raws below; `gfid.log` and `gfid.err` read after flag 8's screen (the set's note,
+    section 13, item 4) and the kit's own count were 0, the report after the join's EQUAL): the wrapper's out file, 29
+    lines: the manifest 48 of 48 OK; the self-test exit 0 in 33 s, its last line `SELFTEST: ALL PASS (571 of 571)`, as
+    predicted; `hashes` exit 0, equal to the set's; the copy clean after both; the lock `bbfd3a7b…a356` as pinned; the
+    stage exit 0 in 7,498 s, its END line naming the list spread at its pin and the three outputs at their files'
+    sha256s; the list of record 62 of 62 names and the captures' list 775 of 775; the copy clean at the end outside
+    the store and the report; the commands' TMPDIR removed, empty; `chain.end` and `chain_gfid_v2.exit` agree (exit
+    0).
+  - **`gfid.log`** (2,896 lines, each in one of the stage's printed forms; `gfid.err`, 2 lines, the weights' loading
+    bar and a deprecation warning of `transformers`): the driver `52e918f9…160c`, the lock `bbfd3a7b…a356` and the
+    package `14b81969…f726`, its closure of 11 files `287b112e…7d89`, each HEAD's bytes; the cap 6,000,000 ms of the
+    records' summed durations, not of wall time, the stage's own constant, measured from 0; the identifier
+    `8264f719efd347a9` before any weights load (its bridge to `4ed3f2c70fe8afbf`); 200 plans of G-FID-s's set
+    `3d04e0b9…8c9e`, their rendering `8ac8be64…7078`, 25 directions; the identity
+    `a12687b52a417b12f35d1c1c9b4cbddbcf432f3457d20901cc7e50adec78800e` (the list spread `0a12687d…5bc1`, 192 units, 8
+    non-shard files at the manifest's sha256s); G-VER (s) PASS before any read, on the set (not of record); the load
+    in 24,667 ms, the provenance at the identifier; 2,880 per-call lines, each in the masked form `rel/TAU <blind>
+    ms`, over launch indices 0 to 5,183, 5,184 reads in all (the 4,928 trials and 256 check reads); their milliseconds
+    sum to 2,784,365 of the cap's 6,000,000 (46.41 %); RUNNER-CHECK `equal` (the runner's own counts against the
+    tables' recount); no pause line; the END line, `G-FID-s END COMPLETE`.
+  - **The report,** `data/s/gfid/gfid_report.json`
+    (`5c08e1fc37a163cda7a05fb45b20767a4ee6f2d330a22380db92f35c91ad198c`, schema `s-gfid-report-v2`, the one readable
+    output, pooled and by arm group; read by named field from back/'s copy): end_state `COMPLETE`, 4,928 of 4,928
+    trials, 0 not finite; by arm A 288, B 256, C 144, Cs 144, D 144, Ds 144, P_A 288, P_B 256, R_A 1,728, R_B 1,536;
+    773 trials repeat an earlier one's ids and kind with no injection. Its counts, by the seat's §3 (`edad764b…21f2`,
+    as `d5715655…133f` amends it): 393 of 4,928 trials above TAU on levels (7.97 %; 393 raw); TAU_abs at level 12
+    (0.09375 nat), rank 4,879 of 4,928; L₅ at level 20 (0.15625 nat); C and the identity bound 0.3125 nat, 0 trials
+    above it, 0 above 0.25 nat.
+  - **The terms, as the stage computed them,** its selected branch `rel` (level/scale above TAU: the pooled rate is at
+    or below 1/4), by arm group: unsteered 78 of 576, p0 79/578, ρ 0.0608 (own 0.0608, pooled 0.0413); valence 87 of
+    1,088, p0 88/1,090, ρ 0.0587 (own 0.0587, pooled 0.0413); random 228 of 3,264, p0 229/3,266, ρ 0.0413 (own 0.0113,
+    pooled 0.0413); the random group's direction term 0.0184, from ρ̂ 0.0045 over its 24 direction blocks. On the
+    other statistic, `nats` (level above TAU_abs): unsteered 11 of 576, p0 12/578, ρ 0.0232; valence 12 of 1,088, p0
+    13/1,090, ρ 0.0232; random 15 of 3,264, p0 16/3,266, ρ 0.0232. The report's figures were derived again from its
+    counts and sorted lists and the committed list by the coordinating session's own tool, written apart from the
+    package (`after_run2.py` `31f64500…a3b2` over `expect2.py` `33dfec81…7c35`, in scratch, not committed): equal.
+    What needs a trial's own values, which are blind (the counts above TAU themselves, the raw counts, the
+    percentiles, the repeats), rests on the stage's report alone. The branch and the numbers for LOCK-s v1.1 are the
+    seat's to name after its read of the report in full (the raw `edad764b…21f2`, §0, item 9; the routing's item 16);
+    this entry adjudicates nothing.
+  - **(d) The close, by step** (calls 16-22, the pod session's; the chain record, sections 7-9): the end-wait on PID
+    1082 alone, every 180 s, ended at check 44 (7,790 s; 0 without an answer); the after-run CLEAR (no interpreter
+    job, no `s_sessions.py` process, no GPU compute app); `read`, the 12 READ names of the out and work folders back
+    by name, each OK by `shasum -c` against the box's sha256, the address and port 0; `stage`, the list of record's 62
+    files into the staging folder, 62 of 62 OK at both ends; `screen`, each count 0; `join`, EQUAL; `count2`, the
+    report at the list's digest in the staging folder and in back/. No array is copied at any end (the seat's Q7, D2).
+  - **The placement and this commit** (the coordinating session's): `place_gfid_v2.sh` (`d0da21fe…34d4`, bash 5)
+    placed the list's 62 files at their paths, each at the list's sha256; this commit holds them, the raws below and
+    this entry, by path, before the pod stops; no array is staged; `.gitignore` and `.gitattributes` do not change.
+    The 61 files under `data/s/ckpt/gfid/` (the store's 59 and the two blind outputs beside them) were copied, checked
+    and placed by name and sha256 alone and stay closed until s's VERDICTS.
+  - **What stays on the volume,** nothing removed (the chain record, section 12; the restart record, section 8):
+    `gfid-set-v2/`, `sync-gfid-v2/` (its ref, `refs/bundles/gfid-sync-v2`, is in the box's checkout), the copy
+    `copy-gfid-4944193/` with its store (the 775 arrays among it) and its report, `probe-gfid-v2/`, `out-gfid-v2/` and
+    `work-gfid-v2/` under `/workspace/nsite/`; `/workspace/respawn_2026-12-28_r1/`; the models folder's
+    `determinism_base.json` as (ii) wrote it. The list of record
+    `0e5c485e28a3b96c6ffea87815999b4a134fa7905b1d100f6012dc7dfe55f6bf` and the captures' list
+    `7203bedbcd6d89cd57e3322b1b2624f65d9045ff5ececfd244d463c9b043db24` pin the volume's files.
+  - **The raws,** under `results/raw/`, each byte for byte as the pod session's laptop holds it (the READ files at the
+    box's sha256s): the start, restart and chain records, the end check's probe's record and the 12 READ files; with
+    them the values-check's report:
+    - `2026-12-28_s-gfid-start3_start-record.md` (`4be27aa3…472f`, 64 lines)
+    - `2026-12-28_s-gfid-start3_restart-record.md` (`e84e1f8d…bbfa`, 98 lines)
+    - `2026-12-28_s-gfid-start3_chain-record.md` (`4ecbcb0c…f4b8`, 105 lines)
+    - `2026-12-28_s-gfid-s8-out_endprobe-gfid_out.txt` (`11abb3d2…67fd`, 6 lines)
+    - `2026-12-28_s-gfid-chain-v2_chain_gfid_v2_out.txt` (`a4d6a08c…0f08`, 29 lines)
+    - `2026-12-28_s-gfid-chain-v2_chain_gfid_v2.exit` (`28d3b9e8…c320`, 1 line)
+    - `2026-12-28_s-gfid-chain-v2_chain.end` (`051ac5c6…a6c6`, 1 line)
+    - `2026-12-28_s-gfid-chain-v2_manifest.log` (`639ad9c9…cb04`, 48 lines)
+    - `2026-12-28_s-gfid-chain-v2_selftest.log` (`95e022eb…bc57`, 572 lines)
+    - `2026-12-28_s-gfid-chain-v2_selftest.err` (`e3b0c442…b855`, 0 lines)
+    - `2026-12-28_s-gfid-chain-v2_hashes.log` (`6b78cc57…aca9`, 13 lines)
+    - `2026-12-28_s-gfid-chain-v2_hashes.err` (`e3b0c442…b855`, 0 lines)
+    - `2026-12-28_s-gfid-chain-v2_gfid.log` (`7731e9b6…98b7`, 2,896 lines)
+    - `2026-12-28_s-gfid-chain-v2_gfid.err` (`907d3c2e…59c0`, 2 lines)
+    - `2026-12-28_s-gfid-chain-v2_gfid_record.sha256` (`0e5c485e…f6bf`, 62 lines)
+    - `2026-12-28_s-gfid-chain-v2_captures_list.sha256` (`7203bedb…db24`, 775 lines)
+    - `2026-12-28_s-step11-gfid-close_valuescheck.md` (`73c959bf…64b9`, 37 lines)
+  - **The values-check** (one blind subagent, read-only, which wrote no file; its report, recorded by the coordinating
+    session, is the last raw): 8 points, none on a figure: one wrong (a citation), two unsupported, five of wording;
+    232 items confirmed by its own count, ρ derived again for both statistics with its own code. Seven were corrected;
+    the eighth, who names the branch and the numbers, stands with the source the check's folder had lacked. The raw
+    says what was done with each.
+  - **Departures** (WORKFLOW v2.0 section 4): none in the sitting: the start and restart records declare none, and so
+    does the chain's, which points back to the pod session's two commands of 2026-12-27 that held the store folder's
+    name, declared in the package's entry (below, at `4944193`). Declared beside it, from a scan of the two sessions'
+    commands since that commit for that name outside an exclusion: the pod session none, the coordinating session one.
+    It edited a note in that session's own memory folder, in whose text the name stands, and printed the note's head;
+    it gave no path into a closed folder; the checkout was at `404195c`.
+  - **Next:** the pod's stop on message 5 once this commit has landed, with the pod session's stop record; then the
+    report to the seat for its read in full (Code's block); then LOCK-s v1.1's draft with the numbers the seat names,
+    its commit on the PI's word, G-ANL-s's re-run, and the campaign from read 1 on the PI's word.
+
 - 2026-12-28 — **The seat's read of the side thread's working paper, routed by the PI: "Route as given. Seat's
   defaults"; and the PI's go-ahead for G-FID-s's start.** Notes only; no blind file was opened.
   - **The PI's words, the authority:** `results/raw/2026-12-28_working-paper-seat-read_pi-routing.md`
