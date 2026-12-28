@@ -5,6 +5,10 @@ P8's mapping: every main arm's session s takes main plan s; every R_A and R_B se
 plan i. The fidelity sample: ``s-fid``, the first 16 of a keyed permutation of 0..159, every arm's session s
 together; ``s-fid|R``, the first 4 of a keyed permutation of 0..39, every direction's and both forms' session i
 (v0.2 §2.4). Both are m:159's key function (``valence_core.m.keys.stream``), its known answer asserted first.
+
+G-FID-s's set (the seat's answers of 2026-12-27, §0 item 1): 200 plans of the same form from the same generator under
+keys ``s-gfid|...`` (``scripts/s_gfid_set.py``), read by its own sha256 (``load_set``) with the same per-plan checks;
+it never stands in for the plans of record, and they never for it.
 """
 from __future__ import annotations
 
@@ -17,6 +21,8 @@ from ..m.keys import stream, stream_known_answer
 from . import schema
 
 POOL_DIR = Path(__file__).resolve().parents[2] / "data" / "s" / "pool"
+SET_DIR = Path(__file__).resolve().parents[2] / "data" / "s" / "gfid" / "set"
+SET_KEY_PREFIX = "s-gfid|"
 PLAN_KEYS = {"S", "U", "cell", "coin", "itinerary", "keys", "labels", "order", "present", "reserves", "set", "sigma"}
 
 
@@ -43,8 +49,27 @@ def load(pool_dir: str | Path = POOL_DIR, *, plans_sha256: str = schema.PLANS_SH
         raise PlanStop("gpool.json's outputs do not name the plans' sha256")
     if gpool.get("texts", {}).get("reinforcer_line") != schema.REINFORCER_LINE:
         raise PlanStop("gpool.json's reinforcer line is not the schema's")
+    return _plans_of(pp.read_text())
+
+
+def load_set(path: str | Path = SET_DIR / "plans.jsonl", *, plans_sha256: str) -> dict:
+    """G-FID-s's set: {("main", s): plan, ("R", i): plan}, the file's sha256 the set's pin, ``load``'s per-plan
+    checks, and every key under ``SET_KEY_PREFIX`` (the plans of record hold none, so they never load as the set)."""
+    p = Path(path)
+    if _sha256(p) != plans_sha256:
+        raise PlanStop("the set's plans.jsonl is not the set's pin")
+    plans = _plans_of(p.read_text())
+    for key, pl in plans.items():
+        if not pl["keys"] or not all(str(v).startswith(SET_KEY_PREFIX) for v in pl["keys"].values()):
+            raise PlanStop(f"plan {key}: a key outside {SET_KEY_PREFIX}")
+    return plans
+
+
+def _plans_of(text: str) -> dict:
+    """The per-plan checks of both files: 160 main plans and 40 R plans, two zones with reserves of ten, the labels,
+    the presentation and the itinerary."""
     plans = {}
-    for line in pp.read_text().splitlines():
+    for line in text.splitlines():
         p = json.loads(line)
         st = p.get("set")
         idx_key = {"main": "s", "R": "i"}.get(st)

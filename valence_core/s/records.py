@@ -1,7 +1,8 @@
 """PROPOSAL-s -- the record form (v0.2 §2.4: "one record per read, appended in a form whose cost does not grow with
 the cell ..., the cell's hash list written at the session's close"; the build block's K4, K6, K8).
 
-Under the stage's root (``data/s/ckpt/<stage>/`` for the campaign; never ``data/s/pool/`` or ``data/s/ids/``):
+Under the stage's root (``data/s/ckpt/<stage>/``; never ``data/s/pool/``, ``data/s/ids/`` or ``data/s/gfid/``, and
+for a stage other than the campaign never under the campaign's store or report class, ``guard.refuse_campaign``):
   * ``identity.json``                 the stage identity, written at the stage's first invocation; a resume under
                                       another identity is refused (no splice across code, backend, pod or cap);
   * ``<arm>__<direction>.jsonl``      one line per read, appended and fsynced; a read pair (shadow and steered)
@@ -15,6 +16,9 @@ Under the stage's root (``data/s/ckpt/<stage>/`` for the campaign; never ``data/
   * ``invocations.jsonl``             one line per invocation (N2, the seat's raw of 2026-12-05, §3): its index,
                                       its first launch index and whether it resumed, appended and fsynced before
                                       its first read (``begin_invocation``).
+G-FID-s's driver writes two blind outputs of its own beside them, ``gfid_tables.json`` and ``gfid_stage.json`` (the
+seat's answers on the false pauses of 2026-12-27, §4): the store addresses its files by name and lists no folder,
+so it never reads them.
 
 Every append is O(1) in the records present. ``load`` replays once per invocation (n's replay, the survey's 5.1),
 planning before it repairs: a crash can tear only the last write, so at most one file may end torn -- a cut line,
@@ -102,10 +106,12 @@ class Loaded:
 class Store:
     def __init__(self, root: str | os.PathLike, identity: Mapping, units: Sequence[Mapping] | None = None) -> None:
         self.root = guard.refuse_out(root)
-        for inp in ("pool", "ids"):
+        for inp in ("pool", "ids", "gfid"):
             if guard._within(self.root, (guard.S_ROOT / inp).resolve()):
-                raise guard.GuardStop(f"data/s/{inp}/ holds inputs of record, never a stage's records")
+                raise guard.GuardStop(f"data/s/{inp}/ holds inputs of record or readable outputs, never a stage's "
+                                      "records")
         schema.check_identity(identity)
+        guard.refuse_campaign(root, identity["stage"])      # the root as written and as resolved
         self.identity = dict(identity)
         self.d_model = int(identity["d_model"])
         self.band = [int(l) for l in identity["band"]]

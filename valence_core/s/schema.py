@@ -3,7 +3,7 @@
 Stdlib only, plus ``valence_core.n.schema`` (stdlib only itself) for the inherited constants: TAU and TAU/4, the
 told and sham lines, the dose table and ``expected_alpha``, rho, the window, the random-direction ids,
 ``shared_prefix`` and ``fidelity_numbers``. Nothing here imports a primitive. (``check_identity`` imports m's key
-stream lazily, at the campaign's and the time stage's pins only.)
+stream lazily, at a stage of record's pins only.)
 
 Code's readings, each pending the seat until LOCK-s v0.1 carries it (the build block,
 ``2026-12-01_s-build_code-to-design_questions``; K3, K4 and K5 as the seat's answers of 2026-12-03 changed them):
@@ -25,6 +25,16 @@ Code's readings, each pending the seat until LOCK-s v0.1 carries it (the build b
 The seat's answers of 2026-12-05 (its raw's §3 and §4): the read form is named ``s-read-v2`` (amendment 2); the
 fidelity rule names its tile's unit, ``tile_unit: "trials"`` (amendment 1); ``invocations.jsonl`` holds one
 ``s-invocation-v1`` line per invocation (N2).
+
+G-FID-s (s step 11; the seat's answers of 2026-12-27, §0 and §2 Q5-Q8; the PI's routing of that day, items 6-17):
+stage ``gfid`` runs the calibration on G-FID-s's set, its plans and rendering at their own pins
+(``GFID_PLANS_SHA256``, ``GFID_IDS_MANIFEST_SHA256``), its units one committed list, ``spread`` (``GFID_LISTS``; the
+seat's answers on the false pauses of 2026-12-27, Q1 (b): 136 sessions), the identity's ``run_order_sha256`` naming
+it (the launch command names the list), under LOCK-s v1.0 as committed (``GFID_LOCK_SHA256``) and the stage's own
+cap (``GFID_CAP_MS``, measured from 0). Every other pin of record holds as at a pinned stage. At ``GFID_STAGES``
+every counted read is re-computed (reason ``calibration``), and the runner's binomial, ceiling and identity bound
+count and never pause (the seat's Q5); ``selftest-gfid`` is that rule on the self-tests' toy shapes, unpinned as
+``selftest`` is.
 """
 from __future__ import annotations
 
@@ -41,13 +51,25 @@ UNIT_SCHEMA = "s-unit-v1"
 INVOCATION_SCHEMA = "s-invocation-v1"            # N2 (2026-12-05): one line per invocation, invocations.jsonl
 IDENTITY_SCHEMA = "s-identity-v3"                # Q1 (ii) (the seat, 2026-12-11): v2's form with weights_sha256
 UNIT = "s"
-STAGES = ("campaign", "time", "gver-trial", "selftest")
-PINNED_STAGES = ("campaign", "time")              # the stages whose identity must hold every pin of record
+STAGES = ("campaign", "time", "gver-trial", "selftest", "gfid", "selftest-gfid")
+PINNED_STAGES = ("campaign", "time")              # every pin of record, the campaign's plans and order among them
+GFID_STAGES = ("gfid", "selftest-gfid")           # G-FID-s's rule in the runner (the seat's Q5)
+STAGES_OF_RECORD = PINNED_STAGES + ("gfid",)      # every pin of record; gfid's plans, rendering and order its own
 
 #: PROPOSAL-s v0.2 (committed at 26243fb) and G-POOL (s)'s outputs (committed at d561d42).
 SPEC_SHA256 = "4a9ab6a70edff49299fd33a2334d5fa0257879895ec53babff0ef1c5f784305a"
 PLANS_SHA256 = "fde90fb34ba2fddbcb53a5fbb75c3bcf941603aee405b6394c3c9036c61ebbb5"
 GPOOL_SHA256 = "c30ab198a0c277b020a2338095782064c506d5fa519ce931f28120abc550276d"
+#: G-FID-s (the seat's answers of 2026-12-27, Q8, and its answers on the false pauses of that day, Q1 (b); the
+#: coordinating session's notes): the set's plans (``data/s/gfid/set/plans.jsonl``), its rendering's manifest
+#: (``data/s/gfid/ids/MANIFEST.json``), its one unit list (``data/s/gfid/set/units_spread.json``, the sha256 of
+#: ``json.dumps`` of its unit ids, as ``run_order_sha256`` hashes the run order's), LOCK-s v1.0 as committed, and the
+#: stage's cap, measured from 0.
+GFID_PLANS_SHA256 = "3d04e0b9ea00b03d9c3415ecc72afc93b1b9ecbd73fdb25352cc532440b48c9e"
+GFID_IDS_MANIFEST_SHA256 = "8ac8be64e5432422eef02211fb65aad7100b68ef630f7bbfc07a55bad8617078"
+GFID_LISTS = {"spread": "0a12687d916d91cd20e17791401fed0b5198f24acd422b2bc738866abbd05bc1"}
+GFID_LOCK_SHA256 = "bbfd3a7bfe426375672d5e5ab510e46a838bf16db91b6c506957c3f8a250a356"
+GFID_CAP_MS = 6_000_000
 
 # --- inherited (n's schema; LOCK-n §7, §8, §13) -------------------------------------------------------------------
 TAU = nsch.TAU
@@ -161,6 +183,31 @@ def run_order() -> list[dict]:
 
 def run_order_sha256() -> str:
     return hashlib.sha256(json.dumps([u["unit_id"] for u in run_order()]).encode()).hexdigest()
+
+
+def gfid_list_name(ids: Sequence[str]) -> str:
+    """The name of G-FID-s's list whose unit ids ``ids`` are (``GFID_LISTS``, hashed as the run order is)."""
+    sha = hashlib.sha256(json.dumps([str(i) for i in ids]).encode()).hexdigest()
+    for name, want in GFID_LISTS.items():
+        if sha == want:
+            return name
+    raise SchemaError("the unit list is not G-FID-s's list of record (GFID_LISTS)")
+
+
+def gfid_units(ids: Sequence[str]) -> list[dict]:
+    """G-FID-s's units: its list's unit ids (``gfid_list_name``), distinct units of the run order in its order, each
+    unit keeping its run-order id, indexed 0..n-1 for the store (records.py's ``Store``)."""
+    ids = [str(i) for i in ids]
+    gfid_list_name(ids)
+    order = run_order()
+    known = {u["unit_id"] for u in order}
+    if len(set(ids)) != len(ids) or not set(ids) <= known:
+        raise SchemaError("the unit list repeats a unit or names one outside the run order")
+    want = set(ids)
+    picked = [u for u in order if u["unit_id"] in want]
+    if [u["unit_id"] for u in picked] != ids:
+        raise SchemaError("the unit list is not in the run order's order")
+    return [dict(u, unit_index=k) for k, u in enumerate(picked)]
 
 
 def read_kinds(arm: str, read_index: int) -> tuple[str, ...]:
@@ -283,7 +330,8 @@ FIDELITY_KEYS = ("reason", "finite", "fresh_logprob_S", "fresh_logprob_U", "fres
                  "exceeds_tau", "exceeds_tau4", "fresh_capture_sha16", "fresh_capture_sha16_U")
 FIDELITY_NUMBERS = ("fresh_logprob_S", "fresh_logprob_U", "fresh_margin", "absdiff", "scale", "rel", "exceeds_tau",
                     "exceeds_tau4")
-FIDELITY_REASON = {"campaign": "sample", "time": "timing", "gver-trial": "sample", "selftest": "sample"}
+FIDELITY_REASON = {"campaign": "sample", "time": "timing", "gver-trial": "sample", "selftest": "sample",
+                   "gfid": "calibration", "selftest-gfid": "calibration"}
 CHECK_KEYS = ("of", "equal", "fields")
 RERUN_CHECK_KEYS = CHECK_KEYS + ("resume", "cross_process_equal", "margin_absdiff")
 CHECK_FIELDS = ("ids_sha", "steered_spans", "mask_sha16", "label_ids_S", "label_ids_U", "logprob_S_tokens",
@@ -493,6 +541,8 @@ def check_record(rec: Any, identity: Mapping[str, Any], where: str = "record") -
     stage = identity["stage"]
     if counted and sampled and stage in ("campaign", "selftest") and fid is None:
         _fail(w, "a sampled session's read without its re-computation")
+    if counted and stage in GFID_STAGES and fid is None:     # G-FID-s re-computes every counted read (set c)
+        _fail(w, "a G-FID-s read without its re-computation")
     if fid is not None:
         if not counted:
             _fail(w, "a check read re-computed")
@@ -641,7 +691,10 @@ def check_identity(ident: Any, where: str = "identity") -> None:
             "alpha": ALPHA, "tile": TILE, "tile_unit": TILE_UNIT}
     if ident["fidelity_rule"] != want:
         _fail(where, "fidelity rule")
-    if ident["run_order_sha256"] != run_order_sha256():
+    if ident["stage"] in GFID_STAGES:                         # the order the stage follows: G-FID-s's list
+        if ident["run_order_sha256"] not in GFID_LISTS.values():
+            _fail(where, "run order: G-FID-s runs its list of record")
+    elif ident["run_order_sha256"] != run_order_sha256():
         _fail(where, "run order")
     for k in ("spec_sha256", "plans_sha256", "gpool_sha256", "ids_manifest_sha256", "package_sha256",
               "closure_sha256", "lock_sha256", "weights_sha256"):
@@ -653,9 +706,12 @@ def check_identity(ident: Any, where: str = "identity") -> None:
         _fail(where, "pod_id")
     if ident["cap_ms"] is not None and not _typed("int", ident["cap_ms"]):     # C-1 (b): None or an integer
         _fail(where, "cap_ms")
-    if ident["stage"] in PINNED_STAGES:                       # every pin of record (the review's RISK 5 and 6)
+    if ident["stage"] in STAGES_OF_RECORD:                    # every pin of record (the review's RISK 5 and 6)
         pins = {"layer": LAYER, "n_layers": N_LAYERS, "d_model": D_MODEL, "spec_sha256": SPEC_SHA256,
                 "plans_sha256": PLANS_SHA256, "gpool_sha256": GPOOL_SHA256}
+        if ident["stage"] == "gfid":                          # the set's plans and rendering, v1.0, the stage's cap
+            pins.update(plans_sha256=GFID_PLANS_SHA256, ids_manifest_sha256=GFID_IDS_MANIFEST_SHA256,
+                        lock_sha256=GFID_LOCK_SHA256, cap_ms=GFID_CAP_MS)
         for k, v in pins.items():
             if ident[k] != v:
                 _fail(where, f"{k} is not the pin of record")
@@ -675,16 +731,23 @@ def example_identity(stage: str = "selftest", *, layer: int = LAYER, n_layers: i
     """SELFTEST-ONLY shapes: the real identity is built from the lock's pins by the driver. ``weights_sha256`` and
     ``cap_ms`` hold the package's stand-ins at a stage of record and None elsewhere (Q1 (ii) as the step-8 block put
     it, ruled on 2026-12-11: ``example_identity("campaign")`` returns stand-in values for both), so the analyzer's
-    battery, which sets the six pins and K18's draw on that shape, builds a v3 identity this module admits."""
-    pinned = stage in PINNED_STAGES
+    battery, which sets the six pins and K18's draw on that shape, builds a v3 identity this module admits. At
+    ``GFID_STAGES`` the plans, the order (the spread list) and, at ``gfid``, the rendering, the lock and the cap are
+    G-FID-s's own pins (the cap is the stage's constant, not a stand-in); its weights the stand-in."""
+    pinned = stage in STAGES_OF_RECORD
+    gf = stage in GFID_STAGES
     dirs = {"valence": VALENCE_SHA16, **{r: f"{i:016x}" for i, r in enumerate(RANDOM_IDS)}}
     return {"schema": IDENTITY_SCHEMA, "unit": UNIT, "stage": stage, "record_schema": RECORD_SCHEMA,
-            "spec_sha256": SPEC_SHA256, "plans_sha256": PLANS_SHA256, "gpool_sha256": GPOOL_SHA256,
-            "ids_manifest_sha256": None, "layer": layer, "band": list(range(layer + 1, n_layers)),
+            "spec_sha256": SPEC_SHA256, "plans_sha256": GFID_PLANS_SHA256 if gf else PLANS_SHA256,
+            "gpool_sha256": GPOOL_SHA256,
+            "ids_manifest_sha256": GFID_IDS_MANIFEST_SHA256 if stage == "gfid" else None,
+            "layer": layer, "band": list(range(layer + 1, n_layers)),
             "n_layers": n_layers, "d_model": d_model, "dose_map": {"rho": RHO, "R": float(R)}, "directions": dirs,
             "fid_sample": {"main": list(fid_main), "R": list(fid_R)},
             "fidelity_rule": {"tau": TAU, "ceiling": C_BOUND, "identity_bound": C_BOUND, "p0_count": P0_COUNT,
                               "p0_n": P0_N, "alpha": ALPHA, "tile": TILE, "tile_unit": TILE_UNIT},
-            "run_order_sha256": run_order_sha256(), "read_window": MAX_WINDOW, "package_sha256": None,
-            "closure_sha256": None, "lock_sha256": None, "weights_sha256": STANDIN_WEIGHTS_SHA256 if pinned else None,
-            "backend_identifier": None, "pod_id": None, "cap_ms": STANDIN_CAP_MS if pinned else None}
+            "run_order_sha256": GFID_LISTS["spread"] if gf else run_order_sha256(), "read_window": MAX_WINDOW,
+            "package_sha256": None, "closure_sha256": None,
+            "lock_sha256": GFID_LOCK_SHA256 if stage == "gfid" else None,
+            "weights_sha256": STANDIN_WEIGHTS_SHA256 if pinned else None, "backend_identifier": None, "pod_id": None,
+            "cap_ms": GFID_CAP_MS if stage == "gfid" else STANDIN_CAP_MS if pinned else None}

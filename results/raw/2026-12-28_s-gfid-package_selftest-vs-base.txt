@@ -1,0 +1,8 @@
+# G-FID-s's package, version 2: the self-test's checks against 9202fb0's (n-build, PI date 2026-12-28). 9202fb0's
+# self-test was run whole on git archive 9202fb0 (scratch); each of its check lines is looked up, word for word, in
+# the package's run; the lines not found are listed in full.
+9202fb0: SELFTEST: ALL PASS (440 of 440)
+the package: SELFTEST: ALL PASS (571 of 571)
+9202fb0's check lines found word for word in the package's run: 439 of 440
+not found: 1
+  PASS box: the BUILD's pre-flight (review 1's finding 5) -- a v1.0 whose cap line parses and that names this package's and this driver's sha256s passes, one not naming the driver's fails; HEAD's LOCK-s.md is read so from v1.0 on (vacuous at v0.1)

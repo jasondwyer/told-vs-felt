@@ -21,6 +21,377 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-28 — **s — step 11: G-FID-s's package, on the PI's two routings of 2026-12-27 (section S, items 6–14 and 17,
+  of the seat's answers of that day; section S, items 1–8, of its answers on the false pauses): the set of 200 plans,
+  its positions and its list, spread, on 136 sessions; stage `gfid`; its report as one pure function over the trials,
+  in two files, the readable one pooled and by arm group, the tables blind beside the records; and the launch set for
+  the pod session. Eight files change and eight are new, beside this entry and its raws; the package's sha256 moves
+  from `6c9bf2d7…b670` to `14b81969…f726`, its closure's stays `287b112e…7d89`. The self-test passes whole (571
+  checks), the analyzer's battery passes over the package (175 of 175), and each mutation pass of record killed every
+  mutant after its null mutant passed (the package 87 of 87, the chain 102 of 102, the join 62 of 62, the placement 50
+  of 50). Laptop only and model-free: nothing ran on a model, the pod or the volume; no read's record of s's campaign
+  was seen or printed; two departures, a search over old scratch copies and a listing with hashing, are declared
+  below.**
+  - **The authority.** The PI's routing of 2026-12-27, committed at `9202fb0`
+    (`results/raw/2026-12-27_m-v1_1-draft-read-and-s-gfid_pi-routing.md`, `87975287…3204`), section S, items 6–17,
+    "Route as given" taking section S's items 10, 11, 12, 14 and 15 at the seat's defaults (15 as GO, the price
+    still first); item 17: "Commit Code's block and the s raw by path with the package commit, before the
+    sitting." The PI's second routing of that day, of the seat's answers on the false pauses
+    (`results/raw/2026-12-27_s-gfid-false-pauses_pi-routing.md`, `4183b2d5…0932`), section S, items 1–8, "Route as
+    given" taking items 1 to 4 at the seat's defaults: item 1 replaces "K18's positions" in item 6 of the first
+    routing, items 2 and 3 replace item 11's null, item 4 replaces "scale per trial by arm" in item 7, and item 7
+    keeps items 8 to 10 and 12 to 17; item 8: "Commit Code's block and this raw by path with the package commit,
+    before the sitting." The coordinating session's message to n-build:
+    "G-FID-s is GO on the seat's answers of 2026-12-27. Please build its package: laptop only, model-free, no
+    commit (I commit from your kit)."; after its own check of the set and both lists, "please build the
+    package. Laptop only, model-free, no commit."; and after the second routing, "Please build the package's second
+    version …: laptop only, model-free, no commit (I commit from your kit)."
+  - **The raws committed by path with this entry:**
+    - the seat's answers,
+      [their raw](results/raw/2026-12-27_s-gfid-preread-answers_design-to-code_answers.md) (`edad764b…21f2`), which
+      answer n-build's block, [its raw](results/raw/2026-12-27_s-gfid-preread_code-to-design.md)
+      (`30635f02…d33d`): item 17's two;
+    - Code's question to the seat, the coordinating session's,
+      [its raw](results/raw/2026-12-27_s-gfid-false-pauses_code-to-design.md) (`604b413b…bbd2`), and the seat's
+      answers on the false pauses,
+      [their raw](results/raw/2026-12-27_s-gfid-false-pauses-answers_design-to-code_answers.md)
+      (`d5715655…133f`): the second routing's item 8; with the routing itself,
+      [its raw](results/raw/2026-12-27_s-gfid-false-pauses_pi-routing.md) (`4183b2d5…0932`);
+    - [`2026-12-28_s-gfid-package_set-check.txt`](results/raw/2026-12-28_s-gfid-package_set-check.txt)
+      (`4103ce11…91bd`, 1 line): the set's reproduction check, the positions, the list's counts and its sequence
+      check, `scripts/s_gfid_set.py set`'s stdout;
+    - [`2026-12-28_s-gfid-package_render-check.txt`](results/raw/2026-12-28_s-gfid-package_render-check.txt)
+      (`61ec2088…67a3`, 1 line): the rendering and the tokenizer check, `scripts/s_gfid_set.py render`'s stdout;
+    - [`2026-12-28_s-gfid-package_selftest.txt`](results/raw/2026-12-28_s-gfid-package_selftest.txt)
+      (`95e022eb…bc57`, 572 lines): the self-test's output;
+    - [`2026-12-28_s-gfid-package_selftest-vs-base.txt`](results/raw/2026-12-28_s-gfid-package_selftest-vs-base.txt)
+      (`1b54e831…eaf8`, 8 lines): the self-test's check lines against `9202fb0`'s, its own self-test run whole on its
+      archive;
+    - [`2026-12-28_s-gfid-package_hashes.txt`](results/raw/2026-12-28_s-gfid-package_hashes.txt)
+      (`6b78cc57…aca9`, 13 lines): the hashes step's thirteen lines;
+    - [`2026-12-28_s-gfid-package_analyzer-battery.txt`](results/raw/2026-12-28_s-gfid-package_analyzer-battery.txt)
+      (`21431726…b685`, 177 lines): the analyzer's battery over the package (its interpreter and overlay paths as
+      placeholders);
+    - [`2026-12-28_s-gfid-package_mutation.txt`](results/raw/2026-12-28_s-gfid-package_mutation.txt) (`b0c1c7a7…4fe9`,
+      1,695 lines): the four mutation passes, with the package's earlier rounds of version 2 (4 to 7) and both its
+      mutant lists;
+    - [`2026-12-28_s-gfid-package_launch-tests.txt`](results/raw/2026-12-28_s-gfid-package_launch-tests.txt)
+      (`637daa80…2a9f`, 251 lines): the launch set's harness runs, the admits against `git check-ignore`, the fill's
+      whole run and its cases, and the files list (`chain_files_gfid_v2.txt`) against the package's names;
+    - [`2026-12-28_s-gfid-package_standin-runs.txt`](results/raw/2026-12-28_s-gfid-package_standin-runs.txt)
+      (`41bb0ceb…13c4`, 156 lines): the stand-in runs' summaries and sha256s, and the toy run's printed lines;
+    - [`2026-12-28_s-gfid-package_values-check.md`](results/raw/2026-12-28_s-gfid-package_values-check.md)
+      (`6eb6d36d…84c6`, 114 lines): the blind values-check's two reports on this entry's drafts, with what Code did
+      with each point.
+  - **The list is spread** (the seat's answers on the false pauses, Q1 (b); the second routing's item 1), named in one
+    place, the launch command (the coordinating session's answer 3). Its sha256 is the one list's pin in the code
+    (`schema.GFID_LISTS`: spread `0a12687d…5bc1`, the question's §5 item 1); `gfid --list spread` is required, with no
+    default, and any other word is refused; the identity's `run_order_sha256`, the readable report (`list_sha256`) and
+    the end line name it; the launch set holds one command file. The list k18 (`df2bdc15…730c`, the seat's first §3
+    order at K18's positions), its file and every branch on it are gone from the package. It is still named where it
+    is only checked: the set's tool and the self-test build its units in memory, to hold the trials' sequence to them;
+    the self-test checks that its sha256 is refused; and the identity's refusal of any other list still says "one of
+    its two lists".
+  - **The set** (item 6; the seat's Q6, set c): `data/s/gfid/set/plans.jsonl` (`3d04e0b9…8c9e`), 200 plans, 160 main
+    and 40 R, every key under `s-gfid|`, eight cells of 20 main and 5 R plans, none a plan of record's combination;
+    made by `scripts/s_gfid_set.py set` with the pool's own generator (`scripts/s_pool.py`'s `make_plan`, `cells_for`
+    and `perm`, in `make_plans`'s loop). **The plan's reproduction check:** the same loop under the plans' own keys
+    gives back the plans of record byte for byte (`fde90fb3…bbb5`), and so does `make_plans`. **The list,**
+    `units_spread.json`, holds 192 units of the campaign's run order in its order: 5,184 records, 4,928 trials (the
+    re-computed reads), 256 check records and 31 tiles, on 136 of the set's sessions (the second routing's item 1): C,
+    Cs, D and Ds on 16 main sessions each, the A+B pairs on 16 others, the P pairs on 16 others (96 main), and
+    direction d on the R sessions at places 4d to 4d + 3, modulo 40 (all 40, 24 under two directions and 16 under
+    three). Its (arm, kind, read) sequence is the campaign's run order's at K18's positions, trial for trial
+    (`bd99e70b…1b7b`), so the trials by arm are the design's: C, Cs, D and Ds 144 each, A and P_A 288, B and P_B 256,
+    R_A 1,728 and R_B 1,536. **The positions,** `data/s/gfid/set/positions.json` (`1d5d87f2…b5f2`), written by
+    `scripts/s_gfid_set.py set`: the keys and both position lists (the seat's Q1; the second routing's item 1),
+    printed here whole. The keys: `s-gfid|` (the plans), `s-gfid|spread` (main) and `s-gfid|spread|R` (R). Main, the
+    first 96 of the main key's keyed permutation of the 160 main sessions, in its order, places 0–15 C, 16–31 Cs,
+    32–47 D, 48–63 Ds, 64–79 A+B and 80–95 P_A+P_B: 77, 38, 26, 145, 84, 50, 111, 149, 37, 20, 10, 159, 44, 107, 96,
+    95, 109, 27, 2, 117, 127, 7, 49, 128, 58, 36, 78, 39, 120, 134, 24, 155, 154, 143, 87, 156, 15, 104, 88, 142, 123,
+    54, 140, 90, 22, 40, 151, 141, 102, 65, 157, 124, 8, 97, 28, 17, 132, 5, 119, 64, 25, 158, 147, 67, 45, 93, 35,
+    57, 12, 51, 68, 79, 115, 66, 73, 131, 89, 1, 105, 92, 146, 31, 42, 138, 121, 14, 148, 114, 125, 11, 136, 85, 82,
+    101, 4, 3. R, the R key's keyed permutation of the 40 R sessions, in its order, direction d at places
+    4d to 4d + 3, modulo 40: 26, 17, 2, 24, 12, 13, 36, 10, 39, 18, 16, 33, 37, 20, 1, 32, 0, 21, 23, 34, 19, 7, 31,
+    15, 27, 35, 5, 38, 11, 14, 4, 6, 30, 28, 3, 29, 8, 9, 25, 22. The unit list follows from `positions.json` alone,
+    and `positions.json` from the keys (two self-test checks; the set's tool checks the first too). The set's
+    rendering, `data/s/gfid/ids/` (`MANIFEST.json` `8ac8be64…7078`; `segments.json` byte for byte `data/s/ids/`'s;
+    `passages.jsonl`, 4,000 passages), was made by `scripts/s_gfid_set.py render` in G-DATA's environment (python
+    3.12.9, transformers 5.5.0, tokenizers 0.22.2), the tokenizer alone. `valence_core/s/plans.py` reads the set by
+    `load_set`: at its own pin, with the per-plan checks of the plans of record (now `_plans_of`, which both loaders
+    share), and every key under `s-gfid|`, so the plans of record never load as the set, nor the set as them.
+  - **The tokenizer check** (item 6; the seat's §0 item 1, "no read of the set renders to a plan session's ids"; the
+    second routing's item 1, "over every session that runs"): 40,000 session pairs, each of the 200 set sessions
+    against each of the 200 plan sessions, the 136 that run among them. In 39,998 the forced phases differ. The two
+    that do not, set main 67 against plan main 31 and set main 142 against plan main 124, both of them sessions that
+    run, show the two zones in opposite order, so every read's last turn differs: 0 of 2,545 reads with equal ids in
+    each. The latest first difference is at token 114.
+  - **The coordinating session's check of the set,** with code written apart from n-build's: all 200 plans re-derived
+    from the `s-gfid|` keys (labels, S, U, cell, source), and the same derivation under the plans' own keys
+    (`s-lab|…`, `s-S|…`, `s-cell`, `s-src`) giving back the plans of record; the set's 4,000 passages the plans' own
+    source texts but for the label; `positions.json` from its three keys, to the byte; the unit list from the
+    question's §5 and again from `positions.json` alone, at its pin both times, its (arm, kind, read) sequence the
+    one written down before the list arrived; 96 main and 40 R sessions, 24 of the R under two directions and 16
+    under three; both position lists as printed above; 40,000 session pairs, ids composed from the two JSON
+    renderings, only 67/31 and 142/124 sharing an opening, each with its zones in opposite order; the token counts to
+    the tenth.
+  - **Stage `gfid`** (item 13; the seat's Q8): s-identity-v3 with `stage: gfid` and `lock_sha256` LOCK-s v1.0 as
+    committed (`bbfd3a7b…a356`; LOCK-s.md is not edited). It holds every pin of record as a pinned stage does, but
+    three, each with its own pin in `schema.py`: `plans_sha256` the set's (`GFID_PLANS_SHA256`), `run_order_sha256`
+    the list's (`GFID_LISTS`), and `ids_manifest_sha256` the set's rendering (`GFID_IDS_MANIFEST_SHA256`): the set
+    needs its own rendering (the coordinating session's answer 1). `cap_ms` is 6,000,000, measured from 0 (item 14),
+    a constant of the stage (`GFID_CAP_MS`) as G-TIME-s's was, never the lock's cap line. The runner re-computes
+    every counted read (reason `calibration`); the binomial, the ceiling and the identity bound count and never
+    pause (`runner.GFID_COUNTED`, item 8), their raw and on-level recounts in the blind tables (`monitors`);
+    nonfinite, rendering and round-5 mismatch pause.
+  - **The paths** (item 7; the seat's Q7; the seat's answers on the false pauses, §4): the records to
+    `data/s/ckpt/gfid/` (blind under WORKFLOW §3.2) and beside them, blind with them until s's VERDICTS, the tables
+    (`gfid_tables.json`) and the runner's stage report (`gfid_stage.json`, which counts by kind and over tiles); the
+    readable report alone to `data/s/gfid/` (`gfid_report.json`); stdout through the blind printer (every `rel/TAU`
+    printed `<blind>`); the capture arrays on the volume (D2), never copied. The store addresses its files by name and
+    lists no folder, so it takes the two outputs beside its records (a self-test check: the same records load), and no
+    subfolder is needed. `gfid` refuses before anything is written: no list, or a list not spread; any path it writes
+    under the campaign's store or report class, as written and as resolved (`guard.refuse_campaign`); its records'
+    folder or an output already there, a link there counted present (it runs once, with no resume); a list file whose
+    HEAD bytes are not at its pin, or whose working bytes are not HEAD's; a lock not v1.0 as committed. Its exits are
+    the campaign's: COMPLETE 0, PAUSE 3, CAP 5, G-VER (s)'s STOP 6, a refusal 2, a stop 4. **Its printed lines:** the
+    opening ones (STAGE, WEIGHTS, DRIVER, LOCK-s.md, IDENTIFIER, PACKAGE, INPUTS) and LOAD; the per-read lines in the
+    masked form (launch index, unit, arm, session, read, kinds, `rel/TAU <blind>`, ms); the IDENTITY line and G-VER
+    (s)'s, which counts its decodes by segment class, as at sitting 2; `RUNNER-CHECK equal` or `RUNNER-CHECK DIFFERS`,
+    with no count; a line per pause, its kinds and launch index; the results line (the state, the trials, the branch,
+    the pooled rate with the raw count, TAU_abs, L5, C); three OUTPUT lines, each output's path and sha256; and the
+    end line, `G-FID-s END <state> list spread <sha256> gfid_report.json <sha256> gfid_tables.json <sha256>
+    gfid_stage.json <sha256>`. None is a count by kind, arm, direction, session or tile (a self-test check, on the
+    toy's run).
+  - **The report** (`valence_core/s/gfid.py`; the coordinating session's "one pure function over the trials in launch
+    order, importable without torch or a box"): `report(trials_in, *, end_state, list_name, planned=None, runner=None,
+    checks_over=0)`, which returns the readable report and the blind tables. Its own imports are the standard library
+    and the package's schema (whose own, at import, are the standard library and `valence_core.n.schema`); importing
+    it through `valence_core` loads that package's `__init__`, and with it numpy, but no torch (`valence_core`'s
+    import policy; checked under the laptop's venv, which has no torch). Every comparison is exact, in integers or
+    Fractions, but the raw counts' above TAU and above TAU/4, the records' own float comparison. A trial carries arm,
+    kind, read, session, direction, absdiff, scale, finite, `ids_sha` (its record's digest of the read's ids) and
+    `launch_index` (its record's place in the launch order, strictly increasing). It follows the seat's §3 as its
+    answers on the false pauses have it (the second routing's items 2 and 3): the unit is the launch unit, one session
+    under one of C, Cs, D, Ds (9 trials) or one yoked pair of one session (34); ρ_g is the largest of ρ̂ over the
+    group's units, ρ̂ over the units of all three groups in one table and, for the random group, (135/33) × ρ̂ over
+    its 24 direction blocks (each direction's 136 trials one unit), capped at 1; p0_g stays the group's own, (k +
+    1)/(n + 2), counted on levels; in a tile, one session (the plan's set and index) within one arm group is one
+    cluster, so a random session's trials under two directions in one tile are one cluster, and K is the sum over the
+    tile's clusters, exact by convolution, the tile firing iff P(K ≥ k) ≤ α. Code's readings: (a) a level is the
+    nearest multiple of 1/128 nat, a midpoint going up, exact; (b) the first branch counts level/scale > TAU, the raw
+    count rel > TAU beside it, the report carrying both, and the branch's pooled rate is the level count over all
+    trials, the first branch iff 4k ≤ n; (c) ρ is 0 at 0/0, and at ρ = 1 the beta-binomial's limit; (d) ⌈0.99 n⌉ in
+    integers, L5 with multiplicity; (e) at a PAUSE or a CAP the report is INCOMPLETE and selects no branch; (g) ρ to
+    four decimals, exact, half up, the rounded value used; (h) the tile's tail in exact fractions against α = 1/3100.
+    Readings (a) to (f) were the question's and stand as Q4 has them ((a) to (e) stand; (f) "stands and goes further":
+    the readable report is pooled and by arm group, and every table per trial, by arm, kind, direction, session or
+    tile is blind beside the records, below). Readings (g) and (h), agreed by the coordinating session, were not in
+    the question: they are put to the seat here. **The third term, read literally (declared):** ρ̂ over the blocks
+    goes to four decimals first, then the product does: (135/33) × that four-decimal value, to four decimals, half up,
+    capped at 1 (`rho_directions_e4`; in the fifth stand-in run, 0.0501 gives 0.2050, there the largest of the three).
+    **Code's further readings, for the seat:** a nonfinite trial has no level, is above no tolerance and counts in n
+    (it pauses, so it arises only in an INCOMPLETE report); quantiles are nearest-rank (type 1); below five finite
+    levels there is no L5, and C and the rule's ceiling are null; a pause is said on one printed line, `G-FID-s PAUSE:
+    kinds <its kind, then each also-fired once, in order, joined by +>; launch_index <n>`, since a pause has to be
+    ruled on, and in full in the blind stage report, while the readable report says only `end_state` PAUSE and `state`
+    INCOMPLETE (the coordinating session's message of 2026-12-28, point 1).
+  - **The form of the fault in the question's §6** (the second routing's item 6). The fault is in the campaign alone;
+    the calibration before it is healthy. Each trial of the campaign is above the tolerance with one more, independent
+    chance f, so a launch unit whose rate is p runs at 1 − (1 − p)(1 − f), after its session's and its own draw: the
+    spread among sessions stays and is squeezed toward 1. f = 0.10, 0.25 and 0.50 take 0.18 to 0.26, 0.39 and 0.59;
+    f = 0.02, 0.05, 0.10 and 0.25 take 0.01 to 0.03, 0.06, 0.11 and 0.26; f = 0.20 on the unsteered arms alone takes
+    their 0.05 to 0.24.
+  - **The rule as the seat now has it, simulated once more** by the coordinating session before this commit (its own
+    code, in scratch; 16,000 pairs of a calibration and a campaign a cell, 12,000 in the direction probes): in the
+    13 cells of the seat's table and in its three direction probes, the chance of a false pause differs from the
+    seat's by 0.004 or less. In the probes a direction's factor is drawn with mean 1, which the seat's raw does not
+    say; drawn with median 1 (16,000 pairs), the third probe gives 0.005 in place of the seat's 0.020.
+  - **What it reports.** The readable report (`s-gfid-report-v2`, the seat's answers on the false pauses, §4, items
+    1–4): the list and its sha256 (the unit list's, the second routing's item 1); the end state and the state
+    (COMPLETE or INCOMPLETE); the trials, the planned trials and the nonfinite count; the branch (TAU, the pooled rate
+    on levels with the raw count beside it, the rule 4k ≤ n, the branch selected); TAU_abs, L5 and C, the levels'
+    histogram and the lattice counts; the percentiles of scale, absdiff and rel at nine points; the number of trials
+    whose ids and kind repeat an earlier trial's with no injection; for each statistic (level/scale > TAU, with the
+    raw count beside it; level > TAU_abs), k and n pooled and by arm group, and per group p0 (`p0_count`, `p0_n`), the
+    terms of ρ_g (`rho_own`, `rho_pooled`, and for the random group `rho_blocks` and `rho_directions`), the ρ_g used
+    (`rho`) and the group's launch units as [m, k] pairs, sorted, with no arm, session, direction or place in the
+    launch order; the random group's 24 direction blocks as [m, k] pairs (m 136 on spread), sorted, with no
+    direction's name; the trials by arm, which are the design's; and at COMPLETE `fidelity_rule` (the selected
+    statistic's tolerance, C as the ceiling and the identity bound, α = 1/3100, the tile of 160, and per group
+    `p0_count`, `p0_n` and `rho`). **The blind tables** (`s-gfid-tables-v1`, beside the records): by group, by arm
+    (ten arms), by kind, by direction (the 24 random directions, valence and none) and by arm, kind and direction (the
+    design's 108 combinations), each cell its counts on levels and raw, above TAU/4, above C and above 0.25 nat, its
+    histogram and its percentiles; by session (one row per group, plan set and session) and by launch unit; by tile (k
+    under each statistic, P(K ≥ k) and whether it fires, and v1.0's binomial raw and on levels); the monitors (v1.0's
+    ceiling, identity bound and binomial recounted raw and on levels; the runner's own counts and the counts expected
+    of them); and the rows, one per trial: launch index, unit, arm, kind, read, session, direction, scale, absdiff,
+    rel, level, the flags and the repeat. The runner's own counts are held against the tables' recount on the
+    `RUNNER-CHECK` line, never a stop. At a PAUSE the runner's stage report, blind, gives the pause's kind, launch
+    index and arms, and the stage's printed line its kinds and launch index; the readable report holds no pause and no
+    place in the launch order (the seat's answers on the false pauses, §4).
+  - **Less than the pre-read block's §2 listed, for the seat.** The seat's answers on the false pauses (§4) put blind
+    with the records "every other table of Code's pre-read block §2 and of the block's §7 (f) … as Code builds them".
+    They are written there, and the rows carry every per-trial field that §2 named, but for six things, not computed,
+    each of which follows from the rows and the tables: the counts at each multiple of 1/32 (from the histograms); the
+    lattice's raw counts by arm and by kind; each arm's own session counts (the tables count by group, plan set and
+    session); the Pearson statistic; the design effects; and the tiles' binomial points.
+  - **The files,** against `9202fb0` (+ and − are `diff`'s added and removed lines):
+    - `.gitignore` `6fe1b3ff…7797`, 631 lines (+87 −0);
+    - `scripts/s_sessions.py` `52e918f9…160c`, 3,329 lines (+493 −23);
+    - `valence_core/s/guard.py` `ea764a6d…638f`, 138 lines (+33 −1);
+    - `valence_core/s/plans.py` `f70bc22e…73cd`, 103 lines (+26 −1);
+    - `valence_core/s/records.py` `4d6fc3b1…534d`, 426 lines (+9 −3);
+    - `valence_core/s/runner.py` `929dd4d5…6e4d`, 602 lines (+18 −5);
+    - `valence_core/s/schema.py` `ac532e39…c0aa`, 753 lines (+76 −13);
+    - `valence_core/s/selftest.py` `a171ff9f…e1c0`, 2,030 lines (+730 −1);
+    - `scripts/s_gfid_set.py` `447279f6…a778`, 473 lines, 26,918 bytes (new);
+    - `valence_core/s/gfid.py` `044452fd…1efe`, 657 lines, 36,450 bytes (new);
+    - `data/s/gfid/set/plans.jsonl` `3d04e0b9…8c9e`, 200 lines, 1,748,084 bytes (new);
+    - `data/s/gfid/set/positions.json` `1d5d87f2…b5f2`, 1 line, 871 bytes (new);
+    - `data/s/gfid/set/units_spread.json` `0a12687d…5bc1`, 1 line, 3,626 bytes (new);
+    - `data/s/gfid/ids/MANIFEST.json` `8ac8be64…7078`, 1 line, 1,323 bytes (new);
+    - `data/s/gfid/ids/segments.json` `aaa2328a…ce95`, 1 line, 122,986 bytes (new);
+    - `data/s/gfid/ids/passages.jsonl` `e20b8eaf…ad68`, 4,000 lines, 1,648,567 bytes (new).
+
+    The package's sha256 (the hashes step's line 1) moves from `6c9bf2d7…b670`, which LOCK-s v1.0 pins, to
+    `14b81969a69c0143e950060b3da0e82448699c47e1e1ba434c1e6b214177f726`; the closure's (its line 13) stays
+    `287b112e5d2e07aa5cb47b4f1ed6ea6bf01fcbb8baf455fc2020b5832fad7d89`. The driver's sha256 is `52e918f9…160c` (blob
+    `1249a77`).
+  - **The tests,** each on the drafts in a scratch overlay of `9202fb0` (raws above):
+    - the self-test, `scripts/s_sessions.py --selftest`: "SELFTEST: ALL PASS (571 of 571)" (440 at `9202fb0`). Among
+      the new checks, the planted writes at the campaign's store and report class: the records' root set inside the
+      store and to the store itself, the outputs' folder set to the report class, and a link at the records' root, at
+      the outputs' folder, at the readable report, at the tables and at the stage report; each is refused before
+      anything (exit 2), the toy's campaign store and report untouched. Also the unit list from `positions.json` alone
+      and `positions.json` from the keys, the store with the two outputs beside its records, the third term read
+      literally and the largest of the three on a hand-built set, the retired list k18 refused by the identity, the
+      report and the stage, `RUNNER-CHECK DIFFERS` printed as a line, the stage ending as it ends, and the readable
+      report with no pause and no launch index, at COMPLETE and at a PAUSE, a PAUSE's kinds and launch index on its
+      printed line;
+    - the analyzer's battery over the package, `scripts/s_analyze.py --selftest`: 175 of 175 (the analyzer is not
+      edited; its sha256 `a3708492…d593` stands);
+    - the mutation passes of record, each after its null mutant passed: the package's (`gfid.py`'s arithmetic, the
+      set's loader, the guard, the runner's counting and paths, the store, the lists of `schema.py`, the driver's
+      refusals, once rule, list pin, outputs, runner check, pause line and end line) 87 of 87 killed on the final
+      package, round 8 (its mutants round 7's but one, G47 on the pause input that went with the readable report's
+      pauses key, with G55 added, the key put back, D18 moved to its new line and D19 reading the pause line from the
+      readable report; round 7 killed 87 of 87 on the package before the key was dropped, which took two of the
+      self-test's checks with it, 573 to 571; version 2's first round, 4, ran the same 87 on the package before its
+      last checks: three survived, the rows' rel column, a cell's count above C taken not strictly and p0 counted on
+      the raw count; two checks were extended and one added, 572 checks to 573, and rounds 5 and 6 ran the three
+      again: round 5 killed two, and round 6, after the new check was mended, all three); the chain's 102 of 102; the
+      join's 62 of 62; the placement's 50 of 50. `scripts/s_gfid_set.py`, which made the set, is outside them: its
+      outputs are pinned (`positions.json` by the launch manifest alone), the coordinating session re-derived the
+      three files of `set/`, and G-VER, in its runs from end to end, decoded the rendering against the plans by the
+      tokenizer's own file, 0 unequal;
+    - the launch set's harness: the chain 86 of 86 cases, the join 59 of 59, the placement 39 of 39 and the fill 9 of
+      9, with one whole fill run at a stand-in commit; the admits against `git check-ignore`, 16 of 16 targets
+      admitted and 14 of 14 strays ignored on a stand-in tree holding `9202fb0`'s `.gitignore` with the admits
+      appended; the files list's 59 store names with the two blind outputs, its 775 capture names and its readable
+      report are the ones the package derives (`schema.file_stem` over the list's units, the capture arms, layers
+      33–63, and the driver's three outputs);
+    - the stand-in runs for the coordinating session's second implementation, each with its trials in launch order
+      beside its readable report and its tables (in n-build's scratch; the raw holds their summaries and sha256s), on
+      spread: COMPLETE in the first branch; COMPLETE in the second; ending at a PAUSE after 2,500 trials (INCOMPLETE,
+      no branch, no pause in the report); ending at the CAP after 3,000 trials, the runner's ceiling count one above
+      the tables' recount (`agree` false); COMPLETE with the random group's ρ_g its direction term; and the driver's
+      own run on a toy repository. Among the values: levels at an exact midpoint and their float neighbours below,
+      ties at TAU_abs (60 trials at its level in the first run), a group with k = 0, and R_A's read-1 shadow repeated
+      under each of an R session's directions (56 repeats).
+  - **The coordinating session's review of the package,** on its own overlay of `9202fb0` and this commit's files:
+    - **Run again:** the self-test, the analyzer's battery, the hashes step and `scripts/s_gfid_set.py set`. Each
+      output is the raw's, byte for byte (the battery's but for its two paths), and so are the three set files.
+    - **The six stand-in runs:** every value of their reports and tables, computed again from their trials by code
+      written from the seat's raw, apart from n-build's (a tile's probability to 1 part in 10⁹): equal, but for the
+      disagreement planted in the run that ends at the cap. That comparison was itself tried, on three of these runs
+      and on the run below that ends at a pause: in each, every value of the report and of the tables, every plain
+      value of the rows and 400 of the rows' flags, changed one at a time: none missed.
+    - **The stage from end to end on the set itself:** the driver's `run_gfid` with the set's rendering, the 25
+      directions, the production loaders, the identity as on the box and G-VER by the tokenizer's own file, and
+      made-up numbers in the model's place. Three runs: complete (4,928 trials), ending at a pause (3,132), ending at
+      the cap (2,466). In each, the records hold the trials the stand-in served, in the launch order re-derived from
+      the unit list; report and tables equal the second computation; every printed line is of a known form, none with
+      a count by arm, kind, direction, session or tile; and the files left are the list of record's and the 775
+      arrays, no others (at the pause and the cap, less those of units not reached).
+    - **Twenty-eight faults of its own choosing,** five of them on n-build's list too, planted one at a time: the
+      self-test caught 24. One of the four it passed changes nothing at COMPLETE (the branch's rate over finite
+      trials: a nonfinite trial pauses). The other three it does not reach: in the run from end to end the stage
+      itself stops on two before any read (the campaign's rendering loaded for the set, at G-VER; the campaign's order
+      in the identity, at the list's pin), and the check of the printed lines catches the third (one group's count in
+      the results line). No check was added.
+  - **One blind values-check** of this entry (its raw above), in two passes. The first read the whole draft: five
+    statements were wrong and eleven more could mislead. The second read the corrected passages: no value was wrong,
+    and seven doubts were raised, one of them on a sentence of the declarations that was false. All are taken; the
+    raw's head says how. No one but Code has re-checked the last fixes.
+  - **The commit gate's secrets step** (WORKFLOW §3.3): gitleaks's generic rule matches six strings here, on the word
+    "token" in their key names. They are the sha256s of n's three pinned tokenizer files, under `tokenizer_files` in
+    the set's `MANIFEST.json` and in the render check's raw, each equal to the value its name has in
+    `data/n/ids/MANIFEST.json` and `data/s/ids/MANIFEST.json`, both public. Digests, not keys: read and cleared, as at
+    `516b60f` and `7d662bb`. For this commit alone the gate and the pre-push have one change: they accept these six
+    when they are all that gitleaks finds. In stand-in repositories both passed on this commit's files as drafted; the
+    gate failed on each of six planted faults and the pre-push on each of five (a key, a digest changed, one more, one
+    fewer, a home path; for the gate, an unstaged change as well).
+  - **Checks at `9202fb0` that fail after this change, and why** (the hold lines: expected; v1.1 re-measures them):
+    - LOCK-s v1.0's pins name sitting 2's package (`6c9bf2d7…b670`) and driver (`8b99436d…f5d7`), so the campaign
+      command under v1.0 (`box_prepare`, lock form `v1.0`) refuses on this package. v1.0's campaign ended at its
+      pause (the seat's ruling of 2026-12-26); `gfid` runs under lock form `v1.0-pin`, which holds the lock's
+      sha256 to its pin and not its package and driver lines.
+    - The driver's self-test's BUILD pre-flight check (review 1's finding 5) held that v1.0 as committed names this
+      package and driver; it now holds that v1.0 as committed is refused for this package. Of `9202fb0`'s 440
+      checks it is the only one whose words are not in the new run (the two runs' check lines compared by tool,
+      `9202fb0`'s self-test run whole on its own archive: 440 of 440); the other 439 pass in their own words, one
+      of them (the production seams) now also covering `gfid`'s two loaders.
+    - Sitting 2's chain (`results/raw/2026-12-20_s-s11-set-v2_chain_s11_v2.sh`) refuses every commit but its own
+      (`1c6487c`), `9202fb0` among them; on this one its pins of the driver and of the self-test's last line
+      ("SELFTEST: ALL PASS (440 of 440)"), its manifest and its comparison of `hashes`' output would fail too.
+    - The analyzer's VERDICTS on v1.0's campaign (R1, `imports_problems`): "this checkout's s package is not the one
+      the campaign ran under (package_sha256)". Moot: v1.0's records are never read.
+    - G-ANL-s.json records `s_package_sha256` `ae7b4132…be0a` and `s_schema` `d03fc54b…938b`, both measured before
+      step 8: stale before this change and after it. No tool but `ganl` compares them with the checkout: its
+      write-once would refuse a re-run, as since step 8.
+  - **The launch set** (sitting 2's form, for the pod session; in n-build's kit), version 2, with new names
+    throughout: `chain_gfid_v2.sh`, `chain_cmd_gfid_spread_v2.txt` (the list spread), `chain_manifest_gfid_v2.txt` (48
+    paths, made at the commit), `chain_hashes_gfid_v2.txt`, `chain_files_gfid_v2.txt`, `chain_note_gfid_v2.md`,
+    `join_gfid_v2.sh`, `place_gfid_v2.sh`, `fill_gfid_v2.sh` and `gitignore_admits_gfid_v2.txt`, whose admits this
+    commit's `.gitignore` carries. The list of record is 62 names: the store's 59, the two blind outputs beside them
+    and the readable report. At the commit, `fill_gfid_v2.sh` fills the wrapper's pins and the command, builds the
+    manifest from the commit's archive, runs the self-test and the hashes step there, and holds the driver, that
+    step's output and the self-test's last line to their predicted values ("FILL gfid v2: FILLED at <commit>: …"); the
+    filled set is committed by path after this commit and before the sitting. Same pod (item 13; ledger (90)).
+  - **The volume,** from the pod session's records: sitting 2's preflight measured 153,344,802,816 bytes available on
+    /workspace (2026-12-24), sitting 1's 31 arrays already there. Sitting 2's 775 arrays, 12,799,280,000 bytes nominal
+    with their headers, have stayed there since; at that size they leave about 140 GB before G-FID-s's 775, made at
+    the same capacity. The pod session's preflight holds sitting 2's floor of 16,000,000,000 bytes, and its measure is
+    the figure of record. The arrays are not copied back, so the laptop needs no floor.
+  - **The hold lines.** The self-tests and the stand-in runs used toy repositories in scratch, the driver's paths
+    redirected there: none read a record of s's campaign (what touched copies of closed files is declared below).
+    LOCK-s v1.0 is not edited; nothing ran on the box; no model ran on the laptop (the tokenizer alone: for the
+    rendering, and for G-VER in the coordinating session's runs).
+  - **Declared (WORKFLOW §4),** the checkout at `9202fb0` throughout. Two departures, both on account of old rehearsal
+    clones in the coordinating session's scratch that still held copies of closed files (the clones are now deleted),
+    and the commands that held a closed folder's name:
+    - **A search, the blind check's.** One recursive `grep` for the words "second version", names only, over the `.md`
+      and `.txt` files of that scratch. Before its cut at 20 names it went through all of `results/raw/` in one full
+      clone and part of it in a second, so it opened the copies there of Q-F3's sealed raws. It printed 20 file names,
+      none a sealed file's, and no line of any file. The clones' copies under the closed folders of `data/` were of
+      neither kind.
+    - **A listing with hashing, the coordinating session's,** made to learn what that search could have read. A script
+      read the names and blob ids of the closed folders' files at HEAD (`git ls-tree`) and hashed the clones' copies
+      of such files, all inside its process, and printed counts alone. The counts showed one file of the session's own
+      stand-in run with the bytes of a closed file, and the session looked up that run's 62 files among the
+      repository's objects to learn which: the one-line invocation record (first launch index 0, invocation 0, not
+      resumed), which every first launch writes alike and which holds no measured value.
+    - **Commands that held the name of the store's folder,** counted by one scan of each session's transcript from
+      `9202fb0` on: n-build 40, the coordinating session six, the pod session two, the blind check two (one more of
+      the coordinating session's names n's store, which is open). They wrote text or a label in which the name stands
+      (drafts of this package's code, of the launch set, of the close's tool and of the pod kit's note), made or
+      tested stand-in trees in scratch, gave the name so as to leave such a path out of a search, or looked for it in
+      scratch files, in a copy of this package's `.gitignore` and in `9202fb0`'s `.gitattributes`. None gave a command
+      a path into the repository's own closed folders to read, list or search.
+  - **Next:** the start of G-FID-s on the PI's word, the pod session's hourly price first (item 15), on the list
+    spread; the filled launch set first.
+
 - 2026-12-27 — **The seat's read of LOCK-m-F3 v1.1's draft and its answers on G-FID-s's pre-read block, both routed by
   the PI: "Route as given. I am not yet done with the page".** Notes only. Nothing ran on the pod; no blind file was
   opened.

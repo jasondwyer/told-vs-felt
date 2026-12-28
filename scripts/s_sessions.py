@@ -31,6 +31,14 @@ and its closure (HEAD's bytes) and s's backend identifier are the pins:
                data/s/ckpt/campaign/ and its report data/s/reports/campaign.json (K6), its cap the lock's one line
                (Q3), a resume held to its records' identity and its prior report, G-VER (s) before any read. Exit 0
                COMPLETE, 3 PAUSE, 5 CAP, 6 a G-VER (s) STOP; 4 a stop after its preparation.
+  gfid         ``--list spread``, required, its one word; no ``--out``: G-FID-s (s step 11; the seat's answers of
+               2026-12-27 and its answers on the false pauses of that day) under LOCK-s v1.0 as committed, on
+               G-FID-s's set (data/s/gfid/set/, ids/), its units the spread list at its pin, every counted read
+               re-computed, the binomial, the ceiling and the identity bound counted and never pausing; its records
+               at data/s/ckpt/gfid/ (blind) and beside them, blind with them until s's VERDICTS, its tables and the
+               runner's stage report; its readable report at data/s/gfid/; once, no resume; never under the
+               campaign's store or report class. Exit 0 COMPLETE, 3 PAUSE, 5 CAP, 6 a G-VER (s) STOP; 4 a stop
+               after its preparation.
 
 Exits: 0 PASS; 2 a refusal or a usage error; 4 a failed self-test or a STOP; and the box's commands' end states
 above. A box command's stop after its preparation, of any exception, is its STOP line and 4 (review 1's finding
@@ -265,25 +273,36 @@ def assert_lock_pins(ident: dict) -> None:
 
 
 def stage_identity(stage: str, *, package_sha256: str, closure_sha256: str, lock_sha256: str, cap_ms: int | None,
-                   directions: dict, backend_identifier: str, pod_id: str) -> dict:
+                   directions: dict, backend_identifier: str, pod_id: str,
+                   run_order_sha256: str | None = None) -> dict:
     """A stage identity, s-identity-v3, built from the lock's pins alone (Q1 (ii), the seat's raw of 2026-12-11,
     §1: "the driver building v3 alone from the lock's pins"; schema.py's "the real identity is built from the lock's
     pins by the driver"), keys in ``IDENTITY_KEYS``' order. The weights and the ids of record are the pins; the
     package, its closure, the lock's sha256 and the backend identifier are what the command measured; ``directions``
     are the loaded arrays' sha16s and the fidelity sample the package's draw, so (e)'s assertions compare them with
-    the lock's. The package's stand-ins are refused (Q1 (ii)); then ``check_identity``, before return."""
+    the lock's. The package's stand-ins are refused (Q1 (ii)); then ``check_identity``, before return. At stage
+    ``gfid`` the plans and the rendering are G-FID-s's set's pins and the order the named list's
+    (``run_order_sha256``, one of ``schema.GFID_LISTS``); every other value is as at a pinned stage."""
     from valence_core.s import schema
+    gf = stage == "gfid"
+    if gf and run_order_sha256 not in schema.GFID_LISTS.values():
+        raise SystemExit("G-FID-s's identity names one of its two lists (schema.GFID_LISTS)")
+    if not gf and run_order_sha256 is not None:
+        raise AssertionError("only G-FID-s's identity names its own order")
     ident = {"schema": schema.IDENTITY_SCHEMA, "unit": schema.UNIT, "stage": stage,
              "record_schema": schema.RECORD_SCHEMA, "spec_sha256": schema.SPEC_SHA256,
-             "plans_sha256": schema.PLANS_SHA256, "gpool_sha256": schema.GPOOL_SHA256,
-             "ids_manifest_sha256": IDS_MANIFEST_SHA256, "layer": schema.LAYER, "band": list(schema.BAND),
+             "plans_sha256": schema.GFID_PLANS_SHA256 if gf else schema.PLANS_SHA256,
+             "gpool_sha256": schema.GPOOL_SHA256,
+             "ids_manifest_sha256": schema.GFID_IDS_MANIFEST_SHA256 if gf else IDS_MANIFEST_SHA256,
+             "layer": schema.LAYER, "band": list(schema.BAND),
              "n_layers": schema.N_LAYERS, "d_model": schema.D_MODEL,
              "dose_map": {"rho": schema.RHO, "R": schema.R_OF_RECORD}, "directions": dict(directions),
              "fid_sample": schema.fid_sample_of_record(),
              "fidelity_rule": {"tau": schema.TAU, "ceiling": schema.C_BOUND, "identity_bound": schema.C_BOUND,
                                "p0_count": schema.P0_COUNT, "p0_n": schema.P0_N, "alpha": schema.ALPHA,
                                "tile": schema.TILE, "tile_unit": schema.TILE_UNIT},
-             "run_order_sha256": schema.run_order_sha256(), "read_window": schema.MAX_WINDOW,
+             "run_order_sha256": run_order_sha256 if gf else schema.run_order_sha256(),
+             "read_window": schema.MAX_WINDOW,
              "package_sha256": package_sha256, "closure_sha256": closure_sha256, "lock_sha256": lock_sha256,
              "weights_sha256": WEIGHTS_SHA256, "backend_identifier": backend_identifier, "pod_id": pod_id,
              "cap_ms": cap_ms}
@@ -545,6 +564,31 @@ CAMPAIGN_ROOT = REPO / "data" / "s" / "ckpt" / "campaign"
 CAMPAIGN_REPORT = REPO / "data" / "s" / "reports" / "campaign.json"
 STAGE_EXITS = {"COMPLETE": 0, "PAUSE": 3, "CAP": 5}
 CAMP_EXITS = dict(STAGE_EXITS, **{"G-VER-STOP": 6})
+#: G-FID-s (s step 11; the seat's answers of 2026-12-27, Q7 and Q8, and its answers on the false pauses of that day,
+#: Q1 and §4): its inputs and its readable report under data/s/gfid/ (the set's plans, its positions and its unit
+#: list in set/, its rendering in ids/); its records blind under data/s/ckpt/gfid/ by the store's names, the arrays
+#: on the volume, and beside them, blind with them until s's VERDICTS, its tables (``valence_core.s.gfid``) and the
+#: runner's stage report (the store addresses its files by name and lists no folder: records.py's ``Store``). Each
+#: output is written once. The list of record is named in the launch command alone (the coordinating session's note
+#: of 2026-12-27, point 3).
+GFID_DIR = REPO / "data" / "s" / "gfid"
+GFID_ROOT = REPO / "data" / "s" / "ckpt" / "gfid"
+GFID_SET_REL = "data/s/gfid/set"
+GFID_REPORT = "gfid_report.json"
+GFID_TABLES = "gfid_tables.json"
+GFID_STAGE = "gfid_stage.json"
+GFID_OUTPUTS = (GFID_REPORT, GFID_TABLES, GFID_STAGE)          # the END line's order
+GFID_EXITS = dict(STAGE_EXITS, **{"G-VER-STOP": 6})
+GFID_END_LINE = re.compile(r"G-FID-s END (COMPLETE|PAUSE|CAP) list (spread) ([0-9a-f]{64}) "
+                           r"gfid_report\.json ([0-9a-f]{64}) gfid_tables\.json ([0-9a-f]{64}) "
+                           r"gfid_stage\.json ([0-9a-f]{64})")
+
+
+def gfid_outputs() -> dict:
+    """Each output's path, read at the call: the readable report under data/s/gfid/; the tables and the runner's
+    stage report beside the records, blind with them."""
+    return {GFID_REPORT: GFID_DIR / GFID_REPORT, GFID_TABLES: GFID_ROOT / GFID_TABLES,
+            GFID_STAGE: GFID_ROOT / GFID_STAGE}
 #: site's second process: killed after this long, its exit then "timeout" (review 1's finding 8): an hour, for one
 #: load and four calls; a hang ends as (c) and (d) failing across two, never as a site with no end.
 SITE_SECOND_TIMEOUT_S = 3600
@@ -723,6 +767,8 @@ class BoxEnv:
     units: Callable = lambda: None  # () -> the campaign's units: None, the run order (toy units in the self-test)
     printer: Callable = print
     clock: Callable = time.perf_counter
+    load_gfid_plans: Callable = lambda: _load_gfid_plans()   # () -> G-FID-s's set (``plans.load_set``)
+    load_gfid_seg: Callable = lambda: _load_gfid_seg()       # () -> the set's rendering (``render.load``)
 
 
 def _refused(say, what: str, e: SystemExit) -> int:
@@ -762,7 +808,10 @@ def box_prepare(env: BoxEnv, stage: str, lock_form: str) -> dict:
     HEAD's bytes; LOCK-s.md, HEAD's bytes (v0.1 at its pin, or v1.0 with its one cap line, Q3); the provenance
     before any load and ``check_box`` (pod, weights, cuBLAS, R6's bridge, s's identifier), the identifier printed;
     the package and its closure measured, every file HEAD's bytes (v1.0 names both sha256s); the plans, the
-    rendering and the directions of record. Refuses by SystemExit; writes nothing."""
+    rendering and the directions of record. Refuses by SystemExit; writes nothing. Lock form ``v1.0-pin``
+    (G-FID-s): LOCK-s.md at HEAD is v1.0 as committed (``schema.GFID_LOCK_SHA256``), the stage's cap its own
+    constant (``schema.GFID_CAP_MS``), and no name of the package is asked of the lock (v1.0 names the campaign's);
+    at stage ``gfid`` the plans and the rendering are G-FID-s's set's."""
     from valence_core.m.keys import stream_known_answer
     from valence_core.s import schema
     say = env.printer
@@ -791,6 +840,13 @@ def box_prepare(env: BoxEnv, stage: str, lock_form: str) -> dict:
     elif lock_form == "v1.0":
         cap = cap_of_lock(lock, lsha)
         say(f"LOCK-s.md {lsha}: HEAD's bytes, LOCK-s v1.0; its cap line {cap} ms (Q3)")
+    elif lock_form == "v1.0-pin":
+        if lsha != schema.GFID_LOCK_SHA256:
+            raise SystemExit(f"LOCK-s.md at HEAD is not LOCK-s v1.0 as committed ({schema.GFID_LOCK_SHA256}): "
+                             "G-FID-s runs under it (the seat's Q8)")
+        cap = schema.GFID_CAP_MS
+        say(f"LOCK-s.md {lsha}: HEAD's bytes, LOCK-s v1.0 as committed; the stage's cap {cap} ms, its own "
+            "constant, measured from 0 (the seat's answers of 2026-12-27)")
     else:
         raise AssertionError(f"lock form {lock_form!r}")
     bid = check_box(pod, env.env_provenance(w["path"]), w)
@@ -806,11 +862,18 @@ def box_prepare(env: BoxEnv, stage: str, lock_form: str) -> dict:
     say(f"PACKAGE valence_core/s {pkg}; its closure, {len(clo)} files, {csha}: HEAD's bytes")
     if lock_form == "v1.0" and not all(lock_names(lock.decode("utf-8"), s) for s in (pkg, csha, _sha256(drv))):
         raise SystemExit("LOCK-s v1.0 does not name this package's sha256, its closure's and the driver's")
-    plans = _loaded("the plans of record", env.load_plans)
-    seg = _loaded("the rendering of record", env.load_seg)
-    dirs = env.load_directions()
-    say(f"INPUTS {len(plans)} plans ({schema.PLANS_SHA256}); the rendering ({IDS_MANIFEST_SHA256}); "
-        f"{len(dirs)} directions")
+    if stage == "gfid":
+        plans = _loaded("G-FID-s's set", env.load_gfid_plans)
+        seg = _loaded("the set's rendering", env.load_gfid_seg)
+        dirs = env.load_directions()
+        say(f"INPUTS {len(plans)} plans of G-FID-s's set ({schema.GFID_PLANS_SHA256}); its rendering "
+            f"({schema.GFID_IDS_MANIFEST_SHA256}); {len(dirs)} directions")
+    else:
+        plans = _loaded("the plans of record", env.load_plans)
+        seg = _loaded("the rendering of record", env.load_seg)
+        dirs = env.load_directions()
+        say(f"INPUTS {len(plans)} plans ({schema.PLANS_SHA256}); the rendering ({IDS_MANIFEST_SHA256}); "
+            f"{len(dirs)} directions")
     return {"pod": pod, "weights": w, "lock_sha256": lsha, "cap_ms": cap, "bid": bid, "package_sha256": pkg,
             "closure": clo, "closure_sha256": csha, "driver_sha256": _sha256(drv), "plans": plans, "seg": seg,
             "directions": dirs}
@@ -821,7 +884,8 @@ def box_identity(ctx: dict, stage: str, cap_ms) -> dict:
     return stage_identity(stage, package_sha256=ctx["package_sha256"], closure_sha256=ctx["closure_sha256"],
                           lock_sha256=ctx["lock_sha256"], cap_ms=cap_ms,
                           directions={d: direction_sha16(v) for d, v in ctx["directions"].items()},
-                          backend_identifier=ctx["bid"], pod_id=ctx["pod"])
+                          backend_identifier=ctx["bid"], pod_id=ctx["pod"],
+                          run_order_sha256=ctx.get("run_order_sha256") if stage == "gfid" else None)
 
 
 def identity_sha256(ident: dict) -> str:
@@ -1700,6 +1764,109 @@ def run_campaign(env: BoxEnv, ruling_args=()) -> int:
     return CAMP_EXITS[end]
 
 
+def gfid_refusals(list_name, env: BoxEnv) -> tuple:
+    """G-FID-s's checks before its preparation, each a refusal, nothing written: the list named, spread; every path
+    the stage writes (its records' folder and its three outputs) refused under the campaign's store or report class
+    and outside data/s/ in the repository (``guard.refuse_out``, ``guard.refuse_campaign``: as written and as
+    resolved, so a link planted at a path is refused); once (its records' folder and its outputs absent, a link
+    there counted present); the list's file HEAD's committed bytes at its pin, its working bytes the same. Returns
+    (the outputs' paths, the list's ids)."""
+    from valence_core.s import guard, schema
+    if list_name not in schema.GFID_LISTS:
+        raise SystemExit("--list names G-FID-s's list of record, spread; there is no default")
+    outs = gfid_outputs()
+    for p in (GFID_ROOT, *outs.values()):
+        guard.refuse_out(p)
+        guard.refuse_campaign(p, "gfid")
+    for p in (GFID_ROOT, *outs.values()):
+        if p.exists() or p.is_symlink():
+            raise SystemExit(f"{_shown(p)} exists: G-FID-s runs once, with no resume")
+    rel = f"{GFID_SET_REL}/units_{list_name}.json"
+    b = env.committed(rel)
+    if b is None or _sha256(b) != schema.GFID_LISTS[list_name]:
+        raise SystemExit(f"{rel} is not committed at HEAD at its pin (schema.GFID_LISTS)")
+    lf = GFID_DIR / "set" / f"units_{list_name}.json"
+    if not lf.is_file() or lf.read_bytes() != b:
+        raise SystemExit(f"{rel} is not HEAD's committed bytes in the working tree")
+    return outs, json.loads(b)
+
+
+def run_gfid(env: BoxEnv, list_name) -> int:
+    """``gfid --list spread`` (s step 11; G-FID-s; the seat's answers of 2026-12-27 and its answers on the false
+    pauses of that day; the coordinating session's notes of 2026-12-27, point 3: the list of record is named in the
+    launch command and nowhere else): the refusals before anything (``gfid_refusals``); the preparation under
+    LOCK-s v1.0 as committed (lock form ``v1.0-pin``) on the set; the units, the list's (``schema.gfid_units``); the
+    identity (s-identity-v3: the set's plans and rendering, the list's order, the stage's cap, every other pin of
+    record); the store's own refusals; the weights folder's non-shard files; G-VER (s) before any read, on the set
+    (the seat's Q6: the calibration runs the campaign's path); the load; the stage over the list's units, its lines
+    through G-TIME-s's printer, its stage report beside its records; then the trials (every re-computed read, in
+    launch order) through ``gfid.report``: the tables written once beside the records, blind with them, and the
+    readable report under data/s/gfid/; the runner's own counts against the tables' recount, a line with no count
+    and never a stop; each pause's kinds and launch index; the results line, pooled; the outputs' sha256s; the end
+    line naming the list and the three sha256s. No other line holds a count by kind, arm, direction, session or
+    tile (the seat's §4). Exit by ``GFID_EXITS``; EXIT_REFUSED a refusal before G-VER (s), or the load refused;
+    EXIT_STOP a stop after the preparation (no report then; the records stay)."""
+    from valence_core.s import gfid, schema
+    from valence_core.s.records import Store
+    say = env.printer
+    try:
+        outs, ids = gfid_refusals(list_name, env)
+        ctx = box_prepare(env, "gfid", "v1.0-pin")
+        ctx["run_order_sha256"] = schema.GFID_LISTS[list_name]
+        units = env.units() or schema.gfid_units(ids)
+        ident = env.identity(ctx, "gfid", schema.GFID_CAP_MS)
+        Store(GFID_ROOT, ident, units)                     # the store's refusals, before anything is written
+        hashed = hashed_files(ctx["weights"], env.hash_file)
+    except SystemExit as e:
+        return _refused(say, "G-FID-s", e)
+    except Exception as e:                          # noqa: BLE001 -- a fault in the preparation is a STOP
+        return _stopped(say, "G-FID-s's preparation", e)
+    say(f"IDENTITY gfid {identity_sha256(ident)}: list {list_name} {ctx['run_order_sha256']}; cap {ident['cap_ms']} "
+        f"ms; {len(units)} units; {len(hashed)} non-shard files at the manifest's sha256s")
+    try:
+        g = env.check_gver(ctx["plans"], ctx["seg"], decoder(env.load_tokenizer(ctx["weights"]["path"])))
+    except (Exception, SystemExit) as e:          # noqa: BLE001
+        return _stopped(say, "G-VER (s) before any read", e)
+    say(f"G-VER (s) before any read (not of record), on the set: {g['status']}; "
+        f"{json.dumps(g['classes'], sort_keys=True)}")
+    if g["status"] != "PASS":
+        say(f"G-FID-s G-VER-STOP: no read launched; first unequal {json.dumps(g['first'], sort_keys=True)}")
+        return GFID_EXITS["G-VER-STOP"]
+    try:
+        _adapter, backend, _load_ms = box_load(env, ctx)
+    except SystemExit as e:
+        return _refused(say, "any forward", e)
+    except Exception as e:                          # noqa: BLE001
+        return _stopped(say, "G-FID-s's load", e)
+    try:
+        st = run_stage(env, ident=ident, units=units, plans=ctx["plans"], seg=ctx["seg"], dirs=ctx["directions"],
+                       backend=backend, store_root=GFID_ROOT, report_path=outs[GFID_STAGE], rulings={},
+                       timed=False, out=blind_printer(env.printer))
+        end = st["report"]["end_state"]
+        out = gfid.report(gfid.trials_of(st["records"]), end_state=end, list_name=list_name,
+                          planned=gfid.planned_trials(units), runner=gfid.runner_counts(st["report"]),
+                          checks_over=gfid.checks_over_bound(st["records"]))
+        shas = {GFID_STAGE: _sha256(outs[GFID_STAGE].read_bytes()),
+                GFID_TABLES: write_text_once(outs[GFID_TABLES], gfid.dumps_tables(out["tables"])),
+                GFID_REPORT: write_text_once(outs[GFID_REPORT], gfid.dumps(out["report"]) + "\n")}
+        say(f"RUNNER-CHECK {'equal' if out['tables']['monitors']['agree'] else 'DIFFERS'}")   # the counts: tables
+        for p in gfid.pauses_of(st["report"]["pauses"]):    # a pause is ruled on: its line (the report has none)
+            say(f"G-FID-s PAUSE: kinds {'+'.join(p['kinds'])}; launch_index {p['launch_index']}")
+        br, lv = out["report"]["branch"], out["report"]["levels"]
+        say(f"G-FID-s {out['report']['state']} ({end}): {out['report']['trials']} trials; branch "
+            f"{br['selected']}; pooled rate {br['pooled_rate']['k']} of {br['pooled_rate']['n']} (raw "
+            f"{br['pooled_rate_raw']['k']}); TAU_abs {lv['tau_abs']['nats']}; L5 {lv['l5']['nats']}; C "
+            f"{lv['c']['nats']} nats")
+        for n_ in GFID_OUTPUTS:
+            say(f"OUTPUT {_shown(outs[n_])} {shas[n_]}")
+        line = (f"G-FID-s END {end} list {list_name} {schema.GFID_LISTS[list_name]} "
+                + " ".join(f"{n_} {shas[n_]}" for n_ in GFID_OUTPUTS))
+    except (Exception, SystemExit) as e:          # noqa: BLE001 -- a stop after the preparation is a STOP
+        return _stopped(say, "G-FID-s", e)
+    say(line)
+    return GFID_EXITS[end]
+
+
 # --- the box's seams ------------------------------------------------------------------------------------------------
 def _load_plans():
     from valence_core.s import plans, schema
@@ -1709,6 +1876,16 @@ def _load_plans():
 def _load_seg():
     from valence_core.s import render
     return render.load(REPO / "data" / "s" / "ids", manifest_sha256=IDS_MANIFEST_SHA256)
+
+
+def _load_gfid_plans():
+    from valence_core.s import plans, schema
+    return plans.load_set(GFID_DIR / "set" / "plans.jsonl", plans_sha256=schema.GFID_PLANS_SHA256)
+
+
+def _load_gfid_seg():
+    from valence_core.s import render, schema
+    return render.load(GFID_DIR / "ids", manifest_sha256=schema.GFID_IDS_MANIFEST_SHA256)
 
 
 def _load_tokenizer(path):
@@ -1765,7 +1942,8 @@ def production_box_env() -> BoxEnv:
                   package=measure_package, load_plans=_load_plans, load_seg=_load_seg,
                   load_directions=directions_of_record, identity=box_identity, check_gver=gver_check,
                   load_tokenizer=_load_tokenizer, make_adapter=_make_adapter, make_backend=_make_backend, free=_free,
-                  spawn=_spawn, hash_file=_hash_file, disk_free=_disk_free, tiny=site_tiny, versions=_versions)
+                  spawn=_spawn, hash_file=_hash_file, disk_free=_disk_free, tiny=site_tiny, versions=_versions,
+                  load_gfid_plans=_load_gfid_plans, load_gfid_seg=_load_gfid_seg)
 
 
 # --- the box commands' self-test (model-free: every seam a stand-in; nothing loads, nothing is written on a box) ---
@@ -1823,7 +2001,8 @@ def _text_world() -> tuple:
 def _run_world(sessions_main, fid_main) -> tuple:
     """SELFTEST: the runner's toy world for the box's stages: toy plans for the given main sessions and R 0, the
     toy segments, 12-dimensional directions, and a stand-in identity builder over ``example_identity`` (layer 2 of
-    6; a pinned stage's identity is built as stage "selftest", since the toy's layer is no pin)."""
+    6; a pinned stage's identity is built as stage "selftest", G-FID-s's as "selftest-gfid" with the list's
+    order, since the toy's layer is no pin)."""
     import numpy as np
 
     from valence_core.s import schema
@@ -1838,12 +2017,15 @@ def _run_world(sessions_main, fid_main) -> tuple:
     dirs = {d: rng.normal(size=12) for d in ("valence",) + schema.RANDOM_IDS}
 
     def identity(ctx, stage, cap_ms):
-        ident = schema.example_identity(layer=2, n_layers=6, d_model=12, R=1.0, fid_main=fid_main,
+        st = {"campaign": "selftest", "time": "selftest", "gfid": "selftest-gfid"}.get(stage, stage)
+        ident = schema.example_identity(st, layer=2, n_layers=6, d_model=12, R=1.0, fid_main=fid_main,
                                         fid_R=(0, 1, 2, 3))
-        ident.update(stage=stage if stage not in schema.PINNED_STAGES else "selftest", cap_ms=cap_ms,
+        ident.update(stage=st, cap_ms=cap_ms,
                      directions={d: direction_sha16(v) for d, v in ctx["directions"].items()},
                      package_sha256=ctx["package_sha256"], closure_sha256=ctx["closure_sha256"],
                      lock_sha256=ctx["lock_sha256"], backend_identifier=ctx["bid"], pod_id=ctx["pod"])
+        if st == "selftest-gfid":
+            ident["run_order_sha256"] = ctx["run_order_sha256"]
         schema.check_identity(ident)
         return ident
     return plans, seg, dirs, identity
@@ -1895,7 +2077,7 @@ def _toy_env(tmp: str, name: str, world, *, backend=None, gver=None, spawn=None,
                  spawn=spawn or (lambda argv: EXIT_REFUSED), hash_file=_hash_file, disk_free=lambda path: 10 ** 12,
                  tiny=tiny or (lambda: {"the prefill's logits": {"equal": True, "max_abs_dev": 0.0}}),
                  versions=lambda: {"python": "x", "transformers": "y", "tokenizers": "z"}, printer=lines.append,
-                 clock=lambda: next(ticks) * 0.001)
+                 clock=lambda: next(ticks) * 0.001, load_gfid_plans=lambda: plans, load_gfid_seg=lambda: seg)
     return env, lines, table, entry
 
 
@@ -1972,7 +2154,8 @@ def _box_command_checks(tmp: str, lines: list) -> None:
     g = globals()
     saved = {k: g[k] for k in ("LOCK_V01_SHA256", "GTIME_DRAWS", "random_rows", "GTIME_CAP_MS", "CAMPAIGN_ROOT",
                                "CAMPAIGN_REPORT", "child_argv", "SITE_SECOND_TIMEOUT_S", "production_box_env",
-                               "blind_printer")}
+                               "blind_printer", "GFID_DIR", "GFID_ROOT")}
+    g_saved = (guard.REPO, guard.S_ROOT)
     n_env = itertools.count()
     T = Path(tmp)
     try:
@@ -2692,7 +2875,7 @@ def _box_command_checks(tmp: str, lines: list) -> None:
             pe.identity is box_identity and pe.check_gver is gver_check and pe.tiny is site_tiny
             and pe.spawn is _spawn and pe.free is _free and pe.load_directions is directions_of_record
             and pe.package is measure_package and pe.weights is weights_of_record and pe.committed is committed_bytes
-            and pe.units() is None)
+            and pe.units() is None and pe.load_gfid_plans is _load_gfid_plans and pe.load_gfid_seg is _load_gfid_seg)
         # the BUILD's pre-flight (review 1's finding 5): once HEAD's LOCK-s.md says it is v1.0 in its whole line, its
         # cap line and its names of the package's sha256 and the driver's are read here, on the laptop, as
         # box_prepare reads them on the box. The closure's is hashes' to check: this process imports n's ids, keys
@@ -2711,13 +2894,297 @@ def _box_command_checks(tmp: str, lines: list) -> None:
                 f"driver {here[1]}\n\ncap_ms: 25200000\n").encode("utf-8")
         head = (REPO / LOCK_REL).read_bytes()
         is_v10 = LOCK_LINE_V10 in [ln.strip() for ln in head.decode("utf-8").splitlines()]
+        v10_committed = _sha256(head) == schema.GFID_LOCK_SHA256
         chk("box: the BUILD's pre-flight (review 1's finding 5) -- a v1.0 whose cap line parses and that names this "
             "package's and this driver's sha256s passes, one not naming the driver's fails; HEAD's LOCK-s.md is read "
-            "so from v1.0 on (vacuous at v0.1)",
+            "so from v1.0 on (vacuous at v0.1), but v1.0 as committed, which names sitting 2's package and driver, "
+            "is refused for this package (G-FID-s's package; v1.1 re-measures: the hold lines of 2026-12-27)",
             preflight(sv10, here) and not preflight(sv10.replace(here[1].encode("utf-8"), b"0" * 64), here)
-            and (not is_v10 or preflight(head, here)))
+            and (not is_v10 or (not preflight(head, here) if v10_committed else preflight(head, here))))
+        _gfid_cases(chk, raises, outcome, said, usage, fresh, world, T, v10, g, saved)
     finally:
         g.update(saved)
+        guard.REPO, guard.S_ROOT = g_saved
+
+
+def _gfid_cases(chk, raises, outcome, said, usage, fresh, world, T: Path, v10: bytes, g: dict, saved: dict) -> None:
+    """SELFTEST: G-FID-s's command (``run_gfid``) in a toy repository under the section's folder: s's guard rooted
+    there (``guard.REPO``, ``guard.S_ROOT``; the caller restores both), the stage's two paths (``GFID_DIR``,
+    ``GFID_ROOT``) set there through the caller's saved globals, and the toy's campaign store and report class made
+    with a sentinel file each, so that a planted write lands, if anywhere, in the toy and never under data/s/ of any
+    repository. LOCK-s v1.0 as committed is a stand-in whose sha256 is set as ``schema.GFID_LOCK_SHA256`` for these
+    cases and restored (the pin itself is the package self-test's). The cases: the paths and the usage; the refusals
+    before anything (the list, the retired k18 among the words refused; once; the list's bytes; the lock); the
+    planted writes at the campaign's store and report class, as written and through links (at its records' root,
+    its readable report, its tables and its stage report), each refused, nothing written anywhere; a run on the
+    stand-in's units to COMPLETE (G-VER (s) before any read, every counted read re-computed for calibration, the
+    readable report under data/s/gfid/ and the tables and the stage report beside the records, each written once,
+    the end line naming the spread list and the three sha256s, the runner's counts equal to the tables' recount,
+    its line with no count, no other line than the per-call lines and the stage's own); a second invocation
+    refused; the counting monitors (a biased fresh path: the ceiling, the identity bound and the binomial tallied,
+    no pause); a non-finite fresh path (PAUSE, its kinds and launch index printed and in the report, INCOMPLETE, no
+    branch); G-VER (s)'s STOP (exit 6, nothing written)."""
+    import shutil
+
+    from valence_core.s import guard, schema
+    from valence_core.s.testing import LABELS, CausalDouble
+    toy = T / "gfid_repo"
+    s_root = toy / "data" / "s"
+    camp, reps = s_root / "ckpt" / "campaign", s_root / "reports"
+    camp.mkdir(parents=True)
+    reps.mkdir(parents=True)
+    (camp / "identity.json").write_bytes(b"sentinel store")
+    (reps / "campaign.json").write_bytes(b"sentinel report")
+
+    def untouched() -> bool:
+        return (sorted(p.name for p in camp.iterdir()) == ["identity.json"]
+                and sorted(p.name for p in reps.iterdir()) == ["campaign.json"]
+                and (camp / "identity.json").read_bytes() == b"sentinel store"
+                and (reps / "campaign.json").read_bytes() == b"sentinel report")
+    guard.REPO, guard.S_ROOT = toy, s_root
+    gdir, groot = s_root / "gfid", s_root / "ckpt" / "gfid"
+
+    def at(d=gdir, r=groot):
+        g["GFID_DIR"], g["GFID_ROOT"] = d, r
+    at()
+    (gdir / "set").mkdir(parents=True)
+    for name in schema.GFID_LISTS:
+        shutil.copyfile(REPO / GFID_SET_REL / f"units_{name}.json", gdir / "set" / f"units_{name}.json")
+    real_pin = schema.GFID_LOCK_SHA256
+    schema.GFID_LOCK_SHA256 = _sha256(v10)
+    try:
+        outs = gfid_outputs()
+        chk("box: G-FID-s's paths -- its inputs and its readable report under data/s/gfid/, its records under "
+            "data/s/ckpt/gfid/ (the seat's Q7) and beside them its tables and its stage report (the seat's answers "
+            "on the false pauses, §4), three outputs; --list required, no default, no other option; the campaign's "
+            "exits", saved["GFID_DIR"] == REPO / "data" / "s" / "gfid"
+            and saved["GFID_ROOT"] == REPO / "data" / "s" / "ckpt" / "gfid"
+            and GFID_OUTPUTS == ("gfid_report.json", "gfid_tables.json", "gfid_stage.json")
+            and outs == {"gfid_report.json": gdir / "gfid_report.json",
+                         "gfid_tables.json": groot / "gfid_tables.json",
+                         "gfid_stage.json": groot / "gfid_stage.json"}
+            and COMMAND_OPTIONS["gfid"] == (("list",), ()) and GFID_EXITS == CAMP_EXITS
+            and usage(["gfid"]) and usage(["gfid", "--list", "spread", "--out", "x"])
+            and usage(["campaign", "--list", "spread"]))
+        want = {("C",): "none", ("A", "B"): "valence", ("R_A", "R_B"): "rand_00"}
+        gu = [dict(u, unit_index=k) for k, u in enumerate(
+            u for u in schema.run_order() if int(u["session"]) == 0
+            and want.get(tuple(u["arms"])) == u["direction_id"])]
+
+        def env_(**kw):
+            e, o, t, w = fresh(**kw)
+            t[LOCK_REL] = v10
+            e.units = lambda: [dict(u) for u in gu]
+            return e, o, t, w
+
+        def nothing_written() -> bool:
+            return (not groot.exists() and not groot.is_symlink()
+                    and not any(p.exists() or p.is_symlink() for p in gfid_outputs().values()) and untouched())
+        e, o, t, _w = env_()
+        for nm, arg, text in (("no list", None, "there is no default"),
+                              ("the retired list k18", "k18", "there is no default"),
+                              ("a list it does not know", "k17", "there is no default")):
+            n0 = len(o)
+            chk(f"box: gfid refuses {nm}; exit 2, nothing written", outcome(lambda a=arg: run_gfid(e, a))
+                == EXIT_REFUSED and said(o[n0:], text) and nothing_written())
+        rel = f"{GFID_SET_REL}/units_spread.json"
+        good = (gdir / "set" / "units_spread.json").read_bytes()
+        t[rel] = b"[]"
+        n0 = len(o)
+        chk("box: gfid refuses a list file whose HEAD bytes are not at its pin; exit 2, nothing written",
+            outcome(lambda: run_gfid(e, "spread")) == EXIT_REFUSED and said(o[n0:], "at its pin")
+            and nothing_written())
+        del t[rel]
+        (gdir / "set" / "units_spread.json").write_bytes(good + b"\n")
+        n0 = len(o)
+        chk("box: gfid refuses a list file whose working bytes are not HEAD's; exit 2, nothing written",
+            outcome(lambda: run_gfid(e, "spread")) == EXIT_REFUSED and said(o[n0:], "in the working tree")
+            and nothing_written())
+        (gdir / "set" / "units_spread.json").write_bytes(good)
+        t[LOCK_REL] = v10 + b"\n"
+        n0 = len(o)
+        chk("box: gfid refuses a lock that is not LOCK-s v1.0 as committed; exit 2, nothing written",
+            outcome(lambda: run_gfid(e, "spread")) == EXIT_REFUSED and said(o[n0:], "v1.0 as committed")
+            and nothing_written())
+        t[LOCK_REL] = v10
+        for nm, plant, unplant in (
+                ("its readable report already there", lambda: (gdir / GFID_REPORT).write_bytes(b"x"),
+                 lambda: (gdir / GFID_REPORT).unlink()),
+                ("its records' folder already there", lambda: groot.mkdir(parents=True), lambda: groot.rmdir()),
+                ("a dangling link at its records' root (inside data/s/, off the campaign's paths)",
+                 lambda: groot.symlink_to(s_root / "ckpt" / "gone", target_is_directory=True),
+                 lambda: groot.unlink())):
+            plant()
+            n0 = len(o)
+            rc = outcome(lambda: run_gfid(e, "spread"))
+            chk(f"box: gfid runs once -- {nm} is refused; exit 2", rc == EXIT_REFUSED
+                and said(o[n0:], "runs once, with no resume") and not said(o[n0:], "STAGE gfid") and untouched()
+                and not (s_root / "ckpt" / "gone").exists())
+            unplant()
+        # the planted writes (the hold lines of 2026-12-27): each attempt points a path the stage writes at the
+        # toy's campaign store or report class, as written or through a link; refused before anything is written
+        side = T / "gfid_side"
+        side.mkdir()
+        for nm, plant, unplant, text in (
+                ("its records' root set inside the campaign's store", lambda: at(r=camp / "gfid"), lambda: at(),
+                 "the campaign's store"),
+                ("its records' root set to the campaign's store itself", lambda: at(r=camp), lambda: at(),
+                 "the campaign's store"),
+                ("its outputs' folder set to the campaign's report class", lambda: at(d=reps), lambda: at(),
+                 "the campaign's report class"),
+                ("a link at its records' root to the campaign's store",
+                 lambda: (s_root / "ckpt" / "gfid").symlink_to(camp, target_is_directory=True),
+                 lambda: (s_root / "ckpt" / "gfid").unlink(), "the campaign's store"),
+                ("a link at its outputs' folder to the campaign's report class",
+                 lambda: (at(d=side / "outs"), (side / "outs").symlink_to(reps, target_is_directory=True)),
+                 lambda: ((side / "outs").unlink(), at()), "the campaign's report class"),
+                ("a link at its readable report to the campaign's report",
+                 lambda: (gdir / GFID_REPORT).symlink_to(reps / "campaign.json"),
+                 lambda: (gdir / GFID_REPORT).unlink(), "the campaign's report class"),
+                ("a link at its tables (beside its records) to a new file in the campaign's store",
+                 lambda: (groot.mkdir(parents=True), (groot / GFID_TABLES).symlink_to(camp / "units.jsonl")),
+                 lambda: ((groot / GFID_TABLES).unlink(), groot.rmdir()), "the campaign's store"),
+                ("a link at its stage report (beside its records) to the campaign's report",
+                 lambda: (groot.mkdir(parents=True), (groot / GFID_STAGE).symlink_to(reps / "campaign.json")),
+                 lambda: ((groot / GFID_STAGE).unlink(), groot.rmdir()), "the campaign's report class")):
+            plant()
+            n0 = len(o)
+            rc = outcome(lambda: run_gfid(e, "spread"))
+            ok = rc == EXIT_REFUSED and said(o[n0:], text) and not said(o[n0:], "STAGE gfid") and untouched()
+            unplant()
+            chk(f"box: a planted write -- {nm} -- is refused before anything; exit 2, the campaign's paths "
+                "untouched", ok and nothing_written())
+        chk("box: s's guard refuses a store under the campaign's for G-FID-s's stage, and a runner's report there, "
+            "as written and resolved", raises(lambda: guard.refuse_campaign(camp / "x" / "y", "selftest-gfid"),
+                                              "the campaign's store")
+            and raises(lambda: guard.refuse_campaign(side / ".." / "gfid_repo" / "data" / "s" / "reports" / "r.json",
+                                                     "gfid"), "the campaign's report class")
+            and guard.refuse_campaign(camp / "x", "campaign") == camp / "x" and untouched())
+        # a run to COMPLETE on the stand-in's three units (C and A+B at main session 0, R_A+R_B under rand_00 at R
+        # session 0), every counted read re-computed
+        from valence_core.s import gfid as s_gfid
+
+        def clear() -> None:
+            shutil.rmtree(groot)
+            (gdir / GFID_REPORT).unlink()
+        e, o, t, _w = env_()
+        rc = outcome(lambda: run_gfid(e, "spread"))
+        outs = gfid_outputs()
+        have = rc == 0 and all(p.is_file() for p in outs.values())
+        rep = json.loads(outs[GFID_REPORT].read_text(encoding="utf-8")) if have else {}
+        stg = json.loads(outs[GFID_STAGE].read_text(encoding="utf-8")) if have else {}
+        tab = json.loads(outs[GFID_TABLES].read_text(encoding="utf-8")) if have else {}
+        recs = [json.loads(ln) for f in sorted(groot.glob("*.jsonl")) if f.name not in ("units.jsonl",
+                                                                                         "invocations.jsonl")
+                for ln in f.read_text(encoding="utf-8").splitlines()] if have else []
+        counted = [r for r in recs if r["counted"]]
+        planned = s_gfid.planned_trials(gu)
+        m = GFID_END_LINE.fullmatch(o[-1]) if o else None
+        chk("box: gfid on the stand-in's units -- COMPLETE, exit 0; G-VER (s) before any read, on the set, and "
+            "before the load; the identity stage selftest-gfid, the spread list's order (the IDENTITY line names "
+            "it), the stage's cap", have and said(o, "G-VER (s) before any read (not of record), on the set: PASS")
+            and min(i for i, ln in enumerate(o) if "G-VER (s) before any read" in ln)
+            < min(i for i, ln in enumerate(o) if ln.startswith("LOAD "))
+            and stg["identity"]["stage"] == "selftest-gfid"
+            and stg["identity"]["run_order_sha256"] == schema.GFID_LISTS["spread"]
+            and said(o, f"list spread {schema.GFID_LISTS['spread']}")
+            and stg["identity"]["cap_ms"] == schema.GFID_CAP_MS == 6_000_000 and stg["end_state"] == "COMPLETE")
+        chk("box: gfid re-computes every counted read (shadow, steered, single), the reason calibration, and no "
+            "check or re-run; its report counts every one, the planned trials in launch order", have
+            and len(counted) == len(planned) == rep["trials"] > 0 and {r["kind"] for r in counted} == {
+                "shadow", "steered", "single"}
+            and all(r["fidelity"] is not None and r["fidelity"]["reason"] == "calibration" for r in counted)
+            and all(r["fidelity"] is None for r in recs if not r["counted"])
+            and [(r["arm"], r["kind"]) for r in sorted(counted, key=lambda r: r["launch_index"])]
+            == [(x[0], x[1]) for x in planned]
+            and rep["state"] == "COMPLETE" and rep["branch"]["selected"] in ("rel", "nats"))
+        chk("box: gfid's end line names its state, the spread list and its sha256, and the three outputs' sha256s, "
+            "each the file's; the readable report names the list and carries the fidelity rule; the tables carry "
+            "their rows' columns and the runner's counts",
+            have and m is not None and m.group(1) == "COMPLETE" and m.group(2) == "spread"
+            and m.group(3) == schema.GFID_LISTS["spread"]
+            and [m.group(i) for i in (4, 5, 6)] == [_sha256(outs[n].read_bytes()) for n in GFID_OUTPUTS]
+            and rep["schema"] == s_gfid.REPORT_SCHEMA and rep["list"] == "spread"
+            and rep["list_sha256"] == schema.GFID_LISTS["spread"] and rep["fidelity_rule"] is not None
+            and tab["schema"] == s_gfid.TABLES_SCHEMA and tab["rows"]["columns"] == list(s_gfid.ROW_COLUMNS)
+            and tab["monitors"]["runner"] == s_gfid.runner_counts(stg))
+        own = ("STAGE gfid: ", "WEIGHTS ", "DRIVER ", "LOCK-s.md ", "IDENTIFIER ", "PACKAGE ", "INPUTS ",
+               "IDENTITY gfid ", "G-VER (s) before any read (not of record), on the set: ", "LOAD ",
+               "G-FID-s COMPLETE (COMPLETE): ", "OUTPUT ", "G-FID-s END ")
+        per_call = re.compile(r"\d+ \S+ \S+ s\d+ r\d+ [a-z+-]+ rel/TAU <blind> ms \d+")
+        chk("box: gfid's runner counts equal the tables' recount -- its RUNNER-CHECK line, with no count; no line it "
+            "printed holds a fidelity number; every line it printed is a per-call line or one of the stage's own, "
+            "none a count by kind, arm, direction, session or tile (the seat's answers on the false pauses, §4)",
+            have and "RUNNER-CHECK equal" in o and tab["monitors"]["agree"] is True
+            and all("rel/TAU <blind> ms" in ln for ln in o if "rel/TAU" in ln)
+            and all(per_call.fullmatch(ln) or ln == "RUNNER-CHECK equal" or ln.startswith(own) for ln in o)
+            and sum(ln.startswith("OUTPUT ") for ln in o) == 3 and untouched())
+        n0 = len(o)
+        chk("box: a second gfid after COMPLETE is refused, before the preparation; exit 2",
+            outcome(lambda: run_gfid(e, "spread")) == EXIT_REFUSED and said(o[n0:], "runs once")
+            and not said(o[n0:], "STAGE gfid"))
+        clear()
+        # the counting monitors: a fresh path biased on main session 0's S label (its second id)
+        lab = world[1].label[LABELS[0]]
+        e, o, t, _w = env_(backend=CausalDouble(fresh_bias=(int(lab[1]), 5.0)))
+        rc = outcome(lambda: run_gfid(e, "spread"))
+        stg = json.loads(outs[GFID_STAGE].read_text(encoding="utf-8")) if rc == 0 else {}
+        chk("box: gfid's ceiling, identity bound and binomial count and never pause -- a biased fresh path: "
+            "COMPLETE, no pause, each counter above zero, the tail's fire counted, the recount equal",
+            rc == 0 and stg["pauses"] == [] and stg["counters"]["fidelity-ceiling"] > 0
+            and stg["counters"]["identity-bound"] > 0 and stg["binomial_state"]["fires"] >= 1
+            and "RUNNER-CHECK equal" in o and untouched())
+        clear()
+        # the runner's counts read one off: the line says DIFFERS, with no count, and the stage ends as it ends
+        real_counts = s_gfid.runner_counts
+
+        def off_by_one(stage_report):
+            c = real_counts(stage_report)
+            return dict(c, **{"identity-bound": c["identity-bound"] + 1})
+        s_gfid.runner_counts = off_by_one
+        try:
+            e, o, t, _w = env_()
+            rc = outcome(lambda: run_gfid(e, "spread"))
+        finally:
+            s_gfid.runner_counts = real_counts
+        tab = json.loads(outs[GFID_TABLES].read_text(encoding="utf-8")) if rc == 0 else {}
+        chk("box: a runner count that is not the tables' recount prints RUNNER-CHECK DIFFERS, with no count, and the "
+            "stage ends as it ends (a line, never a stop): COMPLETE, exit 0", rc == 0 and "RUNNER-CHECK DIFFERS" in o
+            and "RUNNER-CHECK equal" not in o and tab["monitors"]["agree"] is False and untouched())
+        clear()
+
+        class _NanFresh(CausalDouble):
+            """SELFTEST: the fresh path's tenth call returns NaN rows (a non-finite re-computation)."""
+            def full(self, ids, label_ids, injections, capture_layers):
+                rows, caps = super().full(ids, label_ids, injections, capture_layers)
+                if sum(c[0] == "full" for c in self.calls) == 10:
+                    rows = rows * float("nan")
+                return rows, caps
+        e, o, t, _w = env_(backend=_NanFresh())
+        rc = outcome(lambda: run_gfid(e, "spread"))
+        rep = json.loads(outs[GFID_REPORT].read_text(encoding="utf-8")) if rc == 3 else {}
+        stg = json.loads(outs[GFID_STAGE].read_text(encoding="utf-8")) if rc == 3 else {}
+        m = GFID_END_LINE.fullmatch(o[-1]) if o else None
+        pz = s_gfid.pauses_of(stg["pauses"]) if rc == 3 else []
+        chk("box: a non-finite re-computation pauses G-FID-s -- exit 3; the report INCOMPLETE with no branch "
+            "selected and its rule null, and no pause or launch index in it (the seat's answers on the false pauses, "
+            "§4); the pause's kinds and launch index in a line, as the stage report has them; the end line PAUSE",
+            rc == 3 and rep["state"] == "INCOMPLETE" and rep["end_state"] == "PAUSE"
+            and rep["branch"]["selected"] is None and rep["fidelity_rule"] is None and m is not None
+            and m.group(1) == "PAUSE" and len(pz) == 1 and "pauses" not in rep and "nonfinite" in pz[0]["kinds"]
+            and "launch_index" not in outs[GFID_REPORT].read_text(encoding="utf-8")
+            and f"G-FID-s PAUSE: kinds {'+'.join(pz[0]['kinds'])}; launch_index {pz[0]['launch_index']}" in o
+            and untouched())
+        clear()
+
+        def gver_stop(p, s, d):
+            return {"status": "STOP", "classes": {"stand-in": {"checked": 1, "unequal": 1}}, "first": {"x": "y"}}
+        e, o, t, _w = env_(gver=gver_stop)
+        chk("box: G-VER (s)'s STOP before G-FID-s's reads: exit 6, nothing written",
+            outcome(lambda: run_gfid(e, "spread")) == GFID_EXITS["G-VER-STOP"] and nothing_written()
+            and not said(o, "LOAD "))
+    finally:
+        schema.GFID_LOCK_SHA256 = real_pin
 
 
 def cmd_selftest() -> int:
@@ -2812,7 +3279,7 @@ def cmd_render(tokenizer_dir: str, out: str, pi_date: str) -> int:
 #: Each command's options: the ones it needs, then the ones it may take; any other is a usage error.
 COMMAND_OPTIONS = {"hashes": ((), ()), "render": (("tokenizer_dir", "out", "pi_date"), ()),
                    "site": (("out",), ()), "gtime": (("out", "site"), ()), "gver": (("out", "gtime"), ()),
-                   "campaign": ((), ("ruling",))}
+                   "campaign": ((), ("ruling",)), "gfid": (("list",), ())}
 
 
 def main(argv=None) -> int:
@@ -2826,8 +3293,9 @@ def main(argv=None) -> int:
     ap.add_argument("--site")
     ap.add_argument("--gtime")
     ap.add_argument("--ruling", action="append")
+    ap.add_argument("--list", help="gfid only: the list of record, spread (no default)")
     a = ap.parse_args(argv)
-    given = {k for k in ("tokenizer_dir", "out", "pi_date", "second", "site", "gtime", "ruling")
+    given = {k for k in ("tokenizer_dir", "out", "pi_date", "second", "site", "gtime", "ruling", "list")
              if getattr(a, k) is not None}
     if a.selftest:
         if a.command or given:
@@ -2852,6 +3320,8 @@ def main(argv=None) -> int:
         return run_gtime(env, a.out, a.site)
     if a.command == "gver":
         return run_gver(env, a.out, a.gtime)
+    if a.command == "gfid":
+        return run_gfid(env, a.list)
     return run_campaign(env, a.ruling or ())
 
 

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import copy
 import functools
+import hashlib
 import itertools
 import json
 import math
@@ -1284,6 +1285,734 @@ def _guard_checks(chk, tmp) -> None:
                plans.PlanStop, "not the plans of record")
 
 
+# --- G-FID-s -----------------------------------------------------------------------------------------------------
+def _gt(arm, session, absdiff, scale=1.0, *, kind=None, read=2, direction=None, finite=True, ids_sha=None) -> dict:
+    """SELFTEST: one G-FID-s trial (``gfid.trials_of``'s form), its launch index set by ``_li``."""
+    from . import schema
+    kind = kind or ("shadow" if schema.steered_arm(arm) else "single")
+    direction = direction or ("rand_00" if arm in ("R_A", "R_B") else "valence" if schema.steered_arm(arm)
+                              else "none")
+    return {"arm": arm, "kind": kind, "read": read, "session": session, "direction": direction,
+            "absdiff": absdiff if finite else None, "scale": scale if finite else None, "finite": finite,
+            "ids_sha": ids_sha, "launch_index": None}
+
+
+def _li(trials) -> list:
+    """SELFTEST: the trials in launch order, indexed 0, 1, ...; a trial with no ids_sha gets one of its own."""
+    return [dict(t, launch_index=i, ids_sha=t["ids_sha"] or f"{i:016x}") for i, t in enumerate(trials)]
+
+
+def _gr(trials, end="COMPLETE", **kw) -> dict:
+    """SELFTEST: ``gfid.report`` over ``_li(trials)`` under the list of record."""
+    from . import gfid
+    return gfid.report(_li(trials), end_state=end, list_name="spread", **kw)
+
+
+def _bb_pmf(m, p0, rho):
+    """SELFTEST: the beta-binomial's pmf from its definition, in Fractions, apart from ``gfid.cluster_pmf``:
+    C(m, k) a^(k) b^(m-k) / (a+b)^(m), rising factorials, a = p0 (1-rho)/rho, b = (1-p0)(1-rho)/rho."""
+    from fractions import Fraction
+
+    def rise(x, n):
+        out = Fraction(1)
+        for i in range(n):
+            out *= x + i
+        return out
+    a = p0 * (1 - rho) / rho
+    b = (1 - p0) * (1 - rho) / rho
+    return [math.comb(m, k) * rise(a, k) * rise(b, m - k) / rise(a + b, m) for k in range(m + 1)]
+
+
+def _gfid_checks(chk, tmp) -> None:
+    from fractions import Fraction
+
+    from ..m.keys import stream, stream_known_answer
+    from . import gfid, guard, plans, runner, schema
+    from .records import Store
+    from .testing import CausalDouble
+    # the pins and the stage
+    chk("gfid: the set's pins, its list of record, LOCK-s v1.0 as committed and the stage's cap, as of record (the "
+        "seat's Q8 and its answers on the false pauses, Q1 (b); the coordinating session's notes of 2026-12-27)",
+        schema.GFID_PLANS_SHA256 == "3d04e0b9ea00b03d9c3415ecc72afc93b1b9ecbd73fdb25352cc532440b48c9e"
+        and schema.GFID_IDS_MANIFEST_SHA256 == "8ac8be64e5432422eef02211fb65aad7100b68ef630f7bbfc07a55bad8617078"
+        and schema.GFID_LISTS == {"spread": "0a12687d916d91cd20e17791401fed0b5198f24acd422b2bc738866abbd05bc1"}
+        and schema.GFID_LOCK_SHA256 == "bbfd3a7bfe426375672d5e5ab510e46a838bf16db91b6c506957c3f8a250a356"
+        and schema.GFID_CAP_MS == 6_000_000)
+    chk("gfid: the stages -- gfid a stage of record beside campaign and time, selftest-gfid its stand-in, neither a "
+        "pinned stage; both re-compute for calibration", schema.PINNED_STAGES == ("campaign", "time")
+        and schema.STAGES_OF_RECORD == ("campaign", "time", "gfid")
+        and schema.GFID_STAGES == ("gfid", "selftest-gfid") and set(schema.GFID_STAGES) <= set(schema.STAGES)
+        and schema.FIDELITY_REASON["gfid"] == schema.FIDELITY_REASON["selftest-gfid"] == "calibration")
+    gi = schema.example_identity("gfid")
+    gi.update(package_sha256=SHA, closure_sha256=SHA, backend_identifier="0123456789abcdef", pod_id="pod",
+              fid_sample=schema.fid_sample_of_record())
+    chk.ok("gfid: a gfid identity holding every pin of record, the set's plans and rendering, LOCK-s v1.0 as "
+           "committed, the stage's cap and the spread list passes", lambda: schema.check_identity(gi))
+    k18_retired = "df2bdc156f292e2cc581b1526ba0d1eaf16a3a5f84d4dc1511265e6ef7df730c"     # v1's second list
+    for nm, mut, text in (
+            ("the campaign's plans", {"plans_sha256": schema.PLANS_SHA256}, "plans_sha256 is not the pin"),
+            ("the rendering of record", {"ids_manifest_sha256": SHA}, "ids_manifest_sha256 is not the pin"),
+            ("another lock", {"lock_sha256": SHA}, "lock_sha256 is not the pin"),
+            ("the lock's cap line", {"cap_ms": 28_800_000}, "cap_ms is not the pin"),
+            ("no cap", {"cap_ms": None}, "cap_ms is not the pin"),
+            ("the campaign's run order", {"run_order_sha256": schema.run_order_sha256()}, "list of record"),
+            ("the retired k18 list's order", {"run_order_sha256": k18_retired}, "list of record"),
+            ("an order that is not the list", {"run_order_sha256": SHA}, "list of record"),
+            ("no weights", {"weights_sha256": None}, "weights_sha256 is not set"),
+            ("no package", {"package_sha256": None}, "package_sha256 is not set"),
+            ("no pod", {"pod_id": None}, "pod_id is not set"),
+            ("another fidelity sample", {"fid_sample": {"main": list(range(16)), "R": [0, 1, 2, 3]}}, "K18"),
+            ("the double's layer", {"layer": 2, "band": list(range(3, 64))}, "layer")):
+        chk.raises(f"gfid: a gfid identity with {nm} is refused", lambda x=dict(gi, **mut): schema.check_identity(x),
+                   schema.SchemaError, text)
+    sg = schema.example_identity("selftest-gfid", layer=2, n_layers=6, d_model=12)
+    chk.ok("gfid: a selftest-gfid identity is unpinned (the double's layer, no weights, no cap) and names the list",
+           lambda: schema.check_identity(sg))
+    chk.raises("gfid: a selftest-gfid identity under the campaign's order is refused",
+               lambda: schema.check_identity(dict(sg, run_order_sha256=schema.run_order_sha256())),
+               schema.SchemaError, "list of record")
+    chk.raises("gfid: a campaign identity naming G-FID-s's list is refused",
+               lambda: schema.check_identity(dict(schema.example_identity("campaign"),
+                                                  run_order_sha256=schema.GFID_LISTS["spread"])),
+               schema.SchemaError, "run order")
+    # the set, its positions and its list, the committed files
+    gs = plans.load_set(plans.SET_DIR / "plans.jsonl", plans_sha256=schema.GFID_PLANS_SHA256)
+    chk("gfid: the set's plans load at their pin -- 160 main and 40 R, every key under s-gfid|; the plans of record "
+        "do not load as the set", len(gs) == 200 and sum(k[0] == "main" for k in gs) == 160
+        and all(str(v).startswith("s-gfid|") for p in gs.values() for v in p["keys"].values()))
+    chk.raises("gfid: the plans of record do not load as the set", lambda: plans.load_set(
+        plans.POOL_DIR / "plans.jsonl", plans_sha256=schema.PLANS_SHA256), plans.PlanStop, "s-gfid|")
+    chk.raises("gfid: the set under another pin is refused", lambda: plans.load_set(
+        plans.SET_DIR / "plans.jsonl", plans_sha256="0" * 64), plans.PlanStop, "not the set's pin")
+    rows = (plans.SET_DIR / "plans.jsonl").read_text().splitlines()
+    rows[7] = json.dumps(dict(json.loads(rows[7]), keys={}))     # every per-plan check but the keys' holds
+    keyless = Path(tmp) / "gfid_set_keyless.jsonl"
+    keyless.write_text("".join(r + "\n" for r in rows))
+    chk.raises("gfid: a set with a plan holding no keys is refused (the per-plan checks pass it)",
+               lambda: plans.load_set(keyless, plans_sha256=hashlib.sha256(keyless.read_bytes()).hexdigest()),
+               plans.PlanStop, "a key outside")
+    list_b = (plans.SET_DIR / "units_spread.json").read_bytes()
+    ids = json.loads(list_b)
+    units = schema.gfid_units(ids)
+    seq = [(t[0], t[1], t[2]) for t in gfid.planned_trials(units)]
+    fs = schema.fid_sample_of_record()
+    k18_units = [u for u in schema.run_order() if u["session"] in fs[schema.plan_set(u["arms"][0])]]
+    k18_seq = [(t[0], t[1], t[2]) for t in gfid.planned_trials(k18_units)]
+    chk("gfid: the list's file is at its pin and names itself; 192 units in the run order's order, indexed 0..191, "
+        "on 136 sessions; 4,928 planned trials, 31 tiles; its (arm, kind, read) sequence the campaign's run order's "
+        "at K18's positions, trial for trial", schema.gfid_list_name(ids) == "spread" and len(units) == 192
+        and [u["unit_index"] for u in units] == list(range(192))
+        and len({(schema.plan_set(u["arms"][0]), int(u["session"])) for u in units}) == 136
+        and len(seq) == 4928 and len(k18_units) == 192 and seq == k18_seq and -(-4928 // schema.TILE) == 31)
+    for nm, x, text in (("a unit dropped", ids[:-1], "list of record"),
+                        ("its order reversed", ids[::-1], "list of record")):
+        chk.raises(f"gfid: a list with {nm} is refused", lambda x=x: schema.gfid_units(x), schema.SchemaError, text)
+    real_lists = schema.GFID_LISTS
+    for nm, x, text in (("a repeated unit", [ids[0], ids[0]], "repeats a unit"),
+                        ("a unit outside the run order", ["C|none|999"], "outside the run order"),
+                        ("units out of the run order's order", [ids[1], ids[0]], "not in the run order's order")):
+        schema.GFID_LISTS = {"spread": hashlib.sha256(json.dumps(x).encode()).hexdigest()}
+        try:
+            chk.raises(f"gfid: a list (at a pin set for the case) with {nm} is refused",
+                       lambda x=x: schema.gfid_units(x), schema.SchemaError, text)
+        finally:
+            schema.GFID_LISTS = real_lists
+    # positions.json: the unit list from it alone, and it from the keys (the coordinating session's spec, §5)
+    pos_b = (plans.SET_DIR / "positions.json").read_bytes()
+    pos = json.loads(pos_b)
+    mains = [g for g in schema.GROUP_ORDER if schema.plan_set(g[0]) == "main"]
+    (rg,) = [g for g in schema.GROUP_ORDER if schema.plan_set(g[0]) == "R"]
+    blocks = {}
+    for g in mains:
+        lo, hi = pos["main_places"]["+".join(g)]
+        blocks[(g, schema.directions_of(g[0])[0])] = sorted(pos["main"][lo:hi + 1])
+    for j, d in enumerate(schema.directions_of(rg[0])):
+        blocks[(rg, d)] = sorted(pos["R"][(4 * j + t) % len(pos["R"])] for t in range(4))
+    from_pos = [schema.unit_id(g, d, s) for g in schema.GROUP_ORDER for d in schema.directions_of(g[0])
+                for s in blocks[(g, d)]]
+    chk("gfid: the unit list follows from positions.json alone -- a main group's sessions at its places, direction "
+        "d's R sessions at places 4d to 4d + 3 modulo 40, ascending within a block, in the run order's groups and "
+        "directions: the list file's bytes, at its pin", json.dumps(from_pos).encode("ascii") == list_b
+        and hashlib.sha256(json.dumps(from_pos).encode()).hexdigest() == schema.GFID_LISTS["spread"])
+
+    def perm(key, n):
+        return [int(x) for x in stream(key).permutation(n).tolist()]
+    want_pos = {"schema": "s-gfid-positions-v1",
+                "keys": {"plans": plans.SET_KEY_PREFIX, "main": "s-gfid|spread", "R": "s-gfid|spread|R"},
+                "main": perm("s-gfid|spread", 160)[:96],
+                "main_places": {"C": [0, 15], "Cs": [16, 31], "D": [32, 47], "Ds": [48, 63], "A+B": [64, 79],
+                                "P_A+P_B": [80, 95]},
+                "R": perm("s-gfid|spread|R", 40), "R_places": "direction d: places 4d to 4d + 3, modulo 40"}
+    chk("gfid: positions.json follows from the keys -- m's keyed stream (its known answer first), the first 96 of "
+        "the main key's permutation of 160 and the R key's permutation of 40, each in its order; its bytes "
+        "json.dumps of that object and a newline", not stream_known_answer() and pos == want_pos
+        and pos_b == (json.dumps(want_pos) + "\n").encode("ascii") and plans.SET_KEY_PREFIX == "s-gfid|"
+        and len(set(pos["main"])) == 96 and sorted(pos["R"]) == list(range(40)))
+    # a record at a G-FID-s stage: every counted read re-computed
+    from . import primitive as P
+    from .runner import injections
+    from .session import Session
+    pl, seg, dirs, ident, dbl = _world()
+    sgi = dict(ident, stage="selftest-gfid", run_order_sha256=schema.GFID_LISTS["spread"])
+    inj = injections(ident, dirs)
+    s = Session(pl[("main", 1)], "A", seg)                     # main 1: outside the toy's fidelity sample? no matter
+    s.forced_phase()
+    (sh, _), (st, _) = P.read_pair(dbl, s, P.ReadSpec("A+B|valence|1", "A", "valence", 1, inj["valence"]),
+                                    seg.label[s.S], seg.label[s.U], ident["band"], fidelity_reason="calibration",
+                                    identity_bound=0.25, launch_index=0)
+    chk.ok("gfid: a re-computed pair at selftest-gfid, the reason calibration, passes",
+           lambda: [schema.check_record(r, sgi) for r in (sh, st)])
+    x = copy.deepcopy(st)
+    x["fidelity"], x["duration_ms_fresh"] = None, None
+    chk.raises("gfid: a counted read without its re-computation is refused at a G-FID-s stage",
+               lambda: schema.check_record(x, sgi), schema.SchemaError, "a G-FID-s read without its re-computation")
+    x = copy.deepcopy(st)
+    x["fidelity"]["reason"] = "sample"
+    chk.raises("gfid: a re-computation for a sample's reason is refused at a G-FID-s stage",
+               lambda: schema.check_record(x, sgi), schema.SchemaError, "reason")
+    # the monitors: G-FID-s's counting kinds are tallied and never fire
+    hot = {"finite": True, "fidelity": {"finite": True, "absdiff": 1.0, "exceeds_tau": True},
+           "identity": {"bound": 0.25, "within": False}, "arm": "C", "launch_index": 0, "check": None}
+    m = runner.Monitors(counting=runner.GFID_COUNTED, tile=2)
+    f1 = m.observe(dict(hot))
+    f2 = m.observe(dict(hot, launch_index=1))
+    m0 = runner.Monitors(tile=2)
+    m0.observe(dict(hot))
+    g2 = m0.observe(dict(hot, launch_index=1))
+    chk("gfid: the counting monitors -- the ceiling, the identity bound and the binomial counted, none fired, no "
+        "batch; the same records fire all three without the counting set",
+        runner.GFID_COUNTED == {"fidelity-ceiling", "identity-bound", "fidelity-binomial"}
+        and f1 == ([], None) and f2 == ([], None) and m.counters["fidelity-ceiling"] == 2
+        and m.counters["identity-bound"] == 2 and m.counters["fidelity-binomial"] == 1 and m.fires == 1
+        and g2[0] == ["fidelity-ceiling", "identity-bound", "fidelity-binomial"] and g2[1] is not None)
+    nf = runner.Monitors(counting=runner.GFID_COUNTED).observe(dict(hot, finite=False))
+    chk("gfid: a non-finite read still fires under the counting set (it pauses G-FID-s)", nf[0][:1] == ["nonfinite"])
+    # the runner at selftest-gfid: every counted read re-computed; a biased fresh path counted, no pause
+    w = (pl, seg, dirs, sgi, dbl)
+    rep, store, _out, _w = _campaign(tmp, "gfid_plain", world=w)
+    recs = store.load().records
+    cnt = [r for r in recs if r["counted"]]
+    chk("gfid: the runner at selftest-gfid re-computes every counted read, the reason calibration; checks none",
+        rep["end_state"] == "COMPLETE" and len(cnt) > 0
+        and all(r["fidelity"] is not None and r["fidelity"]["reason"] == "calibration" for r in cnt)
+        and all(r["fidelity"] is None for r in recs if not r["counted"]))
+    by_li = {r["launch_index"]: r for r in cnt}
+    tr = gfid.trials_of(recs)
+    own = gfid.report(tr, end_state="COMPLETE", list_name="spread", runner=gfid.runner_counts(rep),
+                      checks_over=gfid.checks_over_bound(recs))
+    chk("gfid: the trials carry each counted record's ids_sha and launch index, in launch order; the report over the "
+        "runner's own trials, its counts equal to the tables' recount", len(tr) == len(cnt)
+        and [t["launch_index"] for t in tr] == sorted(by_li)
+        and all(t["ids_sha"] == by_li[t["launch_index"]]["ids_sha"] for t in tr)
+        and own["report"]["state"] == "COMPLETE" and own["tables"]["monitors"]["agree"] is True)
+    for nm in ("gfid_tables.json", "gfid_stage.json"):
+        (store.root / nm).write_text("{}\n", encoding="utf-8")
+    chk("gfid: the store tolerates G-FID-s's two blind outputs beside its records (it addresses its files by name "
+        "and lists no folder): the same records load", store.load().records == recs)
+    biased = CausalDouble(fresh_bias=(int(seg.label["Zone W6"][1]), 5.0))
+    rep_b, _s, _o, _w = _campaign(tmp, "gfid_biased", world=w, backend=biased)
+    rep_s, _s2, _o2, _w2 = _campaign(tmp, "gfid_biased_selftest", world=(pl, seg, dirs, ident, dbl), backend=biased)
+    chk("gfid: a biased fresh path at selftest-gfid -- COMPLETE, no pause, the ceiling, the identity bound and the "
+        "binomial's tail tallied; at stage selftest the same path pauses",
+        rep_b["end_state"] == "COMPLETE" and rep_b["pauses"] == [] and rep_b["counters"]["fidelity-ceiling"] > 0
+        and rep_b["counters"]["identity-bound"] > 0 and rep_b["binomial_state"]["fires"] >= 1
+        and rep_s["end_state"] == "PAUSE")
+    # the guard: nothing under the campaign's store or report class, in a toy S_ROOT
+    real_root = guard.S_ROOT
+    toy = Path(tmp) / "gfid_guard" / "data" / "s"
+    for d in (toy / "ckpt" / "campaign", toy / "reports", toy / "gfid"):
+        d.mkdir(parents=True)
+    other = Path(tmp) / "gfid_guard_elsewhere"
+    other.mkdir()
+    guard.S_ROOT = toy
+    try:
+        chk.raises("gfid: the guard refuses a path under the campaign's store for G-FID-s's stage",
+                   lambda: guard.refuse_campaign(toy / "ckpt" / "campaign" / "x.jsonl", "gfid"), guard.GuardStop,
+                   "the campaign's store")
+        chk.raises("gfid: the guard refuses the campaign's store itself for selftest-gfid",
+                   lambda: guard.refuse_campaign(toy / "ckpt" / "campaign", "selftest-gfid"), guard.GuardStop,
+                   "the campaign's store")
+        chk.raises("gfid: the guard refuses a path under the campaign's report class for the time stage",
+                   lambda: guard.refuse_campaign(toy / "reports" / "r.json", "time"), guard.GuardStop,
+                   "the campaign's report class")
+        chk("gfid: the guard admits the campaign under its own paths, and G-FID-s under data/s/ckpt/gfid/",
+            guard.refuse_campaign(toy / "reports" / "campaign.json", "campaign") == toy / "reports" / "campaign.json"
+            and guard.refuse_campaign(toy / "ckpt" / "gfid" / "x", "gfid") == toy / "ckpt" / "gfid" / "x")
+        (toy / "ckpt" / "gfid").symlink_to(toy / "ckpt" / "campaign", target_is_directory=True)
+        chk.raises("gfid: the guard follows a link planted above the path (resolved)",
+                   lambda: guard.refuse_campaign(toy / "ckpt" / "gfid" / "identity.json", "gfid"), guard.GuardStop,
+                   "the campaign's store")
+        (toy / "ckpt" / "gfid").unlink()
+        (toy / "reports").rmdir()
+        (toy / "reports").symlink_to(other, target_is_directory=True)
+        chk.raises("gfid: the guard refuses a path as written under the report class whose resolution is elsewhere "
+                   "(lexical)", lambda: guard.refuse_campaign(toy / "reports" / "x.json", "gfid"), guard.GuardStop,
+                   "the campaign's report class")
+        (toy / "reports").unlink()
+        (toy / "reports").mkdir()
+        chk.raises("gfid: a store for selftest-gfid under the campaign's store is refused",
+                   lambda: Store(toy / "ckpt" / "campaign", sgi, UNITS), guard.GuardStop, "the campaign's store")
+        chk.raises("gfid: a store under data/s/gfid/ is refused (inputs and readable outputs)",
+                   lambda: Store(toy / "gfid" / "x", sgi, UNITS), guard.GuardStop, "readable outputs")
+        st_ok = Store(Path(tmp) / "gfid_guard_store", sgi, UNITS)
+        chk.raises("gfid: a runner whose stage report would land in the campaign's report class is refused",
+                   lambda: runner.Runner(runner.StageInputs(
+                       identity=sgi, backend=dbl, plans=pl, seg=seg, directions=dirs, store=st_ok,
+                       out=lambda ln: None, clock=lambda: 0.0, rulings={}, units=UNITS,
+                       report_path=str(toy / "reports" / "gfid_stage.json"))), guard.GuardStop,
+                   "the campaign's report class")
+        chk("gfid: no guard case wrote anything under the toy's campaign paths, nor the refused store",
+            not any((toy / "ckpt" / "campaign").iterdir()) and not any((toy / "reports").iterdir())
+            and not (Path(tmp) / "gfid_guard_store").exists())
+        via = Path(tmp) / "gfid_guard_via"                   # S_ROOT itself reached through a link
+        via.symlink_to(toy, target_is_directory=True)
+        guard.S_ROOT = via
+        chk.raises("gfid: with data/s reached through a link, a path under the campaign's store written in the "
+                   "link's resolved form is refused (the roots as written and as resolved)",
+                   lambda: guard.refuse_campaign(toy / "ckpt" / "campaign" / "x.jsonl", "gfid"), guard.GuardStop,
+                   "the campaign's store")
+        chk.raises("gfid: with data/s reached through a link, a path under the report class written through the link "
+                   "is refused", lambda: guard.refuse_campaign(via / "reports" / "x.json", "gfid"), guard.GuardStop,
+                   "the campaign's report class")
+    finally:
+        guard.S_ROOT = real_root
+    chk("gfid: the report module imports nothing but the standard library and the package's schema; gfid is a "
+        "production module", _gfid_imports() == {"__future__", "json", "math", "fractions", "typing", ".schema"}
+        and "gfid" in guard.PRODUCTION)
+    _gfid_arithmetic(chk, Fraction)
+
+
+def _gfid_imports() -> set:
+    import ast
+    from . import gfid
+    tree = ast.parse(Path(gfid.__file__).read_text(encoding="utf-8"))
+    out = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            out |= {a.name for a in node.names}
+        elif isinstance(node, ast.ImportFrom):
+            out |= ({"." * node.level + node.module} if node.module
+                    else {"." * node.level + a.name for a in node.names})
+    return out
+
+
+def _gfid_arithmetic(chk, Fraction) -> None:
+    from . import gfid, schema
+    # (a) levels
+    lv = gfid.level_num
+    chk("gfid (a): levels -- the nearest 1/128, a midpoint going up, exact: 0, 1/256 (a midpoint: up), just "
+        "below it, 1/128, 3/256 (a midpoint: up), just below it, 0.25",
+        (lv(0.0), lv(1 / 256), lv(math.nextafter(1 / 256, 0)), lv(1 / 128), lv(3 / 256),
+         lv(math.nextafter(3 / 256, 0)), lv(0.25)) == (0, 1, 0, 1, 2, 1, 32))
+    chk.raises("gfid (a): a negative absdiff has no level", lambda: lv(-1e-9), gfid.GfidError, "finite")
+    # (b) level/scale > TAU, exact: L/128 / scale == TAU at L = m, scale = 2^-(e+7) where TAU = m 2^e, m odd
+    tf = gfid.TAU_F
+    num, den = tf.numerator, tf.denominator
+    e2 = den.bit_length() - 1                                   # den = 2^e2: TAU = num / 2^e2
+    scale = 2.0 ** (e2 - 7)                                     # (num/128) / 2^(e2-7) = num / 2^e2 = TAU
+    chk("gfid (b): level/scale equal to TAU is not above it (strict); the next level is; the raw count's float "
+        "comparison is the records' own", den == 1 << e2 and Fraction(num, 128) / Fraction(scale) == tf
+        and not gfid.level_rel_gt_tau(num, scale) and gfid.level_rel_gt_tau(num + 1, scale)
+        and gfid.rel_gt_tau_raw(num / 128, scale) is (num / 128 / scale > schema.TAU))
+    # (d) ranks and quantiles
+    chk("gfid (d): ceil(0.99 n) in integers -- 4,928 -> 4,879; 100 -> 99; 101 -> 100; 1 -> 1",
+        tuple(gfid.rank_ceil(gfid.TAU_ABS_Q, n) for n in (4928, 100, 101, 1)) == (4879, 99, 100, 1))
+    chk("gfid: quantiles are nearest-rank (type 1)", gfid.quantile([1, 2, 3, 4], Fraction(1, 2)) == 2
+        and gfid.quantile([1, 2, 3, 4], Fraction(3, 4)) == 3 and gfid.quantile([5], Fraction(999, 1000)) == 5
+        and gfid.quantile([], Fraction(1, 2)) is None)
+    # (c), (g) rho, and the random group's third term
+    rh = gfid.rho_hat
+    chk("gfid (c): rho -- 11/32 on units (3, 0), (7, 4) (worked by hand); all or none -> 1; 0/0 -> None; "
+        "fewer than two units -> None; equal rates -> negative, floored to 0; 32/47 on (5, 4), (3, 0)",
+        rh([(3, 0), (7, 4)]) == Fraction(11, 32) and rh([(3, 0), (5, 5)]) == 1 and rh([(4, 0), (4, 0)]) is None
+        and rh([(9, 3)]) is None and rh([(4, 2), (4, 2)]) < 0 and gfid.rho_e4(rh([(4, 2), (4, 2)])) == 0
+        and rh([(5, 4), (3, 0)]) == Fraction(32, 47))
+    chk("gfid (g): rho to four decimals, half up -- 11/32 = 0.34375 -> 3438; 17/32 -> 5313; None -> 0; 1 -> 10000",
+        (gfid.rho_e4(Fraction(11, 32)), gfid.rho_e4(Fraction(17, 32)), gfid.rho_e4(None), gfid.rho_e4(Fraction(1)),
+         gfid.rho_e4(Fraction(34374999, 10 ** 8))) == (3438, 5313, 0, 10000, 3437))
+    chk("gfid: the random group's third term -- (135/33) x the four-decimal rho over its blocks, to four decimals "
+        "after the product, half up, capped at 1: 33 -> 135; 2 -> 8 (8.18); 100 -> 409 (409.09); 2,444 -> 9,998 "
+        "(9,998.18); 2,445 -> 10,000 (capped); 0 -> 0; the rho first: 1/20000 is 0.0001, so 4 (not 2 from 0.00005)",
+        (gfid.rho_directions_e4(33), gfid.rho_directions_e4(2), gfid.rho_directions_e4(100),
+         gfid.rho_directions_e4(2444), gfid.rho_directions_e4(2445), gfid.rho_directions_e4(0),
+         gfid.rho_directions_e4(gfid.rho_e4(Fraction(1, 20000)))) == (135, 8, 409, 9998, 10000, 0, 4))
+    chk.raises("gfid: the third term takes the four-decimal rho, in ten-thousandths, and nothing else",
+               lambda: gfid.rho_directions_e4(0.5), gfid.GfidError, "ten-thousandths")
+    # the cluster's distribution against its definition
+    p0 = Fraction(3, 26)
+    ok = True
+    for m in (1, 2, 9, 17):
+        for r in (1, 1234, 5000, 9999):
+            nums, d = gfid.cluster_pmf(m, p0, r)
+            ok = ok and [Fraction(x, d) for x in nums] == _bb_pmf(m, p0, Fraction(r, 10 ** 4))
+    bn, bd = gfid.cluster_pmf(9, p0, 0)
+    ln, ld = gfid.cluster_pmf(9, p0, 10 ** 4)
+    chk("gfid: the cluster's beta-binomial equals its definition (m 1, 2, 9, 17; rho 0.0001 to 0.9999); the "
+        "binomial at rho 0; the limit at rho 1, all or none (reading (c))", ok
+        and [Fraction(x, bd) for x in bn] == [math.comb(9, k) * p0 ** k * (1 - p0) ** (9 - k) for k in range(10)]
+        and [Fraction(x, ld) for x in ln] == [1 - p0] + [Fraction(0)] * 8 + [p0])
+    pm = [gfid.cluster_pmf(2, Fraction(1, 4), 0), gfid.cluster_pmf(3, Fraction(1, 3), 2500),
+          gfid.cluster_pmf(1, Fraction(1, 2), 0)]
+    dists = [[Fraction(x, d) for x in nums] for nums, d in pm]
+    brute = [Fraction(0)] * 7
+    for a in range(3):
+        for b in range(4):
+            for c in range(2):
+                brute[a + b + c] += dists[0][a] * dists[1][b] * dists[2][c]
+    chk("gfid: the tile's convolution and tail equal brute force over three clusters",
+        all(gfid.tail(pm, k) == sum(brute[k:]) for k in range(8)) and gfid.tail(pm, 0) == 1)
+    # the report: TAU_abs and L5 with multiplicity, C, the branch boundary, INCOMPLETE
+    t100 = [_gt("C", i % 20, 0.0) for i in range(95)] + [_gt("C", 0, 3 / 128), _gt("C", 1, 3 / 128)] + [
+        _gt("C", j, 5 / 128) for j in (2, 3, 4)]
+    r100 = _gr(t100)["report"]
+    chk("gfid (d): TAU_abs the 99th of 100 levels (5, with multiplicity), L5 the fifth-largest (3), C = max(32, 6)",
+        r100["levels"]["tau_abs"]["level"] == 5 and r100["levels"]["l5"]["level"] == 3
+        and r100["levels"]["c"]["level"] == 32)
+    t_hi = [_gt("C", i % 20, 0.0) for i in range(95)] + [_gt("C", j, 20 / 128) for j in range(5)]
+    r_hi = _gr(t_hi)["report"]
+    chk("gfid: C is 2 L5 above 0.25 nat (L5 = 20/128 -> C = 40/128), the rule's ceiling and identity bound C",
+        r_hi["levels"]["c"]["level"] == 40
+        and r_hi["fidelity_rule"]["ceiling"] == r_hi["fidelity_rule"]["identity_bound"] == 40 / 128)
+    # the branch: k level/scale > TAU over n, the first branch iff 4k <= n
+    t_b = [_gt("C", i, 1 / 128, 0.1) for i in range(25)] + [_gt("C", i, 0.0) for i in range(75)]
+    rb = _gr(t_b)["report"]["branch"]
+    t_b2 = [_gt("C", i, 1 / 128, 0.1) for i in range(26)] + [_gt("C", i, 0.0) for i in range(74)]
+    rb2 = _gr(t_b2)["report"]["branch"]
+    chk("gfid (b): the branch -- 25 of 100 above TAU selects rel (4k = n), 26 of 100 selects nats",
+        rb["pooled_rate"]["k"] == 25 and rb["selected"] == "rel" and rb2["selected"] == "nats")
+    for end in ("PAUSE", "CAP"):
+        o = _gr(t_b, end)["report"]
+        gs_ = [o["statistics"][s]["groups"][g] for s in gfid.STATISTICS for g in gfid.GROUP_NAMES]
+        chk(f"gfid (e): at a {end} the report is INCOMPLETE -- no branch selected, every p0 and rho null, the rule "
+            "null; the counts, levels and units' lists as far as the run went",
+            o["state"] == "INCOMPLETE" and o["end_state"] == end and o["branch"]["selected"] is None
+            and o["fidelity_rule"] is None
+            and all(e[k] is None for e in gs_ for k in e if k.startswith(("p0_", "rho")))
+            and o["trials"] == 100 and o["statistics"]["rel"]["k"] == 25
+            and len(o["statistics"]["rel"]["groups"]["unsteered"]["units"]) == 75)
+    # the readable report's keys and nothing by arm, kind, direction, session, tile or place; the tables' keys
+    full = _gr(t100)
+    rep, tab = full["report"], full["tables"]
+
+    def gkeys(s, g):
+        return (["k", "n"] + (["k_raw"] if s == "rel" else []) + ["p0_count", "p0_n", "rho_own", "rho_pooled"]
+                + (["rho_blocks", "rho_directions"] if g == "random" else []) + ["rho", "units"])
+    chk("gfid: the readable report's keys, exactly the spec's (§2) and in its order -- the top level, the branch, "
+        "the levels and lattice, the percentiles, each statistic and each group, the rule; the arms in the schema's "
+        "order",
+        list(rep) == ["schema", "list", "list_sha256", "end_state", "state", "trials", "planned_trials", "nonfinite",
+                      "level_unit", "branch", "levels", "percentiles", "repeats", "statistics",
+                      "trials_by_arm", "fidelity_rule"]
+        and rep["schema"] == "s-gfid-report-v2" and rep["list"] == "spread" and rep["level_unit"] == "1/128 nat"
+        and list(rep["branch"]) == ["tau", "pooled_rate", "pooled_rate_raw", "first_iff", "selected"]
+        and list(rep["levels"]) == ["tau_abs", "l5", "c", "histogram", "lattice"]
+        and list(rep["levels"]["lattice"]) == ["on_grid", "midpoint", "off_grid_over_0.001",
+                                               "raw_within_0.001_of_0.25", "raw_above_0.251", "raw_above_0.25",
+                                               "level_above_0.25", "level_above_c"]
+        and list(rep["percentiles"]) == ["points", "scale", "absdiff", "rel"]
+        and list(rep["statistics"]) == ["rel", "nats"]
+        and list(rep["statistics"]["rel"]) == ["tolerance_unit", "tau", "k", "n", "k_raw", "groups",
+                                               "direction_blocks"]
+        and list(rep["statistics"]["nats"]) == ["tolerance_unit", "tau_abs", "k", "n", "groups", "direction_blocks"]
+        and all(list(rep["statistics"][s]["groups"]) == list(gfid.GROUP_NAMES)
+                and all(list(rep["statistics"][s]["groups"][g]) == gkeys(s, g) for g in gfid.GROUP_NAMES)
+                for s in gfid.STATISTICS)
+        and list(rep["fidelity_rule"]) == ["tau", "tolerance_unit", "ceiling", "identity_bound", "alpha",
+                                           "alpha_exact", "tile", "tile_unit", "groups"]
+        and rep["fidelity_rule"]["alpha_exact"] == "1/3100" and rep["fidelity_rule"]["tile"] == 160
+        and list(rep["trials_by_arm"]) == list(schema.ARMS))
+    cell_keys = ["n", "nonfinite", "k_rel", "k_raw", "k_nats", "k_tau4", "above_c", "raw_above_0.25",
+                 "level_above_0.25", "histogram", "percentiles"]
+    chk("gfid: the blind tables' keys (spec §3); every cell's keys; by_direction the 24 random directions, valence "
+        "and none; by_arm_kind_direction every design combination (108); the rows' columns, one row per trial; the "
+        "monitors' keys", list(tab) == ["schema", "list", "list_sha256", "end_state", "state", "level_unit", "points",
+                                        "by_group", "by_arm", "by_kind", "by_direction", "by_arm_kind_direction",
+                                        "by_session", "by_unit", "by_tile", "monitors", "rows"]
+        and tab["schema"] == "s-gfid-tables-v1"
+        and all(list(c) == cell_keys for t in ("by_group", "by_arm", "by_kind", "by_direction",
+                                               "by_arm_kind_direction") for c in tab[t].values())
+        and list(tab["by_group"]) == list(gfid.GROUP_NAMES) and list(tab["by_arm"]) == list(schema.ARMS)
+        and list(tab["by_kind"]) == ["shadow", "steered", "single"]
+        and list(tab["by_direction"]) == [*schema.RANDOM_IDS, "valence", "none"]
+        and len(tab["by_arm_kind_direction"]) == 108 and "R_A|steered|rand_00" in tab["by_arm_kind_direction"]
+        and tab["rows"]["columns"] == list(gfid.ROW_COLUMNS) and len(tab["rows"]["data"]) == 100
+        and list(tab["monitors"]) == ["v10_ceiling", "v10_identity_bound", "v10_binomial", "checks_over_bound",
+                                      "runner_expected", "runner", "agree"])
+    chk("gfid: both documents are their files' JSON -- each written form parses back to its document",
+        json.loads(gfid.dumps(rep)) == rep and json.loads(gfid.dumps_tables(tab)) == tab
+        and gfid.dumps_tables(tab).endswith("\n"))
+    chk("gfid: the report is a pure function -- the same trials give the same bytes, both documents",
+        gfid.dumps(rep) == gfid.dumps(_gr(copy.deepcopy(t100))["report"])
+        and gfid.dumps_tables(tab) == gfid.dumps_tables(_gr(copy.deepcopy(t100))["tables"]))
+    chk.raises("gfid: trials that are not the list's planned trials are refused",
+               lambda: _gr(t100, planned=[("C", "single", 2, 0, "none")]), gfid.GfidError, "planned trials")
+    li = _li(t100)
+    li[5]["launch_index"] = li[4]["launch_index"]
+    chk.raises("gfid: trials not in launch order are refused",
+               lambda: gfid.report(li, end_state="COMPLETE", list_name="spread"), gfid.GfidError, "launch order")
+    chk.raises("gfid: a list other than the list of record is refused (the retired k18 among them)",
+               lambda: gfid.report(_li(t100), end_state="COMPLETE", list_name="k18"), gfid.GfidError, "list name")
+    chk.raises("gfid: a trial without its ids_sha is refused",
+               lambda: gfid.report([dict(_li(t100)[0], ids_sha=None)], end_state="COMPLETE", list_name="spread"),
+               gfid.GfidError, "ids_sha")
+
+    # (h) the tile's tail against 1/3100, exactly at the boundary: the tail tile is one trial, one cluster of one
+    # trial, P(K >= 1) = p0 = 2 / (n_g + 2) whatever rho; n_g = 6,198 gives 1/3100 exactly
+    def boundary(n_g: int) -> list:
+        lead = [_gt("R_A", s % 40, 0.0, direction="rand_00") for s in range(43)]
+        main = [_gt("C", i % 160, 0.0) for i in range(n_g - 1)]
+        tr = lead + main + [_gt("C", 0, 1 / 128, 0.1)]
+        while len(tr) % schema.TILE != 1:                      # the tail is one trial: pad the lead group
+            tr.insert(0, _gt("R_A", len(tr) % 40, 0.0, direction="rand_00"))
+        return _gr(tr)["tables"]["by_tile"]
+    b0, b1, b2 = boundary(6198), boundary(6197), boundary(6199)
+    chk("gfid (h): the tail's P(K >= k) at exactly 1/3100 fires (<=), under both statistics; one trial fewer in the "
+        "group (P above 1/3100) does not; one more does", b0[-1][1] == 1 and b0[-1][3] == b0[-1][6] == 1 / 3100
+        and b0[-1][4] is True and b0[-1][7] is True and b1[-1][4] is False and b1[-1][7] is False
+        and b2[-1][4] is True and b2[-1][7] is True)
+    _gfid_units_and_tiles(chk, Fraction)
+    _gfid_edges(chk, Fraction)
+
+
+def _gfid_units_and_tiles(chk, Fraction) -> None:
+    """SELFTEST: the report's units, rho terms, tile clusters, raw count, tables and rows on a hand-built set of 40
+    trials in one tile. Every expected value is listed by hand below, each partition apart from gfid's own: the launch
+    units (a yoked pair's two arms one unit), one session within one arm group (C and Cs one cluster; the random
+    session's two directions one cluster) and, for the random group, one direction's trials."""
+    from . import gfid, schema
+    up, no = 3 / 128, 0.0                                   # level 3 at scale 1 is above TAU; level 0 is not
+    lo = {"absdiff": 2.5 / 128, "scale": 2.75 / 128 / schema.TAU}   # above TAU on its level (3), not on its raw value
+    ro = {"absdiff": 2.4 / 128, "scale": 1.0}                       # above TAU on its raw value, not on its level (2)
+    hs = ([_gt("A", 3, up), _gt("A", 3, up, read=3), _gt("A", 3, no, read=4), _gt("A", 3, no, read=5)]
+          + [_gt("B", 3, no), _gt("B", 3, no, read=3), _gt("B", 3, read=4, **ro), _gt("B", 3, no, read=5)]
+          + [_gt("A", 4, **lo), _gt("A", 4, no, read=3)]
+          + [_gt("R_A", 1, up), _gt("R_A", 1, up, read=3), _gt("R_A", 1, up, read=4)]
+          + [_gt("R_A", 1, no, read=r, direction="rand_01") for r in (2, 3, 4)]
+          + [_gt("R_B", 1, no), _gt("R_B", 1, up, read=3)]
+          + [_gt("C", 0, up), _gt("C", 0, no, read=3), _gt("C", 0, no, read=4)]
+          + [_gt("Cs", 0, no, read=r) for r in (2, 3, 4)]
+          + [_gt("D", 7, up), _gt("D", 7, up, read=3)]
+          + [_gt("Ds", 9, no, read=2 + r % 8) for r in range(14)])      # 4 k = n: the first branch selected
+    out = _gr(hs)
+    rep, tab = out["report"], out["tables"]
+    st = rep["statistics"]["rel"]
+    launch = {"unsteered": [(3, 1), (3, 0), (2, 2), (14, 0)], "valence": [(8, 2), (2, 1)], "random": [(5, 4), (3, 0)]}
+    clusters = [("unsteered", 6), ("unsteered", 2), ("unsteered", 14), ("valence", 8), ("valence", 2), ("random", 8)]
+    blocks = [(5, 4), (3, 0)]                       # rand_00: R_A's three and R_B's two; rand_01: R_A's three
+    kn = {"unsteered": (3, 22), "valence": (3, 10), "random": (4, 8)}
+    own = {g: gfid.rho_e4(gfid.rho_hat(launch[g])) for g in launch}
+    pooled = gfid.rho_e4(gfid.rho_hat([u for g in launch for u in launch[g]]))
+    be = gfid.rho_e4(gfid.rho_hat(blocks))
+    de = gfid.rho_directions_e4(be)
+    rho = {g: max(own[g], pooled, *((de,) if g == "random" else ())) for g in launch}
+    chk("gfid: on a hand-built set (40 trials, one tile), each group's launch units as [m, k] pairs, sorted, and the "
+        "random group's direction blocks, as listed by hand; nothing else about a unit",
+        st["k"] == 10 and st["n"] == 40
+        and all(st["groups"][g]["units"] == sorted([list(u) for u in launch[g]]) for g in launch)
+        and st["direction_blocks"] == [[3, 0], [5, 4]] and rep["statistics"]["nats"]["direction_blocks"][0][0] == 3)
+    chk("gfid: rho -- each group's own over its launch units, the pooled over all units in one table, the random "
+        "group's third term from its blocks (32/47 -> 0.6809, x 135/33 capped at 1), rho_g the largest; p0 "
+        "(k+1)/(n+2)",
+        all(st["groups"][g]["rho_own"] == own[g] / 10_000 and st["groups"][g]["rho_pooled"] == pooled / 10_000
+            and st["groups"][g]["rho"] == rho[g] / 10_000 and (st["groups"][g]["k"], st["groups"][g]["n"]) == kn[g]
+            and (st["groups"][g]["p0_count"], st["groups"][g]["p0_n"]) == (kn[g][0] + 1, kn[g][1] + 2)
+            for g in launch)
+        and be == 6809 and de == 10_000 and st["groups"]["random"]["rho_blocks"] == 0.6809
+        and st["groups"]["random"]["rho_directions"] == 1.0 and rho["random"] == 10_000
+        and own["valence"] == 0 and pooled > 0 and "rho_blocks" not in st["groups"]["valence"])
+    p0 = {g: Fraction(kn[g][0] + 1, kn[g][1] + 2) for g in kn}
+    want = gfid.tail([gfid.cluster_pmf(m, p0[g], rho[g]) for g, m in clusters], 10)
+    row = tab["by_tile"][0]
+    chk("gfid: the tile's P(K >= k) by the seat's §3 -- one cluster per session within one arm group (C and Cs one, "
+        "the random session's two directions one), each group's p0 and rho_g -- against the clusters listed by hand",
+        len(tab["by_tile"]) == 1 and row[:3] == [0, 40, 10] and row[3] == want.numerator / want.denominator
+        and row[4] == (want <= Fraction(1, 3100)) and row[8] == 10)
+    chk("gfid: the tables by session (one row per group, plan set and session) and by launch unit (launch order), "
+        "and the cells by direction and by arm, kind and direction, as listed by hand",
+        [r[:5] for r in tab["by_session"]] == [
+            ["unsteered", "main", 0, 6, 1], ["unsteered", "main", 7, 2, 2], ["unsteered", "main", 9, 14, 0],
+            ["valence", "main", 3, 8, 2], ["valence", "main", 4, 2, 1], ["random", "R", 1, 8, 4]]
+        and [r[:3] for r in tab["by_unit"]] == [
+            ["A+B|valence|3", 8, 2], ["A+B|valence|4", 2, 1], ["R_A+R_B|rand_00|1", 5, 4],
+            ["R_A+R_B|rand_01|1", 3, 0], ["C|none|0", 3, 1], ["Cs|none|0", 3, 0], ["D|none|7", 2, 2],
+            ["Ds|none|9", 14, 0]]
+        and [(tab["by_direction"][d]["n"], tab["by_direction"][d]["k_rel"]) for d in ("rand_00", "rand_01",
+                                                                                     "valence", "none")]
+        == [(5, 4), (3, 0), (10, 3), (22, 3)]
+        and (tab["by_arm_kind_direction"]["R_A|shadow|rand_00"]["n"],
+             tab["by_arm_kind_direction"]["R_A|shadow|rand_00"]["k_rel"]) == (3, 3)
+        and tab["by_arm_kind_direction"]["R_A|steered|rand_00"]["n"] == 0)
+    rule = rep["fidelity_rule"]
+    chk("gfid: the rule carries each group's p0 and its rho_g as used, from the selected statistic (rel: 4 k = n)",
+        rep["branch"]["selected"] == "rel" and rule["tolerance_unit"] == "rel" and rule["tau"] == schema.TAU
+        and all(rule["groups"][g] == {"p0_count": kn[g][0] + 1, "p0_n": kn[g][1] + 2, "rho": rho[g] / 10_000}
+                for g in kn))
+    chk("gfid (b): the raw count beside the level count -- one trial above TAU on its level only, one on its raw "
+        "value only; the counts equal (10 of 40), per group the raw count beside (valence 3 and 3, other trials)",
+        st["k_raw"] == 10 and rep["branch"]["pooled_rate"] == {"k": 10, "n": 40}
+        and rep["branch"]["pooled_rate_raw"] == {"k": 10, "n": 40}
+        and (st["groups"]["valence"]["k"], st["groups"]["valence"]["k_raw"]) == (3, 3))
+    rows, cols = tab["rows"]["data"], tab["rows"]["columns"]
+    ia, ir, il = cols.index("absdiff"), cols.index("rel_gt_tau"), cols.index("level_rel_gt_tau")
+    by_abs = {r[ia]: r for r in rows}
+    chk("gfid (f): the rows in launch order, every trial with every field; the level-only trial above on its level "
+        "column and not on its raw one, the raw-only trial the reverse; the rel column absdiff / scale",
+        [r[0] for r in rows] == list(range(40)) and [r[cols.index("launch_index")] for r in rows] == list(range(40))
+        and [r[cols.index("arm")] for r in rows] == [t["arm"] for t in hs]
+        and [r[cols.index("unit_id")] for r in rows][:2] == ["A+B|valence|3"] * 2
+        and (by_abs[lo["absdiff"]][ir], by_abs[lo["absdiff"]][il]) == (False, True)
+        and (by_abs[ro["absdiff"]][ir], by_abs[ro["absdiff"]][il]) == (True, False)
+        and by_abs[lo["absdiff"]][cols.index("rel")] == lo["absdiff"] / lo["scale"] != lo["absdiff"])
+    # p0 on levels: the raw-only trial made not above, so the valence group's level count is 3, its raw count 2
+    hs2 = [_gt("B", 3, no, read=4) if t["absdiff"] == ro["absdiff"] else t for t in hs]
+    o2 = _gr(hs2)
+    rep2 = o2["report"]
+    v2 = rep2["statistics"]["rel"]["groups"]["valence"]
+    chk("gfid: p0 counted on levels, never on the raw count (the seat's §3) -- the raw-only trial made not above: "
+        "the valence group's level count 3, its raw count 2; p0 4/12 in the statistic, the rule and the tile (its "
+        "P(K >= k) the hand-listed one above, the units and clusters unchanged)",
+        (v2["k"], v2["k_raw"], v2["n"]) == (3, 2, 10) and (v2["p0_count"], v2["p0_n"]) == (4, 12)
+        and rep2["branch"]["selected"] == "rel" and rep2["fidelity_rule"]["groups"]["valence"]["p0_count"] == 4
+        and o2["tables"]["by_tile"][0][3] == want.numerator / want.denominator)
+    banned = set(schema.ARMS) | {"shadow", "steered", "single", "none"} | set(schema.RANDOM_IDS)
+    # "tile" is not among the keys: it is the rule's (160 trials)
+    banned_keys = {"arm", "arms", "kind", "direction", "session", "set", "unit", "unit_id", "launch_index", "rows",
+                   "by_tile", "by_session", "by_unit", "by_arm", "by_kind", "by_direction"}
+
+    def walk(x, path=()):
+        if isinstance(x, dict):
+            for k, v in x.items():
+                yield "key", k, path
+                yield from walk(v, path + (k,))
+        elif isinstance(x, list):
+            for v in x:
+                yield from walk(v, path)
+        else:
+            yield "value", x, path
+    for end in ("COMPLETE", "PAUSE"):
+        r_ = _gr(hs, end)["report"]
+        leaks = [(w, x) for w, x, p in walk(r_) if p[:1] != ("trials_by_arm",) and isinstance(x, str)
+                 and (x in banned or "|" in x or (w == "key" and x in banned_keys | {"pauses", "kinds"}))]
+        chk(f"gfid: the readable report at {end} names no arm (but trials_by_arm's keys), kind, direction, session, "
+            "unit or tile, and holds no place in the launch order and no pause: a PAUSE is its end state and state "
+            "alone (the seat's answers on the false pauses, §4)",
+            leaks == [] and (r_["end_state"], r_["state"])
+            == (end, "COMPLETE" if end == "COMPLETE" else "INCOMPLETE"))
+    # the third term the largest, below its cap: three directions, two sessions each
+    dt = [_gt("R_A", s, up if (s, r) in ((0, 2), (1, 2), (3, 2)) else no, read=r, direction=f"rand_0{s // 2}")
+          for s in range(6) for r in (2, 3)]
+    o_dt = _gr(dt)
+    g_dt = o_dt["report"]["statistics"]["rel"]["groups"]["random"]
+    p_dt = gfid.tail([gfid.cluster_pmf(2, Fraction(4, 14), 2729) for _ in range(6)], 3)
+    chk("gfid: the random group's third term the largest, below its cap -- blocks (4, 2), (4, 1), (4, 0): rho 1/15 "
+        "-> 0.0667, x 135/33 -> 0.2729; its own and the pooled floored to 0; rho_g 0.2729, the rule's and the tile's",
+        (g_dt["rho_own"], g_dt["rho_pooled"], g_dt["rho_blocks"], g_dt["rho_directions"], g_dt["rho"])
+        == (0.0, 0.0, 0.0667, 0.2729, 0.2729)
+        and o_dt["report"]["fidelity_rule"]["groups"]["random"]["rho"] == 0.2729
+        and o_dt["tables"]["by_tile"][0][3] == p_dt.numerator / p_dt.denominator
+        and gfid.rho_hat([(4, 2), (4, 1), (4, 0)]) == Fraction(1, 15))
+
+
+def _gfid_edges(chk, Fraction) -> None:
+    """SELFTEST: L5's rank, a partial tile at each end state, the planned trials' order and count, the ceiling's
+    strictness on levels, a nonfinite identity read in the runner's expected counts, the repeats, a pause's printed
+    form, the runner's counts against the recount, the lattice and the percentiles."""
+    from . import gfid, schema
+    top = [_gt("C", i % 20, 0.0) for i in range(95)] + [_gt("C", j, x / 128) for j, x in enumerate((30, 25, 22, 20,
+                                                                                                    18))]
+    lv = _gr(top)["report"]["levels"]
+    chk("gfid (d): L5 the fifth-largest level, not the fourth -- top levels 30, 25, 22, 20, 18: L5 18, C 36/128",
+        lv["l5"]["level"] == 18 and lv["c"]["level"] == 36)
+    part = [_gt("C", i % 160, 0.0, read=2 + i // 160) for i in range(165)]
+    ev = {e: _gr(part, e)["tables"]["by_tile"] for e in ("COMPLETE", "PAUSE", "CAP")}
+    chk("gfid (e): a partial last tile (5 trials) is evaluated at COMPLETE and at CAP (v1.0's binomial recounted), "
+        "not at a PAUSE; the full tile at every end; the tile's p at COMPLETE only",
+        all(len(ev[e]) == 2 and ev[e][0][9] is not None for e in ev)
+        and ev["PAUSE"][1][9] is None and ev["CAP"][1][9] is not None and ev["COMPLETE"][1][9] is not None
+        and ev["COMPLETE"][0][3] is not None and ev["COMPLETE"][1][3] is not None
+        and all(r[3] is None and r[4] is None and r[6] is None and r[7] is None for e in ("PAUSE", "CAP")
+                for r in ev[e]))
+    two = [_gt("C", 0, 0.0, read=2), _gt("C", 0, 0.0, read=3)]
+    plan = [("C", "single", 2, 0, "none"), ("C", "single", 3, 0, "none")]
+    chk.raises("gfid: trials as many as the plan's but out of its order are refused",
+               lambda: _gr(two, planned=plan[::-1]), gfid.GfidError, "planned trials")
+    chk.raises("gfid: at COMPLETE, trials short of the plan are refused",
+               lambda: _gr(two[:1], planned=plan), gfid.GfidError, "every planned trial")
+    full = _gr(two, planned=plan)
+    chk("gfid: at a PAUSE, the plan's first trials are a report (INCOMPLETE), and all of them at COMPLETE; below "
+        "five finite levels there is no L5, so C, the lattice's level_above_c, a cell's above_c and the rule's "
+        "ceiling and identity bound are null",
+        _gr(two[:1], "PAUSE", planned=plan)["report"]["state"] == "INCOMPLETE"
+        and full["report"]["planned_trials"] == 2 and full["report"]["levels"]["c"]["level"] is None
+        and full["report"]["levels"]["lattice"]["level_above_c"] is None
+        and full["tables"]["by_group"]["unsteered"]["above_c"] is None
+        and full["report"]["fidelity_rule"]["ceiling"] is None
+        and full["report"]["fidelity_rule"]["identity_bound"] is None)
+    at = [_gt("C", 0, 0.25), _gt("C", 1, 33 / 128), _gt("C", 2, 0.0)]
+    mon = _gr(at)["tables"]["monitors"]
+    chk("gfid: v1.0's ceiling recounted strict -- a level of exactly 32/128 (0.25) is not above it on its level or "
+        "its raw value; 33/128 is, on both", mon["v10_ceiling"] == {"bound": 0.25, "raw": 1, "level": 1})
+    nfi = [_gt("A", 0, 0.0), _gt("A", 0, None, kind="steered", finite=False), _gt("C", 0, None, finite=False)]
+    me = _gr(nfi, "PAUSE")["tables"]["monitors"]
+    chk("gfid: a nonfinite read of an identity kind counts in the runner's expected identity bound (the runner "
+        "counts it there); a steered one does not", me["v10_identity_bound"]["nonfinite"] == 1
+        and me["runner_expected"]["identity-bound"] == 1 and me["v10_identity_bound"]["trials"] == 2)
+    x_, y_ = "ab" * 8, "cd" * 8
+    rp = [_gt("C", 0, 0.0, ids_sha=x_), _gt("C", 0, 0.0, read=3, ids_sha=x_), _gt("A", 0, 0.0, ids_sha=x_),
+          _gt("A", 0, 0.0, kind="steered", ids_sha=y_), _gt("A", 0, 0.0, kind="steered", read=3, ids_sha=y_),
+          _gt("A", 0, 0.0, read=3, ids_sha=x_)]
+    o = _gr(rp)
+    rc = o["tables"]["rows"]["columns"].index("repeat")
+    chk("gfid: the repeats -- a trial of kind shadow or single whose ids and kind are an earlier trial's: a single's "
+        "second counts; a shadow after a single of the same ids does not (another kind); a steered's second does not "
+        "(injected); a shadow's second counts", o["report"]["repeats"] == 2
+        and [r[rc] for r in o["tables"]["rows"]["data"]] == [False, True, False, False, False, True])
+    sp = [{"pause_id": 0, "kind": "nonfinite", "launch_index": 7, "batch": None, "scope": "unit", "tail": None,
+           "also_fired": ["identity-bound", "nonfinite", "identity-bound"], "ruling_sha256": None}]
+    chk("gfid: a pause in its printed line's form -- its kinds (its kind, then each also-fired once, in order) and "
+        "its launch index, nothing else", gfid.pauses_of(sp) == [{"kinds": ["nonfinite", "identity-bound"],
+                                                              "launch_index": 7}] and gfid.pauses_of([]) == [])
+    stage = {"counters": {"fidelity-ceiling": 3, "identity-bound": 1, "nonfinite": 0},
+             "binomial_state": {"evaluations": 2, "fires": 0}}
+    recs = [{"fidelity": None, "check": {"margin_absdiff": 0.3}},
+            {"fidelity": None, "check": {"margin_absdiff": 0.25}},
+            {"fidelity": None, "check": None}, {"fidelity": {"absdiff": 1.0}, "check": {"margin_absdiff": 0.9}}]
+    chk("gfid: the runner's counts from its stage report; the records it counts beside the trials -- no "
+        "re-computation, a check margin above 0.25 nat (strict)", gfid.runner_counts(stage) == {
+            "fidelity-ceiling": 3, "identity-bound": 1, "binomial_evaluations": 2, "binomial_fires": 0}
+        and gfid.checks_over_bound(recs) == 1)
+    base = [_gt("C", i % 20, 0.0) for i in range(30)] + [_gt("C", 0, 0.3)]
+    m0 = _gr(base)["tables"]["monitors"]
+    exp = m0["runner_expected"]
+    agree = _gr(base, runner=dict(exp))["tables"]["monitors"]["agree"]
+    differ = _gr(base, runner=dict(exp, **{"identity-bound": exp["identity-bound"] + 1}))["tables"]["monitors"]
+    over = _gr(base, checks_over=2)["tables"]["monitors"]["runner_expected"]["fidelity-ceiling"]
+    chk("gfid: the runner's counts against the tables' recount -- equal agrees, one count off differs, none given is "
+        "null; the checks over the bound add to the expected ceiling", agree is True and differ["agree"] is False
+        and m0["agree"] is None and m0["runner"] is None and exp["fidelity-ceiling"] == 1 and over == 3)
+    chk.raises("gfid: runner counts that are not its four counts are refused",
+               lambda: _gr(base, runner={"fidelity-ceiling": 1}), gfid.GfidError, "four counts")
+    lat = [_gt("C", i, a) for i, a in enumerate((0.0, 1 / 128, 0.5 / 128, 0.003, 0.2495, 0.2505, 0.2515, 33 / 128))]
+    o_lat = _gr(lat)
+    rl, tl = o_lat["report"], o_lat["tables"]
+    chk("gfid: the lattice, exact on the floats' values -- on the grid 3 (0, 1/128, 33/128), a midpoint 1 (1/256), "
+        "off the grid by more than 1/1000 3 (1/256, 0.003, 0.2515), within 1/1000 of 0.25 2, raw above 0.251 2, "
+        "raw above 0.25 3, level above 0.25 1, level above C 1 (L5 1, C 32); a cell's count above C the same 1 "
+        "(strict: the three at level 32 are not)",
+        rl["levels"]["lattice"] == {"on_grid": 3, "midpoint": 1, "off_grid_over_0.001": 3,
+                                    "raw_within_0.001_of_0.25": 2, "raw_above_0.251": 2, "raw_above_0.25": 3,
+                                    "level_above_0.25": 1, "level_above_c": 1}
+        and rl["levels"]["l5"]["level"] == 1 and rl["levels"]["c"]["level"] == 32
+        and rl["levels"]["histogram"] == {"0": 2, "1": 2, "32": 3, "33": 1}
+        and tl["by_group"]["unsteered"]["above_c"] == 1 and tl["by_arm"]["C"]["above_c"] == 1)
+    chk("gfid: the percentiles, nearest-rank over the finite trials at the nine points -- absdiff 0, 0, 0, 0.003, "
+        "1/128, 0.2505, 33/128 three times; the trials by arm, every arm in the schema's order",
+        rl["percentiles"]["points"] == ["min", "1", "5", "25", "50", "75", "95", "99", "max"]
+        and rl["percentiles"]["absdiff"] == [0.0, 0.0, 0.0, 0.003, 1 / 128, 0.2505, 33 / 128, 33 / 128, 33 / 128]
+        and rl["percentiles"]["scale"] == [1.0] * 9
+        and rl["trials_by_arm"] == {a: (8 if a == "C" else 0) for a in schema.ARMS})
+
+
 def run(tmp) -> tuple[int, int, list]:
     from . import guard
     guard.refuse_test_out(tmp)
@@ -1292,7 +2021,7 @@ def run(tmp) -> tuple[int, int, list]:
                      ("primitive", lambda: _primitive_checks(chk, tmp)), ("mutations", lambda: _record_mutations(chk)),
                      ("records", lambda: _records_checks(chk, tmp)), ("monitors", lambda: _monitor_checks(chk)),
                      ("runner", lambda: _runner_checks(chk, tmp)), ("render", lambda: _render_checks(chk, tmp)),
-                     ("guard", lambda: _guard_checks(chk, tmp))):
+                     ("guard", lambda: _guard_checks(chk, tmp)), ("gfid", lambda: _gfid_checks(chk, tmp))):
         try:
             fn()
         except (Exception, SystemExit) as e:              # noqa: BLE001 -- a section that dies, or a STOP it did

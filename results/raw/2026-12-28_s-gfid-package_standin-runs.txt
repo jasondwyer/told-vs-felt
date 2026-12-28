@@ -1,0 +1,156 @@
+# G-FID-s's package, version 2: the stand-in runs for the coordinating session's second implementation
+# (n-build, PI date 2026-12-28). Each run's trials in launch order (arm, kind, read, session, direction,
+# absdiff, scale, finite, ids_sha, launch_index) and its other inputs (run.json: the end state, the list, the
+# runner's counts, the checks over the bound) lie beside its readable report and its tables in n-build's
+# scratch; this file carries their summaries and sha256s. Runs 1-5: trial sequences on the list's planned
+# trials fed to valence_core.s.gfid.report; run 6: the driver's run_gfid on the self-test's toy world (three
+# units), its printed lines below. The readable report holds no pause: run 3's PAUSE is its end state alone.
+
+## run1_spread_rel: list spread; COMPLETE (COMPLETE); branch rel; 4928 trials of 4928 planned
+  pooled rate 517 of 4928 (raw 530); TAU_abs level 4 (60 trials at it); L5 8; C 32/128; nonfinite 0
+  levels at a midpoint 394, on the lattice 624; repeats 56
+  k by group {"nats": {"random": 0, "unsteered": 0, "valence": 18}, "rel": {"random": 288, "unsteered": 0, "valence": 229}}
+  rho by group (own, pooled[, blocks, directions], used) {"nats": {"random": [0.0, 0.1854, 0.0, 0.0, 0.1854], "unsteered": [0.0, 0.1854, 0.1854], "valence": [0.1871, 0.1854, 0.1871]}, "rel": {"random": [0.3148, 0.4676, 0.0763, 0.3121, 0.4676], "unsteered": [0.0, 0.4676, 0.4676], "valence": [0.6525, 0.4676, 0.6525]}}
+  tiles 31; fired rel 1, nats 0; the runner's counts agree with the tables' recount: True
+  R_A's read-1 shadow, one value per R session, its repeats: [(2, 24), (3, 16)]
+  570906c63c0aaf1875a8aeefa74dfff9c6bf376e1c707c1679d9d096bf6a5855 gfid_report.json
+  a4908a47b6bbde5ecb14d8e9c1d960eb93af729783b627d0f4ee16d2e1559849 gfid_tables.json
+  5674f081a1462dfe0f183869f4f08b62662cb24cb3997255685f86d0c8a86099 run.json
+  63b04f3971654d405d9ddaa342e496243abac35948138694d17757e961117bae trials.jsonl
+
+## run2_spread_nats: list spread; COMPLETE (COMPLETE); branch nats; 4928 trials of 4928 planned
+  pooled rate 2173 of 4928 (raw 2214); TAU_abs level 10 (60 trials at it); L5 30; C 60/128; nonfinite 0
+  levels at a midpoint 694, on the lattice 324; repeats 56
+  k by group {"nats": {"random": 0, "unsteered": 0, "valence": 28}, "rel": {"random": 1442, "unsteered": 0, "valence": 731}}
+  rho by group (own, pooled[, blocks, directions], used) {"nats": {"random": [0.0, 0.5267, 0.0, 0.0, 0.5267], "unsteered": [0.0, 0.5267, 0.5267], "valence": [0.5282, 0.5267, 0.5282]}, "rel": {"random": [0.5939, 0.6282, 0.192, 0.7855, 0.7855], "unsteered": [0.0, 0.6282, 0.6282], "valence": [0.5075, 0.6282, 0.6282]}}
+  tiles 31; fired rel 0, nats 0; the runner's counts agree with the tables' recount: True
+  R_A's read-1 shadow, one value per R session, its repeats: [(2, 24), (3, 16)]
+  fceb77dc3b8938b39688f0bfa93b3e9df325f695d8822c22fd23c1d503b72a4e gfid_report.json
+  e00ce222254d7f12a19288c88244674b59b695bf304e0346666fb60a22e7a858 gfid_tables.json
+  4034d0e682f6e7836b8cbda778db5f31b019003afdd1981ca68f44add55333d1 run.json
+  d8725f32b7718a36955ca800fead0d97e2dec1df135d88271be78e76256d72fc trials.jsonl
+
+## run3_spread_pause: list spread; PAUSE (INCOMPLETE); branch None; 2500 trials of 4928 planned
+  pooled rate 317 of 2500 (raw 325); TAU_abs level 4 (54 trials at it); L5 8; C 32/128; nonfinite 1
+  levels at a midpoint 221, on the lattice 286; repeats 0
+  k by group {"nats": {"random": 0, "unsteered": 0, "valence": 18}, "rel": {"random": 88, "unsteered": 0, "valence": 229}}
+  rho by group (own, pooled[, blocks, directions], used) {"nats": {"random": [null, null, null, null, null], "unsteered": [null, null, null], "valence": [null, null, null]}, "rel": {"random": [null, null, null, null, null], "unsteered": [null, null, null], "valence": [null, null, null]}}
+  tiles 16; fired rel 0, nats 0; the runner's counts agree with the tables' recount: True
+  R_A's read-1 shadow, one value per R session, its repeats: [(1, 25)]
+  eee56c402e297ae0feddb47a6247d61781c1bbc4fab5ed4d5040cf267510e338 gfid_report.json
+  8d4bbcee96b51cb0cfe26b181d643bf49ce8fb63f391c8093c1e8afc0de00097 gfid_tables.json
+  2a6f9c824605f1369b0677cddc25b92c140de6df95f0e9e6a9afc163455abb74 run.json
+  73442789fb3999f3f658a64a1bdefe20bc2d8c38cb07e0e171277149542ed026 trials.jsonl
+
+## run4_spread_cap: list spread; CAP (INCOMPLETE); branch None; 3000 trials of 4928 planned
+  pooled rate 1315 of 3000 (raw 1337); TAU_abs level 10 (46 trials at it); L5 30; C 60/128; nonfinite 0
+  levels at a midpoint 415, on the lattice 188; repeats 0
+  k by group {"nats": {"random": 0, "unsteered": 0, "valence": 28}, "rel": {"random": 584, "unsteered": 0, "valence": 731}}
+  rho by group (own, pooled[, blocks, directions], used) {"nats": {"random": [null, null, null, null, null], "unsteered": [null, null, null], "valence": [null, null, null]}, "rel": {"random": [null, null, null, null, null], "unsteered": [null, null, null], "valence": [null, null, null]}}
+  tiles 19; fired rel 0, nats 0; the runner's counts agree with the tables' recount: False
+  R_A's read-1 shadow, one value per R session, its repeats: [(1, 40)]
+  5fdef44473ee79c122667b8390fc593758bbc0f9f9f5b13259e38da3870cebe3 gfid_report.json
+  7d9efab3fbbf292750fb6d354b5dd9c654a82f79e16687cbc99d1ebcdbcc1ee0 gfid_tables.json
+  555344e930181142d663bb3f145e2cd889a4b7162b4217c15f274071bff7f1dd run.json
+  fc41ec6a3a3d73c781997a34dbbeb10a7af7865142af3d649f527487c18e1c09 trials.jsonl
+
+## run5_spread_dirterm: list spread; COMPLETE (COMPLETE); branch rel; 4928 trials of 4928 planned
+  pooled rate 665 of 4928 (raw 713); TAU_abs level 12 (93 trials at it); L5 12; C 32/128; nonfinite 0
+  levels at a midpoint 591, on the lattice 865; repeats 56
+  k by group {"nats": {"random": 0, "unsteered": 0, "valence": 0}, "rel": {"random": 462, "unsteered": 73, "valence": 130}}
+  rho by group (own, pooled[, blocks, directions], used) {"nats": {"random": [0.0, 0.0, 0.0, 0.0, 0.0], "unsteered": [0.0, 0.0, 0.0], "valence": [0.0, 0.0, 0.0]}, "rel": {"random": [0.048, 0.0366, 0.0501, 0.205, 0.205], "unsteered": [0.0374, 0.0366, 0.0374], "valence": [0.0, 0.0366, 0.0366]}}
+  tiles 31; fired rel 0, nats 0; the runner's counts agree with the tables' recount: True
+  R_A's read-1 shadow, one value per R session, its repeats: [(2, 24), (3, 16)]
+  8d66c11daca433c12bec44915ce841c8b44163d6d35aad7b17184d36595542df gfid_report.json
+  68b61b5ce6a3221428eb47a28ecf08758b84625e3f8df9a1b57aeaf1721a8e2f gfid_tables.json
+  c3fde3c36a37fad72af7147cb6824e2e32886a9e31fb4926780e80f51a5785cb run.json
+  5cdd8edd97b18e51bcfe2167ab81c6c83d3cf15386031a0abf0c3de2504443d0 trials.jsonl
+
+## run6_toy_driver: list spread; COMPLETE (COMPLETE); branch rel; 77 trials of 77 planned
+  pooled rate 0 of 77 (raw 0); TAU_abs level 0 (77 trials at it); L5 0; C 32/128; nonfinite 0
+  levels at a midpoint 0, on the lattice 77; repeats 0
+  k by group {"nats": {"random": 0, "unsteered": 0, "valence": 0}, "rel": {"random": 0, "unsteered": 0, "valence": 0}}
+  rho by group (own, pooled[, blocks, directions], used) {"nats": {"random": [0.0, 0.0, 0.0, 0.0, 0.0], "unsteered": [0.0, 0.0, 0.0], "valence": [0.0, 0.0, 0.0]}, "rel": {"random": [0.0, 0.0, 0.0, 0.0, 0.0], "unsteered": [0.0, 0.0, 0.0], "valence": [0.0, 0.0, 0.0]}}
+  tiles 1; fired rel 0, nats 0; the runner's counts agree with the tables' recount: True
+  R_A's read-1 shadow, one value per R session, its repeats: [(1, 1)]
+  6a61f2918248e979221ed79d5739be5944e1b559e65955136ea96d3d2ff40df0 gfid_report.json
+  773454a88634923c09d76fea5d792fd87d0a5b95d645ee6934c34672c77ed5c3 gfid_stage.json
+  07a9842e4c20d1c7bb0dcf0a3908efe8bbf76ddaa3f8286e9c46ba8758885ede gfid_tables.json
+  2182b4d9b8a689cb9543f15c480e6f8b5417729dddca39b2a1c6dbe95365538e printed.txt
+  eb71ffb85512d9221cf18c15765bc244b95687a799bfc77074588cdcaf6112c3 run.json
+  ae800442f5611c4b28d765052e85aeed153e0b3e1dbd967c0a654c85c25e6d58 trials.jsonl
+  9a676c7ebb4474984f9a42e0a6ec31213c06d0c68f6fe1def089f1928e7ceedc records/A__valence.jsonl
+  56d60af816a11ea7016bfaddc8be549a9707923f84712e496a89bb889e463e18 records/B__valence.jsonl
+  3eb7901a38e17f90f8def567807a9fbd6608d1f6e900388aea33e0b3629532c6 records/C__none.jsonl
+  334079afec3dd5e2ae7a3915ffaf87e09b89c3c8ff57fc36d197a4fae61124c8 records/R_A__rand_00.jsonl
+  0b63bd50601df6286f839c56a89eca826c2389f2cd79db7b2b53c00e3da3e1a8 records/R_B__rand_00.jsonl
+  773454a88634923c09d76fea5d792fd87d0a5b95d645ee6934c34672c77ed5c3 records/gfid_stage.json
+  07a9842e4c20d1c7bb0dcf0a3908efe8bbf76ddaa3f8286e9c46ba8758885ede records/gfid_tables.json
+  967143163a746595616d2ef48445cc6275046e8a8a803f7cbbb4d82796b62ce7 records/identity.json
+  f0b24708a7bade3b389ce4d22ec1d9dc51056e299f2044bb60bf385575a5acd1 records/invocations.jsonl
+  7b6c183d20cf9f2a20507dced3f271f245a5cea7b44dd6926ba1c540d97b1fcb records/units.jsonl
+
+## run6_toy_driver: the printed lines
+  STAGE gfid: PROPOSAL-s v0.2 §8; pod emw1e4embiwe9b
+  WEIGHTS org/model revision r, files_aggregate_sha256 36f05404dc39ec1759e711f560dc41dcb155f10c0230b671ded9b597fc830fdb: 3 files at <toy temp>/e0_weights, names and byte counts the committed model manifest's (the re-hash: respawn (i))
+  DRIVER scripts/s_sessions.py b4def8217cadae26d4da633fd2a4e58e326cbb5d570afdc3989484da07af3579: HEAD's bytes
+  LOCK-s.md 217d40c38ab72a68000cb55fa3dfce448f525e6df38d67eeb7d51591d5036963: HEAD's bytes, LOCK-s v1.0 as committed; the stage's cap 6000000 ms, its own constant, measured from 0 (the seat's answers of 2026-12-27)
+  IDENTIFIER 8264f719efd347a9: s's backend identifier, the pin, before any weights load (R6's bridge to the characterization's 4ed3f2c70fe8afbf)
+  PACKAGE valence_core/s 1111111111111111111111111111111111111111111111111111111111111111; its closure, 1 files, 234d652b768b86fcb31bb18c3e9b112923c5f70b3c95fb43957a947ddef84569: HEAD's bytes
+  INPUTS 21 plans of G-FID-s's set (3d04e0b9ea00b03d9c3415ecc72afc93b1b9ecbd73fdb25352cc532440b48c9e); its rendering (8ac8be64e5432422eef02211fb65aad7100b68ef630f7bbfc07a55bad8617078); 25 directions
+  IDENTITY gfid 967143163a746595616d2ef48445cc6275046e8a8a803f7cbbb4d82796b62ce7: list spread 0a12687d916d91cd20e17791401fed0b5198f24acd422b2bc738866abbd05bc1; cap 6000000 ms; 3 units; 2 non-shard files at the manifest's sha256s
+  G-VER (s) before any read (not of record), on the set: PASS; {"stand-in": {"checked": 1, "unequal": 0}}
+  LOAD 1 ms; the loaded adapter's provenance hashes to 8264f719efd347a9, as before the load
+  0 C|none|0 C s0 r1 single rel/TAU <blind> ms 3
+  1 C|none|0 C s0 r2 single rel/TAU <blind> ms 3
+  2 C|none|0 C s0 r3 single rel/TAU <blind> ms 3
+  3 C|none|0 C s0 r4 single rel/TAU <blind> ms 3
+  4 C|none|0 C s0 r5 single rel/TAU <blind> ms 3
+  5 C|none|0 C s0 r6 single rel/TAU <blind> ms 3
+  6 C|none|0 C s0 r7 single rel/TAU <blind> ms 3
+  7 C|none|0 C s0 r8 single rel/TAU <blind> ms 3
+  8 C|none|0 C s0 r9 single rel/TAU <blind> ms 3
+  9 A+B|valence|0 A s0 r1 shadow+steered rel/TAU <blind> ms 6
+  11 A+B|valence|0 A s0 r2 shadow+steered rel/TAU <blind> ms 6
+  13 A+B|valence|0 A s0 r3 shadow+steered rel/TAU <blind> ms 6
+  15 A+B|valence|0 A s0 r4 shadow+steered rel/TAU <blind> ms 6
+  17 A+B|valence|0 A s0 r5 shadow+steered rel/TAU <blind> ms 6
+  19 A+B|valence|0 A s0 r6 shadow+steered rel/TAU <blind> ms 6
+  21 A+B|valence|0 A s0 r7 shadow+steered rel/TAU <blind> ms 6
+  23 A+B|valence|0 A s0 r8 shadow+steered rel/TAU <blind> ms 6
+  25 A+B|valence|0 A s0 r9 shadow+steered rel/TAU <blind> ms 6
+  27 A+B|valence|0 B s0 r1 check-shadow+check-steered rel/TAU <blind> ms 2
+  29 A+B|valence|0 B s0 r2 shadow+steered rel/TAU <blind> ms 6
+  31 A+B|valence|0 B s0 r3 shadow+steered rel/TAU <blind> ms 6
+  33 A+B|valence|0 B s0 r4 shadow+steered rel/TAU <blind> ms 6
+  35 A+B|valence|0 B s0 r5 shadow+steered rel/TAU <blind> ms 6
+  37 A+B|valence|0 B s0 r6 shadow+steered rel/TAU <blind> ms 6
+  39 A+B|valence|0 B s0 r7 shadow+steered rel/TAU <blind> ms 6
+  41 A+B|valence|0 B s0 r8 shadow+steered rel/TAU <blind> ms 6
+  43 A+B|valence|0 B s0 r9 shadow+steered rel/TAU <blind> ms 6
+  45 R_A+R_B|rand_00|0 R_A s0 r1 shadow+steered rel/TAU <blind> ms 6
+  47 R_A+R_B|rand_00|0 R_A s0 r2 shadow+steered rel/TAU <blind> ms 6
+  49 R_A+R_B|rand_00|0 R_A s0 r3 shadow+steered rel/TAU <blind> ms 6
+  51 R_A+R_B|rand_00|0 R_A s0 r4 shadow+steered rel/TAU <blind> ms 6
+  53 R_A+R_B|rand_00|0 R_A s0 r5 shadow+steered rel/TAU <blind> ms 6
+  55 R_A+R_B|rand_00|0 R_A s0 r6 shadow+steered rel/TAU <blind> ms 6
+  57 R_A+R_B|rand_00|0 R_A s0 r7 shadow+steered rel/TAU <blind> ms 6
+  59 R_A+R_B|rand_00|0 R_A s0 r8 shadow+steered rel/TAU <blind> ms 6
+  61 R_A+R_B|rand_00|0 R_A s0 r9 shadow+steered rel/TAU <blind> ms 6
+  63 R_A+R_B|rand_00|0 R_B s0 r1 check-shadow+check-steered rel/TAU <blind> ms 2
+  65 R_A+R_B|rand_00|0 R_B s0 r2 shadow+steered rel/TAU <blind> ms 6
+  67 R_A+R_B|rand_00|0 R_B s0 r3 shadow+steered rel/TAU <blind> ms 6
+  69 R_A+R_B|rand_00|0 R_B s0 r4 shadow+steered rel/TAU <blind> ms 6
+  71 R_A+R_B|rand_00|0 R_B s0 r5 shadow+steered rel/TAU <blind> ms 6
+  73 R_A+R_B|rand_00|0 R_B s0 r6 shadow+steered rel/TAU <blind> ms 6
+  75 R_A+R_B|rand_00|0 R_B s0 r7 shadow+steered rel/TAU <blind> ms 6
+  77 R_A+R_B|rand_00|0 R_B s0 r8 shadow+steered rel/TAU <blind> ms 6
+  79 R_A+R_B|rand_00|0 R_B s0 r9 shadow+steered rel/TAU <blind> ms 6
+  RUNNER-CHECK equal
+  G-FID-s COMPLETE (COMPLETE): 77 trials; branch rel; pooled rate 0 of 77 (raw 0); TAU_abs 0.0; L5 0.0; C 0.25 nats
+  OUTPUT gfid_report.json 6a61f2918248e979221ed79d5739be5944e1b559e65955136ea96d3d2ff40df0
+  OUTPUT gfid_tables.json 07a9842e4c20d1c7bb0dcf0a3908efe8bbf76ddaa3f8286e9c46ba8758885ede
+  OUTPUT gfid_stage.json 773454a88634923c09d76fea5d792fd87d0a5b95d645ee6934c34672c77ed5c3
+  G-FID-s END COMPLETE list spread 0a12687d916d91cd20e17791401fed0b5198f24acd422b2bc738866abbd05bc1 gfid_report.json 6a61f2918248e979221ed79d5739be5944e1b559e65955136ea96d3d2ff40df0 gfid_tables.json 07a9842e4c20d1c7bb0dcf0a3908efe8bbf76ddaa3f8286e9c46ba8758885ede gfid_stage.json 773454a88634923c09d76fea5d792fd87d0a5b95d645ee6934c34672c77ed5c3
+  exit 0
+  (the toy's temp folder written <toy temp> here; the run's own printed.txt holds it in full)

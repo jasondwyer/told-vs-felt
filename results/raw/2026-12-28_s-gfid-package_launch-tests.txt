@@ -1,0 +1,251 @@
+# G-FID-s's launch set v2: the harness's runs (n-build, PI date 2026-12-28), in scratch; the admits against git
+# check-ignore; the fill's at a stand-in commit of the final package (a stand-in paragraph in RESULTS.md). The
+# wrapper's, the join's and the placement's cases and the admits are their runs on these same bytes (the three
+# scripts, the files list and the admits have not changed since); the fill's whole run and its cases are new
+# (the command file's new name, chain_cmd_gfid_spread_v2.txt).
+
+## the wrapper's cases
+PASS l01
+PASS l02
+PASS l03
+PASS l04
+PASS l05
+PASS l06
+PASS l07
+PASS l08
+PASS l09
+PASS l10
+PASS c40
+PASS c41
+PASS c42
+PASS c43
+PASS c44
+PASS c45
+PASS c46
+PASS c47
+PASS c48
+PASS c49
+PASS c50
+PASS c51
+PASS c52
+PASS c53
+PASS c54
+PASS c55
+PASS c56
+PASS c57
+PASS c58
+PASS c59
+PASS c60
+PASS c61
+PASS c62
+PASS c63
+PASS c64
+PASS c65
+PASS c66
+PASS c67
+PASS c68
+PASS c71
+PASS c72
+PASS c76
+PASS c31
+PASS c32
+PASS c33
+PASS c34
+PASS c35
+PASS c36
+PASS c37
+PASS c38
+PASS c39
+PASS c01
+PASS c02
+PASS c03
+PASS c04
+PASS c05
+PASS c06
+PASS c07
+PASS c08
+PASS c09
+PASS c10
+PASS c11
+PASS c12
+PASS c13
+PASS c14
+PASS c15
+PASS c16
+PASS c17
+PASS c18
+PASS c19
+PASS c20
+PASS c21
+PASS c22
+PASS c23
+PASS c24
+PASS c25
+PASS c26
+PASS c27
+PASS c28
+PASS c29
+PASS c30
+PASS c69
+PASS c70
+PASS c73
+PASS c74
+PASS c75
+CASES test: 86 of 86 as expected
+
+## the join's cases
+PASS j01
+PASS j02
+PASS j03
+PASS j04
+PASS j05
+PASS j06
+PASS j07
+PASS j08
+PASS j09
+PASS j10
+PASS j11
+PASS j12
+PASS j13
+PASS j14
+PASS j15
+PASS j16
+PASS j17
+PASS j18
+PASS j19
+PASS j20
+PASS j21
+PASS j22
+PASS j23
+PASS j24
+PASS j25
+PASS j26
+PASS j27
+PASS j28
+PASS j29
+PASS j30
+PASS j31
+PASS j32
+PASS j33
+PASS j34
+PASS j35
+PASS j36
+PASS j37
+PASS j38
+PASS j39
+PASS j40
+PASS j41
+PASS j42
+PASS j43
+PASS j44
+PASS j45
+PASS j46
+PASS j47
+PASS j48
+PASS j49
+PASS j50
+PASS j51
+PASS j52
+PASS j53
+PASS j54
+PASS j55
+PASS j56
+PASS j57
+PASS j58
+PASS j59
+CASES test: 59 of 59 as expected
+
+## the placement's cases
+PASS p01
+PASS p02
+PASS p03
+PASS p04
+PASS p05
+PASS p06
+PASS p07
+PASS p08
+PASS p09
+PASS p10
+PASS p11
+PASS p12
+PASS p13
+PASS p14
+PASS p15
+PASS p16
+PASS p17
+PASS p18
+PASS p19
+PASS p20
+PASS p21
+PASS p22
+PASS p23
+PASS p24
+PASS p25
+PASS p26
+PASS p27
+PASS p28
+PASS p29
+PASS p30
+PASS p31
+PASS p32
+PASS p33
+PASS p34
+PASS p35
+PASS p36
+PASS p37
+PASS p38
+PASS p39
+CASES test: 39 of 39 as expected
+
+## the admits
+target 1 data/s/gfid/set/plans.jsonl
+target 1 data/s/gfid/set/positions.json
+target 1 data/s/gfid/set/units_spread.json
+target 1 data/s/gfid/ids/MANIFEST.json
+target 1 data/s/gfid/ids/segments.json
+target 1 data/s/gfid/ids/passages.jsonl
+target 1 data/s/gfid/gfid_report.json
+target 1 data/s/ckpt/gfid/A__valence.jsonl
+target 1 data/s/ckpt/gfid/R_B__rand_23.jsonl
+target 1 data/s/ckpt/gfid/gfid_stage.json
+target 1 data/s/ckpt/gfid/gfid_tables.json
+target 1 data/s/ckpt/gfid/identity.json
+target 1 data/s/ckpt/gfid/invocations.jsonl
+target 1 data/s/ckpt/gfid/units.jsonl
+target 1 data/s/ckpt/campaign/units.jsonl
+target 1 data/s/pool/plans.jsonl
+stray 0 data/s/gfid/other.json
+stray 0 data/s/gfid/set/other.json
+stray 0 data/s/gfid/ids/other.json
+stray 0 data/s/ckpt/gfid/A__valence.L33.npy
+stray 0 data/s/ckpt/gfid/A__valence.L33.npy.creating
+stray 0 data/s/ckpt/gfid/stray.json
+stray 0 data/s/ckpt/other.json
+stray 0 data/s/gfid/x/y.json
+stray 0 data/s/reports/gfid.json
+stray 0 data/s/gfid/set/units_k18.json
+stray 0 data/s/gfid/gfid_rows.json
+stray 0 data/s/gfid/gfid_summary.json
+stray 0 data/s/gfid/gfid_tables.json
+stray 0 data/s/gfid/gfid_stage.json
+ADMITS: 16 of 16 targets admitted, 14 of 14 strays ignored; .gitignore 6fe1b3ff05d206eba9f1487102af1d9b4e9b3d5e9a67be04bd26c918d1467797
+
+## the fill: one whole run
+FILL gfid v2: FILLED at 4c84e02ed45d68b7250263462f1d148953ce9710: chain_gfid_v2.sh 7b08a0c789820273fea084ac8c8eca343676db1ecdf7abb101514555435f5a12; chain_manifest_gfid_v2.txt 3186d59ccde0a27c7104abe606856d6538892863cf081192308637ba6ec46930; chain_hashes_gfid_v2.txt 6b78cc57497f568881b1e9e29f907904f2a55e2a3933c7b0f3bba5da7f67aca9; chain_cmd_gfid_spread_v2.txt 4be7e753e3a9b1b1db69f55b6fc98edab8f18be4653815089fe8fbfe4a631c09; the self-test SELFTEST: ALL PASS (571 of 571)
+
+## the fill: the cases
+PASS f01
+PASS f02
+PASS f03
+PASS f04
+PASS f05
+PASS f06
+PASS f07
+PASS f08
+PASS f09
+CASES fill: 9 of 9 as expected
+
+## the files list (chain_files_gfid_v2.txt) against the names the package derives (schema.file_stem, the
+## list's units, schema.CAPTURE_ARMS, schema.BAND; the three outputs by the driver's names)
+classes: {'CAPTURE COPY': 775, 'CKPT COPY': 61, 'READ COPY': 1, 'READ OUT': 2, 'READ WORK': 10}
+list spread: 56 (arm, direction) pairs; the store's 59 names and the two blind outputs beside them equal the list's CKPT COPY lines: True; the 775 capture names (capture arms x layers 33..63) equal its CAPTURE COPY lines: True; the readable report is its READ COPY line: True

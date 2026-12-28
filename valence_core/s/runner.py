@@ -51,6 +51,11 @@ PINs (Code's readings, pending the seat until LOCK-s v0.1 carries them; K3, K4 a
   * STAND-INS (Q1 (ii), the seat's raw of 2026-12-11, §1; review 1's finding 14) -- at a stage of record the runner
     refuses an identity holding the package's stand-in weights or its stand-in cap, before anything is written, so
     the guarantee holds inside the package for every caller, beside the driver's ``stage_identity``.
+  * G-FID-s (the seat's answers of 2026-12-27, Q5 and Q6) -- at ``schema.GFID_STAGES`` every counted read is
+    re-computed (reason ``calibration``), and the binomial, the ceiling and the identity bound (``GFID_COUNTED``)
+    count and never pause: each is tallied in ``counters`` and the binomial's evaluations and fires in its state, the
+    tail's evaluation too; nonfinite, rendering and round-5 mismatch keep their pauses. A stage other than the
+    campaign never writes its report under the campaign's classes (``guard.refuse_campaign``).
   * INVOCATIONS (N2, the same raw, §3) -- each invocation appends one line to the stage's ``invocations.jsonl``,
     fsynced, before any read (``records.Store.begin_invocation``): its index, its first launch index and whether it
     resumed (it is not the stage's first); the report counts the lines. The line is written only once the identity,
@@ -82,6 +87,7 @@ REPORT_SCHEMA = "s-report-v2"                      # the seat's amendment 2 (202
 END_STATES = ("COMPLETE", "PAUSE", "CAP")
 FINAL_STATES = ("COMPLETE", "CAP")                 # the end states that refuse a further invocation (N5; note 5)
 RECORD_BORNE = ("nonfinite", "round5-mismatch", "fidelity-ceiling", "identity-bound", "fidelity-binomial")
+GFID_COUNTED = frozenset(("fidelity-ceiling", "identity-bound", "fidelity-binomial"))   # Q5: counted, no pause
 
 
 def binom_tail(x: int, n: int, p0: float) -> float:
@@ -109,7 +115,9 @@ class Monitors:
     trials, a trial a record with a re-computation, closed and evaluated at its last trial (the seat's Q5), its
     batch's first and last launch index its first and last trial's; ``tile_reads`` counts the reads launched since
     the last evaluation, descriptive only. A re-run record whose margin differs from its master's by more than the
-    ceiling fires ``fidelity-ceiling`` (Q3 (c)); a re-run is no trial."""
+    ceiling fires ``fidelity-ceiling`` (Q3 (c)); a re-run is no trial. A kind in ``counting`` is tallied and never
+    returned as fired (G-FID-s, the seat's Q5): its batch is no pause's."""
+    counting: frozenset = frozenset()
     tile: int = schema.TILE
     p0_count: int = schema.P0_COUNT
     p0_n: int = schema.P0_N
@@ -159,7 +167,8 @@ class Monitors:
         kinds = [k for k in schema.PAUSE_KINDS if k in kinds]
         for k in kinds:
             self.counters[k] += 1
-        return kinds, batch
+        fired = [k for k in kinds if k not in self.counting]
+        return fired, (batch if "fidelity-binomial" in fired else None)
 
     def evaluate(self, at_arm: str | None = None) -> dict | None:
         """One evaluation of the tile; a fire's scope is the arms with a trial in it and, as n's SCOPE adds, the arm
@@ -235,7 +244,7 @@ def _rulings(raw: Mapping) -> dict:
 class Runner:
     def __init__(self, inp: StageInputs) -> None:
         schema.check_identity(inp.identity)
-        if inp.identity["stage"] in schema.PINNED_STAGES and (
+        if inp.identity["stage"] in schema.STAGES_OF_RECORD and (
                 inp.identity["weights_sha256"] == schema.STANDIN_WEIGHTS_SHA256
                 or inp.identity["cap_ms"] == schema.STANDIN_CAP_MS):
             raise RecordStop("a stage of record refuses the package's stand-ins (Q1 (ii)): its weights are the box's "
@@ -249,7 +258,7 @@ class Runner:
         self.ident = inp.identity
         self.cap_ms = inp.identity["cap_ms"]               # C-1 (b): the identity's cap, never a caller's
         self.inj = injections(inp.identity, inp.directions)
-        self.mon = Monitors()
+        self.mon = Monitors(counting=GFID_COUNTED if inp.identity["stage"] in schema.GFID_STAGES else frozenset())
         self.records: list = []
         self.by_id: dict = {}
         self.hashes: dict = {}
@@ -259,12 +268,16 @@ class Runner:
         self.invocations = 0                               # the invocation lines on disk, this one's included (N2)
         self.rulings = _rulings(inp.rulings)
         self.report_path = guard.refuse_out(inp.report_path) if inp.report_path else None
+        if inp.report_path:                               # as written and as resolved (the hold lines)
+            guard.refuse_campaign(inp.report_path, inp.identity["stage"])
 
     # --- helpers ---------------------------------------------------------------------------------------------
     def _labels(self, sess: Session):
         return self.inp.seg.label[sess.S], self.inp.seg.label[sess.U]
 
     def _sampled(self, arm: str, session: int) -> bool:
+        if self.ident["stage"] in schema.GFID_STAGES:      # G-FID-s re-computes every counted read
+            return True
         return int(session) in self.ident["fid_sample"][schema.plan_set(arm)]
 
     def _capture_layers(self, arm: str, ri: int) -> list:
@@ -552,7 +565,7 @@ class Runner:
         if end in ("COMPLETE", "CAP") and self.mon.tile_trials:  # the stage's tail, when no read remains to launch
             batch = self.mon.evaluate()
             li = len(self.records)
-            if batch is not None and li not in ruled_tail:
+            if batch is not None and li not in ruled_tail and "fidelity-binomial" not in self.mon.counting:
                 self._new_pause("fidelity-binomial", li, (), batch, batch["arms"], tail=True)
                 end = "PAUSE"
         return self._report(end, loaded, units)

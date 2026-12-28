@@ -1,0 +1,1695 @@
+# G-FID-s's package, version 2: the mutation passes (n-build, PI date 2026-12-28), each mutant one exact line
+# replaced, the null mutant (m00) first. The package's: the self-test in full on an overlay per mutant, killed by
+# any FAIL or exit; its first FAIL line beside. The launch scripts': the harness's cases, a mutant killed by the
+# first case that differs (each line cut before the case's own output). Version 1's passes (the package's rounds
+# 1 to 3) were on the package as first built; version 2's begin at round 4. Round 8 is on the final package, its
+# readable report without the pauses key; rounds 4 to 7 were on the package before that change, with mutants v4
+# (G47 and D19 tested the pause input that went with the key; D18's line moved). The launch scripts' passes ran
+# on these same bytes of the three scripts (unchanged since).
+
+## the package (valence_core/s and scripts/s_sessions.py), round 8, the pass of record: the final package
+SURVIVED m00
+KILLED G01: exit 4, 10 FAIL; last [SELFTEST: 10 FAILED (561 of 571 passed)]; first [FAIL gfid (a): levels -- the nearest 1/128, a midpoint going up, exact: 0, 1/256 (a midpoint: up), just below it, 1/128, 3/256 (a midpoint: up), just below it, 0.25]
+KILLED G02: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (570 of 571 passed)]; first [FAIL gfid (b): level/scale equal to TAU is not above it (strict); the next level is; the raw count's float comparison is the records' own]
+KILLED G03: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (569 of 571 passed)]; first [FAIL gfid (d): ceil(0.99 n) in integers -- 4,928 -> 4,879; 100 -> 99; 101 -> 100; 1 -> 1]
+KILLED G04: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (531 of 533 passed)]; first [FAIL gfid (c): rho -- 11/32 on units (3, 0), (7, 4) (worked by hand); all or none -> 1; 0/0 -> None; fewer than two units -> None; equal rates -> negative, floored to 0; ]
+KILLED G05: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (569 of 571 passed)]; first [FAIL gfid (g): rho to four decimals, half up -- 11/32 = 0.34375 -> 3438; 17/32 -> 5313; None -> 0; 1 -> 10000]
+KILLED G06: exit 4, 4 FAIL; last [SELFTEST: 4 FAILED (567 of 571 passed)]; first [FAIL gfid (b): the branch -- 25 of 100 above TAU selects rel (4k = n), 26 of 100 selects nats]
+KILLED G07: exit 4, 3 FAIL; last [SELFTEST: 3 FAILED (568 of 571 passed)]; first [FAIL gfid (e): at a PAUSE the report is INCOMPLETE -- no branch selected, every p0 and rho null, the rule null; the counts, levels and units' lists as far as the run went]
+KILLED G08: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (570 of 571 passed)]; first [FAIL gfid (h): the tail's P(K >= k) at exactly 1/3100 fires (<=), under both statistics; one trial fewer in the group (P above 1/3100) does not; one more does]
+KILLED G09: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (570 of 571 passed)]; first [FAIL gfid (e): a partial last tile (5 trials) is evaluated at COMPLETE and at CAP (v1.0's binomial recounted), not at a PAUSE; the full tile at every end; the tile's p at]
+KILLED G10: exit 4, 6 FAIL; last [SELFTEST: 6 FAILED (497 of 503 passed)]; first [FAIL gfid: its section ran to its end -- ValueError: too many values to unpack (expected 3)]
+KILLED G11: exit 4, 6 FAIL; last [SELFTEST: 6 FAILED (497 of 503 passed)]; first [FAIL gfid: its section ran to its end -- KeyError: 'A']
+KILLED G12: exit 4, 6 FAIL; last [SELFTEST: 6 FAILED (563 of 569 passed)]; first [FAIL gfid (h): the tail's P(K >= k) at exactly 1/3100 fires (<=), under both statistics; one trial fewer in the group (P above 1/3100) does not; one more does]
+KILLED G13: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (569 of 571 passed)]; first [FAIL gfid (d): L5 the fifth-largest level, not the fourth -- top levels 30, 25, 22, 20, 18: L5 18, C 36/128]
+KILLED G14: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (569 of 571 passed)]; first [FAIL gfid: C is 2 L5 above 0.25 nat (L5 = 20/128 -> C = 40/128), the rule's ceiling and identity bound C]
+KILLED G15: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (570 of 571 passed)]; first [FAIL gfid (h): the tail's P(K >= k) at exactly 1/3100 fires (<=), under both statistics; one trial fewer in the group (P above 1/3100) does not; one more does]
+KILLED G16: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (570 of 571 passed)]; first [FAIL gfid: the cluster's beta-binomial equals its definition (m 1, 2, 9, 17; rho 0.0001 to 0.9999); the binomial at rho 0; the limit at rho 1, all or none (reading (c))]
+KILLED G17: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (570 of 571 passed)]; first [FAIL gfid: the tables by session (one row per group, plan set and session) and by launch unit (launch order), and the cells by direction and by arm, kind and direction, a]
+KILLED G18: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (569 of 571 passed)]; first [FAIL gfid (f): the rows in launch order, every trial with every field; the level-only trial above on its level column and not on its raw one, the raw-only trial the rever]
+KILLED G19: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (570 of 571 passed)]; first [FAIL gfid: trials as many as the plan's but out of its order are refused -- did not raise]
+KILLED G20: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (570 of 571 passed)]; first [FAIL gfid: at COMPLETE, trials short of the plan are refused -- did not raise]
+KILLED G21: exit 4, 3 FAIL; last [SELFTEST: 3 FAILED (568 of 571 passed)]; first [FAIL gfid: a nonfinite read of an identity kind counts in the runner's expected identity bound (the runner counts it there); a steered one does not]
+KILLED G22: exit 4, 6 FAIL; last [SELFTEST: 6 FAILED (565 of 571 passed)]; first [FAIL gfid: on a hand-built set (40 trials, one tile), each group's launch units as [m, k] pairs, sorted, and the random group's direction blocks, as listed by hand; nothi]
+KILLED G23: exit 4, 7 FAIL; last [SELFTEST: 7 FAILED (564 of 571 passed)]; first [FAIL gfid: on a hand-built set (40 trials, one tile), each group's launch units as [m, k] pairs, sorted, and the random group's direction blocks, as listed by hand; nothi]
+KILLED G24: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (569 of 571 passed)]; first [FAIL gfid (c): rho -- 11/32 on units (3, 0), (7, 4) (worked by hand); all or none -> 1; 0/0 -> None; fewer than two units -> None; equal rates -> negative, floored to 0; ]
+KILLED G25: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (569 of 571 passed)]; first [FAIL gfid: the tile's convolution and tail equal brute force over three clusters]
+KILLED G26: exit 4, 4 FAIL; last [SELFTEST: 4 FAILED (567 of 571 passed)]; first [FAIL gfid: rho -- each group's own over its launch units, the pooled over all units in one table, the random group's third term from its blocks (32/47 -> 0.6809, x 135/33]
+KILLED G27: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (570 of 571 passed)]; first [FAIL gfid (d): TAU_abs the 99th of 100 levels (5, with multiplicity), L5 the fifth-largest (3), C = max(32, 6)]
+KILLED G28: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (570 of 571 passed)]; first [FAIL box: gfid's ceiling, identity bound and binomial count and never pause -- a biased fresh path: COMPLETE, no pause, each counter above zero, the tail's fire counted, ]
+KILLED G29: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (570 of 571 passed)]; first [FAIL gfid: v1.0's ceiling recounted strict -- a level of exactly 32/128 (0.25) is not above it on its level or its raw value; 33/128 is, on both]
+KILLED G30: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (570 of 571 passed)]; first [FAIL gfid: the tables by session (one row per group, plan set and session) and by launch unit (launch order), and the cells by direction and by arm, kind and direction, a]
+KILLED G31: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (570 of 571 passed)]; first [FAIL gfid: a nonfinite read of an identity kind counts in the runner's expected identity bound (the runner counts it there); a steered one does not]
+KILLED G32: exit 4, 7 FAIL; last [SELFTEST: 7 FAILED (564 of 571 passed)]; first [FAIL gfid: on a hand-built set (40 trials, one tile), each group's launch units as [m, k] pairs, sorted, and the random group's direction blocks, as listed by hand; nothi]
+KILLED G33: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (569 of 571 passed)]; first [FAIL gfid: the rule carries each group's p0 and its rho_g as used, from the selected statistic (rel: 4 k = n)]
+KILLED G34: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (570 of 571 passed)]; first [FAIL gfid: C is 2 L5 above 0.25 nat (L5 = 20/128 -> C = 40/128), the rule's ceiling and identity bound C]
+KILLED G35: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (545 of 547 passed)]; first [FAIL gfid: the random group's third term -- (135/33) x the four-decimal rho over its blocks, to four decimals after the product, half up, capped at 1: 33 -> 135; 2 -> 8 (]
+KILLED G36: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (570 of 571 passed)]; first [FAIL gfid: the random group's third term the largest, below its cap -- blocks (4, 2), (4, 1), (4, 0): rho 1/15 -> 0.0667, x 135/33 -> 0.2729; its own and the pooled floor]
+KILLED G37: exit 4, 5 FAIL; last [SELFTEST: 5 FAILED (566 of 571 passed)]; first [FAIL gfid: rho -- each group's own over its launch units, the pooled over all units in one table, the random group's third term from its blocks (32/47 -> 0.6809, x 135/33]
+KILLED G38: exit 4, 4 FAIL; last [SELFTEST: 4 FAILED (567 of 571 passed)]; first [FAIL gfid: rho -- each group's own over its launch units, the pooled over all units in one table, the random group's third term from its blocks (32/47 -> 0.6809, x 135/33]
+KILLED G39: exit 4, 4 FAIL; last [SELFTEST: 4 FAILED (567 of 571 passed)]; first [FAIL gfid (h): the tail's P(K >= k) at exactly 1/3100 fires (<=), under both statistics; one trial fewer in the group (P above 1/3100) does not; one more does]
+KILLED G40: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (570 of 571 passed)]; first [FAIL gfid: a pause in its printed line's form -- its kinds (its kind, then each also-fired once, in order) and its launch index, nothing else]
+KILLED G41: exit 4, 3 FAIL; last [SELFTEST: 3 FAILED (568 of 571 passed)]; first [FAIL gfid: the trials carry each counted record's ids_sha and launch index, in launch order; the report over the runner's own trials, its counts equal to the tables' reco]
+KILLED G42: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (570 of 571 passed)]; first [FAIL gfid: the runner's counts from its stage report; the records it counts beside the trials -- no re-computation, a check margin above 0.25 nat (strict)]
+KILLED G43: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (569 of 571 passed)]; first [FAIL gfid: the runner's counts against the tables' recount -- equal agrees, one count off differs, none given is null; the checks over the bound add to the expected ceili]
+KILLED G44: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (570 of 571 passed)]; first [FAIL gfid: the repeats -- a trial of kind shadow or single whose ids and kind are an earlier trial's: a single's second counts; a shadow after a single of the same ids do]
+KILLED G45: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (570 of 571 passed)]; first [FAIL gfid: trials not in launch order are refused -- did not raise]
+KILLED G46: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (570 of 571 passed)]; first [FAIL gfid: a trial without its ids_sha is refused -- did not raise]
+KILLED G48: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (570 of 571 passed)]; first [FAIL gfid: on a hand-built set (40 trials, one tile), each group's launch units as [m, k] pairs, sorted, and the random group's direction blocks, as listed by hand; nothi]
+KILLED G49: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (570 of 571 passed)]; first [FAIL gfid: the tables by session (one row per group, plan set and session) and by launch unit (launch order), and the cells by direction and by arm, kind and direction, a]
+KILLED G50: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (570 of 571 passed)]; first [FAIL gfid (f): the rows in launch order, every trial with every field; the level-only trial above on its level column and not on its raw one, the raw-only trial the rever]
+KILLED G51: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (570 of 571 passed)]; first [FAIL gfid: the lattice, exact on the floats' values -- on the grid 3 (0, 1/128, 33/128), a midpoint 1 (1/256), off the grid by more than 1/1000 3 (1/256, 0.003, 0.2515), ]
+KILLED G52: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (570 of 571 passed)]; first [FAIL gfid: the lattice, exact on the floats' values -- on the grid 3 (0, 1/128, 33/128), a midpoint 1 (1/256), off the grid by more than 1/1000 3 (1/256, 0.003, 0.2515), ]
+KILLED G53: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (570 of 571 passed)]; first [FAIL gfid: the random group's third term the largest, below its cap -- blocks (4, 2), (4, 1), (4, 0): rho 1/15 -> 0.0667, x 135/33 -> 0.2729; its own and the pooled floor]
+KILLED G54: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (570 of 571 passed)]; first [FAIL gfid: p0 counted on levels, never on the raw count (the seat's §3) -- the raw-only trial made not above: the valence group's level count 3, its raw count 2; p0 4/12]
+KILLED G55: exit 4, 4 FAIL; last [SELFTEST: 4 FAILED (567 of 571 passed)]; first [FAIL gfid: the readable report's keys, exactly the spec's (§2) and in its order -- the top level, the branch, the levels and lattice, the percentiles, each statistic and]
+KILLED R01: exit 4, 3 FAIL; last [SELFTEST: 3 FAILED (568 of 571 passed)]; first [FAIL gfid: the counting monitors -- the ceiling, the identity bound and the binomial counted, none fired, no batch; the same records fire all three without the counting s]
+KILLED R02: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (569 of 571 passed)]; first [FAIL gfid: a biased fresh path at selftest-gfid -- COMPLETE, no pause, the ceiling, the identity bound and the binomial's tail tallied; at stage selftest the same path pa]
+KILLED R03: exit 4, 4 FAIL; last [SELFTEST: 4 FAILED (548 of 552 passed)]; first [FAIL runner: a re-run whose margin differs from its master's on disk by more than C pauses as fidelity-ceiling at the re-run's launch index -- []]
+KILLED R04: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (504 of 505 passed)]; first [FAIL gfid: its section ran to its end -- SchemaError: record A|valence|1|1|shadow: a G-FID-s read without its re-computation]
+KILLED R05: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (570 of 571 passed)]; first [FAIL gfid: a runner whose stage report would land in the campaign's report class is refused -- did not raise]
+KILLED S01: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (570 of 571 passed)]; first [FAIL gfid: a store under data/s/gfid/ is refused (inputs and readable outputs) -- did not raise]
+KILLED U01: exit 4, 6 FAIL; last [SELFTEST: 6 FAILED (565 of 571 passed)]; first [FAIL gfid: the guard follows a link planted above the path (resolved) -- did not raise]
+KILLED U02: exit 4, 9 FAIL; last [SELFTEST: 9 FAILED (562 of 571 passed)]; first [FAIL gfid: the guard refuses a path under the campaign's report class for the time stage -- did not raise]
+KILLED U03: exit 4, 14 FAIL; last [SELFTEST: 14 FAILED (557 of 571 passed)]; first [FAIL gfid: the guard refuses a path under the campaign's store for G-FID-s's stage -- did not raise]
+KILLED U04: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (570 of 571 passed)]; first [FAIL gfid: with data/s reached through a link, a path under the campaign's store written in the link's resolved form is refused (the roots as written and as resolved) -- ]
+KILLED C01: exit 4, 4 FAIL; last [SELFTEST: 4 FAILED (540 of 544 passed)]; first [FAIL gfid: the set's pins, its list of record, LOCK-s v1.0 as committed and the stage's cap, as of record (the seat's Q8 and its answers on the false pauses, Q1 (b); the ]
+KILLED D01: exit 4, 3 FAIL; last [SELFTEST: 3 FAILED (568 of 571 passed)]; first [FAIL box: gfid refuses no list; exit 2, nothing written]
+KILLED D02: exit 4, 8 FAIL; last [SELFTEST: 8 FAILED (563 of 571 passed)]; first [FAIL box: a planted write -- its records' root set inside the campaign's store -- is refused before anything; exit 2, the campaign's paths untouched]
+KILLED D03: exit 4, 7 FAIL; last [SELFTEST: 7 FAILED (552 of 559 passed)]; first [FAIL box: gfid runs once -- a dangling link at its records' root (inside data/s/, off the campaign's paths) is refused; exit 2]
+KILLED D04: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (550 of 552 passed)]; first [FAIL box: gfid runs once -- its readable report already there is refused; exit 2]
+KILLED D05: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (570 of 571 passed)]; first [FAIL box: gfid refuses a list file whose HEAD bytes are not at its pin; exit 2, nothing written]
+KILLED D06: exit 4, 3 FAIL; last [SELFTEST: 3 FAILED (549 of 552 passed)]; first [FAIL box: gfid refuses a list file whose working bytes are not HEAD's; exit 2, nothing written]
+KILLED D08: exit 4, 6 FAIL; last [SELFTEST: 6 FAILED (562 of 568 passed)]; first [FAIL box: gfid on the stand-in's units -- COMPLETE, exit 0; G-VER (s) before any read, on the set, and before the load; the identity stage selftest-gfid, the spread list']
+KILLED D09: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (570 of 571 passed)]; first [FAIL box: gfid's end line names its state, the spread list and its sha256, and the three outputs' sha256s, each the file's; the readable report names the list and carries]
+KILLED D10: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (569 of 571 passed)]; first [FAIL box: gfid's end line names its state, the spread list and its sha256, and the three outputs' sha256s, each the file's; the readable report names the list and carries]
+KILLED D11: exit 4, 5 FAIL; last [SELFTEST: 5 FAILED (563 of 568 passed)]; first [FAIL box: gfid on the stand-in's units -- COMPLETE, exit 0; G-VER (s) before any read, on the set, and before the load; the identity stage selftest-gfid, the spread list']
+KILLED D12: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (570 of 571 passed)]; first [FAIL box: a non-finite re-computation pauses G-FID-s -- exit 3; the report INCOMPLETE with no branch selected and its rule null, and no pause or launch index in it (the s]
+KILLED D13: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (570 of 571 passed)]; first [FAIL box: a runner count that is not the tables' recount prints RUNNER-CHECK DIFFERS, with no count, and the stage ends as it ends (a line, never a stop): COMPLETE, exit ]
+KILLED D14: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (570 of 571 passed)]; first [FAIL box: a non-finite re-computation pauses G-FID-s -- exit 3; the report INCOMPLETE with no branch selected and its rule null, and no pause or launch index in it (the s]
+KILLED D15: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (570 of 571 passed)]; first [FAIL box: gfid's end line names its state, the spread list and its sha256, and the three outputs' sha256s, each the file's; the readable report names the list and carries]
+KILLED D16: exit 4, 4 FAIL; last [SELFTEST: 4 FAILED (565 of 569 passed)]; first [FAIL box: G-FID-s's paths -- its inputs and its readable report under data/s/gfid/, its records under data/s/ckpt/gfid/ (the seat's Q7) and beside them its tables and its]
+KILLED D17: exit 4, 4 FAIL; last [SELFTEST: 4 FAILED (565 of 569 passed)]; first [FAIL box: G-FID-s's paths -- its inputs and its readable report under data/s/gfid/, its records under data/s/ckpt/gfid/ (the seat's Q7) and beside them its tables and its]
+KILLED D18: exit 4, 4 FAIL; last [SELFTEST: 4 FAILED (567 of 571 passed)]; first [FAIL box: gfid's end line names its state, the spread list and its sha256, and the three outputs' sha256s, each the file's; the readable report names the list and carries]
+KILLED D19: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (570 of 571 passed)]; first [FAIL box: a non-finite re-computation pauses G-FID-s -- exit 3; the report INCOMPLETE with no branch selected and its rule null, and no pause or launch index in it (the s]
+KILLED P01: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (570 of 571 passed)]; first [FAIL gfid: the set under another pin is refused -- did not raise]
+KILLED P02: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (570 of 571 passed)]; first [FAIL gfid: a set with a plan holding no keys is refused (the per-plan checks pass it) -- did not raise]
+KILLED P03: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (570 of 571 passed)]; first [FAIL gfid: the plans of record do not load as the set -- did not raise]
+KILLED P04: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (569 of 571 passed)]; first [FAIL gfid: the plans of record do not load as the set -- did not raise]
+MUTANTS package: 87 KILLED, 0 SURVIVED, 0 ERROR of 87 (+ m00)
+
+## the package, round 7 (history; the package before the pauses key was dropped, mutants v4)
+SURVIVED m00
+KILLED G01: exit 4, 10 FAIL; last [SELFTEST: 10 FAILED (563 of 573 passed)]; first [FAIL gfid (a): levels -- the nearest 1/128, a midpoint going up, exact: 0, 1/256 (a midpoint: up), just below it, 1/128, 3/256 (a midpoint: up), just below it, 0.25]
+KILLED G02: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL gfid (b): level/scale equal to TAU is not above it (strict); the next level is; the raw count's float comparison is the records' own]
+KILLED G03: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (571 of 573 passed)]; first [FAIL gfid (d): ceil(0.99 n) in integers -- 4,928 -> 4,879; 100 -> 99; 101 -> 100; 1 -> 1]
+KILLED G04: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (531 of 533 passed)]; first [FAIL gfid (c): rho -- 11/32 on units (3, 0), (7, 4) (worked by hand); all or none -> 1; 0/0 -> None; fewer than two units -> None; equal rates -> negative, floored to 0; ]
+KILLED G05: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (571 of 573 passed)]; first [FAIL gfid (g): rho to four decimals, half up -- 11/32 = 0.34375 -> 3438; 17/32 -> 5313; None -> 0; 1 -> 10000]
+KILLED G06: exit 4, 4 FAIL; last [SELFTEST: 4 FAILED (569 of 573 passed)]; first [FAIL gfid (b): the branch -- 25 of 100 above TAU selects rel (4k = n), 26 of 100 selects nats]
+KILLED G07: exit 4, 3 FAIL; last [SELFTEST: 3 FAILED (570 of 573 passed)]; first [FAIL gfid (e): at a PAUSE the report is INCOMPLETE -- no branch selected, every p0 and rho null, the rule null; the counts, levels and units' lists as far as the run went]
+KILLED G08: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL gfid (h): the tail's P(K >= k) at exactly 1/3100 fires (<=), under both statistics; one trial fewer in the group (P above 1/3100) does not; one more does]
+KILLED G09: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL gfid (e): a partial last tile (5 trials) is evaluated at COMPLETE and at CAP (v1.0's binomial recounted), not at a PAUSE; the full tile at every end; the tile's p at]
+KILLED G10: exit 4, 6 FAIL; last [SELFTEST: 6 FAILED (497 of 503 passed)]; first [FAIL gfid: its section ran to its end -- ValueError: too many values to unpack (expected 3)]
+KILLED G11: exit 4, 6 FAIL; last [SELFTEST: 6 FAILED (497 of 503 passed)]; first [FAIL gfid: its section ran to its end -- KeyError: 'A']
+KILLED G12: exit 4, 6 FAIL; last [SELFTEST: 6 FAILED (565 of 571 passed)]; first [FAIL gfid (h): the tail's P(K >= k) at exactly 1/3100 fires (<=), under both statistics; one trial fewer in the group (P above 1/3100) does not; one more does]
+KILLED G13: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (571 of 573 passed)]; first [FAIL gfid (d): L5 the fifth-largest level, not the fourth -- top levels 30, 25, 22, 20, 18: L5 18, C 36/128]
+KILLED G14: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (571 of 573 passed)]; first [FAIL gfid: C is 2 L5 above 0.25 nat (L5 = 20/128 -> C = 40/128), the rule's ceiling and identity bound C]
+KILLED G15: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL gfid (h): the tail's P(K >= k) at exactly 1/3100 fires (<=), under both statistics; one trial fewer in the group (P above 1/3100) does not; one more does]
+KILLED G16: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL gfid: the cluster's beta-binomial equals its definition (m 1, 2, 9, 17; rho 0.0001 to 0.9999); the binomial at rho 0; the limit at rho 1, all or none (reading (c))]
+KILLED G17: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL gfid: the tables by session (one row per group, plan set and session) and by launch unit (launch order), and the cells by direction and by arm, kind and direction, a]
+KILLED G18: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (571 of 573 passed)]; first [FAIL gfid (f): the rows in launch order, every trial with every field; the level-only trial above on its level column and not on its raw one, the raw-only trial the rever]
+KILLED G19: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL gfid: trials as many as the plan's but out of its order are refused -- did not raise]
+KILLED G20: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL gfid: at COMPLETE, trials short of the plan are refused -- did not raise]
+KILLED G21: exit 4, 3 FAIL; last [SELFTEST: 3 FAILED (570 of 573 passed)]; first [FAIL gfid: a nonfinite read of an identity kind counts in the runner's expected identity bound (the runner counts it there); a steered one does not]
+KILLED G22: exit 4, 6 FAIL; last [SELFTEST: 6 FAILED (567 of 573 passed)]; first [FAIL gfid: on a hand-built set (40 trials, one tile), each group's launch units as [m, k] pairs, sorted, and the random group's direction blocks, as listed by hand; nothi]
+KILLED G23: exit 4, 7 FAIL; last [SELFTEST: 7 FAILED (566 of 573 passed)]; first [FAIL gfid: on a hand-built set (40 trials, one tile), each group's launch units as [m, k] pairs, sorted, and the random group's direction blocks, as listed by hand; nothi]
+KILLED G24: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (571 of 573 passed)]; first [FAIL gfid (c): rho -- 11/32 on units (3, 0), (7, 4) (worked by hand); all or none -> 1; 0/0 -> None; fewer than two units -> None; equal rates -> negative, floored to 0; ]
+KILLED G25: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (571 of 573 passed)]; first [FAIL gfid: the tile's convolution and tail equal brute force over three clusters]
+KILLED G26: exit 4, 4 FAIL; last [SELFTEST: 4 FAILED (569 of 573 passed)]; first [FAIL gfid: rho -- each group's own over its launch units, the pooled over all units in one table, the random group's third term from its blocks (32/47 -> 0.6809, x 135/33]
+KILLED G27: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL gfid (d): TAU_abs the 99th of 100 levels (5, with multiplicity), L5 the fifth-largest (3), C = max(32, 6)]
+KILLED G28: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL box: gfid's ceiling, identity bound and binomial count and never pause -- a biased fresh path: COMPLETE, no pause, each counter above zero, the tail's fire counted, ]
+KILLED G29: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL gfid: v1.0's ceiling recounted strict -- a level of exactly 32/128 (0.25) is not above it on its level or its raw value; 33/128 is, on both]
+KILLED G30: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL gfid: the tables by session (one row per group, plan set and session) and by launch unit (launch order), and the cells by direction and by arm, kind and direction, a]
+KILLED G31: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL gfid: a nonfinite read of an identity kind counts in the runner's expected identity bound (the runner counts it there); a steered one does not]
+KILLED G32: exit 4, 7 FAIL; last [SELFTEST: 7 FAILED (566 of 573 passed)]; first [FAIL gfid: on a hand-built set (40 trials, one tile), each group's launch units as [m, k] pairs, sorted, and the random group's direction blocks, as listed by hand; nothi]
+KILLED G33: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (571 of 573 passed)]; first [FAIL gfid: the rule carries each group's p0 and its rho_g as used, from the selected statistic (rel: 4 k = n)]
+KILLED G34: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL gfid: C is 2 L5 above 0.25 nat (L5 = 20/128 -> C = 40/128), the rule's ceiling and identity bound C]
+KILLED G35: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (547 of 549 passed)]; first [FAIL gfid: the random group's third term -- (135/33) x the four-decimal rho over its blocks, to four decimals after the product, half up, capped at 1: 33 -> 135; 2 -> 8 (]
+KILLED G36: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL gfid: the random group's third term the largest, below its cap -- blocks (4, 2), (4, 1), (4, 0): rho 1/15 -> 0.0667, x 135/33 -> 0.2729; its own and the pooled floor]
+KILLED G37: exit 4, 5 FAIL; last [SELFTEST: 5 FAILED (568 of 573 passed)]; first [FAIL gfid: rho -- each group's own over its launch units, the pooled over all units in one table, the random group's third term from its blocks (32/47 -> 0.6809, x 135/33]
+KILLED G38: exit 4, 4 FAIL; last [SELFTEST: 4 FAILED (569 of 573 passed)]; first [FAIL gfid: rho -- each group's own over its launch units, the pooled over all units in one table, the random group's third term from its blocks (32/47 -> 0.6809, x 135/33]
+KILLED G39: exit 4, 4 FAIL; last [SELFTEST: 4 FAILED (569 of 573 passed)]; first [FAIL gfid (h): the tail's P(K >= k) at exactly 1/3100 fires (<=), under both statistics; one trial fewer in the group (P above 1/3100) does not; one more does]
+KILLED G40: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL gfid: a pause in the readable form -- its kinds (its kind, then each also-fired once, in order) and its launch index, nothing else]
+KILLED G41: exit 4, 3 FAIL; last [SELFTEST: 3 FAILED (570 of 573 passed)]; first [FAIL gfid: the trials carry each counted record's ids_sha and launch index, in launch order; the report over the runner's own trials, its counts equal to the tables' reco]
+KILLED G42: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL gfid: the runner's counts from its stage report; the records it counts beside the trials -- no re-computation, a check margin above 0.25 nat (strict)]
+KILLED G43: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (571 of 573 passed)]; first [FAIL gfid: the runner's counts against the tables' recount -- equal agrees, one count off differs, none given is null; the checks over the bound add to the expected ceili]
+KILLED G44: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL gfid: the repeats -- a trial of kind shadow or single whose ids and kind are an earlier trial's: a single's second counts; a shadow after a single of the same ids do]
+KILLED G45: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL gfid: trials not in launch order are refused -- did not raise]
+KILLED G46: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL gfid: a trial without its ids_sha is refused -- did not raise]
+KILLED G47: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL gfid: a PAUSE without its pauses is refused -- did not raise]
+KILLED G48: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL gfid: on a hand-built set (40 trials, one tile), each group's launch units as [m, k] pairs, sorted, and the random group's direction blocks, as listed by hand; nothi]
+KILLED G49: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL gfid: the tables by session (one row per group, plan set and session) and by launch unit (launch order), and the cells by direction and by arm, kind and direction, a]
+KILLED G50: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL gfid (f): the rows in launch order, every trial with every field; the level-only trial above on its level column and not on its raw one, the raw-only trial the rever]
+KILLED G51: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL gfid: the lattice, exact on the floats' values -- on the grid 3 (0, 1/128, 33/128), a midpoint 1 (1/256), off the grid by more than 1/1000 3 (1/256, 0.003, 0.2515), ]
+KILLED G52: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL gfid: the lattice, exact on the floats' values -- on the grid 3 (0, 1/128, 33/128), a midpoint 1 (1/256), off the grid by more than 1/1000 3 (1/256, 0.003, 0.2515), ]
+KILLED G53: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL gfid: the random group's third term the largest, below its cap -- blocks (4, 2), (4, 1), (4, 0): rho 1/15 -> 0.0667, x 135/33 -> 0.2729; its own and the pooled floor]
+KILLED G54: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL gfid: p0 counted on levels, never on the raw count (the seat's §3) -- the raw-only trial made not above: the valence group's level count 3, its raw count 2; p0 4/12]
+KILLED R01: exit 4, 3 FAIL; last [SELFTEST: 3 FAILED (570 of 573 passed)]; first [FAIL gfid: the counting monitors -- the ceiling, the identity bound and the binomial counted, none fired, no batch; the same records fire all three without the counting s]
+KILLED R02: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (571 of 573 passed)]; first [FAIL gfid: a biased fresh path at selftest-gfid -- COMPLETE, no pause, the ceiling, the identity bound and the binomial's tail tallied; at stage selftest the same path pa]
+KILLED R03: exit 4, 4 FAIL; last [SELFTEST: 4 FAILED (550 of 554 passed)]; first [FAIL runner: a re-run whose margin differs from its master's on disk by more than C pauses as fidelity-ceiling at the re-run's launch index -- []]
+KILLED R04: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (504 of 505 passed)]; first [FAIL gfid: its section ran to its end -- SchemaError: record A|valence|1|1|shadow: a G-FID-s read without its re-computation]
+KILLED R05: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL gfid: a runner whose stage report would land in the campaign's report class is refused -- did not raise]
+KILLED S01: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL gfid: a store under data/s/gfid/ is refused (inputs and readable outputs) -- did not raise]
+KILLED U01: exit 4, 6 FAIL; last [SELFTEST: 6 FAILED (567 of 573 passed)]; first [FAIL gfid: the guard follows a link planted above the path (resolved) -- did not raise]
+KILLED U02: exit 4, 9 FAIL; last [SELFTEST: 9 FAILED (564 of 573 passed)]; first [FAIL gfid: the guard refuses a path under the campaign's report class for the time stage -- did not raise]
+KILLED U03: exit 4, 14 FAIL; last [SELFTEST: 14 FAILED (559 of 573 passed)]; first [FAIL gfid: the guard refuses a path under the campaign's store for G-FID-s's stage -- did not raise]
+KILLED U04: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL gfid: with data/s reached through a link, a path under the campaign's store written in the link's resolved form is refused (the roots as written and as resolved) -- ]
+KILLED C01: exit 4, 4 FAIL; last [SELFTEST: 4 FAILED (542 of 546 passed)]; first [FAIL gfid: the set's pins, its list of record, LOCK-s v1.0 as committed and the stage's cap, as of record (the seat's Q8 and its answers on the false pauses, Q1 (b); the ]
+KILLED D01: exit 4, 3 FAIL; last [SELFTEST: 3 FAILED (570 of 573 passed)]; first [FAIL box: gfid refuses no list; exit 2, nothing written]
+KILLED D02: exit 4, 8 FAIL; last [SELFTEST: 8 FAILED (565 of 573 passed)]; first [FAIL box: a planted write -- its records' root set inside the campaign's store -- is refused before anything; exit 2, the campaign's paths untouched]
+KILLED D03: exit 4, 7 FAIL; last [SELFTEST: 7 FAILED (554 of 561 passed)]; first [FAIL box: gfid runs once -- a dangling link at its records' root (inside data/s/, off the campaign's paths) is refused; exit 2]
+KILLED D04: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (552 of 554 passed)]; first [FAIL box: gfid runs once -- its readable report already there is refused; exit 2]
+KILLED D05: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL box: gfid refuses a list file whose HEAD bytes are not at its pin; exit 2, nothing written]
+KILLED D06: exit 4, 3 FAIL; last [SELFTEST: 3 FAILED (551 of 554 passed)]; first [FAIL box: gfid refuses a list file whose working bytes are not HEAD's; exit 2, nothing written]
+KILLED D08: exit 4, 6 FAIL; last [SELFTEST: 6 FAILED (564 of 570 passed)]; first [FAIL box: gfid on the stand-in's units -- COMPLETE, exit 0; G-VER (s) before any read, on the set, and before the load; the identity stage selftest-gfid, the spread list']
+KILLED D09: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL box: gfid's end line names its state, the spread list and its sha256, and the three outputs' sha256s, each the file's; the readable report names the list and carries]
+KILLED D10: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (571 of 573 passed)]; first [FAIL box: gfid's end line names its state, the spread list and its sha256, and the three outputs' sha256s, each the file's; the readable report names the list and carries]
+KILLED D11: exit 4, 5 FAIL; last [SELFTEST: 5 FAILED (565 of 570 passed)]; first [FAIL box: gfid on the stand-in's units -- COMPLETE, exit 0; G-VER (s) before any read, on the set, and before the load; the identity stage selftest-gfid, the spread list']
+KILLED D12: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL box: a non-finite re-computation pauses G-FID-s -- exit 3; the report INCOMPLETE with no branch selected and its rule null, its pause's kinds and launch index in the]
+KILLED D13: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL box: a runner count that is not the tables' recount prints RUNNER-CHECK DIFFERS, with no count, and the stage ends as it ends (a line, never a stop): COMPLETE, exit ]
+KILLED D14: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL box: a non-finite re-computation pauses G-FID-s -- exit 3; the report INCOMPLETE with no branch selected and its rule null, its pause's kinds and launch index in the]
+KILLED D15: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL box: gfid's end line names its state, the spread list and its sha256, and the three outputs' sha256s, each the file's; the readable report names the list and carries]
+KILLED D16: exit 4, 4 FAIL; last [SELFTEST: 4 FAILED (567 of 571 passed)]; first [FAIL box: G-FID-s's paths -- its inputs and its readable report under data/s/gfid/, its records under data/s/ckpt/gfid/ (the seat's Q7) and beside them its tables and its]
+KILLED D17: exit 4, 4 FAIL; last [SELFTEST: 4 FAILED (567 of 571 passed)]; first [FAIL box: G-FID-s's paths -- its inputs and its readable report under data/s/gfid/, its records under data/s/ckpt/gfid/ (the seat's Q7) and beside them its tables and its]
+KILLED D18: exit 4, 4 FAIL; last [SELFTEST: 4 FAILED (569 of 573 passed)]; first [FAIL box: gfid's end line names its state, the spread list and its sha256, and the three outputs' sha256s, each the file's; the readable report names the list and carries]
+KILLED D19: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (571 of 573 passed)]; first [FAIL box: a non-finite re-computation pauses G-FID-s -- exit 3; the report INCOMPLETE with no branch selected and its rule null, its pause's kinds and launch index in the]
+KILLED P01: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL gfid: the set under another pin is refused -- did not raise]
+KILLED P02: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL gfid: a set with a plan holding no keys is refused (the per-plan checks pass it) -- did not raise]
+KILLED P03: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL gfid: the plans of record do not load as the set -- did not raise]
+KILLED P04: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (571 of 573 passed)]; first [FAIL gfid: the plans of record do not load as the set -- did not raise]
+MUTANTS package: 87 KILLED, 0 SURVIVED, 0 ERROR of 87 (+ m00)
+
+## the package, round 4 (history; the package before the self-test's three last checks)
+SURVIVED m00
+KILLED G01: exit 4, 9 FAIL; last [SELFTEST: 9 FAILED (563 of 572 passed)]; first [FAIL gfid (a): levels -- the nearest 1/128, a midpoint going up, exact: 0, 1/256 (a midpoint: up), just below it, 1/128, 3/256 (a midpoint: up), just below it, 0.25]
+KILLED G02: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (571 of 572 passed)]; first [FAIL gfid (b): level/scale equal to TAU is not above it (strict); the next level is; the raw count's float comparison is the records' own]
+KILLED G03: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (570 of 572 passed)]; first [FAIL gfid (d): ceil(0.99 n) in integers -- 4,928 -> 4,879; 100 -> 99; 101 -> 100; 1 -> 1]
+KILLED G04: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (531 of 533 passed)]; first [FAIL gfid (c): rho -- 11/32 on units (3, 0), (7, 4) (worked by hand); all or none -> 1; 0/0 -> None; fewer than two units -> None; equal rates -> negative, floored to 0; ]
+KILLED G05: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (570 of 572 passed)]; first [FAIL gfid (g): rho to four decimals, half up -- 11/32 = 0.34375 -> 3438; 17/32 -> 5313; None -> 0; 1 -> 10000]
+KILLED G06: exit 4, 3 FAIL; last [SELFTEST: 3 FAILED (569 of 572 passed)]; first [FAIL gfid (b): the branch -- 25 of 100 above TAU selects rel (4k = n), 26 of 100 selects nats]
+KILLED G07: exit 4, 3 FAIL; last [SELFTEST: 3 FAILED (569 of 572 passed)]; first [FAIL gfid (e): at a PAUSE the report is INCOMPLETE -- no branch selected, every p0 and rho null, the rule null; the counts, levels and units' lists as far as the run went]
+KILLED G08: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (571 of 572 passed)]; first [FAIL gfid (h): the tail's P(K >= k) at exactly 1/3100 fires (<=), under both statistics; one trial fewer in the group (P above 1/3100) does not; one more does]
+KILLED G09: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (571 of 572 passed)]; first [FAIL gfid (e): a partial last tile (5 trials) is evaluated at COMPLETE and at CAP (v1.0's binomial recounted), not at a PAUSE; the full tile at every end; the tile's p at]
+KILLED G10: exit 4, 6 FAIL; last [SELFTEST: 6 FAILED (497 of 503 passed)]; first [FAIL gfid: its section ran to its end -- ValueError: too many values to unpack (expected 3)]
+KILLED G11: exit 4, 6 FAIL; last [SELFTEST: 6 FAILED (497 of 503 passed)]; first [FAIL gfid: its section ran to its end -- KeyError: 'A']
+KILLED G12: exit 4, 5 FAIL; last [SELFTEST: 5 FAILED (565 of 570 passed)]; first [FAIL gfid (h): the tail's P(K >= k) at exactly 1/3100 fires (<=), under both statistics; one trial fewer in the group (P above 1/3100) does not; one more does]
+KILLED G13: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (570 of 572 passed)]; first [FAIL gfid (d): L5 the fifth-largest level, not the fourth -- top levels 30, 25, 22, 20, 18: L5 18, C 36/128]
+KILLED G14: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (570 of 572 passed)]; first [FAIL gfid: C is 2 L5 above 0.25 nat (L5 = 20/128 -> C = 40/128), the rule's ceiling and identity bound C]
+KILLED G15: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (571 of 572 passed)]; first [FAIL gfid (h): the tail's P(K >= k) at exactly 1/3100 fires (<=), under both statistics; one trial fewer in the group (P above 1/3100) does not; one more does]
+KILLED G16: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (571 of 572 passed)]; first [FAIL gfid: the cluster's beta-binomial equals its definition (m 1, 2, 9, 17; rho 0.0001 to 0.9999); the binomial at rho 0; the limit at rho 1, all or none (reading (c))]
+KILLED G17: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (571 of 572 passed)]; first [FAIL gfid: the tables by session (one row per group, plan set and session) and by launch unit (launch order), and the cells by direction and by arm, kind and direction, a]
+KILLED G18: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (571 of 572 passed)]; first [FAIL gfid (f): the rows in launch order, every trial with every field; the level-only trial above on its level column and not on its raw one, the raw-only trial the rever]
+KILLED G19: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (571 of 572 passed)]; first [FAIL gfid: trials as many as the plan's but out of its order are refused -- did not raise]
+KILLED G20: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (571 of 572 passed)]; first [FAIL gfid: at COMPLETE, trials short of the plan are refused -- did not raise]
+KILLED G21: exit 4, 3 FAIL; last [SELFTEST: 3 FAILED (569 of 572 passed)]; first [FAIL gfid: a nonfinite read of an identity kind counts in the runner's expected identity bound (the runner counts it there); a steered one does not]
+KILLED G22: exit 4, 5 FAIL; last [SELFTEST: 5 FAILED (567 of 572 passed)]; first [FAIL gfid: on a hand-built set (40 trials, one tile), each group's launch units as [m, k] pairs, sorted, and the random group's direction blocks, as listed by hand; nothi]
+KILLED G23: exit 4, 6 FAIL; last [SELFTEST: 6 FAILED (566 of 572 passed)]; first [FAIL gfid: on a hand-built set (40 trials, one tile), each group's launch units as [m, k] pairs, sorted, and the random group's direction blocks, as listed by hand; nothi]
+KILLED G24: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (570 of 572 passed)]; first [FAIL gfid (c): rho -- 11/32 on units (3, 0), (7, 4) (worked by hand); all or none -> 1; 0/0 -> None; fewer than two units -> None; equal rates -> negative, floored to 0; ]
+KILLED G25: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (570 of 572 passed)]; first [FAIL gfid: the tile's convolution and tail equal brute force over three clusters]
+KILLED G26: exit 4, 3 FAIL; last [SELFTEST: 3 FAILED (569 of 572 passed)]; first [FAIL gfid: rho -- each group's own over its launch units, the pooled over all units in one table, the random group's third term from its blocks (32/47 -> 0.6809, x 135/33]
+KILLED G27: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (571 of 572 passed)]; first [FAIL gfid (d): TAU_abs the 99th of 100 levels (5, with multiplicity), L5 the fifth-largest (3), C = max(32, 6)]
+KILLED G28: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (571 of 572 passed)]; first [FAIL box: gfid's ceiling, identity bound and binomial count and never pause -- a biased fresh path: COMPLETE, no pause, each counter above zero, the tail's fire counted, ]
+KILLED G29: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (571 of 572 passed)]; first [FAIL gfid: v1.0's ceiling recounted strict -- a level of exactly 32/128 (0.25) is not above it on its level or its raw value; 33/128 is, on both]
+KILLED G30: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (571 of 572 passed)]; first [FAIL gfid: the tables by session (one row per group, plan set and session) and by launch unit (launch order), and the cells by direction and by arm, kind and direction, a]
+KILLED G31: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (571 of 572 passed)]; first [FAIL gfid: a nonfinite read of an identity kind counts in the runner's expected identity bound (the runner counts it there); a steered one does not]
+KILLED G32: exit 4, 6 FAIL; last [SELFTEST: 6 FAILED (566 of 572 passed)]; first [FAIL gfid: on a hand-built set (40 trials, one tile), each group's launch units as [m, k] pairs, sorted, and the random group's direction blocks, as listed by hand; nothi]
+KILLED G33: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (570 of 572 passed)]; first [FAIL gfid: the rule carries each group's p0 and its rho_g as used, from the selected statistic (rel: 4 k = n)]
+KILLED G34: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (571 of 572 passed)]; first [FAIL gfid: C is 2 L5 above 0.25 nat (L5 = 20/128 -> C = 40/128), the rule's ceiling and identity bound C]
+KILLED G35: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (547 of 549 passed)]; first [FAIL gfid: the random group's third term -- (135/33) x the four-decimal rho over its blocks, to four decimals after the product, half up, capped at 1: 33 -> 135; 2 -> 8 (]
+KILLED G36: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (571 of 572 passed)]; first [FAIL gfid: the random group's third term the largest, below its cap -- blocks (4, 2), (4, 1), (4, 0): rho 1/15 -> 0.0667, x 135/33 -> 0.2729; its own and the pooled floor]
+KILLED G37: exit 4, 4 FAIL; last [SELFTEST: 4 FAILED (568 of 572 passed)]; first [FAIL gfid: rho -- each group's own over its launch units, the pooled over all units in one table, the random group's third term from its blocks (32/47 -> 0.6809, x 135/33]
+KILLED G38: exit 4, 3 FAIL; last [SELFTEST: 3 FAILED (569 of 572 passed)]; first [FAIL gfid: rho -- each group's own over its launch units, the pooled over all units in one table, the random group's third term from its blocks (32/47 -> 0.6809, x 135/33]
+KILLED G39: exit 4, 3 FAIL; last [SELFTEST: 3 FAILED (569 of 572 passed)]; first [FAIL gfid (h): the tail's P(K >= k) at exactly 1/3100 fires (<=), under both statistics; one trial fewer in the group (P above 1/3100) does not; one more does]
+KILLED G40: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (571 of 572 passed)]; first [FAIL gfid: a pause in the readable form -- its kinds (its kind, then each also-fired once, in order) and its launch index, nothing else]
+KILLED G41: exit 4, 3 FAIL; last [SELFTEST: 3 FAILED (569 of 572 passed)]; first [FAIL gfid: the trials carry each counted record's ids_sha and launch index, in launch order; the report over the runner's own trials, its counts equal to the tables' reco]
+KILLED G42: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (571 of 572 passed)]; first [FAIL gfid: the runner's counts from its stage report; the records it counts beside the trials -- no re-computation, a check margin above 0.25 nat (strict)]
+KILLED G43: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (570 of 572 passed)]; first [FAIL gfid: the runner's counts against the tables' recount -- equal agrees, one count off differs, none given is null; the checks over the bound add to the expected ceili]
+KILLED G44: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (571 of 572 passed)]; first [FAIL gfid: the repeats -- a trial of kind shadow or single whose ids and kind are an earlier trial's: a single's second counts; a shadow after a single of the same ids do]
+KILLED G45: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (571 of 572 passed)]; first [FAIL gfid: trials not in launch order are refused -- did not raise]
+KILLED G46: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (571 of 572 passed)]; first [FAIL gfid: a trial without its ids_sha is refused -- did not raise]
+KILLED G47: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (571 of 572 passed)]; first [FAIL gfid: a PAUSE without its pauses is refused -- did not raise]
+KILLED G48: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (571 of 572 passed)]; first [FAIL gfid: on a hand-built set (40 trials, one tile), each group's launch units as [m, k] pairs, sorted, and the random group's direction blocks, as listed by hand; nothi]
+KILLED G49: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (571 of 572 passed)]; first [FAIL gfid: the tables by session (one row per group, plan set and session) and by launch unit (launch order), and the cells by direction and by arm, kind and direction, a]
+SURVIVED G50
+SURVIVED G51
+KILLED G52: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (571 of 572 passed)]; first [FAIL gfid: the lattice, exact on the floats' values -- on the grid 3 (0, 1/128, 33/128), a midpoint 1 (1/256), off the grid by more than 1/1000 3 (1/256, 0.003, 0.2515), ]
+KILLED G53: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (571 of 572 passed)]; first [FAIL gfid: the random group's third term the largest, below its cap -- blocks (4, 2), (4, 1), (4, 0): rho 1/15 -> 0.0667, x 135/33 -> 0.2729; its own and the pooled floor]
+SURVIVED G54
+KILLED R01: exit 4, 3 FAIL; last [SELFTEST: 3 FAILED (569 of 572 passed)]; first [FAIL gfid: the counting monitors -- the ceiling, the identity bound and the binomial counted, none fired, no batch; the same records fire all three without the counting s]
+KILLED R02: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (570 of 572 passed)]; first [FAIL gfid: a biased fresh path at selftest-gfid -- COMPLETE, no pause, the ceiling, the identity bound and the binomial's tail tallied; at stage selftest the same path pa]
+KILLED R03: exit 4, 4 FAIL; last [SELFTEST: 4 FAILED (549 of 553 passed)]; first [FAIL runner: a re-run whose margin differs from its master's on disk by more than C pauses as fidelity-ceiling at the re-run's launch index -- []]
+KILLED R04: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (504 of 505 passed)]; first [FAIL gfid: its section ran to its end -- SchemaError: record A|valence|1|1|shadow: a G-FID-s read without its re-computation]
+KILLED R05: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (571 of 572 passed)]; first [FAIL gfid: a runner whose stage report would land in the campaign's report class is refused -- did not raise]
+KILLED S01: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (571 of 572 passed)]; first [FAIL gfid: a store under data/s/gfid/ is refused (inputs and readable outputs) -- did not raise]
+KILLED U01: exit 4, 6 FAIL; last [SELFTEST: 6 FAILED (566 of 572 passed)]; first [FAIL gfid: the guard follows a link planted above the path (resolved) -- did not raise]
+KILLED U02: exit 4, 9 FAIL; last [SELFTEST: 9 FAILED (563 of 572 passed)]; first [FAIL gfid: the guard refuses a path under the campaign's report class for the time stage -- did not raise]
+KILLED U03: exit 4, 14 FAIL; last [SELFTEST: 14 FAILED (558 of 572 passed)]; first [FAIL gfid: the guard refuses a path under the campaign's store for G-FID-s's stage -- did not raise]
+KILLED U04: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (571 of 572 passed)]; first [FAIL gfid: with data/s reached through a link, a path under the campaign's store written in the link's resolved form is refused (the roots as written and as resolved) -- ]
+KILLED C01: exit 4, 4 FAIL; last [SELFTEST: 4 FAILED (541 of 545 passed)]; first [FAIL gfid: the set's pins, its list of record, LOCK-s v1.0 as committed and the stage's cap, as of record (the seat's Q8 and its answers on the false pauses, Q1 (b); the ]
+KILLED D01: exit 4, 3 FAIL; last [SELFTEST: 3 FAILED (569 of 572 passed)]; first [FAIL box: gfid refuses no list; exit 2, nothing written]
+KILLED D02: exit 4, 8 FAIL; last [SELFTEST: 8 FAILED (564 of 572 passed)]; first [FAIL box: a planted write -- its records' root set inside the campaign's store -- is refused before anything; exit 2, the campaign's paths untouched]
+KILLED D03: exit 4, 7 FAIL; last [SELFTEST: 7 FAILED (553 of 560 passed)]; first [FAIL box: gfid runs once -- a dangling link at its records' root (inside data/s/, off the campaign's paths) is refused; exit 2]
+KILLED D04: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (551 of 553 passed)]; first [FAIL box: gfid runs once -- its readable report already there is refused; exit 2]
+KILLED D05: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (571 of 572 passed)]; first [FAIL box: gfid refuses a list file whose HEAD bytes are not at its pin; exit 2, nothing written]
+KILLED D06: exit 4, 3 FAIL; last [SELFTEST: 3 FAILED (550 of 553 passed)]; first [FAIL box: gfid refuses a list file whose working bytes are not HEAD's; exit 2, nothing written]
+KILLED D08: exit 4, 6 FAIL; last [SELFTEST: 6 FAILED (563 of 569 passed)]; first [FAIL box: gfid on the stand-in's units -- COMPLETE, exit 0; G-VER (s) before any read, on the set, and before the load; the identity stage selftest-gfid, the spread list']
+KILLED D09: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (571 of 572 passed)]; first [FAIL box: gfid's end line names its state, the spread list and its sha256, and the three outputs' sha256s, each the file's; the readable report names the list and carries]
+KILLED D10: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (570 of 572 passed)]; first [FAIL box: gfid's end line names its state, the spread list and its sha256, and the three outputs' sha256s, each the file's; the readable report names the list and carries]
+KILLED D11: exit 4, 5 FAIL; last [SELFTEST: 5 FAILED (564 of 569 passed)]; first [FAIL box: gfid on the stand-in's units -- COMPLETE, exit 0; G-VER (s) before any read, on the set, and before the load; the identity stage selftest-gfid, the spread list']
+KILLED D12: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (571 of 572 passed)]; first [FAIL box: a non-finite re-computation pauses G-FID-s -- exit 3; the report INCOMPLETE with no branch selected and its rule null, its pause's kinds and launch index in the]
+KILLED D13: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (571 of 572 passed)]; first [FAIL box: a runner count that is not the tables' recount prints RUNNER-CHECK DIFFERS, with no count, and the stage ends as it ends (a line, never a stop): COMPLETE, exit ]
+KILLED D14: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (571 of 572 passed)]; first [FAIL box: a non-finite re-computation pauses G-FID-s -- exit 3; the report INCOMPLETE with no branch selected and its rule null, its pause's kinds and launch index in the]
+KILLED D15: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (571 of 572 passed)]; first [FAIL box: gfid's end line names its state, the spread list and its sha256, and the three outputs' sha256s, each the file's; the readable report names the list and carries]
+KILLED D16: exit 4, 4 FAIL; last [SELFTEST: 4 FAILED (566 of 570 passed)]; first [FAIL box: G-FID-s's paths -- its inputs and its readable report under data/s/gfid/, its records under data/s/ckpt/gfid/ (the seat's Q7) and beside them its tables and its]
+KILLED D17: exit 4, 4 FAIL; last [SELFTEST: 4 FAILED (566 of 570 passed)]; first [FAIL box: G-FID-s's paths -- its inputs and its readable report under data/s/gfid/, its records under data/s/ckpt/gfid/ (the seat's Q7) and beside them its tables and its]
+KILLED D18: exit 4, 4 FAIL; last [SELFTEST: 4 FAILED (568 of 572 passed)]; first [FAIL box: gfid's end line names its state, the spread list and its sha256, and the three outputs' sha256s, each the file's; the readable report names the list and carries]
+KILLED D19: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (570 of 572 passed)]; first [FAIL box: a non-finite re-computation pauses G-FID-s -- exit 3; the report INCOMPLETE with no branch selected and its rule null, its pause's kinds and launch index in the]
+KILLED P01: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (571 of 572 passed)]; first [FAIL gfid: the set under another pin is refused -- did not raise]
+KILLED P02: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (571 of 572 passed)]; first [FAIL gfid: a set with a plan holding no keys is refused (the per-plan checks pass it) -- did not raise]
+KILLED P03: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (571 of 572 passed)]; first [FAIL gfid: the plans of record do not load as the set -- did not raise]
+KILLED P04: exit 4, 2 FAIL; last [SELFTEST: 2 FAILED (570 of 572 passed)]; first [FAIL gfid: the plans of record do not load as the set -- did not raise]
+MUTANTS package: 84 KILLED, 3 SURVIVED, 0 ERROR of 87 (+ m00)
+
+## the package, round 5 (history; round 4's three survivors, after two of the three checks)
+SURVIVED m00
+KILLED G50: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL gfid (f): the rows in launch order, every trial with every field; the level-only trial above on its level column and not on its raw one, the raw-only trial the rever]
+KILLED G51: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL gfid: the lattice, exact on the floats' values -- on the grid 3 (0, 1/128, 33/128), a midpoint 1 (1/256), off the grid by more than 1/1000 3 (1/256, 0.003, 0.2515), ]
+SURVIVED G54
+MUTANTS package: 2 KILLED, 1 SURVIVED, 0 ERROR of 3 (+ m00)
+
+## the package, round 6 (history; the same three, after the third)
+SURVIVED m00
+KILLED G50: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL gfid (f): the rows in launch order, every trial with every field; the level-only trial above on its level column and not on its raw one, the raw-only trial the rever]
+KILLED G51: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL gfid: the lattice, exact on the floats' values -- on the grid 3 (0, 1/128, 33/128), a midpoint 1 (1/256), off the grid by more than 1/1000 3 (1/256, 0.003, 0.2515), ]
+KILLED G54: exit 4, 1 FAIL; last [SELFTEST: 1 FAILED (572 of 573 passed)]; first [FAIL gfid: p0 counted on levels, never on the raw count (the seat's §3) -- the raw-only trial made not above: the valence group's level count 3, its raw count 2; p0 4/12]
+MUTANTS package: 3 KILLED, 0 SURVIVED, 0 ERROR of 3 (+ m00)
+
+## the package's mutants, v5 (round 8: v4 less G47, with G55 added and D18 and D19 rewritten)
+@@ G01 valence_core/s/gfid.py a level's midpoint to even
+-    return math.floor(Fraction(absdiff) * LEVEL_DEN + HALF)
++    return round(Fraction(absdiff) * LEVEL_DEN)
+@@ G02 valence_core/s/gfid.py level/scale > TAU not strict
+-    return Fraction(L, LEVEL_DEN) > TAU_F * Fraction(scale)
++    return Fraction(L, LEVEL_DEN) >= TAU_F * Fraction(scale)
+@@ G03 valence_core/s/gfid.py ceil(q n) as floor
+-    return max(1, -((-q.numerator * n) // q.denominator))
++    return max(1, (q.numerator * n) // q.denominator)
+@@ G04 valence_core/s/gfid.py rho not floored at 0
+-    e = max(0, math.floor(r * RHO_DEN + HALF))
++    e = math.floor(r * RHO_DEN + HALF)
+@@ G05 valence_core/s/gfid.py rho rounded half down
+-    e = max(0, math.floor(r * RHO_DEN + HALF))
++    e = max(0, math.ceil(r * RHO_DEN - HALF))
+@@ G06 valence_core/s/gfid.py the first branch at 4k < n
+-    selected = (("rel" if 4 * k_rate <= n else "nats") if complete else None)
++    selected = (("rel" if 4 * k_rate < n else "nats") if complete else None)
+@@ G07 valence_core/s/gfid.py a branch selected at PAUSE or CAP
+-    selected = (("rel" if 4 * k_rate <= n else "nats") if complete else None)
++    selected = (("rel" if 4 * k_rate <= n else "nats") if True else None)
+@@ G08 valence_core/s/gfid.py a tile fires at P < alpha
+-                p_rel, f_rel, p_nats, f_nats = _fl(pr), pr <= TILE_ALPHA, _fl(pn), pn <= TILE_ALPHA
++                p_rel, f_rel, p_nats, f_nats = _fl(pr), pr < TILE_ALPHA, _fl(pn), pn < TILE_ALPHA
+@@ G09 valence_core/s/gfid.py the tail tile evaluated at PAUSE
+-        if len(idx) == schema.TILE or end_state in ("COMPLETE", "CAP"):
++        if len(idx) == schema.TILE or end_state in ("COMPLETE", "CAP", "PAUSE"):
+@@ G10 valence_core/s/gfid.py a cluster split by direction
+-    return (GROUP_OF[t["arm"]], schema.plan_set(t["arm"]), t["session"])
++    return (GROUP_OF[t["arm"]], schema.plan_set(t["arm"]), t["session"], t["direction"])
+@@ G11 valence_core/s/gfid.py a cluster per arm, not per arm group
+-    return (GROUP_OF[t["arm"]], schema.plan_set(t["arm"]), t["session"])
++    return (t["arm"], schema.plan_set(t["arm"]), t["session"])
+@@ G12 valence_core/s/gfid.py p0 (k+1)/(n+1)
+-    return Fraction(k + 1, n + 2)
++    return Fraction(k + 1, n + 1)
+@@ G13 valence_core/s/gfid.py L5 the fourth-largest
+-L5_RANK = 5                                       # L5 is the fifth-largest level
++L5_RANK = 4                                       # L5 is the fifth-largest level
+@@ G14 valence_core/s/gfid.py C = max(0.25, L5)
+-    c_num = max(V10_CEILING_NUM, 2 * l5) if l5 is not None else None
++    c_num = max(V10_CEILING_NUM, l5) if l5 is not None else None
+@@ G15 valence_core/s/gfid.py level > TAU_abs not strict
+-        fl["level_gt_tau_abs"].append(fin and tau_abs is not None and L[i] > tau_abs)
++        fl["level_gt_tau_abs"].append(fin and tau_abs is not None and L[i] >= tau_abs)
+@@ G16 valence_core/s/gfid.py rho = 1's limit swapped
+-        nums, den = [b] + [0] * (m - 1) + [a], c
++        nums, den = [a] + [0] * (m - 1) + [b], c
+@@ G17 valence_core/s/gfid.py the sessions' table ordered by session first
+-            sess.items(), key=lambda kv: (GROUP_NAMES.index(kv[0][0]), kv[0][1], kv[0][2]))],
++            sess.items(), key=lambda kv: (kv[0][2], GROUP_NAMES.index(kv[0][0]), kv[0][1]))],
+@@ G18 valence_core/s/gfid.py the raw count on levels
+-        fl["rel_gt_tau"].append(fin and rel_gt_tau_raw(t["absdiff"], t["scale"]))
++        fl["rel_gt_tau"].append(fin and level_rel_gt_tau(L[i], t["scale"]))
+@@ G19 valence_core/s/gfid.py the planned order unchecked
+-        if n > len(planned) or keys != [tuple(p) for p in planned[:n]]:
++        if n > len(planned):
+@@ G20 valence_core/s/gfid.py COMPLETE short of the planned trials
+-        if end_state == "COMPLETE" and n != len(planned):
++        if False:
+@@ G21 valence_core/s/gfid.py the identity bound on shadows alone
+-IDENTITY_KINDS = ("shadow", "single")             # no injection: the kinds whose records carry the identity block
++IDENTITY_KINDS = ("shadow",)             # no injection: the kinds whose records carry the identity block
+@@ G22 valence_core/s/gfid.py the random blocks by session, not by direction
+-    blocks = _units([trials[i]["direction"] for i in rix], [above[i] for i in rix])
++    blocks = _units([trials[i]["session"] for i in rix], [above[i] for i in rix])
+@@ G23 valence_core/s/gfid.py the launch unit unyoked
+-    group = (master, schema.YOKE[master]) if master in schema.YOKE else (arm,)
++    group = (arm,)
+@@ G24 valence_core/s/gfid.py m0 the mean cluster size
+-    m0 = (N - Fraction(sum(m * m for m, _ in units), N)) / (U - 1)
++    m0 = Fraction(N, U)
+@@ G25 valence_core/s/gfid.py the tail P(K > k)
+-    return Fraction(sum(nums[k:]), den)
++    return Fraction(sum(nums[k + 1:]), den)
+@@ G26 valence_core/s/gfid.py the pooled term always 0
+-    pooled = rho_e4(rho_hat(_units(units, above))) if complete else None
++    pooled = 0 if complete else None
+@@ G27 valence_core/s/gfid.py TAU_abs the 95th percentile
+-    tau_abs_rank = rank_ceil(TAU_ABS_Q, nf) if nf else None
++    tau_abs_rank = rank_ceil(Fraction(95, 100), nf) if nf else None
+@@ G28 valence_core/s/gfid.py v1.0's binomial never fires in the recount
+-            vr = v10_tail(kw, len(idx)) <= V10_ALPHA
++            vr = False
+@@ G29 valence_core/s/gfid.py v1.0's ceiling on levels not strict
+-        fl["level_above_0.25"].append(fin and L[i] > V10_CEILING_NUM)
++        fl["level_above_0.25"].append(fin and L[i] >= V10_CEILING_NUM)
+@@ G30 valence_core/s/gfid.py the direction cells inverted
+-        "by_direction": {d: cell(lambda t, d=d: t["direction"] == d)
++        "by_direction": {d: cell(lambda t, d=d: t["direction"] != d)
+@@ G31 valence_core/s/gfid.py the expected identity count without nonfinite
+-    expected = {"fidelity-ceiling": ceil_raw + checks_over, "identity-bound": id_raw + id_nonfinite,
++    expected = {"fidelity-ceiling": ceil_raw + checks_over, "identity-bound": id_raw,
+@@ G32 valence_core/s/gfid.py the level count on raw values
+-        fl["level_rel_gt_tau"].append(fin and level_rel_gt_tau(L[i], t["scale"]))
++        fl["level_rel_gt_tau"].append(fin and rel_gt_tau_raw(t["absdiff"], t["scale"]))
+@@ G33 valence_core/s/gfid.py the rule's rho the group's own
+-                               "rho": st["groups"][g]["rho"]} for g in GROUP_NAMES}}
++                               "rho": st["groups"][g]["rho_own"]} for g in GROUP_NAMES}}
+@@ G34 valence_core/s/gfid.py the rule's ceiling 0.25 whatever C
+-        c_nats = None if c_num is None else c_num / LEVEL_DEN     # no L5 below five finite levels
++        c_nats = None if c_num is None else 0.25     # no L5 below five finite levels
+@@ G35 valence_core/s/gfid.py the third term not capped at 1
+-    return min(RHO_DEN, math.floor(RHO_BLOCKS_FACTOR * blocks_e4 + HALF))
++    return math.floor(RHO_BLOCKS_FACTOR * blocks_e4 + HALF)
+@@ G36 valence_core/s/gfid.py the third term's product truncated
+-    return min(RHO_DEN, math.floor(RHO_BLOCKS_FACTOR * blocks_e4 + HALF))
++    return min(RHO_DEN, math.floor(RHO_BLOCKS_FACTOR * blocks_e4))
+@@ G37 valence_core/s/gfid.py the third term not among rho_g's terms
+-            terms.append(de)
++            pass
+@@ G38 valence_core/s/gfid.py the pooled term not among rho_g's terms
+-        terms = [own, pooled]
++        terms = [own]
+@@ G39 valence_core/s/gfid.py the tile's k one more
+-    return tail([cluster_pmf(m, *params[key[0]]) for key, m in sizes.items()], sum(bool(above[i]) for i in idx))
++    return tail([cluster_pmf(m, *params[key[0]]) for key, m in sizes.items()], sum(bool(above[i]) for i in idx) + 1)
+@@ G40 valence_core/s/gfid.py a pause's kinds without its also-fired
+-        for k in [p["kind"], *p["also_fired"]]:
++        for k in [p["kind"]]:
+@@ G41 valence_core/s/gfid.py the runner's evaluations read as its fires
+-            "binomial_evaluations": stage_report["binomial_state"]["evaluations"],
++            "binomial_evaluations": stage_report["binomial_state"]["fires"],
+@@ G42 valence_core/s/gfid.py a check margin at 0.25 counted over the bound
+-               and ((r.get("check") or {}).get("margin_absdiff") or 0.0) > schema.C_BOUND)
++               and ((r.get("check") or {}).get("margin_absdiff") or 0.0) >= schema.C_BOUND)
+@@ G43 valence_core/s/gfid.py the runner always agrees
+-        "agree": None if runner is None else {k: runner[k] for k in RUNNER_KEYS} == expected}
++        "agree": None if runner is None else True}
+@@ G44 valence_core/s/gfid.py a repeat's key without its kind
+-        key = (t["ids_sha"], t["kind"])
++        key = t["ids_sha"]
+@@ G45 valence_core/s/gfid.py the launch order unchecked
+-    if any(b <= a for a, b in zip(lis, lis[1:])):
++    if False:
+@@ G46 valence_core/s/gfid.py a missing ids_sha accepted
+-    if not (isinstance(sha, str) and len(sha) == 16 and set(sha) <= HEX):
++    if not isinstance(sha, (str, type(None))):
+@@ G48 valence_core/s/gfid.py the units' pairs unsorted
+-    return [[m, k] for m, k in sorted(units)]
++    return [[m, k] for m, k in units]
+@@ G49 valence_core/s/gfid.py the launch units' table sorted by id
+-        "by_unit": [[u, *v] for u, v in units_t.items()],
++        "by_unit": [[u, *v] for u, v in sorted(units_t.items())],
+@@ G50 valence_core/s/gfid.py the rows' rel column absdiff
+-             t["absdiff"], t["absdiff"] / t["scale"] if t["finite"] else None, L[i],
++             t["absdiff"], t["absdiff"] if t["finite"] else None, L[i],
+@@ G51 valence_core/s/gfid.py a cell's level above C not strict
+-        fl["level_gt_c"].append(None if c_num is None else (fin and L[i] > c_num))
++        fl["level_gt_c"].append(None if c_num is None else (fin and L[i] >= c_num))
+@@ G52 valence_core/s/gfid.py the lattice's level above C not strict
+-            lat["level_above_c"] += L[i] > c_num
++            lat["level_above_c"] += L[i] >= c_num
+@@ G53 valence_core/s/gfid.py the third term from the own term
+-            de = rho_directions_e4(be) if complete else None
++            de = rho_directions_e4(own) if complete else None
+@@ G54 valence_core/s/gfid.py p0 counted on the raw count
+-            params[g] = (p0_of(k, n), rho_g)
++            params[g] = (p0_of(e.get("k_raw", k), n), rho_g)
+@@ G55 valence_core/s/gfid.py the readable report carries the pauses again
+-        "level_unit": f"1/{LEVEL_DEN} nat",
++        "level_unit": f"1/{LEVEL_DEN} nat", "pauses": [],
+@@ R01 valence_core/s/runner.py the binomial pauses in gfid
+-GFID_COUNTED = frozenset(("fidelity-ceiling", "identity-bound", "fidelity-binomial"))   # Q5: counted, no pause
++GFID_COUNTED = frozenset(("fidelity-ceiling", "identity-bound"))   # Q5: counted, no pause
+@@ R02 valence_core/s/runner.py gfid's monitors pause
+-        self.mon = Monitors(counting=GFID_COUNTED if inp.identity["stage"] in schema.GFID_STAGES else frozenset())
++        self.mon = Monitors(counting=frozenset())
+@@ R03 valence_core/s/runner.py the campaign's monitors never pause
+-        self.mon = Monitors(counting=GFID_COUNTED if inp.identity["stage"] in schema.GFID_STAGES else frozenset())
++        self.mon = Monitors(counting=GFID_COUNTED)
+@@ R04 valence_core/s/runner.py gfid re-computes the sample alone
+-        if self.ident["stage"] in schema.GFID_STAGES:      # G-FID-s re-computes every counted read
++        if False:      # G-FID-s re-computes every counted read
+@@ R05 valence_core/s/runner.py the runner's report path not held off the campaign's
+-            guard.refuse_campaign(inp.report_path, inp.identity["stage"])
++            pass
+@@ S01 valence_core/s/records.py a store allowed under data/s/gfid
+-        for inp in ("pool", "ids", "gfid"):
++        for inp in ("pool", "ids"):
+@@ U01 valence_core/s/guard.py the resolved form not checked
+-    for q in (Path(os.path.abspath(p)), p.resolve()):
++    for q in (Path(os.path.abspath(p)),):
+@@ U02 valence_core/s/guard.py the report class not a campaign root
+-        for r in (s / "ckpt" / "campaign", s / "reports"):
++        for r in (s / "ckpt" / "campaign",):
+@@ U03 valence_core/s/guard.py gfid may write the campaign's paths
+-    if stage == "campaign":
++    if stage in ("campaign", "gfid"):
+@@ U04 valence_core/s/guard.py the roots' resolved form dropped
+-    for s in (Path(os.path.abspath(S_ROOT)), S_ROOT.resolve()):
++    for s in (Path(os.path.abspath(S_ROOT)),):
+@@ C01 valence_core/s/schema.py the retired k18 list back among the lists of record
+-GFID_LISTS = {"spread": "0a12687d916d91cd20e17791401fed0b5198f24acd422b2bc738866abbd05bc1"}
++GFID_LISTS = {"spread": "0a12687d916d91cd20e17791401fed0b5198f24acd422b2bc738866abbd05bc1", "k18": "df2bdc156f292e2cc581b1526ba0d1eaf16a3a5f84d4dc1511265e6ef7df730c"}
+@@ D01 scripts/s_sessions.py an unknown list not refused
+-        raise SystemExit("--list names G-FID-s's list of record, spread; there is no default")
++        pass  # ("--list names G-FID-s's list of record, spread; there is no default")
+@@ D02 scripts/s_sessions.py the stage's paths not held off the campaign's
+-        guard.refuse_campaign(p, "gfid")
++        pass
+@@ D03 scripts/s_sessions.py a link at a stage path not counted present
+-        if p.exists() or p.is_symlink():
++        if p.exists():
+@@ D04 scripts/s_sessions.py the once rule dropped
+-        if p.exists() or p.is_symlink():
++        if False:
+@@ D05 scripts/s_sessions.py the list file's pin unchecked
+-    if b is None or _sha256(b) != schema.GFID_LISTS[list_name]:
++    if b is None:
+@@ D06 scripts/s_sessions.py the working list file not held to HEAD's
+-    if not lf.is_file() or lf.read_bytes() != b:
++    if not lf.is_file():
+@@ D08 scripts/s_sessions.py the identity's run order not the list's
+-        ctx["run_order_sha256"] = schema.GFID_LISTS[list_name]
++        ctx["run_order_sha256"] = "0" * 64
+@@ D09 scripts/s_sessions.py the END line's list sha256 not the list's
+-        line = (f"G-FID-s END {end} list {list_name} {schema.GFID_LISTS[list_name]} "
++        line = (f"G-FID-s END {end} list {list_name} {'0' * 64} "
+@@ D10 scripts/s_sessions.py the END line's outputs in C order
+-                + " ".join(f"{n_} {shas[n_]}" for n_ in GFID_OUTPUTS))
++                + " ".join(f"{n_} {shas[n_]}" for n_ in sorted(GFID_OUTPUTS)))
+@@ D11 scripts/s_sessions.py the report names the retired list
+-        out = gfid.report(gfid.trials_of(st["records"]), end_state=end, list_name=list_name,
++        out = gfid.report(gfid.trials_of(st["records"]), end_state=end, list_name="k18",
+@@ D12 scripts/s_sessions.py every end exits 0
+-    return GFID_EXITS[end]
++    return 0
+@@ D13 scripts/s_sessions.py the runner check always equal
+-        say(f"RUNNER-CHECK {'equal' if out['tables']['monitors']['agree'] else 'DIFFERS'}")   # the counts: tables
++        say("RUNNER-CHECK equal")   # the counts: tables
+@@ D14 scripts/s_sessions.py no pause line
+-            say(f"G-FID-s PAUSE: kinds {'+'.join(p['kinds'])}; launch_index {p['launch_index']}")
++            pass
+@@ D15 scripts/s_sessions.py the stage report's sha256 not the file's
+-        shas = {GFID_STAGE: _sha256(outs[GFID_STAGE].read_bytes()),
++        shas = {GFID_STAGE: "0" * 64,
+@@ D16 scripts/s_sessions.py the tables in the readable folder
+-    return {GFID_REPORT: GFID_DIR / GFID_REPORT, GFID_TABLES: GFID_ROOT / GFID_TABLES,
++    return {GFID_REPORT: GFID_DIR / GFID_REPORT, GFID_TABLES: GFID_DIR / GFID_TABLES,
+@@ D17 scripts/s_sessions.py the stage report in the readable folder
+-            GFID_STAGE: GFID_ROOT / GFID_STAGE}
++            GFID_STAGE: GFID_DIR / GFID_STAGE}
+@@ D18 scripts/s_sessions.py the runner's counts not passed to the report
+-                          planned=gfid.planned_trials(units), runner=gfid.runner_counts(st["report"]),
++                          planned=gfid.planned_trials(units), runner=None,
+@@ D19 scripts/s_sessions.py the pause line read from the readable report, which has none
+-        for p in gfid.pauses_of(st["report"]["pauses"]):    # a pause is ruled on: its line (the report has none)
++        for p in out["report"].get("pauses", []):    # a pause is ruled on: its line (the report has none)
+@@ P01 valence_core/s/plans.py the set's pin never checked
+-    if _sha256(p) != plans_sha256:
++    if False:
+@@ P02 valence_core/s/plans.py a plan with no keys loads as the set
+-        if not pl["keys"] or not all(str(v).startswith(SET_KEY_PREFIX) for v in pl["keys"].values()):
++        if not all(str(v).startswith(SET_KEY_PREFIX) for v in pl["keys"].values()):
+@@ P03 valence_core/s/plans.py the keys' prefix never checked
+-        if not pl["keys"] or not all(str(v).startswith(SET_KEY_PREFIX) for v in pl["keys"].values()):
++        if not pl["keys"]:
+@@ P04 valence_core/s/plans.py the prefix shortened to s-, which the plans of record share
+-SET_KEY_PREFIX = "s-gfid|"
++SET_KEY_PREFIX = "s-"
+
+## the package's mutants, v4 (rounds 4 and 7; rounds 5 and 6 ran three of them)
+@@ G01 valence_core/s/gfid.py a level's midpoint to even
+-    return math.floor(Fraction(absdiff) * LEVEL_DEN + HALF)
++    return round(Fraction(absdiff) * LEVEL_DEN)
+@@ G02 valence_core/s/gfid.py level/scale > TAU not strict
+-    return Fraction(L, LEVEL_DEN) > TAU_F * Fraction(scale)
++    return Fraction(L, LEVEL_DEN) >= TAU_F * Fraction(scale)
+@@ G03 valence_core/s/gfid.py ceil(q n) as floor
+-    return max(1, -((-q.numerator * n) // q.denominator))
++    return max(1, (q.numerator * n) // q.denominator)
+@@ G04 valence_core/s/gfid.py rho not floored at 0
+-    e = max(0, math.floor(r * RHO_DEN + HALF))
++    e = math.floor(r * RHO_DEN + HALF)
+@@ G05 valence_core/s/gfid.py rho rounded half down
+-    e = max(0, math.floor(r * RHO_DEN + HALF))
++    e = max(0, math.ceil(r * RHO_DEN - HALF))
+@@ G06 valence_core/s/gfid.py the first branch at 4k < n
+-    selected = (("rel" if 4 * k_rate <= n else "nats") if complete else None)
++    selected = (("rel" if 4 * k_rate < n else "nats") if complete else None)
+@@ G07 valence_core/s/gfid.py a branch selected at PAUSE or CAP
+-    selected = (("rel" if 4 * k_rate <= n else "nats") if complete else None)
++    selected = (("rel" if 4 * k_rate <= n else "nats") if True else None)
+@@ G08 valence_core/s/gfid.py a tile fires at P < alpha
+-                p_rel, f_rel, p_nats, f_nats = _fl(pr), pr <= TILE_ALPHA, _fl(pn), pn <= TILE_ALPHA
++                p_rel, f_rel, p_nats, f_nats = _fl(pr), pr < TILE_ALPHA, _fl(pn), pn < TILE_ALPHA
+@@ G09 valence_core/s/gfid.py the tail tile evaluated at PAUSE
+-        if len(idx) == schema.TILE or end_state in ("COMPLETE", "CAP"):
++        if len(idx) == schema.TILE or end_state in ("COMPLETE", "CAP", "PAUSE"):
+@@ G10 valence_core/s/gfid.py a cluster split by direction
+-    return (GROUP_OF[t["arm"]], schema.plan_set(t["arm"]), t["session"])
++    return (GROUP_OF[t["arm"]], schema.plan_set(t["arm"]), t["session"], t["direction"])
+@@ G11 valence_core/s/gfid.py a cluster per arm, not per arm group
+-    return (GROUP_OF[t["arm"]], schema.plan_set(t["arm"]), t["session"])
++    return (t["arm"], schema.plan_set(t["arm"]), t["session"])
+@@ G12 valence_core/s/gfid.py p0 (k+1)/(n+1)
+-    return Fraction(k + 1, n + 2)
++    return Fraction(k + 1, n + 1)
+@@ G13 valence_core/s/gfid.py L5 the fourth-largest
+-L5_RANK = 5                                       # L5 is the fifth-largest level
++L5_RANK = 4                                       # L5 is the fifth-largest level
+@@ G14 valence_core/s/gfid.py C = max(0.25, L5)
+-    c_num = max(V10_CEILING_NUM, 2 * l5) if l5 is not None else None
++    c_num = max(V10_CEILING_NUM, l5) if l5 is not None else None
+@@ G15 valence_core/s/gfid.py level > TAU_abs not strict
+-        fl["level_gt_tau_abs"].append(fin and tau_abs is not None and L[i] > tau_abs)
++        fl["level_gt_tau_abs"].append(fin and tau_abs is not None and L[i] >= tau_abs)
+@@ G16 valence_core/s/gfid.py rho = 1's limit swapped
+-        nums, den = [b] + [0] * (m - 1) + [a], c
++        nums, den = [a] + [0] * (m - 1) + [b], c
+@@ G17 valence_core/s/gfid.py the sessions' table ordered by session first
+-            sess.items(), key=lambda kv: (GROUP_NAMES.index(kv[0][0]), kv[0][1], kv[0][2]))],
++            sess.items(), key=lambda kv: (kv[0][2], GROUP_NAMES.index(kv[0][0]), kv[0][1]))],
+@@ G18 valence_core/s/gfid.py the raw count on levels
+-        fl["rel_gt_tau"].append(fin and rel_gt_tau_raw(t["absdiff"], t["scale"]))
++        fl["rel_gt_tau"].append(fin and level_rel_gt_tau(L[i], t["scale"]))
+@@ G19 valence_core/s/gfid.py the planned order unchecked
+-        if n > len(planned) or keys != [tuple(p) for p in planned[:n]]:
++        if n > len(planned):
+@@ G20 valence_core/s/gfid.py COMPLETE short of the planned trials
+-        if end_state == "COMPLETE" and n != len(planned):
++        if False:
+@@ G21 valence_core/s/gfid.py the identity bound on shadows alone
+-IDENTITY_KINDS = ("shadow", "single")             # no injection: the kinds whose records carry the identity block
++IDENTITY_KINDS = ("shadow",)             # no injection: the kinds whose records carry the identity block
+@@ G22 valence_core/s/gfid.py the random blocks by session, not by direction
+-    blocks = _units([trials[i]["direction"] for i in rix], [above[i] for i in rix])
++    blocks = _units([trials[i]["session"] for i in rix], [above[i] for i in rix])
+@@ G23 valence_core/s/gfid.py the launch unit unyoked
+-    group = (master, schema.YOKE[master]) if master in schema.YOKE else (arm,)
++    group = (arm,)
+@@ G24 valence_core/s/gfid.py m0 the mean cluster size
+-    m0 = (N - Fraction(sum(m * m for m, _ in units), N)) / (U - 1)
++    m0 = Fraction(N, U)
+@@ G25 valence_core/s/gfid.py the tail P(K > k)
+-    return Fraction(sum(nums[k:]), den)
++    return Fraction(sum(nums[k + 1:]), den)
+@@ G26 valence_core/s/gfid.py the pooled term always 0
+-    pooled = rho_e4(rho_hat(_units(units, above))) if complete else None
++    pooled = 0 if complete else None
+@@ G27 valence_core/s/gfid.py TAU_abs the 95th percentile
+-    tau_abs_rank = rank_ceil(TAU_ABS_Q, nf) if nf else None
++    tau_abs_rank = rank_ceil(Fraction(95, 100), nf) if nf else None
+@@ G28 valence_core/s/gfid.py v1.0's binomial never fires in the recount
+-            vr = v10_tail(kw, len(idx)) <= V10_ALPHA
++            vr = False
+@@ G29 valence_core/s/gfid.py v1.0's ceiling on levels not strict
+-        fl["level_above_0.25"].append(fin and L[i] > V10_CEILING_NUM)
++        fl["level_above_0.25"].append(fin and L[i] >= V10_CEILING_NUM)
+@@ G30 valence_core/s/gfid.py the direction cells inverted
+-        "by_direction": {d: cell(lambda t, d=d: t["direction"] == d)
++        "by_direction": {d: cell(lambda t, d=d: t["direction"] != d)
+@@ G31 valence_core/s/gfid.py the expected identity count without nonfinite
+-    expected = {"fidelity-ceiling": ceil_raw + checks_over, "identity-bound": id_raw + id_nonfinite,
++    expected = {"fidelity-ceiling": ceil_raw + checks_over, "identity-bound": id_raw,
+@@ G32 valence_core/s/gfid.py the level count on raw values
+-        fl["level_rel_gt_tau"].append(fin and level_rel_gt_tau(L[i], t["scale"]))
++        fl["level_rel_gt_tau"].append(fin and rel_gt_tau_raw(t["absdiff"], t["scale"]))
+@@ G33 valence_core/s/gfid.py the rule's rho the group's own
+-                               "rho": st["groups"][g]["rho"]} for g in GROUP_NAMES}}
++                               "rho": st["groups"][g]["rho_own"]} for g in GROUP_NAMES}}
+@@ G34 valence_core/s/gfid.py the rule's ceiling 0.25 whatever C
+-        c_nats = None if c_num is None else c_num / LEVEL_DEN     # no L5 below five finite levels
++        c_nats = None if c_num is None else 0.25     # no L5 below five finite levels
+@@ G35 valence_core/s/gfid.py the third term not capped at 1
+-    return min(RHO_DEN, math.floor(RHO_BLOCKS_FACTOR * blocks_e4 + HALF))
++    return math.floor(RHO_BLOCKS_FACTOR * blocks_e4 + HALF)
+@@ G36 valence_core/s/gfid.py the third term's product truncated
+-    return min(RHO_DEN, math.floor(RHO_BLOCKS_FACTOR * blocks_e4 + HALF))
++    return min(RHO_DEN, math.floor(RHO_BLOCKS_FACTOR * blocks_e4))
+@@ G37 valence_core/s/gfid.py the third term not among rho_g's terms
+-            terms.append(de)
++            pass
+@@ G38 valence_core/s/gfid.py the pooled term not among rho_g's terms
+-        terms = [own, pooled]
++        terms = [own]
+@@ G39 valence_core/s/gfid.py the tile's k one more
+-    return tail([cluster_pmf(m, *params[key[0]]) for key, m in sizes.items()], sum(bool(above[i]) for i in idx))
++    return tail([cluster_pmf(m, *params[key[0]]) for key, m in sizes.items()], sum(bool(above[i]) for i in idx) + 1)
+@@ G40 valence_core/s/gfid.py a pause's kinds without its also-fired
+-        for k in [p["kind"], *p["also_fired"]]:
++        for k in [p["kind"]]:
+@@ G41 valence_core/s/gfid.py the runner's evaluations read as its fires
+-            "binomial_evaluations": stage_report["binomial_state"]["evaluations"],
++            "binomial_evaluations": stage_report["binomial_state"]["fires"],
+@@ G42 valence_core/s/gfid.py a check margin at 0.25 counted over the bound
+-               and ((r.get("check") or {}).get("margin_absdiff") or 0.0) > schema.C_BOUND)
++               and ((r.get("check") or {}).get("margin_absdiff") or 0.0) >= schema.C_BOUND)
+@@ G43 valence_core/s/gfid.py the runner always agrees
+-        "agree": None if runner is None else {k: runner[k] for k in RUNNER_KEYS} == expected}
++        "agree": None if runner is None else True}
+@@ G44 valence_core/s/gfid.py a repeat's key without its kind
+-        key = (t["ids_sha"], t["kind"])
++        key = t["ids_sha"]
+@@ G45 valence_core/s/gfid.py the launch order unchecked
+-    if any(b <= a for a, b in zip(lis, lis[1:])):
++    if False:
+@@ G46 valence_core/s/gfid.py a missing ids_sha accepted
+-    if not (isinstance(sha, str) and len(sha) == 16 and set(sha) <= HEX):
++    if not isinstance(sha, (str, type(None))):
+@@ G47 valence_core/s/gfid.py a PAUSE without its pauses accepted
+-    if (end_state == "PAUSE") != bool(pz):
++    if end_state != "PAUSE" and pz:
+@@ G48 valence_core/s/gfid.py the units' pairs unsorted
+-    return [[m, k] for m, k in sorted(units)]
++    return [[m, k] for m, k in units]
+@@ G49 valence_core/s/gfid.py the launch units' table sorted by id
+-        "by_unit": [[u, *v] for u, v in units_t.items()],
++        "by_unit": [[u, *v] for u, v in sorted(units_t.items())],
+@@ G50 valence_core/s/gfid.py the rows' rel column absdiff
+-             t["absdiff"], t["absdiff"] / t["scale"] if t["finite"] else None, L[i],
++             t["absdiff"], t["absdiff"] if t["finite"] else None, L[i],
+@@ G51 valence_core/s/gfid.py a cell's level above C not strict
+-        fl["level_gt_c"].append(None if c_num is None else (fin and L[i] > c_num))
++        fl["level_gt_c"].append(None if c_num is None else (fin and L[i] >= c_num))
+@@ G52 valence_core/s/gfid.py the lattice's level above C not strict
+-            lat["level_above_c"] += L[i] > c_num
++            lat["level_above_c"] += L[i] >= c_num
+@@ G53 valence_core/s/gfid.py the third term from the own term
+-            de = rho_directions_e4(be) if complete else None
++            de = rho_directions_e4(own) if complete else None
+@@ G54 valence_core/s/gfid.py p0 counted on the raw count
+-            params[g] = (p0_of(k, n), rho_g)
++            params[g] = (p0_of(e.get("k_raw", k), n), rho_g)
+@@ R01 valence_core/s/runner.py the binomial pauses in gfid
+-GFID_COUNTED = frozenset(("fidelity-ceiling", "identity-bound", "fidelity-binomial"))   # Q5: counted, no pause
++GFID_COUNTED = frozenset(("fidelity-ceiling", "identity-bound"))   # Q5: counted, no pause
+@@ R02 valence_core/s/runner.py gfid's monitors pause
+-        self.mon = Monitors(counting=GFID_COUNTED if inp.identity["stage"] in schema.GFID_STAGES else frozenset())
++        self.mon = Monitors(counting=frozenset())
+@@ R03 valence_core/s/runner.py the campaign's monitors never pause
+-        self.mon = Monitors(counting=GFID_COUNTED if inp.identity["stage"] in schema.GFID_STAGES else frozenset())
++        self.mon = Monitors(counting=GFID_COUNTED)
+@@ R04 valence_core/s/runner.py gfid re-computes the sample alone
+-        if self.ident["stage"] in schema.GFID_STAGES:      # G-FID-s re-computes every counted read
++        if False:      # G-FID-s re-computes every counted read
+@@ R05 valence_core/s/runner.py the runner's report path not held off the campaign's
+-            guard.refuse_campaign(inp.report_path, inp.identity["stage"])
++            pass
+@@ S01 valence_core/s/records.py a store allowed under data/s/gfid
+-        for inp in ("pool", "ids", "gfid"):
++        for inp in ("pool", "ids"):
+@@ U01 valence_core/s/guard.py the resolved form not checked
+-    for q in (Path(os.path.abspath(p)), p.resolve()):
++    for q in (Path(os.path.abspath(p)),):
+@@ U02 valence_core/s/guard.py the report class not a campaign root
+-        for r in (s / "ckpt" / "campaign", s / "reports"):
++        for r in (s / "ckpt" / "campaign",):
+@@ U03 valence_core/s/guard.py gfid may write the campaign's paths
+-    if stage == "campaign":
++    if stage in ("campaign", "gfid"):
+@@ U04 valence_core/s/guard.py the roots' resolved form dropped
+-    for s in (Path(os.path.abspath(S_ROOT)), S_ROOT.resolve()):
++    for s in (Path(os.path.abspath(S_ROOT)),):
+@@ C01 valence_core/s/schema.py the retired k18 list back among the lists of record
+-GFID_LISTS = {"spread": "0a12687d916d91cd20e17791401fed0b5198f24acd422b2bc738866abbd05bc1"}
++GFID_LISTS = {"spread": "0a12687d916d91cd20e17791401fed0b5198f24acd422b2bc738866abbd05bc1", "k18": "df2bdc156f292e2cc581b1526ba0d1eaf16a3a5f84d4dc1511265e6ef7df730c"}
+@@ D01 scripts/s_sessions.py an unknown list not refused
+-        raise SystemExit("--list names G-FID-s's list of record, spread; there is no default")
++        pass  # ("--list names G-FID-s's list of record, spread; there is no default")
+@@ D02 scripts/s_sessions.py the stage's paths not held off the campaign's
+-        guard.refuse_campaign(p, "gfid")
++        pass
+@@ D03 scripts/s_sessions.py a link at a stage path not counted present
+-        if p.exists() or p.is_symlink():
++        if p.exists():
+@@ D04 scripts/s_sessions.py the once rule dropped
+-        if p.exists() or p.is_symlink():
++        if False:
+@@ D05 scripts/s_sessions.py the list file's pin unchecked
+-    if b is None or _sha256(b) != schema.GFID_LISTS[list_name]:
++    if b is None:
+@@ D06 scripts/s_sessions.py the working list file not held to HEAD's
+-    if not lf.is_file() or lf.read_bytes() != b:
++    if not lf.is_file():
+@@ D08 scripts/s_sessions.py the identity's run order not the list's
+-        ctx["run_order_sha256"] = schema.GFID_LISTS[list_name]
++        ctx["run_order_sha256"] = "0" * 64
+@@ D09 scripts/s_sessions.py the END line's list sha256 not the list's
+-        line = (f"G-FID-s END {end} list {list_name} {schema.GFID_LISTS[list_name]} "
++        line = (f"G-FID-s END {end} list {list_name} {'0' * 64} "
+@@ D10 scripts/s_sessions.py the END line's outputs in C order
+-                + " ".join(f"{n_} {shas[n_]}" for n_ in GFID_OUTPUTS))
++                + " ".join(f"{n_} {shas[n_]}" for n_ in sorted(GFID_OUTPUTS)))
+@@ D11 scripts/s_sessions.py the report names the retired list
+-        out = gfid.report(gfid.trials_of(st["records"]), end_state=end, list_name=list_name,
++        out = gfid.report(gfid.trials_of(st["records"]), end_state=end, list_name="k18",
+@@ D12 scripts/s_sessions.py every end exits 0
+-    return GFID_EXITS[end]
++    return 0
+@@ D13 scripts/s_sessions.py the runner check always equal
+-        say(f"RUNNER-CHECK {'equal' if out['tables']['monitors']['agree'] else 'DIFFERS'}")   # the counts: tables
++        say("RUNNER-CHECK equal")   # the counts: tables
+@@ D14 scripts/s_sessions.py no pause line
+-            say(f"G-FID-s PAUSE: kinds {'+'.join(p['kinds'])}; launch_index {p['launch_index']}")
++            pass
+@@ D15 scripts/s_sessions.py the stage report's sha256 not the file's
+-        shas = {GFID_STAGE: _sha256(outs[GFID_STAGE].read_bytes()),
++        shas = {GFID_STAGE: "0" * 64,
+@@ D16 scripts/s_sessions.py the tables in the readable folder
+-    return {GFID_REPORT: GFID_DIR / GFID_REPORT, GFID_TABLES: GFID_ROOT / GFID_TABLES,
++    return {GFID_REPORT: GFID_DIR / GFID_REPORT, GFID_TABLES: GFID_DIR / GFID_TABLES,
+@@ D17 scripts/s_sessions.py the stage report in the readable folder
+-            GFID_STAGE: GFID_ROOT / GFID_STAGE}
++            GFID_STAGE: GFID_DIR / GFID_STAGE}
+@@ D18 scripts/s_sessions.py the runner's counts not passed to the report
+-                          runner=gfid.runner_counts(st["report"]), checks_over=gfid.checks_over_bound(st["records"]))
++                          runner=None, checks_over=gfid.checks_over_bound(st["records"]))
+@@ D19 scripts/s_sessions.py the pauses not passed to the report
+-                          planned=gfid.planned_trials(units), pauses=gfid.pauses_of(st["report"]["pauses"]),
++                          planned=gfid.planned_trials(units), pauses=(),
+@@ P01 valence_core/s/plans.py the set's pin never checked
+-    if _sha256(p) != plans_sha256:
++    if False:
+@@ P02 valence_core/s/plans.py a plan with no keys loads as the set
+-        if not pl["keys"] or not all(str(v).startswith(SET_KEY_PREFIX) for v in pl["keys"].values()):
++        if not all(str(v).startswith(SET_KEY_PREFIX) for v in pl["keys"].values()):
+@@ P03 valence_core/s/plans.py the keys' prefix never checked
+-        if not pl["keys"] or not all(str(v).startswith(SET_KEY_PREFIX) for v in pl["keys"].values()):
++        if not pl["keys"]:
+@@ P04 valence_core/s/plans.py the prefix shortened to s-, which the plans of record share
+-SET_KEY_PREFIX = "s-gfid|"
++SET_KEY_PREFIX = "s-"
+
+## the chain's
+m00 (the script unchanged): CASES chain-m00: 86 of 86 as expected
+KILLED m01 by c40: exit 1, expected exit 2
+KILLED m02 by c41: exit 0, expected exit 2
+KILLED m03 by c41: exit 0, expected exit 2
+KILLED m04 by c61: exit 0, expected exit 2
+KILLED m05 by c42: the refusal line
+KILLED m06 by c43: the refusal line
+KILLED m07 by c44: exit 4, expected exit 2
+KILLED m08 by c46: exit 0, expected exit 2
+KILLED m09 by c47: exit 0, expected exit 2
+KILLED m10 by c58: exit 0, expected exit 2
+KILLED m11 by c45: exit 4, expected exit 2
+KILLED m12 by c56: exit 4, expected exit 2
+KILLED m13 by c57: exit 0, expected exit 2
+KILLED m14 by c45: exit 4, expected exit 2
+KILLED m15 by c36: the end line: CHAIN gfid v2 END: pre STOP; gfid not-started none; list spread; report absent; tables absent; stage absent; record 0 of 62; captures 0 of 775; copy clean; exit 4
+KILLED m16 by c21: exit 0, expected exit 4
+KILLED m17 by c16: exit 0, expected exit 4
+KILLED m18 by c01: exit 4, expected exit 0
+KILLED m19 by l06: got [PASS: 'lock: LOCK-s v1.0' 1 time(s)]
+KILLED m20 by l02: got [FAIL: 'lock: LOCK-s v1.0' 0 time(s)]
+KILLED m21 by l02: got [FAIL: 'lock: LOCK-s v1.0' 0 time(s)]
+KILLED m22 by l05: got [PASS: 'lock: LOCK-s v1.0' 1 time(s)]
+KILLED m23 by l03: got [PASS: 'lock: LOCK-s v1.0' 0 time(s)]
+KILLED m24 by l04: got [PASS: 'lock: LOCK-s v1.0' 2 time(s)]
+KILLED m25 by l08: got [FAIL: 'lock: LOCK-s v1.0' 0 time(s)]
+KILLED m26 by c62: the refusal line
+KILLED m27 by c48: exit 4, expected exit 2
+KILLED m28 by c49: the refusal line
+KILLED m29 by c60: exit 4, expected exit 2
+KILLED m30 by c64: exit 4, expected exit 2
+KILLED m31 by c63: exit 4, expected exit 2
+KILLED m32 by c50: exit 4, expected exit 2
+KILLED m33 by c65: exit 0, expected exit 2
+KILLED m34 by c66: the refusal line
+KILLED m35 by c51: exit 0, expected exit 2
+KILLED m36 by c43: exit 4, expected exit 2
+KILLED m37 by c67: the refusal line
+KILLED m38 by c68: lines before the refusal
+KILLED m39 by c68: exit 4, expected exit 2
+KILLED m40 by c68: the work folder made
+KILLED m41 by c33: calls [], expected [--selftest]
+KILLED m42 by c33: calls [], expected [--selftest]
+KILLED m43 by c33: calls [], expected [--selftest]
+KILLED m44 by c33: calls [], expected [--selftest]
+KILLED m45 by c33: calls [], expected [--selftest]
+KILLED m46 by c32: exit 0, expected exit 4
+KILLED m47 by c32: exit 0, expected exit 4
+KILLED m48 by c38: exit 0, expected exit 4
+KILLED m49 by c34: exit 0, expected exit 4
+KILLED m50 by c37: exit 0, expected exit 4
+KILLED m51 by c35: exit 0, expected exit 4
+KILLED m52 by c36: calls [--selftest hashes gfid], expected [--selftest hashes]
+KILLED m53 by c39: exit 1, expected exit 4
+KILLED m54 by c31: calls [gfid], expected []
+KILLED m55 by c69: exit 4, expected exit 0
+KILLED m56 by c11: exit 0, expected exit 4
+KILLED m57 by c12: exit 0, expected exit 4
+KILLED m58 by c30: the end line: CHAIN gfid v2 END: pre PASS; gfid 0 COMPLETE; list spread; report 3d6ab845330c397f75110705b62b6804d653b812bb603ec177d2f4668324a10c; tables 00616f98d7a7c5e1189255d072c057be1e24af409d168359a236164919d0f582; stage 9e60ce9314253419c9225b65b53ca429da7f7021151ef07509b9fd0448488268; record 61 of 62; captures 775 of 775; copy clean; exit 4
+KILLED m59 by c08: the out file: not one line "STOP in the chain: the stage: exit 3; an END line of its form, end state COMPLETE, not exit 3's"
+KILLED m60 by c13: exit 0, expected exit 4
+KILLED m61 by c73: exit 0, expected exit 4
+KILLED m62 by c10: exit 0, expected exit 4
+KILLED m63 by c01: exit 4, expected exit 0
+KILLED m64 by c01: exit 4, expected exit 0
+KILLED m65 by c17: the end line: CHAIN gfid v2 END: pre PASS; gfid 0 COMPLETE; list spread; report 3d6ab845330c397f75110705b62b6804d653b812bb603ec177d2f4668324a10c; tables 00616f98d7a7c5e1189255d072c057be1e24af409d168359a236164919d0f582; stage 9e60ce9314253419c9225b65b53ca429da7f7021151ef07509b9fd0448488268; record 62 of 62; captures 775 of 775; copy clean; exit 0
+KILLED m66 by c70: the end line: CHAIN gfid v2 END: pre PASS; gfid 0 COMPLETE; list spread; report 3d6ab845330c397f75110705b62b6804d653b812bb603ec177d2f4668324a10c; tables 00616f98d7a7c5e1189255d072c057be1e24af409d168359a236164919d0f582; stage 9e60ce9314253419c9225b65b53ca429da7f7021151ef07509b9fd0448488268; record 62 of 62; captures 775 of 775; copy clean; exit 0
+KILLED m67 by c18: exit 0, expected exit 4
+KILLED m68 by c01: the end line: CHAIN gfid v2 END: pre PASS; gfid 0 COMPLETE; list spread; report 3d6ab845330c397f75110705b62b6804d653b812bb603ec177d2f4668324a10c; tables 00616f98d7a7c5e1189255d072c057be1e24af409d168359a236164919d0f582; stage 9e60ce9314253419c9225b65b53ca429da7f7021151ef07509b9fd0448488268; record 124 of 62; captures 775 of 775; copy clean; exit 0
+KILLED m69 by c18: exit 0, expected exit 4
+KILLED m70 by c19: exit 0, expected exit 4
+KILLED m71 by c01: the end line: CHAIN gfid v2 END: pre PASS; gfid 0 COMPLETE; list spread; report 3d6ab845330c397f75110705b62b6804d653b812bb603ec177d2f4668324a10c; tables 00616f98d7a7c5e1189255d072c057be1e24af409d168359a236164919d0f582; stage 9e60ce9314253419c9225b65b53ca429da7f7021151ef07509b9fd0448488268; record 62 of 62; captures 1550 of 775; copy clean; exit 0
+KILLED m72 by c31: the list of record
+KILLED m73 by c31: the captures' list
+KILLED m74 by c36: the end line: CHAIN gfid v2 END: pre STOP; gfid not-started none; list spread; report absent; tables absent; stage absent; record 0 of 62; captures 0 of 775; copy clean; exit 4
+KILLED m75 by c31: the TMPDIR left
+KILLED m76 by c18: exit 0, expected exit 4
+KILLED m77 by c19: exit 0, expected exit 4
+KILLED m78 by c16: exit 0, expected exit 4
+KILLED m79 by c10: exit 0, expected exit 4
+KILLED m80 by c01: exit 4, expected exit 0
+KILLED m81 by c02: exit 0, expected exit 3
+KILLED m82 by c03: exit 0, expected exit 5
+KILLED m83 by c36: the end line: CHAIN gfid v2 END: pre STOP; gfid not-started none; list spread; report absent; tables absent; stage absent; record 0 of 62; captures 0 of 775; copy clean; exit 4
+KILLED m84 by c31: chain.end
+KILLED m85 by c31: exit 0, expected exit 4
+KILLED m86 by c40: exit 4, expected exit 2
+KILLED m87 by c36: the end line: CHAIN gfid v2 END: pre STOP; gfid not-started none; list spread; report absent; tables absent; stage absent; record 0 of 62; captures 0 of 775; copy clean; exit 4
+KILLED m88 by c39: exit 0, expected exit 4
+KILLED m89 by c42: the refusal line
+KILLED m90 by c71: the refusal line
+KILLED m91 by c72: the refusal line
+KILLED m92 by c42: the refusal line
+KILLED m93 by c01: exit 4, expected exit 0
+KILLED m94 by c31: exit 0, expected exit 4
+KILLED m95 by c33: exit 0, expected exit 4
+KILLED m96 by c35: exit 0, expected exit 4
+KILLED m97 by c36: calls [--selftest hashes gfid], expected [--selftest hashes]
+KILLED m98 by c59: the refusal line
+KILLED m99 by c58: exit 0, expected exit 2
+KILLED m100 by c01: exit 4, expected exit 0
+KILLED m101 by c40: the refusal line
+KILLED m102 by c40: the refusal line
+MUTANTS chain: 102 KILLED, 0 SURVIVED, 0 ERROR of 102 (+ m00)
+
+## the join's
+m00 (the script unchanged): CASES join-m00: 59 of 59 as expected
+KILLED jm01 by j37: exit 0, expected 2
+KILLED jm02 by j35: exit 1, expected 2
+KILLED jm03 by j36: exit 0, expected 2
+KILLED jm04 by j04: exit 0, expected 4
+KILLED jm05 by j04: exit 0, expected 4
+KILLED jm06 by j06: exit 0, expected 4
+KILLED jm07 by j40: exit 4, expected 4
+KILLED jm08 by j04: exit 0, expected 4
+KILLED jm09 by j06: exit 0, expected 4
+KILLED jm10 by j48: exit 4, expected 0
+KILLED jm11 by j44: exit 4, expected 0
+KILLED jm12 by j08: exit 4, expected 4
+KILLED jm13 by j09: exit 0, expected 4
+KILLED jm14 by j10: exit 4, expected 4
+KILLED jm15 by j11: exit 0, expected 4
+KILLED jm16 by j11: exit 0, expected 4
+KILLED jm17 by j12: exit 4, expected 4
+KILLED jm18 by j50: exit 0, expected 4
+KILLED jm19 by j01: exit 4, expected 0
+KILLED jm20 by j15: exit 0, expected 4
+KILLED jm21 by j12: exit 0, expected 4
+KILLED jm22 by j13: exit 0, expected 4
+KILLED jm23 by j56: exit 0, expected 4
+KILLED jm24 by j43: exit 0, expected 4
+KILLED jm25 by j57: exit 0, expected 4
+KILLED jm26 by j45: exit 4, expected 4
+KILLED jm27 by j46: exit 0, expected 4
+KILLED jm28 by j10: exit 0, expected 4
+KILLED jm29 by j01: exit 4, expected 0
+KILLED jm30 by j47: exit 0, expected 4
+KILLED jm31 by j49: exit 4, expected 4
+KILLED jm32 by j58: exit 0, expected 4
+KILLED jm33 by j28: exit 0, expected 4
+KILLED jm34 by j27: exit 4, expected 4
+KILLED jm35 by j15: exit 1, expected 4
+KILLED jm36 by j16: exit 4, expected 4
+KILLED jm37 by j18: exit 4, expected 4
+KILLED jm38 by j17: exit 0, expected 4
+KILLED jm39 by j01: exit 4, expected 0
+KILLED jm40 by j02: exit 4, expected 0
+KILLED jm41 by j01: exit 4, expected 0
+KILLED jm42 by j23: exit 4, expected 4
+KILLED jm43 by j01: exit 4, expected 0
+KILLED jm44 by j19: exit 4, expected 4
+KILLED jm45 by j20: exit 0, expected 4
+KILLED jm46 by j40: exit 4, expected 4
+KILLED jm47 by j21: exit 0, expected 4
+KILLED jm48 by j19: exit 4, expected 4
+KILLED jm49 by j02: exit 4, expected 0
+KILLED jm50 by j23: exit 0, expected 4
+KILLED jm51 by j26: exit 0, expected 4
+KILLED jm52 by j34: exit 0, expected 4
+KILLED jm53 by j29: exit 0, expected 4
+KILLED jm54 by j01: exit 4, expected 0
+KILLED jm55 by j30: exit 0, expected 4
+KILLED jm56 by j19: exit 4, expected 4
+KILLED jm57 by j32: exit 0, expected 4
+KILLED jm58 by j33: exit 0, expected 4
+KILLED jm59 by j19: exit 0, expected 4
+KILLED jm60 by j01: exit 4, expected 0
+KILLED jm61 by j35: exit 4, expected 2
+KILLED jm62 by j04: exit 0, expected 4
+MUTANTS join: 62 KILLED, 0 SURVIVED, 0 ERROR of 62 (+ m00)
+
+## the place's
+m00 (the script unchanged): CASES place-m00: 39 of 39 as expected
+KILLED pm01 by p16: exit 0, expected 2
+KILLED pm02 by p17: exit 1, expected 2
+KILLED pm03 by p19: exit 0, expected 2: PLACE gfid v2: PLACED 62 of 62 files at the list's sha256s; git add --dry-run lists each once (.gitignore unchanged), nothing else
+KILLED pm04 by p05: exit 0, expected 2: PLACE gfid v2: PLACED 62 of 62 files at the list's sha256s; git add --dry-run lists each once (.gitignore unchanged), nothing else
+KILLED pm05 by p18: the last line: PLACE gfid v2: REFUSED: the list's line 63 is off the form
+KILLED pm06 by p20: exit 0, expected 2: PLACE gfid v2: PLACED 62 of 62 files at the list's sha256s; git add --dry-run lists each once (.gitignore unchanged), nothing else
+KILLED pm07 by p06: exit 0, expected 2: PLACE gfid v2: PLACED 62 of 62 files at the list's sha256s; git add --dry-run lists each once (.gitignore unchanged), nothing else
+KILLED pm08 by p15: the last line: PLACE gfid v2: REFUSED: .gitattributes is not as committed at HEAD (the store's -diff line is committed before the placement)
+KILLED pm09 by p10: the last line: PLACE gfid v2: REFUSED: the staging folder against the list: exit 0, 61 of 62 OK
+KILLED pm10 by p10: exit 1, expected 2
+KILLED pm11 by p12: the last line: PLACE gfid v2: REFUSED: the list's line 1 names a path twice, or out of C byte order
+KILLED pm12 by p22: exit 4, expected 2: PLACE gfid v2: STOP: git add --dry-run: exit 0, not each placed path once; 63 of 63 placed
+KILLED pm13 by p11: exit 0, expected 2: PLACE gfid v2: PLACED 62 of 62 files at the list's sha256s; git add --dry-run lists each once (.gitignore unchanged), nothing else
+KILLED pm14 by p23: the last line: PLACE gfid v2: REFUSED: the list names no gfid_report.json
+KILLED pm15 by p13: exit 0, expected 2: PLACE gfid v2: PLACED 61 of 61 files at the list's sha256s; git add --dry-run lists each once (.gitignore unchanged), nothing else
+KILLED pm16 by p14: exit 0, expected 2: PLACE gfid v2: PLACED 61 of 61 files at the list's sha256s; git add --dry-run lists each once (.gitignore unchanged), nothing else
+KILLED pm17 by p07: exit 0, expected 2: PLACE gfid v2: PLACED 62 of 62 files at the list's sha256s; git add --dry-run lists each once (.gitignore unchanged), nothing else
+KILLED pm18 by p04: the last line: PLACE gfid v2: REFUSED: git check-ignore failed (exit 0) on data/s/ckpt/gfid/A__valence.jsonl
+KILLED pm19 by p24: exit 4, expected 2: PLACE gfid v2: STOP: git add --dry-run: exit 128, not each placed path once; 62 of 62 placed
+KILLED pm20 by p08: the last line: PLACE gfid v2: REFUSED: the staging folder against the list: exit 1, 62 of 62 OK
+KILLED pm21 by p08: exit 4, expected 2: PLACE gfid v2: STOP: data/s/ckpt/gfid/D__none.jsonl placed off its sha256; 4 of 62 placed
+KILLED pm22 by p01: exit 4, expected 0: PLACE gfid v2: STOP: mkdir of data/s/ckpt/gfid failed; 0 of 62 placed
+KILLED pm23 by p01: exit 4, expected 0: PLACE gfid v2: STOP: data/s/ckpt/gfid/A__valence.jsonl placed off its sha256; 0 of 62 placed
+KILLED pm24 by p01: the last line: PLACE gfid v2: PLACED 124 of 62 files at the list's sha256s; git add --dry-run lists each once (.gitignore unchanged), nothing else
+KILLED pm25 by p02: the last line: PLACE gfid v2: PLACED 62 of 62 files at the list's sha256s; git add --dry-run lists each once (.gitignore unchanged), nothing else
+KILLED pm26 by p01: exit 4, expected 0: PLACE gfid v2: STOP: git add --dry-run: exit 0, not each placed path once; 62 of 62 placed
+KILLED pm27 by p01: the last line: PLACE gfid v2: PLACED 62 of 62 files at the list's sha256s; git add --dry-run lists each once (with .gitignore), nothing else
+KILLED pm28 by p04: exit 4, expected 2: PLACE gfid v2: REFUSED: the target is ignored (the admits?): data/s/ckpt/gfid/A__valence.jsonl
+KILLED pm29 by p21: exit 2, expected 4: PLACE gfid v2: STOP: mkdir of data/s/gfid failed; 61 of 62 placed
+KILLED pm30 by p01: exit 4, expected 0: PLACE gfid v2: STOP: data/s/ckpt/gfid/B__valence.jsonl placed off its sha256; 1 of 62 placed
+KILLED pm31 by p26: the last line: PLACE gfid v2: REFUSED: the target would render in a clone of HEAD (no -diff for it in HEAD's attributes): data/s/ckpt/gfid/A__valence.jsonl
+KILLED pm32 by p29: the last line: PLACE gfid v2: REFUSED: HEAD's .gitattributes does not hold the line '/data/s/ckpt/** -diff' whole
+KILLED pm33 by p27: the last line: PLACE gfid v2: REFUSED: the target would render in a clone of HEAD (no -diff for it in HEAD's attributes): data/s/ckpt/gfid/units.jsonl
+KILLED pm34 by p01: exit 2, expected 0: PLACE gfid v2: REFUSED: the target would render in a diff (no -diff for it in .gitattributes): data/s/ckpt/gfid/A__valence.jsonl
+KILLED pm35 by p27: exit 0, expected 2: PLACE gfid v2: PLACED 62 of 62 files at the list's sha256s; git add --dry-run lists each once (.gitignore unchanged), nothing else
+KILLED pm36 by p26: the last line: PLACE gfid v2: REFUSED: the target would render in a clone of HEAD (no -diff for it in HEAD's attributes): data/s/ckpt/gfid/A__valence.jsonl
+KILLED pm37 by p30: the last line: PLACE gfid v2: REFUSED: a .gitattributes is staged (the index's must be HEAD's)
+KILLED pm38 by p27: exit 0, expected 2: PLACE gfid v2: PLACED 62 of 62 files at the list's sha256s; git add --dry-run lists each once (.gitignore unchanged), nothing else
+KILLED pm39 by p28: the last line: PLACE gfid v2: REFUSED: the target would render in a clone of HEAD (no -diff for it in HEAD's attributes): data/s/ckpt/gfid/A__valence.jsonl
+KILLED pm40 by p25: the last line: PLACE gfid v2: REFUSED: the target would render in a diff (no -diff for it in .gitattributes): data/s/ckpt/gfid/A__valence.jsonl
+KILLED pm41 by p32: exit 0, expected 2: PLACE gfid v2: PLACED 62 of 62 files at the list's sha256s; git add --dry-run lists each once (.gitignore unchanged), nothing else
+KILLED pm42 by p33: exit 0, expected 2: PLACE gfid v2: PLACED 62 of 62 files at the list's sha256s; git add --dry-run lists each once (.gitignore unchanged), nothing else
+KILLED pm43 by p34: exit 0, expected 2: PLACE gfid v2: PLACED 62 of 62 files at the list's sha256s; git add --dry-run lists each once (.gitignore unchanged), nothing else
+KILLED pm44 by p35: exit 0, expected 2: PLACE gfid v2: PLACED 62 of 62 files at the list's sha256s; git add --dry-run lists each once (.gitignore unchanged), nothing else
+KILLED pm45 by p35: exit 0, expected 2: PLACE gfid v2: PLACED 62 of 62 files at the list's sha256s; git add --dry-run lists each once (.gitignore unchanged), nothing else
+KILLED pm46 by p33: exit 0, expected 2: PLACE gfid v2: PLACED 62 of 62 files at the list's sha256s; git add --dry-run lists each once (.gitignore unchanged), nothing else
+KILLED pm47 by p36: exit 0, expected 2: PLACE gfid v2: PLACED 61 of 61 files at the list's sha256s; git add --dry-run lists each once (.gitignore unchanged), nothing else
+KILLED pm48 by p38: exit 0, expected 2: PLACE gfid v2: PLACED 61 of 61 files at the list's sha256s; git add --dry-run lists each once (.gitignore unchanged), nothing else
+KILLED pm49 by p01: exit 2, expected 0: PLACE gfid v2: REFUSED: the names: 60, not 62
+KILLED pm50 by p39: exit 0, expected 2: PLACE gfid v2: PLACED 62 of 62 files at the list's sha256s; git add --dry-run lists each once (.gitignore unchanged), nothing else
+MUTANTS place: 50 KILLED, 0 SURVIVED, 0 ERROR of 50 (+ m00)
+
+## the launch mutants: mutants.txt
+@@ m01 the argument count dropped
+-[ "$#" -eq 5 ] || refuse "five arguments, <copy> <interpreter> <work> <local tmp> <list>; $# given"
++true
+@@ m02 the grammar's call dropped
+-    plain_path "$a" || refuse "an argument off the grammar (absolute; letters, digits, _ . / -): $a"
++    true
+@@ m03 the grammar's "..", "//", "/./" and trailing forms dropped
+-    case $1 in *//* | */ | *..* | */./* | */.) return 1 ;; esac
++    true
+@@ m04 the grammar's characters and leading "/" dropped
+-    [[ $1 =~ ^/[A-Za-z0-9_./-]+$ ]] || return 1
++    true
+@@ m05 the work folder's refusal dropped (mkdir's failure refuses instead)
+-[ ! -e "$WORK" ] && [ ! -L "$WORK" ] || refuse "the work folder exists: $WORK"
++true
+@@ m06 the TMPDIR's refusal dropped (mkdir's failure refuses instead)
+-[ ! -e "$RUN_TMP" ] && [ ! -L "$RUN_TMP" ] || refuse "the commands' TMPDIR exists: $RUN_TMP"
++true
+@@ m07 the HEAD pin dropped
+-[ "$HEAD_ID" = "$COMMIT" ] || refuse "the copy's HEAD is $HEAD_ID, not $COMMIT"
++true
+@@ m08 the blob pin dropped
+-[ "$BLOB_ID" = "$DRIVER_BLOB" ] || refuse "the copy's $DRIVER at HEAD is blob $BLOB_ID, not $DRIVER_BLOB"
++true
+@@ m09 the driver's sha256 pin dropped
+-[ "$(sha_of "$COPY/$DRIVER")" = "$DRIVER_SHA256" ] || refuse "the copy's $DRIVER is not at $DRIVER_SHA256"
++true
+@@ m10 the store's folder and the readable report may exist
+-    [ ! -e "$COPY/$p" ] && [ ! -L "$COPY/$p" ] || refuse "the copy holds $p: G-FID-s runs once, from read 1"
++    true
+@@ m11 the copy's first clean check dropped
+-copy_clean || refuse "the copy is not clean (status --porcelain --ignored --untracked-files=all): $COPY"
++true
+@@ m12 the status asks the copy's monitor hook
+-    git --no-optional-locks -c core.excludesFile=/dev/null -c core.fsmonitor=false -C "$COPY" \
++    git --no-optional-locks -c core.excludesFile=/dev/null -C "$COPY" \
+@@ m13 the status's warnings not read
+-        status --porcelain --ignored --untracked-files=all -- "$@" 2>&1
++        status --porcelain --ignored --untracked-files=all -- "$@"
+@@ m14 copy_clean always clean
+-    [ -z "$st" ]
++    true
+@@ m15 copy_clean_end always clean
+-    [ -z "$ste" ]
++    true
+@@ m16 the end's check excludes data/s/ckpt whole
+-    ste=$(git_st . ":(exclude)$STORE" ":(exclude)${OUTS[0]}") || return 1
++    ste=$(git_st . ":(exclude)data/s/ckpt" ":(exclude)${OUTS[0]}") || return 1
+@@ m17 the end's check excludes data/s/gfid whole
+-    ste=$(git_st . ":(exclude)$STORE" ":(exclude)${OUTS[0]}") || return 1
++    ste=$(git_st . ":(exclude)$STORE" ":(exclude)$OUTD") || return 1
+@@ m18 the end's check leaves the readable report unexcluded
+-    ste=$(git_st . ":(exclude)$STORE" ":(exclude)${OUTS[0]}") || return 1
++    ste=$(git_st . ":(exclude)$STORE") || return 1
+@@ m19 the lock's pin dropped
+-    [ "$(sha_of "$COPY/$LOCK_REL")" = "$LOCK_SHA256" ] || { LOCK_WHY="$LOCK_REL is not at $LOCK_SHA256"; return 1; }
++    true
+@@ m20 no strip at the line's head
+-        s=${L#"${L%%[![:space:]]*}"}
++        s=$L
+@@ m21 no strip at the line's tail
+-        s=${s%"${s##*[![:space:]]}"}
++        true
+@@ m22 the lock line by its head
+-        [ "$s" = "$LOCK_WHOLE" ] && n_lock=$((n_lock + 1))
++        case $s in "$LOCK_WHOLE"*) n_lock=$((n_lock + 1)) ;; esac
+@@ m23 the lock line's count dropped
+-    [ "$n_lock" = 1 ] || { LOCK_WHY="$LOCK_SAID"; return 1; }
++    true
+@@ m24 the lock line twice allowed
+-    [ "$n_lock" = 1 ] || { LOCK_WHY="$LOCK_SAID"; return 1; }
++    [ "$n_lock" -ge 1 ] || { LOCK_WHY="$LOCK_SAID"; return 1; }
+@@ m25 the lock's last line without a newline not read
+-    while IFS= read -r L || [ -n "$L" ]; do
++    while IFS= read -r L; do
+@@ m26 the tools' check dropped
+-    command -v "$t" > /dev/null 2>&1 || refuse "the tool $t is absent"
++    true
+@@ m27 the manifest's pin dropped
+-[ "$(sha_of "$MANIFEST")" = "$MANIFEST_SHA256" ] \
++true \
+@@ m28 the hashes file's pin dropped
+-[ "$(sha_of "$HASHES")" = "$HASHES_SHA256" ] \
++true \
+@@ m29 the package and closure lines unchecked
+-[ "$H1" = "$PACKAGE_SHA256" ] && [ "$R1" = "package valence_core/s" ] && [ "$H2" = "$CLOSURE_SHA256" ] \
++true \
+@@ m30 the package line's words unchecked
+-[ "$H1" = "$PACKAGE_SHA256" ] && [ "$R1" = "package valence_core/s" ] && [ "$H2" = "$CLOSURE_SHA256" ] \
++[ "$H1" = "$PACKAGE_SHA256" ] && [ "$H2" = "$CLOSURE_SHA256" ] \
+@@ m31 the closure line's word unchecked
+-    && [ "${R2%% *}" = closure ] || refuse "chain_hashes_gfid_v2.txt does not carry the pinned package and closure"
++    || refuse "chain_hashes_gfid_v2.txt does not carry the pinned package and closure"
+@@ m32 the interpreter's execute bit unchecked
+-[ -f "$INTERP" ] && [ -x "$INTERP" ] || refuse "the interpreter is not an executable file: $INTERP"
++[ -f "$INTERP" ] || refuse "the interpreter is not an executable file: $INTERP"
+@@ m33 the copy's folder test dropped
+-[ -d "$COPY" ] && [ ! -L "$COPY" ] || refuse "the copy is not a folder: $COPY"
++true
+@@ m34 the local tmp's folder test dropped
+-[ -d "$LTMP" ] && [ ! -L "$LTMP" ] || refuse "the local tmp is not a folder: $LTMP"
++true
+@@ m35 the local tmp need not resolve to itself
+-[ "$(cd -P -- "$LTMP" && pwd -P)" = "$LTMP" ] || refuse "the local tmp does not resolve to itself: $LTMP"
++true
+@@ m36 the TMPDIR under sitting 2's name
+-RUN_TMP=$LTMP/gfid-tmp-$(basename -- "$WORK")
++RUN_TMP=$LTMP/s11-tmp-$(basename -- "$WORK")
+@@ m37 the work folder's parent unchecked (mkdir's failure refuses instead)
+-[ -d "$(dirname -- "$WORK")" ] || refuse "the work folder's parent is not a folder: $WORK"
++true
+@@ m38 the work folder never made
+-mkdir -- "$WORK" 2> /dev/null || refuse "mkdir of the work folder failed: $WORK"
++true
+@@ m39 the TMPDIR never made
+-if ! mkdir -- "$RUN_TMP" 2> /dev/null; then
++if false; then
+@@ m40 the work folder left on the TMPDIR's failure
+-    rmdir -- "$WORK"
++    true
+@@ m41 another cuBLAS setting
+-export CUBLAS_WORKSPACE_CONFIG=$CUBLAS
++export CUBLAS_WORKSPACE_CONFIG=:16:8
+@@ m42 the TMPDIR not exported
+-export TMPDIR=$RUN_TMP
++true
+@@ m43 the interpreter without -I
+-    (cd -- "$COPY" && exec "$INTERP" -I -B -u "$DRIVER" "$@") > "$WORK/$name.log" 2> "$WORK/$name.err" < /dev/null
++    (cd -- "$COPY" && exec "$INTERP" -B -u "$DRIVER" "$@") > "$WORK/$name.log" 2> "$WORK/$name.err" < /dev/null
+@@ m44 the commands' stdin not /dev/null
+-    (cd -- "$COPY" && exec "$INTERP" -I -B -u "$DRIVER" "$@") > "$WORK/$name.log" 2> "$WORK/$name.err" < /dev/null
++    (cd -- "$COPY" && exec "$INTERP" -I -B -u "$DRIVER" "$@") > "$WORK/$name.log" 2> "$WORK/$name.err"
+@@ m45 the commands not run in the copy
+-    (cd -- "$COPY" && exec "$INTERP" -I -B -u "$DRIVER" "$@") > "$WORK/$name.log" 2> "$WORK/$name.err" < /dev/null
++    (exec "$INTERP" -I -B -u "$DRIVER" "$@") > "$WORK/$name.log" 2> "$WORK/$name.err" < /dev/null
+@@ m46 the manifest's OK count dropped
+-if [ "$RC" -eq 0 ] && [ "$N_MAN" -gt 0 ] && [ "$N_OK" = "$N_MAN" ]; then
++if [ "$RC" -eq 0 ] && [ "$N_MAN" -gt 0 ]; then
+@@ m47 every manifest output line counted OK
+-    case $L in *': OK') N_OK=$((N_OK + 1)) ;; esac
++    N_OK=$((N_OK + 1))
+@@ m48 the self-test's exit unchecked
+-    if [ "$RC" -eq 0 ] && [ "$LAST" = "$SELFTEST_LAST" ]; then
++    if [ "$LAST" = "$SELFTEST_LAST" ]; then
+@@ m49 the self-test's last line unchecked
+-    if [ "$RC" -eq 0 ] && [ "$LAST" = "$SELFTEST_LAST" ]; then
++    if [ "$RC" -eq 0 ]; then
+@@ m50 the hashes' exit unchecked
+-    if [ "$RC" -eq 0 ] && cmp -s -- "$WORK/hashes.log" "$HASHES"; then
++    if cmp -s -- "$WORK/hashes.log" "$HASHES"; then
+@@ m51 the hashes' bytes unchecked
+-    if [ "$RC" -eq 0 ] && cmp -s -- "$WORK/hashes.log" "$HASHES"; then
++    if [ "$RC" -eq 0 ]; then
+@@ m52 the copy's second clean check dropped
+-    if copy_clean; then
++    if true; then
+@@ m53 the lock check dropped
+-    if lock_check; then
++    if true; then
+@@ m54 the stage runs after pre's STOP
+-if [ "$PRE" = PASS ]; then  # 5 the stage
++if true; then  # 5 the stage
+@@ m55 an END line anywhere in a line
+-        case $EL in 'G-FID-s END '*) N_END=$((N_END + 1)); END_LINE=$EL ;; esac
++        case $EL in *'G-FID-s END '*) N_END=$((N_END + 1)); END_LINE=$EL ;; esac
+@@ m56 two END lines allowed
+-    if [ "$N_END" = 1 ] && [[ $END_LINE =~ $END_RE ]]; then  # its form names the list spread, the one list
++    if [[ $END_LINE =~ $END_RE ]]; then  # its form names the list spread, the one list
+@@ m57 the END line unanchored at its end
+-END_RE="$END_RE gfid_tables\\.json ($HEX64) gfid_stage\\.json ($HEX64)\$"
++END_RE="$END_RE gfid_tables\\.json ($HEX64) gfid_stage\\.json ($HEX64)"
+@@ m58 a linked file hashed (sha_of follows links)
+-    [ -f "$1" ] && [ ! -L "$1" ] || return 1
++    [ -f "$1" ] || return 1
+@@ m59 the exit and END state unpaired in the message
+-    0:COMPLETE | 3:PAUSE | 5:CAP)
++    *:COMPLETE | *:PAUSE | *:CAP)
+@@ m60 the END line's form admits any list word (v1's name check is gone: the form names spread alone)
+-END_RE="^G-FID-s END (COMPLETE|PAUSE|CAP) list (spread) ($HEX64) gfid_report\\.json ($HEX64)"
++END_RE="^G-FID-s END (COMPLETE|PAUSE|CAP) list ([a-z0-9]+) ($HEX64) gfid_report\\.json ($HEX64)"
+@@ m61 the END line's list sha256 unchecked against the pin
+-        [ "$E_LSHA" = "$LIST_SHA" ] || WHY="$WHY; its list sha256 is $E_LSHA, not $LIST_SHA"
++        true
+@@ m62 the END line's outputs unchecked against the files
+-            [ "${E_H[$i]}" = "${OUT_H[$i]}" ] \
++            true \
+@@ m63 the END line's tables and stage taken in the other order
+-        E_H=("${BASH_REMATCH[4]}" "${BASH_REMATCH[5]}" "${BASH_REMATCH[6]}")
++        E_H=("${BASH_REMATCH[4]}" "${BASH_REMATCH[6]}" "${BASH_REMATCH[5]}")
+@@ m64 the outputs never hashed (each said absent)
+-        if H=$(sha_of "$COPY/${OUTS[$i]}"); then OUT_H[$i]=$H; fi
++        true
+@@ m65 a linked records file listed
+-    if [ -f "$COPY/$NAME" ] && [ ! -L "$COPY/$NAME" ]; then
++    if [ -f "$COPY/$NAME" ]; then
+@@ m66 a linked array listed
+-    if [ -f "$COPY/$CAPN" ] && [ ! -L "$COPY/$CAPN" ]; then
++    if [ -f "$COPY/$CAPN" ]; then
+@@ m67 the list's shasum failure counted as listed
+-        if (cd -- "$COPY" && shasum -a 256 -- "$NAME") >> "$RECL"; then
++        if (cd -- "$COPY" && shasum -a 256 -- "$NAME") >> "$RECL" || true; then
+@@ m68 the list's count advances by two
+-            LIST_K=$((LIST_K + 1))
++            LIST_K=$((LIST_K + 2))
+@@ m69 the list's failure not marked
+-            LIST_BAD=1
++            true
+@@ m70 the captures' failure not marked
+-            CAPS_BAD=1
++            true
+@@ m71 the captures' count advances by two
+-            CAPS_K=$((CAPS_K + 1))
++            CAPS_K=$((CAPS_K + 2))
+@@ m72 the list file not made empty first
+-: > "$RECL"
++true
+@@ m73 the captures' file not made empty first
+-: > "$CAPL"
++true
+@@ m74 the end's clean check dropped
+-if copy_clean_end; then
++if true; then
+@@ m75 the TMPDIR said removed, never removed
+-if rmdir -- "$RUN_TMP" 2> /dev/null; then
++if true; then
+@@ m76 the list's failure does not change the exit
+-if [ "$PRE" = PASS ] && [ "$LIST_BAD" = 0 ] && [ "$CAPS_BAD" = 0 ] && [ "$END_CLEAN" = 1 ] && [ "$END_OK" = 1 ]; then
++if [ "$PRE" = PASS ] && [ "$CAPS_BAD" = 0 ] && [ "$END_CLEAN" = 1 ] && [ "$END_OK" = 1 ]; then
+@@ m77 the captures' failure does not change the exit
+-if [ "$PRE" = PASS ] && [ "$LIST_BAD" = 0 ] && [ "$CAPS_BAD" = 0 ] && [ "$END_CLEAN" = 1 ] && [ "$END_OK" = 1 ]; then
++if [ "$PRE" = PASS ] && [ "$LIST_BAD" = 0 ] && [ "$END_CLEAN" = 1 ] && [ "$END_OK" = 1 ]; then
+@@ m78 the end's clean state does not change the exit
+-if [ "$PRE" = PASS ] && [ "$LIST_BAD" = 0 ] && [ "$CAPS_BAD" = 0 ] && [ "$END_CLEAN" = 1 ] && [ "$END_OK" = 1 ]; then
++if [ "$PRE" = PASS ] && [ "$LIST_BAD" = 0 ] && [ "$CAPS_BAD" = 0 ] && [ "$END_OK" = 1 ]; then
+@@ m79 the END line's agreement does not change the exit
+-if [ "$PRE" = PASS ] && [ "$LIST_BAD" = 0 ] && [ "$CAPS_BAD" = 0 ] && [ "$END_CLEAN" = 1 ] && [ "$END_OK" = 1 ]; then
++if [ "$PRE" = PASS ] && [ "$LIST_BAD" = 0 ] && [ "$CAPS_BAD" = 0 ] && [ "$END_CLEAN" = 1 ]; then
+@@ m80 COMPLETE exits 4
+-    0:COMPLETE) CODE=0 ;;
++    0:COMPLETE) CODE=4 ;;
+@@ m81 PAUSE exits 0
+-    3:PAUSE) CODE=3 ;;
++    3:PAUSE) CODE=0 ;;
+@@ m82 CAP exits 0
+-    5:CAP) CODE=5 ;;
++    5:CAP) CODE=0 ;;
+@@ m83 the end line always says clean
+-[ "$END_CLEAN" = 1 ] || CLEAN_WORD='NOT clean'
++true
+@@ m84 chain.end never written
+-printf '%s\n' "$END" > "$WORK/chain.end"
++true
+@@ m85 the chain always exits 0
+-exit "$CODE"
++exit 0
+@@ m86 a refusal exits 4
+-refuse() { say "REFUSED before the chain: $*"; exit 2; }
++refuse() { say "REFUSED before the chain: $*"; exit 4; }
+@@ m87 the end's failure leaves END_CLEAN at 1
+-    END_CLEAN=0
++    true
+@@ m88 the lock's STOP dropped (the check run, its STOP line said, pre left PASS)
+-        PRE=STOP  # the lock
++        :  # the lock
+@@ m89 spread held to another pin
+-spread) LIST_SHA=$LIST_SPREAD_SHA256 ;;
++spread) LIST_SHA=$(printf '%064d' 0) ;;
+@@ m90 an unknown list taken as spread
+-*) refuse "the list is spread, G-FID-s's list of record; given: $LIST" ;;
++*) LIST_SHA=$LIST_SPREAD_SHA256 ;;
+@@ m91 the list file's pin dropped
+-[ "$(sha_of "$COPY/$LIST_REL")" = "$LIST_SHA" ] || refuse "the copy's $LIST_REL is not at $LIST_SHA"
++true
+@@ m92 the list file always k18's (v1's other list, absent from the copy)
+-LIST_REL=$LIST_DIR/units_$LIST.json
++LIST_REL=$LIST_DIR/units_k18.json
+@@ m93 the stage always given k18
+-    run_cmd gfid gfid --list "$LIST"
++    run_cmd gfid gfid --list k18
+@@ m94 the manifest's STOP dropped (pre left PASS)
+-    PRE=STOP
++    :
+@@ m95 the self-test's STOP dropped
+-        PRE=STOP  # the self-test
++        :  # the self-test
+@@ m96 the hashes' STOP dropped
+-        PRE=STOP  # hashes
++        :  # hashes
+@@ m97 the copy's second STOP dropped
+-        PRE=STOP  # the copy
++        :  # the copy
+@@ m98 the readable report's absence unchecked at the start
+-for p in "$STORE" "${OUTS[0]}"; do  # the store's folder (the two blind outputs are in it) and the readable report
++for p in "$STORE"; do
+@@ m99 the store's folder's absence unchecked at the start
+-for p in "$STORE" "${OUTS[0]}"; do  # the store's folder (the two blind outputs are in it) and the readable report
++for p in "${OUTS[0]}"; do
+@@ m100 the blind outputs in the other order
+-OUTS=("$OUTD/gfid_report.json" "$STORE/gfid_tables.json" "$STORE/gfid_stage.json")
++OUTS=("$OUTD/gfid_report.json" "$STORE/gfid_stage.json" "$STORE/gfid_tables.json")
+@@ m101 the two blind outputs off the list of record
+-NAMES+=("$STORE/gfid_stage.json" "$STORE/gfid_tables.json" "$STORE/identity.json" "$STORE/invocations.jsonl"
++NAMES+=("$STORE/identity.json" "$STORE/invocations.jsonl"
+@@ m102 the list of record's count one more
+-N_NAMES=62
++N_NAMES=63
+
+## the launch mutants: join_mutants.txt
+@@ jm01 the bash version's refusal dropped
+-if [ "${BASH_VERSINFO[0]}" -lt 4 ] || { [ "${BASH_VERSINFO[0]}" -eq 4 ] && [ "${BASH_VERSINFO[1]}" -lt 4 ]; }; then
++if false; then
+@@ jm02 the argument count dropped
+-[ "$#" -eq 4 ] || refuse "four arguments, <gfid.log> <gfid_record.sha256> <captures_list.sha256> <chain.end>;" \
++true \
+@@ jm03 a link taken as a file
+-    [ -f "$f" ] && [ ! -L "$f" ] || refuse "not a regular file: $f"
++    [ -f "$f" ] || refuse "not a regular file: $f"
+@@ jm04 the NUL test always passes
+-nul_free() { tr -d '\000' < "$1" | cmp -s - "$1"; }
++nul_free() { true; }
+@@ jm05 the NUL test deletes another byte
+-nul_free() { tr -d '\000' < "$1" | cmp -s - "$1"; }
++nul_free() { tr -d '\001' < "$1" | cmp -s - "$1"; }
+@@ jm06 the newline test always passes
+-ends_in_newline() { [ ! -s "$1" ] || [ "$(tail -c 1 -- "$1" | wc -l | tr -d ' ')" = 1 ]; }
++ends_in_newline() { true; }
+@@ jm07 the newline test fails an empty file
+-ends_in_newline() { [ ! -s "$1" ] || [ "$(tail -c 1 -- "$1" | wc -l | tr -d ' ')" = 1 ]; }
++ends_in_newline() { [ "$(tail -c 1 -- "$1" | wc -l | tr -d ' ')" = 1 ]; }
+@@ jm08 the NUL STOP dropped
+-    nul_free "$f" || stop "$(basename -- "$f") holds a NUL byte"
++    true
+@@ jm09 the newline STOP dropped
+-    ends_in_newline "$f" || stop "$(basename -- "$f")'s last line has no newline"
++    true
+@@ jm10 an IDENTITY line anywhere in a line
+-    'IDENTITY gfid '*)
++    *'IDENTITY gfid '*)
+@@ jm11 an END line anywhere in a line
+-    'G-FID-s END '*)
++    *'G-FID-s END '*)
+@@ jm12 the no-END STOP dropped
+-[ "$NE" -gt 0 ] || stop "gfid.log holds no END line: no join (the list is the only list)"
++true
+@@ jm13 two END lines allowed
+-[ "$NE" = 1 ] || stop "gfid.log holds $NE lines beginning 'G-FID-s END ', not one"
++true
+@@ jm14 an END line off its form allowed
+-[ -n "$END_S" ] || stop "gfid.log's END line is off its form"
++true
+@@ jm15 the IDENTITY count dropped
+-[ "$NI" = 1 ] || stop "gfid.log holds $NI lines beginning 'IDENTITY gfid ', not one"
++true
+@@ jm16 more than one IDENTITY line allowed
+-[ "$NI" = 1 ] || stop "gfid.log holds $NI lines beginning 'IDENTITY gfid ', not one"
++[ "$NI" -ge 1 ] || stop "gfid.log holds $NI lines beginning 'IDENTITY gfid ', not one"
+@@ jm17 an IDENTITY line off its form allowed
+-[ -n "$IDENT_H" ] || stop "gfid.log's IDENTITY line is off its form (the list, the cap 6000000 ms)"
++true
+@@ jm18 the IDENTITY's list sha256 unchecked against the END line's
+-[ "$IDENT_LS" = "$END_LS" ] || stop "gfid.log's IDENTITY line names the list at another sha256 than its END line"
++true
+@@ jm19 the IDENTITY's list sha256 read from the identity's group
+-            IDENT_H=${BASH_REMATCH[1]}; IDENT_LS=${BASH_REMATCH[3]}
++            IDENT_H=${BASH_REMATCH[1]}; IDENT_LS=${BASH_REMATCH[1]}
+@@ jm20 a list line with one space or more
+-LINE_RE="^($HEX64)  ([A-Za-z0-9_./]+)\$"
++LINE_RE="^($HEX64) +([A-Za-z0-9_./]+)\$"
+@@ jm21 any cap in the IDENTITY line
+-IDENT_RE="^IDENTITY gfid ($HEX64): list (spread) ($HEX64); cap 6000000 ms; [1-9][0-9]* units; [1-9][0-9]*"
++IDENT_RE="^IDENTITY gfid ($HEX64): list (spread) ($HEX64); cap [0-9]+ ms; [1-9][0-9]* units; [1-9][0-9]*"
+@@ jm22 any list word in the IDENTITY line
+-IDENT_RE="^IDENTITY gfid ($HEX64): list (spread) ($HEX64); cap 6000000 ms; [1-9][0-9]* units; [1-9][0-9]*"
++IDENT_RE="^IDENTITY gfid ($HEX64): list ([a-z0-9]+) ($HEX64); cap 6000000 ms; [1-9][0-9]* units; [1-9][0-9]*"
+@@ jm23 a count of 0 units allowed
+-IDENT_RE="^IDENTITY gfid ($HEX64): list (spread) ($HEX64); cap 6000000 ms; [1-9][0-9]* units; [1-9][0-9]*"
++IDENT_RE="^IDENTITY gfid ($HEX64): list (spread) ($HEX64); cap 6000000 ms; [0-9]+ units; [1-9][0-9]*"
+@@ jm24 a count of 0 non-shard files allowed
+-IDENT_RE="^IDENTITY gfid ($HEX64): list (spread) ($HEX64); cap 6000000 ms; [1-9][0-9]* units; [1-9][0-9]*"
++IDENT_RE="^IDENTITY gfid ($HEX64): list (spread) ($HEX64); cap 6000000 ms; [1-9][0-9]* units; [0-9]+"
+@@ jm25 the IDENTITY line unanchored at its end
+-IDENT_RE="$IDENT_RE non-shard files at the manifest's sha256s\$"
++IDENT_RE="$IDENT_RE non-shard files at the manifest's sha256s"
+@@ jm26 any END state
+-END_RE="^G-FID-s END (COMPLETE|PAUSE|CAP) list (spread) ($HEX64) gfid_report\\.json ($HEX64)"
++END_RE="^G-FID-s END ([A-Z]+) list (spread) ($HEX64) gfid_report\\.json ($HEX64)"
+@@ jm27 any list word in the END line
+-END_RE="^G-FID-s END (COMPLETE|PAUSE|CAP) list (spread) ($HEX64) gfid_report\\.json ($HEX64)"
++END_RE="^G-FID-s END (COMPLETE|PAUSE|CAP) list ([a-z0-9]+) ($HEX64) gfid_report\\.json ($HEX64)"
+@@ jm28 the END line unanchored at its end
+-END_RE="$END_RE gfid_tables\\.json ($HEX64) gfid_stage\\.json ($HEX64)\$"
++END_RE="$END_RE gfid_tables\\.json ($HEX64) gfid_stage\\.json ($HEX64)"
+@@ jm29 the END line's tables and stage taken in the other order
+-            END_H=("${BASH_REMATCH[4]}" "${BASH_REMATCH[5]}" "${BASH_REMATCH[6]}")    # OUTS' order
++            END_H=("${BASH_REMATCH[4]}" "${BASH_REMATCH[6]}" "${BASH_REMATCH[5]}")    # OUTS' order
+@@ jm30 chain.end's pre any word
+-CEND_RE="^CHAIN gfid v2 END: pre PASS; gfid ([035]) (COMPLETE|PAUSE|CAP); list (spread); report ($HEX64);"
++CEND_RE="^CHAIN gfid v2 END: pre [A-Z]+; gfid ([035]) (COMPLETE|PAUSE|CAP); list (spread); report ($HEX64);"
+@@ jm31 chain.end's stage exit any digit
+-CEND_RE="^CHAIN gfid v2 END: pre PASS; gfid ([035]) (COMPLETE|PAUSE|CAP); list (spread); report ($HEX64);"
++CEND_RE="^CHAIN gfid v2 END: pre PASS; gfid ([0-9]) (COMPLETE|PAUSE|CAP); list (spread); report ($HEX64);"
+@@ jm32 chain.end's list any word (v1's list check is gone: the form names spread alone)
+-CEND_RE="^CHAIN gfid v2 END: pre PASS; gfid ([035]) (COMPLETE|PAUSE|CAP); list (spread); report ($HEX64);"
++CEND_RE="^CHAIN gfid v2 END: pre PASS; gfid ([035]) (COMPLETE|PAUSE|CAP); list ([a-z0-9]+); report ($HEX64);"
+@@ jm33 chain.end's copy any words
+-CEND_RE="$CEND_RE copy clean; exit ([035])\$"
++CEND_RE="$CEND_RE copy [A-Za-z ]+; exit ([035])\$"
+@@ jm34 chain.end's exit any digit
+-CEND_RE="$CEND_RE copy clean; exit ([035])\$"
++CEND_RE="$CEND_RE copy clean; exit ([0-9])\$"
+@@ jm35 a list line off the form allowed (the match still made)
+-        [[ $L =~ $LINE_RE ]] || stop "$label: line $n is off the form"
++        [[ $L =~ $LINE_RE ]] || true
+@@ jm36 a path off the names allowed
+-        [ -n "$i" ] || stop "$label: line $n names a path off its names"
++        true
+@@ jm37 a name twice allowed
+-        [ "$i" -gt "$last" ] || stop "$label: line $n names a path twice, or out of C byte order"
++        [ "$i" -ge "$last" ] || stop "$label: line $n names a path twice, or out of C byte order"
+@@ jm38 the order never advances
+-        last=$i
++        last=-1
+@@ jm39 the list held to the captures' names
+-held_to_form "gfid_record.sha256" "$2" "${NAMES[@]}"
++held_to_form "gfid_record.sha256" "$2" "${CAPS[@]}"
+@@ jm40 the list's count taken as 62
+-K=$HELD
++K=62
+@@ jm41 the captures held to the list's names
+-held_to_form "captures_list.sha256" "$3" "${CAPS[@]}"
++held_to_form "captures_list.sha256" "$3" "${NAMES[@]}"
+@@ jm42 the captures' count taken as 775
+-M=$HELD
++M=775
+@@ jm43 a name's digest from any line
+-        if [[ $L =~ $LINE_RE ]] && [ "${BASH_REMATCH[2]}" = "$1" ]; then
++        if [[ $L =~ $LINE_RE ]]; then
+@@ jm44 an output missing from the list allowed
+-        DIFF="$DIFF; the list names no ${OUTS[$i]##*/}"
++        true
+@@ jm45 the outputs' sha256s unchecked
+-    elif [ "$OH" != "${END_H[$i]}" ]; then
++    elif false; then
+@@ jm46 no identity.json in the list allowed
+-[ -n "$IH" ] || DIFF="$DIFF; the list names no identity.json"
++true
+@@ jm47 identity.json's sha256 unchecked
+-[ -z "$IH" ] || [ "$IH" = "$IDENT_H" ] || DIFF="$DIFF; the list's identity.json sha256 is not the IDENTITY line's"
++true
+@@ jm48 COMPLETE with fewer names allowed
+-[ "$END_S" != COMPLETE ] || [ "$K" = 62 ] || DIFF="$DIFF; COMPLETE with $K of the 62 names"
++true
+@@ jm49 all 62 required at every state
+-[ "$END_S" != COMPLETE ] || [ "$K" = 62 ] || DIFF="$DIFF; COMPLETE with $K of the 62 names"
++[ "$K" = 62 ] || DIFF="$DIFF; COMPLETE with $K of the 62 names"
+@@ jm50 the captures' count unchecked
+-[ "$M" = 775 ] || DIFF="$DIFF; the captures' list holds $M names, not 775"
++true
+@@ jm51 chain.end's line count unchecked
+-[ "$NC" = 1 ] || DIFF="$DIFF; chain.end holds $NC lines, not one"
++true
+@@ jm52 chain.end's exit and state unpaired
+-        0:COMPLETE | 3:PAUSE | 5:CAP) ;;
++        *:*) ;;
+@@ jm53 chain.end's state unchecked
+-        [ "$CS" = "$END_S" ] || DIFF="$DIFF; chain.end's state is not the END line's"
++        true
+@@ jm54 chain.end's tables and stage taken in the other order
+-        CH=("${BASH_REMATCH[4]}" "${BASH_REMATCH[5]}" "${BASH_REMATCH[6]}")
++        CH=("${BASH_REMATCH[4]}" "${BASH_REMATCH[6]}" "${BASH_REMATCH[5]}")
+@@ jm55 chain.end's outputs unchecked
+-            [ "${CH[$i]}" = "${END_H[$i]}" ] || DIFF="$DIFF; chain.end's ${OUTS[$i]##*/} is not the END line's sha256"
++            true
+@@ jm56 chain.end's record count unchecked
+-        [ "$CK" = "$K" ] || DIFF="$DIFF; chain.end's record count $CK, the list's $K"
++        true
+@@ jm57 chain.end's captures count unchecked
+-        [ "$CM" = "$M" ] || DIFF="$DIFF; chain.end's captures count $CM, the captures' list's $M"
++        true
+@@ jm58 chain.end's exit unchecked against the stage's
+-        [ "$CX" = "$CE" ] || DIFF="$DIFF; chain.end's exit $CX is not the stage's $CE"
++        true
+@@ jm59 the differences never STOP
+-[ -z "$DIFF" ] || stop "${DIFF#; }"
++true
+@@ jm60 EQUAL exits 4
+-exit 0
++exit 4
+@@ jm61 a refusal exits 4
+-refuse() { say "JOIN gfid v2: REFUSED: $*"; exit 2; }
++refuse() { say "JOIN gfid v2: REFUSED: $*"; exit 4; }
+@@ jm62 a STOP exits 0
+-stop() { say "JOIN gfid v2: STOP: $*"; exit 4; }
++stop() { say "JOIN gfid v2: STOP: $*"; exit 0; }
+
+## the launch mutants: place_mutants.txt
+@@ pm01 the bash version's refusal dropped
+-if [ "${BASH_VERSINFO[0]}" -lt 4 ] || { [ "${BASH_VERSINFO[0]}" -eq 4 ] && [ "${BASH_VERSINFO[1]}" -lt 4 ]; }; then
++if false; then
+@@ pm02 the argument count dropped
+-[ "$#" -eq 5 ] || refuse "five arguments, <staging> <gfid_record.sha256> <its sha256> <repository> <HEAD>; $# given"
++true
+@@ pm03 a staging link taken as a folder
+-[ -d "$STAGING" ] && [ ! -L "$STAGING" ] || refuse "the staging folder is not a folder: $STAGING"
++[ -d "$STAGING" ] || refuse "the staging folder is not a folder: $STAGING"
+@@ pm04 the list's sha256 unchecked
+-[ "$(sha_of "$LIST")" = "$LIST_SHA" ] || refuse "the list is not at $LIST_SHA: $LIST"
++true
+@@ pm05 the NUL test dropped
+-tr -d '\000' < "$LIST" | cmp -s - "$LIST" || refuse "the list holds a NUL byte"
++true
+@@ pm06 the newline test dropped
+-    || refuse "the list's last line has no newline"
++    || true
+@@ pm07 the HEAD pin dropped
+-    || refuse "the repository's HEAD is not $HEAD_WANT: $REPO"
++    || true
+@@ pm08 the top folder test dropped
+-    || refuse "not the repository's top folder: $REPO"
++    || true
+@@ pm09 a list line with one space or more
+-LINE_RE="^($HEX64)  ([A-Za-z0-9_./]+)\$"
++LINE_RE="^($HEX64) +([A-Za-z0-9_./]+)\$"
+@@ pm10 a list line off the form allowed (the match still made)
+-    [[ $L =~ $LINE_RE ]] || refuse "the list's line $k is off the form"
++    [[ $L =~ $LINE_RE ]] || true
+@@ pm11 a path off the 62 allowed
+-    [ -n "$j" ] || refuse "the list's line $k names a path off the 62"
++    true
+@@ pm12 a name twice allowed
+-    [ "$j" -gt "$last" ] || refuse "the list's line $k names a path twice, or out of C byte order"
++    [ "$j" -ge "$last" ] || refuse "the list's line $k names a path twice, or out of C byte order"
+@@ pm13 the order never advances
+-    last=$j
++    last=-1
+@@ pm14 an empty list allowed
+-[ "$N" -gt 0 ] || refuse "the list names nothing"
++true
+@@ pm15 no output or identity.json required
+-    case " ${P[*]} " in *" $n "*) ;; *) refuse "the list names no ${n##*/}" ;; esac
++    true
+@@ pm16 no identity.json required (the three outputs alone)
+-for n in "${OUTS[@]}" "$STORE/identity.json"; do  # the three outputs and the identity, written at any end
++for n in "${OUTS[@]}"; do  # the three outputs and the identity, written at any end
+@@ pm17 an existing target allowed
+-    [ ! -e "$REPO/${P[$i]}" ] && [ ! -L "$REPO/${P[$i]}" ] || refuse "the target exists: ${P[$i]}"
++    true
+@@ pm18 an ignored target allowed (check-ignore's failure test then refuses it)
+-    [ "$RC" != 0 ] || refuse "the target is ignored (the admits?): ${P[$i]}"
++    true
+@@ pm19 check-ignore's failure allowed
+-    [ "$RC" = 1 ] || refuse "git check-ignore failed (exit $RC) on ${P[$i]}"
++    true
+@@ pm20 the staging check's OK count taken as N
+-NOK=$(printf '%s\n' "$CHK" | /usr/bin/grep -c ': OK$')
++NOK=$N
+@@ pm21 the staging check dropped
+-[ "$RC" = 0 ] && [ "$NOK" = "$N" ] || refuse "the staging folder against the list: exit $RC, $NOK of $N OK"
++true
+@@ pm22 the folders never made
+-    [ -d "$REPO/$d" ] || mkdir -p -- "$REPO/$d" || stop "mkdir of $d failed; $placed of $N placed"
++    [ -d "$REPO/$d" ] || stop "mkdir of $d failed; $placed of $N placed"
+@@ pm23 nothing copied
+-    cp -- "$STAGING/${P[$i]}" "$REPO/${P[$i]}" || stop "cp of ${P[$i]} failed; $placed of $N placed"
++    true
+@@ pm24 the count advances by two
+-    placed=$((placed + 1))
++    placed=$((placed + 2))
+@@ pm25 a changed .gitignore never added
+-if ! git -C "$REPO" diff --quiet HEAD -- .gitignore; then ADD+=(.gitignore); fi
++true
+@@ pm26 the dry run's expected form unquoted
+-WANT=$(for p in "${ADD[@]}"; do printf "add '%s'\n" "$p"; done | sort)
++WANT=$(for p in "${ADD[@]}"; do printf "add %s\n" "$p"; done | sort)
+@@ pm27 ".gitignore" said at an equal count
+-    "($([ "${#ADD[@]}" -gt "$N" ] && echo 'with .gitignore' || echo '.gitignore unchanged')), nothing else"
++    "($([ "${#ADD[@]}" -ge "$N" ] && echo 'with .gitignore' || echo '.gitignore unchanged')), nothing else"
+@@ pm28 a refusal exits 4
+-refuse() { say "PLACE gfid v2: REFUSED: $*"; exit 2; }
++refuse() { say "PLACE gfid v2: REFUSED: $*"; exit 4; }
+@@ pm29 a STOP exits 2
+-stop() { say "PLACE gfid v2: STOP: $*"; exit 4; }
++stop() { say "PLACE gfid v2: STOP: $*"; exit 2; }
+@@ pm30 the placed sha256 compared with the list's first
+-    [ "$(sha_of "$REPO/${P[$i]}")" = "${H[$i]}" ] || stop "${P[$i]} placed off its sha256; $placed of $N placed"
++    [ "$(sha_of "$REPO/${P[$i]}")" = "${H[0]}" ] || stop "${P[$i]} placed off its sha256; $placed of $N placed"
+@@ pm31 the .gitattributes check dropped
+-[ -n "$GA_H" ] && [ "$GA_W" = "$GA_H" ] \
++true \
+@@ pm32 HEAD's .gitattributes not required (none at HEAD and none in the working tree pass)
+-[ -n "$GA_H" ] && [ "$GA_W" = "$GA_H" ] \
++[ "$GA_W" = "$GA_H" ] \
+@@ pm33 the store file's -diff check dropped
+-        [ "$(git -C "$REPO" check-attr diff -- "${P[$i]}" 2> /dev/null)" = "${P[$i]}: diff: unset" ] \
++        true \
+@@ pm34 the store file's check wants diff set
+-        [ "$(git -C "$REPO" check-attr diff -- "${P[$i]}" 2> /dev/null)" = "${P[$i]}: diff: unset" ] \
++        [ "$(git -C "$REPO" check-attr diff -- "${P[$i]}" 2> /dev/null)" = "${P[$i]}: diff: set" ] \
+@@ pm35 no target taken for a store file
+-    if [[ ${P[$i]} == "$STORE"/* ]]; then  # a store file: -diff by .gitattributes
++    if false; then
+@@ pm36 the working tree's .gitattributes read from the index
+-GA_W=$(git -C "$REPO" hash-object --no-filters -- .gitattributes 2> /dev/null)
++GA_W=$(git -C "$REPO" rev-parse -q --verify :.gitattributes 2> /dev/null)
+@@ pm37 HEAD's .gitattributes read from the index
+-GA_H=$(git -C "$REPO" rev-parse -q --verify HEAD:.gitattributes 2> /dev/null)
++GA_H=$(git -C "$REPO" rev-parse -q --verify :.gitattributes 2> /dev/null)
+@@ pm38 the first target's -diff alone checked
+-    if [[ ${P[$i]} == "$STORE"/* ]]; then  # a store file: -diff by .gitattributes
++    if [ "$i" = 0 ]; then
+@@ pm39 the check by git diff, which does not see an untracked .gitattributes
+-[ -n "$GA_H" ] && [ "$GA_W" = "$GA_H" ] \
++git -C "$REPO" diff --quiet HEAD -- .gitattributes \
+@@ pm40 the committed line's check dropped (a local attribute file stands in for it)
+-/usr/bin/grep -q -x -F -e "$ATTR_LINE" -- "$REPO/.gitattributes" 2> /dev/null \
++true \
+@@ pm41 the committed line's check without -x (a commented-out line passes)
+-/usr/bin/grep -q -x -F -e "$ATTR_LINE" -- "$REPO/.gitattributes" 2> /dev/null \
++/usr/bin/grep -q -F -e "$ATTR_LINE" -- "$REPO/.gitattributes" 2> /dev/null \
+@@ pm42 the info/attributes check dropped
+-[ ! -s "$GA_I" ] || refuse "the repository's info/attributes is not empty (a local attribute file no clone carries)"
++:
+@@ pm43 the staged .gitattributes check dropped (the diff taken as clean)
+-git -C "$REPO" diff --cached --quiet HEAD -- ':(glob)**/.gitattributes' 2> /dev/null
++true
+@@ pm44 HEAD's view dropped (the working tree's view alone)
+-            || refuse "the target would render in a clone of HEAD (no -diff for it in HEAD's attributes): ${P[$i]}"
++            || :
+@@ pm45 HEAD's view read from the working tree (--cached dropped)
+-        [ "$(GIT_ATTR_NOSYSTEM=1 git -C "$REPO" -c core.attributesFile=/dev/null check-attr --cached diff \
++        [ "$(GIT_ATTR_NOSYSTEM=1 git -C "$REPO" -c core.attributesFile=/dev/null check-attr diff \
+@@ pm46 the info/attributes path left as git gives it (relative, read from the caller's folder)
+-case $GA_I in /*) ;; *) GA_I=$REPO/$GA_I ;; esac
++:
+@@ pm47 the first output alone required, with identity.json
+-for n in "${OUTS[@]}" "$STORE/identity.json"; do  # the three outputs and the identity, written at any end
++for n in "${OUTS[0]}" "$STORE/identity.json"; do  # the three outputs and the identity, written at any end
+@@ pm48 the readable report and the tables alone required, with identity.json (the stage's absence allowed)
+-for n in "${OUTS[@]}" "$STORE/identity.json"; do  # the three outputs and the identity, written at any end
++for n in "${OUTS[0]}" "${OUTS[1]}" "$STORE/identity.json"; do  # the three outputs and the identity, written at any end
+@@ pm49 the two blind outputs off the names
+-NAMES+=("$STORE/gfid_stage.json" "$STORE/gfid_tables.json" "$STORE/identity.json" "$STORE/invocations.jsonl"
++NAMES+=("$STORE/identity.json" "$STORE/invocations.jsonl"
+@@ pm50 the store's -diff check stops short of the blind outputs (taken as the store's records alone)
+-    if [[ ${P[$i]} == "$STORE"/* ]]; then  # a store file: -diff by .gitattributes
++    if [[ ${P[$i]} == "$STORE"/*.jsonl ]]; then  # a store file: -diff by .gitattributes
