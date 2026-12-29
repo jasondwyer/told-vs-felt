@@ -21,6 +21,27 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-29 — **s — step 11: the seat's read of launch set v3 and of sitting 3's request, routed by the PI: "route as
+  given". Both stand; G-READ-s's seeds go on record before the start.** Notes only; nothing blind was opened.
+  - **The PI's words, the authority:**
+    `results/raw/2026-12-29_s-launch-set-v3-and-sitting-3-request-read_pi-routing.md` (`19ff8967…6867`).
+  - **The seat's read:** `results/raw/2026-12-29_s-launch-set-v3-and-sitting-3-request-read_design-to-code_answers.md`
+    (`c04fa591…2a05`). One term on the request: a wait armed again ends 122,400 s after the launch's recorded time,
+    and the chain's record says so. G-ANL-s again stands. G-READ-s's tool may be built now, on §5's four terms.
+  - **The dated note** (item 5), the seat's text word for word:
+    > Dated note on LOCK-s, for G-READ-s: PROPOSAL-s v0.2 line 84 takes ADDENDUM-n1 §6.3's settings, and §6.3 has
+    > "the fold seed in the lock". LOCK-s names none. G-READ-s's seeds are n's, as LOCK-n names them (its line 823)
+    > and `valence_core/n/probe.py` declares them (its lines 48–49): `cv_seed` 20261116 and `shuffle_seed` 20260905.
+    > Set before sitting 3's start, when no read of the campaign under LOCK-s v1.1 exists. `LOCK-s.md` is not edited.
+  - **Ledger (100), the seat's** (item 6; (98) and (99) are in its raws of 2026-12-24 and 2026-12-26): LOCK-s took
+    G-READ-s's settings from another unit's addendum by reference and did not restate the seed which that addendum
+    puts in the lock; found before the campaign under LOCK-s v1.1 has made a read. The fix: a lock names every seed
+    and setting of each gate it names, those its proposal takes by reference among them.
+  - **Committed with them:** Code's block, `2026-12-29_s-launch-set-v3-and-sitting-3-request_code-to-design.md`
+    (`6e743ca6…451b`), and the twelve files its table lists.
+  - **Next:** the price, then the start's question to the PI in the pod session. The working paper's values-check
+    (item 9) runs once the PI gives the place of its second version's files.
+
 - 2026-12-29 — **m — Q-F3's VERDICTS session: the PI's word given and withdrawn on the same day; the seat's read of
   Code's note, routed by the PI: "Route as given". Nothing of the session ran, and the hold stands.** Notes only;
   nothing blind was opened.
