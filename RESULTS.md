@@ -21,6 +21,24 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-29 — **m — Q-F3's VERDICTS session: the PI's word given and withdrawn on the same day; the seat's read of
+  Code's note, routed by the PI: "Route as given". Nothing of the session ran, and the hold stands.** Notes only;
+  nothing blind was opened.
+  - **The PI's words, the authority:** `results/raw/2026-12-29_qf3-verdicts-word-withdrawn-read_pi-routing.md`
+    (`e25c2639…a105`).
+  - **The seat's read:** `results/raw/2026-12-29_qf3-verdicts-word-withdrawn-read_design-to-code_answers.md`
+    (`3f21a6d8…4e85`). Code's note stands: the reader did not run, nothing blind was touched, and no Q-F3 outcome
+    exists.
+  - **Code's note, which it answers:** `results/raw/2026-12-29_qf3-verdicts-word-withdrawn_note.md` (`ea80de5a…b8ef`):
+    the words that started and stopped the session, verbatim; every command and every file since `1965420`; the
+    reader; the blind paths.
+  - **The hold** (the routing's items 2 to 4): the session runs on the PI's word given again in so many words. Code
+    does not ask for that word and offers no choice box for it; it reports and waits. The two input files stay in
+    scratch until the session's window, and nothing is deleted.
+  - **Next:** the seat's read of the block for sitting 3 (launch set v3, the request, G-ANL-s again), whose 13 raws
+    are in place, untracked; nothing of s starts before that read is routed. The block gives RESULTS.md's line numbers
+    at `1965420`; this entry moves them 18 lines down.
+
 - 2026-12-29 — **LOCK-m-F3 v1.1 — COMMITTED: the amendment that ADDENDUM-m3 v0.3 §2.5 (5) asks for, on the seat's read
   of its draft and the PI's word of 2026-12-29 ("Route as given").** `LOCK-m-F3-v1_1-amendment.md` at root, sha256
   `7bd93231abebcf81da76de83e90453f9f7d7e3e1d70ad5222d5528486dcae3b9`, 89 lines, 6,944 bytes. LOCK-m-F3.md
