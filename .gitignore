@@ -449,6 +449,7 @@ __pycache__/
 !/data/s/gates/
 /data/s/gates/*
 !/data/s/gates/G-ANL-s.json
+!/data/s/gates/G-ANL-s.superseded-2026-12-29.json
 
 # PROPOSAL-s's ids of record (s v0.2 §2.2, §8 step 5, 5a; the build block's K7; scripts/s_sessions.py render): the
 # segments and the 4,000 reserve passages' token ids, rendered once on the laptop in G-DATA's environment, with

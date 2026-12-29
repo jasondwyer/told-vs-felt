@@ -21,6 +21,81 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-29 — **s — G-ANL-s again, on LOCK-s v1.1's restated monitor (LOCK-s v1.1 §4 and §13; PROPOSAL-s v0.2 §3
+  "G-ANL-s"): PASS. `scripts/s_analyze.py ganl` ran once at LOCK-s v1.1's commit `035726d`: its battery 202/202, every
+  one of the 189 coverage ids reached, and the artifact and the masked stdout byte-equal to the rehearsal's. The
+  artifact committed at `d38c004` is superseded: moved with `git mv` to
+  `data/s/gates/G-ANL-s.superseded-2026-12-29.json` before the run. Nothing ran on a model, the pod or the volume.**
+  - **Headline:** the run's last line, "G-ANL-s: PASS: data/s/gates/G-ANL-s.json (written; sha256 …)", the sha256 in
+    it the artifact's: `4e671146dac0f365ebbb2056cd57e8e09ad5c5ca58ffa469aa52603835d233be`, 10,425 B, 277 lines; exit
+    0, stderr empty, 39 s. It is G-ANL-s's artifact of record from this commit (v1.1 §4).
+  - **The authority:** v1.1 §4, G-ANL-s's artifact of record "stays `data/s/gates/G-ANL-s.json`, at `d38c004` … until
+    G-ANL-s runs again on the restated monitor (v1.1 §13)"; v1.1 §13, "Then G-ANL-s again on the restated monitor, the
+    old artifact under a dated name (Code's reading (g))"; the seat's read of draft 3 (`0b473666…9aaa`), its routing
+    block's item 9: "After the commit, as routed: G-ANL-s again, its entry and artifact to the seat"; the PI's routing
+    of 2026-12-29, "Route as given" (`results/raw/2026-12-29_s-lock-v1_1-draft-3-read_pi-routing.md`,
+    `f866aeeb…04bf`).
+  - **The run,** in a window on the laptop right after the lock's commit, by n-build's `ganl2_window_v1.sh`
+    (`49ca8cf6…e84b`, scratch): one call, five steps in order, a failure stopping it before the next; `check`,
+    `admit`, `move` and `after` each printed PASS, `run` its exit 0.
+    - `check`: HEAD the lock's commit and `LOCK-s.md` there at `d741bba2…3759`; nothing changed or staged under
+      `data/s/gates`, `.gitignore`, `scripts`, `valence_core`, PROPOSAL-s v0.2 and `LOCK-s.md`; the old artifact alone
+      in `data/s/gates/`, at `5b8de892…c9b6`; the analyzer at `ffac183f…3176` and its ten bound files committed and
+      clean; `valence_core/s` 13 `*.py`, all tracked.
+    - `admit` and `move`: the supersession, below.
+    - `run`: `scripts/s_analyze.py ganl`, canonical (no `--out`), from the repository's root, by the project's
+      interpreter with `-I -B`, at nice 19, its TMPDIR new.
+    - `after`: the stdout and the artifact as declared from the rehearsal; the two names alone in `data/s/gates/`, the
+      old bytes under the dated one; the status lines as declared; the TMPDIR empty; HEAD unchanged.
+  - **The inputs.** Committed and clean at `035726d`: the analyzer (`a1a2186`); the ten files `BOUND_RELS` names
+    (s_analyze.py:2795–2797), among them PROPOSAL-s v0.2 `4a9ab6a7…305a` and the s package's `schema.py`
+    `14349fd8…2617`; and the s package's 13 modules, hashed, `4c9baf41…e6a4`. G-FID-s's readable report,
+    `5c08e1fc…198c`, is held by the analyzer's own pin (RD-GFID).
+  - **Blind paths:** none read. The walk of `data/s/`, before the battery and after it, leaves the store's, the
+    reports' and the verdicts' folders out before it descends (s_analyze.py:5396–5406). During the battery a hook
+    refuses a path there, in `data/mf3` or in `results/raw` at each of the eleven calls it wraps
+    (s_analyze.py:5331–5393), and the battery's nine probes were its only refusals (STR-HOOK).
+  - **The output:** stdout 205 lines, the INVOCATION line, 202 `[PASS]` lines and no `[FAIL]`, the summary "202/202
+    s_analyze battery checks pass" after two spaces, and the PASS line; masked (`<venv>`, `<repo>`), sha256
+    `2d8adb80…e544`. The raw, `results/raw/2026-12-29_s-ganl-rerun_out.txt` (`a9d0cae3…3523`, 206 lines), is a header
+    line naming the lock's commit and then that stdout, whole.
+  - **The artifact** (`s-ganl-v1`) against the superseded one (`5b8de892…c9b6`, 9,303 B, 250 lines): 57 leaves before
+    and after, a list counted as one leaf, none added or removed, 14 changed:
+    - the analyzer's sha256 in its two forms, `a3708492…d593` to `ffac183f…3176`;
+    - the three check counts, 175 to 202;
+    - the coverage list, 162 ids to 189, 27 added and none removed: the restated monitor's twelve (`MON-`), the
+      numerics' five (`NUM-`), the lock part's four (`IN-LOCK-`), R1's two (`RP-R1-`), the tail's two (`RP-TAIL-`),
+      G-FID-s's report's (`RD-GFID`) and the structure's (`STR-NO-S-RUNTIME`);
+    - the s package's digest, `ae7b4132…be0a` to `4c9baf41…e6a4`, and its schema's, `d03fc54b…938b` to
+      `14349fd8…2617`;
+    - the texts of six readings: A9, Q5, R1, R4, R5 and R6.
+    Among the unchanged: the spec's and n's schema's hashes, `code_forms_sha256` (`6b9ef82e…698a`), the tuple space
+    (649 tuples, 1,756 evaluations), the tuples' and the reachability's fields, and `basis`.
+  - **For the seat, on `basis`:** the new artifact repeats the old one's string word for word, "… the G-ANL-s
+    pre-build block's readings, pending the seat". The seat let it stand in the old artifact (its raw of 2026-12-06,
+    `d0fb33bb…78f8`, line 38: no check reads it). Six of the readings beside it now have v1.1's words. Code reads that
+    ruling as covering the new artifact too; the seat may strike it.
+  - **The supersession.** Before the run, `git mv` of the artifact to its dated name, the form of `82c3c44` and
+    `5c2efc7`. `.gitignore` gains one line after the artifact's admit,
+    `!/data/s/gates/G-ANL-s.superseded-2026-12-29.json` (line 452; +1 −0): a tracked file is not subject to the ignore
+    rules, so the move needs no admit, and the line keeps that block true of what the folder holds. The new artifact
+    was staged by `git add` without `-f`.
+  - **The rehearsals,** each on a sparse clone with no closed folder, deleted after. n-build's two, at `5fe8627` with
+    a stand-in commit of v1.1's bytes: on one the same steps by an earlier script, then a second run with `--out`, the
+    same artifact; on the other the window's script, PASS, then ten refusal cases, each refused before any write. The
+    coordinating session's, on a stand-in of the lock's commit in its full form: the window's script PASS, the same
+    bytes, then this commit's own stage, gate and check.
+  - **The values-check:** one blind check, read-only, by a subagent that wrote no file, on this entry filled with the
+    rehearsal's output: 90 claims checked and ten findings, six loose and four cosmetic, with no figure, hash,
+    quotation or line citation wrong. Every one was taken, and the changed sentences were checked at their sources by
+    the coordinating session. The report is whole in `results/raw/2026-12-29_s-ganl-rerun_valuescheck.md`
+    (`2b8c870a…85ff`), with what was done with each finding.
+  - **Departures** (WORKFLOW §4): none.
+  - **Next:** this entry and the artifact to the seat (item 9); launch set v3 and the pod session's request for
+    sitting 3 to the seat; sitting 3's start on the PI's word, the price first.
+  - In this commit, and nothing else: `.gitignore`, the two artifacts, the out raw, the values-check raw and this
+    entry. It is pushed after its gate, by WORKFLOW v2.0's default.
+
 - 2026-12-29 — **s — step 11: LOCK-s v1.1 — COMMITTED (PROPOSAL-s v0.2 §8 step 11), on the seat's read of draft 3 and
   the PI's word of 2026-12-29 ("Route as given"): `LOCK-s.md`, sha256
   `d741bba27444c26e2c85b851cc542ef5987e380d1b0268dcf4d21a42a8e43759`, 2,619 lines, 223,934 bytes, is draft 3 with its
