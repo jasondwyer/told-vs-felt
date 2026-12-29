@@ -1,3 +1,729 @@
+# LOCK-s.md — v1.1 (PROPOSAL-s's lock for the campaign, unit s: the fidelity rule of G-FID-s; v0.2 §8 step 11)
+
+**Status: LOCK-s v1.1 — COMMITTED at PROPOSAL-s v0.2 §8 step 11 (commit named in its entry), on the PI's word;
+of record from that commit, superseding LOCK-s v1.0; the lock the campaign follows.**
+
+*Drafted by Code (the n-build session) at HEAD `5fe8627`, on the PI's routing of the seat's answers on G-FID-s's
+numbers (PI date 2026-12-28, "Route as given", rt:33) and the coordinating session's message that opened the draft
+once the re-derivation had printed `EQUAL` (v1.1 §5). Its form is v1.0's: a lock "re-issued above the prior
+version's text kept verbatim" (WORKFLOW.md:41), a v1.1 part above v1.0's file as committed, which holds v0.1's text
+below its own. A tool at that HEAD placed each document's sha256, line count and last commit from the file it names,
+the package's files and the hashes of record from HEAD's bytes, the rule's lines by `fidelity.rule_lines` from
+G-FID-s's report as committed, and v1.0's text below from its committed bytes. The coordinating session's checker,
+`lockcheck_v11.py`, read the draft as the driver and the analyzer read it, looked for every quotation in its source
+and checked every hash; the one fence it found in no source, the status lines' words at the commit (v1.1 §13), is
+Code's. Code typed the prose. No stage has run under this file; nothing ran on a model to draft it.*
+
+## v1.1 §0. What v1.1 carries
+
+- The PI's routing of the seat's answers (PI date 2026-12-28; the routing raw, `rt` in the table below), its section
+  S as the PI pasted it (rt:14–23), verbatim; the PI's words after it are "PI: Route as given" (rt:33), and the block
+  says of them: "Route as given" takes item 7 at the seat's default (rt:29).
+
+```text
+S — LOCK-s v1.1
+1. Q1: the report is as computed (the seat's recount, the raw's §1: no difference). The first branch. §4.3's first case holds. Code drafts LOCK-s v1.1 on the raw's §3: tolerance_unit rel, tau 0.017883544377937845; unsteered p0 79/578, rho 0.0608; valence p0 88/1090, rho 0.0587; random p0 229/3266, rho 0.0413; ceiling = identity_bound = 0.3125 nat (level 40), on levels and strict; alpha 1/3100; tile 160 trials. fidelity_rule is the report's block, field for field.
+2. Pause 0 is closed by v1.1's entry. The campaign's 1,519 records are never read for it; the confined tool (Q3 of the STOP of 2026-12-24) is not built.
+3. Q2 (a): the TAU/4 row stays on the record's raw flag, descriptive, as v1.0 has it.
+4. Q3 (a): one window on the laptop, model-free, before the draft comes to the seat. The stage's own code (v1.1's module, its sha256 in the window's report) writes G-FID-s's report again from the blind records, compares it byte for byte with data/s/gfid/gfid_report.json (5c08e1fc…198c) and prints EQUAL or DIFFERS and nothing else. The request and the report are committed as raws. v1.1's commit holds the bytes that printed EQUAL. DIFFERS is a STOP.
+5. Q4: (a) to (g) stand, with the raw's notes for the draft on (a), (c) and (f).
+6. One figure for the draft's entry: P(K >= 29) on v1.0's tile under v1.1's null is 0.1166 by the seat's exact count; the block has 0.1170. The entry carries the exact figure and names its computation. The 31 thresholds, in the run's order, are in the raw's §1.
+7. [decision] v1.1's cap: cap_ms: 28800000, its measure from 0 in the fresh store. [the seat's default]
+8. Standing from the routing of 2026-12-27, item 16: the draft to the seat for its read; v1.1's commit on the PI's word; G-ANL-s's re-run; sitting 3 from read 1 on the PI's word, the pod session's hourly price first.
+9. Commit Code's block and this raw by path with the routing's notes commit, before item 4's window.
+```
+
+- The seat's answers it routes (`a28`), the rulings short (a28:12–24): the report as Code read it; the first branch,
+  with its §3's numbers, and §4.3's first case of the seat's ruling of 2026-12-26 (`r26`), so that Code drafts v1.1;
+  Q2 (a); Q3 (a) on four terms; Q4's (a) to (g) standing, with notes for the draft on (a), (c) and (f); the rule not
+  re-tuned on its numbers; the cap for the PI; one figure that differs. The seat's item 9 of 2026-12-27 has v1.1
+  carry Code's pre-read §8 lines, "items 1 and 2 as §3 has them" (a27:41–44; p27:246–257); v1.1 §11 says where.
+- Here:
+  - v1.1 §1, the cap (the PI's item 7);
+  - v1.1 §2, the fidelity rule: its words, its numbers, its lines as the readers read them (items 1 and 5);
+  - v1.1 §3, D_s;
+  - v1.1 §4, the hashes of record: the box's pins, the sha256s whole, the package and its closure, the lock's own;
+  - v1.1 §5, G-FID-s and the re-derivation (item 4);
+  - v1.1 §6, v1.0's campaign superseded: pause 0, its records set aside (items 2, 5 and 6);
+  - v1.1 §7, the readings now standing (items 3 and 5);
+  - v1.1 §8, sitting 3 and v1.0 §8: what it takes over and what it does not;
+  - v1.1 §9, the lock's line, and the part a reader reads;
+  - v1.1 §10, what changed: each sentence of v1.0's text and of v0.1's that v1.1 no longer holds to;
+  - v1.1 §11, Code's readings in this draft, and what its commit closes;
+  - v1.1 §12, how the campaign cites this file;
+  - v1.1 §13, what follows.
+- Then v1.0's text follows, verbatim: `LOCK-s.md` as committed at `1ed724a`, 1,893 lines, sha256
+  `bbfd3a7bfe426375672d5e5ab510e46a838bf16db91b6c506957c3f8a250a356`, which holds v0.1's text as its
+  lines 612–1893. **A reader of v1.1 stops at line 727 of this file, v1.0's title line;** every line of v1.1
+  is above it (Q4 (a), v1.1 §9).
+- **The documents v1.1 cites by a short form,** each committed at this HEAD (the commit is the last to touch the
+  path):
+
+| short form | path | sha256 | lines | commit |
+|---|---|---|---|---|
+| `a28` | `results/raw/2026-12-28_s-gfid-numbers-answers_design-to-code_answers.md` | `50e163eb66b4452b4b08b016aa8a8e2a817db2de026b89f404d7c85f9b6890c0` | 205 | `8583a7e` |
+| `rt` | `results/raw/2026-12-28_s-gfid-numbers_pi-routing.md` | `52966907e761986d06f8050c868f670c9087c874e715ace19714967f1aff1495` | 34 | `8583a7e` |
+| `b28` | `results/raw/2026-12-28_s-gfid-numbers_code-to-design.md` | `b41089563098ce6a2273ce06c0638f791dfceb83651b1f1c9674d05b83bab1f1` | 170 | `8583a7e` |
+| `cg28` | `results/raw/2026-12-28_s-gfid-chain-v2_chain_gfid_v2_out.txt` | `a4d6a08c6b05ca97e38ca048db228225829c07c8d58a15c01642814ac8110f08` | 29 | `86779db` |
+| `a27` | `results/raw/2026-12-27_s-gfid-preread-answers_design-to-code_answers.md` | `edad764bf355903bead7db78313df8eebcedc1e5fc3e012299a8266649fe21f2` | 200 | `4944193` |
+| `f27` | `results/raw/2026-12-27_s-gfid-false-pauses-answers_design-to-code_answers.md` | `d57156558c64666cc29a3971e0ad6efadb866659b852f900ec7d4110f4cd133f` | 180 | `4944193` |
+| `p27` | `results/raw/2026-12-27_s-gfid-preread_code-to-design.md` | `30635f028a2706463370a919bc17b4efba122ac36822b4bd50e1f5d38925d33d` | 310 | `4944193` |
+| `r26` | `results/raw/2026-12-26_s-step11-pause-0-ruling_design-to-code_answers.md` | `c189776529e1043bc2eb09cf8c1f1cb259904c83b704f49280e7f7543ef8c85f` | 140 | `cb936da` |
+| `rt26` | `results/raw/2026-12-26_m3-build-read-and-s-pause-0_pi-routing.md` | `1901bfff4226a0d1ab58830a088d38b603ee9be8d6307b58fc7ffaaf07c77ceb` | 35 | `cb936da` |
+| `rt27` | `results/raw/2026-12-27_m-v1_1-draft-read-and-s-gfid_pi-routing.md` | `87975287056d36901e4d7aa8a26bdb29f990f9d55b61b799259fad40abea3204` | 51 | `9202fb0` |
+| `rt27e` | `results/raw/2026-12-27_s-gfid-false-pauses_pi-routing.md` | `4183b2d52c91407cfcb2597504b767c594fc9305a2ad592f883bf15680f30932` | 33 | `4944193` |
+| `s24` | `results/raw/2026-12-24_s-step11-campaign-pause-0_code-to-design_STOP.md` | `d6d905f3fb446250f82159e30f127484fe633b3265cdabeb383c91f0e2d99f00` | 50 | `7311dbc` |
+| `rt23` | `results/raw/2026-12-23_workflow-v2_0_pi-routing.md` | `590f9c9e218a3c547ab7793eb3b714394cec1a2781f941ebabb26022a1ea5269` | 42 | `4c1d1f4` |
+| `a21` | `results/raw/2026-12-21_s-v1_0-committed-launch-set-v2-and-sitting-request-read_design-to-code_answers.md` | `c68aca901bb550e6ba569b8084dd8b39a28991fb4c257bf0b8094bcbd765a698` | 105 | `4c1d1f4` |
+| `req20` | `results/raw/2026-12-20_s-step11-sitting_request-v1.md` | `546a212873a2bc733b6ab029eddf417afb1168bcd89b7e89d8a610b150092f3a` | 315 | `4c1d1f4` |
+| `rq` | `results/raw/2026-12-28_s-gfid-rederive_request.md` | `40f5feb62349067d469f950f853c23e5f8f67caf615ec69413e2fe9f4e93e8ac` | 63 | `5fe8627` |
+| `rp` | `results/raw/2026-12-28_s-gfid-rederive_report.md` | `30048a7b55205a8121771235e252a0410139d8772964c1770a215facafe0b98c` | 54 | `5fe8627` |
+| `hx` | `results/raw/2026-12-28_s-v1_1-package_hashes.txt` | `fcf460c191b1770e353d1a82548509ea8077142eb971b8fc18a4450010717c7f` | 13 | `a1a2186` |
+| `th` | `results/raw/2026-12-28_s-v1_1-package_thresholds.txt` | `b8e223155dc488b98052c2030950ecc72ae7407fb6151c43ad8f404957dc8697` | 34 | `a1a2186` |
+| `ag` | `results/raw/2026-12-28_s-v1_1-package_agreement.txt` | `6f6a54d062a3e3bd126893981130b1ba8b4ea2c8c10fbf2ed9f3cd156865c5bf` | 136 | `a1a2186` |
+| the self-test | `results/raw/2026-12-28_s-v1_1-package_selftest.txt` | `4a8b8c18fdd74e18c15825eb32d727d4a7a6cbd83ab61d9e30898a4e2ad8c7d4` | 722 | `a1a2186` |
+| `v2` | `PROPOSAL-s-operant-in-bk-apparatus-v0_2.md` | `4a9ab6a70edff49299fd33a2334d5fa0257879895ec53babff0ef1c5f784305a` | 165 | `26243fb` |
+| WORKFLOW.md | `WORKFLOW.md` | `cc1d17c834e1328075c2cc7fdde32d20e66d9057d647e51dd97bfcf85a2c483b` | 78 | `4c1d1f4` |
+| G-FID-s's report | `data/s/gfid/gfid_report.json` | `5c08e1fc37a163cda7a05fb45b20767a4ee6f2d330a22380db92f35c91ad198c` | 593 | `86779db` |
+| `L` | `LOCK-s.md` | `bbfd3a7bfe426375672d5e5ab510e46a838bf16db91b6c506957c3f8a250a356` | 1,893 | `1ed724a` |
+
+- **Conventions.** `L:N` is `LOCK-s.md` as committed at `1ed724a`, line N: v1.0's file, this file's line N + 726;
+  v1.0's own `v01:N`, v0.1's line N as committed, is `L:` N + 611. `rt:N`, `a28:N`, `b28:N`, `cg28:N`, `a27:N`,
+  `f27:N`, `p27:N`, `r26:N`, `rt26:N`, `rt27:N`, `rt27e:N`, `s24:N`, `rt23:N`, `a21:N`, `req20:N`, `rq:N`, `rp:N`,
+  `hx:N`, `th:N`, `ag:N` and `v2:N` are lines of the documents above (v1.0's text below has a `rt` of its own, the
+  PI's routing of 2026-12-19). A
+  file named with a line, `fidelity.py:N`, `schema.py:N`, `runner.py:N` and `selftest.py:N` (under
+  `valence_core/s/`), `s_sessions.py:N` or `s_analyze.py:N` (under `scripts/`), `WORKFLOW.md:N` (at the root), is
+  that file at this HEAD, whose code is the BUILD's (`a1a2186`). v1.0's anchors into code are at `ac13e4b` and
+  v0.1's at `87e8bcd`, and stand there (v1.1 §11 (5)). RESULTS.md is cited by commit hash and bullet head
+  (WORKFLOW.md:62). Inside a quotation the quoted raw's own short forms and section numbers stand. "v1.1 §N" is this
+  part's section N, "v1.0 §N" v1.0's, "v0.1 §N" v0.1's. "Code's reading" is Code's construction, declared for the
+  seat to strike, not a ruling.
+
+## v1.1 §1. The cap (the PI's item 7, rt:21; a28:139–144)
+
+- The campaign's cap, in the cap's measure (the summed `duration_ms` of the campaign's records, C-1 (b)), in one
+  whole line, plain, as v1.0's was (L:117–119):
+
+```text
+cap_ms: 28800000
+```
+
+- 28,800,000 ms is **8 h**, measured from 0 in the fresh store: the seat's default and Code's, which the PI's "Route
+  as given" takes (rt:21; rt:29). The seat's paragraph (a28:139–144), verbatim:
+
+  > **For the PI [decision]: v1.1's cap.** The seat's default, and Code's: `cap_ms: 28800000`, its measure from 0 in the fresh store. v1.1 changes the fidelity rule and no read, so the campaign's projection is v1.0's: 15,535,883 ms (4.32 h), 53.9 % of the cap, which is 1.854 times it (LOCK-s v1.0 §1). The formula of record has now been tried on this pod session: G-FID-s used 2,784,365 ms, 46.4 min, against the 46.6 estimated. v1.0's 469,653 ms bought records that v1.1 does not keep, so they are not carried. The alternative is the one LOCK-s v1.0 §1 quotes, 32,400,000 ms (9 h).
+
+- **The fresh store.** v1.0's store and report are set aside before v1.1's first invocation (v1.1 §6), so the
+  campaign's first invocation under v1.1 writes a new identity, its `cap_ms` this line's, and its records' summed
+  `duration_ms` starts at 0.
+- **The line is v1.1's alone.** v1.0's text below holds a cap line of its own, the same figure (L:118); no reader of
+  v1.1 takes it (Q4 (a); v1.1 §9).
+- **A CAP is final under this lock** (N5, L:1371): a continuation past it is a new lock version with the PI's cap,
+  under which the evaluated tail is final, as v1.0 had it (L:163–164).
+- **N2's invariant** stands (L:165–169): the runner takes its cap from the identity in one assignment
+  (runner.py:329) and writes it to the report; the analyzer, restated (v1.1 §4), still does not cross-check the two
+  (a tool's search of s_analyze.py at this HEAD: every read of `cap_ms` in it is of the report's `cap` block).
+
+## v1.1 §2. The fidelity rule (the PI's items 1 and 5; a28:146–171; a27:141–164 as f27:114–126 amends it)
+
+- **The PI's decisions behind it:** the routing of 2026-12-26, item 8, "LOCK-s v1.1 with the fidelity rule of the
+  ruling's §4.2", chosen by G-FID-s's numbers under its two branches (rt26:28–30); of 2026-12-27, items 9 (levels),
+  10 (α), 12 (C), 13 (the box) and 16 (this draft) (rt27:31–33, :36–38, :42–43), and item 11 (p0 per arm group,
+  rt27:34–35), whose null that evening's item 2 replaced by the raw's §3, ρ_g not below the pooled ρ̂, its item 3
+  adding the random group's term (rt27e:16–17), its item 7 keeping the morning's items 8 to 10 and 12 to 17
+  (rt27e:21); and of 2026-12-28, items 1 and 5 (rt:15, :19).
+- **The words** are the seat's, fixed before any number of G-FID-s existed (a28:21–22), and v1.1 is "the first lock
+  that will" carry them (a27:171–172). The seat's §3 of 2026-12-28 (a28:148), verbatim:
+
+  > The words are §3 of the raw `edad764b…21f2` as §3 of `d5715655…133f` amends it.
+
+  The raw `edad764b…21f2` is `a27`; its §3 (a27:143–164), verbatim:
+
+  > - **Levels.** absdiff rounded to the nearest 1/128 nat before any comparison; raw values reported beside.
+  > - **The branch** (the ruling's §4.2), chosen once on G-FID-s's pooled rate at TAU = 0.017883544377937845: at most 1/4,
+  >   the statistic is rel > TAU; above 1/4, the statistic is level > TAU_abs, TAU_abs the ⌈0.99 n⌉-th smallest level of
+  >   all G-FID-s's trials. `fidelity_rule.tolerance_unit` names which.
+  > - **Groups.** unsteered {C, Cs, D, Ds}; valence {A, B, P_A, P_B}; random {R_A, R_B}. For each group g:
+  >   p0_g = (k_g + 1)/(n_g + 2), k_g the group's count above the branch's tolerance in G-FID-s; ρ_g the one-way ANOVA
+  >   intraclass correlation of the above/not indicator over the group's units — with U units of sizes m_i, N = Σ m_i,
+  >   unit rates p̂_i and the group rate p̂: MSB = Σ m_i (p̂_i − p̂)²/(U − 1), MSW = Σ m_i p̂_i (1 − p̂_i)/(N − U),
+  >   m₀ = (N − Σ m_i²/N)/(U − 1), ρ̂ = (MSB − MSW)/(MSB + (m₀ − 1) MSW) — floored at 0, to four decimals.
+  > - **Units.** One session under one arm for the main arms (9, 18 or 16 trials); one session under one direction for
+  >   the random pair (34 trials): the launch order's units, as K18's sample has them.
+  > - **The tile.** 160 trials in launch order, as v1.0; the tail at COMPLETE or CAP. At an evaluation, for each unit u
+  >   with m_u trials in the tile, K_u ~ BetaBinomial(m_u; a_g, b_g) with a_g = p0_g (1 − ρ_g)/ρ_g,
+  >   b_g = (1 − p0_g)(1 − ρ_g)/ρ_g, and Binomial(m_u, p0_g) when ρ_g = 0; K = Σ K_u, the exact distribution by
+  >   convolution; the tile fires iff P(K ≥ k) ≤ α, α = 0.01/31. The pause's scope is v1.0's.
+  > - **The ceiling and the identity bound.** C = max(0.25, 2 × L₅) nats, L₅ the fifth-largest level of G-FID-s's trials;
+  >   a single trial with level > C pauses, as v1.0; the identity bound is C.
+  > - **The analyzer's restatement** recomputes every evaluation, every level and every fire from the records under these
+  >   words; G-ANL-s is re-run on it. `fidelity_rule` carries: the branch's tolerance (`tau` or `tau_abs`),
+  >   `tolerance_unit`, `ceiling`, `identity_bound`, `alpha`, `tile`, `tile_unit`, and per group `p0_count`, `p0_n`, `rho`.
+  > - **What stays v1.0's:** the tile of 160 trials, the pause's scope, the integrity pauses, the sitting's form (§8), the
+  >   auto-stop, one sitting and no looks.
+
+  The raw `d5715655…133f` is `f27`; its §3 (f27:116–126), verbatim, whose three bullets change a27's "Units",
+  "Groups" and "The tile", what they do not restate standing, "the three bullets that change (the rest of §3 of the
+  raw of 2026-12-27 stands)" (f27:114), and whose last line says what `fidelity_rule` carries per group:
+
+  > - **Units.** The launch order's: one session under one of C, Cs, D, Ds (9 trials); one yoked pair of one session (34
+  >   trials): A and B, P_A and P_B, R_A and R_B under one direction.
+  > - **Groups.** p0_g as it stands, counted on levels. ρ_g is the largest of three terms: ρ̂ over the group's units; ρ̂
+  >   over the units of all three groups in one table; and, for the random group only, (135/33) × ρ̂ over its 24 direction
+  >   blocks, capped at 1. Each ρ̂ by §3's formula, floored at 0, 0 where the formula is 0/0, to four decimals; the third
+  >   term to four decimals after the product.
+  > - **The tile.** For each session (the plan's set and index) and arm group with m trials in the tile,
+  >   K ~ BetaBinomial(m; a_g, b_g); Binomial(m, p0_g) when ρ_g = 0; when ρ_g = 1, K = m with chance p0_g and 0 otherwise.
+  >   K is the sum over the tile's clusters, its distribution exact by convolution; the tile fires iff P(K ≥ k) ≤ α.
+  > - `fidelity_rule` carries per group `p0_count`, `p0_n` and `rho`, the ρ_g as used; the report shows the terms it is the
+  >   largest of.
+
+  The seat's dated notes on these words (a28:167–171), verbatim:
+
+  > - The raw `d5715655…133f`, §3, "Groups": "the third term to four decimals after the product" reads as the report
+  >   computes it: each ρ̂ to four decimals, then the product, then four decimals again. A wording note; no number of
+  >   v1.1 moves.
+  > - The same raw's §2, Q4 (b), "one level per trial for every comparison": every comparison of §3's rule, which are
+  >   the branch's statistic, TAU_abs, C and the identity bound. The TAU/4 row is the analyzer's, not §3's (Q2).
+
+- **The numbers** (a28:150–163; the PI's item 1, rt:15): the first branch, `rel`, G-FID-s having had 393 of 4,928
+  trials above TAU, at most a quarter (a28:28–29). The seat's §3, verbatim:
+
+```text
+tolerance_unit            rel: level/scale > TAU, strict; a level is absdiff to the nearest 1/128 nat
+tau                       0.017883544377937845
+unsteered {C, Cs, D, Ds}  p0 79/578     rho 0.0608
+valence {A, B, P_A, P_B}  p0 88/1090    rho 0.0587
+random {R_A, R_B}         p0 229/3266   rho 0.0413
+ceiling, identity_bound   0.3125 nat (level 40), on levels and strict
+alpha                     1/3100 (0.01/31)
+tile                      160 trials; the tail at COMPLETE or CAP
+```
+
+  > TAU_abs (level 12, 0.09375 nat) and the `nats` terms are not used; they stay in G-FID-s's report. The numbers are this box's: sitting 3 runs on G-FID-s's pod session (ledger (90)), and a box change before it runs G-FID-s again (Q8 of 2026-12-27).
+
+- **The rule's lines,** as the driver and the analyzer read them, one stripped line per key:
+
+```text
+fidelity_rule.tau: 0.017883544377937845
+fidelity_rule.tolerance_unit: rel
+fidelity_rule.ceiling: 0.3125
+fidelity_rule.identity_bound: 0.3125
+fidelity_rule.alpha: 0.0003225806451612903
+fidelity_rule.alpha_exact: 1/3100
+fidelity_rule.tile: 160
+fidelity_rule.tile_unit: trials
+fidelity_rule.groups.unsteered: p0_count 79 p0_n 578 rho 0.0608
+fidelity_rule.groups.valence: p0_count 88 p0_n 1090 rho 0.0587
+fidelity_rule.groups.random: p0_count 229 p0_n 3266 rho 0.0413
+```
+
+  A tool wrote them, by `fidelity.rule_lines` (fidelity.py:357), from the `fidelity_rule` block of G-FID-s's readable
+  report of record, `data/s/gfid/gfid_report.json`, sha256
+  `5c08e1fc37a163cda7a05fb45b20767a4ee6f2d330a22380db92f35c91ad198c`: the report's block, field for field,
+  `alpha_exact` with it (the seat's Q4 (b), a28:130). Every stripped line of v1.1's part that begins with
+  `fidelity_rule` is one of these eleven, in this order. The driver (`rule_of_v11_lock`, s_sessions.py:812) and
+  the analyzer (`lock_rule`, s_analyze.py:2277) each parse them, by `fidelity.rule_of_lock` and by the analyzer's
+  own reading, and hold them equal to the report's block (the driver) and to the identity's rule (the analyzer);
+  the driver also asks that the report be HEAD's bytes at that sha256, a COMPLETE `s-gfid-report-v2` whose
+  `branch.selected` is `rel`.
+- **The raw flags** (Q4 (c)): the record keeps its form, `s-read-v2` (L:1275), its flags n's. The seat's sentence
+  for the draft (a28:131–133), verbatim:
+
+  > the record's `exceeds_tau`, `exceeds_tau4` and `identity.within` are n's, raw and descriptive; the monitor and the analyzer decide on levels; where a record's flag and the level differ, the level decides.
+
+- **A `fidelity-binomial` pause** (Q4 (e)): it is ruled as the seat's sentence has it, word for word (a28:134–136;
+  f27:100–102), its "§4" being f27's, the report in two files, whose blind tables are written beside G-FID-s's
+  records (f27:140–141):
+
+  > a `fidelity-binomial` pause is ruled from the monitor's counts and, of G-FID-s's blind tables (§4), the paused tile's own arms, kinds and directions, opened by the seat's ruling and no further; the campaign's records stay unopened.
+
+- **C, on levels** (Code's reading (d), b28:142, standing by Q4): every comparison with C is on levels and strict,
+  a yoke's re-run's margin difference included, so a single trial, a re-run's margin difference or an identity
+  block whose level passes level 40 pauses (`fidelity-ceiling`, `identity-bound`). `fidelity.py`'s head still calls
+  the reading "strikable" (fidelity.py:16; the BUILD's entry, `a1a2186`, "Declared"); from v1.1's commit it stands.
+- **Two terms the code applies** (Code's readings): a level's midpoint goes up, exact on the float's value
+  (fidelity.py:100; reading (a) of Code's block of 2026-12-27 on the false pauses,
+  `results/raw/2026-12-27_s-gfid-false-pauses_code-to-design.md` (`604b413b…bbd2`, 168 lines), its line 145,
+  standing, f27:103); and a non-finite trial counts in its tile and is above nothing (runner.py:33, :210–223;
+  s_analyze.py:1806–1814), as v1.0's monitor counted every trial with a fidelity block in its tile
+  (runner.py:145–154 at `ac13e4b`). The like reading for G-FID-s's report was put to the seat in the entry at
+  `4944193` ("Code's further readings, for the seat": a nonfinite trial "counts in n") and has no answer on record;
+  for the campaign's tile it is put now (Code's block to the seat). A non-finite read pauses at once (`nonfinite`),
+  so it bears only on a tile that closes in that same call or after a ruled resume (runner.py:212–227, :370–378,
+  :408–411).
+- **The rule against the campaign** (a28:54–60, a28:102–106): the count at which each of the campaign's 31 tests
+  fires, in the run's order, from `run_order()` and K18's draws: 44, 44, 44, 42, 40, 40, 40, 40, 40, 40, 36, 36,
+  36, 37, 37, 36, 37, 37, 36, 36, 37, 37, 36, 37, 37, 36, 37, 37, 36, 36, and 30 at the tail (`th`; the BUILD's
+  self-test holds them as a known answer). The seat's item 6 (a28:21–22), verbatim:
+
+  > **The rule is not re-tuned on its numbers.** It pauses a sound campaign with chance 0.0004 to 0.0013, where 0.01 was the aim. The null's width costs that; its words were fixed on 2026-12-27 before any number, and they stay.
+
+- **Where the rule lives** (Code's readings (b) and (c), b28:136–141, standing; (b) as built, v1.1 §7): once in
+  the package, `valence_core/s/fidelity.py`
+  (`fb702bf202358714f6238e23f36707e59e20c64aeeed81bdcfce9282dd04db04`), which
+  the campaign's monitor (runner.py:31–40), the driver and G-FID-s's report use; the identity's form check is the
+  schema's own (`fidelity_rule_problems`, schema.py:686, called at :767), so that the analyzer, which imports the
+  schema, never loads fidelity.py (fidelity.py:8–11); once more in the analyzer, restated apart, importing none of
+  it. The campaign's identity is `s-identity-v4` (schema.py:61) and carries the rule as `fidelity_rule`;
+  `check_identity` refuses v1.0's rule at the campaign (schema.py:765–769). The report is `s-report-v3`
+  (runner.py:96; s_analyze.py:1345), whose `binomial_state` counts `above` in place of v1.0's `exceed_tau`
+  (runner.py:37–38, :250–255; s_analyze.py:1347–1349); N4's two forms of that state (L:1390–1407) stand.
+
+## v1.1 §3. D_s
+
+- D_s 2026-12-31 (v1.0 §3, L:263–267) was met by v1.0's commit, `1ed724a`, committer date 2026-12-20: s is locked,
+  and NOT-RUN by D_s (v2:94's first limb; v2:125) is out of reach. v2:94's second limb, "or the unit produces no
+  arm's full read set", stands (s_analyze.py:580–581). v1.1 does not move D_s, and its own commit date decides
+  nothing under it (Code's reading). The analyzer's four NOT-RUN Clock causes still name LOCK-s v1.0
+  (s_analyze.py:575–579), which met D_s (the BUILD's entry, `a1a2186`, "Declared").
+
+## v1.1 §4. The hashes of record
+
+- **The box's pins** are v1.0 §4's (L:271–284), unchanged: `pod_id` `emw1e4embiwe9b`, `backend_identifier`
+  `8264f719efd347a9`, `weights_sha256` `36f05404dc39ec1759e711f560dc41dcb155f10c0230b671ded9b597fc830fdb` and the
+  characterization's identifier `4ed3f2c70fe8afbf` (s_sessions.py:86, :98, :103, :94). G-FID-s ran on them (its
+  close, `86779db`), and the numbers of v1.1 §2 are this box's: sitting 3 runs on G-FID-s's pod session under
+  ledger (90), and a box change before it runs G-FID-s again and re-sets the numbers in a new lock version
+  (a27:35–37; a28:161–163).
+- **The sha256s, whole:**
+
+| what | sha256 | where else it is pinned |
+|---|---|---|
+| the package, `valence_core/s` (m's form) | `4c9baf41cdd24f41d5ce152af9d80cf9aaceb3c98dfd157ec76e49e6594ee6a4` | hx:1; rp:39 |
+| its closure (eleven files) | `287b112e5d2e07aa5cb47b4f1ed6ea6bf01fcbb8baf455fc2020b5832fad7d89` | hx:13 |
+| the driver, `scripts/s_sessions.py` | `27b0c6a1bc575057929bd4d71883590b22604904035d9a7605c6b7e590468da7` | rp:40 |
+| the analyzer, `scripts/s_analyze.py` | `ffac183f48e30e92f38ac8fed4c22265c5777641a0637e2ff0a7ef439e923176` | the BUILD's entry, `a1a2186` |
+| the ids' manifest, `data/s/ids/MANIFEST.json` | `6f4f4d8b44cd0bd5a92d1c2f8148a0870e797a0944c6231ef21e88313937fb26` | `IDS_MANIFEST_SHA256`, s_sessions.py:112 |
+| the rule's module, `valence_core/s/fidelity.py` | `fb702bf202358714f6238e23f36707e59e20c64aeeed81bdcfce9282dd04db04` | rp:37 (the seat's Q3, term 3) |
+| G-FID-s's stage module, `valence_core/s/gfid.py` | `d931682add98a9e57cc3416c8e10c71650097596a857801586d3fc93119748b3` | rp:38 |
+| G-FID-s's readable report, `data/s/gfid/gfid_report.json` | `5c08e1fc37a163cda7a05fb45b20767a4ee6f2d330a22380db92f35c91ad198c` | `GFID_REPORT_SHA256`, s_sessions.py:141 |
+| G-FID-s's list of record | `0e5c485e28a3b96c6ffea87815999b4a134fa7905b1d100f6012dc7dfe55f6bf` | the close's entry, `86779db` |
+| LOCK-s v1.0 as committed, `LOCK-s.md` at `1ed724a` | `bbfd3a7bfe426375672d5e5ab510e46a838bf16db91b6c506957c3f8a250a356` | `LOCK_V10_SHA256`, s_sessions.py:139; `GFID_LOCK_SHA256`, schema.py:80 |
+
+  G-FID-s's list of record is `results/raw/2026-12-28_s-gfid-chain-v2_gfid_record.sha256` (62 lines; the close's
+  entry, "The raws"), to which `gfid-rederive` held its inputs (rq:25–28).
+- **The package at this lock:** its thirteen modules, the driver and the analyzer, each file's sha256, line count and
+  last commit at this HEAD (a tool's); the package's sha256 is m's form over the thirteen, as `hashes` prints it
+  (hx:1). Since v1.0's manifest (L:302–315) two modules are new, `gfid.py` and `fidelity.py`, and six changed,
+  `guard.py`, `plans.py`, `records.py`, `runner.py`, `schema.py` and `selftest.py`, with the driver and the
+  analyzer; the package's sha256 went from v1.0's `6c9bf2d7…b670` to `14b81969…f726` at `4944193`, G-FID-s's
+  package, and to the one above at `a1a2186`, the BUILD.
+
+| since v1.0 | path | sha256 | lines | commit |
+|---|---|---|---|---|
+| unchanged | `valence_core/s/__init__.py` | `790012d52e289770ea23493fbf997d44d5ee6a948b9f8b8e7534da9b72bc4ccc` | 6 | `f4cb744` |
+| new | `valence_core/s/fidelity.py` | `fb702bf202358714f6238e23f36707e59e20c64aeeed81bdcfce9282dd04db04` | 370 | `a1a2186` |
+| new | `valence_core/s/gfid.py` | `d931682add98a9e57cc3416c8e10c71650097596a857801586d3fc93119748b3` | 505 | `a1a2186` |
+| changed | `valence_core/s/guard.py` | `ed09117ab790655e831871e8861cedb70b98ca37849db3be8dfd2ecd89c380e4` | 156 | `a1a2186` |
+| changed | `valence_core/s/plans.py` | `f70bc22e1b22d0e4abedf89ee00fed425b817b9cf1b20d8fbf19c3b6b45073cd` | 103 | `4944193` |
+| unchanged | `valence_core/s/primitive.py` | `d28f42cd230d7ecff286834352d94c7f19cdf22ca1656a00aedf8687913779bc` | 425 | `15ddd59` |
+| changed | `valence_core/s/records.py` | `4d6fc3b15e45c3192de17eec19d642a00e1c688125f49f2a41551f0ee091534d` | 426 | `4944193` |
+| unchanged | `valence_core/s/render.py` | `e82c073e4708d656c9b0b0f03c5961d671888c0675f952cb80e1165946f5deb3` | 217 | `f4cb744` |
+| changed | `valence_core/s/runner.py` | `89664f59d8f271e2639cb63483db0520cee158e165a4fe8fc87bf4788fd8e663` | 674 | `a1a2186` |
+| changed | `valence_core/s/schema.py` | `14349fd89da133712cb0bed1329168298ce02e2072ac3a6bdc96b726d4ee2617` | 836 | `a1a2186` |
+| changed | `valence_core/s/selftest.py` | `93e24291f1c6825a13161ae18f54cbe55b9b2adce2330fc7f718c640f0f000bc` | 2,485 | `a1a2186` |
+| unchanged | `valence_core/s/session.py` | `f5f88b388f96d2956d19cae162c0fdc5f7d99e771fc2bfe87ef5bba19f6632ca` | 217 | `f4cb744` |
+| unchanged | `valence_core/s/testing.py` | `319b95ce4a7d81221540dc6837435b12937dc5b815aa6e519c6e23f219ef8508` | 155 | `15ddd59` |
+| changed | `scripts/s_sessions.py` | `27b0c6a1bc575057929bd4d71883590b22604904035d9a7605c6b7e590468da7` | 4,270 | `a1a2186` |
+| changed | `scripts/s_analyze.py` | `ffac183f48e30e92f38ac8fed4c22265c5777641a0637e2ff0a7ef439e923176` | 5,608 | `a1a2186` |
+
+- **The closure** is v0.1's and v1.0's: its eleven files unchanged (hx:2–12), its sha256 above (hx:13).
+- **The analyzer:** `EXPECTED_CHECKS` is 202 (s_analyze.py:5501; 175 at v1.0); `CODE_FORMS_SHA256` is unchanged,
+  `6b9ef82e5529b2b3d1ba6df4ab9bbaf4dbd16ef4ed6b5b57629e00f13fd3698a` (s_analyze.py:604). G-ANL-s's artifact of
+  record stays `data/s/gates/G-ANL-s.json`, at `d38c004`, sha256
+  `5b8de89251f1de035538cbd41db383e24b7f1a49abe5e9ff987dc6f2441ac9b6`, until G-ANL-s runs again on the restated
+  monitor (v1.1 §13).
+- **The lock's own `lock_sha256`:** from its commit this file's committed sha256 is the campaign's, and v1.1's
+  entry names it, as v1.0's did; v1.0's is G-FID-s's identity's (`GFID_LOCK_SHA256`) and the pin of v1.0 as
+  committed (`LOCK_V10_SHA256`, which the driver compares with the whole file, s_sessions.py:791); v0.1's is
+  G-TIME-s's and G-VER (s)'s (L:320–322).
+
+## v1.1 §5. G-FID-s and the re-derivation (the PI's item 4)
+
+- **G-FID-s,** the fidelity calibration (r26 §4.1), ran COMPLETE under v1.0 as committed: 393 of 4,928 trials above
+  TAU (the close, `86779db`). Its readable report, `data/s/gfid/gfid_report.json`, the seat read in full and
+  recounted (a28:3–8, a28:12–14); its records and its blind tables stay blind until s's VERDICTS (a27:21–23;
+  f27:25–27), listed by its list of record (v1.1 §4).
+- **The re-derivation** (the seat's Q3 (a) on its four terms, a28:112–124; the PI's item 4, rt:18): once,
+  model-free, on the laptop, in the coordinating session's window, at the BUILD commit `a1a2186`: the stage's own
+  code, `scripts/s_sessions.py gfid-rederive --out`, read G-FID-s's records and the committed list, wrote the report
+  again outside the repository, compared it byte for byte with `data/s/gfid/gfid_report.json` and printed `EQUAL`,
+  exit 0, nothing on stderr (rp:10–16). The request (`rq`) and the report (`rp`) are committed at `5fe8627`. The
+  code at the run, the window's report's §3 (rp:36–40), verbatim:
+
+```text
+HEAD a1a21869d6bf0a602c28a030727065d53d8a681c, before and after the run; tracked files changed: 0, before and after
+fb702bf202358714f6238e23f36707e59e20c64aeeed81bdcfce9282dd04db04  valence_core/s/fidelity.py
+d931682add98a9e57cc3416c8e10c71650097596a857801586d3fc93119748b3  valence_core/s/gfid.py
+4c9baf41cdd24f41d5ce152af9d80cf9aaceb3c98dfd157ec76e49e6594ee6a4  the package valence_core/s, by guard's own function
+27b0c6a1bc575057929bd4d71883590b22604904035d9a7605c6b7e590468da7  scripts/s_sessions.py
+```
+
+- **Term 3** ("the window's report names the module's sha256, and v1.1's commit holds those bytes", a28:122–123):
+  the four are v1.1 §4's, HEAD's at `5fe8627`; no file of the package, the driver or the analyzer has changed since
+  the BUILD. If the module changes before v1.1's commit, the comparison runs again (a28:123; the entry at `5fe8627`,
+  "What ran").
+- **What it shows** (the entry at `5fe8627`, "What it shows"): v1.1's module gets from the same records what the
+  stage got, the same counts above TAU, p0 and ρ; it says nothing of the box, or of the rule's fitness for the
+  campaign.
+
+## v1.1 §6. v1.0's campaign, superseded (the PI's items 2, 5 and 6)
+
+- **Pause 0** (`s24`): v1.0's campaign ended at its first tile, `fidelity-binomial`, 29 of 160 trials above TAU in
+  C and Cs (r26:31–36), its report `664333629e4f3724d856cb7f04014431771a76ad4fc96b69bb863147a8d60ab3`
+  (`V10_REPORT_SHA256`, s_sessions.py:148). The seat's ruling of 2026-12-26, Q1 (r26:105–106), verbatim:
+
+  > **Q1.** Neither. Pause 0 stands unruled in v1.0's report, which is closed by v1.1's entry; no ruling file is written (`runner.py:504–509` is not exercised).
+
+  The first case of r26's §4.3 holds (a28:15–17, a28:89–101): pause 0 was the rule's calibration. Pause 0 is closed
+  by v1.1's entry; the campaign's 1,519 records are never read for it; the confined tool (Q3 of `s24`) is not
+  built (the PI's item 2, rt:16).
+- **v1.0's tile under v1.1's null** (the PI's item 6, rt:20; a28:61–66): C's 16 sessions with Cs's sessions 5 and 8
+  joined to theirs, clusters of 18, 16 and fourteen of 9 trials, on the unsteered group's p0 and ρ: P(K ≥ 29) is
+  **0.1166**, 0.116620 in exact fractions, and the tile fires at 44. Code's block had 0.1170 (b28:19): "Code's tool
+  had printed 0.117, and the next one padded it" (the notes entry at `8583a7e`, "The figure"). Code's recount by
+  v1.1's module, in exact fractions (`fidelity.cluster_pmf` and `fidelity.tail`), gives 0.116620, the seat's
+  figure. v1.1's entry names the computation.
+- **The records set aside** (Q4 (f)). The seat's ruling, §4.4 (r26:97–101), verbatim:
+
+  > **4.4 The records of v1.0's campaign.** Archived blind at the close's hashes (the list of record's 6 files and the report `66433362…0ab3`, as the chain record of 2026-12-24 lists them), never opened, superseded by v1.1's entry; the store under `data/s/ckpt/campaign` is moved aside by Code, not deleted, so that v1.1's first invocation writes a fresh identity. Sitting 3 is the campaign's first sitting under v1.1: restart test, `site` if the box changed, the chain's checks, the campaign from read 1, under v1.0 §8's form otherwise (one sitting, every arm, no looks, the auto-stop).
+
+  The seat's note under Q4 (f) (a28:137–138), verbatim:
+
+  > (f) stands. The moved-aside files stay under `data/s/ckpt/` and `data/s/reports/`, so WORKFLOW v2.0 §3.2 still covers them, and v1.1's entry lists them by sha256 from the close's list of record (the ruling's §4.4).
+
+  Before v1.1's commit, in a window, the driver's `aside` (s_sessions.py:2243) moves v1.0's store and its report to
+  `data/s/ckpt/campaign_v1_0` and `data/s/reports/campaign_v1_0.json` (s_sessions.py:149–150), in the index, blob
+  ids and modes kept, and in the working tree, after holding HEAD's tree, the index, every blob's bytes and the two
+  paths' files in the working tree to v1.0's list of record (`aside_plan`, s_sessions.py:2125, :2188–2198): the raw
+  `results/raw/2026-12-24_s-s11-chain-v2_campaign_list.sha256`, 6 lines, committed at the close `7311dbc`, sha256
+  `bf2c1bb7acce150a3dbc9af409b67fd81d9808268417dfa6ebe7197684fe70b3`, whose lines are the store's five files and
+  the report itself, the ruling's "6 files and the report" (the BUILD's entry, "Declared"). The list is an open
+  raw, one of sitting 2's READ files (`results/raw/2026-12-20_s-s11-set-v2_chain_note_v2.md`, `e4d9c1a6…d7dc`,
+  593 lines, its line 314). Its end line begins "ASIDE 6 of 6 EQUAL to the list of record" (s_sessions.py:2268–2269),
+  one line per blob before it (its mode and blob id, no path). Only that code, the stage's own (WORKFLOW.md:42),
+  opens, lists or names in an argv anything under the two paths. The ruling's §0 has the records "listed by hash
+  in v1.1's entry" (r26:20–21),
+  the seat's note "by sha256 from the close's list of record" (a28:137–138): v1.1's entry gives the list's six
+  sha256s whole, in the list's order, beside `aside`'s six blob lines (v1.1 §11 (8)).
+- **The volume:** nothing is renamed; sitting 3 runs in a new copy (Code's reading (f), b28:144–146, standing).
+
+## v1.1 §7. The readings now standing (the PI's items 3 and 5)
+
+- **The TAU/4 row** (Q2 (a); the PI's item 3, rt:17): A9's row stays on the record's raw flag, descriptive, as
+  v1.0 has it (L:1255–1268, `arm_status`'s words). The seat's Q2 (a28:107–111), verbatim:
+
+  > **Q2 — (a).** The TAU/4 row is the analyzer's (A9, in `arm_status`'s words, LOCK-s v0.1 §7): pre-registered on the record's raw rel, descriptive, with no sentence (the block's Q2). v1.1 amends the fidelity rule and the monitor's restatement. It does not re-define an analysis row once the calibration's numbers are in. Raw and levels can part only for a trial within a hair of TAU/4 × scale; at TAU the two counts are equal in every group (78, 87, 228).
+
+  Two places in `s_analyze.py` still give Q2 "at Code's default" (s_analyze.py:220–221, a comment, and :2636, the
+  text of reading A9, which the analyzer binds in its outputs); the seat's answer is that default, so no code
+  changes (the BUILD's entry, "Declared").
+- **Code's readings (a) to (g) of 2026-12-28** (b28:133–147) stand, Q4 (a28:20, a28:125–138), with the seat's
+  notes on (a) (v1.1 §9), (c) (v1.1 §2) and (f) (v1.1 §6). Verbatim:
+
+  > - (a) `LOCK-s.md` itself goes to v1.1, as v0.1 went to v1.0: v1.1's part on top, v1.0's text below it unchanged, and
+  >   every reader of the lock reads v1.1's part alone. v1.0's report is closed by v1.1's entry (the ruling of 2026-12-26,
+  >   §5, Q1).
+  > - (b) The rule is written once in the package, in a module the monitor, the report and the schema share, and once more
+  >   in the analyzer, on its own. `fidelity_rule` is the report's, field for field, and the lock, the identity and the
+  >   analyzer are each held to it.
+  > - (c) The record keeps its form: its flags above TAU and TAU/4 are n's raw ones and descriptive. The branch's flag, on
+  >   levels, is computed where it is used. C is the bound in the record's identity block, and a pause is decided on
+  >   levels.
+  > - (d) Every comparison with C is on levels and strict, the margin difference of a yoke's re-run included.
+  > - (e) The draft carries the seat's sentence on a `fidelity-binomial` pause (raw `d5715655…133f`, §2, Q3).
+  > - (f) v1.0's store and report are moved aside in the repository by the stage's own code, each file held to the close's
+  >   list of record, before v1.1's first invocation (the ruling, §4.4). On the volume nothing is renamed: sitting 3 runs
+  >   in a new copy.
+  > - (g) G-ANL-s runs again on the restated monitor; the old artifact is kept under a dated name.
+
+- **(b) as built** (Code's reading): the module is shared by the monitor, the driver and G-FID-s's report; the
+  identity's form check is the schema's own (`fidelity_rule_problems`, schema.py:686), so the schema does not share
+  the module (fidelity.py:8–11; v1.1 §2, "Where the rule lives"). The seat let (b) stand in its words (a28:20); the
+  BUILD's entry lists the form check under `schema.py` ("s-identity-v4 carrying the rule, its form check") but does
+  not say that this departs from reading (b), and Code's block to the seat declares it.
+- **The readings v1.0 put of record** (v1.0 §6, §7 and §11, L:359–414 and L:528–566) stand, save the sentences
+  v1.1 §10 names.
+- **Code's readings in this draft** are v1.1 §11's, each the seat's to strike.
+
+## v1.1 §8. Sitting 3 and v1.0 §8
+
+- **What it is** (r26:99–101, quoted in v1.1 §6): the campaign's first sitting under v1.1, from read 1, on a fresh
+  store, after the restart test and the chain's checks; on G-FID-s's pod session (ledger (90); a27:35–37); its
+  start on the PI's word, the pod session's hourly price first (the PI's item 8, rt:22).
+- **`site` has no case under this lock** (Code's reading). r26's clause, "`site` if the box changed", and the PI's
+  item 10 of 2026-12-26, "a new box runs `site` again" (rt26:32), are of 2026-12-26; a27's Q8 of the day after
+  makes a box change before sitting 3 a new run of G-FID-s and a new lock version (a27:35–37), and the PI's item
+  13 of 2026-12-27 routes it so (rt27:37–38). `site` asks for the form `v0.1` (s_sessions.py:1486) and refuses at
+  this lock (v1.1 §12). The pod is stopped and starts again; the test is a27's (a27:128–131), verbatim:
+
+  > Sitting 3 runs on G-FID-s's pod session under ledger (90) (a restart under the respawn protocol's two PASSes is one session); a different `backend_identifier` or pod before sitting 3 is a box change, G-FID-s runs again on it, and the numbers are re-set in a new lock version.
+
+- **What it takes over from v1.0 §8** (L:416–440), by r26 §4.4's "under v1.0 §8's form otherwise" and a27 §3's
+  "What stays v1.0's" (v1.1 §2):
+  - v2:82 (L:420): one pod session, every arm, no looks; raws and checkpoints committed before the pod stops, and
+    no ignore rule against them at that commit (L:434–435); the captures copied to the laptop with hashes at the
+    close (L:436–437);
+  - sitting 1's five-number form (L:424);
+  - the auto-stop after a clean copy-back, in the PI's words, quoted in the grant (L:428–432);
+  - the end states and their rulings (L:438–440): a PAUSE ruled after the sitting from the report, the raw's
+    per-call line at its launch index and the lock's bounds, now v1.1's, a `fidelity-binomial` pause as v1.1 §2's
+    sentence has it; a CAP final under this lock (v1.1 §1); a STOP a block to the seat.
+- **What it does not take over:** the figures the PI's item 7 of 2026-12-19 routed for v1.0's sitting, the rental
+  30 h and the end-wait budget 86,400 s (L:41–44; L:422–425; L:254–256), which amended v0.2 §0.9 (5)'s pod budget
+  of 8 h (v2:33, quoted at L:1572) for that sitting; nor their change for sitting 2. The PI's routing of
+  2026-12-23, item 3 (rt23:22–26), took the seat's block of 2026-12-21, item 5 (a21:95; a21:56–57): the end-wait
+  budget 100,800 s (28 h) in one wait, sitting 1's form when it passes, the abort's wait 120 s, the rental 30 h,
+  the auto-stop once the close's commit has landed; sitting 2 ran on them (`7311dbc`). The seat's reason (a21:55):
+  a run that reaches the cap takes about 25.9 h of wall time from the launch, past 24 h and inside the rental's
+  30 h; v1.1's cap is the same figure and changes no read. For v1.1 the PI has set the cap alone (rt:21). Of
+  sitting 3's five numbers, the fifth, the auto-stop, is taken over above, once the close's commit has landed
+  (v2:82; a21:95); the other four are the PI's word, asked in Code's block to the seat (its question 2) with
+  Code's default, sitting 2's four, and are not set here. The projection stands, v1.1 changing no read
+  (a28:140–141): 15,535,883 ms in the cap's measure, ≈ 15 h of wall time (v1.0 §2, L:249–252). A newer figure, by
+  Code's arithmetic: G-FID-s took 7,498 s of wall time (cg28:21) against the 104.6 min that G-TIME-s's formula
+  projected for it (p27:27–28, p27:217–219, p27:225), 1.19 times, while it used 46.4 min of the cap's measure
+  against 46.6 (a28:141–142). At that pace the arms' 13.99 h (L:249) take about 16.7 h, and a run that reaches the
+  cap about 30.9 h from the launch, past both the end-wait's 28 h and the rental's 30 h; the cap needs no change.
+- **Its start** (L:425, "once this file is committed and both sets are frozen"): once v1.1 is committed, G-ANL-s has
+  run again and both sets for sitting 3 are frozen, n-build's launch set v3 and the pod session's sitting set for
+  it, as sitting 2's two were (req20:33–35, req20:148–149; a21:49) (v1.1 §13).
+
+## v1.1 §9. The lock's line, and the part a reader reads
+
+```text
+lock: LOCK-s v1.1
+```
+
+- One whole line, alone in a `text` fence, as v1.0's (L:444–446), and no route line. The seat's note under Q4 (a)
+  (a28:126–129), verbatim:
+
+  > (a) stands. For the draft: v1.0's text below is v1.0's file byte for byte (the lower part hashes to `bbfd3a7b…a356`, by tool), and the draft names the line at which a reader stops. v1.0's text holds a `cap_ms` line and a lock line of its own, so v1.1's reader counts both in v1.1's part alone, with a self-test case for each.
+
+- **The part:** the lines above v1.0's title line, which the file holds exactly once (`fidelity.lock_part`,
+  fidelity.py:296); a reader of v1.1 stops at line 727. At the campaign the driver's `cap_of_lock` in the form
+  `v1.1` (s_sessions.py:175–199) asks of the part its whole line `lock: LOCK-s v1.1` and its one cap line;
+  `rule_of_v11_lock` (s_sessions.py:812) the rule's lines and G-FID-s's report named, its path and its sha256;
+  `box_prepare` (s_sessions.py:1038–1041) the package's, the closure's and the driver's sha256s named whole.
+  `lock_form_of` (s_sessions.py:784), which names a lock's form from its bytes, has the self-test alone for its
+  callers (s_sessions.py:588, :3484). The analyzer's `verdicts` asks of it, through `lock_problems`
+  (s_analyze.py:2314) and `lock_v11_part` (s_analyze.py:2234), the whole line, the analyzer's sha256, the report's
+  path and sha256, and the rule's lines equal to the identity's rule. The self-test's cases for each line below
+  (`results/raw/2026-12-28_s-v1_1-package_selftest.txt`, its lines 518–524): v1.0's cap line not read, v1.1's line
+  refused where it stands only below v1.0's title.
+- **Counted by tool** (stripped lines): in v1.1's part, one `lock: LOCK-s v1.1`, one line beginning `cap_ms`,
+  eleven beginning with the rule's word; in the whole file also v1.0's cap line (L:118), v1.0's lock line (L:445)
+  and v0.1's (L:1758), which no reader of v1.1 takes.
+- **The two readers differ in strictness** (`ag`): a lock that names G-FID-s's report without backticks is accepted
+  by the driver and refused by the analyzer. This file names it in backticks, and both read it.
+
+## v1.1 §10. What changed
+
+Each sentence of v1.0's text, and of v0.1's that v1.0 left standing, that v1.1 no longer holds to, by its line
+below (`L:N`), with what moved it; v1.0 §10 (L:454–526) stands for what v1.0 changed of v0.1, save its items
+listed below. A line that stands with v1.1's values read into it (C, the lock, its sha256) is listed where the
+value is the sentence's point.
+
+- **v1.0's text:**
+  - **L:3–4, v1.0's status:** v1.1's commit supersedes v1.0 for the campaign.
+  - **L:6–14, v1.0's drafting paragraph,** "No stage has run under this file": history; sitting 2 and G-FID-s have
+    run under v1.0 since (v1.1 §5, §6).
+  - **L:41–44, the PI's item 7 of 2026-12-19,** the sitting's rental [30 h], its end-wait budget [86,400 s] and
+    "the start on the PI's word once v1.0 is committed and both sets are frozen": v1.0's sitting's, its end-wait
+    100,800 s at sitting 2 (rt23:22–26); of sitting 3's five numbers, the auto-stop is taken over and the other
+    four are the PI's word (v1.1 §8).
+  - **L:54, the seat's list for v1.0, item 1,** "the line `cap_ms: 28800000` (or the PI's figure), exactly once":
+    once in v1.1's part (v1.1 §1, §9).
+  - **L:56, the same list's item 3,** the package `6c9bf2d7…b670`, the driver `8b99436d…f5d7`, the analyzer
+    `a3708492…d593`, and "v1.0's committed sha256 in the campaign's": as L:286–295 and L:320–323 below.
+  - **L:58, the same list's item 5,** "(b) `s-identity-v3` at step 8" and "(d) v0.1's sha256 for G-TIME-s and G-VER
+    (s), v1.0's for the campaign": as L:366–368 and L:370–371 below.
+  - **L:61 and L:81,** "Nothing else of v0.1 changes" (sit:69): v1.1 §10's second half lists what more of v0.1
+    v1.1 no longer holds to.
+  - **L:114–124 and L:130,** v1.0's cap as the campaign's, its line (L:118) and its source (the PI's item 4 of
+    2026-12-19), and Q3's form ("exactly once in the file"; the campaign command "requires the whole line `lock:
+    LOCK-s v1.0`"): the campaign's cap is v1.1's line, the same figure on the PI's item 7 of 2026-12-28 (rt:21),
+    read in v1.1's part alone with its own lock line (v1.1 §1, §9; Q4 (a)); the file holds two cap lines and three
+    lock lines.
+  - **L:132–152, `cap_of_lock` as v1.0 quotes it** (s_sessions.py:122–138 at `ac13e4b`): at this HEAD
+    `cap_of_lock(lock, lock_sha256, form)` (s_sessions.py:175–199), its form `v1.1` reading v1.1's part.
+  - **L:154–155,** "A tool counted this file's lines, v0.1's text below included, that begin `cap_ms` ...: 1": in
+    this file two, v1.1's and L:118; in v1.1's part one.
+  - **L:168–169,** "the analyzer, unchanged (v1.0 §4)": the analyzer is restated (v1.1 §4); "does not cross-check
+    the two" holds (v1.1 §1).
+  - **L:249–256 and L:261,** "the sitting's rental **30 h** ... and the end-wait budget **86,400 s** (24 h)", and the
+    seat's paragraph it quotes, "**30 h**" and "**end-wait budget 86,400 s (24 h)**": routed for v1.0's sitting,
+    the end-wait changed for sitting 2 (rt23:22–26); not sitting 3's figures (v1.1 §8).
+  - **L:286–295, the five sha256s:** the package's (L:291), the driver's (L:293) and the analyzer's (L:294) are
+    v1.1 §4's; the closure's (L:292) and the ids manifest's (L:295) stand.
+  - **L:297–300 and L:302–315,** "The package at this lock: its eleven modules and the driver" and their manifest:
+    thirteen modules, the driver and the analyzer at v1.1 §4's sha256s.
+  - **L:320–323,** "this file's committed sha256 is the campaign's (v1.0 §12)": v1.1's is (v1.1 §4, §12).
+  - **L:366–368, (b),** `s-identity-v3` as the campaign's form (schema.py:42 at `ac13e4b`): the campaign's identity
+    is `s-identity-v4` (schema.py:61), carrying v1.1's rule (Code's pre-read §8 line 2, "IDENTITY_SCHEMA bumped",
+    p27:250, carried by a27:41–44).
+  - **L:369, (c),** "One lock line: v1.0 §9.": one in v1.1's part (v1.1 §9).
+  - **L:370–371, (d),** "the campaign's identity will hold this file's (v1.0 §12)": sitting 2's did, and that
+    store is set aside (v1.1 §6); sitting 3's holds v1.1's.
+  - **L:375–378, (f):** the clause stands in the same words at this HEAD's runner.py:231–232, with a sentence after
+    it ("Under a rule the tile fires iff its clusters' exact tail is at most alpha."), runner.py:43–44 and
+    selftest.py:767; the lines moved with the BUILD.
+  - **L:422–425,** the PI's amendment for v1.0's sitting, "the rental 30 h; the end-wait budget 86,400 s" and "the
+    start on the PI's word once this file is committed and both sets are frozen": the end-wait 100,800 s at
+    sitting 2 (rt23:22–26); v1.1 §8.
+  - **L:438–440,** "a CAP is final under this lock" and "the lock's bounds": v1.1's, for sitting 3 (v1.1 §8).
+  - **L:444–452, v1.0's lock line and what each reader asks of it:** v1.1 §9.
+  - **L:467–469, v1.0 §10's item on v01:667,** "the name is `"s-identity-v3"`": `s-identity-v4` (v1.1 §2;
+    L:366–368 above).
+  - **L:484, its item on v01:743–745,** "`cap_ms` in v1.0 §1": v1.1 §1.
+  - **L:492–495, its item on the package,** "the package is `6c9bf2d7…b670`" and the files "stand at step 8's
+    sha256s": the package and the driver are v1.1 §4's; "The closure's eleven files do not change" holds.
+  - **L:496–498, its item on v01:961,** "for the campaign's sitting the PI amended §0.9 (5)'s budget to the
+    sitting's rental, 30 h, with the end-wait budget 86,400 s": v1.0's sitting's, the end-wait changed for sitting
+    2 (rt23:22–26), not sitting 3's (v1.1 §8).
+  - **L:570–577, v1.0 §12:** its committed sha256 "is the campaign's lock"; the campaign's form "v1.0"
+    (s_sessions.py:1666 at `ac13e4b`); "Nothing in the code pins v1.0's sha256, so no driver change follows this
+    commit": v1.1's sha256 is the campaign's lock, through the form `v1.1` (s_sessions.py:1916); v1.0's sha256 is
+    pinned now (s_sessions.py:139; schema.py:80); nothing pins v1.1's own (v1.1 §12).
+  - **L:585–605, v1.0 §13, what follows:** done, v1.0 committed (`1ed724a`), its launch set, sitting 2 ended at
+    pause 0 (the close, `7311dbc`); what follows is v1.1 §13.
+  - **L:609–610,** "v1.0 is of record": v1.1 is, over v1.0's text and v0.1's (this part's last line).
+- **v0.1's text** (L:612–1893):
+  - **L:635 and L:670,** v2:74's "TAU and the identity bound (inherited)", as v0.1 carries it: TAU is n's still;
+    the identity bound is C = max(0.25, 2 × L₅) from G-FID-s, 0.3125 nat (Q9, a27:132–139; the PI's item 12 of
+    2026-12-27, rt27:36; Code's block to the seat, its question 3). v2:54's "the d = 0 reads against the identity
+    bound (LOCK-n §8, L:898–906; C = 0.25 nats)" stands in PROPOSAL-s v0.2 alone, in no line of `LOCK-s.md`; v1.1
+    no longer holds to it either: the identity bound is the one above.
+  - **L:642,** the seat's list of 2026-12-06, "the analyzer `a3708492…d593`" and "the record and report forms
+    `s-read-v2`, `s-report-v2`": the analyzer is v1.1 §4's; the report's form is `s-report-v3` (runner.py:96); the
+    record's stands (Q4 (c)). Its "`s-identity-v2`" v1.0 moved to v3 (L:467–469); it is v4 (v1.1 §2).
+  - **L:643,** "Q5's tiles of 160 trials, the tail at COMPLETE or CAP, p0 = 1/26, α = 0.01" and "beyond C the
+    ceiling's pause": the tile and the tail stand; p0 is per group and α 1/3100 (v1.1 §2); C is v1.1's, on levels.
+  - **L:913,** `LOCK_LINE = "lock: LOCK-s v1.0"`: `"lock: LOCK-s v1.1"` (s_analyze.py:118).
+  - **L:1082–1084,** "C = 0.25 nats, the fidelity ceiling and the identity bound alike; p0 = 1/26; α = 0.01": C is
+    0.3125 nat, p0 per group, α 1/3100; TAU, its TAU/4 row and the tile of 160 trials stand.
+  - **L:1086–1095, the inherited constants:** at this HEAD schema.py:84–93, v1.0's rule (`FIDELITY_RULE_V10`) for
+    the stages before v1.1 and the self-test; not the campaign's.
+  - **L:1097–1099,** LOCK-n's "C = 0.25 nats": Q9's C (v1.1 §2).
+  - **L:1101–1108,** "The identity's `fidelity_rule` must be this, field for field": at the campaign the identity's
+    rule is v1.1's (schema.py:765–769, by `fidelity_rule_problems`, schema.py:686); v1.0's is refused there.
+  - **L:1116,** Q3 (c), "a difference in margin beyond the ceiling C fires the `fidelity-ceiling` pause": C is
+    v1.1's, on levels and strict (Code's reading (d)).
+  - **L:1120,** Q5's "p0 = 1/26, α = 0.01, the exact upper tail, as n's" and "rule 21 is met either way (an exact
+    binomial against a declared p0)": the tile's test is the exact tail of a sum of beta-binomials against declared
+    p0_g and ρ_g at α = 1/3100 (v1.1 §2); on rule 21, Code's reading v1.1 §11 (6).
+  - **L:1127 and L:1129–1131,** n's sentence's "exact binomial against p0 at alpha 0.01" and "the statistic, the
+    exact upper tail against p0 = 1/26 at α = 0.01, is n's": the statistic is v1.1's (v1.1 §2); the tile of 160
+    trials and the tail at COMPLETE or CAP stand.
+  - **L:1143–1154, `evaluate` at `87e8bcd`,** its L:1149 the binomial tail on p0: under a rule the tile fires iff
+    its clusters' exact tail is at most α (runner.py:230–248); the binomial is v1.0's rule's.
+  - **L:1160–1166 and L:1186–1187,** the analyzer at `a3708492…d593`, 4915 lines, `EXPECTED_CHECKS` 175, and
+    "G-ANL-s PASS, 649 tuples": the analyzer is v1.1 §4's, 5,608 lines, 202 checks; G-ANL-s runs again (v1.1 §13).
+  - **L:1212,** "the monitors' bars are §6's": v1.1 §2's.
+  - **L:1278, L:1280 and L:1285,** `IDENTITY_SCHEMA = "s-identity-v2"`, `STAGES` and `REPORT_SCHEMA =
+    "s-report-v2"`: `s-identity-v4` and `s-report-v3`; `STAGES` adds `gfid` and `selftest-gfid` (schema.py:63).
+  - **L:1333,** (c)'s rule, "the lock the campaign identity pins (... LOCK-s v1.0, v2:80)": v1.1, for sitting 3.
+  - **L:1354–1356, the HOLE filled at step 8,** `cap_ms` "from the lock its identity pins, v1.0's": v1.1's (v1.1
+    §1, §12).
+  - **L:1572 and L:1800–1801,** v2:33's "the cap itself is set at LOCK-s v1.0 after G-TIME-s" and v0.1 §16 (a)'s
+    "the campaign's cap is v1.0's": the campaign's cap is v1.1's, the PI's (rt:21; v1.1 §1).
+  - **L:1644–1645, K5's head,** "LOCK-n §7, §8 and §13 inherited whole": not C's value, nor the tile's test (v1.1
+    §2).
+  - **L:1648 and L:1654–1656,** K5's ceiling, "C = 0.25 nats", and its binomial, "exact upper tail against p0 =
+    1/26 at alpha 0.01": v1.1's C and its tile's test (v1.1 §2); K5's "160 launched reads" v0.1 had already made
+    160 trials (L:1129–1131).
+  - **L:1659–1668, K5's tiles,** "324 tiles" and "a tile of 9 trials fires at 3 or more above TAU, of 18 at 4, of
+    34 at 5, of 102 at 10": Q5's tiles of 160 trials had replaced them (L:1129–1131); the counts at which a tile
+    fires are v1.1 §2's 31.
+  - **L:1761–1763,** `verdicts` "asks of it the line `lock: LOCK-s v1.0` and the analyzer's sha256": v1.1 §9.
+  - **L:1766–1790,** `verdicts`' lock check and `lock_problems(text, asha)` at `87e8bcd`: `lock_problems(text,
+    asha, rule)` (s_analyze.py:2314), on v1.1's part.
+  - **L:1804–1807, v0.1 §16 (b),** the identity "becoming `s-identity-v3`": `s-identity-v4` (v1.1 §2; L:366–368).
+  - **L:1810–1812, (c),** "the whole-line form the analyzer asks of v1.0": of v1.1.
+  - **L:1820–1821,** "The campaign runs under LOCK-s v1.0's sha256, the analyzer's lock": v1.1's.
+  - **L:1856–1861,** "LOCK-s v1.0 supersedes it for the campaign (v2:80)" and "The campaign's identity carries
+    v1.0's sha256, its cap is v1.0's (c1:19)": v1.1's sha256 and cap (v1.1 §1, §12).
+
+## v1.1 §11. Code's readings in this draft, and what its commit closes
+
+- **Code's readings, for the seat** (each the seat's to strike at its read):
+  - **(1) The part.** v1.1's part is the text above v1.0's title line; every count of a line's form in v1.1 is of
+    that part; the lines below are v1.0's file as committed, read by nothing that reads v1.1.
+  - **(2) The status lines** at the commit (v1.1 §13) are Code's words, for the seat to set, as v1.0's were.
+  - **(3) The rule's lines** are generated from the report and every number of v1.1 §2 is the report's or the
+    seat's; Code typed none of them.
+  - **(4) D_s** was met by v1.0, and v1.1's commit is not bound by it (v1.1 §3).
+  - **(5) The anchors** of v1.0's text into code stand at `ac13e4b` and v0.1's at `87e8bcd`; v1.1 maps them anew
+    only where a sentence of v1.1 §10 turns on them. A full map, as v1.0 §10's last item made, is one tool run if
+    the seat asks.
+  - **(6) Rule 21** ("measured-base-rate classes bind by exact binomial vs declared p0", CLAUDE.md): v1.1's tile is
+    an exact tail against a declared null, p0_g and ρ_g, of which the binomial is the case ρ_g = 0 (a27 §3, f27
+    §3); Code reads rule 21 as met in that form, the seat having ruled the null (a27, Q3; f27, Q2 and Q3).
+  - **(7) The report's form,** `s-report-v3`, by the principle of amendment 2, "a form that changed says so in its
+    own name" (L:1293, L:1295); the identity's, `s-identity-v4`, by Code's pre-read §8 line 2 (p27:250).
+  - **(8) The aside in the entry:** v1.1's entry names v1.0's list of record by path and sha256 and gives the
+    list's six sha256s whole, in the list's order, from HEAD's blob, beside `aside`'s six blob lines (v1.1 §6), as
+    the seat's note has it (a28:137–138); the list is an open raw, a READ file of sitting 2.
+  - **(9) Sitting 3's five numbers:** the fifth, the auto-stop, is taken over, once the close's commit has landed;
+    the other four are carried neither from v1.0 §8 nor from sitting 2 (v1.1 §8), and Code's block, its question 2,
+    carries Code's default for them, sitting 2's four.
+  - **(10) `site`** has no case under this lock (v1.1 §8).
+  - **(11) The two terms the code applies** (v1.1 §2): a level's midpoint goes up; a non-finite trial counts in
+    its tile and is above nothing.
+  - **(12) Reading (b) as built** (v1.1 §7): the identity's form check is the schema's own.
+- **What the PI's routing of 2026-12-28 asks, and where:** items 1 and 5 (v1.1 §2, §6, §7 and §9); item 2
+  (v1.1 §6); item 3 (v1.1 §7); item 4 (v1.1 §5); item 6 (v1.1 §6 and v1.1's entry); item 7 (v1.1 §1); item 8
+  (v1.1 §13); item 9 was done in the notes commit `8583a7e`.
+- **Code's pre-read §8 lines** (p27:246–257), carried by the seat's item 9 (a27:41–44): 1, the rule (v1.1 §2);
+  2, the package (v1.1 §4); 3, the analyzer and its line, G-ANL-s again (v1.1 §4, §9, §13); 4, the pins measured
+  again and launch set v3 (v1.1 §4, §13); 5, the cap from 0 (v1.1 §1); 6, the repository's aside, blob ids in the
+  entry (v1.1 §6); 7, the volume renamed aside, which Code's reading (f) of 2026-12-28 replaced: nothing renamed, a
+  new copy (v1.1 §6); 8, sitting 3 (v1.1 §8).
+
+## v1.1 §12. How the campaign cites this file
+
+- **From its commit this file's committed sha256 is the campaign's lock.** `campaign` prepares through
+  `box_prepare` (s_sessions.py:974) in the form `v1.1` (s_sessions.py:1916): `LOCK-s.md` as HEAD's committed bytes
+  and their sha256, v1.1's part read as v1.1 §9 has it. The campaign's identity carries the sha256 as
+  `lock_sha256`, the cap as `cap_ms` and the rule as `fidelity_rule`; the analyzer's `verdicts` refuses a lock that
+  is not the one that identity names, and reads v1.1's part. Nothing in the code pins v1.1's own sha256, so no
+  driver change follows the commit.
+- **v1.0's store or report in place** is refused by name before G-VER (s) and the load: "aside first"
+  (s_sessions.py:1877–1891).
+- **What refuses at a HEAD whose `LOCK-s.md` is this file:** the v0.1 stages, `gver`, `site` and `gtime`, in the
+  form `v0.1`, at `LOCK_V01_SHA256` (s_sessions.py:1007–1012), whose records stand under v0.1; and G-FID-s, in the
+  form `v1.0-pin`, at `GFID_LOCK_SHA256` (s_sessions.py:1018–1021), whose records stand under v1.0. G-FID-s again,
+  on a box change before sitting 3 (a27:35–37; rt27:37–38), needs its own build and a new lock version (Code's
+  reading).
+
+## v1.1 §13. What follows
+
+- **Before the commit:** this draft's values-check, one blind check (WORKFLOW.md:56); the seat's read (the PI's
+  item 8, rt:22), the draft placed by the coordinating session.
+- **The commit, on the PI's word** (rt:22): `aside` in a window just before it (v1.1 §6); then one commit holding
+  `LOCK-s.md`, this file as the seat's read leaves it with its lines 3–4 replaced by these two lines (Code's words,
+  for the seat to set, as v1.0's were, L:592–598), `aside`'s moves as `aside` left them, and the entry, which names
+  this file's sha256, the six sha256s of v1.0's list of record (v1.1 §6) and `aside`'s six blob lines; the
+  commit's form is the coordinating session's:
+
+  ```text
+  **Status: LOCK-s v1.1 — COMMITTED at PROPOSAL-s v0.2 §8 step 11 (commit named in its entry), on the PI's word;
+  of record from that commit, superseding LOCK-s v1.0; the lock the campaign follows.**
+  ```
+
+  The drafting paragraph below them stays as history.
+- **Then** G-ANL-s again on the restated monitor, the old artifact under a dated name (Code's reading (g)); launch
+  set v3, whose next version names the package's version 4 and the driver `27b0c6a1…8da7`, read by the seat, and
+  the pod session's sitting set for sitting 3, both frozen before the start (v1.1 §8); sitting 3 from read 1 on
+  the PI's word, the pod session's hourly price first (rt:22); then G-READ-s from the captures and VERDICTS with
+  the seat's full read (v2:132's steps 12 and 13).
+
+---
+
+Where v1.0's text below, or the text it carries, differs from v1.1, v1.1 is of record.
+
 # LOCK-s.md — v1.0 (PROPOSAL-s's lock for the campaign, unit s; PROPOSAL-s v0.2 §3 "LOCK-s v1.0", §8 step 10)
 
 **Status: LOCK-s v1.0 — COMMITTED at PROPOSAL-s v0.2 §8 step 10 (commit named in its entry), by D_s 2026-12-31;

@@ -21,6 +21,135 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-29 — **s — step 11: LOCK-s v1.1 — COMMITTED (PROPOSAL-s v0.2 §8 step 11), on the seat's read of draft 3 and
+  the PI's word of 2026-12-29 ("Route as given"): `LOCK-s.md`, sha256
+  `d741bba27444c26e2c85b851cc542ef5987e380d1b0268dcf4d21a42a8e43759`, 2,619 lines, 223,934 bytes, is draft 3 with its
+  lines 3–4 replaced by the two status lines of its §13, as the seat set them. In the same commit `aside`'s moves put
+  v1.0's store and report under their archive names, blob ids and modes kept, and this entry closes pause 0. Nothing
+  ran on a model, the pod or the volume.**
+  - **Headline.** LOCK-s v1.1 is of record from this commit, superseding LOCK-s v1.0 (`bbfd3a7b…a356`, kept verbatim
+    as its lines 727–2619, v0.1's text within it); a reader of v1.1 stops at line 727, v1.0's title line. From this
+    commit `LOCK-s.md`'s sha256 is the campaign's `lock_sha256` (v1.1 §12). The cap is `cap_ms: 28800000`, its measure
+    from 0 in the fresh store (v1.1 §1). The rule is G-FID-s's report's (`data/s/gfid/gfid_report.json`,
+    `5c08e1fc…198c`): `rel`, TAU 0.017883544377937845, C 0.3125 nat (the ceiling and the identity bound), α 1/3100,
+    tiles of 160 trials; p0 and ρ by group: unsteered 79/578 and 0.0608, valence 88/1,090 and 0.0587, random 229/3,266
+    and 0.0413 (v1.1 §2). The base is `5fe8627`.
+  - **The authority.** The PI's routing of 2026-12-28, "Route as given"
+    (`results/raw/2026-12-28_s-gfid-numbers_pi-routing.md`, `52966907…1495`), on the seat's answers (`50e163eb…90c0`);
+    where v1.1 meets each of its items, v1.1 §11; its item 8: "the draft to the seat for its read; v1.1's commit on
+    the PI's word".
+    - **The seat's read** of draft 3 (`d00d2544…5f25`), at `5fe8627`:
+      `results/raw/2026-12-29_s-lock-v1_1-draft-3-read_design-to-code_answers.md`, sha256
+      `0b473666e63a1102d7ed2a9a7dc9ddc58c0d1787caefb9c6aa2a11b4bd7b9aaa`, 203 lines, 16,737 bytes. The draft stands as
+      placed; Code's readings (1) to (12) stand, none struck; the declared items stand; Q1, yes on three terms
+      (below); Q2, the PI's; Q3, one dated note in this entry (below) and no ledger entry.
+    - **The PI's word:** `results/raw/2026-12-29_s-lock-v1_1-draft-3-read_pi-routing.md`, sha256
+      `f866aeeb3d4d2aeb7fde2b7acccd0a163d884b80f4e29d3e8b1a8003d33904bf`: "Route as given", on the routing block of
+      the seat's raw, whose [decision] items are this commit and sitting 3's four numbers, at the seat's defaults.
+  - **The dated note on PROPOSAL-s v0.2,** the seat's (its raw, §3, Q3), word for word:
+
+    > Dated note on PROPOSAL-s v0.2: its line 54's "C = 0.25 nats" and its line 74's "(inherited)", for the identity
+    > bound, are amended for the campaign by the PI's decision of 2026-12-27 on the seat's Q9 (item 12 of the
+    > routing of that day on the seat's pre-read answers), taken before G-FID-s ran: the identity bound is v1.1 §2's
+    > C, 0.3125 nat. TAU stays n's. PROPOSAL-s v0.2 is not edited.
+  - **The dated note on the seat's ruling of 2026-12-26,** the seat's (its raw, §5), word for word:
+
+    > **The ruling of 2026-12-26 (`c1897765…c85f`), §4.4,** "the list of record's 6 files and the report": the list
+    > has six lines, the store's five files and the report itself. `aside`'s "6 of 6" is right. A miscount; nothing
+    > moved on it.
+  - **Pause 0, closed by this entry** (the PI's item 2 of 2026-12-28). v1.0's campaign ended at its first tile,
+    `fidelity-binomial`, 29 of 160 trials above TAU in C and Cs (the close, `7311dbc`), its report `66433362…0ab3`.
+    The seat's ruling of 2026-12-26, its Q1 (`c1897765…c85f`): "Neither. Pause 0 stands unruled in v1.0's report,
+    which is closed by v1.1's entry; no ruling file is written". The campaign's 1,519 records were never read for it;
+    the confined tool (Q3 of the STOP of 2026-12-24) is not built.
+  - **v1.0's tile under v1.1's null** (the PI's item 6 of 2026-12-28): P(K ≥ 29) = **0.1166**, 0.116620 in exact
+    fractions (0.11662049918000786 as a float); the null's mean 21.8685; the tile fires at 44. The computation: the
+    tile's clusters as the seat gives them (C's 16 sessions with Cs's sessions 5 and 8 joined to theirs: 18, 16 and
+    fourteen of 9 trials), each count a beta-binomial on the unsteered group's p0 79/578 and ρ 0.0608, their sum and
+    its tail exact in rationals by v1.1's own module (`fidelity.cluster_pmf`, `fidelity.convolve`, `fidelity.tail`;
+    `valence_core/s/fidelity.py`, `fb702bf2…db04`), the firing count the least k whose tail is at most 1/3100; Code's
+    script for it, `tile0_recount.py` (scratch, `e986b143…c677`). The seat's two recounts give the same (its raws of
+    2026-12-28 and 2026-12-29, each §1). Code's block of 2026-12-28 had 0.1170 (`b4108956…b1f1`, its line 19); no
+    recount reproduces it, nor does any variant the seat tried: "Code's tool had printed 0.117, and the next one
+    padded it" (the notes entry at `8583a7e`, "The figure").
+  - **The records set aside** (the seat's Q4 (f) of 2026-12-28). In the window just before this commit the driver's
+    `aside` (s_sessions.py:2243) held HEAD's tree, the index, each blob's bytes and the two paths' files in the
+    working tree to v1.0's list of record (`results/raw/2026-12-24_s-s11-chain-v2_campaign_list.sha256`, 6 lines,
+    `bf2c1bb7…70b3`, committed at `7311dbc`; an open raw), then moved v1.0's store and report to
+    `data/s/ckpt/campaign_v1_0` and `data/s/reports/campaign_v1_0.json`, in the index, blob ids and modes kept, and in
+    the working tree. Its output, whole (one line per blob, its mode and blob id, no path; then the end line, wrapped
+    here):
+
+    ```text
+    ASIDE BLOB 1 of 6 100644 ca6730dd52b4eac770a56e797553c01c9a256a45
+    ASIDE BLOB 2 of 6 100644 f4a17893ae7bc11d85d9d624f0c4e742f35f9854
+    ASIDE BLOB 3 of 6 100644 70fbbe1654313a2e0e270f5fb0f82a38ba96c6c9
+    ASIDE BLOB 4 of 6 100644 cb6fab8bc8a2dcd6e74090d0eb8128ccdc522f25
+    ASIDE BLOB 5 of 6 100644 23d83066913289f6d790f4c06c47993d457d3929
+    ASIDE BLOB 6 of 6 100644 acc7df9e1dc5b61ce32212bee4727d35976cea92
+    ASIDE 6 of 6 EQUAL to the list of record (sha256
+      bf2c1bb7acce150a3dbc9af409b67fd81d9808268417dfa6ebe7197684fe70b3): moved in the index, blob ids and modes
+      kept, and in the working tree; nothing committed
+    ```
+
+    The list's six lines, in its order, each file's content sha256 whole:
+
+    ```text
+    1  48fb0183216f18c8d2c9980a6d7b685a1f658a0da2219dd2051b72ef035534b1  v1.0's store, file 1 of 5
+    2  e103e7539189352fb7b344e6e4c56b9779efad20998c8199461027c3b36acafb  v1.0's store, file 2 of 5
+    3  89683682a275414a7ae65a66b9642d4f36062b0a71e51a00439a4ca6f4d8c2f2  v1.0's store, file 3 of 5
+    4  f0b24708a7bade3b389ce4d22ec1d9dc51056e299f2044bb60bf385575a5acd1  v1.0's store, file 4 of 5
+    5  b3b7bebcab8c51640f298b6cb075a9313b4586ee438f1bc365c0fb2d57ee00b6  v1.0's store, file 5 of 5
+    6  664333629e4f3724d856cb7f04014431771a76ad4fc96b69bb863147a8d60ab3  v1.0's report
+    ```
+
+    Blob line i and list line i are the same file: `aside` prints its blob lines in the list's order
+    (s_sessions.py:2172, :2264–2267).
+  - **Step 0 of launch set v3, run once by the coordinating session** (the seat's Q1 of 2026-12-29, term 3). The
+    wrapper's own lines, 59–64 and 213–218 of `chain_s11_v3.src.sh` (scratch, the set's version 4, `fc524e8c…9ee9`;
+    byte for byte the lines of the file the block's Q1 named, `8ce16061…c83b`), taken from the file by line number,
+    asked git on stdin for the type of the object at the campaign's two paths and the archive's two, on a throwaway
+    commit of the index as `aside` left it: the campaign's two are missing, the archive's a tree and a blob, as those
+    lines require. This commit's closed paths are that index's.
+  - **The re-derivation** (the seat's Q3 (a) of 2026-12-28, term 3): v1.1's module, at the BUILD's bytes, wrote
+    G-FID-s's report again from the blind records and printed `EQUAL` (`5fe8627`;
+    `results/raw/2026-12-28_s-gfid-rederive_report.md`, `30048a7b…b98c`). This commit holds those bytes, checked in
+    the index before the gate: the package's thirteen files and its sha256 `4c9baf41…e6a4`, with `fidelity.py`
+    `fb702bf2…db04` and `gfid.py` `d931682a…48b3` among them, the driver `27b0c6a1…8da7`, the closure `287b112e…7d89`
+    and the analyzer `ffac183f…3176`, as v1.1 §4 names them.
+  - **As the driver and the analyzer read it** (stripped lines; v1.1 §9): v1.1's part, lines 1–726, holds one line
+    `lock: LOCK-s v1.1` (line 497), one line beginning `cap_ms`, `cap_ms: 28800000` (line 109), and eleven beginning
+    `fidelity_rule.` (lines 209–219), the report's rule field for field, `alpha_exact` with it; the whole file also
+    holds v1.0's cap line (line 844) and lock line (line 1171) and v0.1's lock line (line 2484), which no reader of
+    v1.1 takes. The coordinating session's `lockcheck_v11.py` (scratch, `7d790f95…76bf`) on the committed bytes: BAD
+    0, every check passed; one fence found in no source, the status lines' words, which are Code's, set by the seat.
+  - **The files committed:** `LOCK-s.md`; `aside`'s six moves; draft 3 as the seat read it,
+    `results/raw/2026-12-28_s-lock-v1_1_draft-3.md` (`d00d2544…5f25`, 2,619 lines, 223,947 bytes); its values-check
+    raw, `results/raw/2026-12-28_s-lock-v1_1_valuescheck.md` (`a88058fd…32e9`, 118 lines); Code's block,
+    `results/raw/2026-12-28_s-lock-v1_1-draft-3_code-to-design.md` (`3dbd2415…fce6`, 222 lines); the seat's raw and
+    the PI's routing raw, above; the window's request and report, below; this entry.
+  - **The window,** the coordinating session's, on `5fe8627`, asked for in
+    `results/raw/2026-12-29_s-lock-v1_1-aside_request.md` (`c62f08ca…aa10`) and reported in
+    `results/raw/2026-12-29_s-lock-v1_1-aside_report.md` (`37bd39f8…67ab`): `aside`, once; step 0's lines, once; the
+    files placed; the gate, which holds the six moves to the list of record, name, mode, blob id and sha256, and
+    prints counts alone; this commit.
+  - **The values-check:** two blind checks, read-only, by subagents that wrote no file, on drafts 1 and 2, the second
+    with this entry's draft and the block's: 13 and 11 findings, every one taken; none changed the rule, its numbers,
+    the cap or the lock line. Both reports are whole in the values-check raw, with what was done with each. Draft 3's
+    changes were read line by line by the coordinating session. v1.1 §8's "about 30.9 h" for a run that reaches the
+    cap is 30.98 h from the unrounded figures (that raw; the seat's raw, §1): a note, no change.
+  - **Departures** (WORKFLOW §4): none. The commands and listings that the BUILD's entry (`a1a2186`) and the block's
+    §2 declared: "None is a departure" (the seat's raw, §4).
+  - **What follows.** G-ANL-s again on the restated analyzer, the old artifact under a dated name (Code's reading
+    (g)), its entry and artifact to the seat; launch set v3 (its version 4, sealed in scratch at `db16e1c8…08f0`),
+    filled at this commit by its one command, and the pod session's request for sitting 3, both to the seat and frozen
+    before the start (v1.1 §8); sitting 3 from read 1 on the PI's word, the pod session's hourly price first, its four
+    numbers the PI's word on Q2 (`END_WAIT_BUDGET_S` 122,400 s in one wait, `ON_BUDGET_PASSED` sitting 1's form,
+    `ABORT_WAIT_S` 120 s, `RENTAL_LENGTH` 38 h with its clause), the auto-stop as v1.1 §8 takes it over; then G-READ-s
+    and VERDICTS (v2:132's steps 12 and 13). The v0.1 stages and G-FID-s's form `v1.0-pin` refuse at this commit by
+    design (v1.1 §12).
+  - Nothing else is in this commit. It is pushed after its gate, by WORKFLOW v2.0's default.
+
 - 2026-12-28 — **s — step 11: LOCK-s v1.1's module wrote G-FID-s's report again from the blind records, in a laptop
   window: `EQUAL`.** Notes only; no model ran; the stage's own code alone read the records.
   - **The authority:** the seat's Q3 (a) on its four terms (`50e163eb…90c0`, §2 and §6 item 4), routed by the PI
