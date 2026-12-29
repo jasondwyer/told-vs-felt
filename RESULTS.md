@@ -21,6 +21,25 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-28 — **s — step 11: LOCK-s v1.1's module wrote G-FID-s's report again from the blind records, in a laptop
+  window: `EQUAL`.** Notes only; no model ran; the stage's own code alone read the records.
+  - **The authority:** the seat's Q3 (a) on its four terms (`50e163eb…90c0`, §2 and §6 item 4), routed by the PI
+    (`52966907…1495`); the window on the coordinating session's grant, quoted in the request.
+  - **What ran,** once, by n-build, at the BUILD commit `a1a2186`: `scripts/s_sessions.py gfid-rederive --out`, into a
+    new file outside the repository. The driver, the package, `fidelity.py` and `gfid.py` measured at the run are the
+    BUILD's. LOCK-s v1.1's commit must hold those bytes; if the module changes first, the comparison runs again (term
+    3).
+  - **What it printed:** the one word, exit 0, and nothing else: no count, field or value. The readable report that
+    v1.1's module derives from the 56 records files is the committed one's bytes (`5c08e1fc…198c`), and the blind
+    tables it derives are the committed tables' bytes; the tables were compared in memory and never written.
+  - **What it shows:** v1.1's module, whose arithmetic the campaign's monitor uses, gets from the same records what
+    the stage got: the same counts above TAU, p0 and ρ. It says nothing of the box, or of the rule's fitness for the
+    campaign.
+  - **Committed here:** the request, `results/raw/2026-12-28_s-gfid-rederive_request.md` (`40f5feb6…e8ac`), and the
+    report, `results/raw/2026-12-28_s-gfid-rederive_report.md` (`30048a7b…b98c`).
+  - **Next:** LOCK-s v1.1's draft on the seat's numbers, its blind check, then the seat's read; its commit, with
+    v1.0's store set aside, on the PI's word.
+
 - 2026-12-28 — **s — step 11: LOCK-s v1.1's BUILD, on the PI's routing of 2026-12-28 (the seat's answers to Q1–Q4):
   the rule's module, the identity and report forms under it, the monitor's tile of clusters, the guard over v1.0's
   archive, the driver's form v1.1 with `aside` and `gfid-rederive --out`, and the analyzer restated. Seven files
