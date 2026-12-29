@@ -21,6 +21,26 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-28 — **s — step 11: the seat's answers on G-FID-s's numbers, routed by the PI: "Route as given". The rule's
+  first branch, and the numbers as computed: Code drafts LOCK-s v1.1.** Notes only; no blind file was opened.
+  - **The PI's words, the authority:** `results/raw/2026-12-28_s-gfid-numbers_pi-routing.md` (`52966907…1495`).
+  - **Committed here:** Code's block, `results/raw/2026-12-28_s-gfid-numbers_code-to-design.md` (`b4108956…b1f1`), and
+    the seat's answers, `results/raw/2026-12-28_s-gfid-numbers-answers_design-to-code_answers.md` (`50e163eb…90c0`).
+  - **Q1, yes to both.** The seat recounted the block's short form, §1 and §2 from the committed report: one figure
+    differs. The first case of §4.3 of the ruling of 2026-12-26 holds: pause 0 was the rule's calibration, and v1.0's
+    1,519 records are never read for it. The numbers of v1.1 are the raw's §3, the report's own.
+  - **The figure:** P(K ≥ 29) on v1.0's pause tile under the new null is 0.1166 (0.116620 in exact fractions, the
+    seat's and Code's), not the block's 0.1170: Code's tool had printed 0.117, and the next one padded it. Nothing
+    turns on it.
+  - **Q2:** the TAU/4 row stays on the record's raw flag. **Q3:** before the draft goes to the seat, one window on the
+    laptop: the stage's own code writes G-FID-s's report again from the blind records and prints EQUAL or DIFFERS and
+    nothing else; DIFFERS is a STOP. **Q4:** Code's readings (a) to (g) stand, with three notes for the draft.
+  - **v1.1's cap, the PI's [decision]:** `cap_ms: 28800000`, measured from 0, the seat's default and Code's.
+  - **Nothing new in it** for the working paper, which waits on the values-check of its second version, or for
+    LOCK-m-F3 v1.1, which waits on the PI's page.
+  - **Next:** v1.1's code, committed; Q3's window; the draft to the seat; its commit on the PI's word; G-ANL-s again;
+    sitting 3 from read 1 on the PI's word, the pod session's hourly price first.
+
 - 2026-12-28 — **s — step 11: G-FID-s's pod stopped on message 5 after the close `86779db` landed; its stop record
   committed. LOCK-s v1.1 waits for the seat's read of G-FID-s's numbers.** Notes only; no blind file was opened.
   - **The stop:** pod emw1e4embiwe9b, by the pod session, with no ask (message 5: "Yes, auto-stop the pod after a
