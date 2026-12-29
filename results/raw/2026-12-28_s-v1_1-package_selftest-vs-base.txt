@@ -1,0 +1,41 @@
+# LOCK-s v1.1's package (version 4): the self-test's check lines against HEAD's (06d2fcd, its code
+# 86779db's): HEAD's own self-test run whole on its archive, the build's on package v4's overlay. A check
+# line is its name after PASS or FAIL; HEAD's checks absent by name are each listed with the build's
+# check nearest to it (difflib), its rewording for LOCK-s v1.1.
+HEAD:  SELFTEST: ALL PASS (571 of 571)
+build: SELFTEST: ALL PASS (721 of 721)
+kept by name: 554; HEAD's absent by name: 17, each reworded (HEAD's, then the build's); new: 150
+- box: LOCK-s.md is LOCK-s v0.1 at its pin, LOCK_V01_SHA256, until it says it is v1.0 in its whole line
++ box: LOCK-s.md is LOCK-s v1.0 as committed (LOCK_V10_SHA256) until it says it is v1.1 in its part's whole line, v1.0's text below it (LOCK-s v1.1's form)
+- box: LOCK-s.md names the ids of record's manifest sha256, IDS_MANIFEST_SHA256, whole (LOCK-s §9)
++ box: LOCK-s.md names the ids of record's manifest sha256, IDS_MANIFEST_SHA256, whole (LOCK-s §9), in v1.1's part once v1.1
+- box: a v1.0 that does not name the closure's sha256, naming the other two, is refused (review 1's r07 and finding 6)
++ box: LOCK-s v1.1 -- a lock whose part does not name the closure's sha256, naming the other two (v1.0's text below naming all three), is refused (review 1's r07 and finding 6)
+- box: a v1.0 that does not name the driver's sha256, naming the other two, is refused (review 1's r07 and finding 6)
++ box: LOCK-s v1.1 -- a lock whose part does not name the driver's sha256, naming the other two (v1.0's text below naming all three), is refused (review 1's r07 and finding 6)
+- box: a v1.0 that does not name the package's sha256, naming the other two, is refused (review 1's r07 and finding 6)
++ box: LOCK-s v1.1 -- a lock whose part does not name the package's sha256, naming the other two (v1.0's text below naming all three), is refused (review 1's r07 and finding 6)
+- box: the BUILD's pre-flight (review 1's finding 5) -- a v1.0 whose cap line parses and that names this package's and this driver's sha256s passes, one not naming the driver's fails; HEAD's LOCK-s.md is read so from v1.0 on (vacuous at v0.1), but v1.0 as committed, which names sitting 2's package and driver, is refused for this package (G-FID-s's package; v1.1 re-measures: the hold lines of 2026-12-27)
++ box: the BUILD's pre-flight (review 1's finding 5) -- a v1.1 whose part's cap line parses and whose part names this package's and this driver's sha256s passes; one not naming the driver's fails, and one naming it only below v1.0's title; HEAD's LOCK-s.md is read so from v1.1 on, and v1.0 as committed (no v1.1 part) fails it
+- box: the builder's G-TIME-s identity is v3, keys in IDENTITY_KEYS' order, the cap 28,800,000, v0.1's sha256, the weights, ids and sample of record
++ box: the builder's G-TIME-s identity is v4, keys in IDENTITY_KEYS' order, the cap 28,800,000, v0.1's sha256, the weights, ids and sample of record, v1.0's rule
+- box: the builder's campaign identity passes check_identity
++ box: the builder's campaign identity passes check_identity, carrying LOCK-s v1.1's rule verbatim (G-FID-s's)
+- box: the campaign refuses LOCK-s v0.1 (its cap is v1.0's line); exit 2
++ box: the campaign refuses LOCK-s v0.1 (its cap and rule are v1.1's lines); exit 2
+- box: the campaign under v1.0 -- its identity's cap the lock's line, G-VER (s) before any read, the stage on the stand-in's two run-order units (C and A+B at session 0); COMPLETE, exit 0
++ box: the campaign under v1.1 -- its identity's cap the line of v1.1's part and its rule G-FID-s's, G-VER (s) before any read, the stage on the stand-in's two run-order units (C and A+B at session 0), the monitor v1.1's (its state counts above); COMPLETE, exit 0
+- box: under v1.0 the cap is the lock's one line (Q3), the lock naming the package, its closure and the driver
++ box: LOCK-s v1.1 -- the cap is the one line of v1.1's part (Q3; v1.0's below, 25,200,000, not read), the rule its lines' (G-FID-s's readable report's), the part naming the package, its closure and the driver
+- gfid: the report module imports nothing but the standard library and the package's schema; gfid is a production module
++ gfid: the report module imports nothing but the standard library, the package's schema and the rule's module (LOCK-s v1.1); gfid and fidelity are production modules
+- schema: Q1 (ii) (the seat, 2026-12-11) -- the identity's one form is named s-identity-v3, 25 keys holding cap_ms and weights_sha256; the example holds neither value at stage selftest and the package's stand-ins at a stage of record
++ schema: Q1 (ii) (the seat, 2026-12-11) -- the identity's one form is named s-identity-v4 (LOCK-s v1.1), 25 keys holding cap_ms and weights_sha256; the example holds neither value at stage selftest and the package's stand-ins at a stage of record
+- schema: a campaign identity with v2's 24 keys under v3's name is refused
++ schema: a campaign identity with v2's 24 keys under v4's name is refused
+- schema: a campaign identity with v3's keys under v2's name is refused
++ schema: a campaign identity with v4's keys under v2's name is refused
+- schema: a time identity holding every pin of record passes
++ schema: a time identity holding every pin of record passes (v1.0's rule)
+- schema: the seat's amendments 1 and 2 (2026-12-05) -- the forms are named s-read-v2, s-report-v2 and s-invocation-v1, and the fidelity rule's tile unit is trials
++ schema: the seat's amendments 1 and 2 (2026-12-05) and LOCK-s v1.1 -- the forms are named s-read-v2, s-report-v3 (v1.1) and s-invocation-v1, and the fidelity rule's tile unit is trials

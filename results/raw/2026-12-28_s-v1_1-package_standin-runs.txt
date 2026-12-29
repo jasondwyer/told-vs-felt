@@ -1,0 +1,23 @@
+# LOCK-s v1.1's package (version 4): kit v4's six stand-in runs re-derived through the package
+# (reproduce_standins_v3.py on package v4's overlay): the run, its trials, its end, its branch, and whether the
+# report's and the tables' bytes equal the run's own [report, tables].
+run1_spread_rel 4928 COMPLETE rel [True, True]
+run2_spread_nats 4928 COMPLETE nats [True, True]
+run3_spread_pause 2500 INCOMPLETE None [True, True]
+run4_spread_cap 3000 INCOMPLETE None [True, True]
+run5_spread_dirterm 4928 COMPLETE rel [True, True]
+run6_toy_driver 77 COMPLETE rel [True, True]
+#
+# The toy driver run (run 6) again through package v4's overlay (standin_toy_driver_v3.py), file by file
+# against kit v4's (sha256, v1.1 then kit v4):
+gfid_report.json EQUAL 6a61f2918248e979221ed79d5739be5944e1b559e65955136ea96d3d2ff40df0 6a61f2918248e979221ed79d5739be5944e1b559e65955136ea96d3d2ff40df0
+gfid_tables.json EQUAL 07a9842e4c20d1c7bb0dcf0a3908efe8bbf76ddaa3f8286e9c46ba8758885ede 07a9842e4c20d1c7bb0dcf0a3908efe8bbf76ddaa3f8286e9c46ba8758885ede
+trials.jsonl EQUAL ae800442f5611c4b28d765052e85aeed153e0b3e1dbd967c0a654c85c25e6d58 ae800442f5611c4b28d765052e85aeed153e0b3e1dbd967c0a654c85c25e6d58
+run.json EQUAL eb71ffb85512d9221cf18c15765bc244b95687a799bfc77074588cdcaf6112c3 eb71ffb85512d9221cf18c15765bc244b95687a799bfc77074588cdcaf6112c3
+gfid_stage.json DIFFERS 7b09ece44c9abeeeb0fd5d95bb82f4de96021baea2080f70c9a692a8ec8e2cd7 773454a88634923c09d76fea5d792fd87d0a5b95d645ee6934c34672c77ed5c3
+printed.txt DIFFERS b18265d5b059e5d05456f5a9d43a240afdd556be6f5d0fce0c0fbf077b031a76 2182b4d9b8a689cb9543f15c480e6f8b5417729dddca39b2a1c6dbe95365538e
+gfid_stage.json: two values differ, /identity/schema s-identity-v3 -> s-identity-v4 and /schema s-report-v2 ->
+  s-report-v3; nothing else.
+printed.txt: lines 2 (the WEIGHTS line's temporary folder), 8 (the identity's sha256) and 60-61 (the stage
+  report's sha256, in its OUTPUT line and in the END line) differ; every other line is equal.
+the run's own line: exit 0; 10 store files; 77 trials; end COMPLETE; outputs ['gfid_report.json', 'gfid_tables.json', 'gfid_stage.json']

@@ -1,0 +1,353 @@
+# LOCK-s v1.1's package (version 4): the coordinating session's review runs, laptop and model-free, on clean
+# archives of HEAD's code (86779db; 06d2fcd changed RESULTS.md and one raw alone)
+#
+# 1. Both suites: HEAD's own code, then the package's eight files laid over it
+HEAD     self-test: SELFTEST: ALL PASS (571 of 571)
+HEAD     battery:   175/175 s_analyze battery checks pass
+package  self-test: SELFTEST: ALL PASS (721 of 721)
+package  battery:   202/202 s_analyze battery checks pass
+# every check line of the package's two runs equals the line of n-build's raw (721 of 721 and 202 of 202)
+# the battery by name against HEAD's 175: 163 kept, 11 reworded, 1 replaced (the plain binomial tail, by the
+# clusters' exact law), 27 new
+#
+# 2. The pass on package version 4: 37 mutants, chosen where n-build's passes on version 1 do not go, each one exact
+#    replacement in one file of a fresh copy, then the whole suite (27 on the self-test, 10 on the battery); the null
+#    mutant first. The last three on the self-test (drv_rederive_driver_, closure_ and spread_unchecked) survived
+#    version 3; version 4's four new refusal cases are for them.
+#    Per mutant: its outcome, the FAIL count, the suite's last line, and its first FAIL line, cut at 230 characters.
+null PASS-WHOLE rc=0 fails=0 | SELFTEST: ALL PASS (721 of 721)
+run_nonfinite_above KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL fidelity: the re-runs are no trials; the non-finite trial is one, never above (the four finite ones, at 40/128 or more, are above TAU)
+run_clusters_not_reset KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (719 of 721 passed)
+    FAIL fidelity: the tile closes at its 160th trial, not its 159th: no evaluation before it; 160 trials above fire, the batch v1.0's form (k and n the tile's, its arms with the read's)
+run_first_is_last KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL fidelity: a fire's batch whole, its five keys (v1.0's form) -- a tile after a quiet one, opened by a read that is no trial, with reads that are no trials between its trials: its first and last launch index its first and last
+run_rerun_margin_ignored KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL fidelity: the monitor under v1.1 -- a re-run's margin difference at C + 1/128: ['fidelity-ceiling'] -- []
+run_identity_none_silent KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL fidelity: the monitor under v1.1 -- a non-finite trial with an identity block: ['nonfinite', 'identity-bound'] -- ['nonfinite']
+run_bound_v10 KILLED rc=4 fails=6 | SELFTEST: 6 FAILED (661 of 667 passed)
+    FAIL fidelity: its section ran to its end -- SchemaError: record A|valence|0|1|shadow: an unsteered re-computed read without its identity check
+run_standin_rule_allowed KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL fidelity: the campaign's runner refuses the package's stand-in rule (its form valid) -- raised ValueError instead: direction sha mismatch at layer 32: expected ba4da67fb717b5bb, got ee9c7dd85ce4b744
+fid_groups_one_p0 KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (718 of 721 passed)
+    FAIL fidelity: at rho 0 the convolution over clusters is one binomial -- 100 and 60 unsteered trials, 30 above: the exact binomial tail of 160
+fid_title_twice_ok KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (719 of 721 passed)
+    FAIL fidelity: the parser refuses v1.0's title twice -- did not raise
+fid_float_repr_unchecked KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL fidelity: the parser refuses a float not its repr -- did not raise
+sch_groups_count_unchecked KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (719 of 721 passed)
+    FAIL fidelity: the form refuses p0_count = p0_n -- []
+sch_bound_not_ceiling_ok KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL fidelity: the form refuses the identity bound not the ceiling -- []
+sch_alpha_unchecked KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (718 of 721 passed)
+    FAIL fidelity: the form refuses alpha 0.01 -- []
+sch_selftest_any_rule KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (718 of 721 passed)
+    FAIL schema: an identity with a wrong fidelity rule is refused -- did not raise
+sch_ceiling_floor_unchecked KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (719 of 721 passed)
+    FAIL fidelity: the form refuses the ceiling below 0.25 -- []
+grd_archive_open KILLED rc=4 fails=13 | SELFTEST: 13 FAILED (708 of 721 passed)
+    FAIL guard (v1.1): a path under v1.0's archived store is refused at stage campaign, by the archive's message -- did not raise
+drv_branch_unchecked KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL box: LOCK-s v1.1 -- the preparation refuses a report whose branch is the other (the pin set for the case)
+drv_state_unchecked KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL box: LOCK-s v1.1 -- the preparation refuses a report that is not COMPLETE (the pin set for the case)
+drv_names_whole_file KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (718 of 721 passed)
+    FAIL box: LOCK-s v1.1 -- a lock whose part does not name the closure's sha256, naming the other two (v1.0's text below naming all three), is refused (review 1's r07 and finding 6)
+drv_report_pin_unchecked KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL box: LOCK-s v1.1 -- the preparation refuses a report at another sha256 than the pin (the pin set for the case)
+drv_aside_worktree_unchecked KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL aside: refuses a working file not the list's bytes; exit 2, nothing moved in the index or the working tree
+drv_aside_no_rollback KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL aside: git refusing the index's move is a stop -- exit 4, the working tree renamed back, the index untouched, the line naming no path
+drv_rederive_torn_ok KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL box: gfid-rederive -- a record file that ends torn (the list re-made with it) is refused, nothing written
+drv_rederive_list_unchecked KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL box: gfid-rederive -- a record changed, the list re-made with it: DIFFERS, the file there, alone, and not the report; the list not re-made: refused, naming no file and holding no count, nothing written
+drv_rederive_driver_unchecked KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL box: gfid-rederive's command -- the committed driver, package, report at its pin, list and spread list: exactly one line, EQUAL, exit 0, the file the committed report's bytes, alone; the report off its pin, the list not commi
+drv_rederive_closure_unchecked KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL box: gfid-rederive's command -- the committed driver, package, report at its pin, list and spread list: exactly one line, EQUAL, exit 0, the file the committed report's bytes, alone; the report off its pin, the list not commi
+drv_rederive_spread_unchecked KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL box: gfid-rederive's command -- the committed driver, package, report at its pin, list and spread list: exactly one line, EQUAL, exit 0, the file the committed report's bytes, alone; the report off its pin, the list not commi
+null PASS-WHOLE rc=0 fails=0 | 202/202 s_analyze battery checks pass
+a_nonfinite_above KILLED rc=4 fails=3 | 199/202 s_analyze battery checks pass
+    [FAIL] R4: each record-borne kind fires at its read -- the first kind the pause's, the rest also-fired in the schema's order, a pair one call at its first firing record, the scope its unit's arms; counters per record {'events': [{
+a_cluster_by_direction KILLED rc=4 fails=4 | 198/202 s_analyze battery checks pass
+    [FAIL] forms §4 (d) (raw 12-27b §2 Q2, §3 'The tile'): one session's trials under the arms of one group are one cluster -- C, Cs, D and Ds of main session 3; A, B, P_A and P_B of main session 5; R_A and R_B of R session 2 under tw
+a_cluster_by_arm KILLED rc=4 fails=6 | 196/202 s_analyze battery checks pass
+    [FAIL] R4 (forms §4 (g)): a tile of 160 trials fires at its last trial -- eight unsteered clusters of 18 and one of 16, 47 above (P(K ≥ 47) ≤ 1/3100), the batch its tile, the scope its unit's arms with the batch's, counted once; w
+a_rerun_margin_ignored KILLED rc=4 fails=5 | 197/202 s_analyze battery checks pass
+    [FAIL] R4 (Q3 (c)): a re-run and its check pair are one call -- one event, at the re-run whose margin differs from its master's beyond the ceiling's level (fidelity-ceiling; at C none), the check pair's round5-mismatch also-fired;
+a_identity_none_silent KILLED rc=4 fails=3 | 199/202 s_analyze battery checks pass
+    [FAIL] R4: each record-borne kind fires at its read -- the first kind the pause's, the rest also-fired in the schema's order, a pair one call at its first firing record, the scope its unit's arms; counters per record {'events': [{
+a_tail_pause_any_p KILLED rc=4 fails=3 | 199/202 s_analyze battery checks pass
+    [FAIL] R5 (forms §4 (g)): at CAP the tail -- a valence cluster of 16 (B, main session 0) and one of 18 (A, main session 1) -- fires with its last 15 trials above (P(K ≥ 15) ≤ 1/3100): bound with its ruled tail pause, refused witho
+a_lock_rule_unchecked KILLED rc=4 fails=3 | 199/202 s_analyze battery checks pass
+    [FAIL] forms §5: a lock whose rule lines are in v1.1's form but are not the campaign identity's fidelity_rule is refused, that and nothing else -- a group's rho one ten-thousandth off, the stand-in against an identity so changed,
+a_report_sha_unchecked KILLED rc=4 fails=2 | 200/202 s_analyze battery checks pass
+    [FAIL] R1 (forms §5): G-FID-s's committed readable report gives forms §1's rule (s-gfid-report-v2, COMPLETE, its branch the rule's); a stand-in holding the named fields alone gives its rule; each of 9 is refused: another sha256, n
+a_binomial_state_unchecked KILLED rc=4 fails=2 | 200/202 s_analyze battery checks pass
+    [FAIL] R5: each of 20 malformed reports is refused by its form (keys, schema, end state, records, invocations (0, a boolean), per arm, pauses, a pause's keys and kind, standing, counters, checks, cross_process, set-aside, cap, bin
+a_title_twice_ok KILLED rc=4 fails=2 | 200/202 s_analyze battery checks pass
+    [FAIL] forms §5: every read of the lock reads v1.1's part only, the text above v1.0's title line, held exactly once by stripped equality -- the stand-in's part is its v1.1 lines (v1.0's lock line and cap below it unread); v1.1's l
+# killed 37 of 37
+#
+# 3. The earlier versions, outcomes only
+# package version 3, the same 37 (three survived)
+null PASS-WHOLE rc=0 fails=0 | SELFTEST: ALL PASS (721 of 721)
+run_nonfinite_above KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+run_clusters_not_reset KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (719 of 721 passed)
+run_first_is_last KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+run_rerun_margin_ignored KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+run_identity_none_silent KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+run_bound_v10 KILLED rc=4 fails=6 | SELFTEST: 6 FAILED (661 of 667 passed)
+run_standin_rule_allowed KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+fid_groups_one_p0 KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (718 of 721 passed)
+fid_title_twice_ok KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (719 of 721 passed)
+fid_float_repr_unchecked KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+sch_groups_count_unchecked KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (719 of 721 passed)
+sch_bound_not_ceiling_ok KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+sch_alpha_unchecked KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (718 of 721 passed)
+sch_selftest_any_rule KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (718 of 721 passed)
+sch_ceiling_floor_unchecked KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (719 of 721 passed)
+grd_archive_open KILLED rc=4 fails=13 | SELFTEST: 13 FAILED (708 of 721 passed)
+drv_branch_unchecked KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+drv_state_unchecked KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+drv_names_whole_file KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (718 of 721 passed)
+drv_report_pin_unchecked KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+drv_aside_worktree_unchecked KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+drv_aside_no_rollback KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+drv_rederive_torn_ok KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+drv_rederive_list_unchecked KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+drv_rederive_driver_unchecked SURVIVED rc=0 fails=0 | SELFTEST: ALL PASS (721 of 721)
+drv_rederive_closure_unchecked SURVIVED rc=0 fails=0 | SELFTEST: ALL PASS (721 of 721)
+drv_rederive_spread_unchecked SURVIVED rc=0 fails=0 | SELFTEST: ALL PASS (721 of 721)
+null PASS-WHOLE rc=0 fails=0 | 202/202 s_analyze battery checks pass
+a_nonfinite_above KILLED rc=4 fails=3 | 199/202 s_analyze battery checks pass
+a_cluster_by_direction KILLED rc=4 fails=4 | 198/202 s_analyze battery checks pass
+a_cluster_by_arm KILLED rc=4 fails=6 | 196/202 s_analyze battery checks pass
+a_rerun_margin_ignored KILLED rc=4 fails=5 | 197/202 s_analyze battery checks pass
+a_identity_none_silent KILLED rc=4 fails=3 | 199/202 s_analyze battery checks pass
+a_tail_pause_any_p KILLED rc=4 fails=3 | 199/202 s_analyze battery checks pass
+a_lock_rule_unchecked KILLED rc=4 fails=3 | 199/202 s_analyze battery checks pass
+a_report_sha_unchecked KILLED rc=4 fails=2 | 200/202 s_analyze battery checks pass
+a_binomial_state_unchecked KILLED rc=4 fails=2 | 200/202 s_analyze battery checks pass
+a_title_twice_ok KILLED rc=4 fails=2 | 200/202 s_analyze battery checks pass
+# killed 34 of 37
+# package version 2, the first 34
+null PASS-WHOLE rc=0 fails=0 | SELFTEST: ALL PASS (720 of 720)
+run_nonfinite_above KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (719 of 720 passed)
+run_clusters_not_reset KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (718 of 720 passed)
+run_first_is_last KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (719 of 720 passed)
+run_rerun_margin_ignored KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (719 of 720 passed)
+run_identity_none_silent KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (719 of 720 passed)
+run_bound_v10 KILLED rc=4 fails=6 | SELFTEST: 6 FAILED (660 of 666 passed)
+run_standin_rule_allowed KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (719 of 720 passed)
+fid_groups_one_p0 KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (717 of 720 passed)
+fid_title_twice_ok KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (718 of 720 passed)
+fid_float_repr_unchecked KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (719 of 720 passed)
+sch_groups_count_unchecked KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (718 of 720 passed)
+sch_bound_not_ceiling_ok KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (719 of 720 passed)
+sch_alpha_unchecked KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (717 of 720 passed)
+sch_selftest_any_rule KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (717 of 720 passed)
+sch_ceiling_floor_unchecked KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (718 of 720 passed)
+grd_archive_open KILLED rc=4 fails=13 | SELFTEST: 13 FAILED (707 of 720 passed)
+drv_branch_unchecked KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (719 of 720 passed)
+drv_state_unchecked KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (719 of 720 passed)
+drv_names_whole_file KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (717 of 720 passed)
+drv_report_pin_unchecked KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (719 of 720 passed)
+drv_aside_worktree_unchecked KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (719 of 720 passed)
+drv_aside_no_rollback KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (719 of 720 passed)
+drv_rederive_torn_ok KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (719 of 720 passed)
+drv_rederive_list_unchecked KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (719 of 720 passed)
+null PASS-WHOLE rc=0 fails=0 | 202/202 s_analyze battery checks pass
+a_nonfinite_above KILLED rc=4 fails=3 | 199/202 s_analyze battery checks pass
+a_cluster_by_direction KILLED rc=4 fails=4 | 198/202 s_analyze battery checks pass
+a_cluster_by_arm KILLED rc=4 fails=6 | 196/202 s_analyze battery checks pass
+a_rerun_margin_ignored KILLED rc=4 fails=5 | 197/202 s_analyze battery checks pass
+a_identity_none_silent KILLED rc=4 fails=3 | 199/202 s_analyze battery checks pass
+a_tail_pause_any_p KILLED rc=4 fails=3 | 199/202 s_analyze battery checks pass
+a_lock_rule_unchecked KILLED rc=4 fails=3 | 199/202 s_analyze battery checks pass
+a_report_sha_unchecked KILLED rc=4 fails=2 | 200/202 s_analyze battery checks pass
+a_binomial_state_unchecked KILLED rc=4 fails=2 | 200/202 s_analyze battery checks pass
+a_title_twice_ok KILLED rc=4 fails=2 | 200/202 s_analyze battery checks pass
+# killed 34 of 34
+# package version 1, the first 34 (two survived; version 2's new cases are for them)
+null PASS-WHOLE rc=0 fails=0 | SELFTEST: ALL PASS (704 of 704)
+run_nonfinite_above KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (703 of 704 passed)
+run_clusters_not_reset KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (703 of 704 passed)
+run_first_is_last SURVIVED rc=0 fails=0 | SELFTEST: ALL PASS (704 of 704)
+run_rerun_margin_ignored KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (703 of 704 passed)
+run_identity_none_silent KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (703 of 704 passed)
+run_bound_v10 KILLED rc=4 fails=6 | SELFTEST: 6 FAILED (644 of 650 passed)
+run_standin_rule_allowed KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (703 of 704 passed)
+fid_groups_one_p0 KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (701 of 704 passed)
+fid_title_twice_ok KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (702 of 704 passed)
+fid_float_repr_unchecked KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (703 of 704 passed)
+sch_groups_count_unchecked KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (702 of 704 passed)
+sch_bound_not_ceiling_ok KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (703 of 704 passed)
+sch_alpha_unchecked KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (701 of 704 passed)
+sch_selftest_any_rule KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (701 of 704 passed)
+sch_ceiling_floor_unchecked KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (702 of 704 passed)
+grd_archive_open SURVIVED rc=0 fails=0 | SELFTEST: ALL PASS (704 of 704)
+drv_branch_unchecked KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (703 of 704 passed)
+drv_state_unchecked KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (703 of 704 passed)
+drv_names_whole_file KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (701 of 704 passed)
+drv_report_pin_unchecked KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (703 of 704 passed)
+drv_aside_worktree_unchecked KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (703 of 704 passed)
+drv_aside_no_rollback KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (703 of 704 passed)
+drv_rederive_torn_ok KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (703 of 704 passed)
+drv_rederive_list_unchecked KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (703 of 704 passed)
+null PASS-WHOLE rc=0 fails=0 | 202/202 s_analyze battery checks pass
+a_nonfinite_above KILLED rc=4 fails=3 | 199/202 s_analyze battery checks pass
+a_cluster_by_direction KILLED rc=4 fails=4 | 198/202 s_analyze battery checks pass
+a_cluster_by_arm KILLED rc=4 fails=6 | 196/202 s_analyze battery checks pass
+a_rerun_margin_ignored KILLED rc=4 fails=5 | 197/202 s_analyze battery checks pass
+a_identity_none_silent KILLED rc=4 fails=3 | 199/202 s_analyze battery checks pass
+a_tail_pause_any_p KILLED rc=4 fails=3 | 199/202 s_analyze battery checks pass
+a_lock_rule_unchecked KILLED rc=4 fails=3 | 199/202 s_analyze battery checks pass
+a_report_sha_unchecked KILLED rc=4 fails=2 | 200/202 s_analyze battery checks pass
+a_binomial_state_unchecked KILLED rc=4 fails=2 | 200/202 s_analyze battery checks pass
+a_title_twice_ok KILLED rc=4 fails=2 | 200/202 s_analyze battery checks pass
+# killed 32 of 34
+#
+# 4. gfid-rederive's command with its production wiring, in a throwaway repository of version 4's code and the
+#    open committed data it reads, with no closed folder: every check before the records passes and it stops there
+#    (1 and 11); its refusals (2 to 10). No record was there to read.
+1. a new file outside: the code checks pass, stops at the records
+   exit 2 | stdout: REFUSED before the re-derivation: an input of the re-derivation is not the list of record's bytes | stderr bytes 0 | files in out:  | tracked changes 0
+2. inside the repository
+   exit 2 | stdout: REFUSED before the re-derivation: gfid-rederive's --out is inside the repository: it writes outside it | stderr bytes 0 | files in out:  | tracked changes 0
+3. an existing file
+   exit 2 | stdout: REFUSED before the re-derivation: gfid-rederive's --out exists: it writes a new file | stderr bytes 0 | files in out: old.json  | tracked changes 0
+   the old file is untouched
+4. a folder that is not there
+   exit 2 | stdout: REFUSED before the re-derivation: gfid-rederive's --out is not in an existing folder | stderr bytes 0 | files in out: old.json  | tracked changes 0
+5. no --out
+   exit 2 | stdout:  | stderr bytes 401 | files in out: old.json  | tracked changes 0
+6. the driver changed, not committed
+   exit 2 | stdout: REFUSED before the re-derivation: gfid-rederive runs only the committed driver: this driver is not HEAD's bytes | stderr bytes 0 | files in out: old.json  | tracked changes 1
+7. the rule's module changed, not committed
+   exit 2 | stdout: REFUSED before the re-derivation: gfid-rederive runs only the committed package and closure | stderr bytes 0 | files in out: old.json  | tracked changes 1
+8. another report committed
+   exit 2 | stdout: REFUSED before the re-derivation: G-FID-s's readable report is not committed at HEAD at its pin | stderr bytes 0 | files in out: old.json  | tracked changes 0
+9. another spread list committed
+   exit 2 | stdout: REFUSED before the re-derivation: the spread list is not committed at HEAD at its pin (schema.GFID_LISTS) | stderr bytes 0 | files in out: old.json  | tracked changes 0
+10. the list of record not committed
+   exit 2 | stdout: REFUSED before the re-derivation: G-FID-s's list of record is not committed at HEAD | stderr bytes 0 | files in out: old.json  | tracked changes 0
+11. all put back, as in 1
+   exit 2 | stdout: REFUSED before the re-derivation: an input of the re-derivation is not the list of record's bytes | stderr bytes 0 | files in out: old.json  | tracked changes 0
+#
+# 5. The mutants: name (file), the text replaced and the replacement, as Python literals
+run_nonfinite_above (valence_core/s/runner.py)
+  replaced: '            above = fin and rule.above(a, f["scale"])'
+  by:       '            above = (not fin) or rule.above(a, f["scale"])'
+run_clusters_not_reset (valence_core/s/runner.py)
+  replaced: '        self.tile_arms = set()\n        self.tile_clusters = {}\n'
+  by:       '        self.tile_arms = set()\n'
+run_first_is_last (valence_core/s/runner.py)
+  replaced: '            self.tile_arms.add(rec["arm"])\n            if self.tile_first is None:\n                self.tile_first = rec["launch_index"]\n            self.tile_last = rec["launch_index"]\n            mk ='
+  by:       '            self.tile_arms.add(rec["arm"])\n            self.tile_first = rec["launch_index"]\n            self.tile_last = rec["launch_index"]\n            mk ='
+run_rerun_margin_ignored (valence_core/s/runner.py)
+  replaced: '        if (a is not None and rule.over_c(a)) or (md is not None and rule.over_c(md)):'
+  by:       '        if a is not None and rule.over_c(a):'
+run_identity_none_silent (valence_core/s/runner.py)
+  replaced: '        if rec["identity"] is not None and (a is None or rule.over_c(a)):'
+  by:       '        if rec["identity"] is not None and (a is not None and rule.over_c(a)):'
+run_bound_v10 (valence_core/s/runner.py)
+  replaced: '        self.bound = fr["identity_bound"] '
+  by:       '        self.bound = schema.C_BOUND '
+run_standin_rule_allowed (valence_core/s/runner.py)
+  replaced: '        if inp.identity["stage"] == "campaign" and fr == schema.STANDIN_RULE:'
+  by:       '        if False and fr == schema.STANDIN_RULE:'
+fid_groups_one_p0 (valence_core/s/fidelity.py)
+  replaced: '                   tuple((g, p0_of(fr["groups"][g]["p0_count"] - 1,'
+  by:       '                   tuple((g, p0_of(fr["groups"]["valence"]["p0_count"] - 1,'
+fid_title_twice_ok (valence_core/s/fidelity.py)
+  replaced: '    if len(at) != 1:\n        raise FidelityError(f"the lock holds'
+  by:       '    if not at:\n        raise FidelityError(f"the lock holds'
+fid_float_repr_unchecked (valence_core/s/fidelity.py)
+  replaced: '    if not math.isfinite(x) or repr(x) != s:'
+  by:       '    if not math.isfinite(x):'
+sch_groups_count_unchecked (valence_core/s/schema.py)
+  replaced: 'and 1 <= e["p0_count"] < e["p0_n"] and'
+  by:       'and'
+sch_bound_not_ceiling_ok (valence_core/s/schema.py)
+  replaced: '    if not (_typed("float", fr["identity_bound"]) and fr["identity_bound"] == c):'
+  by:       '    if not _typed("float", fr["identity_bound"]):'
+sch_alpha_unchecked (valence_core/s/schema.py)
+  replaced: 'fr["alpha"] == V11_ALPHA and fr["alpha_exact"] == V11_ALPHA_EXACT'
+  by:       'True'
+sch_selftest_any_rule (valence_core/s/schema.py)
+  replaced: '        if fr != FIDELITY_RULE_V10 and fidelity_rule_problems(fr):'
+  by:       '        if False:'
+sch_ceiling_floor_unchecked (valence_core/s/schema.py)
+  replaced: '_level_num_of(c) is not None and c >= C_BOUND'
+  by:       '_level_num_of(c) is not None'
+grd_archive_open (valence_core/s/guard.py)
+  replaced: '        for root in archive_roots():\n            if _within(q, root):'
+  by:       '        for root in archive_roots():\n            if False:'
+drv_branch_unchecked (scripts/s_sessions.py)
+  replaced: '    if not isinstance(rep.get("branch"), dict) or rep["branch"].get("selected") != rule["tolerance_unit"]:'
+  by:       '    if False:'
+drv_state_unchecked (scripts/s_sessions.py)
+  replaced: 'or rep.get("schema") != GFID_REPORT_SCHEMA or rep.get("state") != "COMPLETE":'
+  by:       'or rep.get("schema") != GFID_REPORT_SCHEMA:'
+drv_names_whole_file (scripts/s_sessions.py)
+  replaced: '    if lock_form == "v1.1" and not all(lock_names("\\n".join(v11_part(lock.decode("utf-8"))), s)'
+  by:       '    if lock_form == "v1.1" and not all(lock_names(lock.decode("utf-8"), s)'
+drv_report_pin_unchecked (scripts/s_sessions.py)
+  replaced: '    if b is None or _sha256(b) != GFID_REPORT_SHA256:\n        raise SystemExit(f"{GFID_REPORT_REL} is not committed at HEAD at its pin ({GFID_REPORT_SHA256})")\n    try:'
+  by:       '    if b is None:\n        raise SystemExit(f"{GFID_REPORT_REL} is not committed at HEAD at its pin ({GFID_REPORT_SHA256})")\n    try:'
+drv_aside_worktree_unchecked (scripts/s_sessions.py)
+  replaced: '    if wbad:\n'
+  by:       '    if False:\n'
+drv_aside_no_rollback (scripts/s_sessions.py)
+  replaced: '    if rc != 0:\n        os.rename(root / rt, root / rf)\n        os.rename(root / st, root / sf)\n'
+  by:       '    if rc != 0:\n'
+drv_rederive_torn_ok (scripts/s_sessions.py)
+  replaced: '        if keep != len(data[n]):\n'
+  by:       '        if False:\n'
+drv_rederive_list_unchecked (scripts/s_sessions.py)
+  replaced: '    if bad:\n        raise SystemExit("an input of the re-derivation is not the list of record\'s bytes")'
+  by:       '    if False:\n        raise SystemExit("x")'
+drv_rederive_driver_unchecked (scripts/s_sessions.py)
+  replaced: '        dest = rederive_out(out, guard.REPO)\n        if env.driver() != env.committed("scripts/s_sessions.py"):'
+  by:       '        dest = rederive_out(out, guard.REPO)\n        if False:'
+drv_rederive_closure_unchecked (scripts/s_sessions.py)
+  replaced: '        if probs or dirty_paths(clo, env.committed):\n            raise SystemExit("gfid-rederive runs only'
+  by:       '        if False:\n            raise SystemExit("gfid-rederive runs only'
+drv_rederive_spread_unchecked (scripts/s_sessions.py)
+  replaced: '        if ub is None or _sha256(ub) != schema.GFID_LISTS["spread"]:\n            raise SystemExit("the spread list is not committed at HEAD at its pin (schema.GFID_LISTS)")\n        units = env.units() or'
+  by:       '        if ub is None:\n            raise SystemExit("the spread list is not committed at HEAD at its pin (schema.GFID_LISTS)")\n        units = env.units() or'
+a_nonfinite_above (scripts/s_analyze.py)
+  replaced: '    if not (rec["finite"] and f["finite"] and f["absdiff"] is not None):\n        return False'
+  by:       '    if not (rec["finite"] and f["finite"] and f["absdiff"] is not None):\n        return True'
+a_cluster_by_direction (scripts/s_analyze.py)
+  replaced: '    return FID_GROUP[rec["arm"]], S.plan_set(rec["arm"]), rec["session"]'
+  by:       '    return FID_GROUP[rec["arm"]], S.plan_set(rec["arm"]), (rec["session"], rec["direction_id"])'
+a_cluster_by_arm (scripts/s_analyze.py)
+  replaced: '    return FID_GROUP[rec["arm"]], S.plan_set(rec["arm"]), rec["session"]'
+  by:       '    return FID_GROUP[rec["arm"]], S.plan_set(rec["arm"]), (rec["session"], rec["arm"])'
+a_rerun_margin_ignored (scripts/s_analyze.py)
+  replaced: '        if (ad is not None and level(ad) > rn["c"]) or (md is not None and level(md) > rn["c"]):'
+  by:       '        if ad is not None and level(ad) > rn["c"]:'
+a_identity_none_silent (scripts/s_analyze.py)
+  replaced: '        if r["identity"] is not None and (ad is None or level(ad) > rn["c"]):'
+  by:       '        if r["identity"] is not None and (ad is not None and level(ad) > rn["c"]):'
+a_tail_pause_any_p (scripts/s_analyze.py)
+  replaced: '            if q["batch"] != want or q["scope"] != want["arms"] or tp > rn["alpha"]:'
+  by:       '            if q["batch"] != want or q["scope"] != want["arms"]:'
+a_lock_rule_unchecked (scripts/s_analyze.py)
+  replaced: '    elif _canon(fr) != _canon(rule):\n        p.append("its rule lines are not the campaign identity\'s fidelity_rule")\n'
+  by:       ''
+a_report_sha_unchecked (scripts/s_analyze.py)
+  replaced: '    if _sha(data) != sha256:\n        return None, ["G-FID-s\'s readable report is not the one of record (its sha256)"]\n'
+  by:       ''
+a_binomial_state_unchecked (scripts/s_analyze.py)
+  replaced: '    if not (isinstance(bs, dict) and set(bs) == set(BINOMIAL_STATE_KEYS) and all(_int(v) for v in bs.values())):'
+  by:       '    if not isinstance(bs, dict):'
+a_title_twice_ok (scripts/s_analyze.py)
+  replaced: '    return "\\n".join(lines[:at[0]]) + "\\n" if len(at) == 1 else None'
+  by:       '    return "\\n".join(lines[:at[0]]) + "\\n" if at else None'

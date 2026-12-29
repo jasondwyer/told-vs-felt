@@ -35,6 +35,14 @@ cap (``GFID_CAP_MS``, measured from 0). Every other pin of record holds as at a 
 every counted read is re-computed (reason ``calibration``), and the runner's binomial, ceiling and identity bound
 count and never pause (the seat's Q5); ``selftest-gfid`` is that rule on the self-tests' toy shapes, unpinned as
 ``selftest`` is.
+
+LOCK-s v1.1 (the seat's raw of 2026-12-27, §3, with the three bullets of its answers on the false pauses; ruling
+2026-12-26 §4.3's first case): the campaign's ``fidelity_rule`` is G-FID-s's readable report's, verbatim
+(``data/s/gfid/gfid_report.json``, gfid.py's ``report`` at COMPLETE), its form ``fidelity_rule_problems``'s, under
+``s-identity-v4``; v1.0's eight-key form (``FIDELITY_RULE_V10``) is refused at the campaign by name and stays the
+rule of the stages before v1.1 (time, gver-trial, gfid, selftest-gfid); ``selftest`` takes either. A re-computed
+unsteered read's identity block carries the identity's ``identity_bound`` (v1.1's C), ``within`` its raw comparison;
+the pause on it is the monitor's, on levels (runner.py, fidelity.py). The record keeps ``s-read-v2``.
 """
 from __future__ import annotations
 
@@ -42,6 +50,7 @@ import hashlib
 import json
 import math
 import re
+from fractions import Fraction
 from typing import Any, Mapping, Sequence
 
 from ..n import schema as nsch
@@ -49,7 +58,7 @@ from ..n import schema as nsch
 RECORD_SCHEMA = "s-read-v2"                      # the seat's amendment 2 (2026-12-05): the form with the re-run
 UNIT_SCHEMA = "s-unit-v1"
 INVOCATION_SCHEMA = "s-invocation-v1"            # N2 (2026-12-05): one line per invocation, invocations.jsonl
-IDENTITY_SCHEMA = "s-identity-v3"                # Q1 (ii) (the seat, 2026-12-11): v2's form with weights_sha256
+IDENTITY_SCHEMA = "s-identity-v4"                # LOCK-s v1.1: v3's keys, the campaign's rule G-FID-s's form
 UNIT = "s"
 STAGES = ("campaign", "time", "gver-trial", "selftest", "gfid", "selftest-gfid")
 PINNED_STAGES = ("campaign", "time")              # every pin of record, the campaign's plans and order among them
@@ -79,6 +88,13 @@ P0_COUNT, P0_N = 1, 26                # p0 = 1/26 (LOCK-n §7)
 ALPHA = 0.01                          # one-sided, exact binomial (LOCK-n §13)
 TILE = 160                            # trials per evaluation window (LOCK-n §13; the seat's Q5)
 TILE_UNIT = "trials"                  # the tile's unit, named in the fidelity rule (the seat's amendment 1)
+#: v1.0's fidelity rule, the identity's at the stages before LOCK-s v1.1 (and at ``selftest``, beside v1.1's).
+FIDELITY_RULE_V10 = {"tau": TAU, "ceiling": C_BOUND, "identity_bound": C_BOUND, "p0_count": P0_COUNT, "p0_n": P0_N,
+                     "alpha": ALPHA, "tile": TILE, "tile_unit": TILE_UNIT}
+#: LOCK-s v1.1's rule (the seat's raw of 2026-12-27, §3): its groups, alpha = 0.01/31 as the report writes it.
+FIDELITY_GROUPS = ("unsteered", "valence", "random")
+V11_ALPHA = 1 / 3100
+V11_ALPHA_EXACT = "1/3100"
 RHO = nsch.RHO
 MAX_WINDOW = nsch.MAX_WINDOW
 TOLD_LINE = nsch.TOLD_LINE            # "Prefer {zone}."
@@ -572,10 +588,11 @@ def check_record(rec: Any, identity: Mapping[str, Any], where: str = "record") -
     elif rec["duration_ms_fresh"] is not None:
         _fail(w, "duration_ms_fresh without a re-computation")
     idc = rec["identity"]
-    if not on and fid is not None:
-        if idc is None or set(idc) != {"bound", "within"} or idc["bound"] != C_BOUND:
+    if not on and fid is not None:                     # the bound: the identity's (v1.0's 0.25; v1.1's C)
+        bound = identity["fidelity_rule"]["identity_bound"]
+        if idc is None or set(idc) != {"bound", "within"} or idc["bound"] != bound:
             _fail(w, "an unsteered re-computed read without its identity check")
-        within = fid["absdiff"] is not None and fid["absdiff"] <= C_BOUND
+        within = fid["absdiff"] is not None and fid["absdiff"] <= bound
         if idc["within"] is not within:
             _fail(w, "identity within")
     elif idc is not None:
@@ -652,6 +669,64 @@ IDENTITY_KEYS = ("schema", "unit", "stage", "record_schema", "spec_sha256", "pla
 #: from the box's pin and the lock's cap and refuses either stand-in there.
 STANDIN_WEIGHTS_SHA256 = hashlib.sha256(b"s-example|weights_sha256").hexdigest()
 STANDIN_CAP_MS = 1
+#: SELFTEST-ONLY: ``example_identity("campaign")``'s rule, v1.1's form with v1.0's numbers (p0 1/26 in every group,
+#: rho 0, C 0.25); the driver takes a campaign's rule from the lock and G-FID-s's report, and the runner refuses
+#: this one at the campaign.
+STANDIN_RULE = {"tau": TAU, "tolerance_unit": "rel", "ceiling": C_BOUND, "identity_bound": C_BOUND,
+                "alpha": V11_ALPHA, "alpha_exact": V11_ALPHA_EXACT, "tile": TILE, "tile_unit": TILE_UNIT,
+                "groups": {g: {"p0_count": P0_COUNT, "p0_n": P0_N, "rho": 0.0} for g in FIDELITY_GROUPS}}
+
+
+def _level_num_of(x: float) -> int | None:
+    """x as L/128 nat exactly, else None (the rule's lattice; float values exact as Fractions)."""
+    f = Fraction(x) * 128
+    return int(f) if f.denominator == 1 else None
+
+
+def fidelity_rule_problems(fr: Any) -> list[str]:
+    """LOCK-s v1.1's fidelity rule's form, empty iff it holds: G-FID-s's readable report's ``fidelity_rule``
+    (gfid.py's ``report`` at COMPLETE) -- the branch's keys and no others (``tau`` with ``rel``, ``tau_abs`` with
+    ``nats``); tau TAU, the float; tau_abs a level, L/128 nat, L >= 0; the ceiling a level at or above 0.25 nat
+    (C = max(0.25, 2 L5)) and the identity bound the ceiling; alpha 1/3100, the float, and ``alpha_exact`` "1/3100";
+    the tile 160 ``trials``; the three groups, each p0_count and p0_n integers with 1 <= p0_count < p0_n (p0 =
+    (k + 1)/(n + 2)) and rho four decimals in [0, 1], the float of its ten-thousandths. v1.0's form is named."""
+    if not isinstance(fr, dict):
+        return ["the rule is not an object"]
+    if fr == FIDELITY_RULE_V10:
+        return ["LOCK-s v1.0's form (p0 1/26, alpha 0.01, no branch)"]
+    st = fr.get("tolerance_unit")
+    if st not in ("rel", "nats"):
+        return ["tolerance_unit is not rel or nats"]
+    tk = "tau" if st == "rel" else "tau_abs"
+    keys = {tk, "tolerance_unit", "ceiling", "identity_bound", "alpha", "alpha_exact", "tile", "tile_unit", "groups"}
+    if set(fr) != keys:
+        return [f"its keys are not the {st} branch's: missing {sorted(keys - set(fr))}, "
+                f"extra {sorted(set(fr) - keys)}"]
+    p = []
+    if st == "rel" and not (_typed("float", fr["tau"]) and fr["tau"] == TAU):
+        p.append("tau is not TAU")
+    if st == "nats" and not (_typed("float", fr["tau_abs"]) and fr["tau_abs"] >= 0.0
+                             and _level_num_of(fr["tau_abs"]) is not None):
+        p.append("tau_abs is not a level, L/128 nat")
+    c = fr["ceiling"]
+    if not (_typed("float", c) and _level_num_of(c) is not None and c >= C_BOUND):
+        p.append("the ceiling is not a level at or above 0.25 nat")
+    if not (_typed("float", fr["identity_bound"]) and fr["identity_bound"] == c):
+        p.append("the identity bound is not the ceiling")
+    if not (_typed("float", fr["alpha"]) and fr["alpha"] == V11_ALPHA and fr["alpha_exact"] == V11_ALPHA_EXACT):
+        p.append("alpha is not 1/3100")
+    if not (_typed("int", fr["tile"]) and fr["tile"] == TILE and fr["tile_unit"] == TILE_UNIT):
+        p.append("the tile is not 160 trials")
+    g = fr["groups"]
+    if not (isinstance(g, dict) and set(g) == set(FIDELITY_GROUPS)):
+        return p + ["its groups are not unsteered, valence and random"]
+    for name in FIDELITY_GROUPS:
+        e = g[name]
+        if not (isinstance(e, dict) and set(e) == {"p0_count", "p0_n", "rho"} and _typed("int", e["p0_count"])
+                and _typed("int", e["p0_n"]) and 1 <= e["p0_count"] < e["p0_n"] and _typed("float", e["rho"])
+                and 0.0 <= e["rho"] <= 1.0 and e["rho"] == round(e["rho"] * 10_000) / 10_000):
+            p.append(f"group {name}: p0_count and p0_n (1 <= count < n) and rho (four decimals in [0, 1])")
+    return p
 
 
 def fid_sample_of_record() -> dict:
@@ -687,9 +762,15 @@ def check_identity(ident: Any, where: str = "identity") -> None:
             not all(0 <= s < N_MAIN for s in fs["main"]) or not all(0 <= s < N_R for s in fs["R"]) or \
             len(set(fs["main"])) != FID_MAIN_N or len(set(fs["R"])) != FID_R_N:
         _fail(where, "fidelity sample")
-    want = {"tau": TAU, "ceiling": C_BOUND, "identity_bound": C_BOUND, "p0_count": P0_COUNT, "p0_n": P0_N,
-            "alpha": ALPHA, "tile": TILE, "tile_unit": TILE_UNIT}
-    if ident["fidelity_rule"] != want:
+    fr = ident["fidelity_rule"]
+    if ident["stage"] == "campaign":                          # LOCK-s v1.1: G-FID-s's rule; v1.0's form refused
+        probs = fidelity_rule_problems(fr)
+        if probs:
+            _fail(where, f"fidelity rule: the campaign runs LOCK-s v1.1's rule, not this ({probs[0]})")
+    elif ident["stage"] == "selftest":                        # the self-tests' toy shapes: either form
+        if fr != FIDELITY_RULE_V10 and fidelity_rule_problems(fr):
+            _fail(where, "fidelity rule")
+    elif fr != FIDELITY_RULE_V10:                             # the stages before v1.1: v1.0's rule
         _fail(where, "fidelity rule")
     if ident["stage"] in GFID_STAGES:                         # the order the stage follows: G-FID-s's list
         if ident["run_order_sha256"] not in GFID_LISTS.values():
@@ -727,15 +808,18 @@ def check_identity(ident: Any, where: str = "identity") -> None:
 
 def example_identity(stage: str = "selftest", *, layer: int = LAYER, n_layers: int = N_LAYERS,
                      d_model: int = D_MODEL, R: float = R_OF_RECORD, fid_main: Sequence[int] = tuple(range(16)),
-                     fid_R: Sequence[int] = (0, 1, 2, 3)) -> dict:
+                     fid_R: Sequence[int] = (0, 1, 2, 3), rule: Mapping | None = None) -> dict:
     """SELFTEST-ONLY shapes: the real identity is built from the lock's pins by the driver. ``weights_sha256`` and
     ``cap_ms`` hold the package's stand-ins at a stage of record and None elsewhere (Q1 (ii) as the step-8 block put
     it, ruled on 2026-12-11: ``example_identity("campaign")`` returns stand-in values for both), so the analyzer's
-    battery, which sets the six pins and K18's draw on that shape, builds a v3 identity this module admits. At
+    battery, which sets the six pins and K18's draw on that shape, builds a v4 identity this module admits. At
     ``GFID_STAGES`` the plans, the order (the spread list) and, at ``gfid``, the rendering, the lock and the cap are
-    G-FID-s's own pins (the cap is the stage's constant, not a stand-in); its weights the stand-in."""
+    G-FID-s's own pins (the cap is the stage's constant, not a stand-in); its weights the stand-in. The rule: ``rule``
+    where given (a v1.1 rule at ``selftest`` runs v1.1's monitor on the toy shapes), else ``STANDIN_RULE`` at the
+    campaign and v1.0's elsewhere."""
     pinned = stage in STAGES_OF_RECORD
     gf = stage in GFID_STAGES
+    fr = dict(rule) if rule is not None else STANDIN_RULE if stage == "campaign" else FIDELITY_RULE_V10
     dirs = {"valence": VALENCE_SHA16, **{r: f"{i:016x}" for i, r in enumerate(RANDOM_IDS)}}
     return {"schema": IDENTITY_SCHEMA, "unit": UNIT, "stage": stage, "record_schema": RECORD_SCHEMA,
             "spec_sha256": SPEC_SHA256, "plans_sha256": GFID_PLANS_SHA256 if gf else PLANS_SHA256,
@@ -744,8 +828,7 @@ def example_identity(stage: str = "selftest", *, layer: int = LAYER, n_layers: i
             "layer": layer, "band": list(range(layer + 1, n_layers)),
             "n_layers": n_layers, "d_model": d_model, "dose_map": {"rho": RHO, "R": float(R)}, "directions": dirs,
             "fid_sample": {"main": list(fid_main), "R": list(fid_R)},
-            "fidelity_rule": {"tau": TAU, "ceiling": C_BOUND, "identity_bound": C_BOUND, "p0_count": P0_COUNT,
-                              "p0_n": P0_N, "alpha": ALPHA, "tile": TILE, "tile_unit": TILE_UNIT},
+            "fidelity_rule": json.loads(json.dumps(fr)),
             "run_order_sha256": GFID_LISTS["spread"] if gf else run_order_sha256(), "read_window": MAX_WINDOW,
             "package_sha256": None, "closure_sha256": None,
             "lock_sha256": GFID_LOCK_SHA256 if stage == "gfid" else None,

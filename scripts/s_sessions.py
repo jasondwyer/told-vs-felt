@@ -27,10 +27,12 @@ and its closure (HEAD's bytes) and s's backend identifier are the pins:
   gver         ``--out`` and ``--gtime`` (G-TIME-s's folder, its end line of any end state, its summary under this
                box's G-TIME-s identity): G-VER (s) of record (D4), decode-only, under LOCK-s v0.1. Exit 0 PASS,
                4 STOP, each with its record; 4 a stop after its preparation.
-  campaign     any ``--ruling PAUSE_ID=PATH``, no ``--out``: the campaign under LOCK-s v1.0, its records at
-               data/s/ckpt/campaign/ and its report data/s/reports/campaign.json (K6), its cap the lock's one line
-               (Q3), a resume held to its records' identity and its prior report, G-VER (s) before any read. Exit 0
-               COMPLETE, 3 PAUSE, 5 CAP, 6 a G-VER (s) STOP; 4 a stop after its preparation.
+  campaign     any ``--ruling PAUSE_ID=PATH``, no ``--out``: the campaign under LOCK-s v1.1, its records at
+               data/s/ckpt/campaign/ and its report data/s/reports/campaign.json (K6), its cap the one line of
+               v1.1's part (Q3), its fidelity rule G-FID-s's (v1.1's rule lines, equal to G-FID-s's readable
+               report's), a resume held to its records' identity and its prior report (v1.0's store or report in
+               place refused by name: aside first), G-VER (s) before any read. Exit 0 COMPLETE, 3 PAUSE, 5 CAP, 6 a
+               G-VER (s) STOP; 4 a stop after its preparation.
   gfid         ``--list spread``, required, its one word; no ``--out``: G-FID-s (s step 11; the seat's answers of
                2026-12-27 and its answers on the false pauses of that day) under LOCK-s v1.0 as committed, on
                G-FID-s's set (data/s/gfid/set/, ids/), its units the spread list at its pin, every counted read
@@ -39,6 +41,20 @@ and its closure (HEAD's bytes) and s's backend identifier are the pins:
                runner's stage report; its readable report at data/s/gfid/; once, no resume; never under the
                campaign's store or report class. Exit 0 COMPLETE, 3 PAUSE, 5 CAP, 6 a G-VER (s) STOP; 4 a stop
                after its preparation.
+
+LOCK-s v1.1's laptop steps (no model; each in a window):
+  aside        no option: v1.0's store and report set aside before v1.1's commit (data/s/ckpt/campaign/ to
+               data/s/ckpt/campaign_v1_0/, data/s/reports/campaign.json to data/s/reports/campaign_v1_0.json, the
+               paths this driver's constants), in the index (blob ids and modes kept) and the working tree, after
+               HEAD's, the index's and the working tree's bytes are held to v1.0's list of record; once. Prints one
+               line per blob (mode and id, no path) and "ASIDE n of n EQUAL to the list of record (sha256 ...)".
+               Exit 0, 2 a refusal (nothing moved), 4 a stop in the move.
+  gfid-rederive  ``--out`` (a new file outside the repository, as written and as resolved), required: G-FID-s's
+               readable report and tables re-derived from its committed records by the stage's own code, its inputs
+               held to G-FID-s's list of record; the report written to the file, read back and compared byte for
+               byte with the committed report, the tables compared in memory and never written (the seat's Q3,
+               terms 2 and 4); one line, the bare word EQUAL (exit 0) or DIFFERS (exit 4), and nothing else; 2 a
+               refusal, its cause with no count and no path, nothing written.
 
 Exits: 0 PASS; 2 a refusal or a usage error; 4 a failed self-test or a STOP; and the box's commands' end states
 above. A box command's stop after its preparation, of any exception, is its STOP line and 4 (review 1's finding
@@ -114,6 +130,25 @@ FID_SAMPLE = {"main": [52, 5, 127, 8, 136, 14, 158, 125, 142, 77, 48, 82, 159, 1
 LOCK_REL = "LOCK-s.md"
 LOCK_LINE_V10 = "lock: LOCK-s v1.0"
 CAP_LINE = re.compile(r"cap_ms: ([1-9][0-9]*)")
+#: LOCK-s v1.1 (the seat's raw of 2026-12-27, §3; ruling 2026-12-26 §4.3's first case): v1.0's text stays verbatim
+#: below v1.1's part, so every reader of v1.1 reads its part alone (``fidelity.lock_part``: the lines above v1.0's
+#: title line): its whole line ``lock: LOCK-s v1.1``, its one cap line, its rule lines (``fidelity.rule_of_lock``)
+#: and its names. Its rule is G-FID-s's readable report's ``fidelity_rule``, verbatim: the report of record at its
+#: path and sha256 (the close of G-FID-s, 86779db), both named in v1.1's part.
+LOCK_LINE_V11 = "lock: LOCK-s v1.1"
+LOCK_V10_SHA256 = "bbfd3a7bfe426375672d5e5ab510e46a838bf16db91b6c506957c3f8a250a356"   # v1.0 as committed
+GFID_REPORT_REL = "data/s/gfid/gfid_report.json"
+GFID_REPORT_SHA256 = "5c08e1fc37a163cda7a05fb45b20767a4ee6f2d330a22380db92f35c91ad198c"
+GFID_REPORT_SCHEMA = "s-gfid-report-v2"
+#: G-FID-s's list of record, the chain's (committed at 86779db): ``gfid-rederive``'s inputs are held to it.
+GFID_RECORD_LIST_REL = "results/raw/2026-12-28_s-gfid-chain-v2_gfid_record.sha256"
+#: v1.0's campaign, set aside before v1.1's commit (``aside``; ruling 2026-12-26 §4.4 and §5): its list of record,
+#: the chain's (the close 7311dbc), and its report's sha256 (sitting 2's END line); the paths from and to, here alone.
+V10_LIST_REL = "results/raw/2026-12-24_s-s11-chain-v2_campaign_list.sha256"
+V10_REPORT_SHA256 = "664333629e4f3724d856cb7f04014431771a76ad4fc96b69bb863147a8d60ab3"
+ASIDE_STORE = ("data/s/ckpt/campaign", "data/s/ckpt/campaign_v1_0")
+ASIDE_REPORT = ("data/s/reports/campaign.json", "data/s/reports/campaign_v1_0.json")
+LIST_LINE = re.compile(r"([0-9a-f]{64})  ([^\n]+)")
 #: The lock's entry's record of G-TIME-s's cap (RESULTS.md, the entry of LOCK-s v0.1's go: "G-TIME-s's cap is
 #: 28,800,000 ms"), which ``GTIME_CAP_MS`` is held to by a self-test case (Q3).
 GTIME_CAP_IN_ENTRY = re.compile(r"\*\*G-TIME-s's cap is ([0-9]{1,3}(?:,[0-9]{3})*) ms,\*\*")
@@ -127,16 +162,34 @@ def gtime_cap_of_entry(text: str) -> int:
     return hits.pop()
 
 
-def cap_of_lock(lock: bytes, lock_sha256: str) -> int:
+def v11_part(text: str) -> list:
+    """LOCK-s v1.1's part of the lock (``fidelity.lock_part``), a refusal where v1.0's title line is not there
+    once."""
+    from valence_core.s import fidelity
+    try:
+        return fidelity.lock_part(text)
+    except fidelity.FidelityError as e:
+        raise SystemExit(str(e))
+
+
+def cap_of_lock(lock: bytes, lock_sha256: str, form: str) -> int:
     """The campaign's cap, from the lock its identity pins and nowhere else (C-1 (c); Q3): the bytes hash to the
-    identity's ``lock_sha256``; the file says it is LOCK-s v1.0; one line, stripped, begins ``cap_ms`` and it is
-    ``cap_ms: <digits>`` whole. A lock without the line, with two, or with another form is refused."""
+    identity's ``lock_sha256``; the file says what it is in its whole line; one line, stripped, begins ``cap_ms`` and
+    it is ``cap_ms: <digits>`` whole. A lock without the line, with two, or with another form is refused. Form
+    ``v1.1`` reads v1.1's part alone (``v11_part``: v1.0's text below holds v1.0's line and cap line); ``v1.0`` the
+    whole file, as v1.0 was read."""
     if hashlib.sha256(lock).hexdigest() != lock_sha256:
         raise SystemExit("the lock's bytes are not its identity's lock_sha256 (C-1 (c))")
-    lines = [ln.strip() for ln in lock.decode("utf-8").splitlines()]
-    if LOCK_LINE_V10 not in lines:
-        raise SystemExit(f"the lock does not say it is LOCK-s v1.0 (the whole line '{LOCK_LINE_V10}'): the campaign "
-                         "runs under v1.0 alone")
+    text = lock.decode("utf-8")
+    if form == "v1.1":
+        lines, line, what = [ln.strip() for ln in v11_part(text)], LOCK_LINE_V11, "LOCK-s v1.1, in its part"
+    elif form == "v1.0":
+        lines, line, what = [ln.strip() for ln in text.splitlines()], LOCK_LINE_V10, "LOCK-s v1.0"
+    else:
+        raise AssertionError(f"lock form {form!r}")
+    if line not in lines:
+        raise SystemExit(f"the lock does not say it is {what} (the whole line '{line}'): the campaign runs under "
+                         "LOCK-s v1.1 alone")
     caps = [ln for ln in lines if ln.startswith("cap_ms")]
     if len(caps) != 1:
         raise SystemExit(f"the lock holds {len(caps)} cap lines, not one (Q3)")
@@ -274,21 +327,34 @@ def assert_lock_pins(ident: dict) -> None:
 
 def stage_identity(stage: str, *, package_sha256: str, closure_sha256: str, lock_sha256: str, cap_ms: int | None,
                    directions: dict, backend_identifier: str, pod_id: str,
-                   run_order_sha256: str | None = None) -> dict:
-    """A stage identity, s-identity-v3, built from the lock's pins alone (Q1 (ii), the seat's raw of 2026-12-11,
+                   run_order_sha256: str | None = None, rule: dict | None = None) -> dict:
+    """A stage identity, s-identity-v4, built from the lock's pins alone (Q1 (ii), the seat's raw of 2026-12-11,
     §1: "the driver building v3 alone from the lock's pins"; schema.py's "the real identity is built from the lock's
     pins by the driver"), keys in ``IDENTITY_KEYS``' order. The weights and the ids of record are the pins; the
     package, its closure, the lock's sha256 and the backend identifier are what the command measured; ``directions``
     are the loaded arrays' sha16s and the fidelity sample the package's draw, so (e)'s assertions compare them with
     the lock's. The package's stand-ins are refused (Q1 (ii)); then ``check_identity``, before return. At stage
     ``gfid`` the plans and the rendering are G-FID-s's set's pins and the order the named list's
-    (``run_order_sha256``, one of ``schema.GFID_LISTS``); every other value is as at a pinned stage."""
+    (``run_order_sha256``, one of ``schema.GFID_LISTS``); every other value is as at a pinned stage. The rule: at the
+    campaign LOCK-s v1.1's (``rule``, G-FID-s's, as ``box_prepare`` read it from the lock and the report), the
+    package's stand-in refused; at every other stage v1.0's (``schema.FIDELITY_RULE_V10``)."""
+    from valence_core.m import resume as m_resume
     from valence_core.s import schema
     gf = stage == "gfid"
     if gf and run_order_sha256 not in schema.GFID_LISTS.values():
         raise SystemExit("G-FID-s's identity names one of its two lists (schema.GFID_LISTS)")
     if not gf and run_order_sha256 is not None:
         raise AssertionError("only G-FID-s's identity names its own order")
+    if stage == "campaign":
+        if rule is None or schema.fidelity_rule_problems(rule):
+            raise SystemExit("the campaign's identity carries LOCK-s v1.1's rule, G-FID-s's (box_prepare's v1.1)")
+        if m_resume.same_json(rule, schema.STANDIN_RULE):
+            raise SystemExit("a stage identity refuses the package's stand-in rule: the campaign's is G-FID-s's")
+        fr = json.loads(json.dumps(rule))
+    elif rule is not None:
+        raise AssertionError("only the campaign's identity carries LOCK-s v1.1's rule")
+    else:
+        fr = dict(schema.FIDELITY_RULE_V10)
     ident = {"schema": schema.IDENTITY_SCHEMA, "unit": schema.UNIT, "stage": stage,
              "record_schema": schema.RECORD_SCHEMA, "spec_sha256": schema.SPEC_SHA256,
              "plans_sha256": schema.GFID_PLANS_SHA256 if gf else schema.PLANS_SHA256,
@@ -298,9 +364,7 @@ def stage_identity(stage: str, *, package_sha256: str, closure_sha256: str, lock
              "n_layers": schema.N_LAYERS, "d_model": schema.D_MODEL,
              "dose_map": {"rho": schema.RHO, "R": schema.R_OF_RECORD}, "directions": dict(directions),
              "fid_sample": schema.fid_sample_of_record(),
-             "fidelity_rule": {"tau": schema.TAU, "ceiling": schema.C_BOUND, "identity_bound": schema.C_BOUND,
-                               "p0_count": schema.P0_COUNT, "p0_n": schema.P0_N, "alpha": schema.ALPHA,
-                               "tile": schema.TILE, "tile_unit": schema.TILE_UNIT},
+             "fidelity_rule": fr,
              "run_order_sha256": run_order_sha256 if gf else schema.run_order_sha256(),
              "read_window": schema.MAX_WINDOW,
              "package_sha256": package_sha256, "closure_sha256": closure_sha256, "lock_sha256": lock_sha256,
@@ -416,29 +480,56 @@ def _box_checks(tmp: str, lines: list) -> None:
     pins = dict(package_sha256="1" * 64, closure_sha256="2" * 64, lock_sha256=LOCK_V01_SHA256,
                 backend_identifier=BACKEND_IDENTIFIER, pod_id=CHARACTERIZED_POD)
     t = stage_identity("time", cap_ms=GTIME_CAP_MS, directions=DIRECTIONS_SHA16, **pins)
-    chk("box: the builder's G-TIME-s identity is v3, keys in IDENTITY_KEYS' order, the cap 28,800,000, v0.1's "
-        "sha256, the weights, ids and sample of record", t["schema"] == "s-identity-v3"
+    chk("box: the builder's G-TIME-s identity is v4, keys in IDENTITY_KEYS' order, the cap 28,800,000, v0.1's "
+        "sha256, the weights, ids and sample of record, v1.0's rule", t["schema"] == "s-identity-v4"
         and list(t) == list(schema.IDENTITY_KEYS) and t["cap_ms"] == 28_800_000
         and t["lock_sha256"] == LOCK_V01_SHA256
         and t["weights_sha256"] == WEIGHTS_SHA256 and t["ids_manifest_sha256"] == IDS_MANIFEST_SHA256
-        and t["fid_sample"] == FID_SAMPLE and t["directions"] == DIRECTIONS_SHA16)
-    chk("box: the builder's campaign identity passes check_identity",
-        passes(lambda: stage_identity("campaign", cap_ms=3_600_000, directions=DIRECTIONS_SHA16, **pins)))
+        and t["fid_sample"] == FID_SAMPLE and t["directions"] == DIRECTIONS_SHA16
+        and t["fidelity_rule"] == schema.FIDELITY_RULE_V10)
+    real_b = (REPO / GFID_REPORT_REL).read_bytes()
+    real = json.loads(real_b)
+    rr = real["fidelity_rule"]
+    chk("box: G-FID-s's readable report of record -- the working file at GFID_REPORT_SHA256, a COMPLETE "
+        "s-gfid-report-v2 whose fidelity_rule is v1.1's form (the schema's) and whose branch selected is its "
+        "tolerance unit; LOCK_V10_SHA256 is the package's pin of v1.0 as committed",
+        _sha256(real_b) == GFID_REPORT_SHA256 and real["schema"] == GFID_REPORT_SCHEMA
+        and real["state"] == "COMPLETE" and schema.fidelity_rule_problems(rr) == []
+        and real["branch"]["selected"] == rr["tolerance_unit"] and LOCK_V10_SHA256 == schema.GFID_LOCK_SHA256)
+    from valence_core.s import selftest as pkg_selftest
+    chk("box: the package self-test's R11, under which its known answer (the campaign's 31 thresholds) and its toy "
+        "campaigns run, is G-FID-s's readable report's fidelity_rule, key for key and float for float",
+        json.dumps(pkg_selftest.R11, sort_keys=True) == json.dumps(rr, sort_keys=True))
+    ci = stage_identity("campaign", cap_ms=3_600_000, directions=DIRECTIONS_SHA16, rule=rr, **pins)
+    chk("box: the builder's campaign identity passes check_identity, carrying LOCK-s v1.1's rule verbatim "
+        "(G-FID-s's)",
+        passes(lambda: schema.check_identity(ci)) and ci["fidelity_rule"] == rr and ci["fidelity_rule"] is not rr)
+    for nm, kw, text in (("no rule", {}, "carries LOCK-s v1.1's rule"),
+                         ("v1.0's rule", {"rule": dict(schema.FIDELITY_RULE_V10)}, "carries LOCK-s v1.1's rule"),
+                         ("the package's stand-in rule", {"rule": dict(schema.STANDIN_RULE)}, "stand-in rule"),
+                         ("a rule off its form (alpha 0.01)", {"rule": dict(rr, alpha=0.01)},
+                          "carries LOCK-s v1.1's rule")):
+        chk(f"box: LOCK-s v1.1 -- the builder refuses a campaign identity with {nm}", raises(
+            lambda kw=kw: stage_identity("campaign", cap_ms=3_600_000, directions=DIRECTIONS_SHA16, **kw, **pins),
+            text))
+    chk("box: LOCK-s v1.1 -- the builder refuses v1.1's rule at any stage but the campaign", raises(
+        lambda: stage_identity("time", cap_ms=GTIME_CAP_MS, directions=DIRECTIONS_SHA16, rule=rr, **pins),
+        "only the campaign's identity"))
     chk("box: Q1 (ii) -- the builder's weights are the box's pin, never the package's stand-in, and its gver-trial "
         "identity (unpinned) passes with no cap", t["weights_sha256"] == WEIGHTS_SHA256
         and WEIGHTS_SHA256 != schema.STANDIN_WEIGHTS_SHA256 and passes(
             lambda: stage_identity("gver-trial", cap_ms=None, directions=DIRECTIONS_SHA16, **pins)))
     chk("box: Q1 (ii) -- the builder refuses the package's stand-in cap", raises(
-        lambda: stage_identity("campaign", cap_ms=schema.STANDIN_CAP_MS, directions=DIRECTIONS_SHA16, **pins),
-        "refuses the package's stand-ins"))
+        lambda: stage_identity("campaign", cap_ms=schema.STANDIN_CAP_MS, directions=DIRECTIONS_SHA16, rule=rr,
+                               **pins), "refuses the package's stand-ins"))
     chk("box: (e) -- the builder refuses directions that are not the lock's 25", raises(
         lambda: stage_identity("campaign", cap_ms=3_600_000, directions=dict(DIRECTIONS_SHA16, rand_05="0" * 16),
-                               **pins), "not the lock's 25 sha16s"))
+                               rule=rr, **pins), "not the lock's 25 sha16s"))
     chk("box: (e) -- and a fidelity sample that is not the lock's lists", raises(
         lambda: assert_lock_pins(dict(t, fid_sample={"main": FID_SAMPLE["main"][::-1], "R": FID_SAMPLE["R"]})),
         "not the lock's lists"))
     chk("box: the builder refuses a stage of record with no cap (C-1 item 3)", raises(
-        lambda: stage_identity("campaign", cap_ms=None, directions=DIRECTIONS_SHA16, **pins),
+        lambda: stage_identity("campaign", cap_ms=None, directions=DIRECTIONS_SHA16, rule=rr, **pins),
         "cap_ms is not set at a stage of record"))
     # Q3 (the seat's raw of 2026-12-11, §3): G-TIME-s's cap is the BUILD's constant, held to the lock's entry; the
     # campaign's comes from v1.0's one cap line. Stand-in locks only: HEAD's LOCK-s.md is v0.1 now and v1.0 later.
@@ -454,8 +545,8 @@ def _box_checks(tmp: str, lines: list) -> None:
         b = text.encode("utf-8")
         return b, hashlib.sha256(b).hexdigest()
     chk("box: Q3 -- cap_of_lock takes the cap from v1.0's one whole line, padded or not; prose naming cap_ms is not "
-        "a line", cap_of_lock(*lk(v10)) == 25_200_000
-        and cap_of_lock(*lk(v10.replace("cap_ms: 25200000", "  cap_ms: 25200000  "))) == 25_200_000)
+        "a line", cap_of_lock(*lk(v10), "v1.0") == 25_200_000
+        and cap_of_lock(*lk(v10.replace("cap_ms: 25200000", "  cap_ms: 25200000  ")), "v1.0") == 25_200_000)
     for nm, (b, sha), text in (
             ("bytes that are not the identity's lock_sha256", (lk(v10)[0], "0" * 64), "lock_sha256"),
             ("a lock that says it is v0.1", lk("# LOCK-s v0.1\n\nlock: LOCK-s v0.1\n\ncap_ms: 25200000\n"),
@@ -470,16 +561,36 @@ def _box_checks(tmp: str, lines: list) -> None:
             ("no space after the colon", lk(v10.replace("cap_ms: ", "cap_ms:")), "not 'cap_ms: <digits>'"),
             ("another key that begins cap_ms", lk(v10.replace("cap_ms: 25200000", "cap_ms_h: 7")),
              "not 'cap_ms: <digits>'")):
-        chk(f"box: Q3 -- cap_of_lock refuses {nm}", raises(lambda b=b, sha=sha: cap_of_lock(b, sha), text))
+        chk(f"box: Q3 -- cap_of_lock refuses {nm}", raises(lambda b=b, sha=sha: cap_of_lock(b, sha, "v1.0"), text))
+    from valence_core.s import fidelity
+    v1p = (f"# LOCK-s v1.1 (a stand-in)\n\n{LOCK_LINE_V11}\n\nThe identity's `cap_ms` is the PI's:\n\n"
+           "cap_ms: 21600000\n\n")
+    v11 = v1p + fidelity.V10_TITLE + "\n" + v10             # v1.0's text below: its line and its cap line, 25,200,000
+    chk("box: LOCK-s v1.1 -- cap_of_lock (form v1.1) reads v1.1's part alone: its cap line, 21,600,000, and not "
+        "v1.0's below (25,200,000); form v1.0 on the same file finds two cap lines",
+        cap_of_lock(*lk(v11), "v1.1") == 21_600_000 and raises(lambda: cap_of_lock(*lk(v11), "v1.0"), "2 cap lines"))
+    for nm, text_, why in (
+            ("v1.1's whole line only below v1.0's title", v1p.replace(LOCK_LINE_V11, "lock: v1.1 (prose)")
+             + fidelity.V10_TITLE + "\n" + LOCK_LINE_V11 + "\n" + v10, "LOCK-s v1.1, in its part"),
+            ("v1.0's lock (its title first: v1.1's part empty)", fidelity.V10_TITLE + "\n" + v10, "LOCK-s v1.1"),
+            ("no v1.0 title line", v1p + v10, "0 times, not once"),
+            ("v1.0's title line twice", v11 + fidelity.V10_TITLE + "\n", "2 times, not once"),
+            ("a second cap line in v1.1's part", v1p + "cap_ms: 21600000\n" + fidelity.V10_TITLE + "\n" + v10,
+             "2 cap lines"),
+            ("no cap line in v1.1's part (v1.0's below)", v1p.replace("cap_ms: 21600000\n", "")
+             + fidelity.V10_TITLE + "\n" + v10, "0 cap lines")):
+        chk(f"box: LOCK-s v1.1 -- cap_of_lock (form v1.1) refuses {nm}",
+            raises(lambda b=lk(text_): cap_of_lock(*b, "v1.1"), why))
     chk("box: LOCK_V01_SHA256 is the sha256 RESULTS.md records for LOCK-s v0.1's commit (36b3992)",
         LOCK_V01_SHA256 in (REPO / "RESULTS.md").read_text(encoding="utf-8"))
     # the restated pins held to the files of record outside the driver (review 1's finding 9; r18-r20)
     lock_s = (REPO / LOCK_REL).read_bytes()
-    v10_line = LOCK_LINE_V10 in [ln.strip() for ln in lock_s.decode("utf-8").splitlines()]
-    chk("box: LOCK-s.md is LOCK-s v0.1 at its pin, LOCK_V01_SHA256, until it says it is v1.0 in its whole line",
-        _sha256(lock_s) == LOCK_V01_SHA256 or v10_line)
-    chk("box: LOCK-s.md names the ids of record's manifest sha256, IDS_MANIFEST_SHA256, whole (LOCK-s §9)",
-        lock_names(lock_s.decode("utf-8"), IDS_MANIFEST_SHA256))
+    form = lock_form_of(lock_s)
+    chk("box: LOCK-s.md is LOCK-s v1.0 as committed (LOCK_V10_SHA256) until it says it is v1.1 in its part's whole "
+        "line, v1.0's text below it (LOCK-s v1.1's form)", form in ("v1.0", "v1.1"))
+    chk("box: LOCK-s.md names the ids of record's manifest sha256, IDS_MANIFEST_SHA256, whole (LOCK-s §9), in v1.1's "
+        "part once v1.1", lock_names("\n".join(v11_part(lock_s.decode("utf-8"))) if form == "v1.1"
+                                    else lock_s.decode("utf-8"), IDS_MANIFEST_SHA256))
     lock_n = (REPO / "LOCK-n.md").read_text(encoding="utf-8")
     chk("box: LOCK-n.md names the four restated pins whole -- the weights of record, s's backend identifier, the "
         "characterization's identifier and its pod",
@@ -670,6 +781,65 @@ def lock_names(text: str, sha: str) -> bool:
     return re.search(r"(?<![0-9A-Za-z])" + re.escape(sha) + r"(?![0-9A-Za-z])", text) is not None
 
 
+def lock_form_of(b: bytes) -> str | None:
+    """The lock's form as its bytes show it: "v0.1" at ``LOCK_V01_SHA256``, "v1.0" at ``LOCK_V10_SHA256`` (v1.0 as
+    committed), "v1.1" where v1.0's title line is there once and the part above it holds ``LOCK_LINE_V11`` whole;
+    else None."""
+    sha = _sha256(b)
+    if sha == LOCK_V01_SHA256:
+        return "v0.1"
+    if sha == LOCK_V10_SHA256:
+        return "v1.0"
+    try:
+        part = v11_part(b.decode("utf-8"))
+    except (SystemExit, UnicodeDecodeError):
+        return None
+    return "v1.1" if LOCK_LINE_V11 in [ln.strip() for ln in part] else None
+
+
+def _v11_standin(rule: dict, names, *, cap: int = 21_600_000, v10_text: str = "", report_sha: str | None = None,
+                 extra: str = "") -> bytes:
+    """SELFTEST: a LOCK-s v1.1 stand-in: v1.1's part (its whole line, each name given, G-FID-s's readable report's
+    path and sha256, ``extra``, its cap line, its rule lines in a text fence) above v1.0's title line, ``v10_text``
+    below."""
+    from valence_core.s import fidelity
+    part = (f"# LOCK-s v1.1 (a SELFTEST stand-in)\n\n{LOCK_LINE_V11}\n\n" + "".join(f"name `{n}`\n" for n in names)
+            + f"\nG-FID-s's readable report: `{GFID_REPORT_REL}`, `{report_sha or GFID_REPORT_SHA256}`\n\n{extra}"
+            + f"cap_ms: {cap}\n\n```text\n" + "\n".join(fidelity.rule_lines(rule)) + "\n```\n\n")
+    return (part + fidelity.V10_TITLE + "\n" + v10_text).encode("utf-8")
+
+
+def rule_of_v11_lock(text: str, committed) -> dict:
+    """LOCK-s v1.1's rule (the seat's raw of 2026-12-27, §3; Code's plan of 2026-12-28, §2): its rule lines in its
+    part (``fidelity.rule_of_lock``, the one parser: each key once, the branch's keys and no others, the schema's
+    form), its part naming G-FID-s's readable report whole, its path and its sha256; the report HEAD's committed
+    bytes at that pin, a COMPLETE ``s-gfid-report-v2``, whose ``fidelity_rule`` is the lock's rule as canonical
+    JSON (a float's repr, an integer an integer) and whose ``branch.selected`` is its tolerance unit."""
+    from valence_core.m import resume as m_resume
+    from valence_core.s import fidelity
+    try:
+        rule = fidelity.rule_of_lock(text)
+    except fidelity.FidelityError as e:
+        raise SystemExit(f"LOCK-s v1.1's rule lines: {e}")
+    part = "\n".join(v11_part(text))
+    if not (lock_names(part, GFID_REPORT_SHA256) and GFID_REPORT_REL in part):
+        raise SystemExit("LOCK-s v1.1 does not name G-FID-s's readable report, its path and its sha256, in its part")
+    b = committed(GFID_REPORT_REL)
+    if b is None or _sha256(b) != GFID_REPORT_SHA256:
+        raise SystemExit(f"{GFID_REPORT_REL} is not committed at HEAD at its pin ({GFID_REPORT_SHA256})")
+    try:
+        rep = json.loads(b.decode("utf-8"))
+    except (ValueError, UnicodeDecodeError) as ex:
+        raise SystemExit(f"G-FID-s's readable report does not parse ({type(ex).__name__})")
+    if not isinstance(rep, dict) or rep.get("schema") != GFID_REPORT_SCHEMA or rep.get("state") != "COMPLETE":
+        raise SystemExit(f"G-FID-s's readable report is not a COMPLETE {GFID_REPORT_SCHEMA}")
+    if not m_resume.same_json(rep.get("fidelity_rule"), rule):
+        raise SystemExit("LOCK-s v1.1's rule is not G-FID-s's readable report's fidelity_rule")
+    if not isinstance(rep.get("branch"), dict) or rep["branch"].get("selected") != rule["tolerance_unit"]:
+        raise SystemExit("LOCK-s v1.1's tolerance unit is not the branch G-FID-s's report selected")
+    return rule
+
+
 def random_rows(d_model: int):
     """n's ``keys.random_directions`` (valence_core/n/keys.py:42-50), restated so that no s process imports n's
     keys: the 24 draws under ``n-rand|{i}`` as columns in index order, QR (reduced), each column's sign set so that
@@ -808,7 +978,10 @@ def box_prepare(env: BoxEnv, stage: str, lock_form: str) -> dict:
     HEAD's bytes; LOCK-s.md, HEAD's bytes (v0.1 at its pin, or v1.0 with its one cap line, Q3); the provenance
     before any load and ``check_box`` (pod, weights, cuBLAS, R6's bridge, s's identifier), the identifier printed;
     the package and its closure measured, every file HEAD's bytes (v1.0 names both sha256s); the plans, the
-    rendering and the directions of record. Refuses by SystemExit; writes nothing. Lock form ``v1.0-pin``
+    rendering and the directions of record. Refuses by SystemExit; writes nothing. Lock form ``v1.1`` (the
+    campaign): v1.1's part alone (``v11_part``) says it is v1.1 in its whole line, holds the one cap line, the rule
+    (``rule_of_v11_lock``, G-FID-s's report's) and names the package, its closure and the driver whole; the rule is
+    the context's ``rule``. Lock form ``v1.0-pin``
     (G-FID-s): LOCK-s.md at HEAD is v1.0 as committed (``schema.GFID_LOCK_SHA256``), the stage's cap its own
     constant (``schema.GFID_CAP_MS``), and no name of the package is asked of the lock (v1.0 names the campaign's);
     at stage ``gfid`` the plans and the rendering are G-FID-s's set's."""
@@ -837,9 +1010,11 @@ def box_prepare(env: BoxEnv, stage: str, lock_form: str) -> dict:
                              "v0.1 (the seat's (d))")
         cap = None
         say(f"LOCK-s.md {lsha}: HEAD's bytes, LOCK-s v0.1's pin")
-    elif lock_form == "v1.0":
-        cap = cap_of_lock(lock, lsha)
-        say(f"LOCK-s.md {lsha}: HEAD's bytes, LOCK-s v1.0; its cap line {cap} ms (Q3)")
+    elif lock_form == "v1.1":
+        cap = cap_of_lock(lock, lsha, "v1.1")
+        rule = rule_of_v11_lock(lock.decode("utf-8"), env.committed)
+        say(f"LOCK-s.md {lsha}: HEAD's bytes, LOCK-s v1.1; its cap line {cap} ms (Q3); its rule G-FID-s's readable "
+            f"report's ({GFID_REPORT_SHA256}), the {rule['tolerance_unit']} branch")
     elif lock_form == "v1.0-pin":
         if lsha != schema.GFID_LOCK_SHA256:
             raise SystemExit(f"LOCK-s.md at HEAD is not LOCK-s v1.0 as committed ({schema.GFID_LOCK_SHA256}): "
@@ -860,8 +1035,10 @@ def box_prepare(env: BoxEnv, stage: str, lock_form: str) -> dict:
         raise SystemExit(f"{len(dirty)} files the stage runs are not HEAD's bytes, the first {dirty[0]}")
     csha = _sha256(closure_text(clo).encode("utf-8"))
     say(f"PACKAGE valence_core/s {pkg}; its closure, {len(clo)} files, {csha}: HEAD's bytes")
-    if lock_form == "v1.0" and not all(lock_names(lock.decode("utf-8"), s) for s in (pkg, csha, _sha256(drv))):
-        raise SystemExit("LOCK-s v1.0 does not name this package's sha256, its closure's and the driver's")
+    if lock_form == "v1.1" and not all(lock_names("\n".join(v11_part(lock.decode("utf-8"))), s)
+                                       for s in (pkg, csha, _sha256(drv))):
+        raise SystemExit("LOCK-s v1.1 does not name this package's sha256, its closure's and the driver's, in its "
+                         "part")
     if stage == "gfid":
         plans = _loaded("G-FID-s's set", env.load_gfid_plans)
         seg = _loaded("the set's rendering", env.load_gfid_seg)
@@ -876,7 +1053,7 @@ def box_prepare(env: BoxEnv, stage: str, lock_form: str) -> dict:
             f"{len(dirs)} directions")
     return {"pod": pod, "weights": w, "lock_sha256": lsha, "cap_ms": cap, "bid": bid, "package_sha256": pkg,
             "closure": clo, "closure_sha256": csha, "driver_sha256": _sha256(drv), "plans": plans, "seg": seg,
-            "directions": dirs}
+            "directions": dirs, "rule": rule if lock_form == "v1.1" else None}
 
 
 def box_identity(ctx: dict, stage: str, cap_ms) -> dict:
@@ -885,7 +1062,8 @@ def box_identity(ctx: dict, stage: str, cap_ms) -> dict:
                           lock_sha256=ctx["lock_sha256"], cap_ms=cap_ms,
                           directions={d: direction_sha16(v) for d, v in ctx["directions"].items()},
                           backend_identifier=ctx["bid"], pod_id=ctx["pod"],
-                          run_order_sha256=ctx.get("run_order_sha256") if stage == "gfid" else None)
+                          run_order_sha256=ctx.get("run_order_sha256") if stage == "gfid" else None,
+                          rule=ctx.get("rule") if stage == "campaign" else None)
 
 
 def identity_sha256(ident: dict) -> str:
@@ -1695,15 +1873,22 @@ def campaign_prior(ident: dict, rulings: dict, store) -> None:
     makes too, later: the records' identity (records.py's ``ensure``); the prior report's identity and its end state
     (FINAL_STATES: a COMPLETE campaign is closed, a CAP final under its lock; runner.py's ``_prior_pauses``); and the
     rulings, which name pauses of the prior report only -- stricter than the runner, which also admits a pause its
-    replay fires anew: such a pause is in no report, so the seat has ruled on none (declared)."""
+    replay fires anew: such a pause is in no report, so the seat has ruled on none (declared). v1.0's store or
+    report in place (its identity's lock v1.0 as committed) is refused by name: ``aside`` first (LOCK-s v1.1)."""
     from valence_core.m import resume as m_resume
     from valence_core.s import runner
     if store.identity_path.exists():
-        if not m_resume.same_json(json.loads(store.identity_path.read_text(encoding="utf-8")), ident):
+        prior = json.loads(store.identity_path.read_text(encoding="utf-8"))
+        if isinstance(prior, dict) and prior.get("lock_sha256") == LOCK_V10_SHA256:
+            raise SystemExit("v1.0's store in place: aside first (LOCK-s v1.1; the driver's aside)")
+        if not m_resume.same_json(prior, ident):
             raise SystemExit("the campaign's records were written under another identity: no splice (rule 27)")
     ids: list = []
     if CAMPAIGN_REPORT.exists():
         rep = json.loads(CAMPAIGN_REPORT.read_text(encoding="utf-8"))
+        if isinstance(rep, dict) and isinstance(rep.get("identity"), dict) and \
+                rep["identity"].get("lock_sha256") == LOCK_V10_SHA256:
+            raise SystemExit("v1.0's report in place: aside first (LOCK-s v1.1; the driver's aside)")
         if rep.get("schema") != runner.REPORT_SCHEMA or not m_resume.same_json(rep.get("identity"), ident):
             raise SystemExit("the campaign's report is not this campaign's")
         if rep.get("end_state") in runner.FINAL_STATES:
@@ -1716,18 +1901,19 @@ def campaign_prior(ident: dict, rulings: dict, store) -> None:
 
 
 def run_campaign(env: BoxEnv, ruling_args=()) -> int:
-    """``campaign`` (v0.2 §8 step 11) under LOCK-s v1.0, its records at ``CAMPAIGN_ROOT`` and its report at
-    ``CAMPAIGN_REPORT`` (K6's two classes; no ``--out``: review 1's finding 7): the preparation (its cap the lock's
-    one line, Q3; the lock naming the package, its closure and the driver); the identity (the seat's (e): K18's lists
-    and the 25 sha16s, the lock's); the rulings, each a committed file; the resume held (``campaign_prior``); the
-    weights folder's non-shard files at the manifest's sha256s; G-VER (s) before any read, not of record (n's GV7: a
-    STOP launches no read); the load; the stage over the run order (N1 and the cap in the runner), its lines through
-    G-TIME-s's printer (``blind_printer``; the seat's raw of 2026-12-12, item 2 (i)). Exit by ``CAMP_EXITS``;
-    EXIT_REFUSED a refusal before G-VER (s), or the load refused; EXIT_STOP a stop after the preparation."""
+    """``campaign`` (v0.2 §8 step 11) under LOCK-s v1.1, its records at ``CAMPAIGN_ROOT`` and its report at
+    ``CAMPAIGN_REPORT`` (K6's two classes; no ``--out``: review 1's finding 7): the preparation (lock form v1.1: its
+    cap the one line of v1.1's part, Q3; its rule G-FID-s's report's; its part naming the package, its closure and
+    the driver); the identity (the seat's (e): K18's lists and the 25 sha16s, the lock's; v1.1's rule); the rulings,
+    each a committed file; the resume held (``campaign_prior``); the weights folder's non-shard files at the
+    manifest's sha256s; G-VER (s) before any read, not of record (n's GV7: a STOP launches no read); the load; the
+    stage over the run order (N1 and the cap in the runner), its lines through G-TIME-s's printer (``blind_printer``;
+    the seat's raw of 2026-12-12, item 2 (i)). Exit by ``CAMP_EXITS``; EXIT_REFUSED a refusal before G-VER (s), or
+    the load refused; EXIT_STOP a stop after the preparation."""
     from valence_core.s.records import Store
     say = env.printer
     try:
-        ctx = box_prepare(env, "campaign", "v1.0")
+        ctx = box_prepare(env, "campaign", "v1.1")
         ident = env.identity(ctx, "campaign", ctx["cap_ms"])
         rulings = rulings_of(ruling_args, env.committed)
         units = env.units()
@@ -1867,6 +2053,329 @@ def run_gfid(env: BoxEnv, list_name) -> int:
     return GFID_EXITS[end]
 
 
+# --- LOCK-s v1.1's two laptop steps: v1.0's store set aside, and G-FID-s's report re-derived ----------------------
+@dataclass
+class AsideEnv:
+    """``aside``'s seams: the repository's root, its git (argv after ``git -C <root>``, stdin bytes -> (exit,
+    stdout)) and this driver's bytes as run; the self-test's are a stand-in repository's."""
+    root: Path
+    git: Callable
+    driver: Callable = lambda: Path(__file__).read_bytes()
+    printer: Callable = print
+
+
+def _git_in(root: Path) -> Callable:
+    import subprocess
+
+    def git(args, stdin: bytes | None = None):
+        got = subprocess.run(["git", "-C", str(root), *args], input=stdin, capture_output=True, check=False)
+        return got.returncode, got.stdout
+    return git
+
+
+def production_aside_env() -> AsideEnv:
+    return AsideEnv(root=REPO, git=_git_in(REPO))
+
+
+def list_of_record(b: bytes) -> dict:
+    """A chain's list of record (``shasum -a 256`` run in the copy, one "<sha256>  <path>" line per file, each path
+    once) as {path: sha256}, in its order; a refusal on any other line."""
+    try:
+        text = b.decode("utf-8")
+    except UnicodeDecodeError:
+        raise SystemExit("a list of record that is not UTF-8")
+    if not text.endswith("\n"):
+        raise SystemExit("a list of record that does not end with a newline")
+    out: dict = {}
+    for ln in text[:-1].split("\n"):
+        m = LIST_LINE.fullmatch(ln)
+        if m is None:
+            raise SystemExit("a list of record with a line not of the form '<sha256>  <path>'")
+        if m.group(2) in out:
+            raise SystemExit("a list of record naming a path twice")
+        out[m.group(2)] = m.group(1)
+    return out
+
+
+def _git_entries(out: bytes, kind: str) -> dict:
+    """``git ls-tree -r -z`` (kind "tree") or ``git ls-files -s -z`` (kind "index") read whole: {path: (mode,
+    object)}; the index's entries at stage 0 alone (another stage is a merge in progress: refused)."""
+    got: dict = {}
+    for rec in out.split(b"\0"):
+        if not rec:
+            continue
+        head, _tab, path = rec.decode("utf-8").partition("\t")
+        f = head.split(" ")
+        if kind == "tree":
+            mode, typ, obj = f
+            if typ != "blob":
+                continue
+        else:
+            mode, obj, stage = f
+            if stage != "0":
+                raise SystemExit("the index holds an entry at another stage than 0: a merge in progress")
+        got[path] = (mode, obj)
+    return got
+
+
+def _under(path: str, root: str) -> bool:
+    return path.startswith(root + "/")
+
+
+def aside_plan(env: AsideEnv) -> dict:
+    """``aside``'s checks, each a refusal, nothing moved, no name under the two paths in any line or argv: the driver
+    HEAD's bytes; v1.0's list of record committed at HEAD (``list_of_record``): its paths v1.0's store's files (each
+    directly in the store) and its report, the report at ``V10_REPORT_SHA256``; HEAD's tree and the index (each read
+    whole, filtered here) holding exactly those paths under the two, the index HEAD's (mode and blob), every blob's
+    bytes (``git cat-file --batch``, the blob ids on stdin) at the list's sha256; the working tree the same (the store
+    a folder holding exactly those files, each a regular file at the list's sha256; the report likewise); the
+    archive's two paths absent from HEAD, the index and the working tree (so a second run is refused)."""
+    say_root = env.root
+    store_from, store_to = ASIDE_STORE
+    rep_from, rep_to = ASIDE_REPORT
+    rc, head_drv = env.git(["show", "HEAD:scripts/s_sessions.py"])
+    if rc != 0 or head_drv != env.driver():
+        raise SystemExit("aside runs only the committed driver: scripts/s_sessions.py is not HEAD's bytes")
+    rc, lb = env.git(["show", f"HEAD:{V10_LIST_REL}"])
+    if rc != 0:
+        raise SystemExit("v1.0's list of record is not committed at HEAD")
+    listed = list_of_record(lb)
+    files = [p for p in listed if p != rep_from]
+    if rep_from not in listed or listed[rep_from] != V10_REPORT_SHA256:
+        raise SystemExit("v1.0's list of record does not hold v1.0's report at its sha256 (sitting 2's END line)")
+    if not files or not all(_under(p, store_from) and "/" not in p[len(store_from) + 1:] for p in files):
+        raise SystemExit("v1.0's list of record holds a path that is neither a file of v1.0's store nor its report")
+
+    def picked(entries: dict) -> dict:
+        return {p: v for p, v in entries.items() if _under(p, store_from) or p == rep_from}
+
+    def archived(entries: dict) -> bool:
+        return any(_under(p, store_to) or p == store_to or p == rep_to for p in entries)
+    rc, tree_b = env.git(["ls-tree", "-r", "-z", "--full-tree", "HEAD"])
+    if rc != 0:
+        raise SystemExit("git ls-tree HEAD failed")
+    tree = _git_entries(tree_b, "tree")
+    rc, index_b = env.git(["ls-files", "-s", "-z"])
+    if rc != 0:
+        raise SystemExit("git ls-files failed")
+    index = _git_entries(index_b, "index")
+    if archived(tree) or archived(index):
+        raise SystemExit("v1.0's archive is not absent from HEAD and the index: aside runs once")
+    at_head, in_index = picked(tree), picked(index)
+    if set(at_head) != set(listed):
+        raise SystemExit(f"HEAD holds {len(at_head)} paths under v1.0's store and report, not the list of record's "
+                         f"{len(listed)}")
+    if in_index != at_head:
+        raise SystemExit("the index is not HEAD's under v1.0's store and report")
+    if any(m not in ("100644", "100755") for m, _o in at_head.values()):
+        raise SystemExit("a path under v1.0's store or report at HEAD is not a regular file's blob")
+    order = list(listed)
+    blobs = [at_head[p][1] for p in order]
+    rc, cat = env.git(["cat-file", "--batch"], "".join(b + "\n" for b in blobs).encode("ascii"))
+    if rc != 0:
+        raise SystemExit("git cat-file --batch failed")
+    pos, bad = 0, 0
+    for p, obj in zip(order, blobs):
+        nl = cat.index(b"\n", pos)
+        oid, typ, size = cat[pos:nl].decode("ascii").split(" ")
+        if oid != obj or typ != "blob":
+            raise SystemExit("git cat-file --batch answered out of order")
+        body = cat[nl + 1:nl + 1 + int(size)]
+        pos = nl + 1 + int(size) + 1
+        bad += _sha256(body) != listed[p]
+    if bad:
+        raise SystemExit(f"{bad} of {len(order)} blobs at HEAD are not the list of record's bytes")
+    sd, rp = say_root / store_from, say_root / rep_from
+    if sd.is_symlink() or not sd.is_dir() or rp.is_symlink() or not rp.is_file():
+        raise SystemExit("v1.0's store is not a folder, or its report not a file, in the working tree")
+    if sorted(os.listdir(sd)) != sorted(p[len(store_from) + 1:] for p in files):
+        raise SystemExit("v1.0's store in the working tree does not hold exactly the list of record's files")
+    wbad = 0
+    for p in order:
+        q = say_root / p
+        wbad += q.is_symlink() or not q.is_file() or _hash_file(q) != listed[p]
+    if wbad:
+        raise SystemExit(f"{wbad} of {len(order)} files in the working tree are not the list of record's bytes")
+    if os.path.lexists(say_root / store_to) or os.path.lexists(say_root / rep_to):
+        raise SystemExit("v1.0's archive is not absent from the working tree: aside runs once")
+    return {"order": order, "entries": at_head, "list_sha256": _sha256(lb)}
+
+
+def _moved(p: str) -> str:
+    store_from, store_to = ASIDE_STORE
+    if p == ASIDE_REPORT[0]:
+        return ASIDE_REPORT[1]
+    return store_to + p[len(store_from):]
+
+
+def aside_move(env: AsideEnv, plan: dict) -> None:
+    """The move: the working tree by rename (the store's folder, then the report; the first renamed back if the
+    second fails), then the index by ``git update-index -z --index-info`` on stdin (each path removed, mode 0, and
+    added at the archive's path with its mode and blob id; the working tree renamed back if git refuses); then the
+    index read again, the archive's paths holding the same modes and blobs and the old paths gone. Nothing is
+    committed; a failure is a SystemExit naming no path."""
+    root = env.root
+    (sf, st), (rf, rt) = ASIDE_STORE, ASIDE_REPORT
+    try:
+        os.rename(root / sf, root / st)
+        try:
+            os.rename(root / rf, root / rt)
+        except OSError:
+            os.rename(root / st, root / sf)
+            raise
+    except OSError as e:
+        raise SystemExit(f"the working tree's rename failed ({type(e).__name__}): nothing moved")
+    feed = b""
+    for p in plan["order"]:
+        mode, obj = plan["entries"][p]
+        feed += f"0 {'0' * len(obj)}\t{p}\0{mode} {obj}\t{_moved(p)}\0".encode("utf-8")
+    rc, _out = env.git(["update-index", "-z", "--index-info"], feed)
+    if rc != 0:
+        os.rename(root / rt, root / rf)
+        os.rename(root / st, root / sf)
+        raise SystemExit("git update-index refused the move: the working tree renamed back, nothing moved")
+    rc, index_b = env.git(["ls-files", "-s", "-z"])
+    index = _git_entries(index_b, "index") if rc == 0 else {}
+    if rc != 0 or any(p in index or index.get(_moved(p)) != plan["entries"][p] for p in plan["order"]):
+        raise SystemExit("the index after the move is not the archive's paths at the same modes and blobs")
+
+
+def run_aside(env: AsideEnv) -> int:
+    """``aside`` (LOCK-s v1.1; Code's plan of 2026-12-28, §6), on the laptop in a window, before v1.1's commit:
+    ``aside_plan``'s checks, then ``aside_move``; then one line per blob in the list's order (its mode and blob id,
+    no path) and the end line. Exit 0 moved; EXIT_REFUSED a refusal (nothing moved); EXIT_STOP a stop in the move
+    (its line names no path)."""
+    say = env.printer
+    try:
+        plan = aside_plan(env)
+    except SystemExit as e:
+        return _refused(say, "the aside", e)
+    except Exception as e:                          # noqa: BLE001 -- no path in the line: the type alone
+        say(f"REFUSED before the aside: {type(e).__name__}")
+        return EXIT_REFUSED
+    try:
+        aside_move(env, plan)
+    except SystemExit as e:
+        say(f"STOP in the aside: {e.code}")
+        return EXIT_STOP
+    except Exception as e:                          # noqa: BLE001
+        say(f"STOP in the aside: {type(e).__name__}")
+        return EXIT_STOP
+    n = len(plan["order"])
+    for i, p in enumerate(plan["order"], 1):
+        mode, obj = plan["entries"][p]
+        say(f"ASIDE BLOB {i} of {n} {mode} {obj}")
+    say(f"ASIDE {n} of {n} EQUAL to the list of record (sha256 {plan['list_sha256']}): moved in the index, blob ids "
+        "and modes kept, and in the working tree; nothing committed")
+    return 0
+
+
+def rederive_out(out, base: Path) -> Path:
+    """``gfid-rederive``'s ``--out`` (the seat's Q3, term 2: the report written again in scratch): a new file outside
+    the repository, the path as written (``os.path.abspath``) and as resolved (a link at the path or above it
+    followed), each against ``base`` as given and as resolved (``guard.refuse_campaign``'s two forms); in an
+    existing folder. Refused before anything is read or written, the refusal naming its cause and no path; the path
+    as written returned."""
+    from valence_core.s import guard
+    written, resolved = Path(os.path.abspath(out)), Path(out).resolve()
+    roots = (Path(os.path.abspath(base)), base.resolve())
+    if any(guard._within(written, r) for r in roots):
+        raise SystemExit("gfid-rederive's --out is inside the repository: it writes outside it")
+    if any(guard._within(resolved, r) for r in roots):
+        raise SystemExit("gfid-rederive's --out resolves into the repository: it writes outside it")
+    if os.path.lexists(written):
+        raise SystemExit("gfid-rederive's --out exists: it writes a new file")
+    if not resolved.parent.is_dir():
+        raise SystemExit("gfid-rederive's --out is not in an existing folder")
+    return written
+
+
+def gfid_rederive_core(base: Path, root: Path, list_bytes: bytes, report_bytes: bytes, units, out: Path) -> str:
+    """G-FID-s's readable report and tables re-derived from its records by the stage's own code (gfid.py), "EQUAL" or
+    "DIFFERS" (the seat's Q3, term 2): the inputs (the records' files the units name, the stage report, the tables)
+    each in G-FID-s's list of record (paths relative to ``base``) and each read from the working tree at the list's
+    sha256 (the readable report too, where the list holds it); the records parsed as the store parses them, a torn
+    tail refused; then ``gfid.report`` as ``run_gfid`` calls it. Every input is checked before anything is written;
+    then the re-derived readable report is written to ``out`` (a new file, created exclusively: ``rederive_out``),
+    read back and compared byte for byte with the report's bytes; the tables are compared in memory and never
+    written. A refusal names no path and holds no count."""
+    from valence_core.s import gfid, schema
+    from valence_core.s.records import Store
+    listed = list_of_record(list_bytes)
+    rel = root.relative_to(base).as_posix()
+    recs_n = sorted({f"{rel}/{schema.file_stem(a, u['direction_id'])}.jsonl" for u in units for a in u["arms"]})
+    stage_n, tables_n = f"{rel}/{GFID_STAGE}", f"{rel}/{GFID_TABLES}"
+    need = recs_n + [stage_n, tables_n]
+    if any(n not in listed for n in need):
+        raise SystemExit("an input of the re-derivation is not in G-FID-s's list of record")
+    if GFID_REPORT_REL in listed and listed[GFID_REPORT_REL] != _sha256(report_bytes):
+        raise SystemExit("G-FID-s's readable report is not the list of record's bytes")
+    data, bad = {}, False
+    for n in need:
+        p = base / n
+        if p.is_symlink() or not p.is_file():
+            bad = True
+            continue
+        data[n] = p.read_bytes()
+        bad = bad or _sha256(data[n]) != listed[n]
+    if bad:
+        raise SystemExit("an input of the re-derivation is not the list of record's bytes")
+    recs: list = []
+    for n in recs_n:
+        got, keep = Store._parse(data[n])
+        if keep != len(data[n]):
+            raise SystemExit("a record file that ends torn: G-FID-s ran once")
+        recs += [r for r, _b in got]
+    stage = json.loads(data[stage_n].decode("utf-8"))
+    derived = gfid.report(gfid.trials_of(recs), end_state=stage["end_state"], list_name="spread",
+                          planned=gfid.planned_trials(units), runner=gfid.runner_counts(stage),
+                          checks_over=gfid.checks_over_bound(recs))
+    text = (gfid.dumps(derived["report"]) + "\n").encode("utf-8")
+    tables_same = gfid.dumps_tables(derived["tables"]).encode("utf-8") == data[tables_n]
+    with open(out, "xb") as f:
+        f.write(text)
+    same = out.read_bytes() == report_bytes and tables_same
+    return "EQUAL" if same else "DIFFERS"
+
+
+def run_gfid_rederive(env: BoxEnv, out) -> int:
+    """``gfid-rederive --out FILE`` (LOCK-s v1.1; Code's plan of 2026-12-28, open point 3; the seat's Q3, its four
+    terms), on the laptop in a window, no model: ``--out`` a new file outside the repository (``rederive_out``),
+    checked first; the driver and the package HEAD's bytes; G-FID-s's readable report HEAD's committed bytes at
+    ``GFID_REPORT_SHA256``; its list of record committed; the spread list at its pin, its units
+    (``schema.gfid_units``); then ``gfid_rederive_core`` over the working tree, the report written to the file and
+    read back. One line, the bare word: EQUAL (exit 0) or DIFFERS (EXIT_STOP: the file left unopened, a block to the
+    seat, term 4). EXIT_REFUSED a refusal (its cause, with no count and no path; nothing written); EXIT_STOP a stop
+    (its type alone)."""
+    from valence_core.s import guard, schema
+    say = env.printer
+    try:
+        dest = rederive_out(out, guard.REPO)
+        if env.driver() != env.committed("scripts/s_sessions.py"):
+            raise SystemExit("gfid-rederive runs only the committed driver: this driver is not HEAD's bytes")
+        _pkg, clo, probs = env.package()
+        if probs or dirty_paths(clo, env.committed):
+            raise SystemExit("gfid-rederive runs only the committed package and closure")
+        rep = env.committed(GFID_REPORT_REL)
+        if rep is None or _sha256(rep) != GFID_REPORT_SHA256:
+            raise SystemExit("G-FID-s's readable report is not committed at HEAD at its pin")
+        lb = env.committed(GFID_RECORD_LIST_REL)
+        if lb is None:
+            raise SystemExit("G-FID-s's list of record is not committed at HEAD")
+        ub = env.committed(f"{GFID_SET_REL}/units_spread.json")
+        if ub is None or _sha256(ub) != schema.GFID_LISTS["spread"]:
+            raise SystemExit("the spread list is not committed at HEAD at its pin (schema.GFID_LISTS)")
+        units = env.units() or schema.gfid_units(json.loads(ub))
+        word = gfid_rederive_core(guard.REPO, GFID_ROOT, lb, rep, units, dest)
+    except SystemExit as e:
+        return _refused(say, "the re-derivation", e)
+    except Exception as e:                          # noqa: BLE001 -- no text of an input in the line
+        say(f"STOP in gfid-rederive: {type(e).__name__}")
+        return EXIT_STOP
+    say(word)
+    return 0 if word == "EQUAL" else EXIT_STOP
+
+
 # --- the box's seams ------------------------------------------------------------------------------------------------
 def _load_plans():
     from valence_core.s import plans, schema
@@ -2002,7 +2511,8 @@ def _run_world(sessions_main, fid_main) -> tuple:
     """SELFTEST: the runner's toy world for the box's stages: toy plans for the given main sessions and R 0, the
     toy segments, 12-dimensional directions, and a stand-in identity builder over ``example_identity`` (layer 2 of
     6; a pinned stage's identity is built as stage "selftest", G-FID-s's as "selftest-gfid" with the list's
-    order, since the toy's layer is no pin)."""
+    order, since the toy's layer is no pin; the campaign's carries the context's rule, LOCK-s v1.1's, which stage
+    selftest admits beside v1.0's)."""
     import numpy as np
 
     from valence_core.s import schema
@@ -2019,7 +2529,7 @@ def _run_world(sessions_main, fid_main) -> tuple:
     def identity(ctx, stage, cap_ms):
         st = {"campaign": "selftest", "time": "selftest", "gfid": "selftest-gfid"}.get(stage, stage)
         ident = schema.example_identity(st, layer=2, n_layers=6, d_model=12, R=1.0, fid_main=fid_main,
-                                        fid_R=(0, 1, 2, 3))
+                                        fid_R=(0, 1, 2, 3), rule=ctx.get("rule") if stage == "campaign" else None)
         ident.update(stage=st, cap_ms=cap_ms,
                      directions={d: direction_sha16(v) for d, v in ctx["directions"].items()},
                      package_sha256=ctx["package_sha256"], closure_sha256=ctx["closure_sha256"],
@@ -2154,7 +2664,7 @@ def _box_command_checks(tmp: str, lines: list) -> None:
     g = globals()
     saved = {k: g[k] for k in ("LOCK_V01_SHA256", "GTIME_DRAWS", "random_rows", "GTIME_CAP_MS", "CAMPAIGN_ROOT",
                                "CAMPAIGN_REPORT", "child_argv", "SITE_SECOND_TIMEOUT_S", "production_box_env",
-                               "blind_printer", "GFID_DIR", "GFID_ROOT")}
+                               "blind_printer", "GFID_DIR", "GFID_ROOT", "GFID_REPORT_SHA256")}
     g_saved = (guard.REPO, guard.S_ROOT)
     n_env = itertools.count()
     T = Path(tmp)
@@ -2313,15 +2823,67 @@ def _box_command_checks(tmp: str, lines: list) -> None:
         dsha = _sha256(b"driver")
         v10 = (f"# LOCK-s v1.0 (a SELFTEST stand-in)\n\nlock: LOCK-s v1.0\n\npackage {'1' * 64}\n"
                f"closure {ctx['closure_sha256']}\ndriver {dsha}\n\ncap_ms: 25200000\n").encode("utf-8")
+        # LOCK-s v1.1 (the campaign's form): v1.1's part above v1.0's text, the rule G-FID-s's readable report's (the
+        # working file at its pin, read through the stand-in's committed())
+        rr = json.loads((REPO / GFID_REPORT_REL).read_bytes())["fidelity_rule"]
+        nm3 = ("1" * 64, ctx["closure_sha256"], dsha)
+        v10s = v10.decode("utf-8")
+        v11 = _v11_standin(rr, nm3, v10_text=v10s)
         e, _o, t, _w = fresh()
-        t[LOCK_REL] = v10
-        chk("box: under v1.0 the cap is the lock's one line (Q3), the lock naming the package, its closure and the "
-            "driver", box_prepare(e, "campaign", "v1.0")["cap_ms"] == 25_200_000)
+        t[LOCK_REL] = v11
+        c11 = box_prepare(e, "campaign", "v1.1")
+        chk("box: LOCK-s v1.1 -- the cap is the one line of v1.1's part (Q3; v1.0's below, 25,200,000, not read), "
+            "the "
+            "rule its lines' (G-FID-s's readable report's), the part naming the package, its closure and the driver",
+            c11["cap_ms"] == 21_600_000 and c11["rule"] == rr and c11["rule"] is not rr)
         for nm, old in (("the closure's", ctx["closure_sha256"]), ("the package's", "1" * 64),
                         ("the driver's", dsha)):
-            t[LOCK_REL] = v10.replace(old.encode("utf-8"), b"0" * 64)
-            chk(f"box: a v1.0 that does not name {nm} sha256, naming the other two, is refused (review 1's r07 and "
-                "finding 6)", raises(lambda: box_prepare(e, "campaign", "v1.0"), "does not name"))
+            t[LOCK_REL] = _v11_standin(rr, [x for x in nm3 if x != old], v10_text=v10s)
+            chk(f"box: LOCK-s v1.1 -- a lock whose part does not name {nm} sha256, naming the other two (v1.0's text "
+                "below naming all three), is refused (review 1's r07 and finding 6)",
+                raises(lambda: box_prepare(e, "campaign", "v1.1"), "does not name this package's"))
+        from valence_core.s import fidelity
+        lines_ = fidelity.rule_lines(rr)
+        fence = ("```text\n" + "\n".join(lines_) + "\n```\n").encode("utf-8")
+        rho_e = dict(rr, groups=dict(rr["groups"], unsteered=dict(rr["groups"]["unsteered"], rho=0.0609)))
+        nats = {"tau_abs": 0.03125, **{k: v for k, v in rr.items() if k != "tau"}, "tolerance_unit": "nats"}
+        for nm, b, why in (
+                ("a rule unlike the report's (one group's rho)", _v11_standin(rho_e, nm3, v10_text=v10s),
+                 "not G-FID-s's readable report's fidelity_rule"),
+                ("the other branch's rule (nats, a level)", _v11_standin(nats, nm3, v10_text=v10s),
+                 "not G-FID-s's readable report's fidelity_rule"),
+                ("a rule line twice", _v11_standin(rr, nm3, v10_text=v10s, extra=lines_[3] + "\n"), "twice"),
+                ("a key missing", v11.replace(b"fidelity_rule.tile_unit: trials\n", b""), "missing"),
+                ("the other branch's key beside this one's", _v11_standin(
+                    rr, nm3, v10_text=v10s, extra="fidelity_rule.tau_abs: 0.03125\n"), "extra"),
+                ("a line beginning fidelity_rule that is no form", _v11_standin(
+                    rr, nm3, v10_text=v10s, extra="fidelity_rule.alpha = 0.0003\n"), "not one of the rule's forms"),
+                ("a value off its form (alpha_exact 1/31)", v11.replace(b"fidelity_rule.alpha_exact: 1/3100",
+                                                                        b"fidelity_rule.alpha_exact: 1/31"),
+                 "not its form"),
+                ("rule lines only below v1.0's title", v11.replace(fence, b"") + fence, "names no tolerance_unit"),
+                ("a part that does not name G-FID-s's report", _v11_standin(rr, nm3, v10_text=v10s,
+                                                                             report_sha="0" * 64),
+                 "does not name G-FID-s's readable report")):
+            t[LOCK_REL] = b
+            chk(f"box: LOCK-s v1.1 -- the preparation refuses {nm}", raises(
+                lambda: box_prepare(e, "campaign", "v1.1"), why))
+        for nm, mut, why in (
+                ("a report at another sha256 than the pin", None, "at its pin"),
+                ("a report that is not COMPLETE", {"state": "INCOMPLETE"}, "not a COMPLETE"),
+                ("a report whose branch is the other", {"branch": {"selected": "nats"}}, "not the branch")):
+            rb = (REPO / GFID_REPORT_REL).read_bytes() if mut is None else \
+                (json.dumps(dict(json.loads((REPO / GFID_REPORT_REL).read_bytes()), **mut)) + "\n").encode("utf-8")
+            pin = "0" * 64 if mut is None else _sha256(rb)
+            g["GFID_REPORT_SHA256"] = pin
+            t[GFID_REPORT_REL] = rb
+            t[LOCK_REL] = _v11_standin(rr, nm3, v10_text=v10s, report_sha=pin)
+            try:
+                ok_ = raises(lambda: box_prepare(e, "campaign", "v1.1"), why)
+            finally:
+                g["GFID_REPORT_SHA256"] = saved["GFID_REPORT_SHA256"]
+                t.pop(GFID_REPORT_REL)
+            chk(f"box: LOCK-s v1.1 -- the preparation refuses {nm} (the pin set for the case)", ok_)
         chk("box: box_prepare refuses a lock form it does not know",
             raises(lambda: box_prepare(env, "time", "v9"), "lock form"))
         _ad, be, lms = box_load(env, ctx)
@@ -2771,19 +3333,28 @@ def _box_command_checks(tmp: str, lines: list) -> None:
             and COMMAND_OPTIONS["campaign"] == ((), ("ruling",)))
         e, o, t, ew = fresh()
         camp_at("camp0")
-        chk("box: the campaign refuses LOCK-s v0.1 (its cap is v1.0's line); exit 2",
-            outcome(lambda: run_campaign(e)) == EXIT_REFUSED and said(o, "LOCK-s v1.0")
+        chk("box: the campaign refuses LOCK-s v0.1 (its cap and rule are v1.1's lines); exit 2",
+            outcome(lambda: run_campaign(e)) == EXIT_REFUSED and said(o, "0 times, not once")
             and not (T / "camp0").exists())
         t[LOCK_REL] = v10
+        n0 = len(o)
+        chk("box: the campaign refuses a v1.0 lock (no v1.1 part above v1.0's title); exit 2, nothing written",
+            outcome(lambda: run_campaign(e)) == EXIT_REFUSED and said(o[n0:], "0 times, not once")
+            and not (T / "camp0").exists())
+        t[LOCK_REL] = v11
         cu = [dict(u, unit_index=k) for k, u in enumerate(
             u for u in schema.run_order() if int(u["session"]) == 0 and tuple(u["arms"]) in (("C",), ("A", "B")))]
         e.units = lambda: [dict(u) for u in cu]
         camp_at("camp1")
         rc = outcome(lambda: run_campaign(e))
         crep = json.loads(g["CAMPAIGN_REPORT"].read_text(encoding="utf-8")) if rc == 0 else {}
-        chk("box: the campaign under v1.0 -- its identity's cap the lock's line, G-VER (s) before any read, the "
-            "stage on the stand-in's two run-order units (C and A+B at session 0); COMPLETE, exit 0", rc == 0
-            and len(cu) == 2 and crep["identity"]["cap_ms"] == 25_200_000 and crep["records"] == 9 + 18 + 18
+        chk("box: the campaign under v1.1 -- its identity's cap the line of v1.1's part and its rule G-FID-s's, "
+            "G-VER (s) before any read, the stage on the stand-in's two run-order units (C and A+B at session 0), "
+            "the monitor v1.1's (its state counts above); COMPLETE, exit 0", rc == 0
+            and len(cu) == 2 and crep["identity"]["cap_ms"] == 21_600_000 and crep["records"] == 9 + 18 + 18
+            and crep["identity"]["fidelity_rule"] == rr and crep["schema"] == "s-report-v3"
+            and set(crep["binomial_state"]) == {"trials", "above", "evaluations", "fires", "tile_reads",
+                                                "tile_trials"}
             and crep["end_state"] == "COMPLETE" and said(o, "G-VER (s) before any read (not of record): PASS"))
         chk("box: the campaign's IDENTITY line names its 2 non-shard files at the manifest's sha256s, and its end "
             "line the report's sha256 (review 1's r17)",
@@ -2794,12 +3365,29 @@ def _box_command_checks(tmp: str, lines: list) -> None:
             "(review 1's finding 1)", outcome(lambda: run_campaign(e)) == EXIT_REFUSED
             and said(o[n0:], "ends in COMPLETE") and not said(o[n0:], "G-VER (s) before any read")
             and not said(o[n0:], "LOAD "))
-        t[LOCK_REL] = v10 + b"\n"
+        t[LOCK_REL] = v11 + b"\n"
         n0 = len(o)
         chk("box: a resume under another lock (another identity) is refused from identity.json, before G-VER (s) and "
             "the load; exit 2", outcome(lambda: run_campaign(e)) == EXIT_REFUSED
             and said(o[n0:], "written under another identity") and not said(o[n0:], "LOAD "))
-        t[LOCK_REL] = v10
+        t[LOCK_REL] = v11
+        for nm, place, why in (("store", "ckpt", "v1.0's store in place: aside first"),
+                               ("report", "reports", "v1.0's report in place: aside first")):
+            camp_at(f"camp_v10_{place}")
+            if place == "ckpt":
+                g["CAMPAIGN_ROOT"].mkdir(parents=True)
+                (g["CAMPAIGN_ROOT"] / "identity.json").write_text(json.dumps({"lock_sha256": LOCK_V10_SHA256}))
+            else:
+                g["CAMPAIGN_REPORT"].parent.mkdir(parents=True)
+                g["CAMPAIGN_REPORT"].write_text(json.dumps({"schema": "s-report-v2",
+                                                            "identity": {"lock_sha256": LOCK_V10_SHA256}}))
+            n0 = len(o)
+            rc = outcome(lambda: run_campaign(e))
+            kept = sorted(x.name for x in (T / f"camp_v10_{place}").rglob("*") if x.is_file())
+            chk(f"box: LOCK-s v1.1 -- the campaign refuses v1.0's {nm} in place by name (its identity's lock v1.0 as "
+                "committed), before G-VER (s) and the load; exit 2, nothing written",
+                rc == EXIT_REFUSED and said(o[n0:], why) and not said(o[n0:], "G-VER (s) before any read")
+                and kept == (["identity.json"] if place == "ckpt" else ["campaign.json"]))
         camp_at("camp3")
         n0 = len(o)
         chk("box: a ruling that names no pause of the campaign's report (here, no report) is refused before G-VER "
@@ -2815,13 +3403,13 @@ def _box_command_checks(tmp: str, lines: list) -> None:
             "G-VER (s); exit 2, nothing written (review 1's r17)", rc == EXIT_REFUSED and said(o[n0:], "INTEGRITY")
             and not said(o[n0:], "G-VER (s) before any read") and not (T / "camp4").exists())
         e2, _o2, t2, _w2 = fresh(gver=lambda p, s, d: {"status": "STOP", "classes": {}, "first": {"x": "'k'"}})
-        t2[LOCK_REL] = v10
+        t2[LOCK_REL] = v11
         e2.units = lambda: [dict(u) for u in cu]
         camp_at("camp2")
         chk("box: G-VER (s)'s STOP before the campaign's reads: exit 6, nothing written",
             outcome(lambda: run_campaign(e2)) == CAMP_EXITS["G-VER-STOP"] and not (T / "camp2").exists())
         e5, o5, t5, _w5 = fresh(backend=_Dies())
-        t5[LOCK_REL] = v10
+        t5[LOCK_REL] = v11
         e5.units = lambda: [dict(u) for u in cu]
         camp_at("camp5")
         rc, err = quiet(lambda: run_campaign(e5))
@@ -2832,7 +3420,7 @@ def _box_command_checks(tmp: str, lines: list) -> None:
         # item 2 (i) (the seat's raw of 2026-12-12): a spy around G-TIME-s's printer pairs each line the runner wrote
         # with the line printed; the toy's main session 0 is sampled (fid_main), so its units re-compute reads
         e6, o6, t6, _w6 = fresh()
-        t6[LOCK_REL] = v10
+        t6[LOCK_REL] = v11
         e6.units = lambda: [dict(u) for u in cu]
         camp_at("camp6")
         seen: list = []
@@ -2876,31 +3464,32 @@ def _box_command_checks(tmp: str, lines: list) -> None:
             and pe.spawn is _spawn and pe.free is _free and pe.load_directions is directions_of_record
             and pe.package is measure_package and pe.weights is weights_of_record and pe.committed is committed_bytes
             and pe.units() is None and pe.load_gfid_plans is _load_gfid_plans and pe.load_gfid_seg is _load_gfid_seg)
-        # the BUILD's pre-flight (review 1's finding 5): once HEAD's LOCK-s.md says it is v1.0 in its whole line, its
-        # cap line and its names of the package's sha256 and the driver's are read here, on the laptop, as
-        # box_prepare reads them on the box. The closure's is hashes' to check: this process imports n's ids, keys
-        # and verify for its own checks, so a closure measured here is not a stage's (finding 18). The reading runs
-        # now on two stand-ins, and on HEAD's LOCK-s.md from v1.0 on
+        # the BUILD's pre-flight (review 1's finding 5): once HEAD's LOCK-s.md is v1.1, the cap line of its part and
+        # its part's names of the package's sha256 and the driver's are read here, on the laptop, as box_prepare reads
+        # them on the box (v1.1's part alone: v1.0's text below names sitting 2's). The closure's is hashes' to check:
+        # this process imports n's ids, keys and verify for its own checks, so a closure measured here is not a
+        # stage's (finding 18). The reading runs now on three stand-ins, and on HEAD's LOCK-s.md from v1.1 on
 
         def preflight(b: bytes, names) -> bool:
             try:
-                return isinstance(cap_of_lock(b, _sha256(b)), int) and all(
-                    lock_names(b.decode("utf-8"), s) for s in names)
+                return isinstance(cap_of_lock(b, _sha256(b), "v1.1"), int) and all(
+                    lock_names("\n".join(v11_part(b.decode("utf-8"))), s) for s in names)
             except SystemExit:
                 return False
         from valence_core.s import guard as s_guard
         here = (s_guard.package_sha256(), _sha256(Path(__file__).read_bytes()))
-        sv10 = (f"# LOCK-s v1.0 (a SELFTEST stand-in)\n\nlock: LOCK-s v1.0\n\npackage {here[0]}\nclosure {'2' * 64}\n"
-                f"driver {here[1]}\n\ncap_ms: 25200000\n").encode("utf-8")
+        sv11 = _v11_standin(rr, (here[0], "2" * 64, here[1]), v10_text=v10s)
+        below = _v11_standin(rr, (here[0], "2" * 64), v10_text=v10s + f"driver {here[1]}\n")
         head = (REPO / LOCK_REL).read_bytes()
-        is_v10 = LOCK_LINE_V10 in [ln.strip() for ln in head.decode("utf-8").splitlines()]
-        v10_committed = _sha256(head) == schema.GFID_LOCK_SHA256
-        chk("box: the BUILD's pre-flight (review 1's finding 5) -- a v1.0 whose cap line parses and that names this "
-            "package's and this driver's sha256s passes, one not naming the driver's fails; HEAD's LOCK-s.md is read "
-            "so from v1.0 on (vacuous at v0.1), but v1.0 as committed, which names sitting 2's package and driver, "
-            "is refused for this package (G-FID-s's package; v1.1 re-measures: the hold lines of 2026-12-27)",
-            preflight(sv10, here) and not preflight(sv10.replace(here[1].encode("utf-8"), b"0" * 64), here)
-            and (not is_v10 or (not preflight(head, here) if v10_committed else preflight(head, here))))
+        hform = lock_form_of(head)
+        chk("box: the BUILD's pre-flight (review 1's finding 5) -- a v1.1 whose part's cap line parses and whose "
+            "part names this package's and this driver's sha256s passes; one not naming the driver's fails, and one "
+            "naming "
+            "it only below v1.0's title; HEAD's LOCK-s.md is read so from v1.1 on, and v1.0 as committed (no v1.1 "
+            "part) fails it",
+            preflight(sv11, here) and not preflight(_v11_standin(rr, (here[0], "2" * 64), v10_text=v10s), here)
+            and not preflight(below, here) and hform in ("v1.0", "v1.1")
+            and (preflight(head, here) if hform == "v1.1" else not preflight(head, here)))
         _gfid_cases(chk, raises, outcome, said, usage, fresh, world, T, v10, g, saved)
     finally:
         g.update(saved)
@@ -3123,6 +3712,185 @@ def _gfid_cases(chk, raises, outcome, said, usage, fresh, world, T: Path, v10: b
         chk("box: a second gfid after COMPLETE is refused, before the preparation; exit 2",
             outcome(lambda: run_gfid(e, "spread")) == EXIT_REFUSED and said(o[n0:], "runs once")
             and not said(o[n0:], "STAGE gfid"))
+        # gfid-rederive (LOCK-s v1.1; the seat's Q3: built, never run here on the real records): the toy run's
+        # readable report and tables re-derived by the stage's own code, against a list of record made here as the
+        # chain makes it ("<sha256>  <path>", paths from the repository's root, the readable report among them); each
+        # call writes the report to a new file in a new folder of its own, outside the toy repository
+        def listing(skip=(), extra_report=True) -> bytes:
+            ns = sorted(p.relative_to(toy).as_posix() for p in groot.iterdir() if p.is_file())
+            ns += [GFID_REPORT_REL] if extra_report else []
+            return "".join(f"{_sha256((toy / n).read_bytes())}  {n}\n" for n in ns if n not in skip).encode("utf-8")
+        R, tr = T.resolve(), toy.resolve()
+        n_out = [0]
+
+        def new_out() -> Path:
+            n_out[0] += 1
+            d = R / f"rederive_{n_out[0]}"
+            d.mkdir()
+            return d / "report.json"
+
+        def alone(p: Path) -> bool:
+            """The file written, and nothing beside it in its folder (the tables are never written)."""
+            return p.is_file() and not p.is_symlink() and [q.name for q in p.parent.iterdir()] == [p.name]
+
+        def nothing_at(p: Path) -> bool:
+            return not any(True for _q in p.parent.iterdir())
+        rb = outs[GFID_REPORT].read_bytes()
+        lb = listing()
+        stage_rel = f"{groot.relative_to(toy).as_posix()}/{GFID_STAGE}"
+        side = R / "rederive_side"
+        side.mkdir()
+        (side / "old.json").write_bytes(b"old")
+        w1 = new_out()
+        chk("box: gfid-rederive -- the toy run's readable report and tables re-derive EQUAL from its records and "
+            "stage report, each in the list of record at its sha256; the report written to the new file, alone in "
+            "its folder, holds the committed report's bytes; a file there at the write is never overwritten",
+            have and gfid_rederive_core(toy, groot, lb, rb, gu, w1) == "EQUAL" and alone(w1)
+            and w1.read_bytes() == rb
+            and raises(lambda: gfid_rederive_core(toy, groot, lb, rb, gu, side / "old.json"), "")
+            and (side / "old.json").read_bytes() == b"old")
+        rec_f = next(p for p in sorted(groot.glob("*.jsonl")) if p.name not in ("units.jsonl", "invocations.jsonl"))
+        rec_b = rec_f.read_bytes()
+        rows = rec_b.decode("utf-8").splitlines(keepends=True)
+        k = next(i for i, ln in enumerate(rows) if json.loads(ln)["fidelity"] is not None)
+        r0 = json.loads(rows[k])
+        r0["fidelity"]["absdiff"] = 0.5
+        rows[k] = json.dumps(r0) + "\n"
+        rec_changed = "".join(rows).encode("utf-8")
+        rec_f.write_bytes(rec_changed)
+        w2, w3 = new_out(), new_out()
+        chk("box: gfid-rederive -- a record changed, the list re-made with it: DIFFERS, the file there, alone, and "
+            "not the report; the list not re-made: refused, naming no file and holding no count, nothing written",
+            gfid_rederive_core(toy, groot, listing(), rb, gu, w2) == "DIFFERS" and alone(w2) and w2.read_bytes() != rb
+            and raises(lambda: gfid_rederive_core(toy, groot, lb, rb, gu, w3),
+                       "an input of the re-derivation is not the list of record's bytes") and nothing_at(w3))
+        rec_f.write_bytes(rec_b[:-1])
+        w4 = new_out()
+        chk("box: gfid-rederive -- a record file that ends torn (the list re-made with it) is refused, nothing "
+            "written", raises(lambda: gfid_rederive_core(toy, groot, listing(), rb, gu, w4), "ends torn")
+            and nothing_at(w4))
+        rec_f.write_bytes(rec_b)
+        tab_b = outs[GFID_TABLES].read_bytes()
+        outs[GFID_TABLES].write_bytes(tab_b.replace(b"{", b"{ ", 1))
+        w5 = new_out()
+        chk("box: gfid-rederive -- the tables changed (the list re-made with them): DIFFERS; the file holds the "
+            "report's bytes, alone (the tables compared in memory, never written)",
+            gfid_rederive_core(toy, groot, listing(), rb, gu, w5) == "DIFFERS" and alone(w5)
+            and w5.read_bytes() == rb)
+        outs[GFID_TABLES].write_bytes(tab_b)
+        w6, w7, w8 = new_out(), new_out(), new_out()
+        chk("box: gfid-rederive refuses an input missing from the list (the stage report) and a readable report not "
+            "the list's bytes, nothing written; the list without the readable report: EQUAL",
+            raises(lambda: gfid_rederive_core(toy, groot, listing(skip=(stage_rel,)), rb, gu, w6),
+                   "not in G-FID-s's list of record") and nothing_at(w6)
+            and raises(lambda: gfid_rederive_core(toy, groot, lb, rb + b" ", gu, w7),
+                       "not the list of record's bytes") and nothing_at(w7)
+            and gfid_rederive_core(toy, groot, listing(extra_report=False), rb, gu, w8) == "EQUAL")
+        # --out (the seat's Q3, term 2): a new file outside the repository, as written and as resolved, each against
+        # the repository as given and as resolved, in an existing folder; a refusal names its cause and no path
+        alias = R / "rederive_alias"
+        alias.symlink_to(tr)
+        (tr / "out_link").symlink_to(side)
+        (R / "rederive_in").symlink_to(tr / "data")
+        (R / "rederive_dangling_in").symlink_to(tr / "data" / "gone.json")
+        (R / "rederive_dangling_out").symlink_to(side / "gone.json")
+
+        def out_refused(p, base, text) -> bool:
+            try:
+                rederive_out(p, base)
+            except SystemExit as e:
+                return isinstance(e.code, str) and text in e.code and not re.search(r"[0-9/]", e.code)
+            return False
+        chk("box: gfid-rederive's --out -- refused, its cause named with no path and no count: a file that exists "
+            "(and a dangling link outside), a file in the repository, one there through a link out of it, one "
+            "resolving into it through a link outside it (and a dangling link into it), the repository given as a "
+            "link (a file under its resolved root; one under the link through a link out), a file in no existing "
+            "folder; admitted: a new file in an existing folder outside; nothing written by any of them",
+            out_refused(side / "old.json", tr, "exists") and out_refused(R / "rederive_dangling_out", tr, "exists")
+            and out_refused(tr / "data" / "new.json", tr, "is inside the repository")
+            and out_refused(tr / "out_link" / "new.json", tr, "is inside the repository")
+            and out_refused(R / "rederive_in" / "new.json", tr, "resolves into the repository")
+            and out_refused(R / "rederive_dangling_in", tr, "resolves into the repository")
+            and out_refused(tr / "data" / "new.json", alias, "is inside the repository")
+            and out_refused(alias / "out_link" / "new.json", alias, "is inside the repository")
+            and out_refused(side / "none" / "new.json", tr, "not in an existing folder")
+            and rederive_out(side / "new.json", tr) == side / "new.json"
+            and (side / "old.json").read_bytes() == b"old" and sorted(q.name for q in side.iterdir()) == ["old.json"]
+            and not (tr / "data" / "new.json").exists() and not os.path.lexists(tr / "data" / "gone.json"))
+        (tr / "out_link").unlink()
+        e, o, t, _w = env_()
+        t[GFID_REPORT_REL] = rb
+        t[GFID_RECORD_LIST_REL] = lb
+        sp = f"{GFID_SET_REL}/units_spread.json"
+        t[sp] = (REPO / GFID_SET_REL / "units_spread.json").read_bytes()
+        g["GFID_REPORT_SHA256"] = _sha256(rb)
+        c = [new_out() for _ in range(9)]
+        ran: list = []
+
+        def run(out) -> None:
+            n0 = len(o)
+            ran.append((outcome(lambda: run_gfid_rederive(e, out)), o[n0:]))
+        try:
+            run(c[0])
+            t[GFID_REPORT_REL] = rb + b" "
+            run(c[1])
+            t[GFID_REPORT_REL] = rb
+            t[GFID_RECORD_LIST_REL] = None
+            run(c[2])
+            outs[GFID_TABLES].write_bytes(tab_b.replace(b"{", b"{ ", 1))
+            t[GFID_RECORD_LIST_REL] = listing()
+            run(c[3])
+            outs[GFID_TABLES].write_bytes(tab_b)
+            rec_f.write_bytes(rec_changed)
+            t[GFID_RECORD_LIST_REL] = listing()
+            run(c[4])
+            rec_f.write_bytes(rec_b)
+            t[GFID_RECORD_LIST_REL] = lb
+            run(toy / "data" / "new.json")
+            run(side / "old.json")
+            # the refusals before the report, each fault alone and put back after its run: the driver not HEAD's
+            # bytes; the closure with a problem package() reports; a closure file not HEAD's bytes; the spread list
+            # off its pin
+            drv, pkg_fn, sp_b = t["scripts/s_sessions.py"], e.package, t[sp]
+            t["scripts/s_sessions.py"] = b"other"
+            run(c[5])
+            t["scripts/s_sessions.py"] = drv
+            e.package = lambda: ("1" * 64, {}, ["the closure holds x"])
+            run(c[6])
+            e.package = pkg_fn
+            t["valence_core/m/keys.py"] = b"x"
+            run(c[7])
+            del t["valence_core/m/keys.py"]
+            t[sp] = b"[]"
+            run(c[8])
+            t[sp] = sp_b
+        finally:
+            g["GFID_REPORT_SHA256"] = saved["GFID_REPORT_SHA256"]
+
+        def refusal(r, cause: str = "") -> bool:
+            return (r[0] == EXIT_REFUSED and len(r[1]) == 1
+                    and r[1][0].startswith("REFUSED before the re-derivation: ") and cause in r[1][0]
+                    and not re.search(r"[0-9/]", r[1][0]))
+        chk("box: gfid-rederive's command -- the committed driver, package, report at its pin, list and spread list: "
+            "exactly one line, EQUAL, exit 0, the file the committed report's bytes, alone; the report off its pin, "
+            "the list not committed, --out in the repository or existing, the driver not HEAD's bytes, the closure "
+            "with a problem package() reports or a file not HEAD's bytes, the spread list off its pin: exactly one "
+            "refusal line, naming no path and holding no count (the last four naming their cause), exit 2, nothing "
+            "written; the tables changed, or a record (the list re-made with each): exactly DIFFERS, exit 4, the "
+            "file there, alone (the report's bytes when only the tables changed, not the report when a record did); "
+            "--out required, no other option",
+            ran[0] == (0, ["EQUAL"]) and alone(c[0]) and c[0].read_bytes() == rb
+            and refusal(ran[1]) and nothing_at(c[1]) and refusal(ran[2]) and nothing_at(c[2])
+            and ran[3] == (EXIT_STOP, ["DIFFERS"]) and alone(c[3]) and c[3].read_bytes() == rb
+            and ran[4] == (EXIT_STOP, ["DIFFERS"]) and alone(c[4]) and c[4].read_bytes() != rb
+            and refusal(ran[5]) and not (toy / "data" / "new.json").exists()
+            and refusal(ran[6]) and (side / "old.json").read_bytes() == b"old"
+            and refusal(ran[7], "the committed driver") and nothing_at(c[5])
+            and refusal(ran[8], "the committed package and closure") and nothing_at(c[6])
+            and refusal(ran[9], "the committed package and closure") and nothing_at(c[7])
+            and refusal(ran[10], "the spread list") and nothing_at(c[8])
+            and COMMAND_OPTIONS["gfid-rederive"] == (("out",), ()) and usage(["gfid-rederive"])
+            and usage(["gfid-rederive", "--out", "x", "--list", "spread"]) and untouched())
         clear()
         # the counting monitors: a fresh path biased on main session 0's S label (its second id)
         lab = world[1].label[LABELS[0]]
@@ -3187,14 +3955,182 @@ def _gfid_cases(chk, raises, outcome, said, usage, fresh, world, T: Path, v10: b
         schema.GFID_LOCK_SHA256 = real_pin
 
 
+def _aside_checks(tmp: str, lines: list) -> None:
+    """SELFTEST: ``aside`` on stand-in repositories under the section's folder (git run there alone, its hooks and
+    signing off, a stand-in identity; never in this checkout); v1.0's report's sha256 set for the section and
+    restored. Each case starts from a fresh stand-in: v1.0's store (six files directly in it) and its report at the
+    constants' paths, the list of record beside them, a stand-in driver, all committed. The cases: the move (the
+    index's entries moved with their modes and blob ids, the working tree renamed, nothing committed, one line per
+    blob and the end line, no path in any line); a second run refused; each refusal, nothing moved (the driver not
+    HEAD's, the list not committed, the report not at its sha256, a list line in a sub-folder, a blob not the list's
+    bytes, the index not HEAD's, an extra file in the store, a working file not the list's, the archive at HEAD or in
+    the working tree); git refusing the index's move (the working tree renamed back, exit 4); and no argv naming a
+    path under v1.0's two paths or the archive's."""
+    import itertools
+    import subprocess
+
+    def chk(name, ok):
+        lines.append(("PASS " if ok else "FAIL ") + name)
+
+    def said(out, text) -> bool:
+        return any(text in ln for ln in out)
+    g = globals()
+    saved = {k: g[k] for k in ("V10_REPORT_SHA256",)}
+    (sf, st), (rf, rt) = ASIDE_STORE, ASIDE_REPORT
+    base = Path(tmp) / "aside"
+    base.mkdir()
+    count = itertools.count()
+    names = ("identity.json", "invocations.jsonl", "units.jsonl", "A__valence.jsonl", "B__valence.jsonl",
+             "C__none.jsonl")
+    files = {f"{sf}/{n}": f"stand-in {n}\n".encode("utf-8") for n in names}
+    report = b'{"stand-in": "v1.0\'s report"}\n'
+    driver = b"# a stand-in driver\n"
+    listed = {**files, rf: report}
+
+    def git_raw(root: Path, *args: str) -> bytes:
+        return subprocess.run(["git", "-c", "core.hooksPath=/dev/null", "-c", "commit.gpgsign=false", "-C",
+                               str(root), *args], capture_output=True, check=True).stdout
+
+    def standin(*, list_text: str | None = None) -> Path:
+        root = base / f"r{next(count)}"
+        for rel, b in {**listed, "scripts/s_sessions.py": driver}.items():
+            (root / rel).parent.mkdir(parents=True, exist_ok=True)
+            (root / rel).write_bytes(b)
+        (root / V10_LIST_REL).parent.mkdir(parents=True, exist_ok=True)
+        (root / V10_LIST_REL).write_text(list_text if list_text is not None else "".join(
+            f"{_sha256(b)}  {rel}\n" for rel, b in listed.items()), encoding="utf-8")
+        git_raw(root, "init", "-q")
+        git_raw(root, "config", "user.email", "standin")
+        git_raw(root, "config", "user.name", "standin")
+        git_raw(root, "add", "-A")
+        git_raw(root, "commit", "-q", "-m", "standin")
+        return root
+    argvs: list = []
+
+    def env_of(root: Path, *, drv: bytes = driver, fail_update: bool = False):
+        real = _git_in(root)
+        out: list = []
+
+        def git(args, stdin=None):
+            argvs.append(list(args))
+            if fail_update and args[0] == "update-index":
+                return 1, b""
+            return real(args, stdin)
+        return AsideEnv(root=root, git=git, driver=lambda: drv, printer=out.append), out
+
+    def index_of(root: Path) -> dict:
+        return _git_entries(git_raw(root, "ls-files", "-s", "-z"), "index")
+
+    def tree_of(root: Path) -> list:
+        return sorted(p.relative_to(root).as_posix() for p in root.rglob("*") if ".git" not in p.parts)
+    try:
+        g["V10_REPORT_SHA256"] = _sha256(report)
+        root = standin()
+        before, head0, wt0 = index_of(root), git_raw(root, "rev-parse", "HEAD"), tree_of(root)
+        e, out = env_of(root)
+        rc = run_aside(e)
+        after = index_of(root)
+        lst = (root / V10_LIST_REL).read_bytes()
+        blobs = [before[p][1] for p in listed]
+        chk("aside: the move -- exit 0; the index's seven entries moved to the archive's paths with their modes and "
+            "blob ids, the old paths gone; the working tree renamed (the store's folder and the report); HEAD "
+            "unchanged, nothing committed", rc == 0
+            and all(after.get(_moved(p)) == before[p] for p in listed) and not any(p in after for p in listed)
+            and (root / st).is_dir() and not (root / sf).exists() and (root / rt).is_file()
+            and not (root / rf).exists() and sorted(os.listdir(root / st)) == sorted(names)
+            and all((root / _moved(p)).read_bytes() == b for p, b in listed.items())
+            and git_raw(root, "rev-parse", "HEAD") == head0)
+        chk("aside: its lines -- one per blob in the list's order (its mode and blob id), then the end line with the "
+            "list's sha256; no line names a path", len(out) == 8
+            and out[:7] == [f"ASIDE BLOB {i} of 7 100644 {b}" for i, b in enumerate(blobs, 1)]
+            and out[7] == (f"ASIDE 7 of 7 EQUAL to the list of record (sha256 {_sha256(lst)}): moved in the index, "
+                           "blob ids and modes kept, and in the working tree; nothing committed")
+            and not any("ckpt" in ln or "reports" in ln or "campaign" in ln for ln in out))
+        e, out = env_of(root)
+        idx = index_of(root)
+        chk("aside: a second run is refused (the archive in the index); exit 2, nothing moved",
+            run_aside(e) == EXIT_REFUSED and said(out, "aside runs once") and index_of(root) == idx)
+
+        def edit_file(rel: str):
+            def f(root: Path):
+                (root / rel).write_bytes(b"changed\n")
+            return f
+
+        def staged(rel: str):
+            def f(root: Path):
+                (root / rel).write_bytes(b"changed\n")
+                git_raw(root, "add", "-A")
+            return f
+
+        def extra(root: Path):
+            (root / sf / "stray.jsonl").write_bytes(b"x\n")
+
+        def archive_wt(root: Path):
+            (root / st).mkdir()
+
+        def archive_head(root: Path):
+            (root / st).mkdir()
+            (root / st / "x").write_bytes(b"x\n")
+            git_raw(root, "add", "-A")
+            git_raw(root, "commit", "-q", "-m", "archive")
+
+        def list_gone(root: Path):
+            git_raw(root, "rm", "-q", "--cached", V10_LIST_REL)
+            git_raw(root, "commit", "-q", "-m", "no list")
+        one = next(iter(files))
+        wrong_sha = "".join(f"{'0' * 64 if rel == one else _sha256(b)}  {rel}\n" for rel, b in listed.items())
+        sub = "".join(f"{_sha256(b)}  {rel}\n" for rel, b in listed.items()) + f"{'1' * 64}  {sf}/sub/x.jsonl\n"
+        cases = (("the driver not HEAD's", None, {"drv": b"other"}, None, "runs only the committed driver"),
+                 ("the list not committed at HEAD", None, {}, list_gone, "not committed at HEAD"),
+                 ("v1.0's report not at its sha256", None, {}, "report", "does not hold v1.0's report"),
+                 ("a list line in the store's sub-folder", sub, {}, None, "neither a file of v1.0's store"),
+                 ("a blob at HEAD not the list's bytes", wrong_sha, {}, None,
+                  "1 of 7 blobs at HEAD are not the list of record's bytes"),
+                 ("the index not HEAD's", None, {}, staged(one), "the index is not HEAD's"),
+                 ("an extra file in the store's folder", None, {}, extra,
+                  "does not hold exactly the list of record's files"),
+                 ("a working file not the list's bytes", None, {}, edit_file(one),
+                  "1 of 7 files in the working tree are not the list of record's bytes"),
+                 ("the archive's folder in the working tree", None, {}, archive_wt, "absent from the working tree"),
+                 ("the archive at HEAD", None, {}, archive_head, "absent from HEAD and the index"))
+        for nm, list_text, kw, prep, why in cases:
+            root = standin(list_text=list_text)
+            if callable(prep):
+                prep(root)
+            if prep == "report":
+                g["V10_REPORT_SHA256"] = "0" * 64
+            idx, wt = index_of(root), tree_of(root)
+            e, out = env_of(root, **kw)
+            rc = run_aside(e)
+            g["V10_REPORT_SHA256"] = _sha256(report)
+            chk(f"aside: refuses {nm}; exit 2, nothing moved in the index or the working tree",
+                rc == EXIT_REFUSED and said(out, why) and index_of(root) == idx and tree_of(root) == wt
+                and not any("ckpt" in ln or "reports" in ln for ln in out))
+        root = standin()
+        idx, wt = index_of(root), tree_of(root)
+        e, out = env_of(root, fail_update=True)
+        rc = run_aside(e)
+        chk("aside: git refusing the index's move is a stop -- exit 4, the working tree renamed back, the index "
+            "untouched, the line naming no path", rc == EXIT_STOP and said(out, "git update-index refused the move")
+            and index_of(root) == idx and tree_of(root) == wt)
+        flat = [a for args in argvs for a in args]
+        chk("aside: no argv it gave git names a path under v1.0's store or report or the archive's (the index's "
+            "move goes on stdin); the update ran", argvs and not any("ckpt" in a or "reports" in a for a in flat)
+            and any(args[0] == "update-index" for args in argvs)
+            and COMMAND_OPTIONS["aside"] == ((), ()) and wt0 != tree_of(base / "r0"))
+    finally:
+        g.update(saved)
+
+
 def cmd_selftest() -> int:
-    """The package's self-test, then the driver's three sections on one list (``run_sections``); the counts are the
+    """The package's self-test, then the driver's four sections on one list (``run_sections``); the counts are the
     lines' own, PASS and FAIL."""
     from valence_core.s import selftest
     with tempfile.TemporaryDirectory(prefix="s_selftest_") as tmp:
         _p, _f, lines = selftest.run(tmp)
         lines = list(lines) + run_sections(tmp, (("driver", _driver_checks), ("box", _box_checks),
-                                                 ("box commands", _box_command_checks)))
+                                                 ("box commands", _box_command_checks),
+                                                 ("aside", _aside_checks)))
     passed = sum(ln.startswith("PASS ") for ln in lines)
     failed = sum(ln.startswith("FAIL ") for ln in lines)
     for ln in lines:
@@ -3279,7 +4215,8 @@ def cmd_render(tokenizer_dir: str, out: str, pi_date: str) -> int:
 #: Each command's options: the ones it needs, then the ones it may take; any other is a usage error.
 COMMAND_OPTIONS = {"hashes": ((), ()), "render": (("tokenizer_dir", "out", "pi_date"), ()),
                    "site": (("out",), ()), "gtime": (("out", "site"), ()), "gver": (("out", "gtime"), ()),
-                   "campaign": ((), ("ruling",)), "gfid": (("list",), ())}
+                   "campaign": ((), ("ruling",)), "gfid": (("list",), ()), "aside": ((), ()),
+                   "gfid-rederive": (("out",), ())}
 
 
 def main(argv=None) -> int:
@@ -3313,7 +4250,11 @@ def main(argv=None) -> int:
         return cmd_hashes()
     if a.command == "render":
         return cmd_render(a.tokenizer_dir, a.out, a.pi_date)
+    if a.command == "aside":
+        return run_aside(production_aside_env())
     env = production_box_env()
+    if a.command == "gfid-rederive":
+        return run_gfid_rederive(env, a.out)
     if a.command == "site":
         return run_site(env, a.out)
     if a.command == "gtime":

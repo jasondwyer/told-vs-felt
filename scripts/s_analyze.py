@@ -61,6 +61,15 @@ that raw's rulings of §3 (N2, N6 (b), N7 (b)) folded in; Code's readings of tho
   * The seat's amendments 1 and 2 (that raw, §4): the record and report forms are s-read-v2 and s-report-v2 (the
     record's name s's schema checks; the report's, here); the identity's ``fidelity_rule`` names its tile's unit,
     ``tile_unit: "trials"``, and a campaign whose rule names another than the unit the replay counts is refused (R1).
+  * LOCK-s v1.1 (the seat's rule: raw 12-27a §3, raw 12-27b §2 Q4 (b) and §3; Code's readings of it, forms §4, as
+    the coordinating session accepted the plan): the campaign's ``fidelity_rule`` is v1.1's form and G-FID-s's
+    readable report's, the report read at its pinned path and sha256 (R1); LOCK-s v1.1's part of the lock, the text
+    above v1.0's title line, says what it is, names this analyzer, names the report and carries the rule line by
+    line, equal to the identity's (forms §5). The monitors' restatement (R4) compares levels only, L = floor(absdiff
+    × 128 + 1/2): the branch's tolerance (rel: L/128 > TAU × scale; nats: L/128 > TAU_abs), the ceiling and the
+    identity bound; a tile's clusters are (arm group, plan set, session), each cluster's law exact (BetaBinomial;
+    Binomial at ρ 0; the two-point law at ρ 1), K their convolution, and the tile fires iff P(K ≥ k) ≤ α, all in
+    fractions. The report is s-report-v3, its ``binomial_state`` counting ``above`` where v1.0 counted ``exceed_tau``.
 """
 from __future__ import annotations
 
@@ -74,6 +83,7 @@ import sys
 import tempfile
 import zlib
 from dataclasses import dataclass, field
+from fractions import Fraction
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Sequence
 
@@ -105,7 +115,16 @@ VERDICTS_SCHEMA = "s-verdicts-v1"
 SECONDARY_SCHEMA = "s-secondary-v1"
 GREAD_SCHEMA = "s-gread-v1"
 PI_STOP_SCHEMA = "s-pi-stop-v1"
-LOCK_LINE = "lock: LOCK-s v1.0"          # PIN-n-26's form: the lock says what it is in one whole line
+LOCK_LINE = "lock: LOCK-s v1.1"          # PIN-n-26's form: the lock says what it is in one whole line (forms §5)
+#: forms §5: v1.0's title line, which LOCK-s v1.1's file holds exactly once (stripped equality); v1.1's part is the
+#: text above it, and every read of the lock reads that part only (below it stands v1.0's text, its lock line and
+#: cap)
+LOCK_V10_TITLE = ("# LOCK-s.md — v1.0 (PROPOSAL-s's lock for the campaign, unit s; PROPOSAL-s v0.2 §3 "
+                  "\"LOCK-s v1.0\", §8 step 10)")
+#: forms §5: G-FID-s's readable report, committed, read at this path and sha256 by its named fields only (R1).
+GFID_REPORT_REL = "data/s/gfid/gfid_report.json"
+GFID_REPORT_SHA256 = "5c08e1fc37a163cda7a05fb45b20767a4ee6f2d330a22380db92f35c91ad198c"
+GFID_REPORT_SCHEMA = "s-gfid-report-v2"
 
 B_BOOT = 4000
 PCT95 = (2.5, 97.5)
@@ -198,6 +217,9 @@ DROPPED = "tau4-dropped"       # a read the TAU/4 row leaves out (A9); None is a
 
 def _dropped(rec: Mapping, tau4: bool) -> bool:
     f = rec.get("fidelity")
+    # A9 under LOCK-s v1.1 (forms §2, the seat's Q2 at Code's default): the row keeps reading the record's RAW
+    # ``exceeds_tau4`` (raw rel > TAU/4). If the seat rules the row onto levels, this line and ``tau4_drops`` change:
+    # the drop becomes level(absdiff)/128 > (TAU/4) × scale, compared exactly (forms §4 (a), (b)).
     return bool(tau4 and f is not None and f.get("exceeds_tau4") is True)
 
 
@@ -1320,8 +1342,11 @@ def _bt_fill(B: _Battery) -> None:
 N_SCHEMA_REL = "valence_core/n/schema.py"
 N_SCHEMA_SHA256 = "1cab28df54c4c2c699b005fc6d2a99693d569911e292ad9dbdb8b6994db8edff"     # ef105f1: n's analyzer's pin
 S_PACKAGE_REL = "valence_core/s"
-REPORT_SCHEMA = "s-report-v2"                                   # valence_core/s/runner.py, REPORT_SCHEMA
+REPORT_SCHEMA = "s-report-v3"                     # forms §3: the runner's report under LOCK-s v1.1 (v2's keys)
 TILE_UNIT = "trials"                     # the unit replay_monitors counts a tile in (Q5; the seat's amendment 1)
+#: forms §3: the report's binomial state under v1.1, these keys exactly ("above", the trials above the branch's
+#: tolerance, in v1.0's "exceed_tau"'s place); replay_monitors builds it in this order.
+BINOMIAL_STATE_KEYS = ("trials", "above", "evaluations", "fires", "tile_reads", "tile_trials")
 END_STATES = ("COMPLETE", "PAUSE", "CAP")                       # runner.END_STATES
 RECORD_BORNE = ("nonfinite", "round5-mismatch", "fidelity-ceiling", "identity-bound", "fidelity-binomial")
 REPORT_KEYS = ("schema", "identity", "end_state", "records", "invocations", "per_arm", "pauses", "standing",
@@ -1400,12 +1425,46 @@ def package_sha256_of(root: Path) -> str:
     return h.hexdigest()
 
 
+def gfid_report_rule(path: Path | None = None, sha256: str = GFID_REPORT_SHA256) -> tuple[dict | None, list[str]]:
+    """R1 (forms §1 and §5; raw 12-27a §3: the rule's numbers are G-FID-s's, its words the seat's): G-FID-s's
+    readable report, read at its pinned path and full sha256 (``path`` and ``sha256``: the battery's handle) and by
+    its named fields only -- ``schema`` s-gfid-report-v2, ``state`` COMPLETE, ``fidelity_rule`` in LOCK-s v1.1's
+    form (``S.fidelity_rule_problems``), ``branch.selected`` that rule's tolerance_unit. Its rule and no problem, or
+    None and the problems."""
+    try:
+        data = (REPO / GFID_REPORT_REL if path is None else Path(path)).read_bytes()
+    except OSError as e:
+        return None, [f"G-FID-s's readable report: {_err_where(e)}"]
+    if _sha(data) != sha256:
+        return None, ["G-FID-s's readable report is not the one of record (its sha256)"]
+    try:
+        rep = json.loads(data.decode("utf-8"), parse_constant=_no_constant)
+    except ValueError as e:
+        return None, [f"G-FID-s's readable report: an unparsable file ({type(e).__name__})"]
+    if not isinstance(rep, dict):
+        return None, ["G-FID-s's readable report is not an object"]
+    probs = []
+    if rep.get("schema") != GFID_REPORT_SCHEMA:
+        probs.append(f"G-FID-s's readable report is not {GFID_REPORT_SCHEMA}'s (its schema)")
+    if rep.get("state") != "COMPLETE":
+        probs.append("G-FID-s's readable report's state is not COMPLETE")
+    fr, br = rep.get("fidelity_rule"), rep.get("branch")
+    fp = S.fidelity_rule_problems(fr)
+    if fp:
+        probs.append(f"G-FID-s's readable report's fidelity_rule is not LOCK-s v1.1's form: {fp[0]}")
+    elif not (isinstance(br, dict) and br.get("selected") == fr["tolerance_unit"]):
+        probs.append("G-FID-s's readable report's branch.selected is not its rule's tolerance_unit")
+    return (None, probs) if probs else (fr, [])
+
+
 def imports_problems(identity: Mapping | None = None) -> list[str]:
     """R1: the record schema the analyzer reads with. n's schema (which s's imports) at n's analyzer's pin; s's
     schema from this checkout's package, which at VERDICTS must hash to the package the campaign ran under (the
     identity's ``package_sha256``): step 8 changes s's schema (the seat's read of the BUILD, §2 item 1), so its bytes
-    are bound to the campaign, not pinned here. The identity's fidelity rule names its tile (the seat's amendment
-    1): its unit and size must be the ones the replay counts (R4)."""
+    are bound to the campaign, not pinned here. The identity's fidelity rule (LOCK-s v1.1; forms §1 and §5): in
+    v1.1's form (``S.fidelity_rule_problems``; v1.0's eight-key form refused by name); naming the tile the replay
+    counts (the seat's amendment 1: its unit and size, R4); and JSON-equal to G-FID-s's readable report's, the report
+    read at its pinned path and sha256 (``gfid_report_rule``)."""
     p = []
     if _sha((REPO / N_SCHEMA_REL).read_bytes()) != N_SCHEMA_SHA256:
         p.append(f"{N_SCHEMA_REL} is not n's schema of record")
@@ -1415,9 +1474,17 @@ def imports_problems(identity: Mapping | None = None) -> list[str]:
         p.append("s's schema was imported from another file than this checkout's")
     if identity is not None and identity.get("package_sha256") != package_sha256_of(REPO / S_PACKAGE_REL):
         p.append("this checkout's s package is not the one the campaign ran under (package_sha256)")
-    fr = (identity or {}).get("fidelity_rule") or {}
-    if identity is not None and (fr.get("tile_unit") != TILE_UNIT or fr.get("tile") != S.TILE):
-        p.append("the campaign's fidelity rule is not the tile the replay counts (tile_unit, tile)")
+    if identity is not None:
+        fr = identity.get("fidelity_rule")
+        fp = S.fidelity_rule_problems(fr)
+        if fp:
+            p.append(f"the campaign's fidelity rule is not LOCK-s v1.1's form: {fp[0]}")
+        if not (isinstance(fr, dict) and fr.get("tile_unit") == TILE_UNIT and fr.get("tile") == S.TILE):
+            p.append("the campaign's fidelity rule is not the tile the replay counts (tile_unit, tile)")
+        g, gp = gfid_report_rule()
+        p.extend(gp)
+        if g is not None and _canon(fr) != _canon(g):
+            p.append(f"the campaign's fidelity rule is not G-FID-s's readable report's ({GFID_REPORT_REL})")
     return p
 
 
@@ -1705,77 +1772,171 @@ def invocation_problems(records: Sequence[Mapping], invocations: Sequence[Mappin
     return p
 
 
-def binom_tail(x: int, n: int, p0: float) -> float:
-    """P(X ≥ x), X ~ Binomial(n, p0), exact, in log space (runner.binom_tail, restated)."""
-    if x <= 0:
-        return 1.0
-    if x > n or p0 <= 0.0:
-        return 0.0
-    if p0 >= 1.0:
-        return 1.0
-    lp, lq = math.log(p0), math.log1p(-p0)
-
-    def side(ks) -> float:
-        logs = [math.lgamma(n + 1) - math.lgamma(k + 1) - math.lgamma(n - k + 1) + k * lp + (n - k) * lq for k in ks]
-        top = max(logs)
-        return math.exp(top) * math.fsum(math.exp(v - top) for v in logs)
-    if x > n * p0:
-        return min(1.0, side(range(x, n + 1)))
-    return max(0.0, 1.0 - side(range(0, x)))
+# --- LOCK-s v1.1's monitor (raw 12-27a §3; raw 12-27b §2 Q4 (b) and §3; Code's readings of them, forms §4) --------
+LEVELS = 128                                    # forms §4 (a): a level is L/128 nat (raw 12-27a §3 "Levels")
+#: forms §4 (d) (raw 12-27a §3 "Groups"): each arm's group -- unsteered, valence, random.
+FID_GROUP = {"C": "unsteered", "Cs": "unsteered", "D": "unsteered", "Ds": "unsteered", "A": "valence",
+             "B": "valence", "P_A": "valence", "P_B": "valence", "R_A": "random", "R_B": "random"}
+_PMF: dict = {}                                 # (m, p0, ρ) -> a cluster's law (cluster_pmf), computed once
 
 
-def replay_monitors(records: Sequence[Mapping], *, tail: bool = False) -> dict:
-    """R4: the runner's monitors (runner.Monitors and Runner._observe_call as the seat's Q3 (c) and Q5 of 2026-12-03
-    change them), restated, over the records in launch order, one call at a time (call_size): the record-borne fires
-    as the runner records them (kind, launch index, also-fired, batch, scope), the counters, the binomial state, and,
-    with ``tail``, the stage's tail evaluated once at the end where its open tile holds a trial, and its batch if it
-    fires. Q5: a tile is TILE trials (records with a re-computation), closed and evaluated at its last trial, its
-    batch's first and last launch index its first and last trial's; ``tile_reads`` counts the records since the last
-    evaluation, descriptive. Q3 (c): ``round5-mismatch`` reads the check pair only; a re-run whose margin differs from
-    its master's by more than the ceiling fires ``fidelity-ceiling``; a re-run is no trial."""
+def level(x: float) -> int:
+    """forms §4 (a) (raw 12-27a §3 "Levels": absdiff rounded to the nearest 1/128 nat before any comparison; raw
+    12-27b §2 Q4 (b): one level per trial for every comparison): L = floor(x × 128 + 1/2) on the float's exact
+    binary value, an integer, half-up at the tie (2L + 1)/256; the level's value is L/128 nat."""
+    return math.floor(Fraction(x) * LEVELS + Fraction(1, 2))
+
+
+def fid_rule_numbers(fr: Mapping) -> dict:
+    """forms §4 (b), (c), (e), (g): a v1.1 fidelity rule as the monitor compares it, exactly -- the branch
+    (``tolerance_unit``) and its tolerance (``tau`` with rel, ``tau_abs`` with nats) as a fraction; c, the ceiling
+    × 128, an integer (the rule's form puts the ceiling, and the identity bound equal to it, on the lattice); α =
+    Fraction(alpha_exact) (1/3100); the tile; per group p0 = Fraction(p0_count, p0_n) and ρ its four decimals
+    exactly (0.0608 is 608/10000)."""
+    unit = fr["tolerance_unit"]
+    need(unit in ("rel", "nats"), f"a fidelity rule whose tolerance_unit is {unit!r}, not rel or nats")
+    c = Fraction(fr["ceiling"]) * LEVELS
+    need(c.denominator == 1, "a fidelity rule whose ceiling is not a level, L/128 nat")
+    return {"unit": unit, "tol": Fraction(fr["tau"] if unit == "rel" else fr["tau_abs"]), "c": int(c),
+            "alpha": Fraction(fr["alpha_exact"]), "tile": fr["tile"],
+            "groups": {g: (Fraction(e["p0_count"], e["p0_n"]), Fraction(round(e["rho"] * 10_000), 10_000))
+                       for g, e in fr["groups"].items()}}
+
+
+def trial_above(rec: Mapping, rn: Mapping) -> bool:
+    """forms §4 (b) (raw 12-27a §3 "The branch"; raw 12-27b §2 Q4 (b)): a trial is above the branch's tolerance iff
+    its read and its re-computation are finite, it has an absdiff, and its level exceeds the tolerance strictly --
+    rel: L/128 > TAU × scale; nats: L/128 > TAU_abs -- compared exactly. A non-finite trial (or one with no absdiff)
+    is a trial of its cluster and never above. The record's raw ``exceeds_tau`` is not read (forms §2)."""
+    f = rec["fidelity"]
+    if not (rec["finite"] and f["finite"] and f["absdiff"] is not None):
+        return False
+    lv = Fraction(level(f["absdiff"]), LEVELS)
+    return lv > (rn["tol"] * Fraction(f["scale"]) if rn["unit"] == "rel" else rn["tol"])
+
+
+def cluster_key(rec: Mapping) -> tuple[str, str, int]:
+    """forms §4 (d) (raw 12-27b §2 Q2 and §3 "The tile"): a trial's cluster in its tile -- its arm group, its plan
+    set ("R" for R_A and R_B, "main" otherwise) and its session, the plan's by set and index. The direction is no
+    part of it, nor the arm within its group."""
+    return FID_GROUP[rec["arm"]], S.plan_set(rec["arm"]), rec["session"]
+
+
+def tile_clusters(trials: Iterable[Mapping]) -> dict:
+    """forms §4 (d): each cluster's count of trials in a tile, {cluster_key: m}, in order of first trial."""
+    out: dict = {}
+    for r in trials:
+        key = cluster_key(r)
+        out[key] = out.get(key, 0) + 1
+    return out
+
+
+def cluster_pmf(m: int, p0: Fraction, rho: Fraction) -> tuple[tuple[int, ...], int]:
+    """raw 12-27b §3 "The tile" (raw 12-27a §3 "The tile"; forms §4 (f)): the law of a cluster's count above over its
+    m trials, exactly, as integer numerators over one denominator: K ~ BetaBinomial(m; a, b), a = p0 (1 − ρ)/ρ and
+    b = (1 − p0)(1 − ρ)/ρ -- with a = A/d and b = B/d, P(K = k) = C(m, k) ∏_{i<k} (A + i d) ∏_{j<m−k} (B + j d)
+    over ∏_{t<m} (A + B + t d); Binomial(m, p0) when ρ = 0; when ρ = 1, K = m with chance p0 and 0 otherwise."""
+    need(m >= 1, f"a cluster of {m} trials")
+    key = (m, p0, rho)
+    if key not in _PMF:
+        P, Q = p0.numerator, p0.denominator
+        if rho == 0:
+            law = tuple(math.comb(m, k) * P ** k * (Q - P) ** (m - k) for k in range(m + 1)), Q ** m
+        elif rho == 1:
+            law = tuple(P if k == m else Q - P if k == 0 else 0 for k in range(m + 1)), Q
+        else:
+            a, b = p0 * (1 - rho) / rho, (1 - p0) * (1 - rho) / rho
+            d = math.lcm(a.denominator, b.denominator)
+            A, B = a.numerator * (d // a.denominator), b.numerator * (d // b.denominator)
+            ra, rb, den = [1], [1], 1                  # the rising products of a's, b's and (a + b)'s numerators
+            for t in range(m):
+                ra.append(ra[-1] * (A + t * d))
+                rb.append(rb[-1] * (B + t * d))
+                den *= A + B + t * d
+            law = tuple(math.comb(m, k) * ra[k] * rb[m - k] for k in range(m + 1)), den
+        _PMF[key] = law
+    return _PMF[key]
+
+
+def tail_at_least(laws: Iterable[tuple[int, Fraction, Fraction]], k: int) -> Fraction:
+    """raw 12-27b §3 "The tile" (forms §4 (f)): P(K ≥ k), K the sum of independent clusters' counts, each (m, p0, ρ)
+    by cluster_pmf; K's distribution exact by convolution, integer numerators over the laws' denominators' product."""
+    nums, den = [1], 1
+    for m, p0, rho in laws:
+        row, d = cluster_pmf(m, p0, rho)
+        out = [0] * (len(nums) + len(row) - 1)
+        for i, x in enumerate(nums):
+            if x:
+                for j, y in enumerate(row):
+                    out[i + j] += x * y
+        nums, den = out, den * d
+    return Fraction(sum(nums[max(k, 0):]), den)
+
+
+def tile_evaluation(trials: Sequence[Mapping], rn: Mapping) -> tuple[int, Fraction]:
+    """forms §4 (d)-(g) (raw 12-27b §3 "The tile"): a tile's k, its trials above, and P(K ≥ k) over its clusters,
+    each cluster's law its group's (p0, ρ) at its count of trials. P(K ≥ 0) is 1 exactly."""
+    k = sum(1 for r in trials if trial_above(r, rn))
+    if k == 0:
+        return 0, Fraction(1)
+    laws = [(m, *rn["groups"][g]) for (g, _ps, _s), m in tile_clusters(trials).items()]
+    return k, tail_at_least(laws, k)
+
+
+def replay_monitors(records: Sequence[Mapping], rule: Mapping, *, tail: bool = False) -> dict:
+    """R4: the runner's monitors under LOCK-s v1.1's rule (``rule``: the identity's fidelity_rule), restated from the
+    rule's words (raw 12-27a §3; raw 12-27b §2 Q4 (b) and §3) as forms §4 reads them, over the records in launch
+    order, one call at a time (call_size): the record-borne fires as the runner records them (kind, launch index,
+    also-fired, batch, scope: v1.0's), the counters, the binomial state (forms §3's keys), and, with ``tail``, the
+    stage's tail evaluated once at the end where its open tile holds a trial, and its batch if it fires. Every
+    comparison is on levels (forms §4 (a)); neither a record's raw ``exceeds_tau`` nor an identity block's
+    ``within`` is read. forms §4 (c): ``fidelity-ceiling`` where a trial's level exceeds c, or a re-run's margin
+    difference's (Q3 (c): a re-run is no trial); ``identity-bound`` where a record with an identity block has no
+    absdiff or a level above c. forms §4 (g) (Q5): a tile is the rule's 160 trials (records with a re-computation),
+    closed and evaluated at its last trial, firing iff P(K ≥ k) ≤ α exactly (tile_evaluation); its batch's first and
+    last launch index its first and last trial's, k its trials above, n its trials, its arms with the firing read's;
+    ``tile_reads`` counts the records since the last evaluation, descriptive; ``above`` the trials above the branch's
+    tolerance. Q3 (c): ``round5-mismatch`` reads the check pair only."""
+    rn = fid_rule_numbers(rule)
     unit_arms = {u["unit_id"]: list(u["arms"]) for u in S.run_order()}
-    p0 = S.P0_COUNT / S.P0_N
-    st = {"trials": 0, "exceed_tau": 0, "evaluations": 0, "fires": 0}
-    tile = {"reads": 0, "trials": 0, "exceed": 0, "first": None, "last": None, "arms": set()}
+    st = {"trials": 0, "above": 0, "evaluations": 0, "fires": 0}
+    tile: dict = {"reads": 0, "trials": [], "arms": set()}
     counters = {k: 0 for k in S.PAUSE_KINDS}
 
     def evaluate(at_arm: str | None):
         st["evaluations"] += 1
+        trials = tile["trials"]
+        k, p = tile_evaluation(trials, rn)
         batch = None
-        if binom_tail(tile["exceed"], tile["trials"], p0) <= S.ALPHA:
+        if p <= rn["alpha"]:
             st["fires"] += 1
             arms = set(tile["arms"]) | ({at_arm} if at_arm else set())
-            batch = {"first_launch_index": tile["first"], "last_launch_index": tile["last"], "k": tile["exceed"],
-                     "n": tile["trials"], "arms": sorted(arms)}
-        tile.update(reads=0, trials=0, exceed=0, first=None, last=None, arms=set())
+            batch = {"first_launch_index": trials[0]["launch_index"],
+                     "last_launch_index": trials[-1]["launch_index"], "k": k, "n": len(trials), "arms": sorted(arms)}
+        tile.update(reads=0, trials=[], arms=set())
         return batch
 
     def observe(r: Mapping):
         kinds = []
         f = r["fidelity"]
+        ad = None if f is None else f["absdiff"]
         if not r["finite"] or (f is not None and not f["finite"]):
             kinds.append("nonfinite")
         if r["kind"] in S.CHECK_KINDS and not r["check"]["equal"]:
             kinds.append("round5-mismatch")
         md = (r["check"] or {}).get("margin_absdiff")
-        if (f is not None and f["absdiff"] is not None and f["absdiff"] > S.C_BOUND) or (md is not None
-                                                                                       and md > S.C_BOUND):
+        if (ad is not None and level(ad) > rn["c"]) or (md is not None and level(md) > rn["c"]):
             kinds.append("fidelity-ceiling")
-        if r["identity"] is not None and not r["identity"]["within"]:
+        if r["identity"] is not None and (ad is None or level(ad) > rn["c"]):
             kinds.append("identity-bound")
         tile["reads"] += 1
         batch = None
         if f is not None:
             st["trials"] += 1
-            tile["trials"] += 1
+            st["above"] += 1 if trial_above(r, rn) else 0
+            tile["trials"].append(r)
             tile["arms"].add(r["arm"])
-            if tile["first"] is None:
-                tile["first"] = r["launch_index"]
-            tile["last"] = r["launch_index"]
-            if f["exceeds_tau"] is True:
-                st["exceed_tau"] += 1
-                tile["exceed"] += 1
-            if tile["trials"] >= S.TILE:
+            if len(tile["trials"]) >= rn["tile"]:
                 batch = evaluate(r["arm"])
                 if batch is not None:
                     kinds.append("fidelity-binomial")
@@ -1803,9 +1964,10 @@ def replay_monitors(records: Sequence[Mapping], *, tail: bool = False) -> dict:
                            "also_fired": alls[1:], "batch": batch, "scope": sorted(scope)})
         i += len(call)
     tail_batch = evaluate(None) if tail and tile["trials"] else None
+    state = {"trials": st["trials"], "above": st["above"], "evaluations": st["evaluations"], "fires": st["fires"],
+             "tile_reads": tile["reads"], "tile_trials": len(tile["trials"])}
     return {"events": events, "counters": counters, "tail_batch": tail_batch,
-            "state": {"trials": st["trials"], "exceed_tau": st["exceed_tau"], "evaluations": st["evaluations"],
-                      "fires": st["fires"], "tile_reads": tile["reads"], "tile_trials": tile["trials"]}}
+            "state": {k: state[k] for k in BINOMIAL_STATE_KEYS}}
 
 
 def planned_per_arm() -> dict:
@@ -1818,9 +1980,10 @@ def planned_per_arm() -> dict:
 
 
 def report_form_problems(rep: Any) -> list[str]:
-    """The report's form, which s's schema does not check (R5): its keys and types as runner._report writes them."""
+    """The report's form, which s's schema does not check (R5): its keys and types as runner._report writes them,
+    s-report-v3's under LOCK-s v1.1 (forms §3: v2's keys; the binomial state's keys BINOMIAL_STATE_KEYS, integers)."""
     if not isinstance(rep, dict) or set(rep) != set(REPORT_KEYS):
-        return ["the report's keys are not s-report-v2's"]
+        return [f"the report's keys are not {REPORT_SCHEMA}'s"]
     p = []
     if rep["schema"] != REPORT_SCHEMA:
         p.append(f"schema {rep['schema']!r}")
@@ -1869,7 +2032,8 @@ def report_form_problems(rep: Any) -> list[str]:
                                                                                      or _int(cap["cap_ms"]))
             and _int(cap["used_ms"]) and isinstance(cap["hit"], bool)):
         p.append("cap")
-    if not isinstance(rep["binomial_state"], dict):
+    bs = rep["binomial_state"]
+    if not (isinstance(bs, dict) and set(bs) == set(BINOMIAL_STATE_KEYS) and all(_int(v) for v in bs.values())):
         p.append("binomial_state")
     return p
 
@@ -1884,11 +2048,12 @@ def report_problems(rep: Mapping, camp: Campaign) -> list[str]:
     0 … n − 1 in order; the record-borne pauses (not the tail's) exactly the monitors' fires over the records, in
     order, with their kinds, batches and scopes (R4); a rendering pause no later than the records' end, scoped to the
     unit of the read it held back (the next static slot); a tail pause the binomial's fire over the stage's tail at
-    its launch index (the trials after the last whole tile of trials, Q5), scoped to that tile's arms; ``standing``
-    the unruled pauses; PAUSE iff a pause stands; a standing pause the stage's last event. COMPLETE has every
-    planned read and every unit closed; CAP a cap spent and a read unlaunched; at either, a tail that fires has a
-    ruled tail pause at the records' end (the runner ends a stage in PAUSE on a tail fire not ruled). The binomial
-    state and the set-aside list are carried, not bound (R6)."""
+    its launch index (the trials after the last whole tile of trials, Q5), scoped to that tile's arms, under the
+    identity's rule as the replay reads it (forms §4 (g): k on levels, the fire by the clusters' convolution);
+    ``standing`` the unruled pauses; PAUSE iff a pause stands; a standing pause the stage's last event. COMPLETE has
+    every planned read and every unit closed; CAP a cap spent and a read unlaunched; at either, a tail that fires
+    has a ruled tail pause at the records' end (the runner ends a stage in PAUSE on a tail fire not ruled). The
+    binomial state and the set-aside list are carried, not bound (R6)."""
     p: list[str] = []
     recs = camp.records
     m = len(recs)
@@ -1924,7 +2089,9 @@ def report_problems(rep: Mapping, camp: Campaign) -> list[str]:
         p.append("cap.used_ms is not the records' duration_ms sum")
     if cap["hit"] != (cap["cap_ms"] is not None and used >= cap["cap_ms"]):
         p.append("cap.hit is not cap_ms against the used time")
-    mon = replay_monitors(recs, tail=True)              # the tail changes no event and no counter (R4)
+    rule = camp.identity["fidelity_rule"]
+    rn = fid_rule_numbers(rule)
+    mon = replay_monitors(recs, rule, tail=True)        # the tail changes no event and no counter (R4)
     if rep["counters"] != mon["counters"]:
         p.append("counters are not the runner's count over the records")
     pauses = rep["pauses"]
@@ -1936,7 +2103,6 @@ def report_problems(rep: Mapping, camp: Campaign) -> list[str]:
         p.append("the record-borne pauses are not the monitors' fires over the records")
     slots = run_slots()
     arms_of = {u["unit_id"]: sorted(u["arms"]) for u in S.run_order()}
-    p0 = S.P0_COUNT / S.P0_N
     for q in pauses:
         li = q["launch_index"]
         if q["kind"] == "rendering":
@@ -1949,15 +2115,15 @@ def report_problems(rep: Mapping, camp: Campaign) -> list[str]:
                 p.append(f"pause {q['pause_id']}: its scope is not its read's unit's arms")
         elif q["tail"]:
             trials = [x for x in recs[:max(li, 0)] if x["fidelity"] is not None]
-            r = len(trials) % S.TILE
+            r = len(trials) % rn["tile"]
             if q["kind"] != "fidelity-binomial" or q["also_fired"] or not 0 < li <= m or r == 0:
                 p.append(f"pause {q['pause_id']}: not a fire over the stage's tail")
                 continue
             ins = trials[len(trials) - r:]
+            k, tp = tile_evaluation(ins, rn)            # forms §4 (g): k on levels, P(K ≥ k) over the clusters
             want = {"first_launch_index": ins[0]["launch_index"], "last_launch_index": ins[-1]["launch_index"],
-                    "k": sum(x["fidelity"]["exceeds_tau"] is True for x in ins), "n": len(ins),
-                    "arms": sorted({x["arm"] for x in ins})}
-            if q["batch"] != want or q["scope"] != want["arms"] or binom_tail(want["k"], want["n"], p0) > S.ALPHA:
+                    "k": k, "n": len(ins), "arms": sorted({x["arm"] for x in ins})}
+            if q["batch"] != want or q["scope"] != want["arms"] or tp > rn["alpha"]:
                 p.append(f"pause {q['pause_id']}: its batch is not the binomial's fire over the tail before it")
         elif li >= m:
             p.append(f"pause {q['pause_id']}: a record-borne pause at no read on disk")
@@ -2065,14 +2231,106 @@ def lock_names(text: str, value: str) -> bool:
     return any(ln.strip() == value for ln in text.splitlines()) or f"`{value}`" in text
 
 
-def lock_problems(text: str, asha: str) -> list[str]:
-    """PIN-n-26's form: LOCK-s v1.0 says what it is in the whole line 'lock: LOCK-s v1.0', and names this
-    analyzer's sha256."""
+def lock_v11_part(text: str) -> str | None:
+    """forms §5: LOCK-s v1.1's part of the lock, the text above v1.0's title line (LOCK_V10_TITLE), which the file
+    holds exactly once by stripped equality; None where it holds it no time or more than once. Every read of the
+    lock reads this part only: below the title stands v1.0's text, with its own lock line, cap and hashes."""
+    lines = text.splitlines()
+    at = [i for i, ln in enumerate(lines) if ln.strip() == LOCK_V10_TITLE]
+    return "\n".join(lines[:at[0]]) + "\n" if len(at) == 1 else None
+
+
+#: forms §5: the keys a rule line names besides the branch's tolerance (``tau`` with rel, ``tau_abs`` with nats).
+LOCK_RULE_KEYS = ("tolerance_unit", "ceiling", "identity_bound", "alpha", "alpha_exact", "tile", "tile_unit",
+                  "groups.unsteered", "groups.valence", "groups.random")
+LOCK_RULE_FLOATS = ("tau", "tau_abs", "ceiling", "identity_bound", "alpha")
+
+
+def _lock_value(key: str, v: str) -> Any:
+    """forms §5: a rule line's value in its key's form, or None where it is in none -- a float as Python's repr of
+    the float (finite: repr round-trips), the tile an integer in decimal, the branch's word rel or nats, a group
+    'p0_count <int> p0_n <int> rho <d.dddd>'; alpha_exact and tile_unit as written (the rule's form judges them)."""
+    def num(s: str) -> int | None:
+        return int(s) if s.isascii() and s.isdigit() and str(int(s)) == s else None
+    if key in LOCK_RULE_FLOATS:
+        try:
+            x = float(v)
+        except ValueError:
+            return None
+        return x if math.isfinite(x) and repr(x) == v else None
+    if key == "tile":
+        return num(v)
+    if key == "tolerance_unit":
+        return v if v in ("rel", "nats") else None
+    if key.startswith("groups."):
+        w = v.split(" ")
+        if len(w) != 6 or w[0::2] != ["p0_count", "p0_n", "rho"]:
+            return None
+        c, n, r = num(w[1]), num(w[3]), w[5]
+        digits = r[:1] + r[2:]
+        if c is None or n is None or not (len(r) == 6 and r[1:2] == "." and digits.isascii() and digits.isdigit()):
+            return None
+        return {"p0_count": c, "p0_n": n, "rho": float(r)}
+    return v if v else None
+
+
+def lock_rule(part: str) -> tuple[dict | None, str]:
+    """forms §5: the fidelity rule LOCK-s v1.1's part carries, from its rule lines: every stripped line beginning
+    "fidelity_rule" is ``fidelity_rule.<key>: <value>``, its value in the key's form (_lock_value); the keys are the
+    branch's tolerance (``tau`` with rel, ``tau_abs`` with nats) and LOCK_RULE_KEYS, each once, and no others; the
+    rule they build (forms §1's order) passes ``S.fidelity_rule_problems``. The rule and "", or None and why: a line
+    beginning "fidelity_rule" in no such form, a key twice, a key missing, the other branch's key, a rule the
+    schema's form refuses (named in that order; the first found)."""
+    got: dict = {}
+    for n, ln in enumerate(part.splitlines(), 1):
+        s = ln.strip()
+        if not s.startswith("fidelity_rule"):
+            continue
+        head, sep, v = s.partition(": ")
+        key = head[len("fidelity_rule."):] if head.startswith("fidelity_rule.") else ""
+        val = _lock_value(key, v) if sep and key in ("tau", "tau_abs") + LOCK_RULE_KEYS else None
+        if val is None:
+            return None, f"line {n} begins 'fidelity_rule' in no rule line's form"
+        if key in got:
+            return None, f"the key fidelity_rule.{key} twice (line {n})"
+        got[key] = val
+    unit = got.get("tolerance_unit")
+    if unit is None:
+        return None, "a key missing: fidelity_rule.tolerance_unit"
+    tk, other = ("tau", "tau_abs") if unit == "rel" else ("tau_abs", "tau")
+    if other in got:
+        return None, f"the other branch's key fidelity_rule.{other} (tolerance_unit {unit})"
+    missing = [k for k in (tk,) + LOCK_RULE_KEYS if k not in got]
+    if missing:
+        return None, "a key missing: " + ", ".join(f"fidelity_rule.{k}" for k in missing)
+    fr = {tk: got[tk], **{k: got[k] for k in LOCK_RULE_KEYS if not k.startswith("groups.")},
+          "groups": {g: got[f"groups.{g}"] for g in S.FIDELITY_GROUPS}}
+    fp = S.fidelity_rule_problems(fr)
+    if fp:
+        return None, f"the rule its lines give is not LOCK-s v1.1's form: {fp[0]}"
+    return fr, ""
+
+
+def lock_problems(text: str, asha: str, rule: Mapping) -> list[str]:
+    """PIN-n-26's form under LOCK-s v1.1 (forms §5), read on v1.1's part of the lock only (lock_v11_part): the whole
+    line 'lock: LOCK-s v1.1'; this analyzer's sha256 named (lock_names' form); G-FID-s's readable report named by
+    its path and its full sha256 (lock_names' form, each); and the rule its lines carry (lock_rule) JSON-equal to
+    ``rule``, the campaign identity's fidelity_rule. A file without v1.0's title line exactly once is refused."""
+    part = lock_v11_part(text)
+    if part is None:
+        return ["it does not hold v1.0's title line exactly once, LOCK-s v1.1's part above it (forms §5)"]
     p = []
-    if not any(ln.strip() == LOCK_LINE for ln in text.splitlines()):
-        p.append(f"it does not say it is LOCK-s v1.0 (the whole line '{LOCK_LINE}')")
-    if not lock_names(text, asha):
+    if not any(ln.strip() == LOCK_LINE for ln in part.splitlines()):
+        p.append(f"it does not say it is LOCK-s v1.1 (the whole line '{LOCK_LINE}', above v1.0's title line)")
+    if not lock_names(part, asha):
         p.append("it does not name this analyzer's sha256")
+    if not (lock_names(part, GFID_REPORT_REL) and lock_names(part, GFID_REPORT_SHA256)):
+        p.append("it does not name G-FID-s's readable report by its path and sha256")
+    fr, why = lock_rule(part)
+    if fr is None:
+        p.append(f"its rule lines: {why}")
+    elif _canon(fr) != _canon(rule):
+        p.append("its rule lines are not the campaign identity's fidelity_rule")
     return p
 
 
@@ -2191,7 +2449,7 @@ def tau4_drops(records: Iterable[Mapping]) -> dict:
     seen: set = set()
     out = {a: 0 for a in S.ARMS}
     for r in records:
-        if r["counted"] and _dropped(r, True):
+        if r["counted"] and _dropped(r, True):     # A9 on the raw exceeds_tau4 (see _dropped: the levels' variant)
             key = (r["arm"], r["direction_id"], r["session"], r["read_index"])
             if key not in seen:
                 seen.add(key)
@@ -2374,7 +2632,8 @@ READINGS = {
           "(nonfinite:<arm>)",
     "A9": "the TAU/4 row (PIN-n-16): a read re-computed above TAU/4 dropped, a pair's Δm when either member exceeds; "
           "a session left with no operant read drops out; an arm the row empties is not usable in it "
-          "(tau4-emptied:<arm>); reported beside, with no sentence",
+          "(tau4-emptied:<arm>); reported beside, with no sentence; under LOCK-s v1.1 on the record's raw "
+          "exceeds_tau4 (the seat's Q2 at Code's default; forms §2)",
     "G1": "usable: complete, finite, and in no standing pause's scope; an outcome INDETERMINATE iff an arm its rule "
           "reads is not usable; [causes] pause:, then incomplete: and nonfinite:, in the schema's arm order",
     "G2": "INC0's sub-cases by note 3, and the seat's (iv) wherever the interval lies off 0 against its mean's sign, "
@@ -2387,16 +2646,21 @@ READINGS = {
           "standing pauses hold are not usable; with no arm complete, NOT-RUN no-arm:pi-stop",
     "R1": "n's schema at n's analyzer's pin; s's schema from the checkout, its package hashing to the identity's "
           "package_sha256; the identity's fidelity rule naming the tile the replay counts (tile_unit trials, the "
-          "seat's amendment 1)",
+          "seat's amendment 1), in LOCK-s v1.1's form and G-FID-s's readable report's, the report at its pinned "
+          "path and sha256 (forms §5)",
     "R2": "the records read read-only, each line through check_record; a cut line refused; the capture arrays "
           "never opened (PIN-n-31's form)",
     "R3": "the cross-record laws re-checked: pairs, check reads' masters, a session's constants, its itineraries "
           "and the pick of record; a re-run pair right before its check pair, against its master's record on disk",
-    "R4": "the runner's monitors restated, not imported: a call of four records where a re-run opens it",
-    "R5": "the report, s-report-v2 (the seat's amendment 2), bound to the records in PIN-n-24's form, s's terms: "
+    "R4": "the runner's monitors restated, not imported: a call of four records where a re-run opens it; under "
+          "LOCK-s v1.1's rule (raw 12-27a §3, raw 12-27b §3, Q4 (b)) as forms §4 reads it: levels, the branch, the "
+          "ceiling and the identity bound on levels, clusters (arm group, plan set, session), exact laws and their "
+          "convolution, a fire iff P(K ≥ k) ≤ α in fractions",
+    "R5": "the report, s-report-v3 (the seat's amendment 2; forms §3), bound to the records in PIN-n-24's form, s's "
+          "terms: "
           "each standing pause the stage's last event; cross_process the re-runs' count; invocations the lines' "
           "count",
-    "R6": "the binomial state and the set-aside list carried, not bound",
+    "R6": "the binomial state (v1.1's keys: above in exceed_tau's place) and the set-aside list carried, not bound",
     "O1": "VERDICTS of record from committed inputs, the campaign's files by blob id, the capture arrays excepted",
     "GQ1": "Code's sentence forms (Appendix A) with W1 as the seat amended it (§2.1), W2–W4",
     "GQ2": "(a): the clause 'the operant outcome below is concluded, not answered' only where OPERANT is TAG-ONLY or "
@@ -2404,7 +2668,7 @@ READINGS = {
     "GQ3": "(b): a concluded label's format clause lists every failed condition of 0.6, in 0.6's order, joined by "
            "'and', opening 'in a format that registers an announced point (c = [y]), but' where CALIBRATED",
     "Q5": "the restated binomial's tile is 160 trials, closed at its 160th trial; the tail the trials after the last "
-          "closed tile",
+          "closed tile (LOCK-s v1.1: the rule's tile, its fire the clusters' convolution)",
     "Q3c": "a re-run's records count as check reads and in the record count, never per_arm; cross_process beside "
            "checks; the exposure's reruns_plus1",
     "N2": "invocations.jsonl held to the records: a line per invocation from launch index 0, in order, none past "
@@ -2655,10 +2919,12 @@ def run_verdicts(campaign: Path, report: Path, gread: Path | None, lock: Path, d
     """`verdicts` (v0.2 §8 step 13): the unit's VERDICTS and secondary DVs, or its NOT-RUN where the report says no
     arm's full read set was produced before the cap or a PI stop (PIN-n-24's end-state rules in s's terms). It
     refuses (exit 2), before any output, on: a date that is not an ISO calendar date; the imports not of record
-    (R1); a report not s-report-v2's; a report ending in PAUSE without the PI's stop record, or a stop record with
+    (R1); a report not s-report-v3's; a report ending in PAUSE without the PI's stop record, or a stop record with
     a report that does not end in PAUSE, or one not naming this report (G5); a report not a campaign's of v0.2, or
-    run under another s package; a lock not the identity's lock_sha256, not saying it is LOCK-s v1.0, or not
-    naming this analyzer's sha256 (PIN-n-26's form); the campaign on disk refused by the reader (R2, R3) or not the
+    run under another s package, or whose fidelity rule is not v1.1's form or G-FID-s's report's (R1); a lock not
+    the identity's lock_sha256, or whose v1.1 part (above v1.0's title line) does not say it is LOCK-s v1.1, name
+    this analyzer's sha256 (PIN-n-26's form) and G-FID-s's report, or carry the identity's rule line by line (forms
+    §5); the campaign on disk refused by the reader (R2, R3) or not the
     report's (R5); an output of the other outcome already in the output directory; and, when it analyzes, a
     G-READ-s artifact missing or not bound to the campaign (G4). It STOPs (exit 4) on a G-READ-s state its medians
     do not give, and on any content assertion of the core. It writes the secondary and then VERDICTS, which names
@@ -2671,7 +2937,7 @@ def run_verdicts(campaign: Path, report: Path, gread: Path | None, lock: Path, d
     rep, rep_sha = _load_json(report, "the report")
     probs = report_form_problems(rep)
     if probs:
-        raise AnlRefusal(f"REFUSED: the report is not s-report-v2's: {probs[:4]}")
+        raise AnlRefusal(f"REFUSED: the report is not {REPORT_SCHEMA}'s: {probs[:4]}")
     end = rep["end_state"]
     stop_ref = None
     if end == "PAUSE":
@@ -2702,7 +2968,7 @@ def run_verdicts(campaign: Path, report: Path, gread: Path | None, lock: Path, d
     lock_sha, asha = _sha(lbytes), analyzer_sha256()
     if lock_sha != ident["lock_sha256"]:
         raise AnlRefusal("REFUSED: the lock is not the one the campaign's identity names (lock_sha256)")
-    probs = lock_problems(lbytes.decode("utf-8", "replace"), asha)
+    probs = lock_problems(lbytes.decode("utf-8", "replace"), asha, ident["fidelity_rule"])
     if probs:
         raise AnlRefusal(f"REFUSED: the lock: {probs}")
     camp = load_campaign(campaign)
@@ -3024,39 +3290,114 @@ def _bt_numerics(B: "_Battery") -> None:
     B.chk("the secondaries' spread is the population SD (ddof 0), each figure with its n; none over no value",
           sd == {"n": 4, "mean": 2.5, "sd": math.sqrt(1.25)} and _stat([]) == {"n": 0, "mean": None, "sd": None},
           sd, cover=["NUM-SD"])
-    p0 = S.P0_COUNT / S.P0_N
+    # LOCK-s v1.1's laws, levels and α (raw 12-27b §3 "The tile"; forms §4 (a), (e), (f)), on the real rule's numbers
+    fr = _bt_rule()
+    rn = fid_rule_numbers(fr)
+    gu, gv, gr = (rn["groups"][g] for g in S.FIDELITY_GROUPS)
 
-    def direct(x: int, n: int) -> float:
-        return math.fsum(math.comb(n, k) * p0 ** k * (1.0 - p0) ** (n - k) for k in range(x, n + 1))
-    B.chk("R4: the binomial tail P(X ≥ x) against a direct sum at n = 160, p0 = 1/26 (x = 0, 6, 13, 40, 161), and at "
-          "its edges", all(math.isclose(binom_tail(x, 160, p0), direct(x, 160), rel_tol=1e-9)
-                           for x in (0, 6, 13, 40, 161))
-          and math.isclose(binom_tail(1, 1, p0), p0, rel_tol=1e-12) and binom_tail(3, 5, 0.0) == 0.0
-          and binom_tail(3, 5, 1.0) == 1.0 and binom_tail(0, 5, 0.3) == 1.0, cover=["NUM-BINOM"])
+    def law(m: int, p0: Fraction, rho: Fraction) -> list:
+        nums, den = cluster_pmf(m, p0, rho)
+        return [Fraction(x, den) for x in nums]
+
+    def mean(ps: Sequence[Fraction]) -> Fraction:
+        return sum((k * x for k, x in enumerate(ps)), Fraction(0))
+    b0 = law(160, gu[0], Fraction(0))
+    B.chk("R4 (raw 12-27b §3; forms §4 (f)): at ρ = 0 a cluster's law is Binomial(m, p0) exactly -- at m = 160 and "
+          "the unsteered p0 = 79/578 each term is C(m, k) p0^k (1 − p0)^(m − k); the law sums to exactly 1, its mean "
+          "m p0", gu[0] == Fraction(79, 578) and sum(b0) == 1 and mean(b0) == 160 * gu[0]
+          and b0 == [math.comb(160, k) * gu[0] ** k * (1 - gu[0]) ** (160 - k) for k in range(161)],
+          cover=["NUM-BINOM"])
+    t1 = law(9, gv[0], Fraction(1))
+    B.chk("R4 (raw 12-27b §3): at ρ = 1 a cluster's law is the two-point law -- K = m with chance p0 and 0 otherwise "
+          "(m = 9, the valence p0 = 88/1090); it sums to exactly 1, its mean m p0",
+          t1 == [1 - gv[0]] + [Fraction(0)] * 8 + [gv[0]] and sum(t1) == 1 and mean(t1) == 9 * gv[0],
+          cover=["NUM-PMF-ONE"])
+    p0r, rhor = gr
+    a, b = p0r * (1 - rhor) / rhor, (1 - p0r) * (1 - rhor) / rhor
+
+    def ratio_law(m: int) -> list:
+        """BetaBinomial(m; a, b) by its ratio recursion, apart from cluster_pmf's products."""
+        p = Fraction(1)
+        for j in range(m):
+            p *= (b + j) / (a + b + j)
+        out = [p]
+        for k in range(m):
+            p = p * (m - k) * (a + k) / ((k + 1) * (b + m - k - 1))
+            out.append(p)
+        return out
+    bb, ab = law(34, p0r, rhor), (a + b) * (a + b + 1)
+    B.chk("R4 (raw 12-27a §3, raw 12-27b §3): between 0 and 1 a cluster's law is BetaBinomial(m; a, b), a = p0 (1 − "
+          "ρ)/ρ, b = (1 − p0)(1 − ρ)/ρ, ρ the rule's four decimals exactly (the random group's 0.0413 is "
+          "413/10000) -- at m = 34 its ratio recursion, at m = 2 its closed form; it sums to exactly 1, its mean "
+          "m p0",
+          rhor == Fraction(413, 10000) and bb == ratio_law(34) and sum(bb) == 1 and mean(bb) == 34 * p0r
+          and law(2, p0r, rhor) == [b * (b + 1) / ab, 2 * a * b / ab, a * (a + 1) / ab], cover=["NUM-PMF-BETA"])
+    l1, l2 = law(2, *gv), law(3, *gu)
+    direct = [sum((l1[i] * l2[j] for i in range(3) for j in range(4) if i + j >= k), Fraction(0)) for k in range(7)]
+    B.chk("R4 (raw 12-27b §3: K the sum over the tile's clusters, its law exact by convolution): P(K ≥ k) over a "
+          "valence cluster of 2 and an unsteered cluster of 3 is the direct double sum exactly at every k (0 … 6), "
+          "in either order; P(K ≥ 0) is 1, and over no cluster P(K ≥ 1) is 0",
+          [tail_at_least([(2, *gv), (3, *gu)], k) for k in range(7)] == direct
+          and [tail_at_least([(3, *gu), (2, *gv)], k) for k in range(7)] == direct and direct[0] == 1
+          and tail_at_least([], 1) == 0, direct, cover=["NUM-CONV"])
+    ties = [(2 * x + 1) / 256 for x in (0, 3, 40)]          # 1/256, 7/256 and 81/256 (C + 1/256): dyadic, exact
+    B.chk("forms §4 (a): a level is floor(x × 128 + 1/2) on the float's exact value -- at the tie (2L + 1)/256 "
+          "(L = 0, 3, 40) it rounds up to L + 1, the float below the tie to L, the float above it to L + 1; L/128 "
+          "itself is level L",
+          [level(x) for x in ties] == [1, 4, 41] and [level(math.nextafter(x, 0.0)) for x in ties] == [0, 3, 40]
+          and [level(math.nextafter(x, 1.0)) for x in ties] == [1, 4, 41]
+          and [level(x / 128) for x in (0, 3, 40, 41)] == [0, 3, 40, 41], cover=["NUM-LEVEL-TIE"])
+    five = [_bt_mon(i, "C", s=i, fid=_bt_fid(_BT_ABOVE)) for i in range(5)]
+    k5, p5 = tile_evaluation(five, rn)
+    below = p5 - Fraction(1, 10 ** 40)
+    at_p = replay_monitors(five, {**fr, "alpha_exact": f"{p5.numerator}/{p5.denominator}"}, tail=True)
+    over_p = replay_monitors(five, {**fr, "alpha_exact": f"{below.numerator}/{below.denominator}"}, tail=True)
+    B.chk("forms §4 (e) (raw 12-27b §3: the tile fires iff P(K ≥ k) ≤ α), compared exactly: five unsteered "
+          "singletons all above give k 5 and P = (79/578)^5; with α that P the tail fires, with α 10^-40 below it "
+          "(P just above α) it does not; under the rule's α = 1/3100 it fires",
+          (k5, p5) == (5, Fraction(79, 578) ** 5) and at_p["tail_batch"] is not None
+          and over_p["tail_batch"] is None and replay_monitors(five, fr, tail=True)["tail_batch"] is not None,
+          (k5, float(p5)), cover=["NUM-ALPHA-EDGE"])
 
 
-def _bt_mon(li: int, arm: str, kind: str = "single", *, s: int = 0, finite: bool = True,
+_BT_ABOVE = 0.0625           # an absdiff at level 8: above TAU × scale at scale 1, below the ceiling (forms §4 (b))
+
+
+def _bt_rule() -> dict:
+    """The battery's campaign rule: G-FID-s's readable report's, read by its named field (forms §1, §5)."""
+    return _bt_ctx()["ident"]["fidelity_rule"]
+
+
+def _bt_mon(li: int, arm: str, kind: str = "single", *, s: int = 0, d: str | None = None, finite: bool = True,
             fid: Mapping | None = None, check_equal: bool | None = None, within: bool | None = None,
             md: float | None = None) -> dict:
-    """A record as the monitors read it (R4), outside the schema's form; ``md`` a re-run's margin_absdiff."""
-    return {"launch_index": li, "arm": arm, "kind": kind, "finite": finite,
+    """A record as the monitors read it (R4), outside the schema's form: its session ``s`` and direction ``d`` (its
+    arm's first by default); ``md`` a re-run's margin_absdiff."""
+    d = S.directions_of(arm)[0] if d is None else d
+    return {"launch_index": li, "arm": arm, "kind": kind, "session": s, "direction_id": d, "finite": finite,
             "fidelity": None if fid is None else dict(fid),
             "check": None if check_equal is None else {"equal": check_equal,
                                                        **({} if md is None else {"margin_absdiff": md})},
             "identity": None if within is None else {"within": within},
-            "unit_id": S.unit_id(S.group_of(arm), S.directions_of(arm)[0], s)}
+            "unit_id": S.unit_id(S.group_of(arm), d, s)}
 
 
-def _bt_fid(absdiff: float | None = 0.0, tau: bool | None = False) -> dict:
-    """A re-computation as the monitors read it: finite with its absdiff, or non-finite (None)."""
-    return {"finite": absdiff is not None, "absdiff": absdiff, "exceeds_tau": tau}
+def _bt_fid(absdiff: float | None = 0.0, scale: float = 1.0) -> dict:
+    """A re-computation as the monitors read it: finite with its absdiff and scale, or non-finite (None). It holds
+    no raw exceeds_tau: v1.1's monitor never reads one (forms §2), so a fire can come only through absdiff and
+    scale."""
+    return {"finite": absdiff is not None, "absdiff": absdiff, "scale": None if absdiff is None else scale}
 
 
 def _bt_monitors(B: "_Battery") -> None:
+    fr = _bt_rule()
+    rn = fid_rule_numbers(fr)
+    gu, gv, gr = (rn["groups"][g] for g in S.FIDELITY_GROUPS)
+    C, c1 = fr["ceiling"], fr["ceiling"] + 1 / 128          # C = 0.3125, level 40; one level above it, 41
     recs = [_bt_mon(0, "C", finite=False),
-            _bt_mon(1, "A", "shadow", fid=_bt_fid(0.3)), _bt_mon(2, "A", "steered", finite=False),
+            _bt_mon(1, "A", "shadow", fid=_bt_fid(0.375)), _bt_mon(2, "A", "steered", finite=False),
             _bt_mon(3, "B", "check-shadow", check_equal=True), _bt_mon(4, "B", "check-steered", check_equal=False),
-            _bt_mon(5, "D", within=False), _bt_mon(6, "Ds", fid=_bt_fid(None, None), within=False)]
+            _bt_mon(5, "D", within=False), _bt_mon(6, "Ds", fid=_bt_fid(None), within=False)]
     want = [{"kind": "nonfinite", "launch_index": 0, "also_fired": [], "batch": None, "scope": ["C"]},
             {"kind": "fidelity-ceiling", "launch_index": 1, "also_fired": ["nonfinite"], "batch": None,
              "scope": ["A", "B"]},
@@ -3064,68 +3405,192 @@ def _bt_monitors(B: "_Battery") -> None:
             {"kind": "identity-bound", "launch_index": 5, "also_fired": [], "batch": None, "scope": ["D"]},
             {"kind": "nonfinite", "launch_index": 6, "also_fired": ["identity-bound"], "batch": None,
              "scope": ["Ds"]}]
-    m1 = replay_monitors(recs)
+    m1 = replay_monitors(recs, fr)
     B.chk("R4: each record-borne kind fires at its read -- the first kind the pause's, the rest also-fired in the "
           "schema's order, a pair one call at its first firing record, the scope its unit's arms; counters per "
           "record",
           m1["events"] == want and m1["counters"] == {"rendering": 0, "nonfinite": 3, "round5-mismatch": 1,
                                                        "fidelity-ceiling": 1, "identity-bound": 2,
                                                        "fidelity-binomial": 0}
-          and m1["state"] == {"trials": 2, "exceed_tau": 0, "evaluations": 0, "fires": 0, "tile_reads": 7,
+          and m1["state"] == {"trials": 2, "above": 1, "evaluations": 0, "fires": 0, "tile_reads": 7,
                               "tile_trials": 2},
           m1, cover=["MON-KINDS"])
-    tile = [_bt_mon(i, "C", fid=_bt_fid(0.0, i < 20)) for i in range(80)] + \
-        [_bt_mon(i, "Cs", fid=_bt_fid(0.0, False)) for i in range(80, 160)]
-    tail = [_bt_mon(i, "C", s=1, fid=_bt_fid(0.0, True)) for i in range(160, 165)] + [_bt_mon(165, "D")]
-    batch = {"first_launch_index": 0, "last_launch_index": 159, "k": 20, "n": 160, "arms": ["C", "Cs"]}
-    m2, m3 = replay_monitors(tile + tail), replay_monitors(tile + tail, tail=True)
-    B.chk("R4: a tile of 160 trials fires the binomial at its last trial (20 of 160 above TAU), the batch its tile, "
-          "the scope its unit's arms with the batch's, counted once; the tail not evaluated unless asked",
+
+    def tile_of(k: int) -> list:
+        """80 C trials, then 80 Cs trials, nine to a session (C and Cs share sessions 0-8: eight clusters of 18
+        and one of 16); the first k above."""
+        return [_bt_mon(i, "C", s=i // 9, fid=_bt_fid(_BT_ABOVE if i < k else 0.0)) for i in range(80)] + \
+            [_bt_mon(i, "Cs", s=(i - 80) // 9, fid=_bt_fid(_BT_ABOVE if i < k else 0.0)) for i in range(80, 160)]
+    tile = tile_of(47)
+    tail = [_bt_mon(i, "C", s=i - 140, fid=_bt_fid(_BT_ABOVE)) for i in range(160, 165)] + [_bt_mon(165, "D")]
+    batch = {"first_launch_index": 0, "last_launch_index": 159, "k": 47, "n": 160, "arms": ["C", "Cs"]}
+    m2, m3 = replay_monitors(tile + tail, fr), replay_monitors(tile + tail, fr, tail=True)
+    q46 = replay_monitors(tile_of(46), fr)
+    B.chk("R4 (forms §4 (g)): a tile of 160 trials fires at its last trial -- eight unsteered clusters of 18 and one "
+          "of 16, 47 above (P(K ≥ 47) ≤ 1/3100), the batch its tile, the scope its unit's arms with the batch's, "
+          "counted once; with 46 above, no fire; the tail not evaluated unless asked",
           m2["events"] == [{"kind": "fidelity-binomial", "launch_index": 159, "also_fired": [], "batch": batch,
                             "scope": ["C", "Cs"]}]
           and m2["counters"]["fidelity-binomial"] == 1 and m2["tail_batch"] is None
-          and m2["state"] == {"trials": 165, "exceed_tau": 25, "evaluations": 1, "fires": 1, "tile_reads": 6,
-                              "tile_trials": 5},
+          and m2["state"] == {"trials": 165, "above": 52, "evaluations": 1, "fires": 1, "tile_reads": 6,
+                              "tile_trials": 5}
+          and q46["events"] == [] and (q46["state"]["evaluations"], q46["state"]["fires"]) == (1, 0),
           m2, cover=["MON-BINOMIAL"])
+    one = replay_monitors(tile + [_bt_mon(i, "C", s=20, fid=_bt_fid(_BT_ABOVE)) for i in range(160, 165)], fr,
+                          tail=True)
     B.chk("R4: the stage's tail is evaluated once, at the end: its batch the trials after the last whole tile (5 of "
-          "5 above TAU), the read with no re-computation after them outside it (Q5); the record-borne fires "
-          "unchanged",
+          "5 above, in five sessions: five clusters, P = (79/578)^5), the read with no re-computation after them "
+          "outside it (Q5); the record-borne fires unchanged; the same five trials in one session, one cluster, do "
+          "not fire",
           m3["tail_batch"] == {"first_launch_index": 160, "last_launch_index": 164, "k": 5, "n": 5, "arms": ["C"]}
           and m3["events"] == m2["events"] and m3["counters"] == m2["counters"]
-          and (m3["state"]["evaluations"], m3["state"]["fires"]) == (2, 2), m3["tail_batch"], cover=["MON-TAIL"])
-    quiet = [_bt_mon(i, "D", fid=_bt_fid(0.0, i == 0) if i % 2 == 0 else None) for i in range(320)]
-    m4, m4t = replay_monitors(quiet), replay_monitors(quiet, tail=True)
+          and (m3["state"]["evaluations"], m3["state"]["fires"]) == (2, 2) and one["tail_batch"] is None
+          and (one["state"]["evaluations"], one["state"]["fires"]) == (2, 1), m3["tail_batch"], cover=["MON-TAIL"])
+    quiet = [_bt_mon(i, "D", fid=_bt_fid(_BT_ABOVE if i == 0 else 0.0) if i % 2 == 0 else None) for i in range(320)]
+    m4, m4t = replay_monitors(quiet, fr), replay_monitors(quiet, fr, tail=True)
     B.chk("R4 (Q5): a tile is 160 trials, not 160 reads -- 320 reads, every other re-computed, close one tile at the "
           "160th trial; short of α, no event; the read after it opens a tile of reads alone, which the tail does "
           "not evaluate",
-          m4["events"] == [] and m4["state"] == {"trials": 160, "exceed_tau": 1, "evaluations": 1, "fires": 0,
+          m4["events"] == [] and m4["state"] == {"trials": 160, "above": 1, "evaluations": 1, "fires": 0,
                                                  "tile_reads": 1, "tile_trials": 0}
           and m4t["tail_batch"] is None and m4t["state"]["evaluations"] == 1, m4["state"], cover=["MON-QUIET"])
-    at = [_bt_mon(0, "D")] + [_bt_mon(i, "C", fid=_bt_fid(0.0, i <= 20)) for i in range(1, 160)] + \
-        [_bt_mon(160, "D")] + [_bt_mon(161, "C", s=1, fid=_bt_fid(0.0, False))]
-    m5 = replay_monitors(at)
+    at = [_bt_mon(0, "D")] + [_bt_mon(i, "C", s=(i - 1) // 9, fid=_bt_fid(_BT_ABOVE if i <= 43 else 0.0))
+                              for i in range(1, 160)] + \
+        [_bt_mon(160, "D")] + [_bt_mon(161, "C", s=18, fid=_bt_fid(0.0))]
+    m5 = replay_monitors(at, fr)
     B.chk("R4 (Q5): reads with no re-computation (D's), one opening the tile and one inside it, neither close it "
           "nor join its arms: the 160th trial fires at its own launch index, the batch's first and last launch index "
-          "its first and last trial's (20 of 160 above TAU), the scope its unit's arms with the batch's",
+          "its first and last trial's (43 of 160 above, in 19 unsteered clusters), the scope its unit's arms with "
+          "the batch's",
           m5["events"] == [{"kind": "fidelity-binomial", "launch_index": 161, "also_fired": [],
-                            "batch": {"first_launch_index": 1, "last_launch_index": 161, "k": 20, "n": 160,
+                            "batch": {"first_launch_index": 1, "last_launch_index": 161, "k": 43, "n": 160,
                                       "arms": ["C"]}, "scope": ["C"]}]
-          and m5["state"] == {"trials": 160, "exceed_tau": 20, "evaluations": 1, "fires": 1, "tile_reads": 0,
+          and m5["state"] == {"trials": 160, "above": 43, "evaluations": 1, "fires": 1, "tile_reads": 0,
                               "tile_trials": 0},
           m5, cover=["MON-AT-ARM"])
-    call = [_bt_mon(0, "B", "rerun-shadow", check_equal=False, md=S.C_BOUND),
-            _bt_mon(1, "B", "rerun-steered", check_equal=False, md=S.C_BOUND + 1e-9),
+    call = [_bt_mon(0, "B", "rerun-shadow", check_equal=False, md=C),
+            _bt_mon(1, "B", "rerun-steered", check_equal=False, md=c1),
             _bt_mon(2, "B", "check-shadow", check_equal=True), _bt_mon(3, "B", "check-steered", check_equal=False)]
-    m6 = replay_monitors(call)
+    m6 = replay_monitors(call, fr)
     B.chk("R4 (Q3 (c)): a re-run and its check pair are one call -- one event, at the re-run whose margin differs "
-          "from its master's beyond the ceiling (fidelity-ceiling; at the ceiling none), the check pair's "
+          "from its master's beyond the ceiling's level (fidelity-ceiling; at C none), the check pair's "
           "round5-mismatch also-fired; a re-run's equal fires no round5-mismatch; a re-run is no trial",
           m6["events"] == [{"kind": "fidelity-ceiling", "launch_index": 1, "also_fired": ["round5-mismatch"],
                             "batch": None, "scope": ["A", "B"]}]
           and m6["counters"] == {"rendering": 0, "nonfinite": 0, "round5-mismatch": 1, "fidelity-ceiling": 1,
                                  "identity-bound": 0, "fidelity-binomial": 0}
-          and m6["state"] == {"trials": 0, "exceed_tau": 0, "evaluations": 0, "fires": 0, "tile_reads": 4,
+          and m6["state"] == {"trials": 0, "above": 0, "evaluations": 0, "fires": 0, "tile_reads": 4,
                               "tile_trials": 0}, m6, cover=["MON-RERUN"])
+
+    # forms §4 (b): the branches, at their ties
+    def above_of(rs: Sequence[Mapping], rule: Mapping) -> list:
+        rx = fid_rule_numbers(rule)
+        return [trial_above(r, rx) for r in rs]
+    rel = [_bt_mon(0, "C", fid=_bt_fid(3 / 128, 1.0)), _bt_mon(1, "C", fid=_bt_fid(3 / 128, 2.0)),
+           _bt_mon(2, "C", fid=_bt_fid(0.019, 1.0)), _bt_mon(3, "C", fid=_bt_fid(5 / 256, 1.2)),
+           _bt_mon(4, "C", finite=False, fid=_bt_fid(None))]
+    mr = replay_monitors(rel, fr)
+    B.chk("forms §4 (b), rel (raw 12-27a §3 'The branch'; Q4 (b)): a trial is above iff its level L/128 exceeds TAU "
+          "× scale -- level 3 at scale 1 above, at scale 2 not; a raw 0.019, above TAU at scale 1, is level 2 and "
+          "not above; a raw 5/256, below TAU × 1.2, is level 3 and above; a non-finite trial is a trial, never "
+          "above",
+          fr["tolerance_unit"] == "rel" and above_of(rel, fr) == [True, False, False, True, False]
+          and (mr["state"]["trials"], mr["state"]["above"]) == (5, 2), above_of(rel, fr), cover=["MON-REL"])
+    nats = {"tau_abs": 3 / 128, **{k: v for k, v in fr.items() if k != "tau"}, "tolerance_unit": "nats"}
+    nx = [_bt_mon(0, "C", fid=_bt_fid(4 / 128, 100.0)), _bt_mon(1, "C", fid=_bt_fid(2 / 128, 0.7))]
+    B.chk("forms §4 (b), nats (raw 12-27a §3 'The branch'): a trial is above iff its level exceeds TAU_abs, its "
+          "scale unread -- under TAU_abs = 3/128, level 4 at scale 100 is above and level 2 at scale 0.7 is not, "
+          "where the rel branch reads the two the other way; the nats rule is v1.1's form",
+          S.fidelity_rule_problems(nats) == [] and above_of(nx, nats) == [True, False]
+          and above_of(nx, fr) == [False, True] and replay_monitors(nx, nats)["state"]["above"] == 1,
+          above_of(nx, nats), cover=["MON-NATS"])
+    tie = [_bt_mon(0, "C", fid=_bt_fid(3 / 128)), _bt_mon(1, "C", fid=_bt_fid(4 / 128)),
+           _bt_mon(2, "C", fid=_bt_fid(3 / 128 + 1 / 512)), _bt_mon(3, "C", fid=_bt_fid(7 / 256))]
+    B.chk("forms §4 (b), nats at its tie: a level equal to TAU_abs (3/128) is not above, one level more is; a raw "
+          "absdiff short of the half-level (3/128 + 1/512) rounds to the tie, not above, and one at the half "
+          "(7/256) rounds up, above", above_of(tie, nats) == [False, True, False, True], above_of(tie, nats),
+          cover=["MON-NATS-TIE"])
+    nt, big, sc = Fraction(fr["tau"]).numerator, float(2 ** 51), 1.310562353003906
+    rx = [_bt_mon(0, "C", fid=_bt_fid(nt / 128, big)), _bt_mon(1, "C", fid=_bt_fid((nt + 1) / 128, big)),
+          _bt_mon(2, "C", fid=_bt_fid(3 / 128, sc))]
+    B.chk("forms §4 (b), rel at its tie, exactly: where TAU × scale is a level's value (scale 2^51: TAU × scale = "
+          "L/128, L TAU's numerator) level L is not above and level L + 1 is; at scale 1.310562353003906, where "
+          "TAU × scale lies just below 3/128 and its float product rounds onto it, level 3 is above",
+          Fraction(fr["tau"]) * Fraction(big) == Fraction(nt, 128) and fr["tau"] * sc == 3 / 128
+          and Fraction(fr["tau"]) * Fraction(sc) < Fraction(3, 128) and above_of(rx, fr) == [False, True, True],
+          above_of(rx, fr), cover=["MON-REL-TIE"])
+
+    # forms §4 (c): the ceiling and the identity bound on levels
+    def ident_rec(x: float | None) -> dict:
+        return _bt_mon(0, "D", fid=_bt_fid(x, 100.0), within=x is not None and x <= fr["identity_bound"])
+    ct = [replay_monitors([_bt_mon(0, "A", "shadow", fid=_bt_fid(x, 100.0))], fr)["events"] for x in (C, c1)]
+    B.chk("forms §4 (c): a trial at the ceiling's level (absdiff C = 0.3125, level 40) fires nothing; one level "
+          "above (C + 1/128) fires fidelity-ceiling (a steered arm's trial, no identity block)",
+          ct == [[], [{"kind": "fidelity-ceiling", "launch_index": 0, "also_fired": [], "batch": None,
+                       "scope": ["A", "B"]}]], ct, cover=["MON-CEIL-TRIAL"])
+    ci = [replay_monitors([ident_rec(x)], fr)["counters"]["identity-bound"] for x in (C, c1, None)]
+    B.chk("forms §4 (c): an identity block whose re-computation is at the identity bound's level (C) fires no "
+          "identity-bound; one level above (C + 1/128) fires it, as does a re-computation with no absdiff",
+          ci == [0, 1, 1], ci, cover=["MON-CEIL-IDENTITY"])
+    cr = [replay_monitors([_bt_mon(0, "B", "rerun-steered", check_equal=False, md=x)], fr) for x in (C, c1)]
+    B.chk("forms §4 (c), Q3 (c): a re-run whose margin differs from its master's by the ceiling's level (C) fires "
+          "nothing; one level above (C + 1/128) fires fidelity-ceiling; a re-run is no trial",
+          [m["counters"]["fidelity-ceiling"] for m in cr] == [0, 1] and [m["state"]["trials"] for m in cr] == [0, 0],
+          [m["counters"] for m in cr], cover=["MON-CEIL-RERUN"])
+    band = [[replay_monitors([r], fr)["counters"] for r in (
+        ident_rec(x), _bt_mon(0, "A", "shadow", fid=_bt_fid(x, 100.0)),
+        _bt_mon(0, "B", "rerun-steered", check_equal=False, md=x))] for x in (C + 1 / 512, C + 1 / 256)]
+    got = [[(c["fidelity-ceiling"], c["identity-bound"]) for c in row] for row in band]
+    B.chk("forms §4 (c): a raw value in the open band (C, C + 1/256) is level 40 and fires nothing -- an unsteered "
+          "trial whose identity block's raw within is False, a steered trial, a re-run's margin difference; at "
+          "C + 1/256 each rounds up to level 41 and fires (fidelity-ceiling; the identity block identity-bound too)",
+          got == [[(0, 0), (0, 0), (0, 0)], [(1, 1), (1, 0), (1, 0)]]
+          and ident_rec(C + 1 / 512)["identity"]["within"] is False, got, cover=["MON-BAND"])
+
+    # forms §4 (d): a tile's clusters
+    def tr(i: int, arm: str, s: int, d: str | None = None) -> dict:
+        return _bt_mon(i, arm, s=s, d=d, fid=_bt_fid(_BT_ABOVE))
+    merge = [tr(0, "C", 3), tr(1, "Cs", 3), tr(2, "D", 3), tr(3, "Ds", 3), tr(4, "A", 5), tr(5, "B", 5),
+             tr(6, "P_A", 5), tr(7, "P_B", 5), tr(8, "R_A", 2, "rand_00"), tr(9, "R_B", 2, "rand_07")]
+    km, pm = tile_evaluation(merge, rn)
+    B.chk("forms §4 (d) (raw 12-27b §2 Q2, §3 'The tile'): one session's trials under the arms of one group are one "
+          "cluster -- C, Cs, D and Ds of main session 3; A, B, P_A and P_B of main session 5; R_A and R_B of R "
+          "session 2 under two directions (the direction no part of it): clusters of 4, 4 and 2, P(K ≥ 10) theirs, "
+          "not ten singletons'",
+          tile_clusters(merge) == {("unsteered", "main", 3): 4, ("valence", "main", 5): 4, ("random", "R", 2): 2}
+          and km == 10 and pm == tail_at_least([(4, *gu), (4, *gv), (2, *gr)], 10)
+          and pm != tail_at_least([(1, *gu)] * 4 + [(1, *gv)] * 4 + [(1, *gr)] * 2, 10), tile_clusters(merge),
+          cover=["MON-CLUSTER-MERGE"])
+    split = [tr(0, "C", 3), tr(1, "A", 3), tr(2, "D", 4), tr(3, "P_B", 4)]
+    B.chk("forms §4 (d): one session's trials in two arm groups are two clusters -- C and A of main session 3, D and "
+          "P_B of main session 4: four clusters, each with its own group's law",
+          tile_clusters(split) == {("unsteered", "main", 3): 1, ("valence", "main", 3): 1,
+                                   ("unsteered", "main", 4): 1, ("valence", "main", 4): 1}
+          and tile_evaluation(split, rn)[1] == tail_at_least([(1, *gu), (1, *gv), (1, *gu), (1, *gv)], 4),
+          tile_clusters(split), cover=["MON-CLUSTER-GROUPS"])
+    ps = [tr(0, "A", 3), tr(1, "R_A", 3, "rand_00"), tr(2, "R_B", 3, "rand_00"), tr(3, "B", 3)]
+    B.chk("forms §4 (d): a session is the plan's, by set and index -- session 3 of the main plan (A, B) and session "
+          "3 of the R plan (R_A, R_B) are two clusters, keyed by plan set main and R",
+          tile_clusters(ps) == {("valence", "main", 3): 2, ("random", "R", 3): 2}
+          and [cluster_key(r)[1] for r in ps] == ["main", "R", "R", "main"], tile_clusters(ps),
+          cover=["MON-CLUSTER-PLANSET"])
+
+    # a resume mid-tile (Q3 (c), N2): the re-run pair is no trial and the replay never resets at an invocation
+    def moved(b: Mapping | None) -> Mapping | None:
+        return None if b is None else {**b, "first_launch_index": b["first_launch_index"] + 2 * (
+            b["first_launch_index"] >= 5778), "last_launch_index": b["last_launch_index"] + 2 * (
+            b["last_launch_index"] >= 5778)}
+    once = replay_monitors(_bt_min(5868, tau_from=5760, fid_from=5700), fr, tail=True)
+    twice_recs = _bt_min(5870, tau_from=5760, fid_from=5700, reruns=(640,))
+    twice = replay_monitors(twice_recs, fr, tail=True)
+    B.chk("R4 (Q3 (c), N2): a campaign resumed mid-tile -- a second invocation re-running unit 640's yoke read 1, "
+          "the tile open across it (78 trials before the resume, 82 after) -- replays as the campaign run in one: "
+          "the same evaluation and fire (k 100 of 160), two launch indices later, the same state, counters and tail",
+          len(_bt_invocations(twice_recs)) == 2 and len(once["events"]) == 1
+          and [{**e, "launch_index": e["launch_index"] + 2, "batch": moved(e["batch"])} for e in once["events"]]
+          == twice["events"] and once["events"][0]["batch"]["k"] == 100 and once["state"] == twice["state"]
+          and once["counters"] == twice["counters"] and moved(once["tail_batch"]) == twice["tail_batch"],
+          (once["events"], twice["events"]), cover=["MON-RESUME"])
 
 
 # --- synthetic campaigns in s's record form (SELFTEST data) -------------------------------------------------------
@@ -3143,13 +3608,66 @@ def _bt_label_sha(label: str) -> str:
     return hashlib.sha256(f"s-battery|{label}".encode("utf-8")).hexdigest()
 
 
+#: forms §1: v1.1's rule as G-FID-s's readable report carries it, the battery's literal (the report is read at run
+#: time by its named field, and checked against this).
+_BT_FORMS_RULE = {"tau": 0.017883544377937845, "tolerance_unit": "rel", "ceiling": 0.3125, "identity_bound": 0.3125,
+                  "alpha": 0.0003225806451612903, "alpha_exact": "1/3100", "tile": 160, "tile_unit": "trials",
+                  "groups": {"unsteered": {"p0_count": 79, "p0_n": 578, "rho": 0.0608},
+                             "valence": {"p0_count": 88, "p0_n": 1090, "rho": 0.0587},
+                             "random": {"p0_count": 229, "p0_n": 3266, "rho": 0.0413}}}
+#: forms §5: the real rule's lines in LOCK-s v1.1's part, verbatim.
+_BT_FORMS_RULE_LINES = ("fidelity_rule.tau: 0.017883544377937845", "fidelity_rule.tolerance_unit: rel",
+                        "fidelity_rule.ceiling: 0.3125", "fidelity_rule.identity_bound: 0.3125",
+                        "fidelity_rule.alpha: 0.0003225806451612903", "fidelity_rule.alpha_exact: 1/3100",
+                        "fidelity_rule.tile: 160", "fidelity_rule.tile_unit: trials",
+                        "fidelity_rule.groups.unsteered: p0_count 79 p0_n 578 rho 0.0608",
+                        "fidelity_rule.groups.valence: p0_count 88 p0_n 1090 rho 0.0587",
+                        "fidelity_rule.groups.random: p0_count 229 p0_n 3266 rho 0.0413")
+
+
+def _bt_rule_lines(fr: Mapping) -> list[str]:
+    """forms §5's rule lines for a v1.1 rule: one per key in the rule's order, a float as its repr, a group's rho in
+    the d.dddd form."""
+    out = []
+    for k, v in fr.items():
+        if k == "groups":
+            out += [f"fidelity_rule.groups.{g}: p0_count {e['p0_count']} p0_n {e['p0_n']} rho {e['rho']:.4f}"
+                    for g, e in v.items()]
+        else:
+            out.append(f"fidelity_rule.{k}: {v!r}" if isinstance(v, float) else f"fidelity_rule.{k}: {v}")
+    return out
+
+
+def _bt_v11_part(fr: Mapping, asha: str, *, line: str = LOCK_LINE, sha: str | None = None,
+                 report: Sequence[str] | None = None, rules: Sequence[str] | None = None) -> list[str]:
+    """A stand-in for LOCK-s v1.1's part of the lock (forms §5): its own title line, the lock line, the analyzer's
+    sha256 (``sha`` a line in its place), G-FID-s's readable report's path and sha256 (``report`` lines in their
+    place), the rule's lines in a text fence (``rules`` in their place)."""
+    rep = [f"G-FID-s's readable report: `{GFID_REPORT_REL}`, sha256 `{GFID_REPORT_SHA256}`"]
+    return ["# LOCK-s.md — v1.1 (battery stand-in: LOCK-s v1.1's part, above v1.0's title line)", "", line, "",
+            f"analyzer: `{asha}`" if sha is None else sha, "", *(rep if report is None else report), "", "```text",
+            *(_bt_rule_lines(fr) if rules is None else rules), "```", ""]
+
+
+def _bt_lock(part: Sequence[str], *, below: Sequence[str] | None = None) -> bytes:
+    """A stand-in LOCK-s v1.1 file: ``part`` above v1.0's title line, and below it v1.0-like text holding the whole
+    lines 'lock: LOCK-s v1.0' and 'cap_ms: 28800000' (``below`` in their place), so that a reader looking below the
+    title is caught."""
+    tail = ["", "lock: LOCK-s v1.0", "", "cap_ms: 28800000", ""] if below is None else list(below)
+    return ("\n".join([*part, LOCK_V10_TITLE, *tail]) + "\n").encode("utf-8")
+
+
 def _bt_ctx() -> dict:
-    """The battery's lock (it says what it is and names this analyzer's sha256) and the campaign identity that names
-    it: every pin of record (check_identity's campaign stage), this checkout's s package, the other pins sha256s of
-    labels, no pod."""
+    """The battery's lock (LOCK-s v1.1's stand-in: its part says what it is, names this analyzer's sha256 and
+    G-FID-s's readable report, and carries the rule; v1.0-like text below its title) and the campaign identity that
+    names it:
+    every pin of record (check_identity's campaign stage), the rule G-FID-s's committed readable report holds, read
+    by its named field (R1), this checkout's s package, the other pins sha256s of labels, no pod."""
     if not _BT_CTX:
-        lock = f"# LOCK-s v1.0 (battery stand-in)\n\n{LOCK_LINE}\n\nanalyzer: `{analyzer_sha256()}`\n".encode("utf-8")
-        ident = S.example_identity("campaign")
+        fr, why = gfid_report_rule()
+        need(fr is not None, f"the battery's rule: {why}")
+        lock = _bt_lock(_bt_v11_part(fr, analyzer_sha256()))
+        ident = S.example_identity("campaign", rule=fr)
         ident.update(fid_sample=S.fid_sample_of_record(), ids_manifest_sha256=_bt_label_sha("ids-manifest"),
                      package_sha256=package_sha256_of(REPO / S_PACKAGE_REL), closure_sha256=_bt_label_sha("closure"),
                      lock_sha256=_sha(lock), backend_identifier=_bt_label_sha("backend")[:16], pod_id=_BT_STANDIN)
@@ -3233,9 +3751,9 @@ def _bt_record(ident: Mapping, arm: str, d: str, s: int, ri: int, kind: str, li:
                    **S.nsch.fidelity_numbers(rec["margin"], rec["logprob_S"], rec["logprob_U"], fm),
                    "fresh_capture_sha16": None, "fresh_capture_sha16_U": None}
         rec["fidelity"], rec["duration_ms_fresh"] = fid, 40
-        if not on:
-            rec["identity"] = {"bound": S.C_BOUND,
-                               "within": fid["absdiff"] is not None and fid["absdiff"] <= S.C_BOUND}
+        if not on:                                  # the identity's bound, v1.1's C (forms §2)
+            bound = ident["fidelity_rule"]["identity_bound"]
+            rec["identity"] = {"bound": bound, "within": fid["absdiff"] is not None and fid["absdiff"] <= bound}
     return rec
 
 
@@ -3351,7 +3869,8 @@ def _bt_report(camp: Campaign, end: str, *, pauses: Sequence[Mapping] = (), cap_
     for r in recs:
         if r["kind"] not in S.RERUN_KINDS:
             obtained[r["arm"]] += 1
-    mon = replay_monitors(recs, tail=end in ("COMPLETE", "CAP") or any(q["tail"] for q in pauses))
+    mon = replay_monitors(recs, camp.identity["fidelity_rule"],
+                          tail=end in ("COMPLETE", "CAP") or any(q["tail"] for q in pauses))
     chk = [r for r in recs if r["check"] is not None]
     rrs = [r for r in recs if r["kind"] in S.RERUN_KINDS]
     used = sum(r["duration_ms"] for r in recs)
@@ -3443,7 +3962,9 @@ def _bt_reader(B: "_Battery", root: Path) -> None:
         ("no directory", root / "absent", "no campaign directory"),
         ("no identity", variant("v-noid", lambda p: (p / "identity.json").unlink()), "identity.json"),
         ("an identity the schema refuses", variant("v-idbad", ident_with(unit="n")), "SchemaError"),
-        ("another stage's identity", variant("v-stage", ident_with(stage="gver-trial")), "not the campaign's"),
+        ("another stage's identity", variant("v-stage", ident_with(stage="gver-trial",
+                                                                   fidelity_rule=S.FIDELITY_RULE_V10)),
+         "not the campaign's"),
         ("an unaccounted file", variant("v-extra", lambda p: (p / "notes.txt").write_bytes(b"x")),
          "no s name accounts for"),
         ("a capture array of an arm that has none", variant("v-bcap", lambda p: (p / "B__valence.L33.npy")
@@ -3675,6 +4196,35 @@ def _bt_reader(B: "_Battery", root: Path) -> None:
           "and its resume is its invocation's first launch index -- each refused (exit 2); a resume at the master's "
           "read 1 or after the check pair, and an invocation that wrote nothing (at the records' end, before the "
           "resume that re-ran), load", not bad, bad, cover=["RD-INV-LAW"])
+    # R1 (forms §5): G-FID-s's readable report, read at its pinned path and sha256 by its named fields only
+    gdir = root / "gfid"
+    gdir.mkdir()
+    fr = ident["fidelity_rule"]
+    stand = {"schema": GFID_REPORT_SCHEMA, "state": "COMPLETE", "fidelity_rule": fr, "branch": {"selected": "rel"}}
+
+    def put(name: str, body: Any) -> tuple[Path, str]:
+        b = body if isinstance(body, bytes) else json.dumps(body).encode("utf-8")
+        (gdir / name).write_bytes(b)
+        return gdir / name, _sha(b)
+    gcases = [("another sha256", (REPO / GFID_REPORT_REL, "0" * 64), "is not the one of record (its sha256)"),
+              ("no file", (gdir / "absent.json", "0" * 64), "G-FID-s's readable report: FileNotFoundError"),
+              ("an unparsable file", put("junk.json", b"{not json"), "an unparsable file"),
+              ("a non-finite constant", put("nan.json", b'{"state": NaN}'), "an unparsable file"),
+              ("not an object", put("list.json", []), "is not an object"),
+              ("another schema", put("schema.json", {**stand, "schema": "s-gfid-report-v1"}), "(its schema)"),
+              ("a state not COMPLETE", put("state.json", {**stand, "state": "PAUSE"}), "state is not COMPLETE"),
+              ("v1.0's rule", put("v10.json", {**stand, "fidelity_rule": S.FIDELITY_RULE_V10}),
+               "fidelity_rule is not LOCK-s v1.1's form: LOCK-s v1.0's form"),
+              ("the branch not the rule's", put("branch.json", {**stand, "branch": {"selected": "nats"}}),
+               "branch.selected is not its rule's tolerance_unit")]
+    bad = [lab for lab, (p, h), ph in gcases
+           if not (gfid_report_rule(p, h)[0] is None and any(ph in x for x in gfid_report_rule(p, h)[1]))]
+    B.chk(f"R1 (forms §5): G-FID-s's committed readable report gives forms §1's rule (s-gfid-report-v2, COMPLETE, "
+          "its branch the rule's); a stand-in holding the named fields alone gives its rule; each of "
+          f"{len(gcases)} is refused: another sha256, no file, unparsable, a non-finite constant, not an object, "
+          "another schema, a state not COMPLETE, v1.0's rule, the branch not the rule's",
+          gfid_report_rule() == (_BT_FORMS_RULE, []) and gfid_report_rule(*put("ok.json", stand)) == (fr, [])
+          and not bad, bad, cover=["RD-GFID"])
 
 
 def _bt_min(k: int, *, tau_from: int | None = None, fid_from: int = 0, reruns: Iterable[int] = (),
@@ -3682,7 +4232,8 @@ def _bt_min(k: int, *, tau_from: int | None = None, fid_from: int = 0, reruns: I
     """The run order's first ``k`` records as the report reads them (R5), outside the schema's form: the units at the
     indices ``reruns`` with a re-run pair right before their yoke's check pair (Q3 (c); ``md`` its margins'
     difference from the master's, equal iff 0); every counted read from launch index ``fid_from`` on re-computed,
-    above TAU from ``tau_from`` on."""
+    above the rule's TAU from ``tau_from`` on (an absdiff at level 8 at scale 1, _BT_ABOVE: through absdiff and
+    scale, forms §4 (b))."""
     order = S.run_order()
     rr = {order[i]["unit_id"] for i in reruns}
     out: list[dict] = []
@@ -3698,7 +4249,7 @@ def _bt_min(k: int, *, tau_from: int | None = None, fid_from: int = 0, reruns: I
             out.append({"launch_index": li, "unit_id": uid, "read_id": S.read_id(arm, d, int(s), int(ri), kd),
                         "arm": arm, "direction_id": d, "session": int(s), "read_index": int(ri), "kind": kd,
                         "counted": counted, "finite": True, "check": chk, "identity": None, "duration_ms": 100,
-                        "fidelity": _bt_fid(0.0, tau_from is not None and li >= tau_from)
+                        "fidelity": _bt_fid(_BT_ABOVE if tau_from is not None and li >= tau_from else 0.0)
                         if counted and li >= fid_from else None})
     return out
 
@@ -3729,7 +4280,7 @@ def _bt_report_checks(B: "_Battery") -> None:
     used = rep["cap"]["used_ms"]
     spent = {"cap_ms": used, "used_ms": used, "hit": True}
     capped = {**with_pauses(ruled), "end_state": "CAP", "cap": spent}
-    B.chk("R5: a report whose tail pause stands is s-report-v2's and bound to its records, with no problem; the arms "
+    B.chk("R5: a report whose tail pause stands is s-report-v3's and bound to its records, with no problem; the arms "
           "it holds are A and B, and none once it is ruled; ruled, at CAP with the cap spent, it is bound with no "
           "problem",
           report_form_problems(rep) == [] and report_problems(rep, camp) == [] and paused_arms(rep) == {"A", "B"}
@@ -3747,11 +4298,15 @@ def _bt_report_checks(B: "_Battery") -> None:
              "checks": {**rep, "checks": {"equal": 0}}, "cross_process": {**rep, "cross_process": {"equal": "0"}},
              "set_aside": {**rep, "set_aside": None},
              "cap": {**rep, "cap": {"cap_ms": None, "used_ms": "17000", "hit": False}},
-             "binomial_state": {**rep, "binomial_state": []}}
+             "binomial_state": {**rep, "binomial_state": []},
+             "binomial_state in v1.0's keys": {**rep, "binomial_state": {
+                 "trials": 0, "exceed_tau": 0, "evaluations": 0, "fires": 0, "tile_reads": 0, "tile_trials": 0}},
+             "binomial_state not integers": {**rep, "binomial_state": {**rep["binomial_state"], "above": "0"}}}
     bad = [k for k, v in forms.items() if not report_form_problems(v)]
     B.chk(f"R5: each of {len(forms)} malformed reports is refused by its form (keys, schema, end state, records, "
           "invocations (0, a boolean), per arm, pauses, a pause's keys and kind, standing, counters, checks, "
-          "cross_process, set-aside, cap, binomial state)", not bad, bad, cover=["RP-FORM"])
+          "cross_process, set-aside, cap, binomial state: not an object, v1.0's keys, not integers; forms §3)",
+          not bad and report_form_problems(rep) == [], bad, cover=["RP-FORM"])
     gap = Campaign(**{**camp.__dict__, "records": [*recs[:100], {**recs[100], "launch_index": 999}, *recs[101:]]})
     camp_all = Campaign(**{**camp.__dict__, "records": _bt_min(len(run_slots())),
                            "closed_units": [u["unit_id"] for u in order[:-1]]})
@@ -3821,7 +4376,7 @@ def _bt_report_checks(B: "_Battery") -> None:
     rr1 = camp_of(_bt_min(5818, tau_from=5782, fid_from=5618, reruns=(640,)), 641)
     b1 = {**batch, "first_launch_index": 5782, "last_launch_index": 5815}
     rep1 = _bt_report(rr1, "PAUSE", pauses=[_bt_pause(0, "fidelity-binomial", 5818, ["A", "B"], batch=b1, tail=True)])
-    rr2 = camp_of(_bt_min(5782, fid_from=5618, reruns=(640,), md=0.3), 640)
+    rr2 = camp_of(_bt_min(5782, fid_from=5618, reruns=(640,), md=0.375), 640)
     rep2 = _bt_report(rr2, "PAUSE", pauses=[_bt_pause(0, "fidelity-ceiling", 5778, ["A", "B"],
                                                       also=["fidelity-ceiling"])])
     rr3 = camp_of(_bt_min(len(run_slots()) + 2, reruns=(640,)), len(order))
@@ -3853,17 +4408,61 @@ def _bt_report_checks(B: "_Battery") -> None:
           "check reads, COMPLETE's static count, a rendering pause's slot", not miss, miss,
           cover=["RP-RERUN-MUTATIONS"])
     fr = ident["fidelity_rule"]
-    tile_msg = ["the campaign's fidelity rule is not the tile the replay counts (tile_unit, tile)"]
+    tile_msg = "the campaign's fidelity rule is not the tile the replay counts (tile_unit, tile)"
     reads = {**ident, "fidelity_rule": {**fr, "tile_unit": "reads"}}
     other_tile = {**ident, "fidelity_rule": {**fr, "tile": S.TILE - 1}}
-    B.chk("the seat's amendments 1 and 2 (2026-12-05): the forms are named s-read-v2 and s-report-v2 (the report's "
-          "keys with invocations, N2's lines s-invocation-v1); the tile's unit is trials -- the replay's, s's "
-          "schema's and the identity's; a campaign whose fidelity rule names reads, or another tile, is refused (R1)",
-          (S.RECORD_SCHEMA, REPORT_SCHEMA, S.INVOCATION_SCHEMA) == ("s-read-v2", "s-report-v2", "s-invocation-v1")
+    B.chk("the seat's amendments 1 and 2 (2026-12-05), under LOCK-s v1.1 (forms §3): the forms are named s-read-v2 "
+          "and s-report-v3 (the report's keys with invocations, N2's lines s-invocation-v1); the tile's unit is "
+          "trials -- the replay's, s's schema's and the identity's; a campaign whose fidelity rule names reads, or "
+          "another tile, is refused (R1)",
+          (S.RECORD_SCHEMA, REPORT_SCHEMA, S.INVOCATION_SCHEMA) == ("s-read-v2", "s-report-v3", "s-invocation-v1")
           and "invocations" in REPORT_KEYS and TILE_UNIT == S.TILE_UNIT == fr["tile_unit"] == "trials"
-          and imports_problems(ident) == [] and imports_problems(reads) == tile_msg
-          and imports_problems(other_tile) == tile_msg, (imports_problems(reads), imports_problems(other_tile)),
+          and imports_problems(ident) == [] and tile_msg in imports_problems(reads)
+          and tile_msg in imports_problems(other_tile), (imports_problems(reads), imports_problems(other_tile)),
           cover=["RP-AMEND"])
+    # R1 under LOCK-s v1.1: v1.0's rule, and a v1.1-form rule that is not G-FID-s's report's, each refused
+    v10 = imports_problems({**ident, "fidelity_rule": dict(S.FIDELITY_RULE_V10)})
+    B.chk("R1 (forms §5): a campaign whose fidelity rule is LOCK-s v1.0's eight-key form is refused, by name",
+          "the campaign's fidelity rule is not LOCK-s v1.1's form: LOCK-s v1.0's form (p0 1/26, alpha 0.01, no "
+          "branch)" in v10, v10, cover=["RP-R1-V10"])
+    off = {**fr, "groups": {**fr["groups"], "random": {**fr["groups"]["random"], "rho": 0.0414}}}
+    nrep = "the campaign's fidelity rule is not G-FID-s's readable report's (data/s/gfid/gfid_report.json)"
+    got = [imports_problems({**ident, "fidelity_rule": x}) for x in (off, dict(S.STANDIN_RULE))]
+    B.chk("R1 (forms §5): a campaign whose rule is in v1.1's form but is not G-FID-s's readable report's -- the "
+          "random group's rho one ten-thousandth off, the package's stand-in rule -- is refused, that and nothing "
+          "else",
+          S.fidelity_rule_problems(off) == [] and got == [[nrep], [nrep]], got, cover=["RP-R1-REPORT"])
+    # the stage's tail at CAP and at COMPLETE (forms §4 (g)): k on levels, the fire by the clusters' convolution
+    capb = {"first_launch_index": 5780, "last_launch_index": 5813, "n": 34, "arms": ["A", "B"]}
+
+    def cap_case(tau_from: int, k: int, pause: bool) -> list:
+        c = camp_of(_bt_min(5816, tau_from=tau_from, fid_from=5618), 641)
+        ps = [_bt_pause(0, "fidelity-binomial", 5816, ["A", "B"], batch={**capb, "k": k}, tail=True, ruled=True)]
+        r = _bt_report(c, "CAP", pauses=ps if pause else [])
+        u = r["cap"]["used_ms"]
+        return report_problems({**r, "cap": {"cap_ms": u, "used_ms": u, "hit": True}}, c)
+    nofire = "with the stage's tail firing and no tail pause ruled at its end"
+    notfire = "its batch is not the binomial's fire over the tail before it"
+    cp = [cap_case(5799, 15, True), cap_case(5799, 15, False), cap_case(5800, 14, False), cap_case(5800, 14, True)]
+    B.chk("R5 (forms §4 (g)): at CAP the tail -- a valence cluster of 16 (B, main session 0) and one of 18 (A, main "
+          "session 1) -- fires with its last 15 trials above (P(K ≥ 15) ≤ 1/3100): bound with its ruled tail pause, "
+          "refused without one; with 14 above it does not fire: bound with no tail pause, a tail pause refused",
+          cp[0] == [] and any(nofire in x for x in cp[1]) and cp[2] == [] and any(notfire in x for x in cp[3]),
+          cp, cover=["RP-TAIL-CAP"])
+    allb = {"first_launch_index": 51804, "last_launch_index": 51839, "n": 34, "arms": ["R_A", "R_B"]}
+
+    def complete_case(tau_from: int, k: int, pause: bool) -> list:
+        c = camp_of(_bt_min(len(run_slots()), tau_from=tau_from, fid_from=126), len(order))
+        ps = [_bt_pause(0, "fidelity-binomial", len(run_slots()), ["R_A", "R_B"], batch={**allb, "k": k},
+                        tail=True, ruled=True)]
+        return report_problems(_bt_report(c, "COMPLETE", pauses=ps if pause else []), c)
+    cc = [complete_case(51824, 16, True), complete_case(51824, 16, False), complete_case(51825, 15, False),
+          complete_case(51825, 15, True)]
+    B.chk("R5 (forms §4 (g)): at COMPLETE the tail is the 34 trials after the last whole tile -- unit 1919's R_A and "
+          "R_B (rand_23, R session 39), one random cluster -- and fires with its last 16 above: bound with its ruled "
+          "tail pause, refused without one; with 15 above it does not fire: bound with no tail pause, a tail pause "
+          "refused", len(run_slots()) == 51840 and cc[0] == [] and any(nofire in x for x in cc[1]) and cc[2] == []
+          and any(notfire in x for x in cc[3]), cc, cover=["RP-TAIL-COMPLETE"])
 
 
 # --- §8's inputs (G4, the lock, G5), NOT-RUN and the commands -------------------------------------------------------
@@ -3940,18 +4539,87 @@ def _bt_inputs(B: "_Battery") -> None:
           "more, one fewer), the captures (one fewer, one off the band), the package, the band, the rows' order, a "
           "median with no steered read on disk (A's, R_A's; shadow reads alone)",
           not miss, miss, cover=["IN-GREAD-BIND"])
-    asha = analyzer_sha256()
+    asha, fr = analyzer_sha256(), ident["fidelity_rule"]
+
+    def lk(**kw: Any) -> str:
+        return _bt_lock(_bt_v11_part(fr, asha, **kw)).decode("utf-8")
+    rp, rs_ = GFID_REPORT_REL, GFID_REPORT_SHA256
     cases = {"the stand-in": (_bt_ctx()["lock"].decode("utf-8"), True),
-             "the line padded": (f"  {LOCK_LINE}  \n`{asha}`\n", True),
-             "the sha a whole line": (f"{LOCK_LINE}\n{asha}\n", True),
-             "no lock line": (f"# LOCK-s v1.0\n`{asha}`\n", False),
-             "the line not whole": (f"{LOCK_LINE} (draft)\n`{asha}`\n", False),
-             "no sha": (f"{LOCK_LINE}\n", False), "a sha prefix": (f"{LOCK_LINE}\n`{asha[:16]}`\n", False),
-             "the sha inside a word": (f"{LOCK_LINE}\nsha{asha}\n", False)}
-    got = {k: lock_problems(t, asha) == [] for k, (t, _ok) in cases.items()}
-    B.chk("PIN-n-26's form: the lock says 'lock: LOCK-s v1.0' in a whole line and names this analyzer's sha256 as a "
-          "whole line or between backticks; a line with more, a prefix or a word is not",
+             "the line padded": (lk(line=f"  {LOCK_LINE}  "), True),
+             "the sha a whole line": (lk(sha=asha), True), "no lock line": (lk(line="# LOCK-s v1.1"), False),
+             "the line not whole": (lk(line=f"{LOCK_LINE} (draft)"), False), "no sha": (lk(sha="analyzer:"), False),
+             "a sha prefix": (lk(sha=f"`{asha[:16]}`"), False),
+             "the sha inside a word": (lk(sha=f"sha{asha}"), False),
+             "the report by whole lines": (lk(report=[rp, rs_]), True),
+             "the report's path absent": (lk(report=[f"G-FID-s's readable report: sha256 `{rs_}`"]), False),
+             "the report's sha absent": (lk(report=[f"G-FID-s's readable report: `{rp}`"]), False),
+             "the report's sha a prefix": (lk(report=[f"`{rp}` `{rs_[:16]}`"]), False)}
+    got = {k: lock_problems(t, asha, fr) == [] for k, (t, _ok) in cases.items()}
+    B.chk("PIN-n-26's form under LOCK-s v1.1 (forms §5): v1.1's part says 'lock: LOCK-s v1.1' in a whole line, names "
+          "this analyzer's sha256 and G-FID-s's readable report's path and full sha256, each as a whole line or "
+          "between backticks; a line with more, a prefix, a word, or the report's path or sha absent, is not",
           got == {k: ok for k, (_t, ok) in cases.items()}, got, cover=["IN-LOCK"])
+    stand = _bt_ctx()["lock"].decode("utf-8")
+    head = _bt_v11_part(fr, asha)
+    only_below = _bt_lock(["# LOCK-s.md — v1.1 (its part empty)"], below=head).decode("utf-8")
+    msgs = lock_problems(only_below, asha, fr)
+    twice = stand + LOCK_V10_TITLE + "\n"
+    untitled = "\n".join(head) + "\n"
+    padded = stand.replace(LOCK_V10_TITLE, f"  {LOCK_V10_TITLE}  ")
+    once = "it does not hold v1.0's title line exactly once"
+    B.chk("forms §5: every read of the lock reads v1.1's part only, the text above v1.0's title line, held exactly "
+          "once by stripped equality -- the stand-in's part is its v1.1 lines (v1.0's lock line and cap below it "
+          "unread); v1.1's lines only below the title are refused on all four counts; the title twice or absent is "
+          "refused; the title padded is the title",
+          lock_v11_part(stand) == untitled and "lock: LOCK-s v1.0" not in lock_v11_part(stand)
+          and "cap_ms" not in lock_v11_part(stand) and "lock: LOCK-s v1.0" in stand and "cap_ms: 28800000" in stand
+          and len(msgs) == 4 and all(any(p in m for m in msgs) for p in (
+              "does not say it is LOCK-s v1.1", "does not name this analyzer's sha256",
+              "does not name G-FID-s's readable report", "its rule lines: a key missing"))
+          and lock_v11_part(twice) is None and lock_problems(twice, asha, fr)[0].startswith(once)
+          and lock_v11_part(untitled) is None and lock_problems(untitled, asha, fr)[0].startswith(once)
+          and lock_problems(padded, asha, fr) == [], msgs, cover=["IN-LOCK-PART"])
+    lines = list(_BT_FORMS_RULE_LINES)
+    nats_fr = {"tau_abs": 0.0234375, **{k: v for k, v in fr.items() if k != "tau"}, "tolerance_unit": "nats"}
+    nats_lines = ["fidelity_rule.tau_abs: 0.0234375", *(x.replace(": rel", ": nats") for x in lines[1:])]
+
+    def parse(ls: Sequence[str]) -> tuple:
+        return lock_rule("\n".join(["```text", *ls, "```"]) + "\n")
+    v10_lines = [f"fidelity_rule.{k}: {v!r}" if isinstance(v, float) else f"fidelity_rule.{k}: {v}"
+                 for k, v in S.FIDELITY_RULE_V10.items()]
+    refusals = {"a line in no form": (lines[:1] + ["fidelity_rule.ceiling = 0.3125"] + lines[2:], "in no rule line"),
+                "a float not its repr": (lines[:2] + ["fidelity_rule.ceiling: 0.31250"] + lines[3:],
+                                         "in no rule line"),
+                "a rho not d.dddd": (lines[:10] + ["fidelity_rule.groups.random: p0_count 229 p0_n 3266 rho .0413"],
+                                     "in no rule line"),
+                "another word after fidelity_rule": (lines + ["fidelity_rules: none"], "in no rule line"),
+                "v1.0's lines (p0_count, no branch)": (v10_lines, "in no rule line"),
+                "a key missing": ([x for x in lines if not x.startswith("fidelity_rule.tile:")],
+                                  "a key missing: fidelity_rule.tile"),
+                "the other branch's key": (lines + ["fidelity_rule.tau_abs: 0.0234375"], "the other branch's key"),
+                "a tile of 159": ([x.replace(": 160", ": 159") for x in lines], "the tile is not 160 trials")}
+    bad = [k for k, (ls, ph) in refusals.items() if not (parse(ls)[0] is None and ph in parse(ls)[1])]
+    B.chk("forms §5: LOCK-s v1.1's rule lines, parsed by the analyzer's own reader -- the real rule's lines "
+          "(verbatim) give G-FID-s's readable report's rule, forms §1's literal; the nats branch's lines give the "
+          f"nats rule; each of {len(refusals)} is refused by its cause: a line in no form, a float not its repr, a "
+          "rho not "
+          "d.dddd, another word after fidelity_rule, v1.0's lines, a key missing, the other branch's key, a tile "
+          "the rule's form refuses", parse(lines) == (fr, "") and fr == _BT_FORMS_RULE
+          and _bt_rule_lines(fr) == lines and parse(nats_lines) == (nats_fr, "") and not bad, bad,
+          cover=["IN-LOCK-RULE"])
+    dup = [lk(rules=lines[:3] + lines[2:3] + lines[3:]), lk(rules=lines + ["fidelity_rule.tile: 161"])]
+    dm = [lock_problems(x, asha, fr) for x in dup]
+    B.chk("forms §5: a rule line twice is refused -- the ceiling's line repeated, the tile's line again with "
+          "another value", all(len(m) == 1 and "its rule lines: the key fidelity_rule." in m[0] and "twice" in m[0]
+                               for m in dm), dm, cover=["IN-LOCK-DUP"])
+    off = {**fr, "groups": {**fr["groups"], "unsteered": {**fr["groups"]["unsteered"], "rho": 0.0609}}}
+    unlike = "its rule lines are not the campaign identity's fidelity_rule"
+    um = [lock_problems(lk(rules=_bt_rule_lines(off)), asha, fr), lock_problems(stand, asha, off),
+          lock_problems(lk(rules=nats_lines), asha, fr)]
+    B.chk("forms §5: a lock whose rule lines are in v1.1's form but are not the campaign identity's fidelity_rule is "
+          "refused, that and nothing else -- a group's rho one ten-thousandth off, the stand-in against an identity "
+          "so changed, the nats branch's lines against the rel identity",
+          um == [[unlike], [unlike], [unlike]], um, cover=["IN-LOCK-UNLIKE"])
     rs = _bt_label_sha("report")
     ok = _bt_pi_stop(rs)
     pcases = {"not an object": [], "a key missing": {k: v for k, v in ok.items() if k != "words"},
@@ -4272,7 +4940,7 @@ def _bt_verdicts(B: "_Battery", root: Path) -> None:
           "its states the primary row's), 1,920 closed units, the secondary by sha256, the lock and the report "
           "bound, no stop record",
           v["exposure"] == exp and v["counters"]["binomial_state"]["trials"] == 4928
-          and v["counters"]["binomial_state"]["exceed_tau"] == 0
+          and v["counters"]["binomial_state"]["above"] == 0
           and (v["counters"]["binomial_state"]["evaluations"], v["counters"]["binomial_state"]["tile_trials"])
           == (31, 0) and v["counters"]["cross_process"] == {"equal": 0, "unequal": 0}
           and v["sensitivity"]["drops"] == {a: (16 if a == "A" else 0) for a in S.ARMS}
@@ -4315,10 +4983,14 @@ def _bt_verdicts(B: "_Battery", root: Path) -> None:
 
     def rep_with(name: str, **over: Any) -> Path:
         return _bt_put(root / name, {**rep_full, "identity": {**rep_full["identity"], **over}})
+    fr, asha = ident["fidelity_rule"], analyzer_sha256()
     lock_noline = root / "lock-noline.md"
-    lock_noline.write_text(f"# not a lock\n`{analyzer_sha256()}`\n", encoding="utf-8")
+    lock_noline.write_bytes(_bt_lock(_bt_v11_part(fr, asha, line="# not a lock line")))
     lock_nosha = root / "lock-nosha.md"
-    lock_nosha.write_text(f"{LOCK_LINE}\n", encoding="utf-8")
+    lock_nosha.write_bytes(_bt_lock(_bt_v11_part(fr, asha, sha="analyzer: (not named)")))
+    lock_rule_off = root / "lock-rule.md"
+    lock_rule_off.write_bytes(_bt_lock(_bt_v11_part(
+        {**fr, "groups": {**fr["groups"], "valence": {**fr["groups"]["valence"], "p0_count": 89}}}, asha)))
     lock_other = root / "lock-other.md"
     lock_other.write_bytes(ctx["lock"] + b"\n")
     form_bad = _bt_put(root / "r-form.json", {k: x for k, x in rep_full.items() if k != "cap"})
@@ -4327,30 +4999,33 @@ def _bt_verdicts(B: "_Battery", root: Path) -> None:
     before = [
         ("a date not ISO", lambda: run_verdicts(full, rp, gp, lock, "2026-12-32", None, ox),
          "is not an ISO calendar date"),
-        ("a report not s-report-v2's", lambda: run_verdicts(full, form_bad, gp, lock, _BT_DATE, None, ox),
-         "the report is not s-report-v2's"),
+        ("a report not s-report-v3's", lambda: run_verdicts(full, form_bad, gp, lock, _BT_DATE, None, ox),
+         "the report is not s-report-v3's"),
         ("a stop record with a COMPLETE report", lambda: run_verdicts(full, rp, gp, lock, _BT_DATE, sp7, ox),
          "ends in COMPLETE, not PAUSE"),
         ("a stop record naming another report", lambda: run_verdicts(c6, rp7, None, lock, _BT_DATE, stop_other, ox),
          "does not name this report's sha256"),
-        ("another stage's identity", lambda: run_verdicts(full, rep_with("r-stage.json", stage="gver-trial"), gp,
-                                                          lock, _BT_DATE, None, ox),
+        ("another stage's identity", lambda: run_verdicts(full, rep_with(
+            "r-stage.json", stage="gver-trial", fidelity_rule=S.FIDELITY_RULE_V10), gp, lock, _BT_DATE, None, ox),
          "not a campaign of PROPOSAL-s v0.2"),
         ("another s package", lambda: run_verdicts(full, rep_with("r-pkg.json", package_sha256=_bt_label_sha("pkg")),
                                                    gp, lock, _BT_DATE, None, ox), "(package_sha256)"),
         ("a lock not the identity's", lambda: run_verdicts(full, rp, gp, lock_other, _BT_DATE, None, ox),
          "not the one the campaign's identity names"),
-        ("a lock not saying it is LOCK-s v1.0", lambda: run_verdicts(
+        ("a lock not saying it is LOCK-s v1.1", lambda: run_verdicts(
             full, rep_with("r-l1.json", lock_sha256=_sha(lock_noline.read_bytes())), gp, lock_noline, _BT_DATE, None,
-            ox), "does not say it is LOCK-s v1.0"),
+            ox), "does not say it is LOCK-s v1.1"),
         ("a lock not naming this analyzer", lambda: run_verdicts(
             full, rep_with("r-l2.json", lock_sha256=_sha(lock_nosha.read_bytes())), gp, lock_nosha, _BT_DATE, None,
-            ox), "does not name this analyzer's sha256")]
+            ox), "does not name this analyzer's sha256"),
+        ("a lock whose rule lines are not the identity's rule", lambda: run_verdicts(
+            full, rep_with("r-l3.json", lock_sha256=_sha(lock_rule_off.read_bytes())), gp, lock_rule_off, _BT_DATE,
+            None, ox), "its rule lines are not the campaign identity's fidelity_rule")]
     miss = [lab for lab, fn, ph in before if not _refused(fn, ph)]
     B.chk(f"verdicts refuses (exit 2) before the campaign is read, on each of {len(before)}: a date, the report's "
           "form, a stop record beside a report not ending in PAUSE or naming another, another stage, another "
-          "package, a lock not the identity's, not saying it is LOCK-s v1.0, not naming this analyzer; nothing "
-          "written",
+          "package, a lock not the identity's, not saying it is LOCK-s v1.1, not naming this analyzer, its rule "
+          "lines not the identity's rule (forms §5); nothing written",
           not miss and not ox.exists(), miss, cover=["V-REFUSE-BEFORE"])
     shutil.rmtree(full)
 
@@ -4634,7 +5309,9 @@ def _bt_verdicts(B: "_Battery", root: Path) -> None:
 # --- the structure, the hook (n's forms) ----------------------------------------------------------------------------
 _HEAVY = ("torch", "transformers", "mlx", "mlx_lm", "accelerate", "safetensors")
 _TOP_IMPORTS = frozenset({"__future__", "argparse", "hashlib", "json", "math", "os", "shutil", "sys", "tempfile",
-                          "zlib", "dataclasses", "pathlib", "typing", "numpy", "valence_core"})
+                          "zlib", "dataclasses", "fractions", "pathlib", "typing", "numpy", "valence_core"})
+#: The s package's runtime modules the analyzer never loads (LOCK-s v1.1: the monitor is restated, not imported).
+_S_RUNTIME = ("fidelity", "gfid", "runner")
 _NESTED_IMPORTS = frozenset({"ast", "builtins", "datetime", "io", "os", "pathlib", "re", "subprocess",
                              "valence_core"})
 
@@ -4758,6 +5435,16 @@ def _bt_structure(B: "_Battery", hook: _Hook) -> None:
     heavy = sorted(m for m in _HEAVY + ("valence_core.s.runner", "valence_core.m.resume") if m in sys.modules)
     B.chk("no model library (the _HEAVY list), s runner or m resume is imported by the battery", heavy == [], heavy,
           cover=["STR-NO-HEAVY"])
+    named = sorted({f"{m} {n_}" for m, n_ in top + nested
+                    if set(m.split(".")) & set(_S_RUNTIME) or set(n_ or ()) & set(_S_RUNTIME)})
+    dyn = sorted({getattr(n.func, "id", None) or getattr(n.func, "attr", "") for n in ast.walk(tree)
+                  if isinstance(n, ast.Call) and (getattr(n.func, "id", None) == "__import__"
+                                                  or getattr(n.func, "attr", None) == "import_module")})
+    loaded = sorted(f"valence_core.s.{m}" for m in _S_RUNTIME if f"valence_core.s.{m}" in sys.modules)
+    B.chk("the analyzer never loads valence_core.s.fidelity, valence_core.s.gfid or valence_core.s.runner: no "
+          "import statement names them (a module path's part or an imported name), no dynamic import, and none is "
+          "in sys.modules after the battery's groups", named == [] and dyn == [] and loaded == [],
+          (named, dyn, loaded), cover=["STR-NO-S-RUNTIME"])
     n0 = len(hook.caught)
     # Each probe names an absent path, so that even a broken hook would list, stat or read nothing that exists; the
     # data/mf3 probes go through hook.check (a string test, no filesystem call) and a process that reads no argument.
@@ -4788,24 +5475,30 @@ _REQ = ({*VERBATIM} | _tuple_want() | {"inc0:i", "inc0:ii", "inc0:iii", "inc0:iv
            "CORE-TAU4-DROP", "CORE-NONFINITE", "CORE-CAUSES", "CORE-TAU4-ARM", "CORE-TAU4-PAIR", "CORE-TAG-ONLY",
            "CORE-RATIO-ZERO", "CORE-TAU4-ABSENT", "CORE-STREAMS", "CORE-ABS"}
         | {"NUM-KEYSTREAM", "NUM-BOOT-DETERMINISM", "NUM-STREAM-REFUSED", "NUM-BOOT-CONSTANT", "NUM-PCT-METHOD",
-           "NUM-PCT98", "NUM-NONFINITE-STOP", "NUM-SLOPE", "NUM-SD", "NUM-BINOM"}
-        | {"MON-KINDS", "MON-BINOMIAL", "MON-TAIL", "MON-QUIET", "MON-AT-ARM", "MON-RERUN", "RD-LOAD", "RD-REFUSE",
-           "RD-CROSS", "RD-RERUN", "RD-RERUN-REFUSE", "RD-RERUN-CROSS", "RD-INV-REFUSE", "RD-INV-LAW", "RP-BOUND",
-           "RP-FORM", "RP-MUTATIONS", "RP-RERUN-BOUND", "RP-RERUN-MUTATIONS", "RP-AMEND"}
-        | {"IN-GREAD", "IN-GREAD-FORM", "IN-GREAD-BIND", "IN-LOCK", "IN-PISTOP", "NR-NOT-LOCKED", "NR-REASONS",
-           "NR-CLOCK", "NR-RECORD-REFUSED", "NR-WRITE", "NR-RUN-REFUSED"}
+           "NUM-PCT98", "NUM-NONFINITE-STOP", "NUM-SLOPE", "NUM-SD", "NUM-BINOM", "NUM-PMF-ONE", "NUM-PMF-BETA",
+           "NUM-CONV", "NUM-LEVEL-TIE", "NUM-ALPHA-EDGE"}
+        | {"MON-KINDS", "MON-BINOMIAL", "MON-TAIL", "MON-QUIET", "MON-AT-ARM", "MON-RERUN", "MON-REL", "MON-NATS",
+           "MON-NATS-TIE", "MON-REL-TIE", "MON-CEIL-TRIAL", "MON-CEIL-IDENTITY", "MON-CEIL-RERUN", "MON-BAND",
+           "MON-CLUSTER-MERGE", "MON-CLUSTER-GROUPS", "MON-CLUSTER-PLANSET", "MON-RESUME", "RD-LOAD", "RD-REFUSE",
+           "RD-CROSS", "RD-RERUN", "RD-RERUN-REFUSE", "RD-RERUN-CROSS", "RD-INV-REFUSE", "RD-INV-LAW", "RD-GFID",
+           "RP-BOUND", "RP-FORM", "RP-MUTATIONS", "RP-RERUN-BOUND", "RP-RERUN-MUTATIONS", "RP-AMEND", "RP-R1-V10",
+           "RP-R1-REPORT", "RP-TAIL-CAP", "RP-TAIL-COMPLETE"}
+        | {"IN-GREAD", "IN-GREAD-FORM", "IN-GREAD-BIND", "IN-LOCK", "IN-LOCK-PART", "IN-LOCK-RULE", "IN-LOCK-DUP",
+           "IN-LOCK-UNLIKE", "IN-PISTOP", "NR-NOT-LOCKED", "NR-REASONS", "NR-CLOCK", "NR-RECORD-REFUSED", "NR-WRITE",
+           "NR-RUN-REFUSED"}
         | {"CMD-GANL-PRECHECK", "CMD-GANL-REFUSED", "CMD-NOTRUN-PRECHECK", "CMD-VERDICTS-PRECHECK",
            "CMD-GANL-ARTIFACT", "CMD-LINE", "CMD-COMMITTED", "CMD-MAIN", "CMD-GANL-RUN", "CMD-OF-RECORD"}
         | {"V-FULL", "V-SENTENCES", "V-FIGURES", "V-BESIDE", "V-SECONDARY", "V-REFUSE-BEFORE", "V-NONFINITE",
            "V-PAUSE-STOP", "V-SOME-ARMS", "V-TAU4-CAP", "V-WRITE-ONCE", "V-ONE-OUTCOME", "V-GREAD-REFUSE",
            "V-GREAD-STOP", "V-NOTRUN-CAP", "V-NOTRUN-PISTOP", "V-REFUSE-READ", "V-EXPOSURE-NEG",
            "V-SECONDARY-EDGES", "V-RERUN", "V-TOLD-NOREAD-A"}
-        | {"STR-IMPORTS", "STR-NESTED-IMPORTS", "STR-NO-HEAVY", "STR-HOOK", "STR-NO-CANONICAL-WRITE"})
+        | {"STR-IMPORTS", "STR-NESTED-IMPORTS", "STR-NO-HEAVY", "STR-NO-S-RUNTIME", "STR-HOOK",
+           "STR-NO-CANONICAL-WRITE"})
 REQUIRED_COVERAGE = frozenset(_REQ)
-#: By group: spec 12, forms 11, tuples 16, reachability 2, bars 21, fill 17, core 17, numerics 10, monitors 6,
-#: reader 8, report 6, inputs 5, not-run 6, commands 10, verdicts 21, structure 4; then the snapshot, the coverage and
-#: this count: 175.
-EXPECTED_CHECKS = 175
+#: By group: spec 12, forms 11, tuples 16, reachability 2, bars 21, fill 17, core 17, numerics 15, monitors 18,
+#: reader 9, report 10, inputs 9, not-run 6, commands 10, verdicts 21, structure 5; then the snapshot, the coverage
+#: and this count: 202 (LOCK-s v1.1's monitor, R1 and lock: 27 more than v1.0's 175).
+EXPECTED_CHECKS = 202
 
 
 def battery() -> dict:
@@ -4863,9 +5556,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     v = sub.add_parser("verdicts", help="the unit's VERDICTS and secondary DVs, or its NOT-RUN, from the campaign, "
                                         "the runner's report, G-READ-s's artifact and the lock (v0.2 §8 step 13)")
     v.add_argument("--campaign", required=True, help="the campaign directory")
-    v.add_argument("--report", required=True, help="the runner's report (s-report-v2)")
+    v.add_argument("--report", required=True, help="the runner's report (s-report-v3)")
     v.add_argument("--gread", default=None, help="G-READ-s's artifact (s-gread-v1); required unless NOT-RUN")
-    v.add_argument("--lock", required=True, help="LOCK-s v1.0, the lock the campaign's identity names")
+    v.add_argument("--lock", required=True, help="LOCK-s v1.1, the lock the campaign's identity names")
     v.add_argument("--date", required=True, help="the PI date of the run, YYYY-MM-DD")
     v.add_argument("--pi-stop", default=None,
                    help="the PI's stop record (s-pi-stop-v1), for a report ending in PAUSE")

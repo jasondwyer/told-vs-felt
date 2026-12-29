@@ -1,0 +1,34 @@
+# 31 thresholds: LOCK-s v1.1's rule (G-FID-s's report 5c08e1fc...198c), branch rel, alpha 1/3100; tiles of 160 in the run order at K18's sample
+# tile trials clusters groups threshold monitor(k=thr: batch k; k=thr-1: none)
+1 160 16 unsteered 44 44 None
+2 160 16 unsteered 44 44 None
+3 160 16 unsteered 44 44 None
+4 160 13 unsteered+valence 42 42 None
+5 160 6 valence 40 40 None
+6 160 6 valence 40 40 None
+7 160 5 valence 40 40 None
+8 160 5 valence 40 40 None
+9 160 6 valence 40 40 None
+10 160 6 valence 40 40 None
+11 160 5 random+valence 36 36 None
+12 160 4 random 36 36 None
+13 160 4 random 36 36 None
+14 160 4 random 37 37 None
+15 160 4 random 37 37 None
+16 160 4 random 36 36 None
+17 160 4 random 37 37 None
+18 160 4 random 37 37 None
+19 160 4 random 36 36 None
+20 160 4 random 36 36 None
+21 160 4 random 37 37 None
+22 160 4 random 37 37 None
+23 160 4 random 36 36 None
+24 160 4 random 37 37 None
+25 160 4 random 37 37 None
+26 160 4 random 36 36 None
+27 160 4 random 37 37 None
+28 160 4 random 37 37 None
+29 160 4 random 36 36 None
+30 160 4 random 36 36 None
+31 128 4 random 30 30 None
+thresholds: 44 44 44 42 40 40 40 40 40 40 36 36 36 37 37 36 37 37 36 36 37 37 36 37 37 36 37 37 36 36 30

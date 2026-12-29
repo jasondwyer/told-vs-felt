@@ -10,9 +10,11 @@ the false pauses of 2026-12-27, §4; the coordinating session's spec of the outp
           pause's kinds and launch index are on the stage's printed line, and in full in its blind stage report);
   tables  blind with the records until s's VERDICTS and written beside them: every table per trial, by arm, kind,
           direction, session, unit and tile, each under a key of its own, so that one can be opened alone.
-This module imports the standard library and the package's schema only (importing it loads the package's
-``__init__``, numpy among it, and never torch, transformers or a box). Every comparison is exact, in integers or in
-Fractions of the records' floats; a float in the output is for reading only.
+This module imports the standard library, the package's schema and the rule's one module, fidelity.py, whose
+arithmetic it uses under the names it first wrote here (LOCK-s v1.1 moved them there verbatim, but for the
+error's name; ``GfidError`` is that error). Importing it loads the package's ``__init__``, numpy among it, and
+never torch, transformers or a box. Every comparison is exact, in integers or in Fractions of the records'
+floats; a float in the output is for reading only.
 
 The rule of v1.1 (the seat's raw of 2026-12-27, §3, with the three bullets its answers on the false pauses change):
   units  the launch order's (``launch_unit``): one session under one of C, Cs, D, Ds (9 trials); one yoked pair of
@@ -37,32 +39,23 @@ pauses on it, so it arises only in an INCOMPLETE report); quantiles are nearest-
 from __future__ import annotations
 
 import json
-import math
 from fractions import Fraction
 from typing import Any, Mapping, Sequence
 
 from . import schema
+from .fidelity import (GROUP_NAMES, GROUP_OF, GROUPS, HALF, L5_RANK, LEVEL_DEN, RHO_BLOCKS_FACTOR,  # noqa: F401
+                       RHO_DEN, STATISTICS, TAU_ABS_Q, TAU_F, TILE_ALPHA, FidelityError, _int, _num, cluster_key,
+                       cluster_pmf, convolve, launch_unit, level_num, level_rel_gt_tau, p0_of, quantile,
+                       rank_ceil, rel_gt_tau4_raw, rel_gt_tau_raw, rho_directions_e4, rho_e4, rho_hat, tail)
 
 REPORT_SCHEMA = "s-gfid-report-v2"
 TABLES_SCHEMA = "s-gfid-tables-v1"
-LEVEL_DEN = 128                                   # a level is L/128 nat (§3, "Levels")
-HALF = Fraction(1, 2)
-TAU_F = Fraction(schema.TAU)                      # the float TAU, exactly
 V10_CEILING_NUM = 32                              # v1.0's ceiling and identity bound, 0.25 nat = 32/128
 V10_P0 = Fraction(schema.P0_COUNT, schema.P0_N)   # 1/26 (LOCK-n §7)
 V10_ALPHA = Fraction(1, 100)                      # LOCK-n §13's 0.01
-TILE_ALPHA = Fraction(1, 3100)                    # §3: 0.01/31 (reading (h))
-TAU_ABS_Q = Fraction(99, 100)                     # TAU_abs is the ceil(0.99 n)-th smallest level
-L5_RANK = 5                                       # L5 is the fifth-largest level
-RHO_DEN = 10_000                                  # rho to four decimals
-RHO_BLOCKS_FACTOR = Fraction(135, 33)             # the random group's third term (the seat's addition)
 NEAR = Fraction(1, 1000)                          # the lattice's tolerance: 1/1000 nat
 QUARTER = Fraction(1, 4)
 RAW_0251 = Fraction(251, 1000)
-GROUPS = (("unsteered", ("C", "Cs", "D", "Ds")), ("valence", ("A", "B", "P_A", "P_B")), ("random", ("R_A", "R_B")))
-GROUP_OF = {a: g for g, arms in GROUPS for a in arms}
-GROUP_NAMES = tuple(g for g, _ in GROUPS)
-STATISTICS = ("rel", "nats")                      # tolerance_unit of the first branch and of the second
 END_STATES = ("COMPLETE", "PAUSE", "CAP")
 TRIAL_KINDS = ("shadow", "steered", "single")
 IDENTITY_KINDS = ("shadow", "single")             # no injection: the kinds whose records carry the identity block
@@ -82,11 +75,9 @@ RUNNER_KEYS = ("fidelity-ceiling", "identity-bound", "binomial_evaluations", "bi
 HEX = frozenset("0123456789abcdef")
 assert Fraction(schema.C_BOUND) == Fraction(V10_CEILING_NUM, LEVEL_DEN) == QUARTER
 assert schema.TAU4 == schema.TAU / 4
-assert {a for _, arms in GROUPS for a in arms} == set(schema.ARMS)
 
 
-class GfidError(ValueError):
-    """Trials that are not G-FID-s's (form, order or end state)."""
+GfidError = FidelityError      # the rule's error (fidelity.py), under this module's name: one class
 
 
 # --- trials --------------------------------------------------------------------------------------------------------
@@ -149,14 +140,6 @@ def planned_trials(units: Sequence[Mapping]) -> list[tuple]:
     return out
 
 
-def _num(x: Any) -> bool:
-    return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
-
-
-def _int(x: Any) -> bool:
-    return isinstance(x, int) and not isinstance(x, bool)
-
-
 def _trial(t: Mapping, i: int) -> dict:
     if not isinstance(t, Mapping) or set(t) != set(TRIAL_KEYS):
         raise GfidError(f"trial {i}: keys are {TRIAL_KEYS}")
@@ -189,144 +172,9 @@ def _trial(t: Mapping, i: int) -> dict:
             "ids_sha": sha, "launch_index": li}
 
 
-def launch_unit(t: Mapping) -> str:
-    """The launch order's unit: a single arm's session, or a yoked pair's (the run order's unit id)."""
-    arm = t["arm"]
-    master = schema.MASTER.get(arm, arm)
-    group = (master, schema.YOKE[master]) if master in schema.YOKE else (arm,)
-    return schema.unit_id(group, t["direction"], t["session"])
-
-
-def cluster_key(t: Mapping) -> tuple:
-    """A tile's cluster (the seat's §3, "The tile"): one session, the plan's set and index, within one arm group."""
-    return (GROUP_OF[t["arm"]], schema.plan_set(t["arm"]), t["session"])
-
-
-# --- exact arithmetic ----------------------------------------------------------------------------------------------
-def level_num(absdiff: float) -> int:
-    """Reading (a): L, the level's numerator (level = L/128 nat), the nearest integer to 128 absdiff, a midpoint
-    going up, exact on the float's value."""
-    if not (_num(absdiff) and absdiff >= 0):
-        raise GfidError("absdiff is finite and >= 0")
-    return math.floor(Fraction(absdiff) * LEVEL_DEN + HALF)
-
-
-def level_rel_gt_tau(L: int, scale: float) -> bool:
-    """Reading (b): level/scale > TAU, exactly: L/128 > TAU * scale."""
-    return Fraction(L, LEVEL_DEN) > TAU_F * Fraction(scale)
-
-
-def rel_gt_tau_raw(absdiff: float, scale: float) -> bool:
-    """The raw count's comparison, as the records' ``exceeds_tau`` computes it (n's ``fidelity_numbers``)."""
-    return absdiff / scale > schema.TAU
-
-
-def rel_gt_tau4_raw(absdiff: float, scale: float) -> bool:
-    """rel > TAU/4 on the raw values, in the records' floats (the tables' ``k_tau4``)."""
-    return absdiff / scale > schema.TAU4
-
-
-def rank_ceil(q: Fraction, n: int) -> int:
-    """ceil(q n) in integers (reading (d)), at least 1."""
-    return max(1, -((-q.numerator * n) // q.denominator))
-
-
-def quantile(sorted_xs: Sequence, q: Fraction):
-    """Nearest-rank (type 1): the ceil(q n)-th smallest (q = 0 the smallest)."""
-    return sorted_xs[rank_ceil(q, len(sorted_xs)) - 1] if sorted_xs else None
-
-
-def rho_hat(units: Sequence[tuple[int, int]]) -> Fraction | None:
-    """§3's one-way ANOVA intraclass correlation over units (m_i, k_i), exact; None where the formula is 0/0 or
-    undefined (fewer than two units, or no unit of two trials). With every m_i >= 1, m0 >= 1, so the denominator
-    vanishes only with MSB = MSW = 0, the numerator then 0 too."""
-    U = len(units)
-    N = sum(m for m, _ in units)
-    if U < 2 or N - U < 1:
-        return None
-    p = Fraction(sum(k for _, k in units), N)
-    msb = sum((m * (Fraction(k, m) - p) ** 2 for m, k in units), Fraction(0)) / (U - 1)
-    msw = sum((Fraction(k * (m - k), m) for m, k in units), Fraction(0)) / (N - U)
-    m0 = (N - Fraction(sum(m * m for m, _ in units), N)) / (U - 1)
-    num, den = msb - msw, msb + (m0 - 1) * msw
-    if den == 0:
-        if num != 0:
-            raise AssertionError("rho's denominator vanished with its numerator not 0")
-        return None
-    return num / den
-
-
-def rho_e4(r: Fraction | None) -> int:
-    """Readings (c) and (g): 0 at 0/0; floored at 0; to four decimals, half up, in ten-thousandths."""
-    if r is None:
-        return 0
-    e = max(0, math.floor(r * RHO_DEN + HALF))
-    if e > RHO_DEN:
-        raise AssertionError("rho above 1")
-    return e
-
-
-def rho_directions_e4(blocks_e4: int) -> int:
-    """The random group's third term (the seat's addition, its words read literally): (135/33) x the four-decimal
-    rho-hat over the direction blocks, to four decimals after the product, exact, half up, capped at 1; in
-    ten-thousandths."""
-    if not (_int(blocks_e4) and 0 <= blocks_e4 <= RHO_DEN):
-        raise GfidError("rho over the blocks is in ten-thousandths, 0 to 10,000")
-    return min(RHO_DEN, math.floor(RHO_BLOCKS_FACTOR * blocks_e4 + HALF))
-
-
-def cluster_pmf(m: int, p0: Fraction, r: int) -> tuple[list[int], int]:
-    """K ~ BetaBinomial(m; a, b), a = p0 (1 - rho)/rho, b = (1 - p0)(1 - rho)/rho, rho = r/10^4, as integer numerators
-    over one denominator (the step D cancels: a = A/D, b = B/D); Binomial(m, p0) at r = 0; at r = 10^4 the limit,
-    all m above with chance p0 or none (reading (c))."""
-    if m < 1 or not 0 < p0 < 1 or not 0 <= r <= RHO_DEN:
-        raise GfidError("a cluster has m >= 1, 0 < p0 < 1 and 0 <= rho <= 1")
-    a, c = p0.numerator, p0.denominator
-    b = c - a
-    if r == 0:
-        nums, den = [math.comb(m, j) * a ** j * b ** (m - j) for j in range(m + 1)], c ** m
-    elif r == RHO_DEN:
-        nums, den = [b] + [0] * (m - 1) + [a], c
-    else:
-        s = RHO_DEN - r
-        A, B, D = a * s, b * s, c * r
-
-        def rise(x: int, n: int) -> int:
-            return math.prod(x + i * D for i in range(n))
-        nums = [math.comb(m, j) * rise(A, j) * rise(B, m - j) for j in range(m + 1)]
-        den = rise(A + B, m)
-    if sum(nums) != den:
-        raise AssertionError("a cluster's pmf does not sum to 1")
-    return nums, den
-
-
-def convolve(pmfs: Sequence[tuple[list[int], int]]) -> tuple[list[int], int]:
-    """The exact distribution of a sum of independent counts, integer numerators over the product of denominators."""
-    out, den = [1], 1
-    for nums, d in pmfs:
-        new = [0] * (len(out) + len(nums) - 1)
-        for i, x in enumerate(out):
-            if x:
-                for j, y in enumerate(nums):
-                    if y:
-                        new[i + j] += x * y
-        out, den = new, den * d
-    return out, den
-
-
-def tail(pmfs: Sequence[tuple[list[int], int]], k: int) -> Fraction:
-    """P(K >= k), exact."""
-    nums, den = convolve(pmfs)
-    return Fraction(sum(nums[k:]), den)
-
-
 def v10_tail(k: int, n: int) -> Fraction:
     """v1.0's binomial: P(X >= k), X ~ Binomial(n, 1/26), exact."""
     return tail([cluster_pmf(n, V10_P0, 0)], k) if n else Fraction(1)
-
-
-def p0_of(k: int, n: int) -> Fraction:
-    return Fraction(k + 1, n + 2)
 
 
 # --- the report ------------------------------------------------------------------------------------------------

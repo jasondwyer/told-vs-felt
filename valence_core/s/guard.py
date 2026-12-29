@@ -12,6 +12,8 @@ m's"; the survey's 3.5).
   * ``refuse_campaign`` -- a stage other than the campaign writes nothing under the campaign's store or its report
     class (``data/s/ckpt/campaign/``, ``data/s/reports/``; G-FID-s's hold lines, 2026-12-27), the path checked as
     written and as resolved; the two roots are built from ``S_ROOT`` and never resolved or touched themselves;
+    and no stage, the campaign included, writes under v1.0's archive (``data/s/ckpt/campaign_v1_0/``,
+    ``data/s/reports/campaign_v1_0.json``: LOCK-s v1.1, the driver's ``aside``), built and checked the same way;
   * ``testing_import_problems`` -- no production module imports a test double at module level.
 """
 from __future__ import annotations
@@ -27,7 +29,8 @@ REPO = Path(__file__).resolve().parents[2]
 PACKAGE_DIR = Path(__file__).resolve().parent
 S_ROOT = REPO / "data" / "s"
 WEIGHTS_ROOT = Path("/workspace/models")
-PRODUCTION = ("schema", "session", "plans", "render", "primitive", "records", "runner", "guard", "gfid")
+PRODUCTION = ("schema", "session", "plans", "render", "primitive", "records", "runner", "guard", "gfid",
+              "fidelity")
 SELFTEST_ONLY = ("testing", "selftest")
 NEVER_IN_CLOSURE = ("valence_core/n/primitive.py", "valence_core/n/runner.py", "valence_core/n/testing.py",
                     "valence_core/n/hftiny.py", "valence_core/e2b/statepresent.py", "valence_core/echo/maskedprefix.py")
@@ -99,12 +102,27 @@ def campaign_roots() -> tuple[Path, ...]:
     return tuple(out)
 
 
+def archive_roots() -> tuple[Path, ...]:
+    """v1.0's archive (LOCK-s v1.1; the driver's ``aside`` puts v1.0's store and report there), each path as
+    ``S_ROOT`` is written and as it resolves, never resolved below it (``campaign_roots``' form)."""
+    out: list = []
+    for s in (Path(os.path.abspath(S_ROOT)), S_ROOT.resolve()):
+        for r in (s / "ckpt" / "campaign_v1_0", s / "reports" / "campaign_v1_0.json"):
+            if r not in out:
+                out.append(r)
+    return tuple(out)
+
+
 def refuse_campaign(path, stage: str) -> Path:
-    """``path`` unless a stage other than ``campaign`` would write under the campaign's store or report class: the
-    path as written (lexically, ``os.path.abspath``) and as resolved (a link planted at the path, or above it, is
-    followed by ``resolve``; the roots themselves are never resolved below ``S_ROOT``), each against both forms of
-    the roots."""
+    """``path`` unless it is under v1.0's archive (any stage, the campaign included), or a stage other than
+    ``campaign`` would write under the campaign's store or report class: the path as written (lexically,
+    ``os.path.abspath``) and as resolved (a link planted at the path, or above it, is followed by ``resolve``; the
+    roots themselves are never resolved below ``S_ROOT``), each against both forms of the roots."""
     p = Path(path)
+    for q in (Path(os.path.abspath(p)), p.resolve()):
+        for root in archive_roots():
+            if _within(q, root):
+                raise GuardStop(f"stage {stage} writes nothing under v1.0's archive (LOCK-s v1.1)")
     if stage == "campaign":
         return p
     for q in (Path(os.path.abspath(p)), p.resolve()):

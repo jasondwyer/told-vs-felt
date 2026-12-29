@@ -200,14 +200,14 @@ def _schema_checks(chk) -> None:
     chk.ok("schema: an identity whose cap_ms is an integer passes (C-1 (b): None or an integer)",
            lambda: schema.check_identity(dict(ident, cap_ms=40)))
     from . import runner
-    chk("schema: the seat's amendments 1 and 2 (2026-12-05) -- the forms are named s-read-v2, s-report-v2 and "
-        "s-invocation-v1, and the fidelity rule's tile unit is trials",
+    chk("schema: the seat's amendments 1 and 2 (2026-12-05) and LOCK-s v1.1 -- the forms are named s-read-v2, "
+        "s-report-v3 (v1.1) and s-invocation-v1, and the fidelity rule's tile unit is trials",
         (schema.RECORD_SCHEMA, runner.REPORT_SCHEMA, schema.INVOCATION_SCHEMA, schema.TILE_UNIT)
-        == ("s-read-v2", "s-report-v2", "s-invocation-v1", "trials")
+        == ("s-read-v2", "s-report-v3", "s-invocation-v1", "trials")
         and ident["record_schema"] == "s-read-v2" and ident["fidelity_rule"]["tile_unit"] == "trials")
-    chk("schema: Q1 (ii) (the seat, 2026-12-11) -- the identity's one form is named s-identity-v3, 25 keys holding "
-        "cap_ms and weights_sha256; the example holds neither value at stage selftest and the package's stand-ins at "
-        "a stage of record", (schema.IDENTITY_SCHEMA, ident["schema"]) == ("s-identity-v3", "s-identity-v3")
+    chk("schema: Q1 (ii) (the seat, 2026-12-11) -- the identity's one form is named s-identity-v4 (LOCK-s v1.1), 25 "
+        "keys holding cap_ms and weights_sha256; the example holds neither value at stage selftest and the package's "
+        "stand-ins at a stage of record", (schema.IDENTITY_SCHEMA, ident["schema"]) == ("s-identity-v4",) * 2
         and len(schema.IDENTITY_KEYS) == len(set(schema.IDENTITY_KEYS)) == 25
         and list(ident) == list(schema.IDENTITY_KEYS)
         and {"cap_ms", "weights_sha256"} <= set(schema.IDENTITY_KEYS) and ident["cap_ms"] is None
@@ -248,26 +248,29 @@ def _schema_checks(chk) -> None:
                    schema.SchemaError, text)
     # Q1 (ii) (the seat's raw of 2026-12-11, §1): one form. At a stage of record weights_sha256 is a sha64 and cap_ms
     # an integer, each required (C-1 item 3); at any other stage each may be None; v2 is refused everywhere.
+    v10r = dict(schema.FIDELITY_RULE_V10)          # the time stage's rule: v1.0's (LOCK-s v1.1 moves the campaign's)
     for stage in schema.PINNED_STAGES:
         for k in ("weights_sha256", "cap_ms"):
             chk.raises(f"schema: a {stage} identity without {k} is refused (C-1 item 3; Q1 (ii))",
-                       lambda x=dict(full, stage=stage, **{k: None}): schema.check_identity(x),
-                       schema.SchemaError, f"{k} is not set at a stage of record")
+                       lambda x=dict(full, stage=stage, **{k: None}, **({} if stage == "campaign" else
+                                                                        {"fidelity_rule": v10r})):
+                       schema.check_identity(x), schema.SchemaError, f"{k} is not set at a stage of record")
     for k in ("ids_manifest_sha256", "package_sha256", "closure_sha256", "lock_sha256", "backend_identifier",
               "pod_id"):                                     # review 1's r14: each of the six pins, alone
         chk.raises(f"schema: a campaign identity without {k} is refused (every pin of record)",
                    lambda x=dict(full, **{k: None}): schema.check_identity(x), schema.SchemaError,
                    f"{k} is not set at a stage of record")
-    chk.ok("schema: a time identity holding every pin of record passes",
-           lambda: schema.check_identity(dict(full, stage="time")))
+    chk.ok("schema: a time identity holding every pin of record passes (v1.0's rule)",
+           lambda: schema.check_identity(dict(full, stage="time", fidelity_rule=v10r)))
     chk.ok("schema: at stage selftest or gver-trial weights_sha256 and cap_ms may each be None",
            lambda: [schema.check_identity(dict(ident, stage=s, weights_sha256=None, cap_ms=None))
                     for s in ("selftest", "gver-trial")])
     v2 = {k: ("s-identity-v2" if k == "schema" else v) for k, v in full.items() if k != "weights_sha256"}
     for nm, x, text in (
             ("v2's form (its 24 keys, its name)", v2, "keys"),
-            ("v2's 24 keys under v3's name", dict(v2, schema="s-identity-v3"), "keys"),
-            ("v3's keys under v2's name", dict(full, schema="s-identity-v2"), "schema, unit or stage"),
+            ("v2's 24 keys under v4's name", dict(v2, schema="s-identity-v4"), "keys"),
+            ("v4's keys under v2's name", dict(full, schema="s-identity-v2"), "schema, unit or stage"),
+            ("v4's keys under v3's name (LOCK-s v1.1)", dict(full, schema="s-identity-v3"), "schema, unit or stage"),
             ("the stand-in's name, not a sha64, for weights_sha256",
              dict(full, weights_sha256="s-example|weights_sha256"), "weights_sha256"),
             ("a 63-character weights_sha256", dict(full, weights_sha256="f" * 63), "weights_sha256"),
@@ -1574,18 +1577,91 @@ def _gfid_checks(chk, tmp) -> None:
         chk.raises("gfid: with data/s reached through a link, a path under the report class written through the link "
                    "is refused", lambda: guard.refuse_campaign(via / "reports" / "x.json", "gfid"), guard.GuardStop,
                    "the campaign's report class")
+        # v1.0's archive (LOCK-s v1.1; the coordinator's review of package v1): refused at every stage, the campaign
+        # included, by the archive's own message whatever else would refuse the path; each path as written and as
+        # resolved, against each root as S_ROOT is written and as it resolves; a sibling sharing only the name's
+        # beginning admitted at the campaign
+        guard.S_ROOT = toy
+        arch, arep = toy / "ckpt" / "campaign_v1_0", toy / "reports" / "campaign_v1_0.json"
+        for stg in ("campaign", "gfid"):
+            for nm, pth in (("a path under v1.0's archived store", arch / "x.jsonl"),
+                            ("v1.0's archived store itself", arch), ("v1.0's archived report", arep)):
+                chk.raises(f"guard (v1.1): {nm} is refused at stage {stg}, by the archive's message",
+                           lambda pth=pth, stg=stg: guard.refuse_campaign(pth, stg), guard.GuardStop,
+                           "v1.0's archive")
+        sibs = (toy / "ckpt" / "campaign_v1_0x" / "a.jsonl", toy / "ckpt" / "campaign_v1_01" / "a.jsonl",
+                toy / "reports" / "campaign_v1_0.jsonl", toy / "reports" / "campaign_v1_0.json.bak",
+                toy / "ckpt" / "campaign" / "a.jsonl", toy / "reports" / "campaign.json")
+        refused = []
+        for q in sibs:
+            try:
+                if guard.refuse_campaign(q, "campaign") != q:
+                    refused.append(q.name)
+            except guard.GuardStop:
+                refused.append(q.name)
+        chk("guard (v1.1): a sibling sharing only the name's beginning is admitted at the campaign -- "
+            "campaign_v1_0x/ and campaign_v1_01/ beside the archived store, campaign_v1_0.jsonl and "
+            "campaign_v1_0.json.bak beside the archived report, the campaign's own store and report",
+            refused == [], f"refused: {refused}")
+        away = Path(tmp) / "gfid_guard_archive_elsewhere"
+        away.mkdir()
+        arch.symlink_to(away, target_is_directory=True)
+        arep.symlink_to(away / "r.json")
+        chk.raises("guard (v1.1): a path written under the archived store, the store a link to elsewhere, is refused "
+                   "at the campaign (the path as written)",
+                   lambda: guard.refuse_campaign(arch / "x.jsonl", "campaign"), guard.GuardStop, "v1.0's archive")
+        chk.raises("guard (v1.1): the archived report written as such, a link to elsewhere, is refused at the "
+                   "campaign (the path as written)", lambda: guard.refuse_campaign(arep, "campaign"),
+                   guard.GuardStop, "v1.0's archive")
+        guard.S_ROOT = via
+        chk.raises("guard (v1.1): with data/s reached through a link, the archived report written through it, a "
+                   "link to elsewhere, is refused at the campaign (the root as S_ROOT is written)",
+                   lambda: guard.refuse_campaign(via / "reports" / "campaign_v1_0.json", "campaign"),
+                   guard.GuardStop, "v1.0's archive")
+        guard.S_ROOT = toy
+        arch.unlink()
+        arep.unlink()
+        arch.mkdir()
+        arep.write_text("", encoding="utf-8")
+        links = ((toy / "ckpt" / "campaign" / "sub", arch, True), (toy / "reports" / "campaign.json", arep, False),
+                 (toy / "ckpt" / "gfid_via", arch, True))
+        for q, t, d in links:
+            q.symlink_to(t, target_is_directory=d)
+        chk.raises("guard (v1.1): the campaign's path under its own store, through a link into the archived store, "
+                   "is refused (the path as resolved)",
+                   lambda: guard.refuse_campaign(toy / "ckpt" / "campaign" / "sub" / "x.jsonl", "campaign"),
+                   guard.GuardStop, "v1.0's archive")
+        chk.raises("guard (v1.1): the campaign's report path, a link to the archived report, is refused (the path "
+                   "as resolved)", lambda: guard.refuse_campaign(toy / "reports" / "campaign.json", "campaign"),
+                   guard.GuardStop, "v1.0's archive")
+        chk.raises("guard (v1.1): G-FID-s's path through a link into the archived store is refused by the archive's "
+                   "message (the path as resolved)",
+                   lambda: guard.refuse_campaign(toy / "ckpt" / "gfid_via" / "x", "gfid"), guard.GuardStop,
+                   "v1.0's archive")
+        for q, _t, _d in links:
+            q.unlink()
+        guard.S_ROOT = via
+        chk.raises("guard (v1.1): with data/s reached through a link, a path under the archived store written in "
+                   "the link's resolved form is refused at the campaign (the root as S_ROOT resolves)",
+                   lambda: guard.refuse_campaign(arch / "x.jsonl", "campaign"), guard.GuardStop, "v1.0's archive")
+        chk("guard (v1.1): the archive's cases moved and wrote nothing -- the toy's archived store empty, its report "
+            "empty, the campaign's store and report class holding nothing else",
+            not any(arch.iterdir()) and arep.read_text(encoding="utf-8") == ""
+            and not any((toy / "ckpt" / "campaign").iterdir())
+            and [p.name for p in (toy / "reports").iterdir()] == ["campaign_v1_0.json"])
     finally:
         guard.S_ROOT = real_root
-    chk("gfid: the report module imports nothing but the standard library and the package's schema; gfid is a "
-        "production module", _gfid_imports() == {"__future__", "json", "math", "fractions", "typing", ".schema"}
-        and "gfid" in guard.PRODUCTION)
+    chk("gfid: the report module imports nothing but the standard library, the package's schema and the rule's "
+        "module (LOCK-s v1.1); gfid and fidelity are production modules", _gfid_imports() == {
+            "__future__", "json", "fractions", "typing", ".schema", ".fidelity"}
+        and _gfid_imports("fidelity") == {"__future__", "math", "re", "dataclasses", "fractions", "typing", ".schema"}
+        and {"gfid", "fidelity"} <= set(guard.PRODUCTION))
     _gfid_arithmetic(chk, Fraction)
 
 
-def _gfid_imports() -> set:
+def _gfid_imports(module: str = "gfid") -> set:
     import ast
-    from . import gfid
-    tree = ast.parse(Path(gfid.__file__).read_text(encoding="utf-8"))
+    tree = ast.parse((Path(__file__).parent / f"{module}.py").read_text(encoding="utf-8"))
     out = set()
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
@@ -2013,6 +2089,384 @@ def _gfid_edges(chk, Fraction) -> None:
         and rl["trials_by_arm"] == {a: (8 if a == "C" else 0) for a in schema.ARMS})
 
 
+# --- LOCK-s v1.1's rule (fidelity.py) ------------------------------------------------------------------------------
+#: A v1.1 rule on the first branch (G-FID-s's numbers as a fixture; the code takes either branch, whatever they say)
+R11 = {"tau": 0.017883544377937845, "tolerance_unit": "rel", "ceiling": 0.3125, "identity_bound": 0.3125,
+       "alpha": 1 / 3100, "alpha_exact": "1/3100", "tile": 160, "tile_unit": "trials",
+       "groups": {"unsteered": {"p0_count": 79, "p0_n": 578, "rho": 0.0608},
+                  "valence": {"p0_count": 88, "p0_n": 1090, "rho": 0.0587},
+                  "random": {"p0_count": 229, "p0_n": 3266, "rho": 0.0413}}}
+#: the second branch: TAU_abs 5/128, the rest R11's
+R11N = {"tau_abs": 5 / 128, "tolerance_unit": "nats", **{k: v for k, v in R11.items() if k not in ("tau",
+                                                                                                  "tolerance_unit")}}
+
+
+def _v11_trial(li, absdiff, *, scale=1.0, arm="C", s=0, finite=True, ident=False, check=None) -> dict:
+    """SELFTEST: a record as the monitor reads it, under a v1.1 rule (C 0.3125)."""
+    return {"launch_index": li, "arm": arm, "session": s, "finite": finite, "kind": "single",
+            "fidelity": {"finite": finite, "absdiff": absdiff if finite else None,
+                         "scale": scale if finite else None, "exceeds_tau": None},
+            "identity": ({"bound": 0.3125, "within": finite and absdiff is not None and absdiff <= 0.3125}
+                         if ident else None), "check": check}
+
+
+def _v11_rerun(li, md) -> dict:
+    return {"launch_index": li, "arm": "B", "session": 0, "finite": True, "kind": "rerun-steered", "fidelity": None,
+            "identity": None, "check": {"margin_absdiff": md}}
+
+
+def _v11_read(li, arm="Ds", s=3) -> dict:
+    """SELFTEST: a read with no re-computation (no fidelity block): a read of its tile, never one of its trials."""
+    return {"launch_index": li, "arm": arm, "session": s, "finite": True, "kind": "single", "fidelity": None,
+            "identity": None, "check": None}
+
+
+def _polya(m: int, p0, r_e4: int) -> list:
+    """SELFTEST: BetaBinomial(m; a, b) by the urn, draw by draw, in Fractions -- apart from cluster_pmf's closed
+    form: P(the next draw above | w above in n) = (a + w)/(a + b + n)."""
+    from fractions import Fraction
+    rho = Fraction(r_e4, 10_000)
+    a, b = p0 * (1 - rho) / rho, (1 - p0) * (1 - rho) / rho
+    P = [Fraction(1)]
+    for n in range(m):
+        new = [Fraction(0)] * (len(P) + 1)
+        for w, x in enumerate(P):
+            new[w + 1] += x * (a + w) / (a + b + n)
+            new[w] += x * (b + n - w) / (a + b + n)
+        P = new
+    return P
+
+
+def _fidelity_checks(chk, tmp) -> None:
+    import dataclasses
+    from fractions import Fraction
+
+    from . import fidelity as F, runner, schema
+    from .records import RecordStop, Store
+    from .testing import CausalDouble
+    r, rn = F.Rule.of(R11), F.Rule.of(R11N)
+    Ls = (0, 1, 31, 32, 40)
+    chk("fidelity: a level is the nearest 1/128 nat, a midpoint going up (reading (a)) -- at (2L+1)/256 the level is "
+        "L+1, the float below it L, the float above L+1; L/128 itself L",
+        all(F.level_num((2 * L + 1) / 256) == L + 1 and F.level_num(math.nextafter((2 * L + 1) / 256, 0)) == L
+            and F.level_num(math.nextafter((2 * L + 1) / 256, 1)) == L + 1 and F.level_num(L / 128) == L
+            for L in Ls))
+    for nm, x in (("None", None), ("a negative value", -1e-12), ("inf", math.inf), ("nan", math.nan),
+                  ("a bool", True)):
+        chk.raises(f"fidelity: a level refuses {nm}", lambda x=x: F.level_num(x), F.FidelityError, "finite and >= 0")
+    chk("fidelity: rel (the first branch) on levels -- at scale 1 a trial at 2/128 is not above TAU and one at 3/128 "
+        "is; a raw absdiff of 0.0179 (raw rel above TAU, level 2) is not above on levels",
+        not r.above(2 / 128, 1.0) and r.above(3 / 128, 1.0) and F.rel_gt_tau_raw(0.0179, 1.0)
+        and not r.above(0.0179, 1.0))
+    s_eq = Fraction(3, 128) / F.TAU_F
+    chk("fidelity: rel's comparison is strict and exact -- at a scale where L/128 = TAU x scale exactly (a rational "
+        "scale), level L is not above and level L+1 is",
+        not F.level_rel_gt_tau(3, s_eq) and F.level_rel_gt_tau(4, s_eq))
+    chk("fidelity: nats (the second branch) -- a level equal to TAU_abs (5/128) is not above, one more is; the tie "
+        "11/256 rounds up to 6 (above, whatever the scale), the float below it to 5 (not)",
+        not rn.above(5 / 128, 1.0) and rn.above(6 / 128, 1.0) and rn.above(11 / 256, 9.0)
+        and not rn.above(math.nextafter(11 / 256, 0), 9.0) and rn.tau_abs_num == 5 and r.tau_abs_num is None)
+    chk("fidelity: C on levels, strict (reading (c)) -- C = 40/128 is not above C, 41/128 is; the raw band (C, "
+        "C + 1/256) is silent (0.3125 + 1/512, and the float below 81/256), C + 1/256 = 81/256 rounds up and fires",
+        r.c_num == 40 and not r.over_c(40 / 128) and r.over_c(41 / 128) and not r.over_c(0.3125 + 1 / 512)
+        and not r.over_c(math.nextafter(81 / 256, 0)) and r.over_c(81 / 256))
+    band = 0.3125 + 1 / 512
+    cases = (("a trial in the raw band, its identity block's within false (raw)", _v11_trial(0, band, ident=True),
+              []),
+             ("a re-run's margin difference in the raw band", _v11_rerun(1, band), []),
+             ("a trial at C + 1/128 with an identity block", _v11_trial(2, 41 / 128, ident=True),
+              ["fidelity-ceiling", "identity-bound"]),
+             ("a trial at C + 1/128 without one", _v11_trial(3, 41 / 128), ["fidelity-ceiling"]),
+             ("a trial at C with an identity block", _v11_trial(4, 40 / 128, ident=True), []),
+             ("a re-run's margin difference at C + 1/128", _v11_rerun(5, 41 / 128), ["fidelity-ceiling"]),
+             ("a non-finite trial with an identity block", _v11_trial(6, None, finite=False, ident=True),
+              ["nonfinite", "identity-bound"]))
+    m = runner.Monitors(rule=r)
+    for nm, rec, want in cases:
+        got = m.observe(rec)[0]
+        chk(f"fidelity: the monitor under v1.1 -- {nm}: {want or 'nothing'}", got == want, str(got))
+    chk("fidelity: the re-runs are no trials; the non-finite trial is one, never above (the four finite ones, at "
+        "40/128 or more, are above TAU)", (m.trials, m.exceed, m.tile_trials) == (5, 4, 5) and m.tile_reads == 7
+        and m.tile_clusters == {("unsteered", "main", 0): [5, 4]})
+    m = runner.Monitors(rule=r)
+    got = [m.observe(_v11_trial(i, 0.1))[0] for i in range(160)]
+    chk("fidelity: the tile closes at its 160th trial, not its 159th: no evaluation before it; 160 trials above "
+        "fire, the batch v1.0's form (k and n the tile's, its arms with the read's)",
+        m.evaluations == 1 and all(g == [] for g in got[:159]) and got[159] == ["fidelity-binomial"]
+        and m.fires == 1 and m.tile_trials == 0 and m.tile_clusters == {})
+    # the batch whole (the coordinator's review of package v1: the case above asserts the kinds alone): a quiet tile
+    # first (160 trials at launch indices 0-159, none above: evaluated, no fire), then a tile opened at 160 by a read
+    # with no re-computation, its 160 trials in four arms of three groups (A at session 0, C at 1, R_A at 2, P_B at
+    # 3, in turn), a Ds read after every fifth trial and a re-run (arm B) after every seventh, neither a trial nor an
+    # arm of the batch; a trial above unless i % 8 is 3 or 6 (A and C all 40, R_A and P_B 20 of 40)
+    m = runner.Monitors(rule=r)
+    quiet = [m.observe(_v11_trial(i, 0.0)) for i in range(160)]
+    li, outs, first, last, k = 160, [m.observe(_v11_read(160))], None, None, 0
+    for i in range(160):
+        arm, s = (("A", 0), ("C", 1), ("R_A", 2), ("P_B", 3))[i % 4]
+        li += 1
+        first = li if first is None else first
+        last, hot = li, i % 8 not in (3, 6)
+        k += hot
+        outs.append(m.observe(_v11_trial(li, 0.1 if hot else 0.0, arm=arm, s=s)))
+        if i < 159 and i % 5 == 4:
+            li += 1
+            outs.append(m.observe(_v11_read(li)))
+        if i < 159 and i % 7 == 6:
+            li += 1
+            outs.append(m.observe(_v11_rerun(li, 0.0)))
+    want = {"first_launch_index": 161, "last_launch_index": 373, "k": 120, "n": 160,
+            "arms": ["A", "C", "P_B", "R_A"]}
+    chk("fidelity: a fire's batch whole, its five keys (v1.0's form) -- a tile after a quiet one, opened by a read "
+        "that is no trial, with reads that are no trials between its trials: its first and last launch index its "
+        "first and last trial's (161 and 373; not the opening read's 160 nor the quiet tile's 0), k and n its own "
+        "(120 of 160), its arms the trials' (A, C, P_B, R_A; not Ds, not B)",
+        (first, last, k) == (161, 373, 120) and all(o == ([], None) for o in quiet + outs[:-1])
+        and outs[-1] == (["fidelity-binomial"], want)
+        and (m.evaluations, m.fires, m.trials, m.tile_trials, m.tile_reads) == (2, 1, 320, 0, 0)
+        and m.tile_first is None and m.tile_last is None and m.tile_arms == set() and m.tile_clusters == {},
+        str(outs[-1]))
+    m = runner.Monitors(rule=r)
+    for i, (arm, s, a) in enumerate((("A", 3, 0.1), ("B", 3, 0.0), ("P_B", 3, 0.1), ("C", 3, 0.1), ("Ds", 3, 0.0),
+                                     ("R_A", 3, 0.1), ("A", 4, 0.0))):
+        m.observe(_v11_trial(i, a, arm=arm, s=s))
+    chk("fidelity: a tile's clusters (reading (d)) -- one session within one arm group: A, B and P_B at session 3 "
+        "one cluster, C and Ds at 3 another, R_A at 3 a third (another group and plan set), A at 4 a fourth; each "
+        "(m, k)", m.tile_clusters == {("valence", "main", 3): [3, 2], ("unsteered", "main", 3): [2, 1],
+                                      ("random", "R", 3): [1, 1], ("valence", "main", 4): [1, 0]}
+        and F.cluster_key({"arm": "R_B", "session": 3}) == ("random", "R", 3))
+    q = Fraction(1, 4)
+    n0, d0 = F.cluster_pmf(5, q, 0)
+    n1, d1 = F.cluster_pmf(5, q, 10_000)
+    nb, db = F.cluster_pmf(9, Fraction(79, 578), 608)
+    chk("fidelity: a cluster's law (reading (f)) -- at rho 0 Binomial(m, p0); at rho 1 all above with chance p0, "
+        "none otherwise; between, it sums to exactly 1 and its mean is m p0",
+        (n0, d0) == ([math.comb(5, j) * 3 ** (5 - j) for j in range(6)], 4 ** 5)
+        and (n1, d1) == ([3, 0, 0, 0, 0, 1], 4)
+        and sum(nb) == db and Fraction(sum(j * x for j, x in enumerate(nb)), db) == 9 * Fraction(79, 578))
+    chk("fidelity: between, the closed form equals the urn drawn ball by ball (BetaBinomial apart, in Fractions)",
+        [Fraction(x, db) for x in nb] == _polya(9, Fraction(79, 578), 608)
+        and [Fraction(x, d) for x, d in [(y, F.cluster_pmf(16, Fraction(229, 3266), 413)[1])
+                                          for y in F.cluster_pmf(16, Fraction(229, 3266), 413)[0]]]
+        == _polya(16, Fraction(229, 3266), 413))
+    r0 = F.Rule.of(dict(R11, groups={g: dict(v, rho=0.0) for g, v in R11["groups"].items()}))
+    p_u = Fraction(79, 578)
+    want0 = sum(Fraction(math.comb(160, j)) * p_u ** j * (1 - p_u) ** (160 - j) for j in range(30, 161))
+    chk("fidelity: at rho 0 the convolution over clusters is one binomial -- 100 and 60 unsteered trials, 30 above: "
+        "the exact binomial tail of 160",
+        r0.tail({("unsteered", "main", 0): [100, 20], ("unsteered", "main", 1): [60, 10]}) == want0)
+    r1 = F.Rule.of(dict(R11, groups={g: dict(v, rho=1.0) for g, v in R11["groups"].items()}))
+    chk("fidelity: at rho 1 a tile of two clusters of 9 reaches 9 above with chance 1 - (1 - p0)^2, and 18 with p0^2",
+        r1.tail({("unsteered", "main", 0): [9, 9], ("unsteered", "main", 1): [9, 0]}) == 1 - (1 - p_u) ** 2
+        and r1.tail({("unsteered", "main", 0): [9, 9], ("unsteered", "main", 1): [9, 9]}) == p_u ** 2)
+    cl = {("unsteered", "main", 0): [9, 5], ("valence", "main", 0): [34, 8]}
+    P = r.tail(cl)
+    chk("fidelity: the tile fires iff P(K >= k) <= alpha, exactly -- at alpha = P it fires, at alpha just below P "
+        "(P just above alpha) it does not; alpha is 1/3100 exactly",
+        dataclasses.replace(r, alpha=P).fires(cl)
+        and not dataclasses.replace(r, alpha=P - Fraction(1, 10 ** 40)).fires(cl) and r.alpha == Fraction(1, 3100))
+    sizes = {("unsteered", "main", 0): 9, ("valence", "main", 0): 34, ("random", "R", 7): 34}
+    t = r.threshold(sizes)
+    nums, den = r.null(sizes)
+    chk("fidelity: the threshold is the least k that fires -- P(K >= k) <= alpha at it, above alpha one below",
+        t is not None and Fraction(sum(nums[t:]), den) <= r.alpha < Fraction(sum(nums[t - 1:]), den))
+    fs = schema.fid_sample_of_record()
+    cut = [{"arm": a, "session": int(u["session"])} for u in schema.run_order()
+           if int(u["session"]) in fs[schema.plan_set(u["arms"][0])] for a in u["arms"]
+           for ri in range(1, schema.N_READS + 1) for k in schema.read_kinds(a, ri) if k not in schema.CHECK_KINDS]
+    thr = []
+    for j in range(0, len(cut), r.tile):
+        sz: dict = {}
+        for x in cut[j:j + r.tile]:
+            sz[F.cluster_key(x)] = sz.get(F.cluster_key(x), 0) + 1
+        thr.append(r.threshold(sz))
+    chk("fidelity: a known answer -- the campaign's 31 tests under G-FID-s's rule (R11), its 4,928 trials in the run "
+        "order at K18's sample cut into 30 tiles of 160 and the tail of 128, fire from the counts Code wrote down "
+        "on 2026-12-28 before reading the numbers block's (whose rows they match: 3 at 44, 42, 6 at 40, 36, 19 at "
+        "36 or 37, the tail's 30)", len(cut) == 4928 and thr == [44, 44, 44, 42] + [40] * 6
+        + [36, 36, 36, 37, 37, 36, 37, 37, 36, 36, 37, 37, 36, 37, 37, 36, 37, 37, 36, 36, 30], thr)
+    # the runner on the toy world under a v1.1 rule (stage selftest admits either form)
+    pl, seg, dirs, ident, dbl = _world()
+    i11 = dict(ident, fidelity_rule=dict(R11))
+    w11 = (pl, seg, dirs, i11, dbl)
+    lab = int(seg.label["Zone W6"][1])
+
+    def hot():
+        return CausalDouble(fresh_bias=(lab, 0.3))
+
+    def recount(store) -> tuple:
+        recs = store.load(repair=False).records
+        trials = [x for x in recs if x["fidelity"] is not None]
+        cls: dict = {}
+        for x in trials:
+            f = x["fidelity"]
+            up = bool(x["finite"]) and bool(f["finite"]) and f["absdiff"] is not None and F.level_rel_gt_tau(
+                F.level_num(f["absdiff"]), f["scale"])
+            mk = cls.setdefault(F.cluster_key(x), [0, 0])
+            mk[0] += 1
+            mk[1] += up
+        return len(trials), sum(mk[1] for mk in cls.values()), r.fires(cls) if cls else False, len(recs)
+    rq, sq, _, _ = _campaign(tmp, "v11_quiet", world=w11)
+    nq, kq, fq, mq = recount(sq)
+    chk("fidelity: the toy campaign under v1.1, unbiased -- COMPLETE; the tail (no tile of 160 closes) evaluated "
+        "once at the end, quiet; the state v1.1's (trials, above, ...)", rq["end_state"] == "COMPLETE"
+        and rq["schema"] == "s-report-v3" and rq["pauses"] == [] and not fq
+        and rq["binomial_state"] == {"trials": nq, "above": kq, "evaluations": 1, "fires": 0, "tile_reads": 0,
+                                     "tile_trials": 0} and nq > 0, json.dumps(rq["binomial_state"]))
+    rh, sh, _, _ = _campaign(tmp, "v11_hot", world=w11, backend=hot())
+    nh, kh, fh, mh = recount(sh)
+    ph = rh["pauses"]
+    chk("fidelity: biased, the tail fires at COMPLETE -- a tail pause at the end, its batch the open tile's (k the "
+        "trials above on levels, n its trials), the stage in PAUSE; the rule's own verdict on the records agrees",
+        rh["end_state"] == "PAUSE" and fh and len(ph) == 1 and ph[0]["kind"] == "fidelity-binomial" and ph[0]["tail"]
+        and ph[0]["launch_index"] == mh and (ph[0]["batch"]["k"], ph[0]["batch"]["n"]) == (kh, nh)
+        and rh["binomial_state"]["above"] == kh > 0 and rh["binomial_state"]["fires"] == 1,
+        json.dumps([rh["end_state"], ph, rh["binomial_state"]])[:300])
+    for nm, back, name in (("quiet", None, "v11_capq"), ("biased", hot(), "v11_caph")):
+        rc_, sc_, _, _ = _campaign(tmp, name, world=w11, backend=back, cap=40)
+        nc, kc, fc, mc = recount(sc_)
+        bs = rc_["binomial_state"]
+        chk(f"fidelity: at CAP ({nm}) the tail is evaluated once over the trials run, its fire a tail pause "
+            "(PAUSE) and its silence CAP, as the rule says on the records",
+            0 < nc < nh and bs["evaluations"] == 1 and bs["trials"] == nc and bs["above"] == kc
+            and (rc_["end_state"], bs["fires"]) == (("PAUSE", 1) if fc else ("CAP", 0)), json.dumps(bs))
+    died = _crash(tmp, "v11_crash", 4, world=w11, backend=hot())
+    rr_, sr_, _, _ = _campaign(tmp, "v11_crash", world=w11, backend=hot()) if died else ({}, None, None, None)
+    keep = ("trials", "above", "evaluations", "fires")
+    chk("fidelity: a resume mid-tile (a crash after four calls) rebuilds the open tile's clusters from the records: "
+        "the same trials, the same tail fire (k, n, arms), the same state as the run in one invocation",
+        died and rr_["end_state"] == "PAUSE" and {k: rr_["binomial_state"][k] for k in keep}
+        == {k: rh["binomial_state"][k] for k in keep} and len(rr_["pauses"]) == 1
+        and {k: rr_["pauses"][0]["batch"][k] for k in ("k", "n", "arms")}
+        == {k: ph[0]["batch"][k] for k in ("k", "n", "arms")}, json.dumps(rr_.get("binomial_state")))
+    recs_h = sh.load(repair=False).records
+    calls, i = [], 0
+    while i < len(recs_h):
+        sz = 4 if recs_h[i]["kind"] == "rerun-shadow" else 2 if recs_h[i]["kind"] in ("shadow", "check-shadow") else 1
+        calls.append(recs_h[i:i + sz])
+        i += sz
+
+    def up(x) -> bool:
+        f = x["fidelity"]
+        return f is not None and bool(x["finite"]) and bool(f["finite"]) and f["absdiff"] is not None \
+            and F.level_rel_gt_tau(F.level_num(f["absdiff"]), f["scale"])
+    last = max(j for j, c in enumerate(calls) if any(up(x) for x in c)) + 1
+    rest = [x for c in calls[last:] for x in c if x["fidelity"] is not None]
+    died2 = 0 < last < len(calls) and _crash(tmp, "v11_crash_late", last, world=w11, backend=hot())
+    rl = _campaign(tmp, "v11_crash_late", world=w11, backend=hot())[0] if died2 else {}
+    chk("fidelity: a resume after the open tile's last trial above (a crash after the call holding it, the trials "
+        "run after the resume none above) fires the tail as one invocation does: its clusters are the records', not "
+        "the resumed invocation's alone", died2 and len(rest) > 0 and rl["end_state"] == "PAUSE"
+        and len(rl["pauses"]) == 1 and {k: rl["pauses"][0]["batch"][k] for k in ("k", "n", "arms")}
+        == {k: ph[0]["batch"][k] for k in ("k", "n", "arms")}
+        and {k: rl["binomial_state"][k] for k in keep} == {k: rh["binomial_state"][k] for k in keep},
+        json.dumps([last, len(calls), len(rest), rl.get("binomial_state")]))
+    rec = next(x for x in sq.load(repair=False).records if x["identity"] is not None)
+    chk("fidelity: a record's identity block carries the identity's bound (v1.1's C, 0.3125); within raw",
+        rec["identity"]["bound"] == 0.3125 and rec["identity"]["within"] is (rec["fidelity"]["absdiff"] <= 0.3125))
+    chk.raises("fidelity: check_record refuses that record's identity block with v1.0's bound (0.25)",
+               lambda: schema.check_record(dict(rec, identity={"bound": 0.25, "within": True}), i11),
+               Exception, "identity check")
+    chk.raises("fidelity: and refuses the v1.1 record under a v1.0 identity (another bound)",
+               lambda: schema.check_record(rec, ident), Exception, "identity check")
+    # the form (schema.fidelity_rule_problems), each sub-condition on both sides
+    v10 = dict(schema.FIDELITY_RULE_V10)
+    chk("fidelity: the form passes v1.1's two branches and the package's stand-in rule, and names v1.0's",
+        schema.fidelity_rule_problems(R11) == [] and schema.fidelity_rule_problems(R11N) == []
+        and schema.fidelity_rule_problems(schema.STANDIN_RULE) == []
+        and schema.fidelity_rule_problems(v10) == ["LOCK-s v1.0's form (p0 1/26, alpha 0.01, no branch)"])
+
+    def gset(rule, g, **kw):
+        return dict(rule, groups=dict(rule["groups"], **{g: dict(rule["groups"][g], **kw)}))
+    bad = (("not an object", [], "not an object"), ("no tolerance unit", {k: v for k, v in R11.items()
+                                                                          if k != "tolerance_unit"}, "rel or nats"),
+           ("rel with tau_abs", dict(R11N, tolerance_unit="rel"), "not the rel branch's"),
+           ("nats with tau", dict(R11, tolerance_unit="nats"), "not the nats branch's"),
+           ("tau not TAU", dict(R11, tau=0.0179), "tau is not TAU"),
+           ("tau_abs off the lattice", dict(R11N, tau_abs=5 / 128 + 1e-9), "tau_abs is not a level"),
+           ("tau_abs negative", dict(R11N, tau_abs=-1 / 128), "tau_abs is not a level"),
+           ("the ceiling off the lattice", dict(R11, ceiling=0.3, identity_bound=0.3), "the ceiling is not a level"),
+           ("the ceiling below 0.25", dict(R11, ceiling=31 / 128, identity_bound=31 / 128), "at or above 0.25"),
+           ("the identity bound not the ceiling", dict(R11, identity_bound=0.25), "not the ceiling"),
+           ("alpha 0.01", dict(R11, alpha=0.01), "alpha is not 1/3100"),
+           ("alpha_exact 1/31", dict(R11, alpha_exact="1/31"), "alpha is not 1/3100"),
+           ("the tile 159", dict(R11, tile=159), "the tile is not 160 trials"),
+           ("the tile 160.0", dict(R11, tile=160.0), "the tile is not 160 trials"),
+           ("the tile's unit reads", dict(R11, tile_unit="reads"), "the tile is not 160 trials"),
+           ("a group missing", dict(R11, groups={k: v for k, v in R11["groups"].items() if k != "random"}),
+            "groups are not"),
+           ("p0_count = p0_n", gset(R11, "valence", p0_count=1090), "group valence"),
+           ("p0_count 0", gset(R11, "valence", p0_count=0), "group valence"),
+           ("rho above 1", gset(R11, "random", rho=1.0001), "group random"),
+           ("rho of five decimals", gset(R11, "random", rho=0.04131), "group random"),
+           ("rho an int", gset(R11, "random", rho=0), "group random"))
+    for nm, fr, why in bad:
+        got = schema.fidelity_rule_problems(fr)
+        chk(f"fidelity: the form refuses {nm}", any(why in p for p in got), str(got))
+    chk("fidelity: the form's other side -- tau_abs 0 and the ceiling 0.25 exactly pass, rho 0 and 1 pass",
+        schema.fidelity_rule_problems(dict(R11N, tau_abs=0.0)) == []
+        and schema.fidelity_rule_problems(dict(R11, ceiling=0.25, identity_bound=0.25)) == []
+        and schema.fidelity_rule_problems(gset(gset(R11, "random", rho=0.0), "valence", rho=1.0)) == [])
+    chk.raises("fidelity: Rule.of refuses v1.0's form", lambda: F.Rule.of(v10), F.FidelityError, "v1.0's form")
+    # the parser (fidelity.rule_of_lock): v1.1's part only
+    def lock(rule_text: str, *, below: str = "", part_title: str = "# LOCK-s v1.1 (a stand-in)") -> str:
+        return f"{part_title}\n\nlock: LOCK-s v1.1\n\n```text\n{rule_text}\n```\n\n{F.V10_TITLE}\n{below}"
+    lines = F.rule_lines(R11)
+    txt = "\n".join(lines)
+    got11, got11n = F.rule_of_lock(lock(txt)), F.rule_of_lock(lock("\n".join(F.rule_lines(R11N))))
+    chk("fidelity: the parser round-trips both branches' lines, keys in the report's order, floats exact",
+        got11 == R11 and list(got11) == list(R11) and got11n == R11N and list(got11n) == list(R11N)
+        and lines[0] == "fidelity_rule.tau: 0.017883544377937845"
+        and lines[-1] == "fidelity_rule.groups.random: p0_count 229 p0_n 3266 rho 0.0413")
+    chk("fidelity: the parser reads v1.1's part alone -- other rule lines below v1.0's title are not read",
+        F.rule_of_lock(lock(txt, below="\n".join(F.rule_lines(R11N)) + "\n")) == R11)
+    refusals = (("a key missing", "\n".join(lines[:-1]), "missing ['groups.random']"),
+                ("a key twice", txt + "\n" + lines[2], "fidelity_rule.ceiling twice"),
+                ("the other branch's key beside", txt + "\nfidelity_rule.tau_abs: 0.0390625", "extra ['tau_abs']"),
+                ("a line beginning fidelity_rule in no form", txt + "\nfidelity_rule.alpha = 1",
+                 "not one of the rule"),
+                ("prose beginning fidelity_rule", txt + "\nfidelity_rule lines follow", "not one of the rule"),
+                ("a value off its form", txt.replace("alpha_exact: 1/3100", "alpha_exact: 1/31"), "not its form"),
+                ("a float not its repr", txt.replace("ceiling: 0.3125", "ceiling: 0.31250"), "not a float's repr"),
+                ("rho of three decimals", txt.replace("rho 0.0413", "rho 0.041"), "not its form"),
+                ("a rule the form refuses (C below 0.25)", txt.replace("ceiling: 0.3125", "ceiling: 0.2421875")
+                 .replace("identity_bound: 0.3125", "identity_bound: 0.2421875"), "not v1.1's form"))
+    for nm, body, why in refusals:
+        chk.raises(f"fidelity: the parser refuses {nm}", lambda body=body: F.rule_of_lock(lock(body)),
+                   F.FidelityError, why)
+    for nm, text_, why in (("v1.0's lock (its title first: v1.1's part empty)", f"{F.V10_TITLE}\n{txt}\n",
+                            "names no tolerance_unit"),
+                           ("a lock with no v1.0 title", f"lock: LOCK-s v1.1\n{txt}\n", "0 times, not once"),
+                           ("v1.0's title twice", lock(txt, below=F.V10_TITLE + "\n"), "2 times, not once"),
+                           ("rule lines only below the title", lock("", below=txt + "\n"),
+                            "names no tolerance_unit")):
+        chk.raises(f"fidelity: the parser refuses {nm}", lambda t=text_: F.rule_of_lock(t), F.FidelityError, why)
+    chk.raises("fidelity: rule_lines refuses v1.0's form", lambda: F.rule_lines(v10), F.FidelityError,
+               "not LOCK-s v1.1's")
+    # the identity at each stage, and the runner at the campaign
+    full = schema.example_identity("campaign", rule=R11)
+    full.update(ids_manifest_sha256=SHA, package_sha256=SHA, closure_sha256=SHA, lock_sha256=SHA,
+                backend_identifier="0123456789abcdef", pod_id="pod", fid_sample=schema.fid_sample_of_record())
+    chk.ok("fidelity: a campaign identity carrying v1.1's rule (either branch) passes check_identity",
+           lambda: (schema.check_identity(full), schema.check_identity(dict(full, fidelity_rule=dict(R11N)))))
+    chk.raises("fidelity: check_identity refuses v1.0's rule at the campaign, by name",
+               lambda: schema.check_identity(dict(full, fidelity_rule=v10)), Exception,
+               "the campaign runs LOCK-s v1.1's rule, not this (LOCK-s v1.0's form")
+    chk.raises("fidelity: check_identity refuses v1.1's rule at a stage before v1.1 (time)",
+               lambda: schema.check_identity(dict(schema.example_identity("time"), fidelity_rule=dict(R11))),
+               Exception, "fidelity rule")
+    chk.ok("fidelity: stage selftest admits either form", lambda: (schema.check_identity(i11),
+                                                                   schema.check_identity(ident)))
+    x = dict(full, weights_sha256=SHA, cap_ms=3_600_000, fidelity_rule=dict(schema.STANDIN_RULE))
+    rootx = Path(tmp) / "v11_standin_rule"
+    inpx = runner.StageInputs(identity=x, backend=dbl, plans=pl, seg=seg, directions=dirs, store=Store(rootx, x),
+                              out=[].append, units=None, report_path=str(Path(tmp) / "v11_standin_rule.json"))
+    chk.raises("fidelity: the campaign's runner refuses the package's stand-in rule (its form valid)",
+               lambda: runner.Runner(inpx), RecordStop, "refuses the package's stand-in rule")
+    chk("fidelity: and that refusal wrote nothing", not rootx.exists()
+        and not (Path(tmp) / "v11_standin_rule.json").exists())
+
+
 def run(tmp) -> tuple[int, int, list]:
     from . import guard
     guard.refuse_test_out(tmp)
@@ -2021,7 +2475,8 @@ def run(tmp) -> tuple[int, int, list]:
                      ("primitive", lambda: _primitive_checks(chk, tmp)), ("mutations", lambda: _record_mutations(chk)),
                      ("records", lambda: _records_checks(chk, tmp)), ("monitors", lambda: _monitor_checks(chk)),
                      ("runner", lambda: _runner_checks(chk, tmp)), ("render", lambda: _render_checks(chk, tmp)),
-                     ("guard", lambda: _guard_checks(chk, tmp)), ("gfid", lambda: _gfid_checks(chk, tmp))):
+                     ("guard", lambda: _guard_checks(chk, tmp)), ("gfid", lambda: _gfid_checks(chk, tmp)),
+                     ("fidelity", lambda: _fidelity_checks(chk, tmp))):
         try:
             fn()
         except (Exception, SystemExit) as e:              # noqa: BLE001 -- a section that dies, or a STOP it did

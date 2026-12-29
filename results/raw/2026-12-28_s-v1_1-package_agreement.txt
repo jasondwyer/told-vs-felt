@@ -1,0 +1,136 @@
+# LOCK-s v1.1's package (version 4): the runner's monitor against the analyzer's replay on stand-in campaigns,
+# and the driver's and the analyzer's lock readers on three stand-in locks (agree_v1.py on package v4's
+# overlay); then the script as run.
+rel-138-quiet AGREE {'events': True, 'tail': True, 'counters': True, 'state': True} COMPLETE events 0 [] tail fire False
+rel-138-biased AGREE {'events': True, 'tail': True, 'counters': True, 'state': True} PAUSE events 0 [] tail fire (104, 138)
+rel-138-ceiling AGREE {'events': True, 'tail': True, 'counters': True, 'state': True} PAUSE events 1 [('fidelity-ceiling', ['identity-bound', 'fidelity-ceiling'], None)] tail fire False
+rel-172-quiet AGREE {'events': True, 'tail': True, 'counters': True, 'state': True} COMPLETE events 0 [] tail fire False
+rel-172-biased (ruled 1) AGREE {'events': True, 'tail': True, 'counters': True, 'state': True} COMPLETE events 1 [('fidelity-binomial', [], (104, 160))] tail fire False
+rel-172-ceiling AGREE {'events': True, 'tail': True, 'counters': True, 'state': True} PAUSE events 1 [('fidelity-ceiling', ['identity-bound', 'fidelity-ceiling'], None)] tail fire False
+nats-138-quiet AGREE {'events': True, 'tail': True, 'counters': True, 'state': True} COMPLETE events 0 [] tail fire False
+nats-138-biased AGREE {'events': True, 'tail': True, 'counters': True, 'state': True} PAUSE events 0 [] tail fire (104, 138)
+nats-138-ceiling AGREE {'events': True, 'tail': True, 'counters': True, 'state': True} PAUSE events 1 [('fidelity-ceiling', ['identity-bound', 'fidelity-ceiling'], None)] tail fire False
+nats-172-quiet AGREE {'events': True, 'tail': True, 'counters': True, 'state': True} COMPLETE events 0 [] tail fire False
+nats-172-biased (ruled 1) AGREE {'events': True, 'tail': True, 'counters': True, 'state': True} COMPLETE events 1 [('fidelity-binomial', [], (104, 160))] tail fire False
+nats-172-ceiling AGREE {'events': True, 'tail': True, 'counters': True, 'state': True} PAUSE events 1 [('fidelity-ceiling', ['identity-bound', 'fidelity-ceiling'], None)] tail fire False
+AGREE 12 of 12
+lock backticked: driver accepts, analyzer accepts -- as expected
+lock prose line: driver accepts, analyzer refuses: it does not name G-FID-s's readable report by its path and sha256 -- as expected
+lock a rule line twice: driver refuses, analyzer refuses: its rule lines: the key fidelity_rule.tile twice (line 20) -- as expected
+LOCK READERS 3 of 3 as expected
+#
+# agree_v1.py (python -I -B agree_v1.py <overlay> <temp>):
+"""Runner and replay agree (LOCK-s v1.1; plan §8, "the analyzer battery"), version 1: stand-in campaigns written by
+the package's runner (the self-test's toy world at stage selftest, under a v1.1 rule) are replayed by the analyzer's
+``replay_monitors`` from their records alone; the replay's events (kind, launch index, also-fired, batch, scope),
+its tail batch, its counters and its state must equal the runner's report (its pauses, counters and binomial
+state). Cases: both branches (rel, nats), quiet and biased; a tile's fire (172 trials: main sessions 0 and 1
+sampled), ruled, then the tail's; the ceiling and the identity bound (a large bias), the first segment.
+Usage: python agree_v1.py <overlay root> <temp folder>"""
+import importlib.util
+import json
+import sys
+import tempfile
+from pathlib import Path
+
+WK, TMP = Path(sys.argv[1]), Path(sys.argv[2])
+sys.path.insert(0, str(WK))
+from valence_core.s import schema, selftest  # noqa: E402
+from valence_core.s.testing import CausalDouble  # noqa: E402
+
+spec = importlib.util.spec_from_file_location("s_analyze_overlay", WK / "scripts" / "s_analyze.py")
+A = importlib.util.module_from_spec(spec)
+sys.modules["s_analyze_overlay"] = A
+spec.loader.exec_module(A)
+SHA = "f" * 64
+R11, R11N = selftest.R11, selftest.R11N
+results = []
+
+
+def replay_of(store, rule, *, tail):
+    recs = store.load(repair=False).records
+    return A.replay_monitors(recs, rule, tail=tail), recs
+
+
+def runner_events(rep):
+    return [{k: p[k] for k in ("kind", "launch_index", "also_fired", "batch", "scope")} for p in rep["pauses"]
+            if not p["tail"]]
+
+
+def compare(name, rep, mon, *, tail_expected):
+    ev = [{k: e[k] for k in ("kind", "launch_index", "also_fired", "batch", "scope")} for e in mon["events"]]
+    tails = [p for p in rep["pauses"] if p["tail"]]
+    tb = tails[0]["batch"] if tails else None
+    ok = {"events": ev == runner_events(rep), "tail": (mon["tail_batch"] == tb) if tail_expected else True,
+          "counters": mon["counters"] == rep["counters"], "state": mon["state"] == rep["binomial_state"]}
+    results.append((name, all(ok.values()), ok, rep["end_state"], len(ev), tb is not None))
+    print(name, "AGREE" if all(ok.values()) else "DIFFER", ok, rep["end_state"], "events", len(ev),
+          [(e["kind"], e["also_fired"], None if e["batch"] is None else (e["batch"]["k"], e["batch"]["n"]))
+           for e in ev], "tail fire", tb is not None and (tb["k"], tb["n"]), flush=True)
+    if not all(ok.values()):
+        print("  runner:", json.dumps(runner_events(rep))[:400], json.dumps(rep["binomial_state"]),
+              json.dumps(rep["counters"]))
+        print("  replay:", json.dumps(ev)[:400], json.dumps(mon["state"]), json.dumps(mon["counters"]),
+              json.dumps(mon["tail_batch"]))
+
+
+with tempfile.TemporaryDirectory(dir=TMP) as tmp:
+    for rname, rule in (("rel", R11), ("nats", R11N)):
+        for fid_main, wname in (((0,) + tuple(range(2, 17)), "138"), (tuple(range(16)), "172")):
+            pl, seg, dirs, ident, dbl = selftest._world(fid_main=fid_main)
+            w = (pl, seg, dirs, dict(ident, fidelity_rule=dict(rule)), dbl)
+            lab = int(seg.label["Zone W6"][1])
+            for bname, bias in (("quiet", None), ("biased", 0.3)):
+                back = CausalDouble(fresh_bias=(lab, bias)) if bias else None
+                name = f"{rname}-{wname}-{bname}"
+                rep, store, _, _ = selftest._campaign(tmp, name, world=w, backend=back)
+                rulings = {}
+                while rep["end_state"] == "PAUSE" and any(not p["tail"] and p["ruling_sha256"] is None
+                                                          for p in rep["pauses"]) and len(rulings) < 5:
+                    for p in rep["pauses"]:
+                        if p["ruling_sha256"] is None and not p["tail"]:
+                            rulings[p["pause_id"]] = SHA
+                    rep, store, _, _ = selftest._campaign(tmp, name, world=w, backend=back, rulings=dict(rulings))
+                ended = rep["end_state"] in ("COMPLETE", "CAP") or any(p["tail"] for p in rep["pauses"])
+                mon, recs = replay_of(store, rule, tail=ended)
+                compare(name + (f" (ruled {len(rulings)})" if rulings else ""), rep, mon, tail_expected=ended)
+            # the ceiling and the identity bound: a large bias, the first segment (the stage pauses at the first)
+            back = CausalDouble(fresh_bias=(lab, 0.9))
+            name = f"{rname}-{wname}-ceiling"
+            rep, store, _, _ = selftest._campaign(tmp, name, world=w, backend=back)
+            mon, recs = replay_of(store, rule, tail=False)
+            compare(name, rep, mon, tail_expected=False)
+print("AGREE", sum(r[1] for r in results), "of", len(results))
+
+# the two readers of one lock: the driver's (rule_of_v11_lock, fidelity.py's parser) and the analyzer's
+# (lock_problems, its own parser), on stand-in locks over the real report's rule
+dspec = importlib.util.spec_from_file_location("s_sessions_overlay", WK / "scripts" / "s_sessions.py")
+D = importlib.util.module_from_spec(dspec)
+sys.modules["s_sessions_overlay"] = D
+dspec.loader.exec_module(D)
+rep_b = (WK / D.GFID_REPORT_REL).read_bytes()
+rr = json.loads(rep_b)["fidelity_rule"]
+
+
+def committed(rel):
+    return rep_b if rel == D.GFID_REPORT_REL else None
+
+
+asha = "a" * 64
+good = D._v11_standin(rr, [asha, "b" * 64]).decode("utf-8")
+prose = good.replace(f"`{D.GFID_REPORT_REL}`, `{D.GFID_REPORT_SHA256}`",
+                     f"{D.GFID_REPORT_REL} {D.GFID_REPORT_SHA256}")
+dup = good.replace("fidelity_rule.tile: 160\n", "fidelity_rule.tile: 160\nfidelity_rule.tile: 160\n")
+lock_rows = []
+for name, text, want_d, want_a in (("backticked", good, True, True), ("prose line", prose, True, False),
+                                   ("a rule line twice", dup, False, False)):
+    try:
+        d_ok = D.rule_of_v11_lock(text, committed) == rr
+    except SystemExit:
+        d_ok = False
+    a_probs = A.lock_problems(text, asha, rr)
+    ok = (d_ok, a_probs == []) == (want_d, want_a)
+    lock_rows.append(ok)
+    print(f"lock {name}: driver {'accepts' if d_ok else 'refuses'}, analyzer "
+          f"{'accepts' if not a_probs else 'refuses: ' + a_probs[0]} -- {'as expected' if ok else 'NOT AS EXPECTED'}")
+print("LOCK READERS", sum(lock_rows), "of", len(lock_rows), "as expected")

@@ -28,6 +28,16 @@ PINs (Code's readings, pending the seat until LOCK-s v0.1 carries them; K3, K4 a
     at once; the binomial's tile is TILE trials (re-computed reads), evaluated at its last trial, and the stage's
     tail, the trials after the last closed tile, is evaluated when no read remains to launch (the units done, or the
     cap spent). Kinds are ordered by ``schema.PAUSE_KINDS``.
+  * LOCK-s v1.1 (the seat's raw of 2026-12-27, §3, with its answers on the false pauses; the identity's rule in
+    v1.1's form, ``fidelity.Rule``) -- the campaign's monitors read the rule: a trial above the branch's tolerance on
+    its level (a non-finite trial counts in the tile and is above nothing); ``fidelity-ceiling`` on a trial's
+    absdiff or a re-run's margin difference whose level passes C, strictly; ``identity-bound`` on a record with an
+    identity block whose absdiff is missing or whose level passes C; the tile's clusters ``fidelity.cluster_key``'s,
+    each (m, k), the tile firing iff its exact beta-binomial tail is at most alpha; the tail the same at COMPLETE
+    and CAP. The batch, the scope and the pause are v1.0's; the binomial state counts ``above`` in place of
+    ``exceed_tau`` and, as v1.0's, holds of the open tile only its reads and its trials (a resume rebuilds the tile
+    from the records). The identity block's bound is the identity's ``identity_bound``. With v1.0's rule (the stages
+    before v1.1), every monitor is v1.0's, unchanged.
   * PAUSES AND RULINGS -- one call (a read, a read pair, or a re-run pair and its check pair) that fires is one
     pause: its first fired record's launch index, its kind the first fired, the rest ``also_fired``, the binomial's
     batch from whichever record closed a tile, and its scope (K4: the unit's arms for a read's fire; the arms with a
@@ -79,11 +89,11 @@ import numpy as np
 from ..adapters.base import Injection
 from ..m import resume as m_resume
 from ..m.keys import stream_known_answer
-from . import guard, primitive, schema
+from . import fidelity, guard, primitive, schema
 from .records import RecordStop, Store
 from .session import Segments, Session, SessionError, rebuild
 
-REPORT_SCHEMA = "s-report-v2"                      # the seat's amendment 2 (2026-12-05): with N2's count
+REPORT_SCHEMA = "s-report-v3"                      # LOCK-s v1.1: v2's keys; the state under v1.1's rule counts above
 END_STATES = ("COMPLETE", "PAUSE", "CAP")
 FINAL_STATES = ("COMPLETE", "CAP")                 # the end states that refuse a further invocation (N5; note 5)
 RECORD_BORNE = ("nonfinite", "round5-mismatch", "fidelity-ceiling", "identity-bound", "fidelity-binomial")
@@ -116,7 +126,8 @@ class Monitors:
     batch's first and last launch index its first and last trial's; ``tile_reads`` counts the reads launched since
     the last evaluation, descriptive only. A re-run record whose margin differs from its master's by more than the
     ceiling fires ``fidelity-ceiling`` (Q3 (c)); a re-run is no trial. A kind in ``counting`` is tallied and never
-    returned as fired (G-FID-s, the seat's Q5): its batch is no pause's."""
+    returned as fired (G-FID-s, the seat's Q5): its batch is no pause's. With ``rule`` (LOCK-s v1.1's, a
+    ``fidelity.Rule``), the ceiling, the identity bound and the tile are the rule's (``_observe_rule``)."""
     counting: frozenset = frozenset()
     tile: int = schema.TILE
     p0_count: int = schema.P0_COUNT
@@ -134,8 +145,12 @@ class Monitors:
     tile_last: int | None = None
     tile_arms: set = field(default_factory=set)
     counters: dict = field(default_factory=lambda: {k: 0 for k in schema.PAUSE_KINDS})
+    rule: object = None                                 # a fidelity.Rule (LOCK-s v1.1), or None (v1.0's monitors)
+    tile_clusters: dict = field(default_factory=dict)   # under a rule: the open tile's cluster key -> [m, k]
 
     def observe(self, rec: Mapping, *, mismatch: bool = False) -> tuple[list, dict | None]:
+        if self.rule is not None:
+            return self._observe_rule(rec, mismatch)
         kinds: list = []
         f = rec["fidelity"]
         if not rec["finite"] or (f is not None and not f["finite"]):
@@ -164,18 +179,64 @@ class Monitors:
                 batch = self.evaluate(rec["arm"])
                 if batch is not None:
                     kinds.append("fidelity-binomial")
+        return self._fired(kinds, batch)
+
+    def _fired(self, kinds: list, batch: dict | None) -> tuple[list, dict | None]:
         kinds = [k for k in schema.PAUSE_KINDS if k in kinds]
         for k in kinds:
             self.counters[k] += 1
         fired = [k for k in kinds if k not in self.counting]
         return fired, (batch if "fidelity-binomial" in fired else None)
 
+    def _observe_rule(self, rec: Mapping, mismatch: bool) -> tuple[list, dict | None]:
+        """LOCK-s v1.1's monitors (the class docstring above runner.py's): levels against C, strictly; the trial's
+        flag the branch's; the open tile's clusters (m, k)."""
+        rule = self.rule
+        kinds: list = []
+        f = rec["fidelity"]
+        if not rec["finite"] or (f is not None and not f["finite"]):
+            kinds.append("nonfinite")
+        if mismatch:
+            kinds.append("round5-mismatch")
+        a = None if f is None else f["absdiff"]
+        md = (rec.get("check") or {}).get("margin_absdiff")
+        if (a is not None and rule.over_c(a)) or (md is not None and rule.over_c(md)):
+            kinds.append("fidelity-ceiling")
+        if rec["identity"] is not None and (a is None or rule.over_c(a)):
+            kinds.append("identity-bound")
+        self.tile_reads += 1
+        batch = None
+        if f is not None:
+            fin = bool(rec["finite"]) and bool(f["finite"]) and a is not None
+            above = fin and rule.above(a, f["scale"])
+            self.trials += 1
+            self.tile_trials += 1
+            self.tile_arms.add(rec["arm"])
+            if self.tile_first is None:
+                self.tile_first = rec["launch_index"]
+            self.tile_last = rec["launch_index"]
+            mk = self.tile_clusters.setdefault(fidelity.cluster_key(rec), [0, 0])
+            mk[0] += 1
+            if above:
+                mk[1] += 1
+                self.exceed += 1
+                self.tile_exceed += 1
+            if self.tile_trials >= rule.tile:
+                batch = self.evaluate(rec["arm"])
+                if batch is not None:
+                    kinds.append("fidelity-binomial")
+        return self._fired(kinds, batch)
+
     def evaluate(self, at_arm: str | None = None) -> dict | None:
         """One evaluation of the tile; a fire's scope is the arms with a trial in it and, as n's SCOPE adds, the arm
-        of the read it fired at."""
+        of the read it fired at. Under a rule the tile fires iff its clusters' exact tail is at most alpha."""
         self.evaluations += 1
         batch = None
-        if binom_tail(self.tile_exceed, self.tile_trials, self.p0_count / self.p0_n) <= self.alpha:
+        if self.rule is not None:
+            hot = self.rule.fires(self.tile_clusters)
+        else:
+            hot = binom_tail(self.tile_exceed, self.tile_trials, self.p0_count / self.p0_n) <= self.alpha
+        if hot:
             self.fires += 1
             arms = set(self.tile_arms) | ({at_arm} if at_arm else set())
             batch = {"first_launch_index": self.tile_first, "last_launch_index": self.tile_last,
@@ -183,9 +244,13 @@ class Monitors:
         self.tile_reads = self.tile_trials = self.tile_exceed = 0
         self.tile_first = self.tile_last = None
         self.tile_arms = set()
+        self.tile_clusters = {}
         return batch
 
     def state(self) -> dict:
+        if self.rule is not None:                       # v1.1: the trials above the branch's tolerance
+            return {"trials": self.trials, "above": self.exceed, "evaluations": self.evaluations,
+                    "fires": self.fires, "tile_reads": self.tile_reads, "tile_trials": self.tile_trials}
         return {"trials": self.trials, "exceed_tau": self.exceed, "evaluations": self.evaluations,
                 "fires": self.fires, "tile_reads": self.tile_reads, "tile_trials": self.tile_trials}
 
@@ -249,6 +314,11 @@ class Runner:
                 or inp.identity["cap_ms"] == schema.STANDIN_CAP_MS):
             raise RecordStop("a stage of record refuses the package's stand-ins (Q1 (ii)): its weights are the box's "
                              "pin and its cap the lock's")
+        fr = inp.identity["fidelity_rule"]
+        if inp.identity["stage"] == "campaign" and fr == schema.STANDIN_RULE:
+            raise RecordStop("the campaign refuses the package's stand-in rule: its rule is G-FID-s's, as LOCK-s "
+                             "v1.1 carries it")
+        rule = None if fr == schema.FIDELITY_RULE_V10 else fidelity.Rule.of(fr)
         if not m_resume.same_json(dict(inp.identity), dict(inp.store.identity)):      # N1: one identity, both held
             raise RecordStop("the runner's identity is not the store's (N1): a stage starts under one identity")
         bad = stream_known_answer()
@@ -258,7 +328,9 @@ class Runner:
         self.ident = inp.identity
         self.cap_ms = inp.identity["cap_ms"]               # C-1 (b): the identity's cap, never a caller's
         self.inj = injections(inp.identity, inp.directions)
-        self.mon = Monitors(counting=GFID_COUNTED if inp.identity["stage"] in schema.GFID_STAGES else frozenset())
+        self.mon = Monitors(counting=GFID_COUNTED if inp.identity["stage"] in schema.GFID_STAGES else frozenset(),
+                            rule=rule)
+        self.bound = fr["identity_bound"]                  # the identity block's bound: v1.0's 0.25, or v1.1's C
         self.records: list = []
         self.by_id: dict = {}
         self.hashes: dict = {}
@@ -401,16 +473,16 @@ class Runner:
                 rspec = primitive.ReadSpec(unit["unit_id"], arm, d, ri, self.inj[d], check_of_master=True,
                                            rerun=True)
                 out += primitive.read_pair(self.inp.backend, sess, rspec, ls, lu, self._capture_layers(arm, ri),
-                                           fidelity_reason=None, identity_bound=schema.C_BOUND,
+                                           fidelity_reason=None, identity_bound=self.bound,
                                            launch_index=launch_index, clock=self.inp.clock)
             spec = primitive.ReadSpec(unit["unit_id"], arm, d, ri, self.inj[d], check_of_master=check)
             return out + primitive.read_pair(self.inp.backend, sess, spec, ls, lu, self._capture_layers(arm, ri),
-                                             fidelity_reason=reason, identity_bound=schema.C_BOUND,
+                                             fidelity_reason=reason, identity_bound=self.bound,
                                              launch_index=launch_index + len(out), clock=self.inp.clock)
         reason = schema.FIDELITY_REASON[self.ident["stage"]] if self._sampled(arm, sess.index) else None
         spec = primitive.ReadSpec(unit["unit_id"], arm, d, ri, None)
         return [primitive.read_single(self.inp.backend, sess, spec, ls, lu, fidelity_reason=reason,
-                                      identity_bound=schema.C_BOUND, launch_index=launch_index,
+                                      identity_bound=self.bound, launch_index=launch_index,
                                       clock=self.inp.clock)]
 
     def _advance(self, sess: Session, ri: int, rec_of_record: Mapping | None, master_roles: Sequence[str] | None):

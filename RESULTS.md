@@ -21,6 +21,99 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-28 — **s — step 11: LOCK-s v1.1's BUILD, on the PI's routing of 2026-12-28 (the seat's answers to Q1–Q4):
+  the rule's module, the identity and report forms under it, the monitor's tile of clusters, the guard over v1.0's
+  archive, the driver's form v1.1 with `aside` and `gfid-rederive --out`, and the analyzer restated. Seven files
+  change and one is new, beside this entry and its raws; the package's sha256 moves from `14b81969…f726` to
+  `4c9baf41…e6a4`, its closure's stays `287b112e…7d89`. This is the package's version 4; versions 1 to 3 stayed in
+  scratch. The self-test passes whole (721 checks; 571 before) and so does the analyzer's battery (202; 175 before);
+  the mutation passes on this version's bytes left no mutant standing (56, 37 and 12, below). Laptop only and
+  model-free: nothing ran on a model, the pod or the volume, nor on G-FID-s's records or v1.0's. No blind file was
+  opened, hashed or searched; 26 commands held a closed folder's name as text, and ten listings read more names than
+  they needed (below).**
+  - **The authority.** The PI's routing, "Route as given" (`results/raw/2026-12-28_s-gfid-numbers_pi-routing.md`,
+    `52966907…1495`), in the notes commit `8583a7e` with the seat's answers (`50e163eb…90c0`) to Code's block
+    (`b4108956…b1f1`): Q1 yes to both (the first branch with its numbers; the first case of §4.3 of the ruling of
+    2026-12-26, `c1897765…c85f`: pause 0 the rule's calibration, the campaign's records never read for it); Q2 (a),
+    A9's TAU/4 row on the raw flag, descriptive; Q3 (a), on four terms (the build: `gfid-rederive --out`); Q4, (a) to
+    (g) stand, with notes for the lock's draft on (a), (c) and (f).
+  - **By file** (sha256 before → in the build; lines):
+    - `valence_core/s/fidelity.py` (new, `fb702bf2…db04`; 370): the rule — levels half-up on the float's exact value,
+      flag and C strictly on levels, the cluster key (group, plan set, session), each cluster's exact law and the
+      tile's exact tail against α, v1.1's parser;
+    - `schema.py` (`ac532e39…c0aa` → `14349fd8…2617`; 753 → 836): s-identity-v4 carrying the rule, its form check;
+      v1.0's form refused at the campaign; the identity bound from the identity;
+    - `runner.py` (`929dd4d5…6e4d` → `89664f59…e663`; 602 → 674): s-report-v3; the monitor under the rule (its tile of
+      clusters, the tail at COMPLETE and CAP, its state); v1.0's monitor kept for its stages;
+    - `guard.py` (`ea764a6d…638f` → `ed09117a…80e4`; 138 → 156): v1.0's archive refused at every stage;
+    - `gfid.py` (`044452fd…1efe` → `d931682a…48b3`; 657 → 505): the arithmetic moved to fidelity.py, re-exported;
+    - `selftest.py` (`a171ff9f…e1c0` → `93e24291…00bc`; 2,030 → 2,485): the cases below;
+    - `scripts/s_sessions.py` (`52e918f9…160c` → `27b0c6a1…8da7`; 3,329 → 4,270): the campaign's form v1.1 (the lock
+      read by v1.1's part alone, its rule checked against G-FID-s's report), `aside`, and `gfid-rederive --out FILE`
+      (the 56 records files, stage report and tables held to the chain's list of record first; the report written to a
+      new FILE outside the repository, read back, compared byte for byte; the tables in memory; the bare word EQUAL or
+      DIFFERS; a refusal with no count or path, nothing written);
+    - `scripts/s_analyze.py` (`a3708492…d593` → `ffac183f…3176`; 4,915 → 5,608): restated by a subagent from the forms
+      note (`analyzer-brief.md`) and the seat's two raws of 2026-12-27 (`edad764b…21f2` §3; `d5715655…133f` §2 and
+      §3), never shown fidelity.py; it imports none of fidelity, gfid or runner; Code reviewed its new code.
+  - **The rule** is read by named field from G-FID-s's readable report of record, `data/s/gfid/gfid_report.json`
+    (`5c08e1fc…198c`): branch rel, TAU 0.017883544377937845, C 0.3125, α 1/3100, tiles of 160 trials, each group's p0
+    and ρ. The code takes either branch; the campaign refuses a rule unlike the report's.
+  - **The 31 thresholds,** the count at which each tile of the campaign's run order fires (`thresholds.txt`): 44 44 44
+    42 40 40 40 40 40 40 36 36 36 37 37 36 37 37 36 36 37 37 36 37 37 36 37 37 36 36 30. By the account of n-build,
+    the session that built the package, they were written down before it opened the block's §2, whose table they
+    match; the seat's list and the coordinating session's are the same, one by one; they are a known answer in the
+    self-test.
+  - **Tests.** The self-test: of the 571 before, 554 kept by name and 17 reworded for v1.1, each beside its successor
+    (`selftest-vs-base.txt`); 150 new, `gfid-rederive`'s among them. The battery: of the 175 before, 163 kept, 11
+    reworded, 1 replaced (the plain binomial tail, by the clusters' exact law); 27 new. Runner and replay agree on 12
+    of 12 stand-in campaigns; the driver's and the analyzer's lock readers did as expected on 3 of 3 stand-in locks,
+    one of which, naming G-FID-s's report without backticks, the driver accepts and the analyzer refuses
+    (`agreement.txt`). G-FID-s's six stand-in runs, derived again through the package, give the readable reports and
+    tables that G-FID-s's own package (its kit v4) gave, byte for byte; the sixth's stage report differs in its two
+    form names alone (`standin-runs.txt`). The command `gfid-rederive`, run 11 times by the coordinating session in a
+    throwaway repository with no closed folder, ended each time as it should, at the latest at the records, which were
+    not there (`review-mutation.txt` §4).
+  - **Mutation passes.** On this version, each after a null mutant that passed whole: the package's, 56 of 56
+    (`mutation.txt` §1: version 1's 27, one re-aimed at the new text; eight on version 2's new cases; 15 on
+    `gfid-rederive --out`; six for the coordinating session's survivors, two of its 34 on version 1, four for its
+    three on version 3); the coordinating session's own, 37 of 37 (`review-mutation.txt` §2). On the analyzer, whose
+    bytes are version 2's: Code's check of the battery, its null passed whole, 12 of 12, one of them not applied at
+    first, then re-aimed and run alone (`mutation.txt` §3); the restating subagent's own, 21 of 21 by its report, not
+    re-run (§6). Earlier passes (`mutation.txt` §5): `resume_without_tile` survived version 1's first; an added case
+    now kills it.
+  - **Declared.** `aside`'s count: the ruling of 2026-12-26 (`c1897765…c85f`, §4.4) has "the list of record's 6 files
+    and the report", and Code's plan of 2026-12-28 (`0f880461…7388`, scratch, §6 and §9) "7 of 7" after it; the 6
+    lines of v1.0's list are the store's 5 files and the report itself (the coordinating session's count; n-build did
+    not open the list), so the real end line reads "ASIDE 6 of 6"; the stand-in holds 7. The four NOT-RUN Clock causes
+    still name LOCK-s v1.0, which met D_s. Two places in `s_analyze.py` (a comment and the text of reading A9) still
+    give Q2 "at Code's default", which the seat's answer (a) is; the comment still says "If the seat rules".
+    `fidelity.py`'s head still calls "strikable" the reading that a re-run's margin difference is compared with C on
+    levels, strictly: the block's §3 (d), which the seat's Q4 lets stand. Commands that held a closed folder's name as
+    text, by one scan of each session's transcript from `86779db` on: n-build 18, the coordinating session 7, the pod
+    session none, the blind check 1. They wrote drafts, tests or notes in which the name stands, told a search to
+    leave such paths out, or looked for it in Code's own files; none gave a path into the repository's closed folders.
+    Listings that read more names than they needed, for the seat: of `results/raw`, filtered in process to open files,
+    n-build three and the coordinating session three; of `data/s/` at HEAD, n-build one, which printed the two closed
+    folders' names and nothing in them; of a stand-in clone's index, the coordinating session three, for a count of
+    the paths left out. No closed file's name was printed by these. Open files whose text names closed ones (the
+    driver, `.gitignore`, this log) were read and printed as always.
+  - **Held:** the re-derivation, in its own window after this commit, on the coordinating session's grant (DIFFERS a
+    STOP). After its EQUAL, LOCK-s v1.1's text; then its values-check and the seat's read; then its commit, on the
+    PI's word, with `aside` run in a window just before it. Then G-ANL-s's re-run and launch set v3. Sitting 3 is on
+    the PI's word, the price first.
+  - **The values-check** (one blind subagent, read-only, which wrote no file), in two passes on drafts with the PI's
+    words, the date and the count of commands still blank. The first: ten points, one wrong (what the lock readers
+    agreed on), two unsupported, seven of wording, 158 items confirmed by its own count; all ten taken. The second, on
+    the corrections: six, none wrong, one unsupported, five of wording; all taken. The blanks and the last fixes were
+    checked by the coordinating session alone. Its two reports, with what was done with each point: `values-check.md`
+    (`7ca35888…5c7c`, 84 lines).
+  - **Raws** (`results/raw/2026-12-28_s-v1_1-package_` + the name): `selftest.txt` (`4a8b8c18…c7d4`, 722 lines),
+    `selftest-vs-base.txt` (`96a9d9b1…4978`, 41 lines), `analyzer-battery.txt` (`64ea20f7…8563`, 204 lines),
+    `mutation.txt` (`a7d62c12…96cd`, 599 lines), `agreement.txt` (`6f6a54d0…c5bf`, 136 lines), `standin-runs.txt`
+    (`19cf90a0…a984`, 23 lines), `thresholds.txt` (`b8e22315…8697`, 34 lines), `hashes.txt` (`fcf460c1…7c7f`, 13
+    lines), `analyzer-brief.md` (`b3a851dd…8060`, 87 lines), `review-mutation.txt` (`162787f0…14f3`, 353 lines).
+
 - 2026-12-28 — **s — step 11: the seat's answers on G-FID-s's numbers, routed by the PI: "Route as given". The rule's
   first branch, and the numbers as computed: Code drafts LOCK-s v1.1.** Notes only; no blind file was opened.
   - **The PI's words, the authority:** `results/raw/2026-12-28_s-gfid-numbers_pi-routing.md` (`52966907…1495`).

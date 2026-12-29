@@ -1,0 +1,599 @@
+# LOCK-s v1.1's package (version 4): the mutation passes
+#
+# 1. The package's pass, version 7, on package v4's overlay: each mutant one exact replacement in one file of a
+#    fresh copy of the overlay, then the whole self-test (the package's and the driver's); the null mutant
+#    first, alone, then the others over four workers in parallel, each its own copy and temporary folder, the
+#    lines joined in the mutants' order. Per mutant: its outcome, the FAIL count, the self-test's last line,
+#    and its first FAIL line. Version 6's 52 mutants unchanged, then four new ones, each switching off one
+#    refusal of gfid-rederive before the report (section 7).
+null PASS-WHOLE rc=0 fails=0 | SELFTEST: ALL PASS (721 of 721)
+level_floor KILLED rc=4 fails=13 | SELFTEST: 13 FAILED (708 of 721 passed)
+    FAIL gfid (a): levels -- the nearest 1/128, a midpoint going up, exact: 0, 1/256 (a midpoint: up), just below it, 1/128, 3/256 (a midpoint: up), just below it, 0.25
+level_ceil KILLED rc=4 fails=15 | SELFTEST: 15 FAILED (706 of 721 passed)
+    FAIL gfid (a): levels -- the nearest 1/128, a midpoint going up, exact: 0, 1/256 (a midpoint: up), just below it, 1/128, 3/256 (a midpoint: up), just below it, 0.25
+level_half_even KILLED rc=4 fails=12 | SELFTEST: 12 FAILED (709 of 721 passed)
+    FAIL gfid (a): levels -- the nearest 1/128, a midpoint going up, exact: 0, 1/256 (a midpoint: up), just below it, 1/128, 3/256 (a midpoint: up), just below it, 0.25
+over_c_ge KILLED rc=4 fails=4 | SELFTEST: 4 FAILED (717 of 721 passed)
+    FAIL fidelity: C on levels, strict (reading (c)) -- C = 40/128 is not above C, 41/128 is; the raw band (C, C + 1/256) is silent (0.3125 + 1/512, and the float below 81/256), C + 1/256 = 81/256 rounds up and fires
+nats_ge KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL fidelity: nats (the second branch) -- a level equal to TAU_abs (5/128) is not above, one more is; the tie 11/256 rounds up to 6 (above, whatever the scale), the float below it to 5 (not)
+rel_ge KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (719 of 721 passed)
+    FAIL gfid (b): level/scale equal to TAU is not above it (strict); the next level is; the raw count's float comparison is the records' own
+above_raw KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL fidelity: rel (the first branch) on levels -- at scale 1 a trial at 2/128 is not above TAU and one at 3/128 is; a raw absdiff of 0.0179 (raw rel above TAU, level 2) is not above on levels
+over_c_raw KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (718 of 721 passed)
+    FAIL fidelity: C on levels, strict (reading (c)) -- C = 40/128 is not above C, 41/128 is; the raw band (C, C + 1/256) is silent (0.3125 + 1/512, and the float below 81/256), C + 1/256 = 81/256 rounds up and fires
+cluster_no_group KILLED rc=4 fails=12 | SELFTEST: 12 FAILED (555 of 567 passed)
+    FAIL gfid: its section ran to its end -- KeyError: 'main'
+cluster_no_plan_set KILLED rc=4 fails=8 | SELFTEST: 8 FAILED (623 of 631 passed)
+    FAIL gfid: its section ran to its end -- IndexError: tuple index out of range
+cluster_no_session KILLED rc=4 fails=9 | SELFTEST: 9 FAILED (622 of 631 passed)
+    FAIL gfid: its section ran to its end -- IndexError: tuple index out of range
+alpha_1_100 KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (719 of 721 passed)
+    FAIL fidelity: the tile fires iff P(K >= k) <= alpha, exactly -- at alpha = P it fires, at alpha just below P (P just above alpha) it does not; alpha is 1/3100 exactly
+tile_159 KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (718 of 721 passed)
+    FAIL fidelity: the tile closes at its 160th trial, not its 159th: no evaluation before it; 160 trials above fire, the batch v1.0's form (k and n the tile's, its arms with the read's)
+tile_161 KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (718 of 721 passed)
+    FAIL fidelity: the tile closes at its 160th trial, not its 159th: no evaluation before it; 160 trials above fire, the batch v1.0's form (k and n the tile's, its arms with the read's)
+fires_lt KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL fidelity: the tile fires iff P(K >= k) <= alpha, exactly -- at alpha = P it fires, at alpha just below P (P just above alpha) it does not; alpha is 1/3100 exactly
+rho_ignored KILLED rc=4 fails=5 | SELFTEST: 5 FAILED (716 of 721 passed)
+    FAIL gfid: the cluster's beta-binomial equals its definition (m 1, 2, 9, 17; rho 0.0001 to 0.9999); the binomial at rho 0; the limit at rho 1, all or none (reading (c))
+p0_raw_counts KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (718 of 721 passed)
+    FAIL fidelity: at rho 0 the convolution over clusters is one binomial -- 100 and 60 unsteered trials, 30 above: the exact binomial tail of 160
+no_tail_at_cap KILLED rc=4 fails=4 | SELFTEST: 4 FAILED (717 of 721 passed)
+    FAIL runner: the stage's tail is evaluated at CAP too -- {"schema": "s-report-v3", "identity": {"schema": "s-identity-v4", "unit": "s", "stage": "selftest", "record_schema": "s-read-v2", "spec_sha256": "4a9ab6a70edff49299fd33a2334d5fa025787
+resume_without_tile KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL fidelity: a resume after the open tile's last trial above (a crash after the call holding it, the trials run after the resume none above) fires the tail as one invocation does: its clusters are the records', not the resumed invocation'
+parser_takes_duplicate KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (719 of 721 passed)
+    FAIL fidelity: the parser refuses a key twice -- did not raise
+v10_form_accepted KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL fidelity: check_identity refuses v1.0's rule at the campaign, by name -- did not raise
+reader_whole_file KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (545 of 548 passed)
+    FAIL fidelity: its section ran to its end -- FidelityError: fidelity_rule.tolerance_unit twice
+none_path_changed KILLED rc=4 fails=5 | SELFTEST: 5 FAILED (716 of 721 passed)
+    FAIL runner: a tile closing on a pair whose shadow fired keeps its batch and scope -- {"pause_id": 0, "kind": "fidelity-ceiling", "launch_index": 0, "also_fired": ["identity-bound", "fidelity-ceiling"], "batch": null, "scope": ["A", "B"], "
+driver_rule_unchecked KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (719 of 721 passed)
+    FAIL box: LOCK-s v1.1 -- the preparation refuses a rule unlike the report's (one group's rho)
+aside_blobs_unchecked KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL aside: refuses a blob at HEAD not the list's bytes; exit 2, nothing moved in the index or the working tree
+rederive_report_only KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (719 of 721 passed)
+    FAIL box: gfid-rederive -- the tables changed (the list re-made with them): DIFFERS; the file holds the report's bytes, alone (the tables compared in memory, never written)
+identity_bound_raw KILLED rc=4 fails=6 | SELFTEST: 6 FAILED (661 of 667 passed)
+    FAIL fidelity: its section ran to its end -- SchemaError: record A|valence|0|1|shadow: an unsteered re-computed read without its identity check
+tile_first_every_trial KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL fidelity: a fire's batch whole, its five keys (v1.0's form) -- a tile after a quiet one, opened by a read that is no trial, with reads that are no trials between its trials: its first and last launch index its first and last trial's (1
+archive_refusal_off KILLED rc=4 fails=13 | SELFTEST: 13 FAILED (708 of 721 passed)
+    FAIL guard (v1.1): a path under v1.0's archived store is refused at stage campaign, by the archive's message -- did not raise
+tile_arms_with_reads KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL fidelity: a fire's batch whole, its five keys (v1.0's form) -- a tile after a quiet one, opened by a read that is no trial, with reads that are no trials between its trials: its first and last launch index its first and last trial's (1
+tile_first_at_reads KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL fidelity: a fire's batch whole, its five keys (v1.0's form) -- a tile after a quiet one, opened by a read that is no trial, with reads that are no trials between its trials: its first and last launch index its first and last trial's (1
+tile_first_not_reset KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL fidelity: a fire's batch whole, its five keys (v1.0's form) -- a tile after a quiet one, opened by a read that is no trial, with reads that are no trials between its trials: its first and last launch index its first and last trial's (1
+archive_lexical_only KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (718 of 721 passed)
+    FAIL guard (v1.1): the campaign's path under its own store, through a link into the archived store, is refused (the path as resolved) -- did not raise
+archive_resolved_only KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (718 of 721 passed)
+    FAIL guard (v1.1): a path written under the archived store, the store a link to elsewhere, is refused at the campaign (the path as written) -- did not raise
+archive_root_written_only KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL guard (v1.1): with data/s reached through a link, a path under the archived store written in the link's resolved form is refused at the campaign (the root as S_ROOT resolves) -- did not raise
+archive_root_resolved_only KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL guard (v1.1): with data/s reached through a link, the archived report written through it, a link to elsewhere, is refused at the campaign (the root as S_ROOT is written) -- did not raise
+archive_prefix_match KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL guard (v1.1): a sibling sharing only the name's beginning is admitted at the campaign -- campaign_v1_0x/ and campaign_v1_01/ beside the archived store, campaign_v1_0.jsonl and campaign_v1_0.json.bak beside the archived report, the camp
+rederive_label_back KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL box: gfid-rederive's command -- the committed driver, package, report at its pin, list and spread list: exactly one line, EQUAL, exit 0, the file the committed report's bytes, alone; the report off its pin, the list not committed, --ou
+rederive_not_written KILLED rc=4 fails=4 | SELFTEST: 4 FAILED (717 of 721 passed)
+    FAIL box: gfid-rederive -- the toy run's readable report and tables re-derive EQUAL from its records and stage report, each in the list of record at its sha256; the report written to the new file, alone in its folder, holds the committed re
+rederive_write_not_exclusive KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (718 of 721 passed)
+    FAIL box: gfid-rederive -- the toy run's readable report and tables re-derive EQUAL from its records and stage report, each in the list of record at its sha256; the report written to the new file, alone in its folder, holds the committed re
+rederive_tables_written KILLED rc=4 fails=4 | SELFTEST: 4 FAILED (717 of 721 passed)
+    FAIL box: gfid-rederive -- the toy run's readable report and tables re-derive EQUAL from its records and stage report, each in the list of record at its sha256; the report written to the new file, alone in its folder, holds the committed re
+rederive_exists_off KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (719 of 721 passed)
+    FAIL box: gfid-rederive's --out -- refused, its cause named with no path and no count: a file that exists (and a dangling link outside), a file in the repository, one there through a link out of it, one resolving into it through a link outs
+rederive_inside_off KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL box: gfid-rederive's --out -- refused, its cause named with no path and no count: a file that exists (and a dangling link outside), a file in the repository, one there through a link out of it, one resolving into it through a link outs
+rederive_resolves_off KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL box: gfid-rederive's --out -- refused, its cause named with no path and no count: a file that exists (and a dangling link outside), a file in the repository, one there through a link out of it, one resolving into it through a link outs
+rederive_folder_off KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL box: gfid-rederive's --out -- refused, its cause named with no path and no count: a file that exists (and a dangling link outside), a file in the repository, one there through a link out of it, one resolving into it through a link outs
+rederive_root_written_only KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL box: gfid-rederive's --out -- refused, its cause named with no path and no count: a file that exists (and a dangling link outside), a file in the repository, one there through a link out of it, one resolving into it through a link outs
+rederive_root_resolved_only KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL box: gfid-rederive's --out -- refused, its cause named with no path and no count: a file that exists (and a dangling link outside), a file in the repository, one there through a link out of it, one resolving into it through a link outs
+rederive_input_refusal_off KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL box: gfid-rederive -- a record changed, the list re-made with it: DIFFERS, the file there, alone, and not the report; the list not re-made: refused, naming no file and holding no count, nothing written
+rederive_count_back KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL box: gfid-rederive -- a record changed, the list re-made with it: DIFFERS, the file there, alone, and not the report; the list not re-made: refused, naming no file and holding no count, nothing written
+rederive_path_in_refusal KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL box: gfid-rederive's command -- the committed driver, package, report at its pin, list and spread list: exactly one line, EQUAL, exit 0, the file the committed report's bytes, alone; the report off its pin, the list not committed, --ou
+rederive_out_unchecked KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL box: gfid-rederive's command -- the committed driver, package, report at its pin, list and spread list: exactly one line, EQUAL, exit 0, the file the committed report's bytes, alone; the report off its pin, the list not committed, --ou
+rederive_out_optional KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL box: gfid-rederive's command -- the committed driver, package, report at its pin, list and spread list: exactly one line, EQUAL, exit 0, the file the committed report's bytes, alone; the report off its pin, the list not committed, --ou
+rederive_driver_refusal_off KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL box: gfid-rederive's command -- the committed driver, package, report at its pin, list and spread list: exactly one line, EQUAL, exit 0, the file the committed report's bytes, alone; the report off its pin, the list not committed, --ou
+rederive_closure_problems_off KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL box: gfid-rederive's command -- the committed driver, package, report at its pin, list and spread list: exactly one line, EQUAL, exit 0, the file the committed report's bytes, alone; the report off its pin, the list not committed, --ou
+rederive_closure_files_off KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL box: gfid-rederive's command -- the committed driver, package, report at its pin, list and spread list: exactly one line, EQUAL, exit 0, the file the committed report's bytes, alone; the report off its pin, the list not committed, --ou
+rederive_spread_pin_off KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+    FAIL box: gfid-rederive's command -- the committed driver, package, report at its pin, list and spread list: exactly one line, EQUAL, exit 0, the file the committed report's bytes, alone; the report off its pin, the list not committed, --ou
+#
+# 2. Its mutants, in the pass's order: name (file), the text replaced and the replacement, as Python literals
+level_floor (valence_core/s/fidelity.py)
+  replaced: 'return math.floor(Fraction(absdiff) * LEVEL_DEN + HALF)'
+  by:       'return math.floor(Fraction(absdiff) * LEVEL_DEN)'
+level_ceil (valence_core/s/fidelity.py)
+  replaced: 'return math.floor(Fraction(absdiff) * LEVEL_DEN + HALF)'
+  by:       'return math.ceil(Fraction(absdiff) * LEVEL_DEN)'
+level_half_even (valence_core/s/fidelity.py)
+  replaced: 'return math.floor(Fraction(absdiff) * LEVEL_DEN + HALF)'
+  by:       'return round(Fraction(absdiff) * LEVEL_DEN)'
+over_c_ge (valence_core/s/fidelity.py)
+  replaced: 'return level_num(x) > self.c_num'
+  by:       'return level_num(x) >= self.c_num'
+nats_ge (valence_core/s/fidelity.py)
+  replaced: 'else L > self.tau_abs_num'
+  by:       'else L >= self.tau_abs_num'
+rel_ge (valence_core/s/fidelity.py)
+  replaced: 'return Fraction(L, LEVEL_DEN) > TAU_F * Fraction(scale)'
+  by:       'return Fraction(L, LEVEL_DEN) >= TAU_F * Fraction(scale)'
+above_raw (valence_core/s/fidelity.py)
+  replaced: 'return level_rel_gt_tau(L, scale) if self.statistic'
+  by:       'return rel_gt_tau_raw(absdiff, scale) if self.statistic'
+over_c_raw (valence_core/s/fidelity.py)
+  replaced: 'return level_num(x) > self.c_num'
+  by:       'return Fraction(x) * LEVEL_DEN > self.c_num'
+cluster_no_group (valence_core/s/fidelity.py)
+  replaced: 'return (GROUP_OF[t["arm"]], schema.plan_set(t["arm"]), t["session"])'
+  by:       'return (schema.plan_set(t["arm"]), t["session"])'
+cluster_no_plan_set (valence_core/s/fidelity.py)
+  replaced: 'return (GROUP_OF[t["arm"]], schema.plan_set(t["arm"]), t["session"])'
+  by:       'return (GROUP_OF[t["arm"]], t["session"])'
+cluster_no_session (valence_core/s/fidelity.py)
+  replaced: 'return (GROUP_OF[t["arm"]], schema.plan_set(t["arm"]), t["session"])'
+  by:       'return (GROUP_OF[t["arm"]], schema.plan_set(t["arm"]))'
+alpha_1_100 (valence_core/s/fidelity.py)
+  replaced: 'Fraction(fr["alpha_exact"]), int(fr["tile"]),'
+  by:       'Fraction(1, 100), int(fr["tile"]),'
+tile_159 (valence_core/s/fidelity.py)
+  replaced: 'Fraction(fr["alpha_exact"]), int(fr["tile"]),'
+  by:       'Fraction(fr["alpha_exact"]), int(fr["tile"]) - 1,'
+tile_161 (valence_core/s/fidelity.py)
+  replaced: 'Fraction(fr["alpha_exact"]), int(fr["tile"]),'
+  by:       'Fraction(fr["alpha_exact"]), int(fr["tile"]) + 1,'
+fires_lt (valence_core/s/fidelity.py)
+  replaced: 'return self.tail(clusters) <= self.alpha'
+  by:       'return self.tail(clusters) < self.alpha'
+rho_ignored (valence_core/s/fidelity.py)
+  replaced: '    if r == 0:\n        nums, den = [math.comb'
+  by:       '    if r == 0 or True:\n        nums, den = [math.comb'
+p0_raw_counts (valence_core/s/fidelity.py)
+  replaced: 'tuple((g, p0_of(fr["groups"][g]["p0_count"] - 1, fr["groups"][g]["p0_n"] - 2),'
+  by:       'tuple((g, p0_of(fr["groups"][g]["p0_count"], fr["groups"][g]["p0_n"]),'
+no_tail_at_cap (valence_core/s/runner.py)
+  replaced: 'if end in ("COMPLETE", "CAP") and self.mon.tile_trials:'
+  by:       'if end in ("COMPLETE",) and self.mon.tile_trials:'
+resume_without_tile (valence_core/s/runner.py)
+  replaced: '        borne = [p for p in prior if p["kind"] in RECORD_BORNE and not p.get("tail")]'
+  by:       '        self.mon.tile_clusters = {}\n        borne = [p for p in prior if p["kind"] in RECORD_BORNE and not p.get("tail")]'
+parser_takes_duplicate (valence_core/s/fidelity.py)
+  replaced: '        if key in got:\n            raise FidelityError(f"fidelity_rule.{key} twice")\n'
+  by:       ''
+v10_form_accepted (valence_core/s/schema.py)
+  replaced: '        probs = fidelity_rule_problems(fr)\n        if probs:\n'
+  by:       '        probs = fidelity_rule_problems(fr)\n        if probs and fr != FIDELITY_RULE_V10:\n'
+reader_whole_file (valence_core/s/fidelity.py)
+  replaced: '    return lines[:at[0]]'
+  by:       '    return lines'
+none_path_changed (valence_core/s/runner.py)
+  replaced: 'rule = None if fr == schema.FIDELITY_RULE_V10 else fidelity.Rule.of(fr)'
+  by:       'rule = fidelity.Rule.of(schema.STANDIN_RULE) if fr == schema.FIDELITY_RULE_V10 else fidelity.Rule.of(fr)'
+driver_rule_unchecked (scripts/s_sessions.py)
+  replaced: '    if not m_resume.same_json(rep.get("fidelity_rule"), rule):'
+  by:       '    if False:'
+aside_blobs_unchecked (scripts/s_sessions.py)
+  replaced: '    if bad:\n        raise SystemExit(f"{bad} of {len(order)} blobs at HEAD'
+  by:       '    if False:\n        raise SystemExit(f"{bad} of {len(order)} blobs at HEAD'
+rederive_report_only (scripts/s_sessions.py)
+  replaced: '    tables_same = gfid.dumps_tables(derived["tables"]).encode("utf-8") == data[tables_n]'
+  by:       '    tables_same = True'
+identity_bound_raw (valence_core/s/schema.py)
+  replaced: '        bound = identity["fidelity_rule"]["identity_bound"]'
+  by:       '        bound = C_BOUND'
+tile_first_every_trial (valence_core/s/runner.py)
+  replaced: '            if self.tile_first is None:\n                self.tile_first = rec["launch_index"]\n            self.tile_last = rec["launch_index"]\n            mk = self.tile_clusters'
+  by:       '            self.tile_first = rec["launch_index"]\n            self.tile_last = rec["launch_index"]\n            mk = self.tile_clusters'
+archive_refusal_off (valence_core/s/guard.py)
+  replaced: '            if _within(q, root):\n                raise GuardStop(f"stage {stage} writes nothing under v1.0\'s archive'
+  by:       '            if False:\n                raise GuardStop(f"stage {stage} writes nothing under v1.0\'s archive'
+tile_arms_with_reads (valence_core/s/runner.py)
+  replaced: '        self.tile_reads += 1\n        batch = None\n        if f is not None:\n            fin = bool('
+  by:       '        self.tile_reads += 1\n        self.tile_arms.add(rec["arm"])\n        batch = None\n        if f is not None:\n            fin = bool('
+tile_first_at_reads (valence_core/s/runner.py)
+  replaced: '        self.tile_reads += 1\n        batch = None\n        if f is not None:\n            fin = bool('
+  by:       '        self.tile_reads += 1\n        if self.tile_first is None:\n            self.tile_first = rec["launch_index"]\n        batch = None\n        if f is not None:\n            fin = bool('
+tile_first_not_reset (valence_core/s/runner.py)
+  replaced: '        self.tile_first = self.tile_last = None\n        self.tile_arms = set()'
+  by:       '        self.tile_last = None\n        self.tile_arms = set()'
+archive_lexical_only (valence_core/s/guard.py)
+  replaced: '    for q in (Path(os.path.abspath(p)), p.resolve()):\n        for root in archive_roots():'
+  by:       '    for q in (Path(os.path.abspath(p)),):\n        for root in archive_roots():'
+archive_resolved_only (valence_core/s/guard.py)
+  replaced: '    for q in (Path(os.path.abspath(p)), p.resolve()):\n        for root in archive_roots():'
+  by:       '    for q in (p.resolve(),):\n        for root in archive_roots():'
+archive_root_written_only (valence_core/s/guard.py)
+  replaced: '    for s in (Path(os.path.abspath(S_ROOT)), S_ROOT.resolve()):\n        for r in (s / "ckpt" / "campaign_v1_0",'
+  by:       '    for s in (Path(os.path.abspath(S_ROOT)),):\n        for r in (s / "ckpt" / "campaign_v1_0",'
+archive_root_resolved_only (valence_core/s/guard.py)
+  replaced: '    for s in (Path(os.path.abspath(S_ROOT)), S_ROOT.resolve()):\n        for r in (s / "ckpt" / "campaign_v1_0",'
+  by:       '    for s in (S_ROOT.resolve(),):\n        for r in (s / "ckpt" / "campaign_v1_0",'
+archive_prefix_match (valence_core/s/guard.py)
+  replaced: '            if _within(q, root):\n                raise GuardStop(f"stage {stage} writes nothing under v1.0\'s archive'
+  by:       '            if str(q).startswith(str(root)):\n                raise GuardStop(f"stage {stage} writes nothing under v1.0\'s archive'
+rederive_label_back (scripts/s_sessions.py)
+  replaced: '    say(word)\n    return 0 if word == "EQUAL" else EXIT_STOP'
+  by:       '    say(f"GFID-REDERIVE {word}")\n    return 0 if word == "EQUAL" else EXIT_STOP'
+rederive_not_written (scripts/s_sessions.py)
+  replaced: '    with open(out, "xb") as f:\n        f.write(text)\n    same = out.read_bytes() == report_bytes and tables_same'
+  by:       '    same = text == report_bytes and tables_same'
+rederive_write_not_exclusive (scripts/s_sessions.py)
+  replaced: '    with open(out, "xb") as f:'
+  by:       '    with open(out, "wb") as f:'
+rederive_tables_written (scripts/s_sessions.py)
+  replaced: '    with open(out, "xb") as f:\n        f.write(text)\n'
+  by:       '    with open(out, "xb") as f:\n        f.write(text)\n    (out.parent / "tables.json").write_bytes(gfid.dumps_tables(derived["tables"]).encode("utf-8"))\n'
+rederive_exists_off (scripts/s_sessions.py)
+  replaced: '    if os.path.lexists(written):'
+  by:       '    if False:'
+rederive_inside_off (scripts/s_sessions.py)
+  replaced: '    if any(guard._within(written, r) for r in roots):'
+  by:       '    if False:'
+rederive_resolves_off (scripts/s_sessions.py)
+  replaced: '    if any(guard._within(resolved, r) for r in roots):'
+  by:       '    if False:'
+rederive_folder_off (scripts/s_sessions.py)
+  replaced: '    if not resolved.parent.is_dir():'
+  by:       '    if False:'
+rederive_root_written_only (scripts/s_sessions.py)
+  replaced: '    roots = (Path(os.path.abspath(base)), base.resolve())'
+  by:       '    roots = (Path(os.path.abspath(base)),)'
+rederive_root_resolved_only (scripts/s_sessions.py)
+  replaced: '    roots = (Path(os.path.abspath(base)), base.resolve())'
+  by:       '    roots = (base.resolve(),)'
+rederive_input_refusal_off (scripts/s_sessions.py)
+  replaced: '    if bad:\n        raise SystemExit("an input of the re-derivation is not the list of record\'s bytes")'
+  by:       '    if False:\n        raise SystemExit("an input of the re-derivation is not the list of record\'s bytes")'
+rederive_count_back (scripts/s_sessions.py)
+  replaced: '        raise SystemExit("an input of the re-derivation is not the list of record\'s bytes")'
+  by:       '        raise SystemExit(f"{int(bad)} of {len(need)} inputs are not the list of record\'s bytes")'
+rederive_path_in_refusal (scripts/s_sessions.py)
+  replaced: '            raise SystemExit("G-FID-s\'s readable report is not committed at HEAD at its pin")'
+  by:       '            raise SystemExit(f"{GFID_REPORT_REL} is not committed at HEAD at its pin ({GFID_REPORT_SHA256})")'
+rederive_out_unchecked (scripts/s_sessions.py)
+  replaced: '        dest = rederive_out(out, guard.REPO)\n'
+  by:       '        dest = Path(out)\n'
+rederive_out_optional (scripts/s_sessions.py)
+  replaced: '"gfid-rederive": (("out",), ())}'
+  by:       '"gfid-rederive": ((), ("out",))}'
+rederive_driver_refusal_off (scripts/s_sessions.py)
+  replaced: '        if env.driver() != env.committed("scripts/s_sessions.py"):\n            raise SystemExit("gfid-rederive runs only the committed driver: this driver is not HEAD\'s bytes")'
+  by:       '        if False:\n            raise SystemExit("gfid-rederive runs only the committed driver: this driver is not HEAD\'s bytes")'
+rederive_closure_problems_off (scripts/s_sessions.py)
+  replaced: '        if probs or dirty_paths(clo, env.committed):\n            raise SystemExit("gfid-rederive runs only the committed package and closure")'
+  by:       '        if dirty_paths(clo, env.committed):\n            raise SystemExit("gfid-rederive runs only the committed package and closure")'
+rederive_closure_files_off (scripts/s_sessions.py)
+  replaced: '        if probs or dirty_paths(clo, env.committed):\n            raise SystemExit("gfid-rederive runs only the committed package and closure")'
+  by:       '        if probs:\n            raise SystemExit("gfid-rederive runs only the committed package and closure")'
+rederive_spread_pin_off (scripts/s_sessions.py)
+  replaced: '        if ub is None or _sha256(ub) != schema.GFID_LISTS["spread"]:\n            raise SystemExit("the spread list is not committed at HEAD at its pin (schema.GFID_LISTS)")'
+  by:       '        if ub is None:\n            raise SystemExit("the spread list is not committed at HEAD at its pin (schema.GFID_LISTS)")'
+#
+# 3. Code's check of the analyzer's battery: each mutant one exact replacement in scripts/s_analyze.py of a
+#    fresh copy of the overlay, then the battery (s_analyze.py --selftest); the null mutant first. Version 1,
+#    then version 2 for the one anchor version 1 missed (written against an earlier text), re-aimed. The
+#    analyzer is package v2's bytes in this package.
+null PASS-WHOLE rc=0 fails=0 | 202/202 s_analyze battery checks pass
+anl_level_floor KILLED rc=4 fails=5 | 197/202 s_analyze battery checks pass
+    [FAIL] forms §4 (a): a level is floor(x × 128 + 1/2) on the float's exact value -- at the tie (2L + 1)/256 (L = 0, 3, 40) it rounds up to L + 1, the float below the tie to L, the float above it to L + 1; L/128 itself is level L
+anl_above_ge KILLED rc=4 fails=3 | 199/202 s_analyze battery checks pass
+    [FAIL] forms §4 (b), nats at its tie: a level equal to TAU_abs (3/128) is not above, one level more is; a raw absdiff short of the half-level (3/128 + 1/512) rounds to the tie, not above, and one at the half (7/256) rounds up, above [True, 
+anl_ceiling_ge KILLED rc=4 fails=5 | 197/202 s_analyze battery checks pass
+    [FAIL] R4 (Q3 (c)): a re-run and its check pair are one call -- one event, at the re-run whose margin differs from its master's beyond the ceiling's level (fidelity-ceiling; at C none), the check pair's round5-mismatch also-fired; a re-run'
+anl_cluster_no_session NOT-APPLIED (0 matches)
+anl_alpha_lt KILLED rc=4 fails=2 | 200/202 s_analyze battery checks pass
+    [FAIL] forms §4 (e) (raw 12-27b §3: the tile fires iff P(K ≥ k) ≤ α), compared exactly: five unsteered singletons all above give k 5 and P = (79/578)^5; with α that P the tail fires, with α 10^-40 below it (P just above α) it does not; unde
+anl_binomial_always KILLED rc=4 fails=8 | 194/202 s_analyze battery checks pass
+    [FAIL] R4 (raw 12-27b §3): at ρ = 1 a cluster's law is the two-point law -- K = m with chance p0 and 0 otherwise (m = 9, the valence p0 = 88/1090); it sums to exactly 1, its mean m p0
+anl_no_tail KILLED rc=4 fails=7 | 195/202 s_analyze battery checks pass
+    [FAIL] forms §4 (e) (raw 12-27b §3: the tile fires iff P(K ≥ k) ≤ α), compared exactly: five unsteered singletons all above give k 5 and P = (79/578)^5; with α that P the tail fires, with α 10^-40 below it (P just above α) it does not; unde
+anl_lock_whole KILLED rc=4 fails=2 | 200/202 s_analyze battery checks pass
+    [FAIL] forms §5: every read of the lock reads v1.1's part only, the text above v1.0's title line, held exactly once by stripped equality -- the stand-in's part is its v1.1 lines (v1.0's lock line and cap below it unread); v1.1's lines only 
+anl_r1_no_report KILLED rc=4 fails=2 | 200/202 s_analyze battery checks pass
+    [FAIL] R1 (forms §5): a campaign whose rule is in v1.1's form but is not G-FID-s's readable report's -- the random group's rho one ten-thousandth off, the package's stand-in rule -- is refused, that and nothing else [[], []]
+anl_p0_off KILLED rc=4 fails=5 | 197/202 s_analyze battery checks pass
+    [FAIL] R4 (raw 12-27b §3; forms §4 (f)): at ρ = 0 a cluster's law is Binomial(m, p0) exactly -- at m = 160 and the unsteered p0 = 79/578 each term is C(m, k) p0^k (1 − p0)^(m − k); the law sums to exactly 1, its mean m p0
+anl_identity_within KILLED rc=4 fails=2 | 200/202 s_analyze battery checks pass
+    [FAIL] forms §4 (c): a raw value in the open band (C, C + 1/256) is level 40 and fires nothing -- an unsteered trial whose identity block's raw within is False, a steered trial, a re-run's margin difference; at C + 1/256 each rounds up to l
+anl_rho_plain KILLED rc=4 fails=2 | 200/202 s_analyze battery checks pass
+    [FAIL] R4 (raw 12-27a §3, raw 12-27b §3): between 0 and 1 a cluster's law is BetaBinomial(m; a, b), a = p0 (1 − ρ)/ρ, b = (1 − p0)(1 − ρ)/ρ, ρ the rule's four decimals exactly (the random group's 0.0413 is 413/10000) -- at m = 34 its ratio 
+anl_cluster_no_session KILLED rc=4 fails=9 | 193/202 s_analyze battery checks pass
+    [FAIL] forms §4 (e) (raw 12-27b §3: the tile fires iff P(K ≥ k) ≤ α), compared exactly: five unsteered singletons all above give k 5 and P = (79/578)^5; with α that P the tail fires, with α 10^-40 below it (P just above α) it does not; unde
+#
+# 4. Its mutants
+anl_level_floor
+  replaced: '    return math.floor(Fraction(x) * LEVELS + Fraction(1, 2))'
+  by:       '    return math.floor(Fraction(x) * LEVELS)'
+anl_above_ge
+  replaced: '    return lv > (rn["tol"] * Fraction(f["scale"]) if rn["unit"] == "rel" else rn["tol"])'
+  by:       '    return lv >= (rn["tol"] * Fraction(f["scale"]) if rn["unit"] == "rel" else rn["tol"])'
+anl_ceiling_ge
+  replaced: '        if (ad is not None and level(ad) > rn["c"]) or (md is not None and level(md) > rn["c"]):'
+  by:       '        if (ad is not None and level(ad) >= rn["c"]) or (md is not None and level(md) >= rn["c"]):'
+anl_cluster_no_session
+  replaced: '    return FID_GROUP[rec["arm"]], ("R" if rec["arm"] in ("R_A", "R_B") else "main"), rec["session"]'
+  by:       '    return FID_GROUP[rec["arm"]], ("R" if rec["arm"] in ("R_A", "R_B") else "main"), 0'
+anl_alpha_lt
+  replaced: '        if p <= rn["alpha"]:'
+  by:       '        if p < rn["alpha"]:'
+anl_binomial_always
+  replaced: '        if rho == 0:\n            law = tuple(math.comb(m, k) * P ** k'
+  by:       '        if True:\n            law = tuple(math.comb(m, k) * P ** k'
+anl_no_tail
+  replaced: '    tail_batch = evaluate(None) if tail and tile["trials"] else None'
+  by:       '    tail_batch = None'
+anl_lock_whole
+  replaced: '    return "\\n".join(lines[:at[0]]) + "\\n" if len(at) == 1 else None'
+  by:       '    return text if len(at) == 1 else None'
+anl_r1_no_report
+  replaced: '        if g is not None and _canon(fr) != _canon(g):'
+  by:       '        if False:'
+anl_p0_off
+  replaced: '            "groups": {g: (Fraction(e["p0_count"], e["p0_n"]),'
+  by:       '            "groups": {g: (Fraction(e["p0_count"] + 1, e["p0_n"] + 2),'
+anl_identity_within
+  replaced: '        if r["identity"] is not None and (ad is None or level(ad) > rn["c"]):'
+  by:       '        if r["identity"] is not None and not r["identity"]["within"]:'
+anl_rho_plain
+  replaced: 'Fraction(round(e["rho"] * 10_000), 10_000))'
+  by:       'Fraction(e["rho"]))'
+anl_cluster_no_session
+  replaced: '    return FID_GROUP[rec["arm"]], S.plan_set(rec["arm"]), rec["session"]'
+  by:       '    return FID_GROUP[rec["arm"]], S.plan_set(rec["arm"]), 0'
+#
+# 5. The earlier passes, one line per mutant. Package v1's, on its 27 mutants (section 1's first 27, the
+#    re-derivation's tables mutant then aimed at package v1's text):
+#    pass 1, on the first overlay (resume_without_tile survived: its crash came before the tile's last trial
+#    above; the late-crash case was added):
+null PASS-WHOLE rc=0 fails=0 | SELFTEST: ALL PASS (701 of 701)
+level_floor KILLED rc=4 fails=13 | SELFTEST: 13 FAILED (688 of 701 passed)
+level_ceil KILLED rc=4 fails=15 | SELFTEST: 15 FAILED (686 of 701 passed)
+level_half_even KILLED rc=4 fails=12 | SELFTEST: 12 FAILED (689 of 701 passed)
+over_c_ge KILLED rc=4 fails=4 | SELFTEST: 4 FAILED (697 of 701 passed)
+nats_ge KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (700 of 701 passed)
+rel_ge KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (699 of 701 passed)
+above_raw KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (700 of 701 passed)
+over_c_raw KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (698 of 701 passed)
+cluster_no_group KILLED rc=4 fails=12 | SELFTEST: 12 FAILED (554 of 566 passed)
+cluster_no_plan_set KILLED rc=4 fails=8 | SELFTEST: 8 FAILED (619 of 627 passed)
+cluster_no_session KILLED rc=4 fails=8 | SELFTEST: 8 FAILED (619 of 627 passed)
+alpha_1_100 KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (700 of 701 passed)
+tile_159 KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (700 of 701 passed)
+tile_161 KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (700 of 701 passed)
+fires_lt KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (700 of 701 passed)
+rho_ignored KILLED rc=4 fails=4 | SELFTEST: 4 FAILED (697 of 701 passed)
+p0_raw_counts KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (699 of 701 passed)
+no_tail_at_cap KILLED rc=4 fails=4 | SELFTEST: 4 FAILED (697 of 701 passed)
+resume_without_tile SURVIVED rc=0 fails=0 | SELFTEST: ALL PASS (701 of 701)
+parser_takes_duplicate KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (699 of 701 passed)
+v10_form_accepted KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (700 of 701 passed)
+reader_whole_file KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (526 of 529 passed)
+none_path_changed KILLED rc=4 fails=5 | SELFTEST: 5 FAILED (696 of 701 passed)
+driver_rule_unchecked KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (699 of 701 passed)
+aside_blobs_unchecked KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (700 of 701 passed)
+rederive_report_only KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (699 of 701 passed)
+identity_bound_raw KILLED rc=4 fails=6 | SELFTEST: 6 FAILED (642 of 648 passed)
+#    pass 2, on the final overlay:
+null PASS-WHOLE rc=0 fails=0 | SELFTEST: ALL PASS (704 of 704)
+level_floor KILLED rc=4 fails=13 | SELFTEST: 13 FAILED (691 of 704 passed)
+level_ceil KILLED rc=4 fails=15 | SELFTEST: 15 FAILED (689 of 704 passed)
+level_half_even KILLED rc=4 fails=12 | SELFTEST: 12 FAILED (692 of 704 passed)
+over_c_ge KILLED rc=4 fails=4 | SELFTEST: 4 FAILED (700 of 704 passed)
+nats_ge KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (703 of 704 passed)
+rel_ge KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (702 of 704 passed)
+above_raw KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (703 of 704 passed)
+over_c_raw KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (701 of 704 passed)
+cluster_no_group KILLED rc=4 fails=12 | SELFTEST: 12 FAILED (555 of 567 passed)
+cluster_no_plan_set KILLED rc=4 fails=8 | SELFTEST: 8 FAILED (622 of 630 passed)
+cluster_no_session KILLED rc=4 fails=9 | SELFTEST: 9 FAILED (621 of 630 passed)
+alpha_1_100 KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (702 of 704 passed)
+tile_159 KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (702 of 704 passed)
+tile_161 KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (702 of 704 passed)
+fires_lt KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (703 of 704 passed)
+rho_ignored KILLED rc=4 fails=5 | SELFTEST: 5 FAILED (699 of 704 passed)
+p0_raw_counts KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (701 of 704 passed)
+no_tail_at_cap KILLED rc=4 fails=4 | SELFTEST: 4 FAILED (700 of 704 passed)
+resume_without_tile KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (703 of 704 passed)
+parser_takes_duplicate KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (702 of 704 passed)
+v10_form_accepted KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (703 of 704 passed)
+reader_whole_file KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (529 of 532 passed)
+none_path_changed KILLED rc=4 fails=5 | SELFTEST: 5 FAILED (699 of 704 passed)
+driver_rule_unchecked KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (702 of 704 passed)
+aside_blobs_unchecked KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (703 of 704 passed)
+rederive_report_only KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (702 of 704 passed)
+identity_bound_raw KILLED rc=4 fails=6 | SELFTEST: 6 FAILED (644 of 650 passed)
+#    pass 3, on the final overlay with the analyzer:
+null PASS-WHOLE rc=0 fails=0 | SELFTEST: ALL PASS (704 of 704)
+level_floor KILLED rc=4 fails=13 | SELFTEST: 13 FAILED (691 of 704 passed)
+level_ceil KILLED rc=4 fails=15 | SELFTEST: 15 FAILED (689 of 704 passed)
+level_half_even KILLED rc=4 fails=12 | SELFTEST: 12 FAILED (692 of 704 passed)
+over_c_ge KILLED rc=4 fails=4 | SELFTEST: 4 FAILED (700 of 704 passed)
+nats_ge KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (703 of 704 passed)
+rel_ge KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (702 of 704 passed)
+above_raw KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (703 of 704 passed)
+over_c_raw KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (701 of 704 passed)
+cluster_no_group KILLED rc=4 fails=12 | SELFTEST: 12 FAILED (555 of 567 passed)
+cluster_no_plan_set KILLED rc=4 fails=8 | SELFTEST: 8 FAILED (622 of 630 passed)
+cluster_no_session KILLED rc=4 fails=9 | SELFTEST: 9 FAILED (621 of 630 passed)
+alpha_1_100 KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (702 of 704 passed)
+tile_159 KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (702 of 704 passed)
+tile_161 KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (702 of 704 passed)
+fires_lt KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (703 of 704 passed)
+rho_ignored KILLED rc=4 fails=5 | SELFTEST: 5 FAILED (699 of 704 passed)
+p0_raw_counts KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (701 of 704 passed)
+no_tail_at_cap KILLED rc=4 fails=4 | SELFTEST: 4 FAILED (700 of 704 passed)
+resume_without_tile KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (703 of 704 passed)
+parser_takes_duplicate KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (702 of 704 passed)
+v10_form_accepted KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (703 of 704 passed)
+reader_whole_file KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (529 of 532 passed)
+none_path_changed KILLED rc=4 fails=5 | SELFTEST: 5 FAILED (699 of 704 passed)
+driver_rule_unchecked KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (702 of 704 passed)
+aside_blobs_unchecked KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (703 of 704 passed)
+rederive_report_only KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (702 of 704 passed)
+identity_bound_raw KILLED rc=4 fails=6 | SELFTEST: 6 FAILED (644 of 650 passed)
+#    package v2's first overlay, pass 4 (version 5's 37 mutants): the sibling check then raised inside its
+#    section, so archive_prefix_match was killed by the section's own end check with 59 checks unrun; the
+#    check now catches the refusal and reports a FAIL:
+null PASS-WHOLE rc=0 fails=0 | SELFTEST: ALL PASS (720 of 720)
+level_floor KILLED rc=4 fails=13 | SELFTEST: 13 FAILED (707 of 720 passed)
+level_ceil KILLED rc=4 fails=15 | SELFTEST: 15 FAILED (705 of 720 passed)
+level_half_even KILLED rc=4 fails=12 | SELFTEST: 12 FAILED (708 of 720 passed)
+over_c_ge KILLED rc=4 fails=4 | SELFTEST: 4 FAILED (716 of 720 passed)
+nats_ge KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (719 of 720 passed)
+rel_ge KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (718 of 720 passed)
+above_raw KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (719 of 720 passed)
+over_c_raw KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (717 of 720 passed)
+cluster_no_group KILLED rc=4 fails=12 | SELFTEST: 12 FAILED (555 of 567 passed)
+cluster_no_plan_set KILLED rc=4 fails=8 | SELFTEST: 8 FAILED (623 of 631 passed)
+cluster_no_session KILLED rc=4 fails=9 | SELFTEST: 9 FAILED (622 of 631 passed)
+alpha_1_100 KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (718 of 720 passed)
+tile_159 KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (717 of 720 passed)
+tile_161 KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (717 of 720 passed)
+fires_lt KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (719 of 720 passed)
+rho_ignored KILLED rc=4 fails=5 | SELFTEST: 5 FAILED (715 of 720 passed)
+p0_raw_counts KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (717 of 720 passed)
+no_tail_at_cap KILLED rc=4 fails=4 | SELFTEST: 4 FAILED (716 of 720 passed)
+resume_without_tile KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (719 of 720 passed)
+parser_takes_duplicate KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (718 of 720 passed)
+v10_form_accepted KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (719 of 720 passed)
+reader_whole_file KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (545 of 548 passed)
+none_path_changed KILLED rc=4 fails=5 | SELFTEST: 5 FAILED (715 of 720 passed)
+driver_rule_unchecked KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (718 of 720 passed)
+aside_blobs_unchecked KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (719 of 720 passed)
+rederive_report_only KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (718 of 720 passed)
+identity_bound_raw KILLED rc=4 fails=6 | SELFTEST: 6 FAILED (660 of 666 passed)
+tile_first_every_trial KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (719 of 720 passed)
+archive_refusal_off KILLED rc=4 fails=13 | SELFTEST: 13 FAILED (707 of 720 passed)
+tile_arms_with_reads KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (719 of 720 passed)
+tile_first_at_reads KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (719 of 720 passed)
+tile_first_not_reset KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (719 of 720 passed)
+archive_lexical_only KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (717 of 720 passed)
+archive_resolved_only KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (717 of 720 passed)
+archive_root_written_only KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (719 of 720 passed)
+archive_root_resolved_only KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (719 of 720 passed)
+archive_prefix_match KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (660 of 661 passed)
+#    package v2's final overlay, pass 5 (version 5, package v2's raw section 1):
+null PASS-WHOLE rc=0 fails=0 | SELFTEST: ALL PASS (720 of 720)
+level_floor KILLED rc=4 fails=13 | SELFTEST: 13 FAILED (707 of 720 passed)
+level_ceil KILLED rc=4 fails=15 | SELFTEST: 15 FAILED (705 of 720 passed)
+level_half_even KILLED rc=4 fails=12 | SELFTEST: 12 FAILED (708 of 720 passed)
+over_c_ge KILLED rc=4 fails=4 | SELFTEST: 4 FAILED (716 of 720 passed)
+nats_ge KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (719 of 720 passed)
+rel_ge KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (718 of 720 passed)
+above_raw KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (719 of 720 passed)
+over_c_raw KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (717 of 720 passed)
+cluster_no_group KILLED rc=4 fails=12 | SELFTEST: 12 FAILED (555 of 567 passed)
+cluster_no_plan_set KILLED rc=4 fails=8 | SELFTEST: 8 FAILED (623 of 631 passed)
+cluster_no_session KILLED rc=4 fails=9 | SELFTEST: 9 FAILED (622 of 631 passed)
+alpha_1_100 KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (718 of 720 passed)
+tile_159 KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (717 of 720 passed)
+tile_161 KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (717 of 720 passed)
+fires_lt KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (719 of 720 passed)
+rho_ignored KILLED rc=4 fails=5 | SELFTEST: 5 FAILED (715 of 720 passed)
+p0_raw_counts KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (717 of 720 passed)
+no_tail_at_cap KILLED rc=4 fails=4 | SELFTEST: 4 FAILED (716 of 720 passed)
+resume_without_tile KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (719 of 720 passed)
+parser_takes_duplicate KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (718 of 720 passed)
+v10_form_accepted KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (719 of 720 passed)
+reader_whole_file KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (545 of 548 passed)
+none_path_changed KILLED rc=4 fails=5 | SELFTEST: 5 FAILED (715 of 720 passed)
+driver_rule_unchecked KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (718 of 720 passed)
+aside_blobs_unchecked KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (719 of 720 passed)
+rederive_report_only KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (718 of 720 passed)
+identity_bound_raw KILLED rc=4 fails=6 | SELFTEST: 6 FAILED (660 of 666 passed)
+tile_first_every_trial KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (719 of 720 passed)
+archive_refusal_off KILLED rc=4 fails=13 | SELFTEST: 13 FAILED (707 of 720 passed)
+tile_arms_with_reads KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (719 of 720 passed)
+tile_first_at_reads KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (719 of 720 passed)
+tile_first_not_reset KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (719 of 720 passed)
+archive_lexical_only KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (717 of 720 passed)
+archive_resolved_only KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (717 of 720 passed)
+archive_root_written_only KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (719 of 720 passed)
+archive_root_resolved_only KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (719 of 720 passed)
+archive_prefix_match KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (719 of 720 passed)
+#    package v3's overlay, pass 6 (version 6's 52 mutants, package v3's raw section 1):
+null PASS-WHOLE rc=0 fails=0 | SELFTEST: ALL PASS (721 of 721)
+level_floor KILLED rc=4 fails=13 | SELFTEST: 13 FAILED (708 of 721 passed)
+level_ceil KILLED rc=4 fails=15 | SELFTEST: 15 FAILED (706 of 721 passed)
+level_half_even KILLED rc=4 fails=12 | SELFTEST: 12 FAILED (709 of 721 passed)
+over_c_ge KILLED rc=4 fails=4 | SELFTEST: 4 FAILED (717 of 721 passed)
+nats_ge KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+rel_ge KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (719 of 721 passed)
+above_raw KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+over_c_raw KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (718 of 721 passed)
+cluster_no_group KILLED rc=4 fails=12 | SELFTEST: 12 FAILED (555 of 567 passed)
+cluster_no_plan_set KILLED rc=4 fails=8 | SELFTEST: 8 FAILED (623 of 631 passed)
+cluster_no_session KILLED rc=4 fails=9 | SELFTEST: 9 FAILED (622 of 631 passed)
+alpha_1_100 KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (719 of 721 passed)
+tile_159 KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (718 of 721 passed)
+tile_161 KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (718 of 721 passed)
+fires_lt KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+rho_ignored KILLED rc=4 fails=5 | SELFTEST: 5 FAILED (716 of 721 passed)
+p0_raw_counts KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (718 of 721 passed)
+no_tail_at_cap KILLED rc=4 fails=4 | SELFTEST: 4 FAILED (717 of 721 passed)
+resume_without_tile KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+parser_takes_duplicate KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (719 of 721 passed)
+v10_form_accepted KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+reader_whole_file KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (545 of 548 passed)
+none_path_changed KILLED rc=4 fails=5 | SELFTEST: 5 FAILED (716 of 721 passed)
+driver_rule_unchecked KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (719 of 721 passed)
+aside_blobs_unchecked KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+rederive_report_only KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (719 of 721 passed)
+identity_bound_raw KILLED rc=4 fails=6 | SELFTEST: 6 FAILED (661 of 667 passed)
+tile_first_every_trial KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+archive_refusal_off KILLED rc=4 fails=13 | SELFTEST: 13 FAILED (708 of 721 passed)
+tile_arms_with_reads KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+tile_first_at_reads KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+tile_first_not_reset KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+archive_lexical_only KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (718 of 721 passed)
+archive_resolved_only KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (718 of 721 passed)
+archive_root_written_only KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+archive_root_resolved_only KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+archive_prefix_match KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+rederive_label_back KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+rederive_not_written KILLED rc=4 fails=4 | SELFTEST: 4 FAILED (717 of 721 passed)
+rederive_write_not_exclusive KILLED rc=4 fails=3 | SELFTEST: 3 FAILED (718 of 721 passed)
+rederive_tables_written KILLED rc=4 fails=4 | SELFTEST: 4 FAILED (717 of 721 passed)
+rederive_exists_off KILLED rc=4 fails=2 | SELFTEST: 2 FAILED (719 of 721 passed)
+rederive_inside_off KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+rederive_resolves_off KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+rederive_folder_off KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+rederive_root_written_only KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+rederive_root_resolved_only KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+rederive_input_refusal_off KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+rederive_count_back KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+rederive_path_in_refusal KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+rederive_out_unchecked KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+rederive_out_optional KILLED rc=4 fails=1 | SELFTEST: 1 FAILED (720 of 721 passed)
+#
+# 6. The analyzer's own pass, by the subagent's report (not re-run here): 21 mutants of its battery, all caught.
+# 7. The coordinating session's 34 mutants on package v1, by its message: 32 killed; two survived the whole
+#    self-test (tile_first set at every trial; archive_roots' refusal switched off), both now in section 1
+#    (tile_first_every_trial, archive_refusal_off). Its pass on package v3, by its message: every one of the
+#    34 killed; three new ones survived the whole self-test, each switching off one refusal of gfid-rederive
+#    (the driver not HEAD's bytes; the package or closure not HEAD's; the spread list not at its pin). Each
+#    refusal now has its case in the command's check (two for the closure's line, one condition each: a
+#    problem package() reports, a changed file) and its mutant in section 1 (rederive_driver_refusal_off,
+#    rederive_closure_problems_off, rederive_closure_files_off, rederive_spread_pin_off). Its own pass on this
+#    package is its raw, 2026-12-28_s-v1_1-package_review-mutation.txt.
