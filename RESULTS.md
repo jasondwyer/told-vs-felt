@@ -21,6 +21,65 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-29 — **LOCK-m-F3 v1.1 — COMMITTED: the amendment that ADDENDUM-m3 v0.3 §2.5 (5) asks for, on the seat's read
+  of its draft and the PI's word of 2026-12-29 ("Route as given").** `LOCK-m-F3-v1_1-amendment.md` at root, sha256
+  `7bd93231abebcf81da76de83e90453f9f7d7e3e1d70ad5222d5528486dcae3b9`, 89 lines, 6,944 bytes. LOCK-m-F3.md
+  (`fe9518c7…1aa6`) is not edited. The VERDICTS session passes this path, `LOCK-m-F3-v1_1-amendment.md`, as
+  `--lock-amendment`. No Q-F3 checkpoint, report or outcome was opened, and nothing ran on a model or the pod.
+  - **The PI's word:** `results/raw/2026-12-29_lock-m-f3-v1_1-page-final_pi-routing.md` (`92116321…0b8b`), verbatim
+    but for its item 2, left out at a mark: it says how the page was made, and the page is private. The page is final,
+    "on the PI's yes in the design thread", and v1.1's commit is GO (its item 3). The message replaces the M line of
+    that day's earlier block (`f866aeeb…04bf`), which still had the page as the template. Its item 4: "The Q-F3
+    VERDICTS session stays the PI's separate word and is not given here."
+  - **It names** the analyzers of ADDENDUM-m3's round (`c140f654…800d`, `61119199…b2d3`), their gates' artifacts
+    (`03972d5f…d613`, `8fcc51d2…8ff0`), ADDENDUM-m3 v0.3 (`960f1520…1421`), and the preprint of record for v2:
+    `paper/PREPRINT-v2-sentences-of-record.md`, sha256
+    `040c5443790b0b84e6cc125370774af989a1c7b10504857f51ef9c4e38d24d11`, 6,910 bytes, 93 lines. Code re-hashed the page
+    before the generator ran: the PI's values. The page is untracked. It stays private until the posting unless the PI
+    says otherwise, but for the text that the v2 table's rows carry, which the VERDICTS window commits; other bytes
+    are a STOP before that table is built (v1.1 §4).
+  - **Against the draft the seat read** (`d6c7b155…669d`; the read,
+    `results/raw/2026-12-27_lock-m-f3-v1_1-draft-read_design-to-code_answers.md`, `4748713f…da05`): one line differs,
+    the preprint row (line 34), now filled. The generator (`gen_v11.py`, Code's scratch, `dc00a523…599e`) ran again on
+    this commit's parent, `3d05f82`, and wrote the committed bytes.
+  - **Two checks before the commit,** Code's, in scratch, model-free, printing no sentence of the page.
+    `check_page.py` (`81e0199f…bd0c`): 12 of 12, the reader's own validator accepting a table built mechanically on
+    the page. `rehearse.py` (`98f802d6…0895`), the reader's refusals on this file, the page, a stand-in table built
+    the same way and the two input files as drafted: with this file and that table taken as committed, which neither
+    was yet, every refusal cleared, and the run stopped before any checkpoint's path is used. Without the amendment,
+    or with either sha256 taken out of it, the reader refuses.
+  - **Dated notes; no file is edited** (the PI's routing of 2026-12-26, item 5; the seat's read, Q5; ADDENDUM-m3 v0.3
+    §4 step 4):
+    - `scripts/mf3_sessions.py --selftest` fails 2 of its 235 checks because LOCK-m-F3.md names v1.0's analyzer, as
+      the stage licence should find (G-ANL-F3's entry, `5c2efc7`). No Q-F3 stage is left to run, and a stage that
+      tried would rightly refuse.
+    - Six texts of `scripts/m_analyze.py` that give `ganl`'s files or G-ANL-F3's authority name ADDENDUM-m1 and not
+      ADDENDUM-m3. PIN-V2-23, its comment and `ganl_commit_problems`'s docstring describe the committed list before
+      the round; the list itself holds ADDENDUM-m3, and PIN-V2-12's text names it. The file's docstring, one heading
+      comment and the artifact's `spec` give G-ANL-F3's authority as it was built.
+    - ADDENDUM-m3 v0.3, the seat's four: "v0.2" is v0.3 in §2.5 (1) and in the entry's name in §4 step 2 (and in §4's
+      closing list, the values-check's find); `binding.lock_amendment` and `binding.analyzer_sha256` in §2.5 (3) are
+      top-level fields; the page is under `paper/`, not at root; and it is one file in the tree, not two places, the
+      PI keeping their own copy.
+    - LOCK-p v1.0 (×3) names both blobs that p's VERDICTS ran on (`d347ea0c…5e48`, `d3758fc4…7008`; p §4.4) and is not
+      edited. The analyzer's posting runs on this round's two blobs and records their sha256s; on a hit the first
+      posting is by hand (ADDENDUM-m3 v0.3 §1).
+    - This file, four wordings on lines the seat read and let stand (the values-check's findings 9 to 12); no value is
+      wrong. In §0, v1.0's line numbers come from its committed text, but the two values in §1's last column are
+      computed from the superseded blobs and held to v1.0's rows. In §2, the licence does not find the running
+      analyzer's sha256, because v1.0 names the old one, and L:846 is its other check, of the analyzer's file; "m:298"
+      is line 298 of PROPOSAL-m v1.11. In §4, "public from that commit" is from that commit's push.
+  - **The values-check:** one blind check of this lock and of this entry's draft against their sources, by a subagent
+    that wrote no file (WORKFLOW §6): 66 claims, none wrong, 12 wordings (5 loose, 7 cosmetic). The eight on the entry
+    are corrected; the four on the lock are the dated note above. The report, with what Code did with each finding:
+    `results/raw/2026-12-29_lock-m-f3-v1_1_values-check.md` (`2554acdb…e9da`). The entry was not given to a second
+    reader after the corrections.
+  - **The files committed:** `LOCK-m-F3-v1_1-amendment.md`; the PI's routing; the values-check raw; this entry.
+    **Departures** (WORKFLOW §4): none.
+  - **Next:** the PI's separate word for the VERDICTS session. In its window (v1.1 §5): the v2 table built against the
+    page, checked and committed, and with it the two input files and their `.gitignore` admit (the PI's routing of
+    2026-12-27, M item 2); then the reader's run; then the two entries.
+
 - 2026-12-29 — **s — G-ANL-s again, on LOCK-s v1.1's restated monitor (LOCK-s v1.1 §4 and §13; PROPOSAL-s v0.2 §3
   "G-ANL-s"): PASS. `scripts/s_analyze.py ganl` ran once at LOCK-s v1.1's commit `035726d`: its battery 202/202, every
   one of the 189 coverage ids reached, and the artifact and the masked stdout byte-equal to the rehearsal's. The
