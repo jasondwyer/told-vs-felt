@@ -21,6 +21,26 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-29 — **s — step 12: the readings R1 to R21 and the four questions of G-READ-s's tool, ruled by the seat;
+  routed by the PI: "Route as given". The tool's commit no longer waits for the close.** Notes only; nothing blind was
+  opened.
+  - **The PI's words, the authority:** `results/raw/2026-12-29_s-gread-tool-readings-read_pi-routing.md`
+    (`2804e220…c08c`), with one path on the PI's laptop left out and marked.
+  - **The seat's read:** `results/raw/2026-12-29_s-gread-tool-readings-read_design-to-code_answers.md`
+    (`bf32754d…8d0b`). The 200 shuffles run. A non-finite read is left out pair by pair. An AUC needs two sessions.
+    The two lists are the command's arguments, by path and sha256, so nothing in the tool is filled after the close.
+    The readings stand as built, with that change to R5 and R12, and §4 sets four terms.
+  - **Committed with it:** n-build's block, `2026-12-29_s-gread-tool-readings_code-to-design.md` (`84de6a9d…7755`),
+    and its addition 1, `2026-12-29_s-gread-tool-readings-addition-1_code-to-design.md` (`61905a62…5aeb`). R17 of the
+    addition says that the self-test covers eleven of the loader's fourteen refusals that name a file; in scratch it
+    now covers all fourteen.
+  - **The working paper:** the PI's sentence of this evening on it is withdrawn, and is the PI's word for nothing
+    (item 7). Two of Code's memory files, outside scratch, had been changed on it, so by item 8 Code's note is a block
+    to the seat, `2026-12-29_working-paper-word-withdrawn_code-to-design.md`, placed untracked. Nothing more on the
+    paper runs until the seat has ruled.
+  - **Next:** the tool with its new arguments and the raw's added cases, in scratch; its commit follows n-build's
+    report. Sitting 3's start waits for the PI's answer in the pod session. Q-F3's VERDICTS session stays held.
+
 - 2026-12-29 — **s — step 11: the seat's read of launch set v3 and of sitting 3's request, routed by the PI: "route as
   given". Both stand; G-READ-s's seeds go on record before the start.** Notes only; nothing blind was opened.
   - **The PI's words, the authority:**
