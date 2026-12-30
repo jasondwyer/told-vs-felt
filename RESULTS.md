@@ -21,6 +21,23 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-30 — **The working paper: the seat's read of the values-check of its second version, routed by the PI:
+  "route as given". Code's return is the check the routing of 2026-12-29 asked for, and its 17 mismatches stand.**
+  Notes only; nothing blind was opened.
+  - **The PI's words, the authority:** `results/raw/2026-12-30_working-paper-values-check-read_pi-routing.md`
+    (`1d72215f…2921`).
+  - **The seat's read:** `results/raw/2026-12-30_working-paper-values-check-read_design-to-code_answers.md`
+    (`d5a4f251…78e3`). The seat opened the record at each of the 17. Its §3 has four dated notes on its own earlier
+    reads; no ledger entry.
+  - **Committed with it:** Code's return, `2026-12-29_working-paper-second-version_valuescheck.md` (`23ee99fd…caaa`):
+    the brief, the checker's report whole, Code's mark on each mismatch, the text gates and Code's own notes.
+  - **The message for the paper's author** is that raw's §4. The PI carries it; Code sends nothing.
+  - **Next on the paper:** nothing until the PI brings the next version and gives the word. Then, in the order of the
+    raw's §5: the changed passages checked afresh, the text gates on the changed sentences, that return to the seat,
+    the dated note on the final sha256, and the posting, which is the PI's.
+  - **Also in the routing:** the seat has read Code's block on a fallback pod (`78c81119…52e8`, placed untracked), and
+    its answer comes in a raw of its own. Q-F3's VERDICTS session stays held.
+
 - 2026-12-30 — **s — step 12: G-READ-s's tool, BUILT and committed before the close (PROPOSAL-s v0.2 line 84 and §8
   step 12): `scripts/s_gread.py`, on the readings R1 to R21 as the seat ruled them. Not run: no window, no artifact,
   and nothing of the campaign opened.**
