@@ -21,6 +21,27 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-30 — **The working paper: the seat's read of Code's check of its fourth version, routed by the PI, "route as
+  given". The check stands whole. Its seven differences go back to the author with ten smaller items, and the fourth
+  version is not posted.** Notes only; nothing blind was opened.
+  - **The PI's words, the authority:**
+    `results/raw/2026-12-30_working-paper-fourth-version-valuescheck-read_pi-routing.md` (`4efa1976…462f`).
+  - **Code's check:** `2026-12-30_working-paper-fourth-version_valuescheck.md` (`730aa508…0baf`), of the passages
+    changed since the second version. No figure of a changed sentence differs from the record; the seven differences
+    are in words. The seat's 44 items are done as asked.
+  - **The seat's read:** `2026-12-30_working-paper-fourth-version-valuescheck-read_design-to-code_answers.md`
+    (`356876d7…1441`). It opened the record at each of the seven. Differences 2, 4 and 5 are its own asking or
+    wording: its §7 has the dated notes, and there is no ledger item.
+  - **The message for the author** is that raw's §5. The PI carries it; Code sends nothing.
+  - **Next on the paper:** a fifth version, which the seat reads first. Then Code's check runs once, on the fifth
+    against the fourth, the changed passages alone, on the PI's word. The dated note on the final sha256 follows a
+    check that returns no difference in a changed sentence, and the posting is the PI's.
+  - **A departure of the seat's,** declared in its §6: in its own clone, a list of git's printed the names of s's
+    store and report once, before s's VERDICTS. Nothing was opened. As routed it is a departure in form, and its
+    disclosure line is owed in s's VERDICTS entry.
+  - **Also in the routing:** the seat's read of the close's entry (`36dc629`) is owed. Q-F3's VERDICTS session stays
+    held.
+
 - 2026-12-30 — **The seat's five raws of the day, routed by the PI, "Route as given": the commit gate's halt on
   sitting 3's close, cleared; the working paper's fourth version, its check begun.** Notes only; nothing blind was
   opened.
