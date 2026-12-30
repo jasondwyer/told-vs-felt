@@ -21,6 +21,27 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-29 — **The working paper: the seat's read of Code's block on the withdrawn sentence, routed by the PI:
+  "Route as given". The block stands, with no departure, and the paper's values-check is recorded for the seat.**
+  Notes only; nothing blind was opened.
+  - **The PI's words, the authority:** `results/raw/2026-12-29_working-paper-word-withdrawn-read_pi-routing.md`
+    (`5666d664…d389`).
+  - **The seat's read:** `results/raw/2026-12-29_working-paper-word-withdrawn-read_design-to-code_answers.md`
+    (`ca3a6ad4…149b`). Work on the paper goes on for item 9 of the morning's routing alone, its values-check. The
+    return Code had in hand is that check, once the files at the PI's place hash to the routing's two sha256s, and on
+    three terms.
+  - **Committed with it:** Code's block, `2026-12-29_working-paper-word-withdrawn_code-to-design.md`
+    (`785d8b4a…9333`).
+  - **[decision], yes:** for a file of the PI's outside the repository, Code asks for its place and waits. It searches
+    no folder of the PI's and asks the file index nothing, unless the PI has named that folder. A go-ahead covers what
+    Code asked, as asked, and nothing found on the way.
+  - **Done on it:** at the place the PI gave, both files hash to the two sha256s. The return stands whole in
+    `2026-12-29_working-paper-second-version_valuescheck.md` (`23ee99fd…caaa`), with its brief, Code's mark on each
+    mismatch, the text gates and Code's own notes. It is placed untracked for the seat; its commit follows a routing.
+    After it, nothing further on the paper without the PI's word.
+  - **Also in the PI's line:** the start of sitting 3 was approved in the pod session itself. It was, the same
+    evening; the start waits for a free GPU. Q-F3's VERDICTS session stays held.
+
 - 2026-12-29 — **s — step 12: the readings R1 to R21 and the four questions of G-READ-s's tool, ruled by the seat;
   routed by the PI: "Route as given". The tool's commit no longer waits for the close.** Notes only; nothing blind was
   opened.
