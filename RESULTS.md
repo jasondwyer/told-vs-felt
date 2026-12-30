@@ -21,6 +21,41 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-30 — **The seat's five raws of the day, routed by the PI, "Route as given": the commit gate's halt on
+  sitting 3's close, cleared; the working paper's fourth version, its check begun.** Notes only; nothing blind was
+  opened.
+  - **The PI's words, the authority:** `results/raw/2026-12-30_s-step11-sitting3-close-gate-halt-read_pi-routing.md`
+    (`11c3202a…77ee`): the routing of the morning, the same with the working paper's items, and the same with the
+    fourth version. Under the last: "Code may write the new screen into the gate's folder; go ahead with the paper's
+    check".
+  - **The halt:** the seat's raw `2026-12-30_s-step11-sitting3-close-gate-halt-read_design-to-code_answers.md`
+    (`525c08ec…fab0`) on Code's block `2026-12-30_s-step11-sitting3-close-gate-halt_code-to-design.md`
+    (`5b3d4bca…b407`). The close is committed at `36dc629`; its item on the gate has the record. Owed to the screen's
+    next version, before another unit's box files are committed: the two pod starts missing from its list.
+  - **The fallback pod:** Code's block `2026-12-29_s-fallback-pod_code-to-design.md` (`78c81119…52e8`) lapsed with its
+    case; its questions 1 to 6 are not ruled. On question 7 the seat finds its finding right: Code's dated note is the
+    next entry.
+  - **The working paper:** the seat's raws `2026-12-30_working-paper-message-amendments_design-to-code_answers.md`
+    (`1252cafc…49b0`), `2026-12-30_working-paper-third-version-read_design-to-code_answers.md` (`39913173…710d`),
+    `2026-12-30_working-paper-fourth-version-read_design-to-code_answers.md` (`618b43e8…c4f0`) and
+    `2026-12-30_working-paper-fourth-version-pdf-read_design-to-code_answers.md` (`58ef806a…2461`). The bytes to be
+    posted are the PDF at `323b87b6…fd89`. Code's check of the passages changed since the second version runs once,
+    and its return goes to the seat. Nothing is posted before that is read and the dated note is pushed.
+
+- 2026-12-30 — **Dated note (coordinating session) on Code's entry of 2026-08-23, "RESPAWN PROTOCOL: BOTH GATES PASS
+  on the new box": its reading of step (ii), "this class of backend is reproducible across machines", does not follow
+  from the artifact.** The entry stands unedited.
+  - **What the artifact holds.** `scripts/box_determinism.py` compares a box with itself three ways: repeats with the
+    deterministic flag on; the flag off, against itself and against on; the cached path against the uncached. It
+    writes the differences, a divergence, an `exact` flag and the provenance, and no output of the model.
+  - **What two equal artifacts show:** the same software, the same type of GPU, and two boxes that each repeat
+    themselves. They do not show that the two compute the same numbers. "Agree bit-for-bit", said there of the two
+    GPUs, is true of the three zeros and was not tested on the outputs.
+  - **What stands:** step (ii)'s PASS on each box, the cached path's licence and the consistency clause. For sitting 3
+    nothing follows, and a digest of the harness's outputs belongs in the lock of the next unit that runs on a box
+    (the seat's raw `525c08ec…fab0`, section 3). Where earlier units leaned on the reading is the seat's next read,
+    and with it whether the ledger takes an entry.
+
 - 2026-12-30 — **s — step 11: sitting 3's pod stopped on message 5 after the close `36dc629` landed; its stop record
   committed.** Notes only; no blind file was opened.
   - **The stop:** pod emw1e4embiwe9b, by the pod session, with no ask (message 5: "Yes, auto-stop the pod after a
