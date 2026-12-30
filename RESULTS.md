@@ -21,6 +21,25 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-30 — **s — step 11: the seat's read of the close's entry, routed by the PI, "route as given". The close
+  stands, and G-READ-s's window may be asked for.** Notes only; nothing blind was opened.
+  - **The PI's words:** `results/raw/2026-12-30_s-step11-sitting3-close-entry-read_pi-routing.md` (`c188f934…7553`).
+  - **The seat's read:** `2026-12-30_s-step11-sitting3-close-entry-read_design-to-code_answers.md` (`0524e7a7…f8b6`).
+    The entry's figures recount from the open raws. The pod session's listing is no departure, and the app's status is
+    no session's act. s's VERDICTS entry carries §2.2's disclosure line, item 25's too, and §3's sentence on the two
+    starts, each word for word.
+  - **Ledger (101), the seat's,** in its raw's words:
+    > (101): the seat read respawn (ii)'s byte-identical artifact as a measure of one box's numbers against another's
+    > (its raw of 2026-11-18, `f46815fb…6d5a`, §3.2). Its reading of one pod session, ledger (90), then let LOCK-s
+    > v1.1 call G-FID-s's numbers "this box's" at a later start of the pod (LOCK-s.md:287–288, :462). The artifact
+    > holds a box's differences from itself and no output. Code found it on 2026-12-29, before sitting 3 started; the
+    > seat read it when the campaign was complete. No verdict's figure rests on it. The fix: a lock that carries a
+    > number, a gate's pass or a direction across a pod or a start says what the restart test shows and no more; where
+    > the numbers' equality matters, it names a digest of fixed reads' outputs that the new start must give again.
+  - **The app's settings key** (item 4). Code's answer, before it is set: its sessions do not lean on the app's commit
+    instructions. They commit by path under WORKFLOW v2.0, through the gate, which checks the co-author line too.
+  - **Next:** G-READ-s's window, then VERDICTS with the secondary DVs. After them, item 7's comparison (the PI's yes).
+
 - 2026-12-30 — **The working paper: the seat's read of Code's check of its fourth version, routed by the PI, "route as
   given". The check stands whole. Its seven differences go back to the author with ten smaller items, and the fourth
   version is not posted.** Notes only; nothing blind was opened.
