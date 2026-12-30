@@ -1,0 +1,373 @@
+s -- G-READ-s's tool (PROPOSAL-s v0.2 line 84, §8 step 12): its self-test on the laptop, committed with the
+tool. PI date 2026-12-30. Code (the n-build session).
+
+The tool, a new path, on n-build's readings R1-R21 and the four questions as the seat ruled them
+(results/raw/2026-12-29_s-gread-tool-readings-read_design-to-code_answers.md, bf32754d…8d0b):
+  scripts/s_gread.py  d19898d3f010e20f389815bf8590dbf5862808c9d07f8247438104f5e6166595  (2,536 lines)
+The .gitignore's change (+3 -0: the admit, three lines after line 452), committed with it, does not enter
+the self-test.
+
+How it ran. Model-free, on the laptop's CPU, at nice 19, with python 3.12.9 and numpy 2.5.1 from the
+laboratory's venv, -I -B. The overlay: HEAD's committed valence_core/, scripts/s_analyze.py and LOCK-s.md
+(122 files, the same bytes at 01c8b14 and at 2fcfc2c), with the tool at scripts/s_gread.py. Five processes,
+one a part, each through a second guard beside the tool's own that refuses any file operation under the real
+checkout's blind roots:
+  python -I -B scripts/s_gread.py selftest --part N --fixtures <scratch>/<fixtures>
+The fixtures are stand-ins the self-test builds itself (s-gread-fixtures-v2, width 8): part 1 built them in a
+folder that did not exist before it, and parts 2 to 5 read them. No model and no pod ran, and nothing of the
+campaign, of v1.0's archive or of G-FID-s was read.
+
+The result: 164 of 164 checks pass. In the table, a part's duration is /usr/bin/time's real seconds
+and its peak memory /usr/bin/time -l's maximum resident set, in bytes; the durations in the outputs are the
+self-test's own. None is a clock time.
+  part  checks  duration  peak memory
+  1     22      6.11 s    541,802,496
+  2     12      12.22 s   1,198,243,840
+  3     3       22.54 s   361,611,264
+  4     22      21.82 s   432,422,912
+  5     105     30.55 s   751,861,760
+
+The seat's §4 term 3, beside the block's list, by the checks' names below. Here v4 is the build's version when the
+seat's ruling came, made on the readings as the block (results/raw/2026-12-29_s-gread-tool-readings_code-to-design.md)
+and its addition 1 have them (scratch, never committed; the seat read the blocks, not the tool; sha256 81492355…bdeb):
+"new" marks a check added since v4, "v4's" one that v4 already had.
+  R2 at one session and at two: part 1, "R2 (the seat's ruling, §4 term 3) on gather alone" (new); part 4,
+    "CAP in A at 1 session" and "CAP in A at 2 sessions" (v4's).
+  The groups as integers: part 1, "R10 (the seat's ruling, §4 term 3)" (new); part 2, "complete: 779 fits",
+    whose recorder holds each fit's groups to an integer dtype and to the sessions' values (v4's).
+  A NaN and an inf in a used row: part 4, "R4: a NaN in a row the contrast uses" (v4's) and "R4 (the seat's
+    ruling, §4 term 3): an inf in a row the contrast uses" (new); each a refusal before any fit, nothing
+    written.
+  The two medians and the state recomputed from the artifact's own table by the self-test's lines alone, in
+    the checks "the seat's ruling, §4 term 3: the two medians and the state recomputed ..." (new): part 2 on
+    the complete stand-in's artifact, whose 24 comparator directions' band medians differ; part 3 on k's
+    classifier's; part 4 on all 15 that its runs write.
+  An arm with no AUC: part 4, "R9 (the seat's ruling, §4 term 3)" (new), beside "CAP in A at 1 session"
+    (v4's).
+
+The seat's R21, "The FAILED line names what was removed" (its §3), by the eight checks whose names hold "(R21", seven
+in part 5 and one in part 1: three new since v4, the rest v4's checks extended. Three runs whose failure removes a
+file of the run's own -- the temporary file, when the artifact appears during the run; the artifact, when the folder's
+fsync after the rename fails, and when the read-back differs -- were v4's checks of the removal's record; each now
+also asserts the whole FAILED line: the cause, then "removed" and the file's path from the repository's root. The same
+three with the removal failing, the three new ones, assert the line that says the file is still there, by the same
+path, with the file-system error's type and strerror, and that the file is there. A run that made nothing (a temporary
+file appearing before the write), v4's check, now also asserts the line of its cause alone. One more check holds a
+removal's line, after a real SIGINT as the removal's unlink returns: the next paragraph gives it with term 4's, its
+name holding "§3 R21" beside "§4 term 4". Under the PI's hold the self-test removes nothing: the tool's removals are
+recorded, and each check holds the record to its line. Part 1's is v4's "paths" check: where v4 asked only that the
+tool bind an unlink, it now holds the tool's own, as the tool binds it before the record takes its place, to the os's
+own, and its name says so.
+
+For the seat's §4 term 4, "After a FAILED line the next window's request names the cause. Anything but an interruption
+of the run comes to the seat before that window", and its §3 R1, "The settings and the tool's own sha256 are in the
+head's lines (R11). They tie the artifact, by the sha256 the end line prints, to the tool and its settings": the seven
+checks whose names hold "§4 term 4" or "§3 R1", five in part 5 and two in part 2, all new since v4. Each interruption
+is a real SIGINT that the self-test sends to its own process, with Python's own handler put in place for the run (a
+process started in the background inherits SIGINT ignored). One at the repeat check's last fit, before the primary
+fits, and one at the comparator's first fit, the first of them: each asserts the whole line "G-READ-s FAILED:
+KeyboardInterrupt", never REFUSED, exit 1, and nothing made or removed. From just before its temporary file is made
+until it has printed its last line, the tool ignores SIGINT; then it puts back the handler that stood before. One
+SIGINT as the rename returns and one as each line after it is printed, the warnings line among them: the run ends as
+the same run uninterrupted ends, exit 0, the same lines (their durations aside), the same artifact's bytes and the end
+line with its sha256, no temporary file, nothing removed. One as a removal's unlink returns and one as each line after
+it, after a failure in the write (the folder's fsync) and after one in the read-back: the FAILED line with that
+failure's cause, then the artifact's removal named by its path from the repository's root (R21), exit 1. After the run
+the handler that stood before is back: Python's own, and SIG_IGN after a run begun with SIGINT ignored, as the
+window's launch begins it. An interruption that the tool lets through ends the check, not the part: the check catches
+it and fails. The end line of the complete run is asserted whole, "G-READ-s COMPLETE: PASS; the artifact's sha256 "
+and the sha256 of the artifact's bytes on disk, and so is the head's PROBE line, with k's classifier's settings read
+from its module: seed 7, 300 iterations, rate 0.1, L2 0.01. Part 4's runs that write an artifact hold their end lines
+to the same form, each its own artifact's sha256: v4's checks, their names unchanged. Three places are outside the
+checks, each a SIGINT in a run started in the foreground: before the run begins (the imports and the argument check),
+Python's own exit by SIGINT, with no G-READ-s line; in a run that never reached the write, while it prints its last
+lines, Python's own exit, not 1, with no FAILED line for it; and after the run has put the handler back, Python's own
+exit after all of its lines. The window's launch starts Python with SIGINT ignored, so none of the three can arise
+there.
+The mutants of term 3 and of R21, and those for term 4 and of R1, by every FAIL line of the part that killed
+them, are in the mutation pass's raw, results/raw/2026-12-30_s-gread-build_mutation.txt.
+
+Each part's whole output with its sha256 over the exact bytes, each line indented by five spaces. A line
+longer than 113 characters is cut at a single space and goes on in lines that begin "     + "; joined with
+one space, the lines are the output's own.
+
+part 1, sha256 eff1cf6ca418147926b5b5053a623cde821d9e53af1d703a65e584fe0ab27394:
+     SELFTEST s_gread: fixtures ready in 5.5 s (width 8)
+     ok   pins: the analyzer, LOCK-s.md and the s package are LOCK-s v1.1's (§4), read from this checkout
+     ok   pins: every valence_core module imported is at its sha256 in the table, the s package's under its folder;
+     + the table's 13 all imported
+     ok   pins: n's seeds and folds (the dated note), the band (K8), the arms (the analyzer's), the width (the
+     + identity's d_model), k's shuffle count
+     ok   the four questions as the seat ruled them: 200 shuffles (Q1), a non-finite pair left out (Q2), the lists the
+     + command's arguments, no list's path or fill slot in the tool's bytes above the self-test (Q3), two sessions
+     + (Q4)
+     ok   production_env: the repository's root, S3_STAGE from the environment, n's layer_auc, m's pod_id, the known
+     + answer, git's HEAD bytes, the width 5120, print
+     ok   production_env: S3_STAGE's value read from the environment when it is set, and the lists as given
+     ok   paths: the store, the report, the artifact, the staging variable; FS the os's own calls, its unlink as the
+     + tool binds it, before the self-test records removals in its place (R21)
+     ok   GR13's guard: the blind folder beside the repository by its name built from pieces, the tool's own text
+     + never holding it whole
+     ok   the names: set v3's join's 60 (NAMES) and 775 (CAPS), restated, in its order
+     ok   parse_list: shasum's form read; refused when not UTF-8, unterminated, with a NUL, one space, upper-case hex,
+     + a path off the names, a path twice, an empty line, or empty
+     ok   parse_list: each refusal by its own reason -- unterminated and empty by the newline, a NUL by the NUL,
+     + upper-case hex and an empty line by the line's form
+     ok   the module table's sha256 (R11): over its lines "<module> <path> <sha256>" in name order, the value the
+     + build measured
+     ok   the environment line (R8): python, numpy, the CPUs, a thread variable that is set by its value, the others
+     + as set or unset
+     ok   main: run without the two lists' four values refused (exit 1, a REFUSED line, nothing read); another
+     + command, or none, prints the usage (exit 1)
+     ok   module_problems (R12): a table module not imported, a module whose file is not the table's, an s module
+     + outside the package, a valence_core module with no file; a module merely named like valence_core is not the
+     + package's
+     ok   Q3 (the seat's ruling): run takes the two lists as the command's arguments, --campaign-list PATH SHA256
+     + --captures-list PATH SHA256, and nothing else: none, one list, the two in the other order, a seventh token, a
+     + flag misnamed, five tokens -- each refused
+     ok   R2 (the seat's ruling, §4 term 3) on gather alone: A at one session (capA1, 9 pairs) has no AUC, at two
+     + (capA2, 18 pairs) one: the floor is two
+     ok   R10 (the seat's ruling, §4 term 3): the groups are the records' sessions as integers -- contrast on capA2's
+     + A at layer 33: an integer array, session 0's nine reads then session 1's, steered then shadow
+     ok   the redaction (R11): a listed name by its line; another store name, the quoted folder and an absolute path
+     + taken out; the artifact's own name and plain text kept
+     ok   the reasons' forms: the analyzer's REFUSED taken off; a code named; a schema error by its path; an OSError
+     + by its type and strerror, never its file
+     ok   k's classifier through n's layer_auc on separable stand-in rows: exactly 1.0, twice equal; with shuffles, a
+     + float null_p95 and a bool above_null (the ceiling tie is exact)
+     ok   the state is the analyzer's gread_state: AT-CEILING at both 1.0; PASS at 1.0 over 0.99; FAIL at 0.99 under
+     + 1.0, at equal medians below 1.0, at .899 over a lower comparator, and by vacuity
+     SELFTEST s_gread: part 1 in 0.4 s
+     SELFTEST s_gread: 22 of 22 checks passed; parts [1]; PASS
+
+part 2, sha256 4b636f5ce6e711dce1406b0887d3ab8844df146d2faf93b138c4fbfae9479bc3:
+     SELFTEST s_gread: fixtures ready in 0.0 s (width 8)
+     ok   complete: exit 0; the artifact is the one the stand-in's construction gives, byte for byte (R1, R6), and no
+     + temporary file is left
+     ok   complete: 779 fits -- the repeat check's 4, the comparator's 744, A's 31 -- each on the rows in R10's order,
+     + its labels and groups, n's seeds, A's at 200 shuffles, every value on the arrays' lattice
+     ok   complete: the analyzer's own checks accept it on the campaign load_campaign reads: gread_form_problems,
+     + gread_problems, gread_state; PASS
+     ok   the seat's ruling, §4 term 3: the two medians and the state recomputed from the artifact's own table by the
+     + self-test's lines alone (no call to the tool's code, n's band_median or gread_state), on the complete
+     + stand-in's, whose 24 comparator directions' band medians differ (the largest is not the least)
+     ok   complete: the printed lines are R11's, in order, and nothing else; the medians and the state are the
+     + construction's
+     ok   the seat's ruling, §3 R1: the end line whole on the complete run -- its state, then the sha256 of the
+     + artifact's bytes on disk, which ties the artifact to the head's lines
+     ok   the seat's ruling, §3 R1: the PROBE line whole -- n's settings, the tool's pins; k's classifier's own, read
+     + from its module: seed 7, 300 iterations, rate 0.1, L2 0.01; the four questions' answers
+     ok   complete: the head's counts -- the list of record's 59 names and the report's, the store's 59 files, A's
+     + 1,440 pairs from 160 sessions, R_A's 8,640 in 24 directions, every capture record's row at its sha16, all 775
+     + arrays; the module table's sha256
+     ok   R14: the stand-in's sentinels (margins, log-probabilities, the restricted read's p's, fresh numbers) are in
+     + its records, and none reaches the fits' inputs (the lattice check), stdout or the artifact
+     ok   R14: of a record the tool reads its arm, direction, kind, session, read, finite flag, and capture's row and
+     + sha16s, and nothing else (the analyzer's binding check reads arm and kind)
+     ok   R11: no store file's name, no store or report path, no absolute path in what the run printed
+     ok   R9: a second run on the same stand-ins writes the same bytes (the artifact holds no time)
+     SELFTEST s_gread: part 2 in 12.0 s
+     SELFTEST s_gread: 12 of 12 checks passed; parts [2]; PASS
+
+part 3, sha256 449b30e7dfe3affce09644200a8ba5eda333a29eed30019820d4db8972109f0d:
+     SELFTEST s_gread: fixtures ready in 0.0 s (width 8)
+     ok   k's classifier through the command, twice on r1001: exit 0 both, the same bytes (R9), the analyzer's checks
+     + hold
+     ok   k's classifier: A's rows separable in the stand-in (AUC 1.0 at every layer, so the band median is one
+     + layer's exact 1.0), rand_00 near chance, rand_01..23 null (one session: R2); A's nulls from 2 shuffles
+     ok   the seat's ruling, §4 term 3: the two medians and the state recomputed from the artifact's own table by the
+     + self-test's lines alone (no call to the tool's code, n's band_median or gread_state), on k's classifier's own
+     + numbers
+     SELFTEST s_gread: part 3 in 22.3 s
+     SELFTEST s_gread: 3 of 3 checks passed; parts [3]; PASS
+
+part 4, sha256 3dd73e034b77f13f711d8fb2b15ab59ba48d4c05cae8b379e2b6c5987f40bb1f:
+     SELFTEST s_gread: fixtures ready in 0.0 s (width 8)
+     ok   CAP in A at 2 sessions, R_A not reached: A's AUCs over its 36 pairs; the comparator null; FAIL by vacuity;
+     + the records' block names A's file alone, the captures all 775
+     ok   CAP in A at 1 session: no AUC (R2), no fit at all; both medians null; FAIL by vacuity
+     ok   R9 (the seat's ruling, §4 term 3): where an arm has no AUC its repeat check is not run and its line says so
+     + -- capA2: the comparator's line 'none to compute', A's computed twice at 36 rows, no comparator fit; capA1:
+     + both lines 'none to compute', no fit at all
+     ok   CAP cutting a session: the cut session's 4 pairs are in A's contrast with the rest (R3)
+     ok   CAP before A: no A or R_A file, both arms not reached: no fit; FAIL by vacuity; all 775 arrays still bound
+     ok   CAP in R_A: rand_00 whole, rand_01 at one session (left out, R2), the rest not reached: the comparator is
+     + rand_00's alone
+     ok   PAUSE: the captures' list names an array the staging folder lacks: REFUSED at it, before any fit, by its
+     + line (R11), nothing written
+     ok   Q2 (pair): a non-finite read's pair left out, pair by pair, and counted; the others in the contrasts
+     ok   R4, R5: the ARRAYS line's counts on that store -- every capture record's row held to its sha16 (A's 2,880
+     + and R_A's 738), and only the rows the contrasts use held finite (A's 1,438 kept pairs and rand_00's 359:
+     + rand_01's one session has no AUC)
+     ok   Q2 (arm, A8's form): A's AUCs null and rand_00 out of the comparator: both medians null, FAIL by vacuity
+     ok   R4: a NaN in a row only a left-out pair holds does not stop the run; the pair is left out and counted
+     ok   R4: a left-out pair's row off its record's sha16: REFUSED (its rows are still held to their records)
+     ok   R4: a NaN in a row the contrast uses: REFUSED before any fit (rule 21), nothing written
+     ok   R4 (the seat's ruling, §4 term 3): an inf in a row the contrast uses: REFUSED before any fit (rule 21),
+     + nothing written
+     ok   the ceiling tie, compared exactly: A 1.0 and the comparator 1.0 give AT-CEILING (gread_state)
+     ok   the ceiling tie, compared exactly: A 1.0 and the comparator 0.99 give PASS (gread_state)
+     ok   the ceiling tie, compared exactly: A 0.99 and the comparator 1.0 give FAIL (gread_state)
+     ok   the ceiling tie, compared exactly: A 0.95 and the comparator 0.95 give FAIL (gread_state)
+     ok   Q1 (not run): A's fits without shuffles; null_p95 and above_null null in the table
+     ok   Q4 (three sessions): A at 2 sessions has no AUC; rand_00 at 40 keeps its own
+     ok   Q3 (the seat's ruling): the lists by the command's arguments, held to HEAD's bytes, their sha256s and their
+     + names' form; the head prints the four values (capA2's list names the files its store holds)
+     ok   the seat's ruling, §4 term 3: the two medians and the state recomputed from each artifact's own table by the
+     + self-test's lines alone (no call to the tool's code, n's band_median or gread_state), on all 15 that part 4's
+     + runs write, PASS, FAIL and AT-CEILING among them
+     SELFTEST s_gread: part 4 in 21.6 s
+     SELFTEST s_gread: 22 of 22 checks passed; parts [4]; PASS
+
+part 5, sha256 2f7ac77a01c1fe4f83b4e6bd3526b50dace2ed3be029cec9314e5d4a598927b6:
+     SELFTEST s_gread: fixtures ready in 0.0 s (width 8)
+     ok   REFUSED before any fit, nothing written: a pod
+     ok   REFUSED before any fit, nothing written: the stream's known answer
+     ok   REFUSED before any fit, nothing written: the tool not HEAD's bytes
+     ok   REFUSED before any fit, nothing written: the tool not committed
+     ok   REFUSED before any fit, nothing written: no lists given
+     ok   REFUSED before any fit, nothing written: the two lists given in each other's place
+     ok   REFUSED before any fit, nothing written: the list of record's path off its form
+     ok   REFUSED before any fit, nothing written: a list's sha256 off its form
+     ok   REFUSED before any fit, nothing written: the staging variable unset
+     ok   REFUSED before any fit, nothing written: the staging folder absent
+     ok   REFUSED: the artifact exists (written once, R6); it stays as it was
+     ok   REFUSED: the artifact's temporary file exists (a write cut short, R6)
+     ok   REFUSED before any fit: the analyzer off its pin
+     ok   REFUSED before any fit: LOCK-s.md off its pin
+     ok   REFUSED before any fit: the s package off its pin
+     ok   REFUSED before any fit: a module off the table
+     ok   REFUSED before any fit: the seeds off n's
+     ok   REFUSED before any fit: a question's answer off its form
+     ok   REFUSED before any fit: Q4 under two sessions
+     ok   REFUSED before any fit: Q1 a negative shuffle count
+     ok   REFUSED before any fit: the analyzer's G-READ-s arms not the tool's
+     ok   REFUSED before any fit: the analyzer's G-READ-s schema not the tool's
+     ok   REFUSED: the list of record reached through a link, its bytes at the given sha256 and HEAD's
+     ok   REFUSED before any fit: a valence_core module imported that is not in the table
+     ok   REFUSED: LOCK-s.md not HEAD's committed bytes
+     ok   REFUSED: the list of record off its form (one space), held to its sha256 and HEAD's bytes first
+     ok   REFUSED: the list of record off its form (a path off the names), held to its sha256 and HEAD's bytes first
+     ok   REFUSED: the list of record off its form (a path twice), held to its sha256 and HEAD's bytes first
+     ok   REFUSED: the list of record off its form (no identity line), held to its sha256 and HEAD's bytes first
+     ok   REFUSED: the list of record off its form (no report line), held to its sha256 and HEAD's bytes first
+     ok   REFUSED: the list of record off its form (unterminated), held to its sha256 and HEAD's bytes first
+     ok   REFUSED: the list of record off the sha256 the command gives
+     ok   REFUSED: the list of record not HEAD's bytes
+     ok   REFUSED: the list of record absent
+     ok   REFUSED: the captures' list off its form (774 names)
+     ok   REFUSED: the captures' list off its form (a name twice)
+     ok   REFUSED: the captures' list off its form (a path off the names)
+     ok   REFUSED: the store with a file off the list
+     ok   REFUSED: the store with a listed file absent
+     ok   REFUSED: a store file off the list of record's sha256, named by its line (R11)
+     ok   REFUSED: the store reached through a link
+     ok   REFUSED: schema, load_campaign's or the identity's, with no store file's name (R11)
+     ok   REFUSED: other, load_campaign's or the identity's, with no store file's name (R11)
+     ok   REFUSED: twice, load_campaign's or the identity's, with no store file's name (R11)
+     ok   REFUSED: cut, load_campaign's or the identity's, with no store file's name (R11)
+     ok   REFUSED: unparsable, load_campaign's or the identity's, with no store file's name (R11)
+     ok   REFUSED: identity, load_campaign's or the identity's, with no store file's name (R11)
+     ok   REFUSED: units, load_campaign's or the identity's, with no store file's name (R11)
+     ok   REFUSED: invocations, load_campaign's or the identity's, with no store file's name (R11)
+     ok   REFUSED: lock, load_campaign's or the identity's, with no store file's name (R11)
+     ok   REFUSED: pkg, load_campaign's or the identity's, with no store file's name (R11)
+     ok   REFUSED: a store file reached through a link, its bytes the list's, named by its line
+     ok   REFUSED: the identity's sha256 not the list's, on load_campaign's result edited (the tool's own check behind
+     + the analyzer's)
+     ok   REFUSED: a records file's sha256 not the list's, on load_campaign's result edited (the tool's own check
+     + behind the analyzer's)
+     ok   REFUSED: a records file the list names not read, on load_campaign's result edited (the tool's own check
+     + behind the analyzer's)
+     ok   REFUSED: the identity's band not 33..63, on load_campaign's result edited (the tool's own check behind the
+     + analyzer's)
+     ok   REFUSED: a record of A's of another kind, on load_campaign's result edited (the tool's own check behind the
+     + analyzer's)
+     ok   REFUSED: two of A's records of two reads naming one row, on load_campaign's result edited (the tool's own
+     + check behind the analyzer's)
+     ok   REFUSED: a read of A's with one member, on load_campaign's result edited (the tool's own check behind the
+     + analyzer's)
+     ok   load_campaign's name-bearing refusals, each form made on a folder of its own (no folder, torn, odd, a
+     + record's schema, another file's read, a read twice, a cut line, an unparsable line, identity.json, units.jsonl,
+     + invocations.jsonl): each names a store file, and none does once redacted
+     ok   load_campaign's other three name-bearing refusals, units.jsonl's, each on a store of its own: close lines
+     + not the run order's prefix; a close line naming a line not on disk as written; a close line without its unit's
+     + re-run pair on disk (unit 640's, on a store the analyzer's battery writes, which loads as built): each names
+     + units.jsonl, and none does once redacted; with the eleven above, all fourteen
+     ok   REFUSED before any fit: an array reached by a link, by its line on the captures' list (R11)
+     ok   REFUSED before any fit: an array off its sha256, by its line on the captures' list (R11)
+     ok   REFUSED before any fit: an array of another shape, by its line on the captures' list (R11)
+     ok   REFUSED before any fit: an array of another dtype, by its line on the captures' list (R11)
+     ok   REFUSED before any fit: a row off its record's sha16, by its line on the captures' list (R11)
+     ok   REFUSED: the staging folder inside the data root
+     ok   REFUSED: the staging folder inside the checkout and outside the data root (a folder that exists; nothing
+     + written there)
+     ok   REFUSED before any fit, nothing written: S3_STAGE empty (R5, as set v3's placement takes it)
+     ok   REFUSED before any fit, nothing written: S3_STAGE relative, inside the data root (R5, as set v3's placement
+     + takes it)
+     ok   REFUSED before any fit, nothing written: S3_STAGE relative, climbing out of the data root to a whole staging
+     + folder (R5, as set v3's placement takes it)
+     ok   REFUSED before any fit, nothing written: S3_STAGE with a trailing slash (R5, as set v3's placement takes it)
+     ok   REFUSED before any fit, nothing written: S3_STAGE with a . in it (R5, as set v3's placement takes it)
+     ok   REFUSED before any fit, nothing written: S3_STAGE with a .. in it (R5, as set v3's placement takes it)
+     ok   REFUSED before any fit, nothing written: S3_STAGE a link to a whole staging folder (R5, as set v3's
+     + placement takes it)
+     ok   REFUSED before any fit, nothing written: S3_STAGE under a link (a folder above it a link) (R5, as set v3's
+     + placement takes it)
+     ok   REFUSED before any fit, nothing written: S3_STAGE whole, its arrays' folder reached through a link (R5, as
+     + set v3's placement takes it)
+     ok   REFUSED: the repeat check (R9): the comparator's first AUC at 720 rows unequal on its second computation;
+     + nothing written
+     ok   REFUSED: the repeat check (R9): A's first AUC at 2880 rows unequal on its second computation; nothing
+     + written
+     ok   FAILED after the fits began, nothing written: an OSError in a fit
+     ok   FAILED after the fits began, nothing written: a NaN AUC
+     ok   FAILED: the analyzer's binding check finds a problem; nothing written
+     ok   FAILED: the artifact appears during the run: the temporary file removed (recorded under the hold) and named
+     + after the cause by its path from the repository's root, the whole line (R21); the file that appeared untouched
+     ok   FAILED: the artifact appears during the run and the temporary file's removal fails: the line says the file
+     + is still there, by its path, with the error's type and strerror, never as removed (R21); the file is there
+     ok   FAILED: the folder's fsync after the rename fails: the artifact this run renamed removed (recorded) and
+     + named after the cause, the whole line (R21)
+     ok   FAILED: the folder's fsync fails and the artifact's removal fails: the line says it is still there, by its
+     + path, with the error's type and strerror, never as removed (R21); the file is there
+     ok   FAILED: the artifact read back is not the one computed: removed (recorded) and named after the cause, the
+     + whole line (R21)
+     ok   FAILED: the read-back differs and the artifact's removal fails: the line says it is still there, by its
+     + path, with the error's type and strerror, never as removed (R21); the file is there
+     ok   for the seat's §4 term 4: a real SIGINT before the primary fits (the repeat check's last fit), Python's own
+     + handler in place: FAILED, never REFUSED, the cause KeyboardInterrupt, the whole line, exit 1; nothing made,
+     + nothing removed
+     ok   for the seat's §4 term 4: a real SIGINT during them (the comparator's first fit), Python's own handler in
+     + place: FAILED, never REFUSED, the cause KeyboardInterrupt, the whole line, exit 1; nothing made, nothing
+     + removed
+     ok   for the seat's §4 term 4: a real SIGINT as the rename returns, and one as each line after it is printed, the
+     + last (the warnings line) among them, Python's own handler in place: each ignored, and the run ends as it would
+     + have -- exit 0, the lines of the same run uninterrupted (their ms aside) and its artifact's bytes, the end line
+     + with the artifact's sha256, no temporary file, nothing removed
+     ok   for the seat's §3 R21 and §4 term 4: a real SIGINT as a removal's unlink returns, and one as each line after
+     + it is printed, Python's own handler in place, after a failure in the write (the folder's fsync) and after one
+     + in the read-back: each ignored; the FAILED line that failure's cause, then the artifact's removal (recorded)
+     + named by its path from the repository's root, the whole line, exit 1
+     ok   for the seat's §4 term 4: after run, the SIGINT handler that stood before it is put back -- Python's own
+     + after the complete run and after both failures in the write above, SIG_IGN after a complete run begun with
+     + SIGINT ignored (the window's launch)
+     ok   R11: warnings counted, not shown, and printed after the end line by category and message
+     ok   R11: the warnings line redacted -- a store file's name by its line, an absolute path taken out
+     ok   FAILED: a schema error naming a store file, printed by the file's line (R11)
+     ok   REFUSED: a valence_core module off the table imported after the repeat check, before the primary fits (R12's
+     + re-check); nothing written
+     ok   FAILED: a valence_core module off the table imported during the primary fits, before the write (R12's
+     + re-check); nothing written
+     ok   R6: the temporary file fsynced before the rename and the folder after it, once each
+     ok   FAILED: a temporary file appears beside the artifact's path during the run: no artifact, the file that
+     + appeared untouched, nothing removed, and the line the cause alone, the whole line (R21: the run made none)
+     ok   REFUSED before any fit: an array in Fortran order at its list's sha256, by its line (R5)
+     ok   FAILED: an array changed after its check (link), refused at its second read by its line; nothing written
+     ok   FAILED: an array changed after its check (row), refused at its second read by its line; nothing written
+     ok   REFUSED before any fit: an array at its list's bytes reached through a link (R_A's, layer 40), at the first
+     + pass and by its line, not left to a later read (R5; §4)
+     ok   REFUSED before any fit: an array's bytes a pickle of the right float32 array, at its list's sha256, by its
+     + line: the map never unpickles (R5)
+     SELFTEST s_gread: part 5 in 30.3 s
+     SELFTEST s_gread: 105 of 105 checks passed; parts [5]; PASS

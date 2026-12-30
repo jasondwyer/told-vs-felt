@@ -450,6 +450,9 @@ __pycache__/
 /data/s/gates/*
 !/data/s/gates/G-ANL-s.json
 !/data/s/gates/G-ANL-s.superseded-2026-12-29.json
+# PROPOSAL-s's G-READ-s artifact (s v0.2 line 84, §8 step 12; scripts/s_gread.py run): record (ledger 27).
+# Its temporary file (G-READ-s.json.tmp) stays ignored.
+!/data/s/gates/G-READ-s.json
 
 # PROPOSAL-s's ids of record (s v0.2 §2.2, §8 step 5, 5a; the build block's K7; scripts/s_sessions.py render): the
 # segments and the 4,000 reserve passages' token ids, rendered once on the laptop in G-DATA's environment, with

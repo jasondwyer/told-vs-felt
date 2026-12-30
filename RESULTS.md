@@ -21,6 +21,119 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-30 — **s — step 12: G-READ-s's tool, BUILT and committed before the close (PROPOSAL-s v0.2 line 84 and §8
+  step 12): `scripts/s_gread.py`, on the readings R1 to R21 as the seat ruled them. Not run: no window, no artifact,
+  and nothing of the campaign opened.**
+  - **Headline.** A new file, sha256 `d19898d3f010e20f389815bf8590dbf5862808c9d07f8247438104f5e6166595`, 2,536 lines,
+    148,910 bytes. G-READ-s asks whether A's valence state is readable at the read position, from the campaign's
+    captures, against R_A's 24 random directions. The tool loads no model and runs on the laptop's CPU. The close's
+    two lists are the command's arguments, so nothing in its bytes waits on the close.
+  - **The authority.** The PI's routing of 2026-12-29, "Route as given"
+    (`results/raw/2026-12-29_s-gread-tool-readings-read_pi-routing.md`, `2804e220…c08c`), item 4: "The tool's commit,
+    by path with its raws and the admit, on this routing, when n-build's report is in and departs from nothing in the
+    raw. Otherwise a short block to the seat first." The raw is the seat's read of that date (`bf32754d…8d0b`); the
+    readings are n-build's block (`84de6a9d…7755`) and its addition 1 (`61905a62…5aeb`), all at `6eaeef1`. n-build's
+    report is in: the tool "departs from nothing in its words", the raw's. The coordinating session held the raw's §1,
+    §3 and §4 and the readings to the tool sentence by sentence and finds the same of the raw's words; the readings
+    say more at four places, below.
+  - **What was changed to meet the raw's words.** Earlier versions of the build missed them at small places, found by
+    two blind checks of this entry's drafts, by n-build and by the coordinating session. The FAILED line gave the
+    cause and not what was removed (§3, R21). An interrupt from the keyboard ended with no FAILED line, where term 4
+    counts an interruption among that line's causes. The end line gave the state without the artifact's sha256, and
+    the head left out the settings of k's classifier (§3, R1). An interrupt that landed inside the write could leave
+    the FAILED line silent, or wrong, on the tool's own file (R21 again). The tool was changed at each before this
+    commit, so no block went to the seat.
+  - **Where a reading says more than the tool does.** Four places, each as the tool stood when the seat ruled; the
+    seat had the readings, not the tool, and of the four they tell only the second (R18). None is in the raw's own
+    words, and none touches a number, a state or a pin. R14 counts the pick among the fields that hold sentinels; the
+    pick is a label, and stays the one its sentineled probabilities imply. R14 has a refusal over a record print a
+    field path alone; a schema error prints no more than the read's name (R18), other refusals an arm, a direction, a
+    session, a kind or a place in the run order, and none prints a measured value. R9 has a stop leave no artifact,
+    and R7, R19 and R21 a failure; a kill in the moment between the rename and the read-back would leave one, whole
+    and not yet read back, and a failure whose removal fails too would leave one, which the FAILED line then says. R7
+    and R19 have every error but a refusal end in a FAILED line and exit 1; an error in the imports ends in Python's
+    traceback and exit 1, and an interrupt from the keyboard that lands before `run` begins, in the moment a refusal's
+    or a failure's lines print, or after the last line, ends in Python's own exit. The window's launch starts Python
+    with that interrupt ignored, so there an interruption is a kill. A kill prints no FAILED line; the window's
+    `after` step fails on the exit code, or on its absence.
+  - **What it computes.** Every pin and input is checked first. Then one AUC of the comparator and one of A are each
+    computed twice, and an unequal pair refuses the run. Then the comparator, then A. An AUC is k's classifier through
+    n's `layer_auc`, both unchanged, on steered reads against their shadows, grouped 10-fold by session at `cv_seed`
+    20261116. The comparator takes each random direction on its own sessions of R_A, at the 31 layers 33 to 63,
+    without shuffles (744 AUCs at the full design); its value is the largest of the directions' band medians. A takes
+    the 31 layers with 200 label shuffles each at `shuffle_seed` 20260905 (6,231 AUCs). The state, PASS, AT-CEILING or
+    FAIL, is the analyzer's own `gread_state`. The analyzer is imported by path at LOCK-s v1.1 §4's sha256
+    (`ffac183f…3176`) and is not edited.
+  - **The command** (question 3, as the seat ruled it), with `S3_STAGE` naming the staging folder in the environment:
+
+    ```text
+    python -I -B scripts/s_gread.py run --campaign-list PATH SHA256 --captures-list PATH SHA256
+    ```
+
+    The four values come from the close's entry, and the window's request carries them. The window runs the command
+    with the venv's python and `TMPDIR` set, at nice 19 under `nohup caffeinate -is`, with its output, its errors and
+    its exit code to files outside the repository. Each list is held to its name's form, to HEAD's committed bytes and
+    to its sha256 before the store or an array is read. Exit 0 when the artifact, `data/s/gates/G-READ-s.json`, is
+    written, whatever its state; exit 1 on a refusal or a failure. A failure in the write or the read-back removes the
+    file the tool had made, the temporary or the artifact, so that no artifact is left; the FAILED line names what was
+    removed, or says that it is still there if the removal failed. An interrupt from the keyboard ends the run in a
+    FAILED line; from the write on, the run's last moment, it is ignored. The end line gives the state and the
+    artifact's sha256.
+  - **The seat's four terms** (its raw, §4).
+    - (1) The lists are arguments, as above. A check holds that no list's path stands in the tool's bytes above its
+      self-test, and that `LISTS`, the pins an earlier version of the build would have had filled after the close, and
+      its switch `LISTS_FROM` are gone.
+    - (2) The commit does not wait for the close, and carries the admit. From here a change to the tool is a new
+      commit with its "what changed" line; after the close it comes to the seat first.
+    - (3) The added cases are in the self-test, and each has mutants that it kills: no AUC at one session and one at
+      two (the floor of two set to one); the groups as integers (passed as strings); a NaN and an inf in a used row,
+      each refused with nothing written; the two medians and the state recomputed from the artifact's own table by the
+      self-test's lines alone (mutants of the medians; the state's is killed at another check); an arm with no AUC,
+      its repeat check not run and its line saying so.
+    - (4) It binds the window: after a FAILED line the next request names the cause, and anything but an interruption
+      of the run comes to the seat first.
+  - **The self-test** (`results/raw/2026-12-30_s-gread-build_selftest.txt`, `ebe23ef7…fc02`): 164 of 164 checks in
+    five parts, each a process of its own, on stand-ins it builds outside the repository, 8 wide where the campaign's
+    arrays are 5,120. k's classifier itself runs in parts 1 and 3; elsewhere a recorder stands in its place. Seven
+    checks hold the FAILED line to what became of the tool's own file, removed, not removed or never made; the
+    self-test records the removals and makes none, and one more check holds the tool's unlink to the os's. Five are on
+    a real SIGINT that the self-test sends its own process: before the primary fits, at the first of them, as the
+    rename returns, as a removal returns, and the handler put back after the run. Two hold the end line and the head's
+    line of settings whole. The coordinating session ran it again on its own overlay of HEAD, each part on fixtures of
+    its own: 164 of 164, the same checks by name.
+  - **What the self-test does not hold.** n-build's audit held R1 to R21 and the raw to an earlier version sentence by
+    sentence, and its list, brought up to this one, gives what has no check, or only part of one: two clauses have
+    none (R5's "never by listing the folder", R8's "no text sets threads or determinism"), nineteen have one that
+    would still pass with part of the clause broken in the tool, and three it left open. The list is in the
+    values-check's raw, §5, with the lines of the code where the coordinating session read each place; but for the
+    four above, each is as its reading has it.
+  - **The command against git.** The self-test puts stand-ins in git's place. So the coordinating session ran the
+    command itself in a clone without the campaign's data, the tool and three made-up lists committed there, one of
+    them a line short (the same raw, §6). It passed every pin that comes before the store, and both lists, on git's
+    answers, and refused at the absent store. With one thing wrong at a time, nine ways, five of them the captures'
+    list alone, it refused at that thing.
+  - **The mutation pass** (`results/raw/2026-12-30_s-gread-build_mutation.txt`, `7f8d4ec3…ed46`): each mutant changes
+    one place of the tool above its self-test, and the unchanged tool passed first. The self-test kills 189 of 190.
+    The one left, `w_mode`, opens the temporary file in mode "w" where the tool uses "x"; the lines before it refuse
+    when that file exists, so the two differ only if another process makes it in between.
+  - **Memory and time.** The block's §2 left the tool's own peak at full width to be measured before the commit.
+    Without the fits it is 704 MiB, from the tool's `run` on a stand-in campaign of the full design (775 arrays of
+    zeros, 5,120 wide) with a recorder in the classifier's place. The classifier alone peaks at 613 MiB on A's rows
+    (§2); the two together were not measured. The self-test's largest part peaks at 1,143 MiB in the run of record and
+    at 1,184 MiB in the coordinating session's. The block's §2 gives about 7.6 h for the run, of which the shuffles
+    take 7.4 h.
+  - **`.gitignore`** is `e6d01bd6…a500`, +3 −0 after line 452: two comment lines and `!/data/s/gates/G-READ-s.json`.
+    The artifact's temporary file and any other new file in `data/s/gates/` stay ignored.
+  - **Not here:** the window's steps script stays in scratch, and the window's request will name it by sha256. The
+    window comes after the close, with the pod stopped.
+  - **Departures** (WORKFLOW v2.0 §4): none.
+  - **Values-check** (WORKFLOW v2.0 §6): three, each blind and read-only, by a subagent of Code's. The first two read
+    drafts of this entry on earlier versions and led to the changes above (8 and 17 findings). The third read the last
+    draft, on the tool as committed: 199 claims, 13 findings, none on a number, a hash or a quotation, and no
+    departure of the tool from the seat's raw. Its corrections are in, but for one on the raw's long lines, and were
+    not checked again. The reports, what Code did with each finding, and the list and the runs named above are in
+    `results/raw/2026-12-30_s-gread-build_valuescheck.md` (`e324819f…00b7`).
+
 - 2026-12-29 — **The working paper: the seat's read of Code's block on the withdrawn sentence, routed by the PI:
   "Route as given". The block stands, with no departure, and the paper's values-check is recorded for the seat.**
   Notes only; nothing blind was opened.

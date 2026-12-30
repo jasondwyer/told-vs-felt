@@ -1,0 +1,1072 @@
+s -- G-READ-s's tool (PROPOSAL-s v0.2 line 84, §8 step 12): its mutation pass on the laptop (GR13's form),
+committed with the tool. PI date 2026-12-30. Code (the n-build session).
+
+The tool: scripts/s_gread.py, sha256 d19898d3f010e20f389815bf8590dbf5862808c9d07f8247438104f5e6166595
+(its self-test: results/raw/2026-12-30_s-gread-build_selftest.txt).
+
+The form. Each mutant changes one snippet of the tool's text above the self-test's banner, found exactly
+once there. The self-test, unchanged, runs on the mutant from an overlay of its own (HEAD's committed
+valence_core/, scripts/s_analyze.py and LOCK-s.md, the mutant at scripts/s_gread.py), part by part in the
+order 1, 5, 2, 4, 3, each its own process at nice 19 through the same second guard, on the stand-in
+fixtures (s-gread-fixtures-v2), and stops at the first part that fails: that part kills the mutant. The
+null mutant, the tool as it stands, ran first and passed all five parts; no mutant ran before it had. The
+mutants then ran in four processes side by side, each in its own folder. Model-free; nothing was removed.
+
+The result: 190 of 190 mutants run: 52 killed by part 1, 18 killed by part 2, 11 killed by part 4, 108 killed by part
+5, 1 survived.
+The null mutant: PASS, every part (part 1 0.8 s, part 5 32.0 s, part 2 12.7 s, part 4 23.1 s, part 3 23.2 s).
+
+The report as the pass wrote it, with its sha256 over the exact bytes, each line indented by five spaces. A
+line longer than 113 characters is cut at a single space and goes on in lines that begin "     + "; joined
+with one space, the lines are the report's own. A killed mutant's second line is the first line of the part
+that killed it, cut at 300 characters by the pass. Each space at the end of a report line is shown as ␠
+(U+2420, the report holding none of its own): 36 lines end so (an empty detail after "::" or "|", or the
+pass's cut just after a space).
+One line of the report, u_warn_redact's FAIL line, holds the path /private/standin/x: it is the self-test's own
+made-up path, which its stand-in warning names and that mutant leaves unredacted, not a path on any machine.
+
+the report, sha256 17892f4766441dab9281fec40334848c0bd11e43ee6e7bd4ef1c06a69c94c6ab:
+     G-READ-s's mutation pass on scratch tool s_gread_v9.py, sha256
+     + d19898d3f010e20f389815bf8590dbf5862808c9d07f8247438104f5e6166595
+     parts in the order (1, 5, 2, 4, 3), each its own process; a mutant stops at the first failing part
+     the null mutant: PASS, every part (part 1 0.8 s, part 5 32.0 s, part 2 12.7 s, part 4 23.1 s, part 3 23.2 s)
+     190 of 190 mutants run: 52 killed by part 1, 18 killed by part 2, 11 killed by part 4, 108 killed by part 5, 1
+     + survived
+     q1             part 1    Q1: A's shuffles 200 -> 199
+                              FAIL the four questions as the seat ruled them: 200 shuffles (Q1), a non-finite pair
+     + left out (Q2), the lists the command's arguments, no list's path or fill slot in the tool's bytes above the
+     + self-test (Q3), two sessions (Q4) ::␠
+     q2             part 1    Q2: a non-finite pair's answer pair -> arm
+                              FAIL the four questions as the seat ruled them: 200 shuffles (Q1), a non-finite pair
+     + left out (Q2), the lists the command's arguments, no list's path or fill slot in the tool's bytes above the
+     + self-test (Q3), two sessions (Q4) ::␠
+     q4             part 1    Q4: the fewest sessions 2 -> 3
+                              FAIL the four questions as the seat ruled them: 200 shuffles (Q1), a non-finite pair
+     + left out (Q2), the lists the command's arguments, no list's path or fill slot in the tool's bytes above the
+     + self-test (Q3), two sessions (Q4) ::␠
+     q4b            part 1    Q4's rule: >= -> >
+                              FAIL R2 (the seat's ruling, §4 term 3) on gather alone: A at one session (capA1, 9
+     + pairs) has no AUC, at two (capA2, 18 pairs) one: the floor is two :: ((1, False), (2, False))
+     q2b            part 4    Q2's arm form dropped from the AUC rule
+                              FAIL Q2 (arm, A8's form): A's AUCs null and rand_00 out of the comparator: both medians
+     + null, FAIL by vacuity :: (['call 0: not expected', 'call 1: not expected', 'call 2: not expected'], ['result A:
+     + 2876 rows a layer, 200 shuffles a layer; band median 0.5, comparator max 0.5: FAIL; 0 of 31 layers a
+     r2_floor1      part 1    R2: an AUC from one session (a floor of one; the ruling's §4 term 3)
+                              FAIL R2 (the seat's ruling, §4 term 3) on gather alone: A at one session (capA1, 9
+     + pairs) has no AUC, at two (capA2, 18 pairs) one: the floor is two :: ((1, True), (2, True))
+     qform          part 5    the questions' forms: MIN_SESSIONS 1 accepted
+                              FAIL REFUSED before any fit: Q4 under two sessions :: G-READ-s COMPLETE: FAIL; the
+     + artifact's sha256 5a927517cfe17a7fceea8d5d36c73b37099df5f9f3927c991776acb2d0716e6b
+     qform2         part 5    the questions' forms: a negative shuffle count accepted
+                              FAIL REFUSED before any fit: Q1 a negative shuffle count :: G-READ-s COMPLETE: FAIL; the
+     + artifact's sha256 5a927517cfe17a7fceea8d5d36c73b37099df5f9f3927c991776acb2d0716e6b
+     p_cv           part 1    CV_SEED + 1
+                              FAIL pins: n's seeds and folds (the dated note), the band (K8), the arms (the
+     + analyzer's), the width (the identity's d_model), k's shuffle count ::␠
+     p_sh           part 1    SHUFFLE_SEED + 1
+                              FAIL pins: n's seeds and folds (the dated note), the band (K8), the arms (the
+     + analyzer's), the width (the identity's d_model), k's shuffle count ::␠
+     p_swap         part 2    the two seeds swapped at the fit
+                              FAIL complete: 779 fits -- the repeat check's 4, the comparator's 744, A's 31 -- each on
+     + the rows in R10's order, its labels and groups, n's seeds, A's at 200 shuffles, every value on the arrays'
+     + lattice :: ['call 0: settings (0, 20261116, 20260905)', 'call 1: settings (0, 20261116, 20260905)', 'cal
+     p_kf           part 1    K_FOLDS 10 -> 5
+                              FAIL pins: n's seeds and folds (the dated note), the band (K8), the arms (the
+     + analyzer's), the width (the identity's d_model), k's shuffle count ::␠
+     p_an           part 1    the analyzer's pin, its last hex digit
+                              SELFTEST s_gread: the analyzer is not at its pin |␠
+     p_lock         part 1    LOCK-s v1.1's pin, its last hex digit
+                              FAIL pins: the analyzer, LOCK-s.md and the s package are LOCK-s v1.1's (§4), read from
+     + this checkout ::␠
+     p_pkg          part 1    the s package's pin, its last hex digit
+                              FAIL pins: the analyzer, LOCK-s.md and the s package are LOCK-s v1.1's (§4), read from
+     + this checkout ::␠
+     p_band         part 1    the band 33..62
+                              FAIL pins: n's seeds and folds (the dated note), the band (K8), the arms (the
+     + analyzer's), the width (the identity's d_model), k's shuffle count ::␠
+     p_mod          part 1    discrim.py's sha256 in the table, its last hex digit
+                              FAIL pins: every valence_core module imported is at its sha256 in the table, the s
+     + package's under its folder; the table's 13 all imported :: ["valence_core.discrim: not valence_core/discrim.py
+     + at the table's sha256"]
+     p_width        part 1    the width 5120 -> 4096
+                              FAIL pins: n's seeds and folds (the dated note), the band (K8), the arms (the
+     + analyzer's), the width (the identity's d_model), k's shuffle count ::␠
+     p_arms         part 1    the arms: A alone
+                              FAIL pins: n's seeds and folds (the dated note), the band (K8), the arms (the
+     + analyzer's), the width (the identity's d_model), k's shuffle count ::␠
+     pe_width       part 1    production_env: the width 8
+                              FAIL production_env: the repository's root, S3_STAGE from the environment, n's
+     + layer_auc, m's pod_id, the known answer, git's HEAD bytes, the width 5120, print ::␠
+     pe_stage       part 1    production_env: S3_STAGE not read
+                              FAIL production_env: S3_STAGE's value read from the environment when it is set, and the
+     + lists as given :: None
+     pe_pod         part 1    production_env: no pod check
+                              FAIL production_env: the repository's root, S3_STAGE from the environment, n's
+     + layer_auc, m's pod_id, the known answer, git's HEAD bytes, the width 5120, print ::␠
+     r_qform        part 5    the questions' forms: not checked
+                              FAIL REFUSED before any fit: a question's answer off its form :: G-READ-s COMPLETE:
+     + FAIL; the artifact's sha256 5a927517cfe17a7fceea8d5d36c73b37099df5f9f3927c991776acb2d0716e6b
+     r_pod          part 5    no pod: not checked
+                              FAIL REFUSED before any fit, nothing written: a pod :: G-READ-s COMPLETE: FAIL; the
+     + artifact's sha256 5a927517cfe17a7fceea8d5d36c73b37099df5f9f3927c991776acb2d0716e6b
+     r_ka           part 5    numpy's known answer: not checked
+                              FAIL REFUSED before any fit, nothing written: the stream's known answer :: G-READ-s
+     + COMPLETE: FAIL; the artifact's sha256 5a927517cfe17a7fceea8d5d36c73b37099df5f9f3927c991776acb2d0716e6b
+     r_out          part 5    the artifact present: only a link refused
+                              FAIL REFUSED: the artifact exists (written once, R6); it stays as it was :: G-READ-s
+     + FAILED: data/s/gates/G-READ-s.json appeared during the run: the artifact is written once (R6); removed
+     + data/s/gates/G-READ-s.json.tmp
+     r_tmp          part 5    the temporary present before the run: not checked
+                              FAIL REFUSED: the artifact's temporary file exists (a write cut short, R6) :: G-READ-s
+     + FAILED: G-READ-s.json.tmp exists beside the artifact's path (R6)
+     r_tool         part 5    the tool: HEAD's bytes not compared
+                              FAIL REFUSED before any fit, nothing written: the tool not HEAD's bytes :: G-READ-s
+     + COMPLETE: FAIL; the artifact's sha256 5a927517cfe17a7fceea8d5d36c73b37099df5f9f3927c991776acb2d0716e6b
+     r_arms         part 5    the analyzer's arms and schema: not checked
+                              FAIL REFUSED before any fit: the analyzer's G-READ-s arms not the tool's :: G-READ-s
+     + FAILED: the artifact fails the analyzer's own checks: ["the captures it read are not A's and R_A's arrays over
+     + the band"] (R6)
+     r_lockc        part 5    LOCK-s.md: HEAD's bytes not compared
+                              FAIL REFUSED: LOCK-s.md not HEAD's committed bytes :: G-READ-s COMPLETE: FAIL; the
+     + artifact's sha256 5a927517cfe17a7fceea8d5d36c73b37099df5f9f3927c991776acb2d0716e6b
+     r_lockp        part 5    LOCK-s.md: its pin not compared
+                              FAIL REFUSED before any fit: LOCK-s.md off its pin :: G-READ-s REFUSED: the campaign's
+     + identity names another lock than LOCK-s v1.1 (R12)
+     r_pkgc         part 5    the package: not checked
+                              FAIL REFUSED before any fit: the s package off its pin :: G-READ-s COMPLETE: FAIL; the
+     + artifact's sha256 5a927517cfe17a7fceea8d5d36c73b37099df5f9f3927c991776acb2d0716e6b
+     r_mp1          part 5    the modules before the lists: not checked
+                              FAIL REFUSED before any fit: a module off the table :: G-READ-s REFUSED: a valence_core
+     + module is off the tool's table (R12): valence_core.discrim: not valence_core/discrim.py at the table's sha256
+     r_probe        part 5    n's seeds and folds: not checked
+                              FAIL REFUSED before any fit: the seeds off n's :: G-READ-s COMPLETE: FAIL; the
+     + artifact's sha256 5a927517cfe17a7fceea8d5d36c73b37099df5f9f3927c991776acb2d0716e6b
+     r_lnodict      part 5    no lists given: not checked
+                              FAIL REFUSED before any fit, nothing written: no lists given :: G-READ-s FAILED:
+     + AttributeError
+     r_lform        part 5    a list's path form: not checked
+                              FAIL REFUSED before any fit, nothing written: the two lists given in each other's place
+     + :: G-READ-s REFUSED: the list of record results/raw/2026-12-31_s-s11-chain-v3_captures_list.sha256 is absent,
+     + not HEAD's committed bytes, or not at the sha256 the command gives (R5)
+     r_lhex         part 5    a list's sha256 form: any 64 characters
+                              FAIL REFUSED before any fit, nothing written: a list's sha256 off its form :: G-READ-s
+     + REFUSED: the list of record results/raw/2026-12-31_s-s11-chain-v3_campaign_list.sha256 is absent, not HEAD's
+     + committed bytes, or not at the sha256 the command gives (R5)
+     r_lcomm        part 5    a list: HEAD's bytes not compared
+                              FAIL REFUSED: the list of record not HEAD's bytes :: G-READ-s COMPLETE: FAIL; the
+     + artifact's sha256 5a927517cfe17a7fceea8d5d36c73b37099df5f9f3927c991776acb2d0716e6b
+     r_lpin         part 5    a list: its pin not compared
+                              FAIL REFUSED: the list of record off the sha256 the command gives :: G-READ-s COMPLETE:
+     + FAIL; the artifact's sha256 5a927517cfe17a7fceea8d5d36c73b37099df5f9f3927c991776acb2d0716e6b
+     r_lreg         part 5    a list reached by a link: accepted
+                              FAIL REFUSED: the list of record reached through a link, its bytes at the given sha256
+     + and HEAD's :: G-READ-s COMPLETE: FAIL; the artifact's sha256
+     + 5a927517cfe17a7fceea8d5d36c73b37099df5f9f3927c991776acb2d0716e6b
+     r_need         part 5    the report's and the identity's lines: not required
+                              FAIL REFUSED: the list of record off its form (no identity line), held to its sha256 and
+     + HEAD's bytes first :: G-READ-s REFUSED: the store holds 1 file(s) off the list of record and lacks 0 that it
+     + names (R5; §4)
+     r_775          part 5    the captures' list's 775: not counted
+                              FAIL REFUSED: the captures' list off its form (774 names) :: G-READ-s FAILED: KeyError
+     r_store_link   part 5    the store's path: a link accepted
+                              FAIL REFUSED: the store reached through a link :: G-READ-s COMPLETE: FAIL; the
+     + artifact's sha256 5a927517cfe17a7fceea8d5d36c73b37099df5f9f3927c991776acb2d0716e6b
+     r_off          part 5    the store: a file off the list accepted
+                              FAIL REFUSED: the store with a file off the list :: G-READ-s REFUSED: load_campaign: 1
+     + file(s) beside the records that no s name accounts for
+     r_lack         part 5    the store: a listed file lacking accepted
+                              FAIL REFUSED: the store with a listed file absent :: G-READ-s REFUSED: [the list of
+     + record's line 9]: not a regular file in the store (R5)
+     r_freg         part 5    a store file reached by a link: accepted
+                              FAIL REFUSED: a store file reached through a link, its bytes the list's, named by its
+     + line :: G-READ-s REFUSED: load_campaign: [the list of record's line 9] is not a regular file (1 in all)
+     r_fsha         part 5    a store file's sha256: not compared
+                              FAIL REFUSED: a store file off the list of record's sha256, named by its line (R11) ::
+     + G-READ-s REFUSED: load_campaign: [the list of record's line 1]: an unparsable line (JSONDecodeError)
+     r_lc           part 5    load_campaign's refusal: passed on unwrapped
+                              FAIL REFUSED: schema, load_campaign's or the identity's, with no store file's name (R11)
+     + :: G-READ-s REFUSED: [the list of record's line 1]: SchemaError at record A|valence|0|1|shadow
+     r_camp_id      part 5    the campaign against the list: the identity's sha256 not compared
+                              FAIL REFUSED: the identity's sha256 not the list's, on load_campaign's result edited
+     + (the tool's own check behind the analyzer's) :: G-READ-s COMPLETE: FAIL; the artifact's sha256
+     + a0ad3e06562dcb4b6065621c5383c00bd5acb71af1c705487d7026200e95d391
+     r_camp_files   part 5    the campaign against the list: the records files' sha256s not compared
+                              FAIL REFUSED: a records file's sha256 not the list's, on load_campaign's result edited
+     + (the tool's own check behind the analyzer's) :: G-READ-s COMPLETE: FAIL; the artifact's sha256
+     + b6957c05eebf1477116b4e2f9da0ec94ca09125d58cd1aec4cf3a4afa3d1954f
+     r_lockid       part 5    the identity's lock: not compared
+                              FAIL REFUSED: lock, load_campaign's or the identity's, with no store file's name (R11)
+     + :: G-READ-s COMPLETE: FAIL; the artifact's sha256
+     + ee8c317dd1fa2534c9bc2cdd6010db6443906213abc60e4c6ba878040052f356
+     r_pkgid        part 5    the identity's package: not compared
+                              FAIL REFUSED: pkg, load_campaign's or the identity's, with no store file's name (R11) ::
+     + G-READ-s COMPLETE: FAIL; the artifact's sha256 db536611a92d3119031b399870cbc6fa927029724763dac1ef38f96bd6fe018b
+     r_bandid       part 5    the identity's band: not compared
+                              FAIL REFUSED: the identity's band not 33..63, on load_campaign's result edited (the
+     + tool's own check behind the analyzer's) :: G-READ-s FAILED: the artifact fails the analyzer's own checks: ["the
+     + captures it read are not A's and R_A's arrays over the band", "its per-layer table is not the band's lay
+     r_stage_unset  part 5    S3_STAGE unset: not checked
+                              FAIL REFUSED before any fit, nothing written: the staging variable unset :: G-READ-s
+     + FAILED: AttributeError
+     r_stage_abs    part 5    a relative S3_STAGE: not refused
+                              FAIL REFUSED before any fit, nothing written: S3_STAGE relative, inside the data root
+     + (R5, as set v3's placement takes it) :: G-READ-s REFUSED: the folder S3_STAGE names is absent, not a folder, or
+     + not its own physical path: a link in it, a trailing slash, . or .. (R5, as set v3's placement takes it
+     r_stage_phys   part 5    S3_STAGE not its own physical path: accepted
+                              FAIL REFUSED before any fit, nothing written: S3_STAGE with a trailing slash (R5, as set
+     + v3's placement takes it) :: G-READ-s COMPLETE: FAIL; the artifact's sha256
+     + 5a927517cfe17a7fceea8d5d36c73b37099df5f9f3927c991776acb2d0716e6b
+     r_stage_dir    part 5    S3_STAGE not a folder: accepted
+                              FAIL REFUSED before any fit, nothing written: the staging folder absent :: G-READ-s
+     + REFUSED: [the captures' list's line 1]: absent from the staging folder, or not a regular file; 0 of the 775
+     + arrays checked before it (R5; §4: a PAUSE refuses here)
+     r_stage_below  part 5    the arrays' folder in the staging folder through a link: accepted
+                              FAIL REFUSED before any fit, nothing written: S3_STAGE whole, its arrays' folder reached
+     + through a link (R5, as set v3's placement takes it) :: G-READ-s COMPLETE: FAIL; the artifact's sha256
+     + 5a927517cfe17a7fceea8d5d36c73b37099df5f9f3927c991776acb2d0716e6b
+     r_stage_v2     part 5    S3_STAGE held as v2 held it: a relative value from the data root, a link only at the
+     + folder or below it
+                              FAIL REFUSED before any fit, nothing written: S3_STAGE relative, inside the data root
+     + (R5, as set v3's placement takes it) :: G-READ-s REFUSED: the folder S3_STAGE names is absent, not a folder, or
+     + reached through a link (R5)
+     r_in_repo      part 5    the staging folder inside the repository: accepted
+                              FAIL REFUSED: the staging folder inside the checkout and outside the data root (a folder
+     + that exists; nothing written there) :: G-READ-s REFUSED: [the captures' list's line 1]: absent from the staging
+     + folder, or not a regular file; 0 of the 775 arrays checked before it (R5; §4: a PAUSE refuses here)
+     r_in_data      part 5    the staging folder inside the data root: accepted
+                              FAIL REFUSED: the staging folder inside the data root :: G-READ-s REFUSED: [the
+     + captures' list's line 1]: absent from the staging folder, or not a regular file; 0 of the 775 arrays checked
+     + before it (R5; §4: a PAUSE refuses here)
+     r_within       part 5    _within: everything within
+                              FAIL REFUSED before any fit: an array reached by a link, by its line on the captures'
+     + list (R11) :: G-READ-s REFUSED: the staging folder is inside the repository: the arrays are read where the
+     + close placed them, outside it (R5)
+     g_arms         part 5    gather: R_A's records skipped
+                              FAIL REFUSED: the repeat check (R9): A's first AUC at 2880 rows unequal on its second
+     + computation; nothing written :: G-READ-s COMPLETE: FAIL; the artifact's sha256
+     + 39ec3e4289f8e3b5e7aaad7b52991d0e0eb03b8820f27ba9067438ce36794e6c
+     g_kind         part 5    gather: a kind other than a pair's accepted
+                              FAIL REFUSED: a record of A's of another kind, on load_campaign's result edited (the
+     + tool's own check behind the analyzer's) :: G-READ-s REFUSED: a read of A's with one member on disk (R3)
+     g_dup          part 5    gather: one row twice accepted
+                              FAIL REFUSED: two of A's records of two reads naming one row, on load_campaign's result
+     + edited (the tool's own check behind the analyzer's) :: G-READ-s REFUSED: [the captures' list's line 1]: a row
+     + is not its record's sha16 (R5; records.py:355)
+     g_member       part 5    gather: a half pair accepted
+                              FAIL REFUSED: a read of A's with one member, on load_campaign's result edited (the
+     + tool's own check behind the analyzer's) :: G-READ-s FAILED: KeyError
+     g_bad          part 4    gather: a non-finite steered record not counted
+                              FAIL Q2 (pair): a non-finite read's pair left out, pair by pair, and counted; the others
+     + in the contrasts :: (['call 2 (A valence 33): X', 'call 2: y', 'call 2: groups'], ['result A: 2878 rows a
+     + layer, 200 shuffles a layer; band median 0.915, comparator max 0.5075: PASS; 29 of 31 layers above their␠
+     g_keys         part 4    gather: non-finite pairs kept
+                              FAIL Q2 (pair): a non-finite read's pair left out, pair by pair, and counted; the others
+     + in the contrasts :: (['call 0 (R_A rand_00 33): X', 'call 0: y', 'call 0: groups'], ['result A: 2880 rows a
+     + layer, 200 shuffles a layer; band median 0.915, comparator max 0.5075: PASS; 29 of 31 layers above thei
+     g_sessions     part 1    gather: pairs counted as sessions
+                              FAIL R2 (the seat's ruling, §4 term 3) on gather alone: A at one session (capA1, 9
+     + pairs) has no AUC, at two (capA2, 18 pairs) one: the floor is two :: ((9, True), (18, True))
+     g_fin          part 4    gather: every record finite
+                              FAIL Q2 (pair): a non-finite read's pair left out, pair by pair, and counted; the others
+     + in the contrasts :: (['call 0 (R_A rand_00 33): X', 'call 0: y', 'call 0: groups'], ['result A: 2880 rows a
+     + layer, 200 shuffles a layer; band median 0.915, comparator max 0.5075: PASS; 29 of 31 layers above thei
+     g_rows         part 2    gather: a pair's rows swapped
+                              FAIL complete: 779 fits -- the repeat check's 4, the comparator's 744, A's 31 -- each on
+     + the rows in R10's order, its labels and groups, n's seeds, A's at 200 shuffles, every value on the arrays'
+     + lattice :: ['call 0 (R_A rand_00 33): X', 'call 1 (R_A rand_00 33): X', 'call 2 (A valence 33): X', 'cal
+     g_used         part 4    Pairs.used: rows of a pair set without an AUC
+                              FAIL R4, R5: the ARRAYS line's counts on that store -- every capture record's row held
+     + to its sha16 (A's 2,880 and R_A's 738), and only the rows the contrasts use held finite (A's 1,438 kept pairs
+     + and rand_00's 359: rand_01's one session has no AUC) :: ARRAYS 775 of the 775 in the staging folder at␠
+     t_ri           part 1    take: the read index read as the session
+                              ok   Q3 (the seat's ruling): run takes the two lists as the command's arguments,
+     + --campaign-list PATH SHA256 --captures-list PATH SHA256, and nothing else: none, one list, the two in the other
+     + order, a seventh token, a flag misnamed, five tokens -- each refused | two records of A's name one read's m
+     o_dtype        part 5    an array's dtype: not checked
+                              FAIL REFUSED before any fit: an array of another dtype, by its line on the captures'
+     + list (R11) :: G-READ-s COMPLETE: FAIL; the artifact's sha256
+     + b016f1b34b268c3488d09a0c3d3d266505acdf9fad756f252f4f71ef48fdcb46
+     o_shape        part 5    an array's shape: not checked
+                              FAIL REFUSED before any fit: an array of another shape, by its line on the captures'
+     + list (R11) :: G-READ-s COMPLETE: FAIL; the artifact's sha256
+     + 5ea33ecdceeac0b6111e72346815d5f84b58e33e5b04cabb00a426a44380c4f9
+     o_c            part 5    an array's C order: not checked
+                              FAIL REFUSED before any fit: an array in Fortran order at its list's sha256, by its line
+     + (R5) :: G-READ-s COMPLETE: FAIL; the artifact's sha256
+     + a14cd4eb857075a4f3de48eba7e93b336262a7c01a4bde75b899ea34177908ce
+     o_pickle       part 5    an array: pickles allowed
+                              FAIL REFUSED before any fit: an array's bytes a pickle of the right float32 array, at
+     + its list's sha256, by its line: the map never unpickles (R5) :: G-READ-s COMPLETE: FAIL; the artifact's sha256
+     + de3404d7d0a7e1e450f7bccc3d9d600741a21d926a4f0b7e13a71a96504989bc
+     c_link         part 5    an array reached by a link: accepted
+                              FAIL REFUSED before any fit: an array at its list's bytes reached through a link (R_A's,
+     + layer 40), at the first pass and by its line, not left to a later read (R5; §4) :: G-READ-s COMPLETE: FAIL; the
+     + artifact's sha256 5a927517cfe17a7fceea8d5d36c73b37099df5f9f3927c991776acb2d0716e6b
+     c_sha          part 5    an array's sha256: not compared
+                              FAIL REFUSED before any fit: an array off its sha256, by its line on the captures' list
+     + (R11) :: G-READ-s REFUSED: [the captures' list's line 2]: a row is not its record's sha16 (R5; records.py:355)
+     c_sha16        part 5    a row's sha16 at the first read: not compared
+                              FAIL REFUSED before any fit: a row off its record's sha16, by its line on the captures'
+     + list (R11) :: G-READ-s FAILED: [the captures' list's line 3]: a row is not its record's sha16 at the second
+     + read (R5)
+     c_fin          part 4    a used row's finiteness: not checked
+                              FAIL R4: a NaN in a row the contrast uses: REFUSED before any fit (rule 21), nothing
+     + written :: G-READ-s COMPLETE: FAIL; the artifact's sha256
+     + 72ae649f64ea8c4fb3b120de96303766c522050287695a1af565d61bd2e90798
+     inf_ok         part 4    R4: a used row's finiteness: a NaN refused, an inf passed (the ruling's §4 term 3)
+                              FAIL R4 (the seat's ruling, §4 term 3): an inf in a row the contrast uses: REFUSED
+     + before any fit (rule 21), nothing written :: G-READ-s COMPLETE: FAIL; the artifact's sha256
+     + 9888247686cd8ffa9a7dd873bb2218d93583ff7e07d410d7c6427f122d86696b
+     c_count        part 4    the ARRAYS line's used rows: every row
+                              FAIL R4, R5: the ARRAYS line's counts on that store -- every capture record's row held
+     + to its sha16 (A's 2,880 and R_A's 738), and only the rows the contrasts use held finite (A's 1,438 kept pairs
+     + and rand_00's 359: rand_01's one session has no AUC) :: ARRAYS 775 of the 775 in the staging folder at␠
+     c_order        part 4    the arrays checked in reverse
+                              FAIL PAUSE: the captures' list names an array the staging folder lacks: REFUSED at it,
+     + before any fit, by its line (R11), nothing written :: G-READ-s REFUSED: [the captures' list's line 194]: absent
+     + from the staging folder, or not a regular file; 581 of the 775 arrays checked before it (R5; §4: a PA
+     c_pairs        part 5    the first read's row checks skipped
+                              FAIL REFUSED before any fit: a row off its record's sha16, by its line on the captures'
+     + list (R11) :: G-READ-s FAILED: [the captures' list's line 3]: a row is not its record's sha16 at the second
+     + read (R5)
+     x_link         part 5    the second read: a link accepted
+                              FAIL FAILED: an array changed after its check (link), refused at its second read by its
+     + line; nothing written :: G-READ-s COMPLETE: FAIL; the artifact's sha256
+     + 5a927517cfe17a7fceea8d5d36c73b37099df5f9f3927c991776acb2d0716e6b
+     x_order        part 2    the contrast: shadows first
+                              FAIL complete: 779 fits -- the repeat check's 4, the comparator's 744, A's 31 -- each on
+     + the rows in R10's order, its labels and groups, n's seeds, A's at 200 shuffles, every value on the arrays'
+     + lattice :: ['call 0 (R_A rand_00 33): X', 'call 1 (R_A rand_00 33): X', 'call 2 (A valence 33): X', 'cal
+     x_sha16        part 5    a row's sha16 at the second read: not compared
+                              FAIL FAILED: an array changed after its check (row), refused at its second read by its
+     + line; nothing written :: G-READ-s COMPLETE: FAIL; the artifact's sha256
+     + 5a927517cfe17a7fceea8d5d36c73b37099df5f9f3927c991776acb2d0716e6b
+     x_dtype        part 2    the contrast in float32
+                              FAIL complete: 779 fits -- the repeat check's 4, the comparator's 744, A's 31 -- each on
+     + the rows in R10's order, its labels and groups, n's seeds, A's at 200 shuffles, every value on the arrays'
+     + lattice :: ['call 0 (R_A rand_00 33): X', 'call 1 (R_A rand_00 33): X', 'call 2 (A valence 33): X', 'cal
+     x_labels       part 1    the labels 0 then 1
+                              FAIL R10 (the seat's ruling, §4 term 3): the groups are the records' sessions as
+     + integers -- contrast on capA2's A at layer 33: an integer array, session 0's nine reads then session 1's,
+     + steered then shadow :: ('int64', [0, 0, 0, 0])
+     x_groups       part 1    the groups by read
+                              FAIL R10 (the seat's ruling, §4 term 3): the groups are the records' sessions as
+     + integers -- contrast on capA2's A at layer 33: an integer array, session 0's nine reads then session 1's,
+     + steered then shadow :: ('int64', [1, 2, 3, 4])
+     g_str          part 1    R10: the groups as strings (the ruling's §4 term 3)
+                              FAIL R10 (the seat's ruling, §4 term 3): the groups are the records' sessions as
+     + integers -- contrast on capA2's A at layer 33: an integer array, session 0's nine reads then session 1's,
+     + steered then shadow :: ('<U1', ['0', '0', '0', '0'])
+     w_mode         SURVIVED  the temporary opened 'w'
+     w_fsync        part 5    the temporary not fsynced
+                              FAIL R6: the temporary file fsynced before the rename and the folder after it, once each
+     + :: ['folder']
+     w_appear       part 5    the artifact appearing during the run: not checked
+                              FAIL FAILED: the artifact appears during the run: the temporary file removed (recorded
+     + under the hold) and named after the cause by its path from the repository's root, the whole line (R21); the
+     + file that appeared untouched :: ("G-READ-s COMPLETE: FAIL; the artifact's sha256 5a927517cfe17a7fceea8d5d
+     w_fsyncdir     part 5    the folder not fsynced
+                              FAIL FAILED: the folder's fsync after the rename fails: the artifact this run renamed
+     + removed (recorded) and named after the cause, the whole line (R21) :: ("G-READ-s COMPLETE: FAIL; the artifact's
+     + sha256 5a927517cfe17a7fceea8d5d36c73b37099df5f9f3927c991776acb2d0716e6b", [])
+     w_clean_tmp    part 5    a failed write's temporary kept
+                              FAIL FAILED: the artifact appears during the run: the temporary file removed (recorded
+     + under the hold) and named after the cause by its path from the repository's root, the whole line (R21); the
+     + file that appeared untouched :: ('G-READ-s FAILED: data/s/gates/G-READ-s.json appeared during the run: th
+     w_clean_out    part 5    a failed write's artifact kept
+                              FAIL FAILED: the folder's fsync after the rename fails: the artifact this run renamed
+     + removed (recorded) and named after the cause, the whole line (R21) :: ('G-READ-s FAILED: OSError: Input/output
+     + error', [])
+     w_wtmp         part 5    write_artifact's own temporary check: dropped
+                              FAIL FAILED: a temporary file appears beside the artifact's path during the run: no
+     + artifact, the file that appeared untouched, nothing removed, and the line the cause alone, the whole line (R21:
+     + the run made none) :: ('G-READ-s FAILED: FileExistsError: File exists', [])
+     d_camp         part 1    the store's quoted name kept
+                              FAIL the redaction (R11): a listed name by its line; another store name, the quoted
+     + folder and an absolute path taken out; the artifact's own name and plain text kept ::␠
+     d_abs          part 1    absolute paths kept
+                              FAIL the redaction (R11): a listed name by its line; another store name, the quoted
+     + folder and an absolute path taken out; the artifact's own name and plain text kept ::␠
+     d_exact        part 1    the store's exact names kept
+                              FAIL the redaction (R11): a listed name by its line; another store name, the quoted
+     + folder and an absolute path taken out; the artifact's own name and plain text kept ::␠
+     d_suffix       part 1    the store's suffixed names kept
+                              FAIL the redaction (R11): a listed name by its line; another store name, the quoted
+     + folder and an absolute path taken out; the artifact's own name and plain text kept ::␠
+     d_names        part 1    a listed name not by its line
+                              FAIL the redaction (R11): a listed name by its line; another store name, the quoted
+     + folder and an absolute path taken out; the artifact's own name and plain text kept ::␠
+     d_label        part 5    a label always "[a store file]"
+                              FAIL REFUSED: a store file off the list of record's sha256, named by its line (R11) ::
+     + G-READ-s REFUSED: [a store file]: not at the list of record's sha256 (R5)
+     e_why          part 1    the analyzer's "REFUSED: " kept
+                              FAIL the reasons' forms: the analyzer's REFUSED taken off; a code named; a schema error
+     + by its path; an OSError by its type and strerror, never its file ::␠
+     e_schema       part 1    a schema error by its type alone
+                              FAIL the reasons' forms: the analyzer's REFUSED taken off; a code named; a schema error
+     + by its path; an OSError by its type and strerror, never its file ::␠
+     e_os           part 1    an OSError with its message
+                              FAIL the reasons' forms: the analyzer's REFUSED taken off; a code named; a schema error
+     + by its path; an OSError by its type and strerror, never its file ::␠
+     u_label        part 5    FAILED and REFUSED swapped
+                              FAIL REFUSED before any fit, nothing written: a pod :: G-READ-s FAILED: G-READ-s runs on
+     + the laptop's CPU (R8): refused on a pod
+     u_redact1      part 5    a refusal printed unredacted
+                              FAIL REFUSED: schema, load_campaign's or the identity's, with no store file's name (R11)
+     + :: G-READ-s REFUSED: load_campaign: A__valence.jsonl: SchemaError at record A|valence|0|1|shadow
+     u_redact2      part 5    a failure printed unredacted
+                              FAIL FAILED: a schema error naming a store file, printed by the file's line (R11) ::
+     + G-READ-s FAILED: SchemaError at A__valence.jsonl
+     u_rc           part 5    a refusal exits 0
+                              FAIL REFUSED before any fit, nothing written: a pod :: G-READ-s REFUSED: G-READ-s runs
+     + on the laptop's CPU (R8): refused on a pod
+     u_rc2          part 5    a failure exits 0
+                              FAIL FAILED after the fits began, nothing written: an OSError in a fit :: G-READ-s
+     + FAILED: FileNotFoundError: No such file or directory
+     u_warn_filter  part 5    warnings filtered out
+                              FAIL for the seat's §4 term 4: a real SIGINT as the rename returns, and one as each line
+     + after it is printed, the last (the warnings line) among them, Python's own handler in place: each ignored, and
+     + the run ends as it would have -- exit 0, the lines of the same run uninterrupted (their ms aside) an
+     u_warn_print   part 5    the warnings line not printed
+                              FAIL for the seat's §4 term 4: a real SIGINT as the rename returns, and one as each line
+     + after it is printed, the last (the warnings line) among them, Python's own handler in place: each ignored, and
+     + the run ends as it would have -- exit 0, the lines of the same run uninterrupted (their ms aside) an
+     u_warn_redact  part 5    the warnings line unredacted
+                              FAIL R11: the warnings line redacted -- a store file's name by its line, an absolute
+     + path taken out :: warnings (R11; each by its category and message, never its file): 1; RuntimeWarning: stand-in
+     + warning on A__valence.jsonl at /private/standin/x (x1)
+     n_rep_ne       part 5    the repeat check: never unequal
+                              FAIL REFUSED: the repeat check (R9): the comparator's first AUC at 720 rows unequal on
+     + its second computation; nothing written :: G-READ-s COMPLETE: PASS; the artifact's sha256
+     + 0ef9b5ef8a9f53281ac78abdf07d5bd008489bc820251ced598c3360be71c3f2
+     n_rep_layer    part 2    the repeat check at the band's second layer
+                              FAIL complete: 779 fits -- the repeat check's 4, the comparator's 744, A's 31 -- each on
+     + the rows in R10's order, its labels and groups, n's seeds, A's at 200 shuffles, every value on the arrays'
+     + lattice :: ['call 0 (R_A rand_00 33): X', 'call 1 (R_A rand_00 33): X', 'call 2 (A valence 33): X', 'cal
+     n_fit_flag     part 5    the fits' flag never set
+                              FAIL FAILED after the fits began, nothing written: a NaN AUC :: G-READ-s REFUSED: the
+     + artifact fails the analyzer's own checks: ['a median that is not null or a finite AUC in [0, 1]'] (R6)
+     n_fit_early    part 5    the fits' flag set before the repeat check
+                              FAIL REFUSED: the repeat check (R9): the comparator's first AUC at 720 rows unequal on
+     + its second computation; nothing written :: G-READ-s FAILED: the repeat check: the comparator's first AUC at 720
+     + rows gave two AUCs on the same inputs (R9)
+     n_mp2          part 5    the modules before the fits: not re-checked
+                              FAIL REFUSED: a valence_core module off the table imported after the repeat check,
+     + before the primary fits (R12's re-check); nothing written :: G-READ-s FAILED: a valence_core module is off the
+     + tool's table (R12): valence_core.standin: not in the tool's table
+     n_mp3          part 5    the modules before the write: not re-checked
+                              FAIL FAILED: a valence_core module off the table imported during the primary fits,
+     + before the write (R12's re-check); nothing written :: G-READ-s COMPLETE: PASS; the artifact's sha256
+     + a19572c51396cef8306a99001a1cdb1329f25e6ac0d8aef7b170b9d9a3b529ec
+     n_comp_sh      part 2    the comparator with one shuffle
+                              FAIL complete: 779 fits -- the repeat check's 4, the comparator's 744, A's 31 -- each on
+     + the rows in R10's order, its labels and groups, n's seeds, A's at 200 shuffles, every value on the arrays'
+     + lattice :: ['call 4: settings (1, 20260905, 20261116)', 'call 5: settings (1, 20260905, 20261116)', 'cal
+     n_comp_dirs    part 2    the comparator: the first direction alone
+                              FAIL complete: exit 0; the artifact is the one the stand-in's construction gives, byte
+     + for byte (R1, R6), and no temporary file is left :: ['result A: 2880 rows a layer, 200 shuffles a layer; band
+     + median 0.5175, comparator max 0.5075: FAIL; 0 of 31 layers above their null; 181 ms', "the artifact dat
+     n_cm           part 2    the comparator's least band median
+                              FAIL complete: exit 0; the artifact is the one the stand-in's construction gives, byte
+     + for byte (R1, R6), and no temporary file is left :: ['result A: 2880 rows a layer, 200 shuffles a layer; band
+     + median 0.915, comparator max 0.5075: PASS; 29 of 31 layers above their null; 208 ms', "the artifact dat
+     n_state        part 5    the state's arguments swapped
+                              FAIL FAILED: a valence_core module off the table imported during the primary fits,
+     + before the write (R12's re-check); nothing written :: G-READ-s FAILED: the artifact fails the analyzer's own
+     + checks: [] (R6)
+     n_ash          part 2    A without shuffles
+                              FAIL complete: exit 0; the artifact is the one the stand-in's construction gives, byte
+     + for byte (R1, R6), and no temporary file is left :: ['result A: 2880 rows a layer, 200 shuffles a layer; band
+     + median 0.915, comparator max 0.7374999999999999: PASS; 0 of 31 layers above their null; 204 ms', "the a
+     n_bm           part 2    A's band median its first layer's AUC
+                              FAIL complete: exit 0; the artifact is the one the stand-in's construction gives, byte
+     + for byte (R1, R6), and no temporary file is left :: ['result A: 2880 rows a layer, 200 shuffles a layer; band
+     + median 0.9, comparator max 0.7374999999999999: PASS; 29 of 31 layers above their null; 186 ms', "the ar
+     a_bm30         part 2    A's band median over 30 of the 31 layers
+                              FAIL complete: exit 0; the artifact is the one the stand-in's construction gives, byte
+     + for byte (R1, R6), and no temporary file is left :: ['result A: 2880 rows a layer, 200 shuffles a layer; band
+     + median 0.9145000000000001, comparator max 0.7374999999999999: PASS; 29 of 31 layers above their null; 2
+     n_above        part 2    the layers above their null: all counted
+                              FAIL complete: the head's counts -- the list of record's 59 names and the report's, the
+     + store's 59 files, A's 1,440 pairs from 160 sessions, R_A's 8,640 in 24 directions, every capture record's row
+     + at its sha16, all 775 arrays; the module table's sha256 :: ["MODULES 13 valence_core modules and the s
+     n_p95          part 2    a layer's null_p95 its AUC
+                              FAIL complete: exit 0; the artifact is the one the stand-in's construction gives, byte
+     + for byte (R1, R6), and no temporary file is left :: ['result A: 2880 rows a layer, 200 shuffles a layer; band
+     + median 0.915, comparator max 0.7374999999999999: PASS; 29 of 31 layers above their null; 200 ms', "the␠
+     n_above_null   part 2    a layer's above_null always true
+                              FAIL complete: exit 0; the artifact is the one the stand-in's construction gives, byte
+     + for byte (R1, R6), and no temporary file is left :: ['result A: 2880 rows a layer, 200 shuffles a layer; band
+     + median 0.915, comparator max 0.7374999999999999: PASS; 29 of 31 layers above their null; 197 ms', "the␠
+     n_cmp          part 2    the comparator's column at the first layer
+                              FAIL complete: exit 0; the artifact is the one the stand-in's construction gives, byte
+     + for byte (R1, R6), and no temporary file is left :: ['result A: 2880 rows a layer, 200 shuffles a layer; band
+     + median 0.915, comparator max 0.7374999999999999: PASS; 29 of 31 layers above their null; 240 ms', "the␠
+     n_recs         part 5    records_sha256: every arm's file
+                              FAIL FAILED: the artifact appears during the run: the temporary file removed (recorded
+     + under the hold) and named after the cause by its path from the repository's root, the whole line (R21); the
+     + file that appeared untouched :: ('G-READ-s FAILED: the artifact fails the analyzer\'s own checks: ["the r
+     n_caps         part 5    captures_sha256 empty
+                              FAIL FAILED: the artifact appears during the run: the temporary file removed (recorded
+     + under the hold) and named after the cause by its path from the repository's root, the whole line (R21); the
+     + file that appeared untouched :: ('G-READ-s FAILED: the artifact fails the analyzer\'s own checks: ["the c
+     n_probs        part 5    the analyzer's checks before the write: dropped
+                              FAIL FAILED: the analyzer's binding check finds a problem; nothing written :: G-READ-s
+     + FAILED: the artifact read back is not the one computed (R6); removed data/s/gates/G-READ-s.json
+     n_back         part 5    the read-back: not compared
+                              FAIL FAILED: the artifact read back is not the one computed: removed (recorded) and
+     + named after the cause, the whole line (R21) :: ("G-READ-s COMPLETE: FAIL; the artifact's sha256
+     + 5a927517cfe17a7fceea8d5d36c73b37099df5f9f3927c991776acb2d0716e6b", [])
+     n_unlink       part 5    a failed read-back's artifact kept
+                              FAIL FAILED: the artifact read back is not the one computed: removed (recorded) and
+     + named after the cause, the whole line (R21) :: ('G-READ-s FAILED: the artifact read back is not the one
+     + computed (R6)', [])
+     n_complete     part 5    the end line's state fixed at PASS
+                              FAIL for the seat's §4 term 4: a real SIGINT as the rename returns, and one as each line
+     + after it is printed, the last (the warnings line) among them, Python's own handler in place: each ignored, and
+     + the run ends as it would have -- exit 0, the lines of the same run uninterrupted (their ms aside) an
+     n_rc           part 5    a written artifact exits 1
+                              FAIL for the seat's §4 term 4: a real SIGINT as the rename returns, and one as each line
+     + after it is printed, the last (the warnings line) among them, Python's own handler in place: each ignored, and
+     + the run ends as it would have -- exit 0, the lines of the same run uninterrupted (their ms aside) an
+     rep_none       part 4    R9: an arm with no AUC: its line not printed
+                              FAIL CAP in A at 1 session: no AUC (R2), no fit at all; both medians null; FAIL by
+     + vacuity :: ([], ['result A: 0 rows a layer, 0 shuffles a layer; band median None, comparator max None: FAIL; 0
+     + of 31 layers above their null; 0 ms', "the artifact data/s/gates/G-READ-s.json (s-gread-v1), sha256 161f3c
+     rep_run        part 4    R9: A's repeat check run where A has no AUC
+                              FAIL CAP in A at 1 session: no AUC (R2), no fit at all; both medians null; FAIL by
+     + vacuity :: (['call 0: not expected', 'call 1: not expected'], ['result A: 0 rows a layer, 0 shuffles a layer;
+     + band median None, comparator max None: FAIL; 0 of 31 layers above their null; 0 ms', "the artifact data/s/g
+     q3             part 1    Q3: the two lists' arguments taken in each other's place
+                              FAIL Q3 (the seat's ruling): run takes the two lists as the command's arguments,
+     + --campaign-list PATH SHA256 --captures-list PATH SHA256, and nothing else: none, one list, the two in the other
+     + order, a seventh token, a flag misnamed, five tokens -- each refused :: ({'campaign': ('results/raw/2026-12
+     l_len          part 1    the arguments' form: a seventh token accepted
+                              FAIL Q3 (the seat's ruling): run takes the two lists as the command's arguments,
+     + --campaign-list PATH SHA256 --captures-list PATH SHA256, and nothing else: none, one list, the two in the other
+     + order, a seventh token, a flag misnamed, five tokens -- each refused :: ({'campaign': ('results/raw/2026-12
+     l_flags        part 1    the arguments' form: the flags not checked
+                              FAIL Q3 (the seat's ruling): run takes the two lists as the command's arguments,
+     + --campaign-list PATH SHA256 --captures-list PATH SHA256, and nothing else: none, one list, the two in the other
+     + order, a seventh token, a flag misnamed, five tokens -- each refused :: ({'campaign': ('results/raw/2026-12
+     m_ref          part 1    main: a refused argument exits 0
+                              FAIL main: run without the two lists' four values refused (exit 1, a REFUSED line,
+     + nothing read); another command, or none, prints the usage (exit 1) :: ((0, 1, 1), ['G-READ-s REFUSED: run
+     + --campaign-list PATH SHA256 --captures-list PATH SHA256 (R5; Q3)', 'usage: s_gread.py run --campaign-list PATH␠
+     pl_utf         part 1    a list read as latin-1
+                              FAIL parse_list: shasum's form read; refused when not UTF-8, unterminated, with a NUL,
+     + one space, upper-case hex, a path off the names, a path twice, an empty line, or empty :: ['the list\'s line 1
+     + is not "<sha256>  <path>" (R5)', 'the list does not end with a newline, or holds a NUL byte (R5)', 'th
+     pl_nl          part 1    a list's final newline: not required
+                              FAIL parse_list: each refusal by its own reason -- unterminated and empty by the
+     + newline, a NUL by the NUL, upper-case hex and an empty line by the line's form :: ['the list is not UTF-8
+     + (R5)', "the list's line 775 names a path off its names (R5)", 'the list does not end with a newline, or holds a
+     + N
+     pl_nul         part 1    a list's NUL: not refused
+                              FAIL parse_list: each refusal by its own reason -- unterminated and empty by the
+     + newline, a NUL by the NUL, upper-case hex and an empty line by the line's form :: ['the list is not UTF-8
+     + (R5)', 'the list does not end with a newline, or holds a NUL byte (R5)', 'the list\'s line 776 is not
+     + "<sha256>␠␠
+     pl_off         part 1    a path off the names: accepted
+                              FAIL parse_list: shasum's form read; refused when not UTF-8, unterminated, with a NUL,
+     + one space, upper-case hex, a path off the names, a path twice, an empty line, or empty :: ['the list is not
+     + UTF-8 (R5)', 'the list does not end with a newline, or holds a NUL byte (R5)', 'the list does not end wit
+     pl_twice       part 1    a path twice: accepted
+                              FAIL parse_list: shasum's form read; refused when not UTF-8, unterminated, with a NUL,
+     + one space, upper-case hex, a path off the names, a path twice, an empty line, or empty :: ['the list is not
+     + UTF-8 (R5)', 'the list does not end with a newline, or holds a NUL byte (R5)', 'the list does not end wit
+     pl_re          part 1    upper-case hex accepted
+                              FAIL parse_list: shasum's form read; refused when not UTF-8, unterminated, with a NUL,
+     + one space, upper-case hex, a path off the names, a path twice, an empty line, or empty :: ['the list is not
+     + UTF-8 (R5)', 'the list does not end with a newline, or holds a NUL byte (R5)', 'the list does not end wit
+     pl_re2         part 1    one space accepted
+                              FAIL parse_list: shasum's form read; refused when not UTF-8, unterminated, with a NUL,
+     + one space, upper-case hex, a path off the names, a path twice, an empty line, or empty :: ['the list is not
+     + UTF-8 (R5)', 'the list does not end with a newline, or holds a NUL byte (R5)', 'the list does not end wit
+     nm_caps        part 1    the 775 names: layers descending
+                              FAIL the names: set v3's join's 60 (NAMES) and 775 (CAPS), restated, in its order ::␠
+     nm_list        part 1    the 60 names: the units' line before the invocations'
+                              FAIL the names: set v3's join's 60 (NAMES) and 775 (CAPS), restated, in its order ::␠
+     nm_rr          part 1    the 60 names: R_A's and R_B's listed twice
+                              FAIL the names: set v3's join's 60 (NAMES) and 775 (CAPS), restated, in its order ::␠
+     mp_s           part 1    an s module elsewhere: accepted
+                              FAIL module_problems (R12): a table module not imported, a module whose file is not the
+     + table's, an s module outside the package, a valence_core module with no file; a module merely named like
+     + valence_core is not the package's :: {'a table module not imported': ["the table's ['valence_core.standin']
+     mp_name        part 5    a module off the table: not refused
+                              FAIL REFUSED before any fit: a valence_core module imported that is not in the table ::
+     + G-READ-s FAILED: KeyError
+     mp_sha         part 5    a module's sha256: not compared
+                              FAIL REFUSED before any fit: a module off the table :: G-READ-s COMPLETE: FAIL; the
+     + artifact's sha256 5a927517cfe17a7fceea8d5d36c73b37099df5f9f3927c991776acb2d0716e6b
+     mp_file        part 1    a module's file: not compared
+                              FAIL module_problems (R12): a table module not imported, a module whose file is not the
+     + table's, an s module outside the package, a valence_core module with no file; a module merely named like
+     + valence_core is not the package's :: {'a table module not imported': ["the table's ['valence_core.standin']
+     mp_missing     part 1    a table module not imported: accepted
+                              FAIL module_problems (R12): a table module not imported, a module whose file is not the
+     + table's, an s module outside the package, a valence_core module with no file; a module merely named like
+     + valence_core is not the package's :: {'a table module not imported': [], "a module's file not the table's":
+     mp_prefix      part 1    the scan: valence_core's submodules skipped
+                              FAIL pins: every valence_core module imported is at its sha256 in the table, the s
+     + package's under its folder; the table's 13 all imported :: ["the table's ['valence_core.adapters',
+     + 'valence_core.adapters.base', 'valence_core.discrim', 'valence_core.echo', 'valence_core.echo.probe',
+     + 'valence_core.m'
+     ts_form        part 1    the table's sha256 over another form
+                              FAIL the module table's sha256 (R11): over its lines "<module> <path> <sha256>" in name
+     + order, the value the build measured :: 17fdd664f2ad8eaa5465e574fe1314c19e805e27efa8911cf85e872c0629f2db
+     env_vars       part 1    the environment line: every thread variable unset
+                              FAIL the environment line (R8): python, numpy, the CPUs, a thread variable that is set
+     + by its value, the others as set or unset :: environment (R8): python 3.12.9, numpy 2.5.1 (BLAS accelerate), 14
+     + CPUs; OMP_NUM_THREADS unset, OPENBLAS_NUM_THREADS unset, MKL_NUM_THREADS unset, VECLIB_MAXIMUM_THREADS
+     f_clause       part 5    R21: the FAILED line's clauses dropped (the cause alone)
+                              FAIL FAILED: the artifact appears during the run: the temporary file removed (recorded
+     + under the hold) and named after the cause by its path from the repository's root, the whole line (R21); the
+     + file that appeared untouched :: ('G-READ-s FAILED: data/s/gates/G-READ-s.json appeared during the run: th
+     f_clause1      part 5    R21: the clauses dropped from a SystemExit's line
+                              FAIL FAILED: the artifact appears during the run: the temporary file removed (recorded
+     + under the hold) and named after the cause by its path from the repository's root, the whole line (R21); the
+     + file that appeared untouched :: ('G-READ-s FAILED: data/s/gates/G-READ-s.json appeared during the run: th
+     f_clause2      part 5    R21: the clauses dropped from any other error's line
+                              FAIL FAILED: the folder's fsync after the rename fails: the artifact this run renamed
+     + removed (recorded) and named after the cause, the whole line (R21) :: ('G-READ-s FAILED: OSError: Input/output
+     + error', ['data/s/gates/G-READ-s.json'])
+     f_swap         part 5    R21: the two paths exchanged (the artifact named as the temporary, the temporary as the
+     + artifact)
+                              FAIL FAILED: the artifact appears during the run: the temporary file removed (recorded
+     + under the hold) and named after the cause by its path from the repository's root, the whole line (R21); the
+     + file that appeared untouched :: ('G-READ-s FAILED: data/s/gates/G-READ-s.json appeared during the run: th
+     f_done         part 5    R21: a failed removal reported as done
+                              FAIL FAILED: the artifact appears during the run and the temporary file's removal fails:
+     + the line says the file is still there, by its path, with the error's type and strerror, never as removed (R21);
+     + the file is there :: ('G-READ-s FAILED: data/s/gates/G-READ-s.json appeared during the run: the art
+     f_raise        part 5    R21: a failed removal's error not caught (it takes the cause's place)
+                              FAIL FAILED: the artifact appears during the run and the temporary file's removal fails:
+     + the line says the file is still there, by its path, with the error's type and strerror, never as removed (R21);
+     + the file is there :: ('G-READ-s FAILED: PermissionError: Permission denied', [])
+     f_err          part 5    R21: a failed removal's error type and strerror left out
+                              FAIL FAILED: the artifact appears during the run and the temporary file's removal fails:
+     + the line says the file is still there, by its path, with the error's type and strerror, never as removed (R21);
+     + the file is there :: ('G-READ-s FAILED: data/s/gates/G-READ-s.json appeared during the run: the art
+     f_abs          part 5    R21: write_artifact's removal named by its absolute path, not from the repository's root
+                              FAIL FAILED: the artifact appears during the run: the temporary file removed (recorded
+     + under the hold) and named after the cause by its path from the repository's root, the whole line (R21); the
+     + file that appeared untouched :: ('G-READ-s FAILED: data/s/gates/G-READ-s.json appeared during the run: th
+     f_readback     part 5    R21: the read-back's removal made but not named
+                              FAIL FAILED: the artifact read back is not the one computed: removed (recorded) and
+     + named after the cause, the whole line (R21) :: ('G-READ-s FAILED: the artifact read back is not the one
+     + computed (R6)', ['data/s/gates/G-READ-s.json'])
+     f_nounlink     part 5    R21: a removal named but not made
+                              FAIL FAILED: the artifact appears during the run: the temporary file removed (recorded
+     + under the hold) and named after the cause by its path from the repository's root, the whole line (R21); the
+     + file that appeared untouched :: ('G-READ-s FAILED: data/s/gates/G-READ-s.json appeared during the run: th
+     f_bind         part 1    R21: the tool's own unlink bound to a no-op (a removal reported as done, none made)
+                              FAIL paths: the store, the report, the artifact, the staging variable; FS the os's own
+     + calls, its unlink as the tool binds it, before the self-test records removals in its place (R21) ::␠
+     i_uncaught     part 5    term 4: an interruption not caught (no FAILED line; Python's own exit)
+                              FAIL for the seat's §4 term 4: a real SIGINT before the primary fits (the repeat check's
+     + last fit), Python's own handler in place: FAILED, never REFUSED, the cause KeyboardInterrupt, the whole line,
+     + exit 1; nothing made, nothing removed :: (None, ['(the interruption reached the self-test: run let it
+     i_refused      part 5    term 4: an error or an interruption before the primary fits reported as REFUSED
+                              FAIL for the seat's §4 term 4: a real SIGINT before the primary fits (the repeat check's
+     + last fit), Python's own handler in place: FAILED, never REFUSED, the cause KeyboardInterrupt, the whole line,
+     + exit 1; nothing made, nothing removed :: (1, ['G-READ-s REFUSED: KeyboardInterrupt'], 4, [])
+     e_sha_drop     part 5    R1: the end line's sha256 dropped (the state alone)
+                              FAIL for the seat's §4 term 4: a real SIGINT as the rename returns, and one as each line
+     + after it is printed, the last (the warnings line) among them, Python's own handler in place: each ignored, and
+     + the run ends as it would have -- exit 0, the lines of the same run uninterrupted (their ms aside) an
+     e_sha_other    part 5    R1: the end line gives another sha256 the run holds (the identity's), not the artifact's
+                              FAIL for the seat's §4 term 4: a real SIGINT as the rename returns, and one as each line
+     + after it is printed, the last (the warnings line) among them, Python's own handler in place: each ignored, and
+     + the run ends as it would have -- exit 0, the lines of the same run uninterrupted (their ms aside) an
+     e_sha_short    part 5    R1: the end line's sha256 cut to 16 characters
+                              FAIL for the seat's §4 term 4: a real SIGINT as the rename returns, and one as each line
+     + after it is printed, the last (the warnings line) among them, Python's own handler in place: each ignored, and
+     + the run ends as it would have -- exit 0, the lines of the same run uninterrupted (their ms aside) an
+     h_none         part 5    term 4: the ignoring dropped (no hold at all)
+                              FAIL for the seat's §4 term 4: a real SIGINT as the rename returns, and one as each line
+     + after it is printed, the last (the warnings line) among them, Python's own handler in place: each ignored, and
+     + the run ends as it would have -- exit 0, the lines of the same run uninterrupted (their ms aside) an
+     h_late         part 5    term 4: the hold begun after the rename, not before the temporary file is made
+                              FAIL for the seat's §4 term 4: a real SIGINT as the rename returns, and one as each line
+     + after it is printed, the last (the warnings line) among them, Python's own handler in place: each ignored, and
+     + the run ends as it would have -- exit 0, the lines of the same run uninterrupted (their ms aside) an
+     h_noback       part 5    term 4: the handler never put back
+                              FAIL for the seat's §4 term 4: after run, the SIGINT handler that stood before it is put
+     + back -- Python's own after the complete run and after both failures in the write above, SIG_IGN after a
+     + complete run begun with SIGINT ignored (the window's launch) :: (<Handlers.SIG_IGN: 1>, <Handlers.SIG_IGN:␠
+     h_early        part 5    term 4: the handler put back before run's last line (the warnings line)
+                              FAIL for the seat's §4 term 4: a real SIGINT as the rename returns, and one as each line
+     + after it is printed, the last (the warnings line) among them, Python's own handler in place: each ignored, and
+     + the run ends as it would have -- exit 0, the lines of the same run uninterrupted (their ms aside) an
+     h_write        part 5    term 4: the handler put back at the write's end, before the read-back and the lines
+                              FAIL for the seat's §4 term 4: a real SIGINT as the rename returns, and one as each line
+     + after it is printed, the last (the warnings line) among them, Python's own handler in place: each ignored, and
+     + the run ends as it would have -- exit 0, the lines of the same run uninterrupted (their ms aside) an
+     h_dfl          part 5    term 4: the handler put back as SIG_DFL, not the one that stood before
+                              FAIL for the seat's §4 term 4: after run, the SIGINT handler that stood before it is put
+     + back -- Python's own after the complete run and after both failures in the write above, SIG_IGN after a
+     + complete run begun with SIGINT ignored (the window's launch) :: (<Handlers.SIG_DFL: 0>, <Handlers.SIG_DFL:␠
+     h_own          part 5    term 4: the handler put back as Python's own, not the one that stood before
+                              FAIL for the seat's §4 term 4: after run, the SIGINT handler that stood before it is put
+     + back -- Python's own after the complete run and after both failures in the write above, SIG_IGN after a
+     + complete run begun with SIGINT ignored (the window's launch) :: (<built-in function default_int_handler>, <
+     k_drop         part 2    R1: k's L2 dropped from the PROBE line
+                              FAIL the seat's ruling, §3 R1: the PROBE line whole -- n's settings, the tool's pins;
+     + k's classifier's own, read from its module: seed 7, 300 iterations, rate 0.1, L2 0.01; the four questions'
+     + answers :: ["PROBE n's layer_auc: cv_seed 20261116, shuffle_seed 20260905, 10 folds grouped by session, the
+     k_rate         part 2    R1: k's rate printed as its L2's value
+                              FAIL the seat's ruling, §3 R1: the PROBE line whole -- n's settings, the tool's pins;
+     + k's classifier's own, read from its module: seed 7, 300 iterations, rate 0.1, L2 0.01; the four questions'
+     + answers :: ["PROBE n's layer_auc: cv_seed 20261116, shuffle_seed 20260905, 10 folds grouped by session, the
+     k_seed         part 2    R1: k's seed printed as n's folds' seed
+                              FAIL the seat's ruling, §3 R1: the PROBE line whole -- n's settings, the tool's pins;
+     + k's classifier's own, read from its module: seed 7, 300 iterations, rate 0.1, L2 0.01; the four questions'
+     + answers :: ["PROBE n's layer_auc: cv_seed 20261116, shuffle_seed 20260905, 10 folds grouped by session, the
+
+The seat's §4 term 3 in the pass. Here v4 is the build's version when the seat's ruling came, made on the readings as
+the block (results/raw/2026-12-29_s-gread-tool-readings_code-to-design.md) and its addition 1 have them (scratch,
+never committed; the seat read the blocks, not the tool; sha256 81492355…bdeb), and v3 is the version before it
+(6dadad61…02ba), whose mutation pass of record, 159 mutants, stood for v4. Each case's mutants, new in this pass or
+carried from v3's, by every FAIL line of the part that killed them, from the pass's own outputs (the report above
+shows the first alone); of each FAIL line, its check's name, before its " :: ".
+  R2 at one session and at two:
+    r2_floor1 (new in this pass; R2: an AUC from one session (a floor of one; the ruling's §4 term 3)): killed by part
+      1, 1 FAIL line:
+      - R2 (the seat's ruling, §4 term 3) on gather alone: A at one session (capA1, 9 pairs) has no AUC, at two
+        (capA2, 18 pairs) one: the floor is two
+    q4b (carried; Q4's rule: >= -> >): killed by part 1, 1 FAIL line:
+      - R2 (the seat's ruling, §4 term 3) on gather alone: A at one session (capA1, 9 pairs) has no AUC, at two
+        (capA2, 18 pairs) one: the floor is two
+  The groups as integers:
+    g_str (new in this pass; R10: the groups as strings (the ruling's §4 term 3)): killed by part 1, 1 FAIL line:
+      - R10 (the seat's ruling, §4 term 3): the groups are the records' sessions as integers -- contrast on capA2's A
+        at layer 33: an integer array, session 0's nine reads then session 1's, steered then shadow
+    x_groups (carried; the groups by read): killed by part 1, 1 FAIL line:
+      - R10 (the seat's ruling, §4 term 3): the groups are the records' sessions as integers -- contrast on capA2's A
+        at layer 33: an integer array, session 0's nine reads then session 1's, steered then shadow
+  A NaN and an inf in a used row:
+    c_fin (carried; a used row's finiteness: not checked): killed by part 4, 2 FAIL lines:
+      - R4: a NaN in a row the contrast uses: REFUSED before any fit (rule 21), nothing written
+      - R4 (the seat's ruling, §4 term 3): an inf in a row the contrast uses: REFUSED before any fit (rule 21),
+        nothing written
+    inf_ok (new in this pass; R4: a used row's finiteness: a NaN refused, an inf passed (the ruling's §4 term 3)):
+      killed by part 4, 1 FAIL line:
+      - R4 (the seat's ruling, §4 term 3): an inf in a row the contrast uses: REFUSED before any fit (rule 21),
+        nothing written
+  The two medians and the state recomputed from the artifact's own table:
+    a_bm30 (new in this pass; A's band median over 30 of the 31 layers): killed by part 2, 3 FAIL lines:
+      - complete: exit 0; the artifact is the one the stand-in's construction gives, byte for byte (R1, R6), and no
+        temporary file is left
+      - the seat's ruling, §4 term 3: the two medians and the state recomputed from the artifact's own table by the
+        self-test's lines alone (no call to the tool's code, n's band_median or gread_state), on the complete
+        stand-in's, whose 24 comparator directions' band medians differ (the largest is not the least)
+      - complete: the printed lines are R11's, in order, and nothing else; the medians and the state are the
+        construction's
+    n_bm (carried; A's band median its first layer's AUC): killed by part 2, 3 FAIL lines:
+      - complete: exit 0; the artifact is the one the stand-in's construction gives, byte for byte (R1, R6), and no
+        temporary file is left
+      - the seat's ruling, §4 term 3: the two medians and the state recomputed from the artifact's own table by the
+        self-test's lines alone (no call to the tool's code, n's band_median or gread_state), on the complete
+        stand-in's, whose 24 comparator directions' band medians differ (the largest is not the least)
+      - complete: the printed lines are R11's, in order, and nothing else; the medians and the state are the
+        construction's
+    n_cm (carried; the comparator's least band median): killed by part 2, 4 FAIL lines:
+      - complete: exit 0; the artifact is the one the stand-in's construction gives, byte for byte (R1, R6), and no
+        temporary file is left
+      - the seat's ruling, §4 term 3: the two medians and the state recomputed from the artifact's own table by the
+        self-test's lines alone (no call to the tool's code, n's band_median or gread_state), on the complete
+        stand-in's, whose 24 comparator directions' band medians differ (the largest is not the least)
+      - complete: the printed lines are R11's, in order, and nothing else; the medians and the state are the
+        construction's
+      - complete: the head's counts -- the list of record's 59 names and the report's, the store's 59 files, A's 1,440
+        pairs from 160 sessions, R_A's 8,640 in 24 directions, every capture record's row at its sha16, all 775
+        arrays; the module table's sha256
+    n_state (carried; the state's arguments swapped): killed by part 5, 1 FAIL line:
+      - FAILED: a valence_core module off the table imported during the primary fits, before the write (R12's
+        re-check); nothing written
+  An arm with no AUC: its repeat check not run, its line saying so:
+    rep_none (new in this pass; R9: an arm with no AUC: its line not printed): killed by part 4, 2 FAIL lines:
+      - CAP in A at 1 session: no AUC (R2), no fit at all; both medians null; FAIL by vacuity
+      - R9 (the seat's ruling, §4 term 3): where an arm has no AUC its repeat check is not run and its line says so --
+        capA2: the comparator's line 'none to compute', A's computed twice at 36 rows, no comparator fit; capA1: both
+        lines 'none to compute', no fit at all
+    rep_run (new in this pass; R9: A's repeat check run where A has no AUC): killed by part 4, 6 FAIL lines:
+      - CAP in A at 1 session: no AUC (R2), no fit at all; both medians null; FAIL by vacuity
+      - R9 (the seat's ruling, §4 term 3): where an arm has no AUC its repeat check is not run and its line says so --
+        capA2: the comparator's line 'none to compute', A's computed twice at 36 rows, no comparator fit; capA1: both
+        lines 'none to compute', no fit at all
+      - CAP before A: no A or R_A file, both arms not reached: no fit; FAIL by vacuity; all 775 arrays still bound
+      - Q2 (arm, A8's form): A's AUCs null and rand_00 out of the comparator: both medians null, FAIL by vacuity
+      - Q4 (three sessions): A at 2 sessions has no AUC; rand_00 at 40 keeps its own
+      - the seat's ruling, §4 term 3: the two medians and the state recomputed from each artifact's own table by the
+        self-test's lines alone (no call to the tool's code, n's band_median or gread_state), on all 15 that part 4's
+        runs write, PASS, FAIL and AT-CEILING among them
+
+The seat's R21 in the pass, "The FAILED line names what was removed" (its §3). Each case's mutants, new in this pass
+or carried from v3's (the same fault, its snippet in the tool's text as it stands), by every FAIL line of the part
+that killed them, from the pass's own outputs; of each FAIL line, its check's name, before its " :: ".
+  The clause after the cause:
+    f_clause (new in this pass; R21: the FAILED line's clauses dropped (the cause alone)): killed by part 5, 7 FAIL
+      lines:
+      - FAILED: the artifact appears during the run: the temporary file removed (recorded under the hold) and named
+        after the cause by its path from the repository's root, the whole line (R21); the file that appeared untouched
+      - FAILED: the artifact appears during the run and the temporary file's removal fails: the line says the file is
+        still there, by its path, with the error's type and strerror, never as removed (R21); the file is there
+      - FAILED: the folder's fsync after the rename fails: the artifact this run renamed removed (recorded) and named
+        after the cause, the whole line (R21)
+      - FAILED: the folder's fsync fails and the artifact's removal fails: the line says it is still there, by its
+        path, with the error's type and strerror, never as removed (R21); the file is there
+      - FAILED: the artifact read back is not the one computed: removed (recorded) and named after the cause, the
+        whole line (R21)
+      - FAILED: the read-back differs and the artifact's removal fails: the line says it is still there, by its path,
+        with the error's type and strerror, never as removed (R21); the file is there
+      - for the seat's §3 R21 and §4 term 4: a real SIGINT as a removal's unlink returns, and one as each line after
+        it is printed, Python's own handler in place, after a failure in the write (the folder's fsync) and after one
+        in the read-back: each ignored; the FAILED line that failure's cause, then the artifact's removal (recorded)
+        named by its path from the repository's root, the whole line, exit 1
+    f_clause1 (new in this pass; R21: the clauses dropped from a SystemExit's line): killed by part 5, 5 FAIL lines:
+      - FAILED: the artifact appears during the run: the temporary file removed (recorded under the hold) and named
+        after the cause by its path from the repository's root, the whole line (R21); the file that appeared untouched
+      - FAILED: the artifact appears during the run and the temporary file's removal fails: the line says the file is
+        still there, by its path, with the error's type and strerror, never as removed (R21); the file is there
+      - FAILED: the artifact read back is not the one computed: removed (recorded) and named after the cause, the
+        whole line (R21)
+      - FAILED: the read-back differs and the artifact's removal fails: the line says it is still there, by its path,
+        with the error's type and strerror, never as removed (R21); the file is there
+      - for the seat's §3 R21 and §4 term 4: a real SIGINT as a removal's unlink returns, and one as each line after
+        it is printed, Python's own handler in place, after a failure in the write (the folder's fsync) and after one
+        in the read-back: each ignored; the FAILED line that failure's cause, then the artifact's removal (recorded)
+        named by its path from the repository's root, the whole line, exit 1
+    f_clause2 (new in this pass; R21: the clauses dropped from any other error's line): killed by part 5, 3 FAIL
+      lines:
+      - FAILED: the folder's fsync after the rename fails: the artifact this run renamed removed (recorded) and named
+        after the cause, the whole line (R21)
+      - FAILED: the folder's fsync fails and the artifact's removal fails: the line says it is still there, by its
+        path, with the error's type and strerror, never as removed (R21); the file is there
+      - for the seat's §3 R21 and §4 term 4: a real SIGINT as a removal's unlink returns, and one as each line after
+        it is printed, Python's own handler in place, after a failure in the write (the folder's fsync) and after one
+        in the read-back: each ignored; the FAILED line that failure's cause, then the artifact's removal (recorded)
+        named by its path from the repository's root, the whole line, exit 1
+  The path from the repository's root, the temporary's and the artifact's:
+    f_swap (new in this pass; R21: the two paths exchanged (the artifact named as the temporary, the temporary as the
+      artifact)): killed by part 5, 5 FAIL lines:
+      - FAILED: the artifact appears during the run: the temporary file removed (recorded under the hold) and named
+        after the cause by its path from the repository's root, the whole line (R21); the file that appeared untouched
+      - FAILED: the artifact appears during the run and the temporary file's removal fails: the line says the file is
+        still there, by its path, with the error's type and strerror, never as removed (R21); the file is there
+      - FAILED: the folder's fsync after the rename fails: the artifact this run renamed removed (recorded) and named
+        after the cause, the whole line (R21)
+      - FAILED: the folder's fsync fails and the artifact's removal fails: the line says it is still there, by its
+        path, with the error's type and strerror, never as removed (R21); the file is there
+      - for the seat's §3 R21 and §4 term 4: a real SIGINT as a removal's unlink returns, and one as each line after
+        it is printed, Python's own handler in place, after a failure in the write (the folder's fsync) and after one
+        in the read-back: each ignored; the FAILED line that failure's cause, then the artifact's removal (recorded)
+        named by its path from the repository's root, the whole line, exit 1
+    f_abs (new in this pass; R21: write_artifact's removal named by its absolute path, not from the repository's
+      root): killed by part 5, 5 FAIL lines:
+      - FAILED: the artifact appears during the run: the temporary file removed (recorded under the hold) and named
+        after the cause by its path from the repository's root, the whole line (R21); the file that appeared untouched
+      - FAILED: the artifact appears during the run and the temporary file's removal fails: the line says the file is
+        still there, by its path, with the error's type and strerror, never as removed (R21); the file is there
+      - FAILED: the folder's fsync after the rename fails: the artifact this run renamed removed (recorded) and named
+        after the cause, the whole line (R21)
+      - FAILED: the folder's fsync fails and the artifact's removal fails: the line says it is still there, by its
+        path, with the error's type and strerror, never as removed (R21); the file is there
+      - for the seat's §3 R21 and §4 term 4: a real SIGINT as a removal's unlink returns, and one as each line after
+        it is printed, Python's own handler in place, after a failure in the write (the folder's fsync) and after one
+        in the read-back: each ignored; the FAILED line that failure's cause, then the artifact's removal (recorded)
+        named by its path from the repository's root, the whole line, exit 1
+  A removal named when it is made, and only then:
+    f_nounlink (new in this pass; R21: a removal named but not made): killed by part 5, 7 FAIL lines:
+      - FAILED: the artifact appears during the run: the temporary file removed (recorded under the hold) and named
+        after the cause by its path from the repository's root, the whole line (R21); the file that appeared untouched
+      - FAILED: the artifact appears during the run and the temporary file's removal fails: the line says the file is
+        still there, by its path, with the error's type and strerror, never as removed (R21); the file is there
+      - FAILED: the folder's fsync after the rename fails: the artifact this run renamed removed (recorded) and named
+        after the cause, the whole line (R21)
+      - FAILED: the folder's fsync fails and the artifact's removal fails: the line says it is still there, by its
+        path, with the error's type and strerror, never as removed (R21); the file is there
+      - FAILED: the artifact read back is not the one computed: removed (recorded) and named after the cause, the
+        whole line (R21)
+      - FAILED: the read-back differs and the artifact's removal fails: the line says it is still there, by its path,
+        with the error's type and strerror, never as removed (R21); the file is there
+      - for the seat's §3 R21 and §4 term 4: a real SIGINT as a removal's unlink returns, and one as each line after
+        it is printed, Python's own handler in place, after a failure in the write (the folder's fsync) and after one
+        in the read-back: each ignored; the FAILED line that failure's cause, then the artifact's removal (recorded)
+        named by its path from the repository's root, the whole line, exit 1
+    f_bind (new in this pass; R21: the tool's own unlink bound to a no-op (a removal reported as done, none made)):
+      killed by part 1, 1 FAIL line:
+      - paths: the store, the report, the artifact, the staging variable; FS the os's own calls, its unlink as the
+        tool binds it, before the self-test records removals in its place (R21)
+    f_readback (new in this pass; R21: the read-back's removal made but not named): killed by part 5, 3 FAIL lines:
+      - FAILED: the artifact read back is not the one computed: removed (recorded) and named after the cause, the
+        whole line (R21)
+      - FAILED: the read-back differs and the artifact's removal fails: the line says it is still there, by its path,
+        with the error's type and strerror, never as removed (R21); the file is there
+      - for the seat's §3 R21 and §4 term 4: a real SIGINT as a removal's unlink returns, and one as each line after
+        it is printed, Python's own handler in place, after a failure in the write (the folder's fsync) and after one
+        in the read-back: each ignored; the FAILED line that failure's cause, then the artifact's removal (recorded)
+        named by its path from the repository's root, the whole line, exit 1
+    w_clean_tmp (carried; its snippet in the tool's text; a failed write's temporary kept): killed by part 5, 2 FAIL
+      lines:
+      - FAILED: the artifact appears during the run: the temporary file removed (recorded under the hold) and named
+        after the cause by its path from the repository's root, the whole line (R21); the file that appeared untouched
+      - FAILED: the artifact appears during the run and the temporary file's removal fails: the line says the file is
+        still there, by its path, with the error's type and strerror, never as removed (R21); the file is there
+    w_clean_out (carried; its snippet in the tool's text; a failed write's artifact kept): killed by part 5, 3 FAIL
+      lines:
+      - FAILED: the folder's fsync after the rename fails: the artifact this run renamed removed (recorded) and named
+        after the cause, the whole line (R21)
+      - FAILED: the folder's fsync fails and the artifact's removal fails: the line says it is still there, by its
+        path, with the error's type and strerror, never as removed (R21); the file is there
+      - for the seat's §3 R21 and §4 term 4: a real SIGINT as a removal's unlink returns, and one as each line after
+        it is printed, Python's own handler in place, after a failure in the write (the folder's fsync) and after one
+        in the read-back: each ignored; the FAILED line that failure's cause, then the artifact's removal (recorded)
+        named by its path from the repository's root, the whole line, exit 1
+    n_unlink (carried; its snippet in the tool's text; a failed read-back's artifact kept): killed by part 5, 3 FAIL
+      lines:
+      - FAILED: the artifact read back is not the one computed: removed (recorded) and named after the cause, the
+        whole line (R21)
+      - FAILED: the read-back differs and the artifact's removal fails: the line says it is still there, by its path,
+        with the error's type and strerror, never as removed (R21); the file is there
+      - for the seat's §3 R21 and §4 term 4: a real SIGINT as a removal's unlink returns, and one as each line after
+        it is printed, Python's own handler in place, after a failure in the write (the folder's fsync) and after one
+        in the read-back: each ignored; the FAILED line that failure's cause, then the artifact's removal (recorded)
+        named by its path from the repository's root, the whole line, exit 1
+  A failed removal: the file still there, with the error's type and strerror, never as removed:
+    f_done (new in this pass; R21: a failed removal reported as done): killed by part 5, 3 FAIL lines:
+      - FAILED: the artifact appears during the run and the temporary file's removal fails: the line says the file is
+        still there, by its path, with the error's type and strerror, never as removed (R21); the file is there
+      - FAILED: the folder's fsync fails and the artifact's removal fails: the line says it is still there, by its
+        path, with the error's type and strerror, never as removed (R21); the file is there
+      - FAILED: the read-back differs and the artifact's removal fails: the line says it is still there, by its path,
+        with the error's type and strerror, never as removed (R21); the file is there
+    f_raise (new in this pass; R21: a failed removal's error not caught (it takes the cause's place)): killed by part
+      5, 3 FAIL lines:
+      - FAILED: the artifact appears during the run and the temporary file's removal fails: the line says the file is
+        still there, by its path, with the error's type and strerror, never as removed (R21); the file is there
+      - FAILED: the folder's fsync fails and the artifact's removal fails: the line says it is still there, by its
+        path, with the error's type and strerror, never as removed (R21); the file is there
+      - FAILED: the read-back differs and the artifact's removal fails: the line says it is still there, by its path,
+        with the error's type and strerror, never as removed (R21); the file is there
+    f_err (new in this pass; R21: a failed removal's error type and strerror left out): killed by part 5, 3 FAIL
+      lines:
+      - FAILED: the artifact appears during the run and the temporary file's removal fails: the line says the file is
+        still there, by its path, with the error's type and strerror, never as removed (R21); the file is there
+      - FAILED: the folder's fsync fails and the artifact's removal fails: the line says it is still there, by its
+        path, with the error's type and strerror, never as removed (R21); the file is there
+      - FAILED: the read-back differs and the artifact's removal fails: the line says it is still there, by its path,
+        with the error's type and strerror, never as removed (R21); the file is there
+
+For the seat's §4 term 4, the tool's handling of an interruption (before the write a FAILED line; from the write on
+ignored, then the handler that stood before put back), and its §3 R1 (the end line's sha256 and the head's settings),
+in the pass. A mutant's description says "term 4:" for the first: a label for the mutants of that handling, which the
+term itself does not speak of. Each case's mutants, new in this pass or carried from v3's (the same fault, its snippet
+in the tool's text as it stands), by every FAIL line of the part that killed them, from the pass's own outputs; of
+each FAIL line, its check's name, before its " :: ".
+  An interruption during the run, before the write: a FAILED line and exit 1; from the write on, ignored:
+    i_uncaught (new in this pass; term 4: an interruption not caught (no FAILED line; Python's own exit)): killed by
+      part 5, 2 FAIL lines:
+      - for the seat's §4 term 4: a real SIGINT before the primary fits (the repeat check's last fit), Python's own
+        handler in place: FAILED, never REFUSED, the cause KeyboardInterrupt, the whole line, exit 1; nothing made,
+        nothing removed
+      - for the seat's §4 term 4: a real SIGINT during them (the comparator's first fit), Python's own handler in
+        place: FAILED, never REFUSED, the cause KeyboardInterrupt, the whole line, exit 1; nothing made, nothing
+        removed
+    i_refused (new in this pass; term 4: an error or an interruption before the primary fits reported as REFUSED):
+      killed by part 5, 1 FAIL line:
+      - for the seat's §4 term 4: a real SIGINT before the primary fits (the repeat check's last fit), Python's own
+        handler in place: FAILED, never REFUSED, the cause KeyboardInterrupt, the whole line, exit 1; nothing made,
+        nothing removed
+    h_none (new in this pass; term 4: the ignoring dropped (no hold at all)): killed by part 5, 3 FAIL lines:
+      - for the seat's §4 term 4: a real SIGINT as the rename returns, and one as each line after it is printed, the
+        last (the warnings line) among them, Python's own handler in place: each ignored, and the run ends as it would
+        have -- exit 0, the lines of the same run uninterrupted (their ms aside) and its artifact's bytes, the end
+        line with the artifact's sha256, no temporary file, nothing removed
+      - for the seat's §3 R21 and §4 term 4: a real SIGINT as a removal's unlink returns, and one as each line after
+        it is printed, Python's own handler in place, after a failure in the write (the folder's fsync) and after one
+        in the read-back: each ignored; the FAILED line that failure's cause, then the artifact's removal (recorded)
+        named by its path from the repository's root, the whole line, exit 1
+      - for the seat's §4 term 4: after run, the SIGINT handler that stood before it is put back -- Python's own after
+        the complete run and after both failures in the write above, SIG_IGN after a complete run begun with SIGINT
+        ignored (the window's launch)
+    h_late (new in this pass; term 4: the hold begun after the rename, not before the temporary file is made): killed
+      by part 5, 2 FAIL lines:
+      - for the seat's §4 term 4: a real SIGINT as the rename returns, and one as each line after it is printed, the
+        last (the warnings line) among them, Python's own handler in place: each ignored, and the run ends as it would
+        have -- exit 0, the lines of the same run uninterrupted (their ms aside) and its artifact's bytes, the end
+        line with the artifact's sha256, no temporary file, nothing removed
+      - for the seat's §4 term 4: after run, the SIGINT handler that stood before it is put back -- Python's own after
+        the complete run and after both failures in the write above, SIG_IGN after a complete run begun with SIGINT
+        ignored (the window's launch)
+    h_early (new in this pass; term 4: the handler put back before run's last line (the warnings line)): killed by
+      part 5, 2 FAIL lines:
+      - for the seat's §4 term 4: a real SIGINT as the rename returns, and one as each line after it is printed, the
+        last (the warnings line) among them, Python's own handler in place: each ignored, and the run ends as it would
+        have -- exit 0, the lines of the same run uninterrupted (their ms aside) and its artifact's bytes, the end
+        line with the artifact's sha256, no temporary file, nothing removed
+      - for the seat's §4 term 4: after run, the SIGINT handler that stood before it is put back -- Python's own after
+        the complete run and after both failures in the write above, SIG_IGN after a complete run begun with SIGINT
+        ignored (the window's launch)
+    h_write (new in this pass; term 4: the handler put back at the write's end, before the read-back and the lines):
+      killed by part 5, 3 FAIL lines:
+      - for the seat's §4 term 4: a real SIGINT as the rename returns, and one as each line after it is printed, the
+        last (the warnings line) among them, Python's own handler in place: each ignored, and the run ends as it would
+        have -- exit 0, the lines of the same run uninterrupted (their ms aside) and its artifact's bytes, the end
+        line with the artifact's sha256, no temporary file, nothing removed
+      - for the seat's §3 R21 and §4 term 4: a real SIGINT as a removal's unlink returns, and one as each line after
+        it is printed, Python's own handler in place, after a failure in the write (the folder's fsync) and after one
+        in the read-back: each ignored; the FAILED line that failure's cause, then the artifact's removal (recorded)
+        named by its path from the repository's root, the whole line, exit 1
+      - for the seat's §4 term 4: after run, the SIGINT handler that stood before it is put back -- Python's own after
+        the complete run and after both failures in the write above, SIG_IGN after a complete run begun with SIGINT
+        ignored (the window's launch)
+  After run's last line, the SIGINT handler that stood before it put back:
+    h_noback (new in this pass; term 4: the handler never put back): killed by part 5, 1 FAIL line:
+      - for the seat's §4 term 4: after run, the SIGINT handler that stood before it is put back -- Python's own after
+        the complete run and after both failures in the write above, SIG_IGN after a complete run begun with SIGINT
+        ignored (the window's launch)
+    h_dfl (new in this pass; term 4: the handler put back as SIG_DFL, not the one that stood before): killed by part
+      5, 1 FAIL line:
+      - for the seat's §4 term 4: after run, the SIGINT handler that stood before it is put back -- Python's own after
+        the complete run and after both failures in the write above, SIG_IGN after a complete run begun with SIGINT
+        ignored (the window's launch)
+    h_own (new in this pass; term 4: the handler put back as Python's own, not the one that stood before): killed by
+      part 5, 1 FAIL line:
+      - for the seat's §4 term 4: after run, the SIGINT handler that stood before it is put back -- Python's own after
+        the complete run and after both failures in the write above, SIG_IGN after a complete run begun with SIGINT
+        ignored (the window's launch)
+  The end line whole: the state, then the artifact's sha256:
+    e_sha_drop (new in this pass; R1: the end line's sha256 dropped (the state alone)): killed by part 5, 1 FAIL line:
+      - for the seat's §4 term 4: a real SIGINT as the rename returns, and one as each line after it is printed, the
+        last (the warnings line) among them, Python's own handler in place: each ignored, and the run ends as it would
+        have -- exit 0, the lines of the same run uninterrupted (their ms aside) and its artifact's bytes, the end
+        line with the artifact's sha256, no temporary file, nothing removed
+    e_sha_other (new in this pass; R1: the end line gives another sha256 the run holds (the identity's), not the
+      artifact's): killed by part 5, 1 FAIL line:
+      - for the seat's §4 term 4: a real SIGINT as the rename returns, and one as each line after it is printed, the
+        last (the warnings line) among them, Python's own handler in place: each ignored, and the run ends as it would
+        have -- exit 0, the lines of the same run uninterrupted (their ms aside) and its artifact's bytes, the end
+        line with the artifact's sha256, no temporary file, nothing removed
+    e_sha_short (new in this pass; R1: the end line's sha256 cut to 16 characters): killed by part 5, 1 FAIL line:
+      - for the seat's §4 term 4: a real SIGINT as the rename returns, and one as each line after it is printed, the
+        last (the warnings line) among them, Python's own handler in place: each ignored, and the run ends as it would
+        have -- exit 0, the lines of the same run uninterrupted (their ms aside) and its artifact's bytes, the end
+        line with the artifact's sha256, no temporary file, nothing removed
+    n_complete (carried; its snippet in the tool's text; the end line's state fixed at PASS): killed by part 5, 1 FAIL
+      line:
+      - for the seat's §4 term 4: a real SIGINT as the rename returns, and one as each line after it is printed, the
+        last (the warnings line) among them, Python's own handler in place: each ignored, and the run ends as it would
+        have -- exit 0, the lines of the same run uninterrupted (their ms aside) and its artifact's bytes, the end
+        line with the artifact's sha256, no temporary file, nothing removed
+  The PROBE line whole: k's classifier's settings, read from its module:
+    k_drop (new in this pass; R1: k's L2 dropped from the PROBE line): killed by part 2, 1 FAIL line:
+      - the seat's ruling, §3 R1: the PROBE line whole -- n's settings, the tool's pins; k's classifier's own, read
+        from its module: seed 7, 300 iterations, rate 0.1, L2 0.01; the four questions' answers
+    k_rate (new in this pass; R1: k's rate printed as its L2's value): killed by part 2, 1 FAIL line:
+      - the seat's ruling, §3 R1: the PROBE line whole -- n's settings, the tool's pins; k's classifier's own, read
+        from its module: seed 7, 300 iterations, rate 0.1, L2 0.01; the four questions' answers
+    k_seed (new in this pass; R1: k's seed printed as n's folds' seed): killed by part 2, 1 FAIL line:
+      - the seat's ruling, §3 R1: the PROBE line whole -- n's settings, the tool's pins; k's classifier's own, read
+        from its module: seed 7, 300 iterations, rate 0.1, L2 0.01; the four questions' answers
