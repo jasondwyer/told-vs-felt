@@ -21,6 +21,17 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-30 — **s — step 11: sitting 3's pod stopped on message 5 after the close `36dc629` landed; its stop record
+  committed.** Notes only; no blind file was opened.
+  - **The stop:** pod emw1e4embiwe9b, by the pod session, with no ask (message 5: "Yes, auto-stop the pod after a
+    clean copy-back. Put it on record"), once every condition of the launch set's note had been read as held. EXITED
+    in the stop's own response, in the pod session's two read-backs, and in the coordinating session's read after
+    them. The record: `results/raw/2026-12-29_s-s11-sitting3_stop-record.md` (`a272e0cb…9b24`, 62 lines), named by the
+    date the sitting started, as the sitting's other raws are. It declares no departure. Nothing on the volume was
+    removed: the copy, the store and the 775 arrays stay there.
+  - **Next:** the seat's read of the close's entry; after it G-READ-s's window on the laptop, from the captures, and
+    `PROPOSAL-s — VERDICTS`. A new start is the PI's word.
+
 - 2026-12-30 — **s — step 11: the campaign COMPLETE under LOCK-s v1.1 (the chain's exit 0) on pod emw1e4embiwe9b,
   sitting 3: the list of record's 60 files placed and committed before the pod stops, with the sitting's raws.**
   - **The authority:** the PI's word to start, typed in the pod session on 2026-12-29 after the hourly price was
