@@ -1,0 +1,29 @@
+chain s11 v3: the work folder /workspace/nsite/work-s11-v3, new; the commands' TMPDIR /tmp/s11-tmp-work-s11-v3, new, on the local disk
+== 0 the set and the copy
+chain_manifest_v3.txt: sha256 1747c2b2d2a09480a72e7b50a56159d06bff7501f01b76478bda52ab746c20c1, as pinned
+chain_hashes_v3.txt: sha256 fcf460c191b1770e353d1a82548509ea8077142eb971b8fc18a4450010717c7f, as pinned; the package 4c9baf41cdd24f41d5ce152af9d80cf9aaceb3c98dfd157ec76e49e6594ee6a4, the closure 287b112e5d2e07aa5cb47b4f1ed6ea6bf01fcbb8baf455fc2020b5832fad7d89
+git version 2.43.0
+the copy: HEAD 035726d0aaf65c52c2afb0e1da12758b7d901a48; scripts/s_sessions.py blob 523f65cd7927fa82a0f6b23dfd87a1d6c19a5bf6, sha256 27b0c6a1bc575057929bd4d71883590b22604904035d9a7605c6b7e590468da7, as pinned; data/s/ckpt/campaign and data/s/reports/campaign.json absent, in it and at HEAD; v1.0's archive at HEAD; clean
+RUNPOD_POD_ID: emw1e4embiwe9b (the campaign checks it)
+CUBLAS_WORKSPACE_CONFIG before this script: :4096:8; exported now as :4096:8
+== 1 the manifest: shasum -a 256 -c in the copy, 44 lines
+manifest: 44 of 44 OK
+== 2 the self-test (TMPDIR on the local disk)
+selftest: exit 0, 41 s
+selftest: SELFTEST: ALL PASS (721 of 721), as predicted
+== 3 hashes, against the window's (cmp)
+hashes: exit 0, 1 s
+hashes: equal to the window's
+the copy after the self-test and hashes: clean
+== 4 the lock: LOCK-s.md in the copy, read by v1.1's part alone (LOCK-s v1.1)
+the lock: sha256 d741bba27444c26e2c85b851cc542ef5987e380d1b0268dcf4d21a42a8e43759, as pinned; v1.0's title line 1 time(s); in v1.1's part 1 cap line(s), 1 of them 'cap_ms: 28800000'; 'lock: LOCK-s v1.1' 1 time(s); 11 rule line(s); the package's, the closure's, the driver's and G-FID-s's readable report's sha256s each named whole in the part, and the report's path
+== 5 the campaign under LOCK-s v1.1: no --out; in the copy, data/s/ckpt/campaign/ and data/s/reports/campaign.json
+campaign: exit 0, 31359 s
+campaign: its END line, the report at its sha256: CAMPAIGN END COMPLETE data/s/reports/campaign.json 033ed9984752e2c37c02796a573c405613140265066c94fbbd754c4c9d770fd5
+== 6 the lists, each name where it exists, never a listing: the list of record's 60, the captures' 775
+the list of record: 60 of 60 names
+the captures' list: 775 of 775 names
+== 7 the end
+the copy at the end, outside data/s/ckpt/campaign and data/s/reports/campaign.json: clean
+the commands' TMPDIR removed, empty
+CHAIN s11 v3 END: pre PASS; campaign 0 COMPLETE; report 033ed9984752e2c37c02796a573c405613140265066c94fbbd754c4c9d770fd5; list 60 of 60; captures 775 of 775; copy clean; exit 0

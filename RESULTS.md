@@ -21,6 +21,189 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-30 — **s — step 11: the campaign COMPLETE under LOCK-s v1.1 (the chain's exit 0) on pod emw1e4embiwe9b,
+  sitting 3: the list of record's 60 files placed and committed before the pod stops, with the sitting's raws.**
+  - **The authority:** the PI's word to start, typed in the pod session on 2026-12-29 after the hourly price was
+    stated (no figure here), as the start record quotes it (its section 1): "Start the pod"; message 5, "Yes,
+    auto-stop the pod after a clean copy-back. Put it on record" (LOCK-s.md at the box's commit, lines 1154-1155;
+    LOCK-s v1.1 section 8 takes the auto-stop over from v1.0 section 8); the four numbers, the PI's of 2026-12-29
+    (`results/raw/2026-12-29_s-lock-v1_1-draft-3-read_pi-routing.md`, its item 4), as the grant quotes them: the
+    end-wait's budget 122,400 s (34 h), one wait, counted from the launch; on its lapse, sitting 1's form; the
+    abort's wait 120 s; the rental 38 h, with its clause. The stop is message 5's, once this commit has landed.
+  - **Commits:** the box ran `035726d0aaf65c52c2afb0e1da12758b7d901a48`, LOCK-s v1.1's commit and the bundle's MAIN,
+    8 commits after G-FID-s's `49441931263e846de118faf93704fc6f20e6ecb6`; the admits and the store's `-diff` line are
+    `14973bf7790fbf217338ad39e1162f5c56ec1afa`'s, unchanged since sitting 2; this commit's parent is
+    `a898db60de83f840dcae8090a80295bfdecddf7f`.
+  - **The pod session's laptop work** (model-free, no window; WORKFLOW v2.0 section 5), by sha256, none of it
+    committed: kit s11 v3's seal
+    `3c8702fa4db5188ebd5ed5969f0b1b9aa4cb695bef2dacdadec2274dd0355712` (40 lines); the sitting's table
+    `685204b6a7a79babe5b52426333e9643d7b15320c15e7ca547e505ce4c9386cb` (39 lines, each OK before
+    the start and at the fill); the bundle `65834c3fe87bc9dca80a41400cd846eb97c97dac3d9456765c7693ea2009c76a`
+    (2,751,529 bytes); the call list `f3f4400c7a0a9a69927a986d3b2fdf61d8c58820c5350b2a1ecd050f8cbd5443` (185
+    lines) and its filled copy `b51318d4effd0f7e2b9ac3f83c7e930dd353d3061d9b8e8001153bafa9592523` (187 lines).
+    Launch set v3, n-build's, filled at the box's commit by its one command, is committed at `01c8b14`
+    (`results/raw/2026-12-29_s-s11-set-v3_*`; `SHA256SUMS` `3280e253…bc92`); its eight files in the pod session's
+    copy were each at their pins.
+  - **The copy-back's verify at both ends** is the design the seat's read of 2026-12-21 accepted (set v2's flag 5),
+    which launch set v3's note keeps (its section 6, of set v2's note's section 13). The two notes, cited by set:
+    `results/raw/2026-12-29_s-s11-set-v3_chain_note_v3.md`, `results/raw/2026-12-20_s-s11-set-v2_chain_note_v2.md`.
+  - **(a) The restart test,** the sitting's gate before the chain (set v2's note, section 3, which launch set v3's
+    note keeps), as the restart record gives it: PASS. (i) INTEGRITY exit=0 with its PASS line, 51 of the
+    manifest's 51 ok lines over 5 entries, n's entry 22 of its 22 at its
+    files_aggregate_sha256 `36f05404…0fdb`; (ii) BACKEND exit=0, the artifact `1dd9199f…d3c1` IDENTICAL to HEAD's
+    `data/olmo/determinism_base_h100-sxm.json`, so the identifier `4ed3f2c70fe8afbf` by byte identity; the pod id
+    emw1e4embiwe9b in both forms; in `/workspace/respawn_2026-12-29_r1/`.
+    Each of its steps ran once. A restart under the respawn protocol's two PASSes is one session (LOCK-s v1.1
+    section 8, the ledger's (90)): sitting 3 ran on G-FID-s's pod session.
+  - **(b) The set-up** (calls 9-15; each step's line in the chain record, sections 1-6): the bundle at its sha256 on
+    the box; SYNC OK, `refs/bundles/s11-sync-v3` at MAIN, the box's checkout on main and clean before and after;
+    COPY OK, `copy-s11-035726d/` at MAIN, sparse in n's patterns, clean four ways, the index's flags 2,152
+    tagged H and 0 others, the driver at blob `523f65cd…5bf6` and sha256 `27b0c6a1…8da7`, the store
+    and the report absent; the set's four files at their pins (`chain_s11_v3.sh` `967184db…ebe0`,
+    `chain_manifest_v3.txt` `1747c2b2…20c1`, `chain_hashes_v3.txt` `fcf460c1…7c7f`,
+    `chain_cmd_v3.txt` `ec054bd3…0617`); PROBE OK on the box's git 2.43.0 (step 0's form answering tree, blob and
+    missing; the end form: no line with the store and the report excluded, one line with a stray); PREFLIGHT OK,
+    the set's manifest 44 of 44 in the copy, 147,553,517,568 bytes available on /workspace and 32,195,645,440 on
+    /tmp, the pod id emw1e4embiwe9b through env.sh; LAUNCH OK, PID 1094 leading its own group and session.
+  - **(c) The run** (the READ files, raws below; `campaign.log` and `campaign.err` read after the screen of W3's
+    flag 8 (set v2's note, section 13 (c)) counted 0, the report after the join's EQUAL): the wrapper's out file,
+    29 lines: the manifest 44 of 44 OK; the self-test exit 0 in 41 s, its last line
+    `SELFTEST: ALL PASS (721 of 721)`, as predicted; `hashes` exit 0 in 1 s, equal to the set's
+    `chain_hashes_v3.txt`; the copy clean after both; the lock `d741bba2…3759` as pinned, read by v1.1's part alone
+    (one cap line, `cap_ms: 28800000`; the line `lock: LOCK-s v1.1` once; 11 rule lines); the campaign exit 0 in
+    31,359 s, its END line at the report's sha256; the list of record 60 of 60 names and the captures' 775
+    of 775; the copy clean at the end outside the store and the report; the commands' TMPDIR
+    removed, empty; `chain.end` and `chain_v3.exit` agree (exit 0).
+  - **`campaign.log`** (28,811 lines; that screen 0 in it and in `campaign.err`, 2 lines): the
+    driver `27b0c6a1…8da7`, the lock `d741bba2…3759` (v1.1; its cap line 28800000 ms; its rule G-FID-s's readable
+    report's, `5c08e1fc…198c`, the rel branch) and the package `4c9baf41…e6a4`, its closure of 11 files
+    `287b112e…7d89`, each HEAD's bytes; the identifier `8264f719efd347a9` before any weights load (its bridge to
+    `4ed3f2c70fe8afbf`); the identity
+    `75ab80b687660e06f41263f7ba59ad708c1316ff65233ec30128ab94131af1fc` (cap 28800000 ms, rulings [],
+    8 non-shard files at the manifest's sha256s); G-VER (s) PASS before any read (not of record); the
+    load in 24,366 ms, the provenance at the identifier; 28,800 per-call lines, each in the masked form
+    `rel/TAU <blind> ms`: 5,760 of one read and 23,040 of a pair, which prints the first of its two launch indices;
+    together they cover indices 0 to 51,839, each once (the report's 51,840 records); the END line,
+    `CAMPAIGN END COMPLETE`.
+  - **The report** (`data/s/reports/campaign.json`, placed here at
+    `033ed9984752e2c37c02796a573c405613140265066c94fbbd754c4c9d770fd5`; read by named field
+    from back/'s copy, count2's): schema `s-report-v3`, its identity `s-identity-v4` (LOCK-s v1.1 section 2) at
+    the lock `d741bba2…3759`, the package and the closure as pinned, cap 28,800,000 ms, pod emw1e4embiwe9b;
+    end_state `COMPLETE`; 51,840 records over 1 invocation; by arm, obtained of planned:
+    A 2,880 of 2,880, B 2,880 of 2,880, C 1,440 of 1,440, Cs 1,440 of 1,440,
+    D 1,440 of 1,440, Ds 1,440 of 1,440, P_A 2,880 of 2,880, P_B 2,880 of 2,880,
+    R_A 17,280 of 17,280, R_B 17,280 of 17,280 (10 of the 10 complete); checks
+    2,560 equal and 0 unequal; cross-process 0 equal and 0 unequal; no pause raised, 0 standing; 0 set aside; the
+    cap's measure 14,982,337 ms of 28,800,000 (52.0 %), hit `false`. The fidelity monitor's own state is left to
+    VERDICTS (LOCK-s v1.0 section 8, N4).
+  - **(d) The close, by step** (calls 16-23, the pod session's; the chain record, sections 7-9):
+    - the end-wait on PID 1094 alone, every 180 s, on the grant's budget, counted from the launch:
+      - wait 1 (budget 122,400 s): 175 checks, 0 unanswered, ended at check 175 (31,515 s from the wait's start),
+        the PID gone;
+    - the after-run CLEAR (no interpreter job, no `s_sessions.py` process, no GPU compute app);
+    - `read`, the 12 READ names of the out and work folders back by name, each OK by `shasum -c` against the box's
+      sha256, the address and port 0 in ten of them, and in `campaign.log` and `campaign.err` at `screen`;
+    - `stage`, the list of record's 60 files into the staging folder, 60 of 60 OK at both ends;
+    - `screen`, the two counts of W3's flag 8 on `campaign.log` and `campaign.err` and the kit's third on the log,
+      each 0;
+    - `join`, EQUAL (`COMPLETE`; the report and `identity.json` at the campaign's own sha256s; 60 of the 60
+      names and the 775 captures, each once, in C byte order; `chain.end` agrees);
+    - `count2`, the report at the list's digest in the staging folder and in back/, the address and port 0 in it;
+    - `captures`, the 775 arrays in 25 parts of 31 into the staging folder, pass 1 (0 failed tries),
+      775 of 775 OK at both ends; none committed.
+  - **The placement and this commit** (the coordinating session's, in its window): `place_s11_v3.sh`
+    (`12375aab…98f3`, bash 5) placed the list's 60 files at their paths, each at the list's sha256; this commit
+    holds them, the raws below and this entry, by path, before the pod stops (PROPOSAL-s v0.2, line 82, "raws
+    and checkpoints committed before the pod stops", which LOCK-s v1.1 section 8 takes over); no array is staged;
+    `.gitignore` and `.gitattributes` do not change.
+  - **The commit gate's halt, and this commit's form.** The gate's identifier screen halted on this close as first
+    staged (tree `0a8d18d6342c`), twice, the tool unchanged: port numbers of earlier pod starts, as bare integers, in
+    the open log and in the store. Code put it to the seat
+    (`results/raw/2026-12-30_s-step11-sitting3-close-gate-halt_code-to-design.md`, `5b3d4bca…b407`), whose raw is
+    `results/raw/2026-12-30_s-step11-sitting3-close-gate-halt-read_design-to-code_answers.md` (`525c08ec…fab0`); both
+    go into the next notes commit, with the PI's routing. The seat's line (its section 2.1): "The halt is cleared: the
+    eight matches are the campaign's own launch indices, three at the first field of per-call lines of the open log
+    and five as records' `launch_index` in the store, and none of them is a pod's value."
+    - **The form** is its section 2.2, the PI's [decision] of 2026-12-30 ("Route as given"): one rule more, in a new
+      version of the screen. A match of one of the table's nine port entries is left out, and counted by place, only
+      as the first field of a line of `campaign.log` in the runner's whole form, or as the value of `launch_index` in
+      a line of the campaign's store that is one record and holds that key once. The PI's word for the write into the
+      gate's folder, the same day: "Code may write the new screen into the gate's folder"
+    - **The tools,** in the gate's folder, none of it committed: the new version, `screen5.py` (`7df5dbcb…d642`),
+      beside the present one, `screen4.py` (`53da5fd8…24c8`), kept as it was; `commit_gate.sh` (`9d60791b…a1ef`,
+      before `32dee1ac…a916`) and `push.sh` (`1e35b062…d96e`, before `395b7e38…6b3b`), changed in the screen's name
+      alone. In a stand-in repository, its store synthetic, each control of the seat's section 2.2 is reported by the
+      new version as by the present one.
+    - **Both versions on this commit's tree,** the gate's other checks passing with each. `<object>` stands for the
+      commit object's id, which changes with each run; runs of spaces are cut to one. The present version, which
+      halts:
+      ```
+      RANGE HEAD..<object>: 1 commits, 76 file-diffs, 84778 added lines (messages included)
+      [url_host] outside ckpt/reports: 0 distinct; inside: 0 -> CLEAR
+      [ipv4] outside ckpt/reports: 0 distinct; inside: 0 -> CLEAR
+      [email] outside ckpt/reports: 0 distinct; inside: 0 -> CLEAR
+      [port] outside ckpt/reports: 0 distinct; inside: 0 -> CLEAR
+      [pod_token] outside ckpt/reports: 3 distinct; inside: 5 -> HALT
+      POD_PORT_A at results/raw/2026-12-29_s-s11-chain-v3_campaign.log@<object>
+      POD_PORT_D at results/raw/2026-12-29_s-s11-chain-v3_campaign.log@<object>
+      POD_PORT_N at results/raw/2026-12-29_s-s11-chain-v3_campaign.log@<object>
+      [local_path] outside ckpt/reports: 0 distinct; inside: 0 -> CLEAR
+      INSIDE data/s/ckpt: pod_token x5 (shapes: 5:digits x5) -> HALT for the seat
+      ```
+      The new version, which passes, prints the same but for the lines on `pod_token`:
+      ```
+      [pod_token] outside ckpt/reports: 0 distinct; inside: 0 -> CLEAR
+      LEFT OUT (launch-index rule) at data/s/ckpt: pod_token x5 (shapes: 5:digits x5)
+      LEFT OUT (launch-index rule) at results/raw/2026-12-29_s-s11-chain-v3_campaign.log: pod_token x3 (3 distinct)
+      ```
+  - **What stays on the box,** nothing removed (the chain record, section 12; the restart record, section 8): on the
+    volume, `s11-set-v3/`, `sync-s11-v3/` (its ref, `refs/bundles/s11-sync-v3`, is in the box's checkout), the copy
+    `copy-s11-035726d/` with its store (the 775 arrays among it) and its report,
+    `probe-s11-v3/`, `out-s11-v3/` and `work-s11-v3/` under `/workspace/nsite/`, and
+    `/workspace/respawn_2026-12-29_r1/`, and the models folder's `determinism_base.json` as (ii) wrote it;
+    the commands' TMPDIR removed by the chain itself.
+    Sitting 2's and G-FID-s's folders were not read, listed or touched. The list of record
+    `41d93f82da8e01dba91bb37a0ba572bd42014cbe1b028e3c198c2ee1ee14bf16` and the captures' list
+    `7e94d4702bdca95cc67f017eae88bb8a8f48a06b45836ce224ced987d640e8d3` pin the volume's files.
+  - **The raws,** under `results/raw/`, each named by the date the sitting started and byte for byte as the pod
+    session's laptop holds it (the READ files at the box's sha256s): the start, restart and chain records, the end
+    check's probe's record and the 12 READ files;
+    with them the report of this entry's values-check:
+    - `2026-12-29_s-s11-sitting3_start-record.md` (`b9ee9924…9a97`, 55 lines)
+    - `2026-12-29_s-s11-sitting3_restart-record.md` (`13b6e81b…3904`, 100 lines)
+    - `2026-12-29_s-s11-sitting3_chain-record.md` (`110e0dfa…8033`, 118 lines)
+    - `2026-12-29_s-s11-s8-out_endprobe-s11v3_out.txt` (`df2cc5c9…2063`, 7 lines)
+    - `2026-12-29_s-s11-chain-v3_chain_v3_out.txt` (`f130dd22…066e`, 29 lines)
+    - `2026-12-29_s-s11-chain-v3_chain_v3.exit` (`28d3b9e8…c320`, 1 line)
+    - `2026-12-29_s-s11-chain-v3_chain.end` (`d7bc19af…88a3`, 1 line)
+    - `2026-12-29_s-s11-chain-v3_manifest.log` (`63dfc6cd…6217`, 44 lines)
+    - `2026-12-29_s-s11-chain-v3_selftest.log` (`4a8b8c18…c7d4`, 722 lines)
+    - `2026-12-29_s-s11-chain-v3_selftest.err` (`e3b0c442…b855`, 0 lines)
+    - `2026-12-29_s-s11-chain-v3_hashes.log` (`fcf460c1…7c7f`, 13 lines)
+    - `2026-12-29_s-s11-chain-v3_hashes.err` (`e3b0c442…b855`, 0 lines)
+    - `2026-12-29_s-s11-chain-v3_campaign.log` (`94718455…b13d`, 28,811 lines)
+    - `2026-12-29_s-s11-chain-v3_campaign.err` (`2b1ca9c1…284f`, 2 lines)
+    - `2026-12-29_s-s11-chain-v3_campaign_list.sha256` (`41d93f82…bf16`, 60 lines)
+    - `2026-12-29_s-s11-chain-v3_captures_list.sha256` (`7e94d470…e8d3`, 775 lines)
+    - `2026-12-30_s-step11-sitting3-close_valuescheck.md` (`778b061b…89fa`, 82 lines)
+  - **Values-check** (WORKFLOW v2.0 section 6): one, blind, on this entry as first filled (`4c5a2cc2…fabe`): 304
+    claims, no figure, sha256, count, exit code or quotation wrong; 9 findings, 1 wrong (launch set v3 was given as
+    not committed), 3 loose and 5 cosmetic. Eight are corrected as it proposed or nearly so, the one on the fidelity
+    monitor in part, its counts being VERDICTS' to carry. The changed lines were checked against their sources by the
+    coordinating session, and so were those written after the check: the item on the gate, the end of the Departures
+    item and the Next item.
+  - **Departures** (WORKFLOW v2.0 section 4): one, the pod session's (the first kind), on the laptop, while it named
+    the close's raws: `git ls-tree --name-only HEAD results/raw/`, HEAD at `a898db6`, its output into `head -n 0`.
+    That folder also holds sealed units' raws, whose names stay out of any listing until their VERDICTS. `head`
+    printed its refusal of the argument, alone: no name was shown or saved, and no file was opened. The chain
+    record's section 13 declares it, for the seat; the start and restart records each declare none.
+    Beside it, for the seat to class: after a compaction of its context, the app Code runs in attached its own git
+    status to two sessions' contexts on the laptop, the coordinating session's and the pod session's. That status
+    names files of the store staged by this close; it holds nothing of their content. No command of a session ran it.
+  - **Next:** the pod's stop on message 5 once this commit has landed, with the pod session's stop record; then the
+    seat's read of this entry; after it G-READ-s's window, from the captures, and `PROPOSAL-s — VERDICTS` (PROPOSAL-s
+    v0.2 section 8, steps 12 and 13; LOCK-s v1.1 section 13).
+
 - 2026-12-30 — **The working paper: the seat's read of the values-check of its second version, routed by the PI:
   "route as given". Code's return is the check the routing of 2026-12-29 asked for, and its 17 mismatches stand.**
   Notes only; nothing blind was opened.

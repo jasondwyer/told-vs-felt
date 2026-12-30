@@ -1,0 +1,7 @@
+git --version: git version 2.43.0
+the probe: /workspace/nsite/probe-s11-v3 at <MUST> 035726d0aaf65c52c2afb0e1da12758b7d901a48, detached, sparse in n's patterns: /* !/data/m[f]3/ !/data/*/ckpt/ !/data/*/reports/ 
+step 0's form: data/s/gfid: 'tree'; scripts/s_sessions.py: 'blob'; data/s/no-such-name: 'HEAD:data/s/no-such-name missing'
+run 1: exit 0, 0 line(s)
+run 2: exit 0, 1 line(s)
+  | !! data/s/ckpt/stray.json
+PROBE OK: step 0's form answers tree, blob and missing as the wrapper waits for them; the end form: no line with the store and the report excluded; one line '!! data/s/ckpt/stray.json' with a stray; the probe's folder stays
