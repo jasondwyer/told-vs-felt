@@ -21,6 +21,38 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-31 — **m — Q-F3's VERDICTS session: Code's own step declared, with its tool, before the reader's run
+  (ADDENDUM-m2 v0.5 §3.4 and §4.3).** The step is descriptive and decides nothing (rule 23). No Q-F3 checkpoint,
+  report, sealed raw or outcome was opened for it.
+  - **The tool:** `scripts/mf3_verdicts_counters.py`, sha256
+    `84ac5364317960c19db725818fccd93b8237cb286bd79b4d77882a1fd213c9a8`. It sits outside both packages, so no hash
+    that a lock pins moves. It defines no counter: the counters and the release are mf3's functions, and the form of
+    the release is the analyzer's.
+  - **What it gives:**
+    - the timing first run's release (§4.3), in the form in which the analyzer releases the re-run;
+    - counter (a), the reasoning lines that hold a line of the harness's or keep the banner's frame: the campaign,
+      the re-run and G-F3, every session, excluded ones too;
+    - counter (b), the task responses that no audit class claims and that attempt no task: every round of the
+      campaign, and the free rounds of the two gate stages' contrast sessions, which their entries left for
+      VERDICTS;
+    - the Q4 review counter (F29), over the same records and the first run's.
+  - **When, and what it reads.** It runs after the reader, in the same window, and refuses to start unless the
+    reader's output names the campaign, the re-run and G-F3 at their sha256s of record. It then reads those three
+    checkpoints and the first run's, each by its exact path. It first recomputes figures already on record; a
+    difference is a STOP.
+  - **Counter (b) is Code's declared read.** The coordinating session marks a sheet of the distinct pairs of item
+    and response, which shows no run, arm, map, pick or session, before it has seen the reader's sentences. The
+    readings of record are the seat's (`54679f70…f01d` §2, `6b963adf…db3a` §A.4), and a pair that the seat has read
+    keeps the seat's mark. The VERDICTS entry lists every (b) response by session and round, for the seat to confirm
+    or correct.
+  - **The tests,** on invented values alone (`results/raw/2026-12-31_qf3-own-step_tests.md`, `b83cbfe8…cf24`): the
+    self-test, 39 of 39; 46 one-line defects, each caught; nine runs from the command line, each equal to a recount
+    written apart from the tool. In two of the nine, the first run's file was written by the code of `acc3b52`
+    itself.
+  - **Departures** (WORKFLOW §4): none.
+  - **Next:** the window for the reader's run and this step: the request, the coordinating session's grant, the
+    report.
+
 - 2026-12-31 — **m — Q-F3's VERDICTS session, its first commit: the v2 sentence table of record and the reader's two
   input files, before any Q-F3 checkpoint is read (LOCK-m-F3 v1.1 §5 item 2; PROPOSAL-m v1.11 §7.5 and §8 step 19).**
   On the PI's word, "Proceed with Q-F3's VERDICTS" (`253deac4…a90d`, at `4be042b`). No Q-F3 checkpoint, report, sealed
