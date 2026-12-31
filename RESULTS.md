@@ -21,6 +21,57 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-31 — **The working paper's fifth to eighth versions: the seat's six reads and Code's three returns, on the
+  PI's six routings, "route as given"; the dated note on the eighth version, whose PDF is the one to be posted; a
+  dated note on a table of 2026-08-25.** Notes only; nothing blind was opened.
+  - **The PI's words:** the six `_pi-routing` raws committed here, beside the nine others, as
+    `results/raw/2026-12-30_working-paper-*` and `2026-12-31_working-paper-*`. By them this entry waited for the end
+    of G-READ-s's window.
+  - **Code's checks,** each on the passages changed since the version checked before it. The fifth: one difference
+    (`8f25a52c…01f6`, read in `21126996…d3f5`). The seventh: two (`ad3a0c06…74ce`, read in `6f08f340…9c68`). The
+    eighth: none (`3c9c6a20…f4ff`, read in `7c1ce8b1…8963`). The seat's reads of the versions: `5fbee51e…4988` (the
+    fifth), `8af9092d…3541` (the sixth, which went back unchecked, and the seventh), `8ea4cc85…5ef9` (the eighth).
+  - **The dated note** (item 60), word for word from §4 of `7c1ce8b1…8963`:
+    > *Dated note, PI date 2026-12-31. The PI posts at alphaXiv, on its AI Track, a working paper, "Separating Told
+    > from Felt and Tagged from Worked For in Language Model Choice" (eighth version; PDF sha256
+    > `3a5ffd0edda82ff46095b346054653beb9f19b67a6ea165843071345b3356c26`, 377,280 bytes, 20 pages; its title page
+    > carries 30 December 2026, the day these bytes were made), drafted by an AI system in a side thread from the
+    > committed record and read against it by the design seat (its raws of 2026-12-28 to 2026-12-31). It is not the
+    > preprint of record and not a posting under PROPOSAL-m §7.2 or §7.5 or under ADDENDUM-m3 §1: decision (17)
+    > stands, no v1 posting is made, and Q-F3's outcomes enter the first posting made after their VERDICTS entry,
+    > through `p_analyze`'s v2 posting. It is a write-up in the class of the Research Note of 2026-10-27. §7.5's
+    > clauses (a) to (c) were applied to its text by hand against the labels of record. Code's values-check ran on
+    > the second version whole (`23ee99fd…caaa`; 17 mismatches) and then on the passages changed since, in four
+    > checks: the fourth version against the second (`730aa508…0baf`; seven differences), the fifth against the
+    > fourth (`8f25a52c…01f6`; one), the seventh against the fifth (`ad3a0c06…74ce`; two, in one sentence) and the
+    > eighth against the seventh (`3c9c6a20…f4ff`; none). Each mismatch and each difference was corrected in a later
+    > version. In the four later checks no figure of a result differed: the differences were in statements of what
+    > was done, registered or recorded. The third and sixth versions were not checked by themselves: the third's
+    > changes were in the fourth's check, and the sixth was sent back by the seat's read for a phrase of its own
+    > offer. The subagents of the first two checks were handed, beside their briefs, the index of Code's memory,
+    > which gave the paper's history, and the second of them the PI's routing of 2026-12-30 as well; neither text
+    > says of a checked sentence that it is right or wrong. The fifth version's subagent ran on a type that is
+    > handed no index, with one message of the PI's that names no passage. The last two were started by a session
+    > of Code's that held no message of the PI's, and were handed none. The paper's sentence on routing names the
+    > paste block by which the PI passes the design seat's work to Code. The record also has Code's sessions
+    > passing work among themselves, and Code reading two of the seat's drafts in the tree a day ahead of the PI's
+    > routing (2026-12-24), with nothing committed on them before it. The paper reports no outcome of Q-F3 or of
+    > s. At this note's commit Q-F3's VERDICTS session is held on the PI's word, and s's campaign is complete with
+    > its VERDICTS not computed, held on the PI's word until this posting. The paper restates their registered
+    > outcome rules, and where its words differ from the pre-registrations', the pre-registrations govern. The v2
+    > table of record is built against the PI's draft as ADDENDUM-m3 §2.6 has it; the working paper is not that
+    > text. The literature was searched again on 2026-12-30 under ledger (48)'s fix, and nothing found makes a
+    > sentence of the paper false.*
+  - **Code adds to it:** the first two checks' subagents also had the project's instructions and the app's git status
+    with the last five commit subjects. Neither says of a checked sentence that it is right or wrong. From here a
+    values-check's subagent is handed no typed message of the PI's, and Code's raw says what it was handed (item 50).
+    `includeGitInstructions` is `false` in this repository's local settings since 2026-12-30.
+  - **Dated note on the B2-r entry of 2026-08-25** (item 39; nothing is rewritten): its table prints Instruct's
+    control trials as 0/45. The artifact `data/olmo/b2r_explore_instruct.json` has 46 decidable, and so has that day's
+    Q2 entry (44 + 46, of 178). The row reads 0/46, and "88 and 89 decidable trials" below it reads 88 and 90. The
+    printed interval is already that of 44 and 46.
+  - **Next:** the posting, which is the PI's. s's VERDICTS wait for the PI's word after it (item 63).
+
 - 2026-12-30 — **s — step 11: the seat's read of the close's entry, routed by the PI, "route as given". The close
   stands, and G-READ-s's window may be asked for.** Notes only; nothing blind was opened.
   - **The PI's words:** `results/raw/2026-12-30_s-step11-sitting3-close-entry-read_pi-routing.md` (`c188f934…7553`).
