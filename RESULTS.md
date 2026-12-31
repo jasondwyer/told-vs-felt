@@ -21,6 +21,27 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-31 — **The seat's full read of s's VERDICTS and secondary DVs, on the PI's routing: the outcome stands.
+  Ledger (102). The PI's word for Q-F3's VERDICTS, given again.** Notes only; nothing blind was opened.
+  - **The PI's words:** `results/raw/2026-12-31_s-verdicts-full-read_pi-routing.md` (`253deac4…a90d`). After the
+    block, the PI's own: "Route as given. Proceed with Q-F3's VERDICTS".
+  - **The read** (the seat's raw `4cab80a6…6971`, `2026-12-31_s-verdicts-full-read_design-to-code_answers.md`): both
+    entries of `8e416f3` recount, and nothing is asked of either. The increment is INC0, clause (iii), the cell
+    TAG-ONLY, and no reading of its sign is licensed. UNCALIBRATED and the label are this unit's for good; the picks
+    decide nothing.
+  - **The ledger, in that raw's words (§3.2):** "(102): v0.2's G-READ-s (line 84), in the form of A-n1 §6.3 and §6.4,
+    holds the treatment's probe, fit on 160 sessions and 2,880 rows a layer, to 24 comparators fit on 40 sessions and
+    720 rows each. More rows can lift a cross-validated AUC by themselves, so the clause "above the comparator's
+    largest band median" can be met by the rows alone. The seat saw it on 2026-12-31, after the gate's run (its raw
+    `c0d29f5f…f201`, §1). In s it reaches no state, label or sentence: G-READ-s enters §5 through the label alone
+    (v2:84), and the label's first condition failed. The fix: a gate that holds a probe to a comparator fits both on
+    the same number of sessions and rows, and its pre-registration says how."
+  - **Item 78:** Code's word on the two box commits, given before the comparison runs: no change from `1c6487c` to
+    `035726d` can move a read's numbers (`results/raw/2026-12-31_s-two-starts-comparison_code-statement.md`,
+    `548e5d79…385f`). The counts follow in a dated note.
+  - **Next:** Q-F3's VERDICTS session, on that word, which ends the hold of 2026-12-29 (`60635ab`). Its v2 table comes
+    first.
+
 - 2026-12-31 — **s — PROPOSAL-s — VERDICTS (PROPOSAL-s v0.2 §8 step 13): (UNCALIBRATED, TAGGED, TAG-ONLY, PASS, PASS),
   its OPERANT outcome concluded, not answered. `scripts/s_analyze.py verdicts`, the analyzer LOCK-s v1.1 names, ran
   once, model-free, on the laptop, in its granted window at `76b7305`: exit 0, its errors file empty, 6 s. It read the
