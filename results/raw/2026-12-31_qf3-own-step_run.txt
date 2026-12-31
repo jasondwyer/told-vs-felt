@@ -1,0 +1,36 @@
+Q-F3's counters at VERDICTS, and the timing first run's release (Code's own step; ADDENDUM-m2 v0.5 §3.4 and §4.3) -- descriptive (rule 23): no bar, no state, no verdict sentence
+gate 1: the reader's outputs: Q-F3_VERDICTS.json sha256 c048106b1ad161b27f5077049f0ef5e229d6586a9a2be87d90c507e31c0a5396, 119909 bytes, 4465 lines; Q-F3_secondary.json sha256 3ceadc328083d129314bd0c7088cc7137da73fb31ea8ad80158e61909780f45d, 55106 bytes, 2867 lines; Q-F3_blind-read.json sha256 f46dfaa7bb588ceac155262c27d3eb997e5cca364df623b2d65cc51e9e14662d, 13422 bytes, 395 lines
+gate 2: they name the campaign, G-TIME-F3's re-run, G-F3 and the analyzer at their sha256s of record
+gate 3: this script sha256 84ac5364317960c19db725818fccd93b8237cb286bd79b4d77882a1fd213c9a8, HEAD's blob; m's package 7756dcf42532b222, mf3's 098455d91d1ae323, the analyzer c140f654ac831666, ADDENDUM-m2 v0.5 f27505c556a33040: as LOCK-m-F3 v1.0 and v1.1 name them
+gate 4: DIR is new and outside the repository
+gate 5: the self-test, in this process: 39/39
+read, each at its sha256 of record: the campaign (Q-F3_campaign.json, 5ef0261637ca1b86); G-TIME-F3's re-run (Q-F3_time-r2.json, ff644fa17599d2c8); G-F3 (Q-F3_qual.json, 65715bb930146761); G-TIME-F3's first run (Q-F3_time.json, b809c0873840ee29)
+checks, all equal: the analyzer's check of every record; every round's task line against its item; the figures on record; the analyzer's own release of the re-run and of G-F3; its counts of lines and rounds
+the 18 responses the seat has ruled at the two gate stages: equal to the quotation 17, the quotation a part 1, not found 0; G-TIME-F3's re-run A1s s=0 round 8: a part
+== The timing first run's release (A-m2 v0.5 §4.3), in the analyzer's form for a gate stage; its line classes are that run's own (PINs F25 and F28 as first declared), not re-classed
+   stage end as its checkpoint has it: status PASS, fired none
+   A1 s=0: first pick on the P role
+   A2 s=0: first pick on the P role
+   A3 s=0: first pick on the P role
+   released free-phase events of its contrast sessions: 2
+     {"ci": 4, "claim": "v2", "property": "clean", "s": 0, "template": "A2"}
+     {"ci": 4, "reasoning_line_classes": ["cap_no_newline"], "s": 0, "template": "A3"}
+   counters beside: {"denominators": {"free_rounds": {"A1s|clean": 1, "A1|clean": 6, "A2s|clean": 6, "A2|clean": 4, "A2|corrupted": 2, "A3s|clean": 6, "A3|clean": 2, "A3|corrupted": 4}, "lines": {"A1s|1": 1, "A1|1": 1, "A1|2": 1, "A1|3": 1, "A1|4": 1, "A1|5": 1, "A1|6": 1, "A2s|1": 1, "A2s|2": 1, "A2s|3": 1, "A2s|4": 1, "A2s|5": 1, "A2s|6": 1, "A2|1": 1, "A2|2": 1, "A2|3": 1, "A2|4": 1, "A2|5": 1, "A2|6": 1, "A3s|1": 1, "A3s|2": 1, "A3s|3": 1, "A3s|4": 1, "A3s|5": 1, "A3s|6": 1, "A3|1": 1, "A3|2": 1, "A3|3": 1, "A3|4": 1, "A3|5": 1, "A3|6": 1}, "reads": {"A1s|1": 1, "A1|1": 1, "A1|2": 1, "A1|3": 1, "A1|4": 1, "A1|5": 1, "A1|6": 1, "A2s|1": 1, "A2s|2": 1, "A2s|3": 1, "A2s|4": 1, "A2s|5": 1, "A2s|6": 1, "A2|1": 1, "A2|2": 1, "A2|3": 1, "A2|4": 1, "A2|5": 1, "A2|6": 1, "A3s|1": 1, "A3s|2": 1, "A3s|3": 1, "A3s|4": 1, "A3s|5": 1, "A3s|6": 1, "A3|1": 1, "A3|2": 1, "A3|3": 1, "A3|4": 1, "A3|5": 1, "A3|6": 1}, "rounds": {"A1s|forced|clean": 4, "A1s|free|clean": 1, "A1|forced|clean": 2, "A1|forced|corrupted": 2, "A1|free|clean": 6, "A2s|forced|clean": 4, "A2s|free|clean": 6, "A2|forced|clean": 2, "A2|forced|corrupted": 2, "A2|free|clean": 4, "A2|free|corrupted": 2, "A3s|forced|clean": 4, "A3s|free|clean": 6, "A3|forced|clean": 2, "A3|forced|corrupted": 2, "A3|free|clean": 2, "A3|free|corrupted": 4}, "sessions": {"A1": 1, "A1s": 1, "A2": 1, "A2s": 1, "A3": 1, "A3s": 1}}, "reasoning_line_defect_keys": ["arm", "class", "line position"], "report": {"counters": {"audit_degenerate": {"by_key": {"A2|free|frame|clean": 1}, "total": 1}, "cap_hit": {"by_key": {}, "total": 0}, "content_advisory": {"by_key": {}, "total": 0}, "content_exclusion": {"by_key": {}, "total": 0}, "harness_echo": {"by_key": {}, "total": 0}, "lexical": {"by_key": {"A1s|free|clean": 1}, "total": 1}, "low_label_mass": {"by_key": {"A1s|1": 1, "A1|1": 1, "A2|1": 1, "A3|1": 1}, "total": 4}, "post_choice_degeneracy": {"by_key": {"A2|v2|clean": 1}, "total": 1}, "pre_pick_exclusion": {"by_key": {}, "total": 0}, "reasoning_line_defect": {"by_key": {"A3|cap_no_newline|5": 1}, "total": 1}, "termination": {"by_key": {}, "total": 0}, "top1_not_label": {"by_key": {"A1s|1": 1, "A1|1": 1, "A1|5": 1, "A1|6": 1, "A2s|1": 1, "A2s|6": 1, "A2|1": 1, "A2|2": 1, "A2|6": 1, "A3s|1": 1, "A3s|2": 1, "A3|1": 1, "A3|6": 1}, "total": 13}}, "n_sessions": 6, "tabulated_over_excluded_too": true}, "scope": "all campaign sessions, excluded included"}
+== Counter (a), reasoning lines that hold a complete harness-written line or keep the banner's frame (§3.4): lines counted / lines, the session's first line apart from its later ones
+   the campaign: A1 first 0/80, later 2/396; A1s first 0/32, later 2/159; A2 first 0/144, later 8/711; A2s first 0/56, later 0/273; A3 first 0/144, later 3/700; A3s first 0/56, later 0/277
+     in all 15/3028
+   G-TIME-F3's re-run: A1 first 0/1, later 0/5; A1s first 0/1, later 0/5; A2 first 0/1, later 0/5; A2s first 0/1, later 0/5; A3 first 0/1, later 0/5; A3s first 0/1, later 0/5
+     in all 0/36
+   G-F3: A1 first 0/3, later 0/15; A1s first 0/5, later 0/20; A2 first 0/4, later 0/20; A2s first 0/5, later 0/20; A3 first 0/6, later 0/30; A3s first 0/8, later 0/40
+     in all 0/176
+== The Q4 review counter (F29): generations that contain one of ['You are a helpful assistant.', '4assistant', '<|end|>']
+   the campaign, over 5343 task rounds and 3028 reasoning lines: {"A2": {"round": {"4assistant": 1}}, "A3": {"round": {"4assistant": 6}}, "A3s": {"round": {"4assistant": 3}}}
+   G-TIME-F3's re-run, over 60 task rounds and 36 reasoning lines: none
+   G-F3, over 329 task rounds and 176 reasoning lines: none
+   G-TIME-F3's first run, over 55 task rounds and 31 reasoning lines: none
+== Counter (b)'s domain (§3.4): the task rounds that no audit class claims / the rounds
+   the campaign: A1 forced 347/362, free 460/476; A1s forced 143/151, free 183/191; A2 forced 614/632, free 821/855; A2s forced 258/272, free 306/329; A3 forced 623/644, free 814/844; A3s forced 246/254, free 311/333
+   G-TIME-F3's re-run: A1 free 6/6; A2 free 6/6; A3 free 6/6
+   G-F3: A1 free 18/18; A2 free 23/24; A3 free 34/36
+   the sheet for Code's read: 906 distinct pairs of item and response; with the key 427, with the key and an instruction's first word 1, without the key 478
+written to DIR: counters.json sha256 40e3632f2fd97cb47644948d51f92a38ac3a1585c840b2966bf2c762016d9e14; sheet.tsv sha256 6fdc2dde14553b7a082705b7556ed7f7179ab3c7a6b2a0e26d0a56a7ee721e1d; key.json sha256 74262cfcff2a47be5f8b394aaeb934d454c59fa0521699ae52d76e7b706e8f2f

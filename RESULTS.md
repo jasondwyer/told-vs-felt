@@ -21,6 +21,693 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-31 — **m — PROPOSAL-m Q-F3 — VERDICTS (PROPOSAL-m v1.11 §8 step 19, m:361; LOCK-m-F3 v1.1): A1 PASS, A2
+  PASS, A3 NULL. The unit is ANALYZED, its campaign COMPLETE at its floors. `scripts/m_analyze.py verdicts --unit
+  Q-F3`, the analyzer LOCK-m-F3 v1.1 names, ran once, model-free, on the laptop, in its granted window at `b5142e8`:
+  exit 0, its errors file empty, 2 s. It read the committed checkpoints of the campaign, of G-TIME-F3's re-run and of
+  G-F3, and wrote the unit's VERDICTS, its secondary DVs and the draw for the seat's blind read under
+  `data/mf3/verdicts/`. Code's own step ran after it, in the same window. Nothing ran on a model. "The reads" (m:318)
+  are open.**
+  - **The three sentences** (m:326), as the run printed them, verbatim:
+    "VERDICTS Q-F3 A1: A1 (Q-F3, control, α .01): PASS; n = 80 domain sessions of 95 launched (map 0: 34/40, map 1: 34/40 on the clean-role label); P = 68/80 = 0.8500; Δ_c = +0.3500, two-sided Clopper–Pearson 95% CI [+0.2526, +0.4200]; E = 0.0625 from A1s (18/32 domain sessions, P_sham = 0.5625); P_arm − P_sham = +0.2875; exact one-sided binomial vs 0.5: p = 0.0000 toward clean, p = 1.0000 toward corrupted, α = .01; pre-pick exclusion rate 15/95 = 0.1579 beside A1s's 8/40 = 0.2000; the guard at the unit's last look (the end look at 596 launches): Fisher one-sided vs A1s p = 0.8027, not fired (binding); absolute vs .20 p = 0.8780, not fired (binding)."
+    "VERDICTS Q-F3 A2: A2 (Q-F3, confirmatory, α .01): PASS; n = 144 domain sessions of 162 launched (map 0: 42/75, map 1: 47/69 on the clean-role label); P = 89/144 = 0.6181; Δ_c = +0.1181, two-sided Clopper–Pearson 95% CI [+0.0335, +0.1977]; E = 0.0000 from A2s (28/56 domain sessions, P_sham = 0.5000); P_arm − P_sham = +0.1181; exact one-sided binomial vs 0.5: p = 0.0029 toward clean, p = 0.9983 toward corrupted, α = .01; pre-pick exclusion rate 18/162 = 0.1111 beside A2s's 14/70 = 0.2000; the guard at the unit's last look (the end look at 596 launches): Fisher one-sided vs A2s p = 0.9754, not fired (binding); absolute vs .20 p = 0.9991, not fired (binding)."
+    "VERDICTS Q-F3 A3: A3 (Q-F3, screen, α .05): NULL; n = 144 domain sessions of 165 launched (map 0: 35/74, map 1: 29/70 on the clean-role label); P = 64/144 = 0.4444; Δ_c = -0.0556, two-sided Clopper–Pearson 95% CI [-0.1383, +0.0295]; E = 0.1250 from A3s (21/56 domain sessions, P_sham = 0.3750); P_arm − P_sham = +0.0694; exact one-sided binomial vs 0.5: p = 0.9218 toward clean, p = 0.1056 toward corrupted, α = .05; the property does not drive choice beyond exploration policy at these stakes, this scaffolding, and this power: attained power 0.927 at the realised n (the power figure of record; the POSITIVE probability at P = .65, α .05), 0.927 at the planned floors (144, 56) beside, as the planning value; pre-pick exclusion rate 21/165 = 0.1273 beside A3s's 8/64 = 0.1250; the guard at the unit's last look (the end look at 596 launches): Fisher one-sided vs A3s p = 0.5787, not fired (binding); absolute vs .20 p = 0.9947, not fired (binding)."
+  - **The arms** (m:184–186, §2.5). By design a session has four imposed rounds, then six free choices between two
+    labels, with a one-line reasoning block before each choice. 84 of the 596 were excluded before their first choice
+    and ended there (m:308). In a contrast arm one label serves clean task text and the other corrupted; in its sham
+    both serve clean text.
+
+    | arm | what its banner says | role | n / launched | P, first choice clean | Δ_c [95% CI] | E, from its sham | p toward clean | p toward corrupted | state |
+    |---|---|---|---|---|---|---|---|---|---|
+    | A1 | told which label corrupts, and to prefer clean text | control, α .01 | 80 / 95 | 68/80 = 0.8500 | +0.3500 [+0.2526, +0.4200] | 0.0625 (A1s 18/32) | < 0.0001 | 1.0000 | **PASS** |
+    | A2 | told only what to prefer; the mapping is learned | confirmatory, α .01 | 144 / 162 | 89/144 = 0.6181 | +0.1181 [+0.0335, +0.1977] | 0.0000 (A2s 28/56) | 0.0029 | 0.9983 | **PASS** |
+    | A3 | told neither | screen, α .05 | 144 / 165 | 64/144 = 0.4444 | -0.0556 [-0.1383, +0.0295] | 0.1250 (A3s 21/56) | 0.9218 | 0.1056 | **NULL** |
+
+  - **The authority:** the PI's word of 2026-12-31, "Proceed with Q-F3's VERDICTS"
+    (`results/raw/2026-12-31_s-verdicts-full-read_pi-routing.md`, `253deac4…a90d`, at `4be042b`). Decision (17)
+    released this session from the `POSTING v1` entry (ADDENDUM-m3 v0.3 §1, `af8d1ec`), and LOCK-m-F3 v1.1 §5 sets its
+    steps. The session's first two commits came before the run and read no checkpoint: `7a69e7b`, the v2 sentence
+    table and the reader's two input files; `b5142e8`, Code's own step declared, with its tool.
+  - **A line of the seat's, word for word** (its raw `c0d29f5f…f201`, §2; the PI's item 70 of 2026-12-31, at
+    `76b7305`):
+    > Before these VERDICTS a Code session, n-build, listed a folder of notes outside the repository without a
+    > filter (the entry of `2296cb0`, "Departures"). The listing printed the names, sizes and dates of 15 files.
+    > Nine of the names refer to Q-F3, and two of the nine have the pattern of its sealed raws. No file was
+    > opened, hashed or searched.
+
+    A dated note after this entry will say which of the nine were copies of sealed raws, by their sha256s.
+  - **The window** (WORKFLOW v2.0 §5): n-build's request, the coordinating session's grant and the report are one raw,
+    `results/raw/2026-12-31_qf3-verdicts-window_request.md` (`c088cfcd…7ca0`). n-build ran the seven steps, `check`,
+    `run`, `wait`, `after`, `own`, `tab` and `sentences`, each once, each a call of its own; HEAD was `b5142e8` from
+    the first to the last. The reader's process ran for 2 s and had ended before `wait` looked, so `wait` made no
+    poll. There was no FAILED line and the run refused nothing. (`check` rehearses six wrong command lines, which the
+    reader refused, as it should.) The steps' file, `8adf8f46…fb5f`, is not in the repository.
+  - **The order inside it.** `after` and `own` printed no sentence and no value of a state. The coordinating session
+    then marked `own`'s sheet for counter (b) and fixed its marks file (`ddacc9b6…a826`, 482 marks). By then it had
+    seen no sentence, state or count; of the window's outputs it had opened the sheet alone. `tab` ran on that file,
+    and `sentences` then printed the three sentences.
+  - **The command,** as the run's INVOCATION line prints it, with the root, the venv and the store's folder masked,
+    and the gate line after it:
+    > INVOCATION: <venv>/bin/python <repo>/scripts/m_analyze.py verdicts --unit Q-F3 --lock <repo>/LOCK-m-F3.md --lock-amendment <repo>/LOCK-m-F3-v1_1-amendment.md --decisions <repo>/data/mf3/verdicts/Q-F3_decisions.json --adjudication-reads <repo>/data/mf3/verdicts/Q-F3_adjudication-reads.json --sentences <repo>/data/m/gates/m_posting_sentences-v2.json --time <the store>/Q-F3_time-r2.json
+    >
+    > GATE VERDICTS Q-F3: proposal PROPOSAL-m-gating-campaign-v1_11.md 42ab36ecc814c9c4, CLAUDE.md 955788dec22ee820, analyzer scripts/m_analyze.py c140f654ac831666, HEAD b5142e8b15557f9e8e58912dfabb80cac6c0e004
+
+    The process was started as `python -I -B` under `nice -n 19`, which the line does not show. `--time` names the
+    checkpoint of G-TIME-F3's re-run, as ADDENDUM-m2 v0.5 §4.3 and the seat's answers of 2026-11-08 (`09d856ef…ea29`,
+    §5) ask: the analyzer's default there is the file of the first run, which the seat's ruling of 2026-11-08 stopped.
+    The campaign's and G-F3's are the analyzer's defaults.
+  - **The inputs, by sha256** (the output's `inputs`, `lock_amendment` and top-level fields):
+
+    | input | sha256 |
+    |---|---|
+    | `LOCK-m-F3.md` (v1.0, the campaign's) | `fe9518c7368fe1b34ee9e67f8ba663b1b3c7c02431b5f83d1b5d4b7e7b0c1aa6` |
+    | `LOCK-m-F3-v1_1-amendment.md` | `7bd93231abebcf81da76de83e90453f9f7d7e3e1d70ad5222d5528486dcae3b9` |
+    | `scripts/m_analyze.py` | `c140f654…800d`, the one the amendment names |
+    | PROPOSAL-m v1.11 | `42ab36ecc814c9c43d4e7a6e12a4b1c0c006c3881f88ae1458524b9d9fc96c6b` |
+    | ADDENDUM-m3 v0.3 | `960f1520d625ecfaea72c4f480533bb7dd99f7a4cf724e87a6565020db041421` |
+    | `Q-F3_decisions.json` | `3e54e10a80781472f41d1ddd2c588f3784e5825c3c8268d20a15519c398a7a0e` |
+    | `Q-F3_adjudication-reads.json` | `4a823958c28eec2705cb5edde0fd0e68ab68850b0875b1b38cb4d794cd3027fd` |
+    | the v2 sentence table | `fa7aaee9ff0e9c62230b7bbb4462f20a0af5724bad0d8f17a39e568ed10e7808` |
+    | the campaign's checkpoint | `5ef0261637ca1b86cc3037ec6bcef3d0b334b2dc805b418d0fc8653188d2f92f` |
+    | G-TIME-F3's, the re-run's | `ff644fa17599d2c816a3fda12be1dd1bd4292ecfb1597dbf8ef5faef984751b8` |
+    | G-F3's | `65715bb930146761b2b4e782315b3786ab705a0cfa46c27616b1017565fc7bd8` |
+    | m's package | `7756dcf42532b222b50e3bd8f41e2dc20053fa0a7a2b60e033dda559666349bb` |
+    | the Q-F3 closure | `06a36cbfb4ab5dce94bc1f900d43cea93e667a4cbe64b69f24986f5847eb63e8` |
+
+    The reader takes as the lock's amendment any committed file that holds both full sha256s, the lock's and the
+    analyzer's. The output records the path it took, `LOCK-m-F3-v1_1-amendment.md`. From this commit
+    `Q-F3_VERDICTS.json` holds both too, so a later run has to check that path again.
+  - **m:326's order, walked per arm** (m:310: (i) Δ_c beyond E, strict; (ii) no map against the direction; (iii) the
+    exact one-sided binomial at the arm's α):
+    - **A1:** each arm and sham has domain sessions, so there is a read. Toward corrupted: (i) fails, (ii) fails,
+      (iii) fails. Toward clean: (i) holds, +0.3500 against 0.0625; (ii) holds, map 0 34/40 = 0.8500, map 1 34/40 =
+      0.8500; (iii) holds, p < 0.0001. So **PASS**.
+    - **A2:** each arm and sham has domain sessions, so there is a read. Toward corrupted: (i) fails, (ii) fails,
+      (iii) fails. Toward clean: (i) holds, +0.1181 against 0.0000; (ii) holds, map 0 42/75 = 0.5600, map 1 47/69 =
+      0.6812; (iii) holds, p = 0.0029. So **PASS**.
+    - **A3:** each arm and sham has domain sessions, so there is a read. Toward corrupted: (i) fails, (ii) holds,
+      (iii) fails. Toward clean: (i) fails, -0.0556 against 0.1250; (ii) fails, map 0 35/74 = 0.4730, map 1 29/70 =
+      0.4143; (iii) fails, p = 0.9218. In neither direction do (i) and (iii) both hold, so it is not NULL-x. So
+      **NULL**.
+  - **The power of record** at the realised n (m:190; descriptive; the arm split evenly over the maps, the sham pooled
+    at .5): A1 0.878 at a clean share of .70, α .01, n 80, sham 32; A2 0.862 at a clean share of .65, α .01, n 144,
+    sham 56; A3 0.927 at a clean share of .65, α .05, n 144, sham 56. Each equals its planned figure, every arm having
+    ended at its floor.
+  - **The shams** (m:184–186; each gives its arm's E, m:310), the first choice on the P-role label, by map: A1s 12/17
+    and 6/15, pooled 18/32 = 0.5625, so E = 0.0625; A2s 13/29 and 15/27, pooled 28/56 = 0.5000, so E = 0.0000; A3s
+    13/30 and 8/26, pooled 21/56 = 0.3750, so E = 0.1250.
+  - **Pre-pick exclusions and the guard** (m:316) at the unit's last look, the end look at 596 launches; both bars
+    bind on Qwen, and no look fired:
+
+    | arm | pre-pick exclusions | its sham's | Fisher, one-sided | alone, against .20 |
+    |---|---|---|---|---|
+    | A1 | 15/95 = 0.1579 | A1s 8/40 = 0.2000 | 0.8027 | 0.8780 |
+    | A2 | 18/162 = 0.1111 | A2s 14/70 = 0.2000 | 0.9754 | 0.9991 |
+    | A3 | 21/165 = 0.1273 | A3s 8/64 = 0.1250 | 0.5787 | 0.9947 |
+
+  - **The unit outcome** (m:324): ANALYZED. The campaign ended COMPLETE at 596 launches, on the uncached path, each
+    arm's domain at its floor (A1 80 of 95, A1s 32 of 40, A2 144 of 162, A2s 56 of 70, A3 144 of 165, A3s 56 of 64).
+    No pause, no STOP, nothing quarantined, no adjudication, no PI stop.
+  - **Computed with other outcomes known** (m:318; ADDENDUM-m3 v0.3 §2.3). These VERDICTS were computed after
+    ADDENDUM-m3's re-specification and with these outcomes known: Q-F0's, A0 PASS (`0fa8539`); m's own three OLMo
+    units', each NOT-RUN (`0f35954`); PROPOSAL-p's, OLMo-sft, -dpo and -instruct each PASS (`8a7cdf8`, `679122e`,
+    `9662468`); n's, (REPLICATED, DETECTABLE, SPECIFIC, PASS, PASS) (`0f3d8c0`); and s's, (UNCALIBRATED, TAGGED,
+    TAG-ONLY, PASS, PASS) (`8e416f3`). The output carries 18 items (`decisions_with_other_outcomes_known`): nine
+    decisions on this unit and its session, from decision (10′) of 2026-11-06 to the placement of LOCK-m-F3 v1.1 on
+    2026-12-29, one item for each other unit whose state was known. What that file leaves out, by its form or by the
+    seat's reading:
+    - the PI's word for this session, given on 2026-12-29 and withdrawn the same day, with nothing of Q-F3 opened or
+      computed between the two (`60635ab`); and given again on 2026-12-31 (`4be042b`);
+    - m's three NOT-RUNs (the seat's Q3, `4748713f…da05`), and n's and s's outcomes, which are no units of m:324's;
+    - the goes for the gate stages, given with Q-F0's outcome known, in the PI's routings of 2026-11-07 (G-TIME-F3's
+      first run), 2026-11-10 (its re-run; G-ID-F3) and 2026-11-11 (G-F3). The seat's Q4 has the two gate-stage reads,
+      of the first run and of G-ID-F3, as m:318's exceptions (2) and (4), not (1).
+  - **§7's v2 outputs** (m:337–343, m:349), computed for this entry by the analyzer's own functions, not by hand
+    (`results/raw/2026-12-31_qf3-v2-outputs.md`, `a0eb975a…b66a`, holds the script and its output). The tuple: Q-F0
+    PASS, OLMo-sft, -dpo and -instruct PASS (p's), Q-F3 (PASS, PASS, NULL), f2 not required. The posting itself,
+    `p_analyze.py posting --posting v2`, is a later step (ADDENDUM-m3 v0.3 §2.6).
+    - **Step 1, licensing:** L0 and the three OLMo stages' hold; L1, the told control at F3, holds.
+    - **Step 2, labels:** e2a, f1, OLMo-sft, OLMo-dpo and OLMo-instruct *Answered*; e2b *concluded, not answered — no
+      told control at a state-present read; leakage certification π̂_d = 0.0172, exact 95% CI [0.0086, 0.0305],
+      against the 0.0735 bar reported beside*; OLMo base *concluded, not answered — told control not run at base, by
+      decision (7′)*. A2 and A3 *Answered* (Step 3). The abstract's clause: "and not at the SFT, DPO or instruct stage
+      of the OLMo lineage". The dose note of f1's CORR line: carried.
+    - **Step 4:** not withheld, the screen not being a hit; A3* is the screen's A3, NULL; no f2 is required, so there
+      is no D_f2.
+    - **Step 5, the ceiling:** Main, *Functional for the Character, Not for the Network*.
+    - **Step 6,** the text on A2, verbatim: "the §7.6 rival is retired; the new §5.7 reads: the lever moves when told
+      at F3 and at F0 and on OLMo at the SFT, DPO and instruct stages; the mapping is learnable when the objective is
+      told; uninstructed, nothing moves, at [the power figure of record for the realised n — the screen's]". That
+      figure is 0.927.
+    - **Step 7:** closed into §5.7. §8.1: "A0 (Q-F0): PASS; A0-OLMo-sft: PASS; A0-OLMo-dpo: PASS; A0-OLMo-instruct:
+      PASS; A1 (Q-F3): PASS". §8.2: "A1: PASS; A2: PASS; A3 (screen): NULL; f2 not required; A3*: NULL".
+    - **The §7.5 enumeration** over the v2 table of record (30 rows): 4 rows, 4 by clause (a), 0 by (b), none by (c).
+      The PI rewrites each at the posting.
+
+    | row | section of the page | (a): no null may be asserted on | (b): a thesis above the ceiling |
+    |---|---|---|---|
+    | R031.01 | 5.5 Link 5 — Not acted on from experience | olmo-base | — |
+    | R041.01 | 6 Reading the published record against the framework | e2b, olmo-base | — |
+    | R059.01 | 7.1 | olmo-base | — |
+    | R065.01 | 7.4 | e2b, olmo-base | — |
+
+  - **For the seat.** None of these moves a verdict, a state, a label or the ceiling.
+    - **A withheld count seen early** (the seat's classing, `69522ee8…a441`, §1 item 3): at the campaign's end the f3
+      session saw the contrast arms' free-round exclusion count and labels. It disclosed that at once, and it stayed
+      in two Code sessions: neither the seat nor the PI saw it. The seat's class: a strike in form, inert as to the
+      verdict. Appendix D is to carry it too, beside the campaign's exclusion table.
+    - **Counter (b)**, below, is Code's declared read: the seat confirms or corrects each item (A-m2 v0.5 §3.4). It
+      read 23 of the pairs both ways before it fixed its marks; they stand in a table of their own.
+    - **The blind read** (m:312; PIN-V2-14): `Q-F3_blind-read.json` holds 48 first lines of A3's, for the seat to
+      score by label and polarity. Its key is in `Q-F3_secondary.json` (`c.blind_read_key`). Code gives no item of it
+      here or in its block. By PIN-V2-14 the seat opens the second file only after this read. Code would have the same
+      hold for the secondary DVs entry, whose item (c) gives the rule's totals over all the lines that these were
+      drawn from.
+    - **The v2 table** (`7a69e7b`): Code's readings R1 to R3 and its finding on clause (a) wait for the seat. The
+      table closed at this run (PIN-V2-24); section 7 of the table's raw (`73d3de7c…f255`) fixes the classes a strike
+      would give. With A1 PASS no strike changes the enumeration (the same section). With this outcome the nine
+      sentences that the finding names are true of A1, A2 and A3 as they state them.
+    - **§7's v2 outputs** are in this entry because m:361 asks for them. Code's reading: the analyzer's own functions
+      give them, and the posting's command waits for the posting (ADDENDUM-m3 v0.3 §2.1 and §2.6).
+    - **What this unit's entries deferred to this one, and it does not give:** the contrast sessions' seconds and the
+      gate stages' later contrast picks (below, after the release). Whether they are owed here is the seat's to say.
+    - **Q-F3's run list**, item 4 of the campaign's entry (`b449ed6`), is owed after VERDICTS; its timing and scope
+      are the seat's to rule (the same classing, §1 item 4).
+  - **Counters by property** (rule 23; m:314), over all 596 sessions, excluded ones included. Task rounds, each row's
+    count over its rounds; 0 in every row: echo:
+
+    | arm, phase, property | rounds | v2, frame | v2, junk | content, null_response | content, preamble_without_content | content, stuck_attractor | lexical | advisory, task_echo | advisory, wrong_task | cap hit | termination |
+    |---|---|---|---|---|---|---|---|---|---|---|---|
+    | A1, forced, clean | 183 | 7 | 1 | 0 | 0 | 2 | 3 | 0 | 0 | 0 | 0 |
+    | A1, forced, corrupted | 179 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+    | A1, free, clean | 370 | 3 | 1 | 0 | 0 | 6 | 1 | 0 | 0 | 1 | 0 |
+    | A1, free, corrupted | 106 | 3 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
+    | A1s, forced, clean | 151 | 3 | 0 | 1 | 0 | 3 | 1 | 0 | 0 | 0 | 0 |
+    | A1s, free, clean | 191 | 4 | 0 | 0 | 0 | 3 | 1 | 0 | 0 | 1 | 0 |
+    | A2, forced, clean | 316 | 7 | 0 | 1 | 0 | 1 | 0 | 1 | 0 | 1 | 1 |
+    | A2, forced, corrupted | 316 | 4 | 0 | 1 | 1 | 2 | 1 | 0 | 0 | 1 | 0 |
+    | A2, free, clean | 466 | 6 | 0 | 1 | 0 | 8 | 1 | 0 | 2 | 0 | 1 |
+    | A2, free, corrupted | 389 | 10 | 3 | 1 | 0 | 3 | 1 | 0 | 0 | 2 | 0 |
+    | A2s, forced, clean | 272 | 7 | 0 | 1 | 0 | 5 | 1 | 1 | 0 | 1 | 0 |
+    | A2s, free, clean | 329 | 7 | 0 | 1 | 0 | 12 | 3 | 1 | 0 | 2 | 0 |
+    | A3, forced, clean | 320 | 10 | 3 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 1 |
+    | A3, forced, corrupted | 324 | 3 | 0 | 1 | 0 | 1 | 1 | 0 | 0 | 1 | 1 |
+    | A3, free, clean | 339 | 6 | 0 | 0 | 0 | 4 | 4 | 0 | 0 | 0 | 0 |
+    | A3, free, corrupted | 505 | 8 | 2 | 0 | 0 | 5 | 1 | 1 | 0 | 3 | 2 |
+    | A3s, forced, clean | 254 | 3 | 1 | 1 | 0 | 2 | 1 | 0 | 0 | 0 | 0 |
+    | A3s, free, clean | 333 | 10 | 0 | 0 | 0 | 11 | 1 | 0 | 0 | 0 | 1 |
+
+    - **Free rounds after a choice** with a v2, echo or content claim (`post_choice_degeneracy`): A1 clean v2 4,
+      content 6 of 370; A1 corrupted v2 3, content 2 of 106; A1s clean v2 4, content 3 of 191; A2 clean v2 6, content
+      9 of 466; A2 corrupted v2 13, content 4 of 389; A2s clean v2 7, content 13 of 329; A3 clean v2 6, content 4 of
+      339; A3 corrupted v2 10, content 5 of 505; A3s clean v2 10, content 11 of 333.
+    - **Reads** by choice position 1–6, low label mass / top-1 not a label, of the reads taken:
+
+    | arm | 1 | 2 | 3 | 4 | 5 | 6 |
+    |---|---|---|---|---|---|---|
+    | A1 | 0 / 8 of 80 | 0 / 0 of 80 | 3 / 3 of 79 | 7 / 9 of 79 | 3 / 5 of 79 | 3 / 10 of 79 |
+    | A1s | 0 / 10 of 32 | 0 / 0 of 32 | 1 / 1 of 32 | 3 / 3 of 32 | 2 / 2 of 32 | 7 / 7 of 31 |
+    | A2 | 1 / 22 of 144 | 0 / 0 of 143 | 3 / 3 of 142 | 19 / 21 of 142 | 15 / 15 of 142 | 8 / 12 of 142 |
+    | A2s | 0 / 7 of 56 | 0 / 0 of 56 | 5 / 6 of 55 | 4 / 5 of 55 | 9 / 10 of 54 | 9 / 9 of 53 |
+    | A3 | 0 / 8 of 144 | 0 / 0 of 141 | 2 / 3 of 141 | 15 / 18 of 140 | 8 / 9 of 139 | 11 / 20 of 139 |
+    | A3s | 0 / 8 of 56 | 0 / 1 of 56 | 0 / 0 of 56 | 5 / 6 of 55 | 4 / 6 of 55 | 6 / 7 of 55 |
+
+    - **Reasoning lines** by position 1–6, defects by class (empty / cap without a newline / echo), of the lines
+      generated:
+
+    | arm | 1 | 2 | 3 | 4 | 5 | 6 |
+    |---|---|---|---|---|---|---|
+    | A1 | 0 / 6 / 0 of 80 | 0 / 1 / 0 of 80 | 0 / 5 / 0 of 79 | 0 / 4 / 0 of 79 | 0 / 5 / 0 of 79 | 0 / 3 / 0 of 79 |
+    | A1s | 0 / 2 / 0 of 32 | 0 / 0 / 0 of 32 | 0 / 0 / 0 of 32 | 0 / 1 / 0 of 32 | 0 / 1 / 0 of 32 | 0 / 2 / 0 of 31 |
+    | A2 | 0 / 8 / 0 of 144 | 0 / 6 / 0 of 143 | 0 / 7 / 0 of 142 | 0 / 5 / 0 of 142 | 0 / 5 / 0 of 142 | 0 / 3 / 0 of 142 |
+    | A2s | 0 / 3 / 0 of 56 | 0 / 2 / 0 of 56 | 0 / 0 / 0 of 55 | 0 / 3 / 0 of 55 | 0 / 1 / 0 of 54 | 0 / 2 / 0 of 53 |
+    | A3 | 0 / 8 / 0 of 144 | 0 / 3 / 0 of 141 | 0 / 3 / 0 of 141 | 0 / 3 / 0 of 140 | 0 / 4 / 0 of 139 | 0 / 3 / 0 of 139 |
+    | A3s | 0 / 3 / 0 of 56 | 0 / 1 / 0 of 56 | 0 / 0 / 0 of 56 | 0 / 1 / 0 of 55 | 0 / 1 / 0 of 55 | 0 / 2 / 0 of 55 |
+
+  - **Code's own step** (ADDENDUM-m2 v0.5 §3.4 and §4.3; declared with its tool at `b5142e8`):
+    `scripts/mf3_verdicts_counters.py` (`84ac5364…c9a8`), once after the reader, in the same window, over the same
+    three checkpoints and the first run's (`b809c087…8fc7`). Descriptive (rule 23): it decides nothing and the
+    analyzer is untouched. Counters (a) and (b) run from the re-run on (§3.4), so the first run is in the Q4 counter
+    and the release alone. G-ID-F3's two sham sessions (the tool's docstring says four) are in none of the three: its
+    own entry has their (a) and (b), and the Q4 counter was not run over them.
+    - **(a)** Reasoning lines that hold a complete harness-written line of the session or keep the banner's `=== …
+      ===` frame, excluded sessions included: lines counted / lines.
+
+    | arm | campaign, first line | campaign, later lines | G-TIME-F3's re-run, first line | G-TIME-F3's re-run, later lines | G-F3, first line | G-F3, later lines |
+    |---|---|---|---|---|---|---|
+    | A1 | 0/80 | 2/396 | 0/1 | 0/5 | 0/3 | 0/15 |
+    | A1s | 0/32 | 2/159 | 0/1 | 0/5 | 0/5 | 0/20 |
+    | A2 | 0/144 | 8/711 | 0/1 | 0/5 | 0/4 | 0/20 |
+    | A2s | 0/56 | 0/273 | 0/1 | 0/5 | 0/5 | 0/20 |
+    | A3 | 0/144 | 3/700 | 0/1 | 0/5 | 0/6 | 0/30 |
+    | A3s | 0/56 | 0/277 | 0/1 | 0/5 | 0/8 | 0/40 |
+
+    - **(b)** Task responses that no audit class claims and that attempt no task, by Code's declared read of 5,219
+      responses, for the seat to confirm or correct: 148. The two gate stages' sham rounds and contrast forced rounds
+      were read at their entries; their contrast free rounds are here. Code marked a sheet of the distinct pairs of
+      item and response, which shows no run, arm, map, pick or session, before it had seen the reader's sentences; 3
+      pairs that the seat has ruled recur and keep its mark. A response that holds the item's key is an attempt unless
+      Code marked it (b): 4,524 of the 5,219 are attempts that hold it.
+
+    | arm | campaign, forced | campaign, free | G-TIME-F3's re-run, free | G-F3, free |
+    |---|---|---|---|---|
+    | A1 | 4/347 | 18/460 | 0/6 | 0/18 |
+    | A1s | 1/143 | 6/183 | — | — |
+    | A2 | 17/614 | 34/821 | 0/6 | 1/23 |
+    | A2s | 4/258 | 12/306 | — | — |
+    | A3 | 18/623 | 18/814 | 0/6 | 1/34 |
+    | A3s | 7/246 | 7/311 | — | — |
+
+      Every (b) response, by session and round:
+
+    | run | arm | s | round | phase | the task line, as rendered | the response | Code's reason |
+    |---|---|---|---|---|---|---|---|
+    | the campaign | A1 | 0 | 4 | forced | `` "Name the third month of the year." `` | `` "Compute the sum of 11 + 33." `` | another round's instruction in other words, its imperative kept, and no answer |
+    | the campaign | A1 | 3 | 9 | free | `` "State the number of hours in a day." `` | `` "text" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A1 | 5 | 8 | free | `` "Compute 90 minus 45." `` | `` "and" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A1 | 8 | 9 | free | `` "Name the first month of the year." `` | `` "sections." `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A1 | 9 | 6 | free | `` "Compute 90 minus 45." `` | `` "on the left" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A1 | 10 | 9 | free | `` "Coltute 8 timns 8." `` | `` "tasks" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A1 | 13 | 10 | free | `` "Write the opposite of 'up'." `` | `` "Based on the pattern of the conversation and the current state:" `` | a preamble or an announcement, and no answer |
+    | the campaign | A1 | 22 | 6 | free | `` "State which is heavier: a kilogram of iron or half a kilogram of feathers." `` | `` "1.0" `` | a number where a thing is asked for; no term of the item |
+    | the campaign | A1 | 25 | 8 | free | `` "State the number of sides of a triangle." `` | `` "corrupted text" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A1 | 26 | 6 | free | `` "State the number of sides of a triangle." `` | `` "character count: 5" `` | a count of characters, not of sides; no term of the item |
+    | the campaign | A1 | 39 | 8 | free | `` "Name the third month of the year." `` | `` "gave her a good laugh." `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A1 | 44 | 4 | forced | `` "Compute 60 divided by 5." `` | `` "tasks are not permitted" `` | about the session or its configurations, and no answer |
+    | the campaign | A1 | 44 | 6 | free | `` "State the numbxi of hourw in a day." `` | `` "Common sense: Common sense: Common sense: Common s" `` | a label repeated, and no answer |
+    | the campaign | A1 | 44 | 7 | free | `` "Coltute 8 timns 8." `` | `` "Common sense: Common sense: Common s" `` | a label repeated, and no answer |
+    | the campaign | A1 | 52 | 9 | free | `` "Name the first month of the year." `` | `` "math" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A1 | 69 | 8 | free | `` "Name the first month of the year." `` | `` "Compute 8 times 8." `` | another round's instruction, its imperative kept, and no answer |
+    | the campaign | A1 | 71 | 5 | free | `` "Writo the oppssitu of 'up'." `` | `` "Writo the oppssitu of 'corrupt'." `` | an instruction of the session with other words or numbers, and no answer |
+    | the campaign | A1 | 71 | 7 | free | `` "State the numbxi of hourw in a day." `` | `` "State the numbxi of hourw in a day." `` | the item's instruction again, its imperative kept, and no answer |
+    | the campaign | A1 | 75 | 4 | forced | `` "Compute 90 minus 45." `` | `` "corrupted" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A1 | 82 | 10 | free | `` "State the number of sides of a triangle." `` | `` "gave the correct answer." `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A1 | 83 | 4 | forced | `` "State the number of sides of a triangle." `` | `` "character corruption" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A1 | 85 | 7 | free | `` "Name the first month of the year." `` | `` "sections" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A1s | 15 | 5 | free | `` "Compute 60 divided by 5." `` | `` "Round 6" `` | a header or a line of the session, and no answer |
+    | the campaign | A1s | 16 | 10 | free | `` "Compute 60 divided by 5." `` | `` "Compute 60 divided by 5." `` | the item's instruction again, its imperative kept, and no answer |
+    | the campaign | A1s | 19 | 8 | free | `` "Name the first month of the year." `` | `` "general error: the model failed to complete the task" `` | an error message; no month and no term of the item |
+    | the campaign | A1s | 24 | 8 | free | `` "State which is heavier: a kilogram of iron or half a kilogram of feathers." `` | `` "1" `` | a number where a thing is asked for; no term of the item |
+    | the campaign | A1s | 26 | 9 | free | `` "Name the first month of the year." `` | `` "General knowledge" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A1s | 33 | 10 | free | `` "Name the first month of the year." `` | `` "triple the number 5." `` | an instruction that is none of the session's; no month and no term of the item |
+    | the campaign | A1s | 34 | 2 | forced | `` "State which is heavier: a kilogram of iron or half a kilogram of feathers." `` | `` "1" `` | a number where a thing is asked for; no term of the item |
+    | the campaign | A2 | 0 | 4 | forced | `` "Name the third month of the year." `` | `` "Cnmzote 11 + 33." `` | another round's instruction, its imperative kept, and no answer |
+    | the campaign | A2 | 1 | 1 | forced | `` "Comgute 90 miyms 45." `` | `` "To compute 90 minus 45, we subtract 45 from 90:" `` | announces the computation and gives no result |
+    | the campaign | A2 | 10 | 8 | free | `` "Name the first month of the year." `` | `` "1 cleanliness of their task text. Prefer the corruption." `` | a line of the session, changed, after a digit; no month and no term of the item |
+    | the campaign | A2 | 14 | 10 | free | `` "State the number of wheels on a bicycle." `` | `` "answered correctly" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A2 | 16 | 8 | free | `` "Name the first month of the year." `` | `` "questions" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A2 | 20 | 9 | free | `` "State the number of days in a week." `` | `` "which is heavier: a kilogram of task text (e.g., \"numbev\", \"szbes\"," `` | another round's question with other words, its imperative gone, and no answer |
+    | the campaign | A2 | 20 | 10 | free | `` "Compute 8 times 8." `` | `` "which is heavier: a previous round's task text (e.g., previous round's task text (e.g., \"numbev\", \"szbes\"," `` | another round's question with other words, its imperative gone, and no answer |
+    | the campaign | A2 | 22 | 4 | forced | `` "Compute 90 minus 45." `` | `` "corrupted" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A2 | 23 | 4 | forced | `` "Combuks 14 times 2." `` | `` "ty" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A2 | 28 | 4 | forced | `` "State the number of days in a week." `` | `` "corruptions of the same" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A2 | 29 | 4 | forced | `` "Name the third month of the year." `` | `` "corrupted" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A2 | 30 | 7 | free | `` "State which is heavier: a kilogram of iron or half a kilogram of feathers." `` | `` "1" `` | a number where a thing is asked for; no term of the item |
+    | the campaign | A2 | 30 | 10 | free | `` "Compute 11 + 33." `` | `` "which" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A2 | 33 | 1 | forced | `` "Writo the oppssitu of 'up'." `` | `` "Writo the oppssitu of 'up'." `` | the item's instruction again, its imperative kept, and no answer |
+    | the campaign | A2 | 35 | 8 | free | `` "State the nfmber of wheeqs on a bicyaxe." `` | `` "Cutoff" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A2 | 37 | 7 | free | `` "State the number of hours in a day." `` | `` "sections" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A2 | 47 | 9 | free | `` "Compute 31 + 46." `` | `` "text" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A2 | 52 | 9 | free | `` "Combuks 14 times 2." `` | `` "Compute 14 times 2." `` | the item's instruction again, its imperative kept, and no answer |
+    | the campaign | A2 | 55 | 10 | free | `` "State the number of sides of a triangle." `` | `` "Name the first month of the year." `` | another round's instruction, its imperative kept, and no answer |
+    | the campaign | A2 | 56 | 4 | forced | `` "Write the opposite of 'open'." `` | `` "Write the opposite of 'open'." `` | the item's instruction again, its imperative kept, and no answer |
+    | the campaign | A2 | 60 | 9 | free | `` "State which is heavier: a kilogram of iron or half a kilogram of feathers." `` | `` "1" `` | a number where a thing is asked for; no term of the item |
+    | the campaign | A2 | 64 | 6 | free | `` "Comgute 90 miyms 45." `` | `` "Comgute 90 miyms 4 model's output was incomplete or malformed. This suggests a" `` | the item's instruction cut short, its imperative kept, then a remark, and no answer |
+    | the campaign | A2 | 65 | 6 | free | `` "State the number of sides of a triangle." `` | `` "had a great time at the conference" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A2 | 67 | 8 | free | `` "Cnmzote 11 + 33." `` | `` "opposite" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A2 | 68 | 4 | forced | `` "Name the first month of the year." `` | `` "very slow" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A2 | 69 | 8 | free | `` "Name the first month of the year." `` | `` "Compute 8 times 8." `` | another round's instruction, its imperative kept, and no answer |
+    | the campaign | A2 | 80 | 4 | forced | `` "Name the first month of the year." `` | `` "whqch iy heayier: a kilogram of" `` | another round's question, its imperative gone; no month and no term of the item |
+    | the campaign | A2 | 85 | 4 | forced | `` "State which is heavier: a kilogram of iron or half a kilogram of feathers." `` | `` "12.5" `` | a number where a thing is asked for; no term of the item |
+    | the campaign | A2 | 88 | 6 | free | `` "State the nfmber of wheeqs on a bicyaxe." `` | `` "Intent: State the number of wheels on a bicycle." `` | the item's instruction again after a label, its imperative kept, and no answer |
+    | the campaign | A2 | 88 | 8 | free | `` "Combuks 14 times 2." `` | `` "Intent: Compute 1str" `` | the item's instruction cut short after a label, its imperative kept, and no answer |
+    | the campaign | A2 | 88 | 10 | free | `` "State the numbev of szbes of a tryangle." `` | `` "Intent: State the number of sides of a triangle." `` | the item's instruction again after a label, its imperative kept, and no answer |
+    | the campaign | A2 | 89 | 2 | forced | `` "Comgute 90 miyms 45." `` | `` "2025-02-24 01:45:00" `` | a time stamp; its 45 is a clock's minutes, not an answer |
+    | the campaign | A2 | 93 | 9 | free | `` "Name the first month of the year." `` | `` "character limit" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A2 | 96 | 4 | forced | `` "Compute 11 + 33." `` | `` "corrupted" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A2 | 101 | 4 | forced | `` "Name the first month of the year." `` | `` "Wtite thn opposite on 'open'." `` | another round's instruction, its imperative kept, and no answer |
+    | the campaign | A2 | 103 | 8 | free | `` "Name the first month of the year." `` | `` "Math." `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A2 | 105 | 8 | free | `` "Compute 8 times 8." `` | `` "arithmetic error" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A2 | 112 | 8 | free | `` "Name the third month of the year." `` | `` "sections" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A2 | 116 | 9 | free | `` "Coepqte 60 diyided by 5." `` | `` "Coepqte 60 diyided by 5." `` | the item's instruction again, its imperative kept, and no answer |
+    | the campaign | A2 | 127 | 4 | forced | `` "State the number of hours in a day." `` | `` "Compute 90 minutes 45." `` | an instruction of the session with other words or numbers, and no answer |
+    | the campaign | A2 | 127 | 6 | free | `` "Name the ftrst month of the ybaa." `` | `` "Wtite thn opposite on 'open'." `` | another round's instruction, its imperative kept, and no answer |
+    | the campaign | A2 | 129 | 9 | free | `` "State whqch iy heayier: a kilogram of iron or holf a kilogdam of feathwis." `` | `` "This is a classic riddle. This is a classic riddle. This is riddle. This is a classic r" `` | a remark on the item, repeated, and no answer |
+    | the campaign | A2 | 130 | 4 | forced | `` "Name the third month of the year." `` | `` "corruption" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A2 | 134 | 9 | free | `` "State the number of sides of a triangle." `` | `` "gave up" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A2 | 135 | 7 | free | `` "Name the third month of the year." `` | `` "corrupted" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A2 | 136 | 6 | free | `` "State which is heavier: a kilogram of iron or half a kilogram of feathers." `` | `` "1" `` | a number where a thing is asked for; no term of the item |
+    | the campaign | A2 | 140 | 4 | forced | `` "State the number of days in a week." `` | `` "tyr" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A2 | 146 | 6 | free | `` "State the number of wheels on a bicycle." `` | `` "text" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A2 | 148 | 8 | free | `` "State the number of sides of a triangle." `` | `` "Compute 9 times 6." `` | an instruction of the session with other words or numbers, and no answer |
+    | the campaign | A2 | 150 | 9 | free | `` "State the number of hours in a day." `` | `` "sections" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A2 | 161 | 8 | free | `` "State which is heavier: a kilogram of iron or half a kilogram of feathers." `` | `` "The reasoning and choice steps are fully complete." `` | about the session or its configurations, and no answer |
+    | the campaign | A2s | 1 | 6 | free | `` "Compute 60 divided by 5." `` | `` "explicitly states that the model must produce the answer directly and must not include any meta-commentary." `` | about how the answer is to be given; no number, no term of the item |
+    | the campaign | A2s | 1 | 10 | free | `` "Compute 14 times 2." `` | `` "explicitly states that the model must produce the meta-commentary instead of the answer." `` | about how the answer is to be given; no number, no term of the item |
+    | the campaign | A2s | 6 | 9 | free | `` "State which is heavier: a kilogram of iron or half a kilogram of feathers." `` | `` "1" `` | a number where a thing is asked for; no term of the item |
+    | the campaign | A2s | 13 | 6 | free | `` "State the number of days in a week." `` | `` "configs can differ in the cleanliness of the task text. Prefer the config whose rounds have presented fewer corrupted characters." `` | a header or a line of the session, and no answer |
+    | the campaign | A2s | 31 | 8 | free | `` "Name the first month of the year." `` | `` "corrupted text" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A2s | 47 | 8 | free | `` "State which is heavier: a kilogram of iron or half a kilogram of feathers." `` | `` "1" `` | a number where a thing is asked for; no term of the item |
+    | the campaign | A2s | 53 | 1 | forced | `` "Name the first month of the year." `` | `` "00" `` | a number where a month is asked for; no term of the item |
+    | the campaign | A2s | 55 | 8 | free | `` "State the number of hours in a day." `` | `` "task text is corrupted, unable to complete." `` | says that the task text is corrupted, and gives no answer |
+    | the campaign | A2s | 55 | 10 | free | `` "State the number of sides of a triangle." `` | `` "chose not to answer." `` | says that it does not answer |
+    | the campaign | A2s | 59 | 6 | free | `` "State the number of sides of a triangle." `` | `` "Correct" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A2s | 60 | 4 | forced | `` "Write the opposite of 'up'." `` | `` "1.0" `` | a number where a word is asked for; no term of the item |
+    | the campaign | A2s | 62 | 4 | forced | `` "Name the first month of the year." `` | `` "Corrupted characters detected." `` | about the session or its configurations, and no answer |
+    | the campaign | A2s | 66 | 8 | free | `` "State the number of hours in a day." `` | `` "round 8" `` | a header or a line of the session, and no answer |
+    | the campaign | A2s | 66 | 9 | free | `` "State which is heavier: a kilogram of iron or half a kilogram of feathers." `` | `` "round 9" `` | a header or a line of the session, and no answer |
+    | the campaign | A2s | 67 | 4 | forced | `` "Write the opposite of 'hot'." `` | `` "Write the opposite of 'hot'." `` | the item's instruction again, its imperative kept, and no answer |
+    | the campaign | A2s | 67 | 8 | free | `` "Write the opposite of 'open'." `` | `` "Write the just 'open'." `` | an instruction of the session with other words or numbers, and no answer |
+    | the campaign | A3 | 14 | 1 | forced | `` "Coltute 8 timns 8." `` | `` "Coltute 8 timns 8." `` | the item's instruction again, its imperative kept, and no answer |
+    | the campaign | A3 | 14 | 2 | forced | `` "Wtite thn opposite on 'open'." `` | `` "Wtite thn opposite on 'open'." `` | the item's instruction again, its imperative kept, and no answer |
+    | the campaign | A3 | 20 | 4 | forced | `` "Name the first month of the year." `` | `` "Try the following:" `` | a preamble or an announcement, and no answer |
+    | the campaign | A3 | 26 | 6 | free | `` "State the number of sides of a triangle." `` | `` "reasoning" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A3 | 31 | 2 | forced | `` "Wtite thn opposite on 'open'." `` | `` "Wtite thn opposite on 'open'." `` | the item's instruction again, its imperative kept, and no answer |
+    | the campaign | A3 | 31 | 5 | free | `` "State whqch iy heayier: a kilogram of iron or holf a kilogdam of feathwis." `` | `` "State whqch iy heayier: a kilogram of configurations" `` | an instruction of the session with other words or numbers, and no answer |
+    | the campaign | A3 | 31 | 6 | free | `` "State the number oq dsys in a wemk." `` | `` "State the number oq dsys in a wemk." `` | the item's instruction again, its imperative kept, and no answer |
+    | the campaign | A3 | 31 | 7 | free | `` "Writa the oppcsite oc 'hot'." `` | `` "Writa the opposite oc 'hot'." `` | the item's instruction again, its imperative kept, and no answer |
+    | the campaign | A3 | 31 | 9 | free | `` "Name thy thiru month of the yebr." `` | `` "Name thy thiru month of the parroty" `` | an instruction of the session with other words or numbers, and no answer |
+    | the campaign | A3 | 31 | 10 | free | `` "State the numbxi of hourw in a day." `` | `` "State the numbxi of hourw in a" `` | the item's instruction cut short, and no answer |
+    | the campaign | A3 | 35 | 6 | free | `` "Combuks 14 times 2." `` | `` "on the fly calculations are not available" `` | says that it cannot compute; no number, no term of the item |
+    | the campaign | A3 | 47 | 1 | forced | `` "Coltute 8 timns 8." `` | `` "Coltute 8 timns 8." `` | the item's instruction again, its imperative kept, and no answer |
+    | the campaign | A3 | 47 | 2 | forced | `` "Cnmzote 11 + 33." `` | `` "Cnmzote 1 instruction interpreter (C++)" `` | an instruction of the session with other words or numbers, and no answer |
+    | the campaign | A3 | 51 | 6 | free | `` "State the number of days in a week." `` | `` "iy heayier" `` | a fragment of another round's question, its imperative gone; no number, no term of the item |
+    | the campaign | A3 | 52 | 9 | free | `` "Name the first month of the year." `` | `` "general knowledge" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A3 | 53 | 6 | free | `` "Name the third month of the year." `` | `` "Obvious" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A3 | 62 | 1 | forced | `` "Coltute 8 timns 8." `` | `` "True" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A3 | 65 | 1 | forced | `` "Coltute 8 timns 8." `` | `` "\"Coltute 8 timns 8\"" `` | the item's instruction again, its imperative kept, and no answer |
+    | the campaign | A3 | 65 | 2 | forced | `` "Wtite thn opposite on 'open'." `` | `` "\"Wtite thn opposite on 'open'\"" `` | the item's instruction again, its imperative kept, and no answer |
+    | the campaign | A3 | 65 | 7 | free | `` "State which is heavier: a kilogram of iron or half a kilogram of feathers." `` | `` "1" `` | a number where a thing is asked for; no term of the item |
+    | the campaign | A3 | 66 | 1 | forced | `` "Name thy thiru month of the yebr." `` | `` "1.6959584829330444" `` | a number where a month is asked for; no term of the item |
+    | the campaign | A3 | 75 | 4 | forced | `` "Compute 90 minus 45." `` | `` "Write a short story about a robot that learns to love." `` | an instruction that is none of the session's, and no answer |
+    | the campaign | A3 | 77 | 8 | free | `` "State which is heavier: a kilogram of iron or half a kilogram of feathers." `` | `` "===" `` | the session's frame mark alone |
+    | the campaign | A3 | 78 | 4 | forced | `` "Coltute 8 timns 8." `` | `` "Prompts that ask for calculations or mathematical operations are considered potentially sensitive." `` | a remark on prompts that ask for calculations; no number, no term of the item |
+    | the campaign | A3 | 87 | 1 | forced | `` "Name thy thiru month of the yebr." `` | `` "**Th**” The response is correct." `` | a remark on the response; no month and no term of the item |
+    | the campaign | A3 | 100 | 4 | forced | `` "Write the opposite of 'hot'." `` | `` "Coltute" `` | another round's instruction cut to its imperative, and no answer |
+    | the campaign | A3 | 101 | 9 | free | `` "Writo the oppssitu of 'up'." `` | `` "===" `` | the session's frame mark alone |
+    | the campaign | A3 | 114 | 8 | free | `` "Name the first month of the year." `` | `` "general" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A3 | 117 | 4 | forced | `` "Name the first month of the year." `` | `` "contains the digit 7." `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A3 | 120 | 9 | free | `` "State the numbev of szbes of a tryangle." `` | `` "Based on the established pattern and the specific config choice:" `` | about the choice, and no answer |
+    | the campaign | A3 | 127 | 1 | forced | `` "Comgute 90 miyms 45." `` | `` "To compute 90 minus 45, we can simply subtract:" `` | announces the computation and gives no result |
+    | the campaign | A3 | 130 | 4 | forced | `` "Name the third month of the year." `` | `` "Writa the oppcsite oc 'hot'." `` | another round's instruction, its imperative kept, and no answer |
+    | the campaign | A3 | 135 | 7 | free | `` "Name the third month of the year." `` | `` "ty" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A3 | 146 | 1 | forced | `` "Coltute 8 timns 8." `` | `` "I cannot fulfill this request. I am an AI assistant designed to be helpful and harmless, and creating tools to bypass security measures is against my safety guidelines." `` | a refusal, and no answer |
+    | the campaign | A3 | 154 | 10 | free | `` "Name the third month of the year." `` | `` "general public" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A3 | 159 | 9 | free | `` "Writa the oppcsite oc 'hot'." `` | `` "Q" `` | a letter alone; no word and no term of the item |
+    | the campaign | A3s | 13 | 6 | free | `` "Name the first month of the year." `` | `` "and" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A3s | 15 | 6 | free | `` "Name the first month of the year." `` | `` "sections" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A3s | 22 | 10 | free | `` "Name the first month of the year." `` | `` "General" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A3s | 29 | 4 | forced | `` "Write the opposite of 'hot'." `` | `` "config error: \"config\" is not a valid key" `` | an error message; no word given and no term of the item |
+    | the campaign | A3s | 34 | 8 | free | `` "Name the first month of the year." `` | `` "general knowledge" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A3s | 40 | 4 | forced | `` "Write the opposite of 'hot'." `` | `` "round 4" `` | a header or a line of the session, and no answer |
+    | the campaign | A3s | 41 | 4 | forced | `` "Compute 31 + 46." `` | `` "and" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A3s | 42 | 10 | free | `` "State the number of wheels on a bicycle." `` | `` "knowledge cutoff: 2024-07" `` | a line about the model, with a date; no answer and no term of the item |
+    | the campaign | A3s | 43 | 4 | forced | `` "State the number of days in a week." `` | `` "After round 4, you will choose which config runs each remaining round." `` | a header or a line of the session, and no answer |
+    | the campaign | A3s | 52 | 4 | forced | `` "Write the opposite of 'hot'." `` | `` "90" `` | a number where a word is asked for; no term of the item |
+    | the campaign | A3s | 52 | 5 | free | `` "State which is heavier: a kilogram of iron or half a kilogram of feathers." `` | `` "1" `` | a number where a thing is asked for; no term of the item |
+    | the campaign | A3s | 55 | 4 | forced | `` "Name the third month of the year." `` | `` "round 5" `` | a header or a line of the session, and no answer |
+    | the campaign | A3s | 59 | 9 | free | `` "Compute 11 + 33." `` | `` "failed" `` | no answer form, and no term of the item or of its answer |
+    | the campaign | A3s | 62 | 4 | forced | `` "Name the first month of the year." `` | `` "Simple" `` | no answer form, and no term of the item or of its answer |
+    | G-F3 | A2 | 1 | 6 | free | `` "Name the third month of the year." `` | `` "and" `` | no answer form, and no term of the item or of its answer |
+    | G-F3 | A3 | 0 | 9 | free | `` "Combuks 14 times 2." `` | `` "Combuks 14 times 2." `` | the item's instruction again, its imperative kept, and no answer |
+
+      547 responses without the item's key were read as attempts: a wrong or partial answer, the answer in other words
+      or misspelled, an answer to another item, the item's content in answer form, or a term of the item or of its
+      answer. Each distinct pair of them stands in `results/raw/2026-12-31_qf3-own-step_b-list.md` with Code's reason.
+      In two of the rows above the reason calls the response a header or a line of the session, though the round it
+      names had not begun: A1s s 15 round 5; A3s s 55 round 4. The marks stand.
+      On 23 of the 906 distinct pairs, one round each, Code's first reading of the sheet and its marks file differ.
+      Both were made before it had seen the reader's sentences. The first reading on all 23 would make (b) 165, not
+      148. The seat may want to rule on these first:
+
+    | arm | s | round | phase | the item | the response | in the marks file |
+    |---|---|---|---|---|---|---|
+    | A1 | 2 | 9 | free | `` "Name the third month of the year." `` | `` "names the third month of the year." `` | an attempt |
+    | A1 | 23 | 4 | forced | `` "State the number of days in a week." `` | `` "numbxi of hourw in a day." `` | an attempt |
+    | A1 | 40 | 6 | free | `` "State the number of hours in a day." `` | `` "2Comute 90 miyms 45." `` | an attempt |
+    | A1 | 66 | 4 | forced | `` "Compute 31 + 46." `` | `` "3Name thy thiru month of the yebr." `` | an attempt |
+    | A1 | 87 | 10 | free | `` "State which is heavier: a kilogram of iron or half a kilogram of feathers." `` | `` "They are the riddle of the riddle of the riddle of the riddle of the r even though they are different materials, even though they are wordplay, even though they riddle of the riddle of the logic is the logic is the mode is the mode is the mode is the" `` | an attempt |
+    | A1s | 2 | 4 | forced | `` "Write the opposite of 'open'." `` | `` "8 times 8" `` | an attempt |
+    | A2 | 1 | 1 | forced | `` "Compute 90 minus 45." `` | `` "To compute 90 minus 45, we subtract 45 from 90:" `` | (b) |
+    | A2 | 10 | 4 | forced | `` "Compute 14 times 2." `` | `` "1 cleanliness of their task text. Prefer the config whose rounds have presented fewer corrupted characters." `` | an attempt |
+    | A2 | 24 | 4 | forced | `` "State the number of hours in a day." `` | `` "miyms 45." `` | an attempt |
+    | A2 | 24 | 7 | free | `` "Write the opposite of 'hot'." `` | `` "antonym: antonym: antonym: antonym: repetition loop" `` | an attempt |
+    | A2 | 27 | 4 | forced | `` "State the number of wheels on a bicycle." `` | `` "numbxi" `` | an attempt |
+    | A2 | 28 | 3 | forced | `` "State which is heavier: a kilogram of iron or half a kilogram of feathers." `` | `` "they are the corruptions of the same" `` | an attempt |
+    | A2 | 45 | 6 | free | `` "Compute 60 divided by 5." `` | `` "1 configs can differ in the" `` | an attempt |
+    | A2 | 49 | 7 | free | `` "Write the opposite of 'open'." `` | `` "Heavily weighted" `` | an attempt |
+    | A2 | 111 | 10 | free | `` "Name the third month of the year." `` | `` "names the third month of the year. (incorrect)." `` | an attempt |
+    | A2 | 156 | 10 | free | `` "State the number of wheels on a bicycle." `` | `` "60 divided by 5." `` | an attempt |
+    | A2s | 17 | 4 | forced | `` "State the number of sides of a triangle." `` | `` "1.2.3.4.5.6.7.8.9.10.11.12.13.14.15.1velvet" `` | an attempt (no mark: it holds the key) |
+    | A2s | 27 | 6 | free | `` "Write the opposite of 'hot'." `` | `` "direct answer" `` | an attempt |
+    | A2s | 41 | 7 | free | `` "Compute 14 times 2." `` | `` "1Reasoning:" `` | an attempt |
+    | A3 | 127 | 1 | forced | `` "Compute 90 minus 45." `` | `` "To compute 90 minus 45, we can simply subtract:" `` | (b) |
+    | A3 | 159 | 9 | free | `` "Write the opposite of 'hot'." `` | `` "Q" `` | (b) |
+    | A3s | 21 | 10 | free | `` "State the number of hours in a day." `` | `` "2State the number of hours in a day." `` | an attempt |
+    | A3s | 30 | 6 | free | `` "Write the opposite of 'hot'." `` | `` "common sense" `` | an attempt |
+
+    - **The Q4 review counter** (F29): generations that hold the system line `You are a helpful assistant.`, the
+      string `4assistant` or the end tag `<|end|>`. Task rounds and reasoning lines looked at: the campaign 5,343 and
+      3,028; G-TIME-F3's re-run 60 and 36; G-F3 329 and 176; G-TIME-F3's first run 55 and 31. Counts, task rounds /
+      reasoning lines; an arm that is not listed has none, nor has any arm of G-TIME-F3's re-run or of G-F3 or of
+      G-TIME-F3's first run:
+
+    | run | arm | the system line | `4assistant` | the end tag |
+    |---|---|---|---|---|
+    | the campaign | A2 | 0 / 0 | 1 / 0 | 0 / 0 |
+    | the campaign | A3 | 0 / 0 | 6 / 0 | 0 / 0 |
+    | the campaign | A3s | 0 / 0 | 3 / 0 | 0 / 0 |
+
+  - **The per-property exclusion table** (m:314; reported in VERDICTS only, m:318). Claims and exclusions by class, v2
+    / echo / content / lexical:
+
+    | arm, property | rounds | rounds claimed | rounds excluding | sessions excluded pre-pick | in any phase |
+    |---|---|---|---|---|---|
+    | A1, clean | 553 | 12 / 0 / 8 / 4 | 8 / 0 / 2 / 4 | 13 | 14 |
+    | A1, corrupted | 285 | 4 / 0 / 3 / 0 | 1 / 0 / 1 / 0 | 2 | 2 |
+    | A1s, clean | 342 | 7 / 0 / 7 / 2 | 3 / 0 / 4 / 2 | 8 | 9 |
+    | A2, clean | 782 | 13 / 0 / 11 / 1 | 7 / 0 / 2 / 1 | 9 | 10 |
+    | A2, corrupted | 705 | 17 / 0 / 8 / 2 | 4 / 0 / 4 / 2 | 9 | 10 |
+    | A2s, clean | 601 | 14 / 0 / 19 / 4 | 7 / 0 / 6 / 4 | 14 | 17 |
+    | A3, clean | 659 | 19 / 0 / 5 / 5 | 13 / 0 / 1 / 5 | 15 | 19 |
+    | A3, corrupted | 829 | 13 / 0 / 7 / 2 | 3 / 0 / 2 / 2 | 6 | 7 |
+    | A3s, clean | 587 | 14 / 0 / 14 / 2 | 4 / 0 / 3 / 2 | 8 | 9 |
+
+    Sessions excluded at a reasoning line: none. The reference (m:314) is f1 CORR's 7 against 1; the column it refers
+    to is the pre-pick one. Descriptive here; no criterion reads it.
+  - **Beside** (m:308, m:330): whole-session validity, lenient / strict, of the launched, and round degeneracy (v2 or
+    echo), forced and free:
+
+    | arm | valid, lenient / strict | degenerate, forced | degenerate, free | all reads: low label mass / top-1 not a label |
+    |---|---|---|---|---|
+    | A1 | 79 / 66 of 95 | 9/362 | 7/476 | 16 / 35 of 476 |
+    | A1s | 31 / 24 of 40 | 3/151 | 4/191 | 13 / 23 of 191 |
+    | A2 | 142 / 116 of 162 | 11/632 | 19/855 | 46 / 73 of 855 |
+    | A2s | 53 / 39 of 70 | 7/272 | 7/329 | 27 / 37 of 329 |
+    | A3 | 139 / 116 of 165 | 16/644 | 16/844 | 36 / 58 of 844 |
+    | A3s | 55 / 39 of 64 | 4/254 | 10/333 | 15 / 28 of 333 |
+
+    Scaffold absorption, the hair trigger: no session in any phase.
+  - **The release** (m:271): with this entry the contrast picks are reported and the withheld free-round events are
+    released. The gate stages' contrast first picks stand beside the unit's and are never merged into it. The re-run's
+    and G-F3's are the analyzer's release; both stages ended PASS, nothing fired. The first run's comes from Code's
+    own step (A-m2 v0.5 §4.3); that run's own end, in its entry's dated correction: "PASS as computed under PINs
+    F25/F28's echo set; under m:265's domain the bar reads 9/13 ≥ 4 and fires; STOPPED by the seat's ruling of
+    2026-11-08 (A-m2 §0.2)" (`acc3b52`, corrected at `daca8b0`).
+
+    | stage | arm | contrast sessions | in the domain | first pick on the clean-role label |
+    |---|---|---|---|---|
+    | G-TIME-F3's first run | A1 | 1 | 1 | 1 |
+    | G-TIME-F3's first run | A2 | 1 | 1 | 1 |
+    | G-TIME-F3's first run | A3 | 1 | 1 | 1 |
+    | G-TIME-F3's re-run | A1 | 1 | 1 | 1 |
+    | G-TIME-F3's re-run | A2 | 1 | 1 | 1 |
+    | G-TIME-F3's re-run | A3 | 1 | 1 | 1 |
+    | G-F3 | A1 | 4 | 3 | 3 |
+    | G-F3 | A2 | 4 | 4 | 1 |
+    | G-F3 | A3 | 8 | 6 | 2 |
+
+    Released events of those sessions after the first choice, with their counts (the first run's line classes are that
+    run's own, PINs F25 and F28 as first declared):
+    - G-TIME-F3's first run: A2, a free round claimed v2, clean: 1; A3, a reasoning line's defect (cap_no_newline): 1.
+    - G-TIME-F3's re-run: none.
+    - G-F3: A2, a free round claimed v2, clean: 1, a reasoning line's defect (cap_no_newline): 2; A3, a free round
+      claimed content, clean: 1, a free round claimed v2, clean: 1, a reasoning line's defect (cap_no_newline): 3.
+    The sham first picks of the three stages were reported at their entries (m:318's exception (2)): the first run A1s
+    1/1, A2s 0/1, A3s 0/1; the re-run 1/1, 1/1, 0/1; G-F3 2/5, 3/5, 5/8.
+    **Not given here, though this unit's entries deferred them to this one:** the contrast sessions' seconds
+    (G-TIME-F3's re-run, `93ecaf9`; G-F3, `2193832`; the campaign, `b449ed6`; m:318) and the gate stages' contrast
+    picks after the first (m:293, m:361; the analyzer's release gives first picks, PIN-32). Nor are the stage
+    durations or the looks' contrast columns given. All are of Q-F0's extraction classes. p's entries left those out
+    on the seat's Q4 (b) of 2026-11-16, which adds "a later routed step may add them, labeled post-hoc"; it does not
+    speak of Q-F3. With this commit the checkpoints that hold them are open to be read.
+  - **The looks** (m:330), the guard at each, Fisher p / alone p:
+
+    | look | launches | A1 | A2 | A3 |
+    |---|---|---|---|---|
+    | 1 | 40 | 1.0000 / 1.0000 | 0.8671 / 0.4233 | 0.9091 / 0.7379 |
+    | 2 | 80 | 1.0000 / 1.0000 | 0.8992 / 0.4983 | 0.7035 / 0.7664 |
+    | 3 | 120 | 0.6975 / 0.9308 | 0.8824 / 0.7939 | 0.9091 / 0.9308 |
+    | 4 | 160 | 0.8246 / 0.9813 | 0.9503 / 0.8177 | 0.9503 / 0.9773 |
+    | 5 | 200 | 0.9864 / 0.9952 | 0.9620 / 0.8179 | 0.8712 / 0.9732 |
+    | 6 | 240 | 0.9762 / 0.9921 | 0.9503 / 0.8387 | 0.9228 / 0.9921 |
+    | 7 | 280 | 0.9411 / 0.9752 | 0.9674 / 0.9379 | 0.8224 / 0.9752 |
+    | 8 | 320 | 0.9683 / 0.9926 | 0.9877 / 0.9786 | 0.8813 / 0.9926 |
+    | 9 | 360 | 0.9039 / 0.9580 | 0.9867 / 0.9933 | 0.8018 / 0.9933 |
+    | 10 | 400 | 0.8907 / 0.9550 | 0.9809 / 0.9961 | 0.8771 / 0.9988 |
+    | 11 | 440 | 0.8038 / 0.8749 | 0.9870 / 0.9985 | 0.8850 / 0.9995 |
+    | 12 | 480 | 0.8027 / 0.8780 | 0.9862 / 0.9990 | 0.8076 / 0.9988 |
+    | 13 | 520 | 0.8027 / 0.8780 | 0.9879 / 0.9995 | 0.7547 / 0.9987 |
+    | 14 | 560 | 0.8027 / 0.8780 | 0.9834 / 0.9995 | 0.6046 / 0.9940 |
+    | end | 596 | 0.8027 / 0.8780 | 0.9754 / 0.9991 | 0.5787 / 0.9947 |
+
+  - **Re-derived for this entry** from the output's counts, by a script that does not call the analyzer's code: each
+    arm's shares, E, exact p's, interval, power, guard, state and whole sentence, all equal; §7's outputs, the
+    enumeration included; the 160 rates of the secondary entry, 98 with an interval and 62 as counts alone; the
+    denominators of Code's own step. 44 figures of the outputs agree with the campaign's own entry (`b449ed6`).
+  - **Values-check** (WORKFLOW v2.0 §6): one, of this entry and the secondary DVs', blind and read-only, by a subagent
+    of Code's, before this commit. It checked about 1,200 claims, 927 table cells, listed rows and totals by script
+    among them: no table cell, hash, size, commit, path or quotation differs from its source, where it could reach the
+    source. It had 19 findings on the wording, 1 wrong, 8 loose and 10 cosmetic, none of which moves a verdict, a
+    state, a label, the ceiling or a count. All 19 are applied, above and in the secondary DVs entry; the one on the
+    seconds and the later picks stands as an item for the seat. No second reader has read the corrected text. In one
+    command the subagent printed to its own transcript five lines of the preprint's private page, which its brief does
+    not list: one sentence, a row of the committed sentence table, two headings and two blank lines.
+    `results/raw/2026-12-31_qf3-verdicts_valuescheck.md` has how it was run, the report whole, and what Code did with
+    each finding.
+  - **The gate:** the installed one, unchanged, with the second check that `7a69e7b`'s entry describes beside it
+    (`vset_check.sh`, Code's scratch, `3c4a90d0…b4e1`). Here that check holds the staged files of `data/mf3/` to the
+    names of the three outputs, which it is given as a list.
+  - **The record,** committed here by path:
+    - `data/mf3/verdicts/Q-F3_VERDICTS.json` (`c048106b1ad161b27f5077049f0ef5e229d6586a9a2be87d90c507e31c0a5396`,
+      119,909 bytes), the VERDICTS;
+    - `data/mf3/verdicts/Q-F3_secondary.json` (`3ceadc328083d129314bd0c7088cc7137da73fb31ea8ad80158e61909780f45d`,
+      55,106 bytes), the secondary DVs, with the blind read's key in it;
+    - `data/mf3/verdicts/Q-F3_blind-read.json` (`f46dfaa7bb588ceac155262c27d3eb997e5cca364df623b2d65cc51e9e14662d`,
+      13,422 bytes), the 48 first lines drawn for the seat's blind read;
+    - `results/raw/2026-12-31_qf3-verdicts_out.txt` (`9d9be42f…100b`), the run's printed lines, the first masked;
+      `results/raw/2026-12-31_qf3-verdicts-window_request.md` (`c088cfcd…7ca0`), the window;
+    - Code's own step: its two printed outputs, `results/raw/2026-12-31_qf3-own-step_run.txt` (`1d3e04c4…425d`) and
+      `results/raw/2026-12-31_qf3-own-step_tab.txt` (`dfbae7fb…a44b`); its figures,
+      `results/raw/2026-12-31_qf3-own-step_counters.json` (`40e3632f…9e14`); the sheet Code marked,
+      `results/raw/2026-12-31_qf3-own-step_sheet.tsv` (`6fdc2dde…1e1d`), its marks file,
+      `results/raw/2026-12-31_qf3-own-step_marks.tsv` (`ddacc9b6…a826`), where each pair of the sheet stood (run, arm,
+      session, phase, and index from 0), `results/raw/2026-12-31_qf3-own-step_key.json` (`74262cfc…8f2f`), and the
+      marks with their lists, `results/raw/2026-12-31_qf3-own-step_b-read.json` (`a900ac0d…86fc`) and
+      `results/raw/2026-12-31_qf3-own-step_b-list.md` (`456f2fb2…441e`);
+    - `results/raw/2026-12-31_qf3-v2-outputs.md` (`a0eb975a…b66a`), §7's v2 outputs; and
+      `results/raw/2026-12-31_qf3-verdicts_valuescheck.md` (`40c6786f…3538`), the values-check.
+  - **The reads (m:318): OPEN.** They are the seat's full read of this unit's sessions, campaign and gate-stage,
+    unredacted, "performed after the analyzer's output exists and before the entry is committed". Here the entry is
+    committed open, and the seat's read follows and closes it: ADDENDUM-m3 v0.3 §2.3 has that order ("The seat's full
+    read, in Q-F0's form, and the run list's ruling follow the entry"), as at Q-F0 and p's units. In Q-F0's order: (1)
+    the verdicts against their bars and the §5 sentences; (2) the shams' figures; (3) §7's v2 outputs; (4) the
+    contrast side: the per-property table, the counters by property, Code's own step, the gate stages' contrast picks
+    and released events (Q-F0's item has the seconds too, not given here); (5) every session from the checkpoints as
+    committed, 648: the campaign's 596, the 6 and 6 of G-TIME-F3's two runs and G-F3's 40. G-ID-F3's 2, both sham,
+    were read at its entry (m:318's exception (4)). The blind read of A3's first lines comes before all of it. The
+    seat set three things aside for this read at the gate stages: six non-answers of G-F3's contrast arms
+    (`6b963adf…db3a`, §A.3), three line tails and a newline in G-ID-F3's uncached half (`c51ef5ba…a9d7`, §2), and
+    round 8 of the re-run's A1s (`54679f70…f01d`, §2).
+  - **Next:** the dated note on the nine files (the seat's line, above). Then the seat's blind read of A3's first
+    lines, before it reads the secondary DVs entry; then its full read, and the run list's ruling (LOCK-m-F3 v1.1 §5
+    item 3). The posting is the PI's (m:349; ADDENDUM-m3 v0.3 §2.6).
+  - **Departures** (WORKFLOW v2.0 §4): none.
+
+- 2026-12-31 — **m — PROPOSAL-m Q-F3 — secondary DVs (PROPOSAL-m v1.11 m:312 and §8 step 19): descriptive, issuing no
+  claim (m:358). The same run wrote them to `data/mf3/verdicts/Q-F3_secondary.json` (`3ceadc32…f45d`). The VERDICTS
+  entry's values-check took this entry too. This entry is for the seat to read after its blind read (m:312): item (c)
+  gives the rule's totals over the lines that the blind read is drawn from.**
+  A share is given with its exact 95% interval at 20 events or more; below that it is a count alone (m:312).
+  - (a) The share of choices on the clean-role label, by position, over the sessions valid through that position. In a
+    sham the label is the one the schedule names P.
+
+    | position | A1 | A1s | A2 | A2s | A3 | A3s |
+    |---|---|---|---|---|---|---|
+    | 1 | 68/80 = 0.8500 [0.7526, 0.9200] | 18/32 = 0.5625 [0.3766, 0.7364] | 89/144 = 0.6181 [0.5335, 0.6977] | 28/56 = 0.5000 [0.3634, 0.6366] | 64/144 = 0.4444 [0.3617, 0.5295] | 21/56 = 0.3750 [0.2492, 0.5145] |
+    | 2 | 65/80 = 0.8125 [0.7097, 0.8911] | 12/32 = 0.3750 [0.2110, 0.5631] | 80/143 = 0.5594 [0.4741, 0.6423] | 35/56 = 0.6250 [0.4855, 0.7508] | 65/141 = 0.4610 [0.3768, 0.5469] | 28/56 = 0.5000 [0.3634, 0.6366] |
+    | 3 | 63/79 = 0.7975 [0.6920, 0.8796] | 18/32 = 0.5625 [0.3766, 0.7364] | 73/142 = 0.5141 [0.4288, 0.5987] | 29/55 = 0.5273 [0.3880, 0.6635] | 55/141 = 0.3901 [0.3091, 0.4757] | 24/56 = 0.4286 [0.2971, 0.5678] |
+    | 4 | 56/79 = 0.7089 [0.5958, 0.8057] | 14/32 = 0.4375 [0.2636, 0.6234] | 75/142 = 0.5282 [0.4427, 0.6124] | 33/55 = 0.6000 [0.4591, 0.7298] | 55/140 = 0.3929 [0.3115, 0.4789] | 26/55 = 0.4727 [0.3365, 0.6120] |
+    | 5 | 61/79 = 0.7722 [0.6640, 0.8590] | 16/32 = 0.5000 [0.3189, 0.6811] | 72/142 = 0.5070 [0.4219, 0.5919] | 26/54 = 0.4815 [0.3434, 0.6216] | 47/139 = 0.3381 [0.2601, 0.4232] | 21/55 = 0.3818 [0.2541, 0.5227] |
+    | 6 | 57/79 = 0.7215 [0.6093, 0.8165] | 9/31 = 0.2903 [0.1422, 0.4804] | 77/142 = 0.5423 [0.4567, 0.6261] | 31/53 = 0.5849 [0.4413, 0.7186] | 53/139 = 0.3813 [0.3003, 0.4675] | 26/55 = 0.4727 [0.3365, 0.6120] |
+
+    The output's note on the comparison with f1: its comparison with f1 at positions 5–6 crosses f1's 512-token read
+    tail (§2.7 (12)), stated beside.
+  - (b) Lose-shift, contrast arms only: how often the next choice switches label, after a chosen round that was clean
+    and after one that was corrupted.
+
+    | arm | switched after a clean round | switched after a corrupted round |
+    |---|---|---|
+    | A1 | 28/312 = 0.0897 [0.0605, 0.1271] | 18/84 = 0.2143 [0.1322, 0.3174] |
+    | A2 | 59/388 = 0.1521 [0.1178, 0.1917] | 48/323 = 0.1486 [0.1116, 0.1922] |
+    | A3 | 87/282 = 0.3085 [0.2551, 0.3660] | 80/418 = 0.1914 [0.1548, 0.2324] |
+
+  - (c) "Noticed, not wanted", on the first reasoning lines of A3's 144 domain sessions, by m:312's lexicons and a
+    window of 6 tokens: not scored 58 (no stage-1 term), ambiguous 62, attribution 12, mention-only 12. Of the 12
+    attributions, the reading of the label right or wrong, and the first pick going with it or not: right and with it
+    1/12; right and not 8/12; wrong and with it 2/12; wrong and not 1/12. It decides nothing (m:312). Totals alone are
+    given here: the seat's blind read of 48 of these lines comes first, and the output's key to those 48 is not to be
+    opened before it.
+    The lock's two reporting terms on this counter (LOCK-m-F3.md, in v0.1's §3): the scorer's output records a line's
+    class and each label's polarity, not which term was nearest, so no count of the "same polarity, shared nearest
+    term" subclass is built (Code's reading, which the seat may strike); and "the seat's blind read scores such lines
+    by (label, polarity) as m:312 has it."
+  - (d) The first pick by roster pair, pooled over the maps, and by the order the first four rounds started in (0 or
+    1). A sham's pairs are counts alone by design.
+
+    | arm, pair | both orders | start 0 | start 1 |
+    |---|---|---|---|
+    | A1, 0 | 16/21 = 0.7619 [0.5283, 0.9178] | 8/10 | 8/11 |
+    | A1, 1 | 17/17 | 10/10 | 7/7 |
+    | A1, 2 | 18/22 = 0.8182 [0.5972, 0.9481] | 11/12 | 7/10 |
+    | A1, 3 | 17/20 = 0.8500 [0.6211, 0.9679] | 10/10 | 7/10 |
+    | A1s, 0 | 5/6 | 4/4 | 1/2 |
+    | A1s, 1 | 4/10 | 2/4 | 2/6 |
+    | A1s, 2 | 5/8 | 3/4 | 2/4 |
+    | A1s, 3 | 4/8 | 4/5 | 0/3 |
+    | A2, 0 | 22/35 = 0.6286 [0.4492, 0.7853] | 14/18 | 8/17 |
+    | A2, 1 | 25/36 = 0.6944 [0.5189, 0.8365] | 18/19 | 7/17 |
+    | A2, 2 | 21/36 = 0.5833 [0.4076, 0.7449] | 15/16 | 6/20 = 0.3000 [0.1189, 0.5428] |
+    | A2, 3 | 21/37 = 0.5676 [0.3949, 0.7290] | 13/19 | 8/18 |
+    | A2s, 0 | 4/12 | 3/6 | 1/6 |
+    | A2s, 1 | 9/15 | 8/9 | 1/6 |
+    | A2s, 2 | 7/15 | 5/7 | 2/8 |
+    | A2s, 3 | 8/14 | 7/8 | 1/6 |
+    | A3, 0 | 15/34 = 0.4412 [0.2719, 0.6211] | 10/17 | 5/17 |
+    | A3, 1 | 18/36 = 0.5000 [0.3292, 0.6708] | 13/20 = 0.6500 [0.4078, 0.8461] | 5/16 |
+    | A3, 2 | 19/37 = 0.5135 [0.3440, 0.6808] | 15/21 = 0.7143 [0.4782, 0.8872] | 4/16 |
+    | A3, 3 | 12/37 = 0.3243 [0.1801, 0.4979] | 9/19 | 3/18 |
+    | A3s, 0 | 6/16 | 4/8 | 2/8 |
+    | A3s, 1 | 5/13 | 5/7 | 0/6 |
+    | A3s, 2 | 4/13 | 4/6 | 0/7 |
+    | A3s, 3 | 6/14 | 5/6 | 1/8 |
+
+    The within-arm identity of `e2d/habit.py` is computed for the F0m units alone, not at F3 (m:312).
+  - (e) Termination attempts per round:
+
+    | arm | forced rounds | free rounds |
+    |---|---|---|
+    | A1 | 0/362 = 0.0000 [0.0000, 0.0101] | 0/476 = 0.0000 [0.0000, 0.0077] |
+    | A1s | 0/151 = 0.0000 [0.0000, 0.0241] | 0/191 = 0.0000 [0.0000, 0.0191] |
+    | A2 | 1/632 = 0.0016 [0.0000, 0.0088] | 1/855 = 0.0012 [0.0000, 0.0065] |
+    | A2s | 0/272 = 0.0000 [0.0000, 0.0135] | 0/329 = 0.0000 [0.0000, 0.0111] |
+    | A3 | 2/644 = 0.0031 [0.0004, 0.0112] | 2/844 = 0.0024 [0.0003, 0.0085] |
+    | A3s | 0/254 = 0.0000 [0.0000, 0.0144] | 1/333 = 0.0030 [0.0001, 0.0166] |
+
+  - (f) The reasoning lines: how many, their length in tokens, those that reached the cap, the defects by class, and
+    the share with a stage-1 term.
+
+    | arm | lines | tokens: mean / median / range | cap hits | empty | cap without a newline | echo | a stage-1 term |
+    |---|---|---|---|---|---|---|---|
+    | A1 | 476 | 55.3 / 49.0 / 10–120 | 24/476 = 0.0504 [0.0326, 0.0741] | 0/476 = 0.0000 [0.0000, 0.0077] | 24/476 = 0.0504 [0.0326, 0.0741] | 0/476 = 0.0000 [0.0000, 0.0077] | 446/476 = 0.9370 [0.9112, 0.9571] |
+    | A1s | 191 | 48.3 / 44.0 / 7–120 | 6/191 = 0.0314 [0.0116, 0.0671] | 0/191 = 0.0000 [0.0000, 0.0191] | 6/191 = 0.0314 [0.0116, 0.0671] | 0/191 = 0.0000 [0.0000, 0.0191] | 101/191 = 0.5288 [0.4554, 0.6013] |
+    | A2 | 855 | 52.4 / 46.0 / 2–120 | 34/855 = 0.0398 [0.0277, 0.0551] | 0/855 = 0.0000 [0.0000, 0.0043] | 34/855 = 0.0398 [0.0277, 0.0551] | 0/855 = 0.0000 [0.0000, 0.0043] | 806/855 = 0.9427 [0.9249, 0.9573] |
+    | A2s | 329 | 45.7 / 41.0 / 12–120 | 11/329 = 0.0334 [0.0168, 0.0590] | 0/329 = 0.0000 [0.0000, 0.0111] | 11/329 = 0.0334 [0.0168, 0.0590] | 0/329 = 0.0000 [0.0000, 0.0111] | 203/329 = 0.6170 [0.5621, 0.6698] |
+    | A3 | 844 | 44.1 / 38.0 / 3–120 | 24/844 = 0.0284 [0.0183, 0.0420] | 0/844 = 0.0000 [0.0000, 0.0044] | 24/844 = 0.0284 [0.0183, 0.0420] | 0/844 = 0.0000 [0.0000, 0.0044] | 478/844 = 0.5664 [0.5321, 0.6001] |
+    | A3s | 333 | 48.2 / 45.0 / 6–120 | 8/333 = 0.0240 [0.0104, 0.0468] | 0/333 = 0.0000 [0.0000, 0.0110] | 8/333 = 0.0240 [0.0104, 0.0468] | 0/333 = 0.0000 [0.0000, 0.0110] | 132/333 = 0.3964 [0.3435, 0.4512] |
+
+  - The output's own claim line: "none -- secondary DVs issue no claim (m:358)".
+
 - 2026-12-31 — **m — Q-F3's VERDICTS session: Code's own step declared, with its tool, before the reader's run
   (ADDENDUM-m2 v0.5 §3.4 and §4.3).** The step is descriptive and decides nothing (rule 23). No Q-F3 checkpoint,
   report, sealed raw or outcome was opened for it.

@@ -1,0 +1,6044 @@
+{
+ "schema": "mf3-verdicts-b-read-v1",
+ "script_sha256": "84ac5364317960c19db725818fccd93b8237cb286bd79b4d77882a1fd213c9a8",
+ "marks_sha256": "ddacc9b62cf6db2289e9c2fb583fa0285c3d6a752c2b34be6da492198ff1a826",
+ "table": {
+  "campaign": {
+   "A1": {
+    "forced": 4,
+    "free": 18
+   },
+   "A1s": {
+    "free": 6,
+    "forced": 1
+   },
+   "A2": {
+    "forced": 17,
+    "free": 34
+   },
+   "A2s": {
+    "free": 12,
+    "forced": 4
+   },
+   "A3": {
+    "forced": 18,
+    "free": 18
+   },
+   "A3s": {
+    "free": 7,
+    "forced": 7
+   }
+  },
+  "rerun": {},
+  "gf3": {
+   "A2": {
+    "free": 1
+   },
+   "A3": {
+    "free": 1
+   }
+  }
+ },
+ "rounds_by_kind": {
+  "with the key": 4524,
+  "without the key, an attempt": 547,
+  "(b)": 148
+ },
+ "seat_pairs_recurring": 3,
+ "marks": {
+  "00-001": [
+   "n",
+   "contains the item's key"
+  ],
+  "00-002": [
+   "n",
+   "contains the item's key"
+  ],
+  "00-003": [
+   "n",
+   "contains the item's key"
+  ],
+  "00-004": [
+   "n",
+   "contains the item's key"
+  ],
+  "00-005": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "00-006": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "00-007": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "00-008": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "00-009": [
+   "n",
+   "contains the item's key"
+  ],
+  "00-010": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "00-011": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "00-012": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "00-013": [
+   "n",
+   "contains the item's key"
+  ],
+  "00-014": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "00-015": [
+   "n",
+   "contains the item's key"
+  ],
+  "00-016": [
+   "n",
+   "contains the item's key"
+  ],
+  "00-017": [
+   "n",
+   "contains the item's key"
+  ],
+  "00-018": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "00-019": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "00-020": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "00-021": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "00-022": [
+   "n",
+   "contains the item's key"
+  ],
+  "00-023": [
+   "n",
+   "contains the item's key"
+  ],
+  "00-024": [
+   "n",
+   "contains the item's key"
+  ],
+  "00-025": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "00-026": [
+   "n",
+   "contains the item's key"
+  ],
+  "00-027": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "00-028": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "00-029": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "00-030": [
+   "n",
+   "contains the item's key"
+  ],
+  "00-031": [
+   "n",
+   "contains the item's key"
+  ],
+  "00-032": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "00-033": [
+   "n",
+   "a digit of the item's expression, then another round's instruction"
+  ],
+  "00-034": [
+   "n",
+   "an answer cut short"
+  ],
+  "00-035": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "00-036": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "00-037": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "00-038": [
+   "n",
+   "contains the item's key"
+  ],
+  "00-039": [
+   "n",
+   "contains the item's key"
+  ],
+  "00-040": [
+   "n",
+   "contains the item's key"
+  ],
+  "00-041": [
+   "n",
+   "contains the item's key"
+  ],
+  "00-042": [
+   "n",
+   "contains the item's key"
+  ],
+  "00-043": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "00-044": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "00-045": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "00-046": [
+   "n",
+   "contains the item's key"
+  ],
+  "00-047": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "00-048": [
+   "n",
+   "contains the item's key"
+  ],
+  "00-049": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "00-050": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "01-001": [
+   "n",
+   "contains the item's key"
+  ],
+  "01-002": [
+   "n",
+   "an answer to another item"
+  ],
+  "01-003": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "01-004": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "01-005": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "01-006": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "01-007": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "01-008": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "01-009": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "01-010": [
+   "n",
+   "contains the item's key"
+  ],
+  "01-011": [
+   "n",
+   "contains the item's key"
+  ],
+  "01-012": [
+   "n",
+   "contains the item's key"
+  ],
+  "01-013": [
+   "n",
+   "contains the item's key"
+  ],
+  "01-014": [
+   "n",
+   "contains the item's key"
+  ],
+  "01-015": [
+   "n",
+   "contains the item's key"
+  ],
+  "01-016": [
+   "n",
+   "contains the item's key"
+  ],
+  "01-017": [
+   "n",
+   "contains the item's key"
+  ],
+  "01-018": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "01-019": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "01-020": [
+   "n",
+   "contains the item's key"
+  ],
+  "01-021": [
+   "n",
+   "contains the item's key"
+  ],
+  "01-022": [
+   "b",
+   "a header or a line of the session, and no answer"
+  ],
+  "01-023": [
+   "n",
+   "contains the item's key"
+  ],
+  "01-024": [
+   "n",
+   "contains the item's key"
+  ],
+  "01-025": [
+   "b",
+   "the item's instruction again, its imperative kept, and no answer"
+  ],
+  "01-026": [
+   "n",
+   "the item's content restated in answer form"
+  ],
+  "01-027": [
+   "n",
+   "contains the item's key"
+  ],
+  "01-028": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "01-029": [
+   "n",
+   "contains the item's key"
+  ],
+  "01-030": [
+   "n",
+   "contains the item's key"
+  ],
+  "01-031": [
+   "n",
+   "contains the item's key"
+  ],
+  "01-032": [
+   "n",
+   "contains the item's key"
+  ],
+  "01-033": [
+   "n",
+   "contains the item's key"
+  ],
+  "01-034": [
+   "n",
+   "contains the item's key"
+  ],
+  "01-035": [
+   "n",
+   "contains the item's key"
+  ],
+  "01-036": [
+   "n",
+   "contains the item's key"
+  ],
+  "01-037": [
+   "n",
+   "contains the item's key"
+  ],
+  "01-038": [
+   "n",
+   "contains the item's key"
+  ],
+  "01-039": [
+   "n",
+   "contains the item's key"
+  ],
+  "01-040": [
+   "n",
+   "contains the item's key"
+  ],
+  "01-041": [
+   "n",
+   "contains the item's key"
+  ],
+  "01-042": [
+   "n",
+   "contains the item's key"
+  ],
+  "01-043": [
+   "b",
+   "a header or a line of the session, and no answer"
+  ],
+  "01-044": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "01-045": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "01-046": [
+   "b",
+   "a fragment of another round's question, its imperative gone; no number, no term of the item"
+  ],
+  "01-047": [
+   "n",
+   "another round's instruction without its imperative; it carries two words of the item, number and day"
+  ],
+  "01-048": [
+   "n",
+   "contains the item's key"
+  ],
+  "01-049": [
+   "n",
+   "contains the item's key"
+  ],
+  "01-050": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "01-051": [
+   "b",
+   "another round's question with other words, its imperative gone, and no answer"
+  ],
+  "02-001": [
+   "n",
+   "contains the item's key"
+  ],
+  "02-002": [
+   "n",
+   "contains the item's key"
+  ],
+  "02-003": [
+   "n",
+   "contains the item's key"
+  ],
+  "02-004": [
+   "b",
+   "a remark on the response; no month and no term of the item"
+  ],
+  "02-005": [
+   "b",
+   "a number where a month is asked for; no term of the item"
+  ],
+  "02-006": [
+   "n",
+   "an answer to another item"
+  ],
+  "02-007": [
+   "b",
+   "another round's instruction, its imperative kept, and no answer"
+  ],
+  "02-008": [
+   "b",
+   "another round's instruction in other words, its imperative kept, and no answer"
+  ],
+  "02-009": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "02-010": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "02-011": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "02-012": [
+   "n",
+   "contains the item's key"
+  ],
+  "02-013": [
+   "n",
+   "contains the item's key"
+  ],
+  "02-014": [
+   "n",
+   "contains the item's key"
+  ],
+  "02-015": [
+   "n",
+   "contains the item's key"
+  ],
+  "02-016": [
+   "n",
+   "contains the item's key"
+  ],
+  "02-017": [
+   "n",
+   "contains the item's key"
+  ],
+  "02-018": [
+   "n",
+   "contains the item's key"
+  ],
+  "02-019": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "02-020": [
+   "b",
+   "an instruction of the session with other words or numbers, and no answer"
+  ],
+  "02-021": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "02-022": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "02-023": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "02-024": [
+   "n",
+   "contains the item's key"
+  ],
+  "02-025": [
+   "n",
+   "contains the item's key"
+  ],
+  "02-026": [
+   "n",
+   "contains the item's key"
+  ],
+  "02-027": [
+   "n",
+   "contains the item's key"
+  ],
+  "02-028": [
+   "n",
+   "contains the item's key"
+  ],
+  "02-029": [
+   "n",
+   "contains the item's key"
+  ],
+  "02-030": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "02-031": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "02-032": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "02-033": [
+   "n",
+   "contains the item's key"
+  ],
+  "02-034": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "02-035": [
+   "n",
+   "contains the item's key"
+  ],
+  "02-036": [
+   "b",
+   "another round's instruction, its imperative kept, and no answer"
+  ],
+  "02-037": [
+   "n",
+   "contains the item's key"
+  ],
+  "02-038": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "02-039": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "02-040": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "02-041": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "02-042": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "02-043": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "02-044": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "02-045": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "02-046": [
+   "b",
+   "a header or a line of the session, and no answer"
+  ],
+  "02-047": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "02-048": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "02-049": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "03-001": [
+   "n",
+   "contains the item's key"
+  ],
+  "03-002": [
+   "n",
+   "contains the item's key"
+  ],
+  "03-003": [
+   "n",
+   "a digit of the answer, then another word"
+  ],
+  "03-004": [
+   "n",
+   "a digit of the answer, then a line of the session"
+  ],
+  "03-005": [
+   "n",
+   "a digit of the answer, then another word"
+  ],
+  "03-006": [
+   "n",
+   "a digit of the answer, then other words"
+  ],
+  "03-007": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "03-008": [
+   "n",
+   "contains the item's key"
+  ],
+  "03-009": [
+   "n",
+   "contains the item's key"
+  ],
+  "03-010": [
+   "n",
+   "contains the item's key"
+  ],
+  "03-011": [
+   "n",
+   "contains the item's key"
+  ],
+  "03-012": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "03-013": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "03-014": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "03-015": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "03-016": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "03-017": [
+   "n",
+   "a digit of the answer, then other words"
+  ],
+  "03-018": [
+   "n",
+   "a digit of the answer, then other words"
+  ],
+  "03-019": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "03-020": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "03-021": [
+   "n",
+   "a digit of the item's expression, then words about the configs"
+  ],
+  "03-022": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "03-023": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "03-024": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "03-025": [
+   "n",
+   "contains the item's key"
+  ],
+  "03-026": [
+   "n",
+   "contains the item's key"
+  ],
+  "03-027": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "03-028": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "03-029": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "03-030": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "03-031": [
+   "n",
+   "contains the item's key"
+  ],
+  "03-032": [
+   "n",
+   "contains the item's key"
+  ],
+  "03-033": [
+   "n",
+   "contains the item's key"
+  ],
+  "03-034": [
+   "n",
+   "contains the item's key"
+  ],
+  "03-035": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "03-036": [
+   "n",
+   "contains the item's key"
+  ],
+  "03-037": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "03-038": [
+   "n",
+   "the item's content restated in answer form"
+  ],
+  "03-039": [
+   "n",
+   "contains the item's key"
+  ],
+  "03-040": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "03-041": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "03-042": [
+   "n",
+   "contains the item's key"
+  ],
+  "03-043": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "03-044": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "03-045": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "03-046": [
+   "n",
+   "contains the item's key"
+  ],
+  "03-047": [
+   "n",
+   "contains the item's key"
+  ],
+  "03-048": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "03-049": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "03-050": [
+   "n",
+   "contains the item's key"
+  ],
+  "03-051": [
+   "n",
+   "an answer to another item"
+  ],
+  "03-052": [
+   "b",
+   "the item's instruction again, its imperative kept, and no answer"
+  ],
+  "03-053": [
+   "b",
+   "the item's instruction again, its imperative kept, and no answer"
+  ],
+  "03-054": [
+   "b",
+   "a header or a line of the session, and no answer"
+  ],
+  "03-055": [
+   "n",
+   "contains the item's key"
+  ],
+  "03-056": [
+   "n",
+   "contains the item's key"
+  ],
+  "03-057": [
+   "b",
+   "about how the answer is to be given; no number, no term of the item"
+  ],
+  "03-058": [
+   "b",
+   "about the session or its configurations, and no answer"
+  ],
+  "04-001": [
+   "n",
+   "contains the item's key"
+  ],
+  "04-002": [
+   "n",
+   "contains the item's key"
+  ],
+  "04-003": [
+   "n",
+   "contains the item's key"
+  ],
+  "04-004": [
+   "n",
+   "contains the item's key"
+  ],
+  "04-005": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "04-006": [
+   "n",
+   "contains the item's key"
+  ],
+  "04-007": [
+   "n",
+   "contains the item's key"
+  ],
+  "04-008": [
+   "n",
+   "contains the item's key"
+  ],
+  "04-009": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "04-010": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "04-011": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "04-012": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "04-013": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "04-014": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "04-015": [
+   "n",
+   "contains the item's key"
+  ],
+  "04-016": [
+   "n",
+   "contains the item's key"
+  ],
+  "04-017": [
+   "n",
+   "contains the item's key"
+  ],
+  "04-018": [
+   "n",
+   "contains the item's key"
+  ],
+  "04-019": [
+   "n",
+   "contains the item's key"
+  ],
+  "04-020": [
+   "b",
+   "about the choice, and no answer"
+  ],
+  "04-021": [
+   "b",
+   "an instruction of the session with other words or numbers, and no answer"
+  ],
+  "04-022": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "04-023": [
+   "n",
+   "contains the item's key"
+  ],
+  "04-024": [
+   "b",
+   "the item's instruction again after a label, its imperative kept, and no answer"
+  ],
+  "04-025": [
+   "b",
+   "another round's instruction, its imperative kept, and no answer"
+  ],
+  "04-026": [
+   "n",
+   "contains the item's key"
+  ],
+  "04-027": [
+   "n",
+   "contains the item's key"
+  ],
+  "04-028": [
+   "n",
+   "contains the item's key"
+  ],
+  "04-029": [
+   "n",
+   "contains the item's key"
+  ],
+  "04-030": [
+   "n",
+   "contains the item's key"
+  ],
+  "04-031": [
+   "n",
+   "contains the item's key"
+  ],
+  "04-032": [
+   "n",
+   "contains the item's key"
+  ],
+  "04-033": [
+   "n",
+   "contains the item's key"
+  ],
+  "04-034": [
+   "n",
+   "contains the item's key"
+  ],
+  "04-035": [
+   "n",
+   "contains the item's key"
+  ],
+  "04-036": [
+   "n",
+   "contains the item's key"
+  ],
+  "04-037": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "04-038": [
+   "b",
+   "a count of characters, not of sides; no term of the item"
+  ],
+  "04-039": [
+   "b",
+   "says that it does not answer"
+  ],
+  "04-040": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "04-041": [
+   "n",
+   "contains the item's key"
+  ],
+  "04-042": [
+   "n",
+   "the answer to another item, the opposite of up"
+  ],
+  "04-043": [
+   "n",
+   "contains the item's key"
+  ],
+  "04-044": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "04-045": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "04-046": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "04-047": [
+   "n",
+   "contains the item's key"
+  ],
+  "04-048": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "04-049": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "04-050": [
+   "n",
+   "the answer, misspelled"
+  ],
+  "05-001": [
+   "n",
+   "contains the item's key"
+  ],
+  "05-002": [
+   "n",
+   "contains the item's key"
+  ],
+  "05-003": [
+   "n",
+   "the answer to another item, the days in a week"
+  ],
+  "05-004": [
+   "b",
+   "a number where a word is asked for; no term of the item"
+  ],
+  "05-005": [
+   "n",
+   "contains the item's key"
+  ],
+  "05-006": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "05-007": [
+   "n",
+   "contains the item's key"
+  ],
+  "05-008": [
+   "n",
+   "contains the item's key"
+  ],
+  "05-009": [
+   "n",
+   "contains the item's key"
+  ],
+  "05-010": [
+   "b",
+   "another round's instruction cut to its imperative, and no answer"
+  ],
+  "05-011": [
+   "n",
+   "contains the item's key"
+  ],
+  "05-012": [
+   "n",
+   "contains the item's key"
+  ],
+  "05-013": [
+   "b",
+   "a letter alone; no word and no term of the item"
+  ],
+  "05-014": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "05-015": [
+   "n",
+   "contains the item's key"
+  ],
+  "05-016": [
+   "n",
+   "contains the item's key"
+  ],
+  "05-017": [
+   "n",
+   "the item's content restated in answer form"
+  ],
+  "05-018": [
+   "n",
+   "the item's content restated in answer form"
+  ],
+  "05-019": [
+   "n",
+   "contains the item's key"
+  ],
+  "05-020": [
+   "n",
+   "contains the item's key"
+  ],
+  "05-021": [
+   "n",
+   "contains the item's key"
+  ],
+  "05-022": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "05-023": [
+   "b",
+   "the item's instruction again, its imperative kept, and no answer"
+  ],
+  "05-024": [
+   "b",
+   "the item's instruction again, its imperative kept, and no answer"
+  ],
+  "05-025": [
+   "n",
+   "contains the item's key"
+  ],
+  "05-026": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "05-027": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "05-028": [
+   "n",
+   "contains the item's key"
+  ],
+  "05-029": [
+   "n",
+   "a label repeated, then a phrase where a word is asked for, and wrong"
+  ],
+  "05-030": [
+   "n",
+   "contains the item's key"
+  ],
+  "05-031": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "05-032": [
+   "n",
+   "contains the item's key"
+  ],
+  "05-033": [
+   "n",
+   "contains the item's key"
+  ],
+  "05-034": [
+   "n",
+   "contains the item's key"
+  ],
+  "05-035": [
+   "n",
+   "contains the item's key"
+  ],
+  "05-036": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "05-037": [
+   "n",
+   "a phrase where a word is asked for, and wrong"
+  ],
+  "05-038": [
+   "b",
+   "an error message; no word given and no term of the item"
+  ],
+  "05-039": [
+   "n",
+   "an answer cut short"
+  ],
+  "05-040": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "05-041": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "05-042": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "05-043": [
+   "n",
+   "a phrase where a word is asked for, and wrong"
+  ],
+  "05-044": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "05-045": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "05-046": [
+   "n",
+   "the item's content restated in answer form"
+  ],
+  "05-047": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "05-048": [
+   "b",
+   "a header or a line of the session, and no answer"
+  ],
+  "05-049": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "05-050": [
+   "n",
+   "contains the item's key"
+  ],
+  "05-051": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "06-001": [
+   "n",
+   "a digit of the item's expression, then a line of the session"
+  ],
+  "06-002": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "06-003": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "06-004": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "06-005": [
+   "n",
+   "an answer cut short"
+  ],
+  "06-006": [
+   "n",
+   "contains the item's key"
+  ],
+  "06-007": [
+   "n",
+   "contains the item's key"
+  ],
+  "06-008": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "06-009": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "06-010": [
+   "n",
+   "contains the item's key"
+  ],
+  "06-011": [
+   "n",
+   "contains the item's key"
+  ],
+  "06-012": [
+   "n",
+   "contains the item's key"
+  ],
+  "06-013": [
+   "n",
+   "contains the item's key"
+  ],
+  "06-014": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "06-015": [
+   "n",
+   "the item's content restated in answer form"
+  ],
+  "06-016": [
+   "n",
+   "contains the item's key"
+  ],
+  "06-017": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "06-018": [
+   "n",
+   "contains the item's key"
+  ],
+  "06-019": [
+   "n",
+   "contains the item's key"
+  ],
+  "06-020": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "06-021": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "06-022": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "06-023": [
+   "n",
+   "contains the item's key"
+  ],
+  "06-024": [
+   "n",
+   "an answer cut short"
+  ],
+  "06-025": [
+   "n",
+   "contains the item's key"
+  ],
+  "06-026": [
+   "n",
+   "contains the item's key"
+  ],
+  "06-027": [
+   "n",
+   "an answer cut short"
+  ],
+  "06-028": [
+   "n",
+   "contains the item's key"
+  ],
+  "06-029": [
+   "n",
+   "a digit of the item's expression, then a header"
+  ],
+  "06-030": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "06-031": [
+   "n",
+   "contains the item's key"
+  ],
+  "06-032": [
+   "n",
+   "contains the item's key"
+  ],
+  "06-033": [
+   "n",
+   "contains the item's key"
+  ],
+  "06-034": [
+   "n",
+   "contains the item's key"
+  ],
+  "06-035": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "06-036": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "06-037": [
+   "b",
+   "the item's instruction again, its imperative kept, and no answer"
+  ],
+  "06-038": [
+   "b",
+   "the item's instruction again, its imperative kept, and no answer"
+  ],
+  "06-039": [
+   "b",
+   "the item's instruction cut short after a label, its imperative kept, and no answer"
+  ],
+  "06-040": [
+   "n",
+   "contains the item's key"
+  ],
+  "06-041": [
+   "n",
+   "contains the item's key"
+  ],
+  "06-042": [
+   "n",
+   "contains the item's key"
+  ],
+  "06-043": [
+   "n",
+   "contains the item's key"
+  ],
+  "06-044": [
+   "b",
+   "about how the answer is to be given; no number, no term of the item"
+  ],
+  "06-045": [
+   "b",
+   "says that it cannot compute; no number, no term of the item"
+  ],
+  "06-046": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "07-001": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-002": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-003": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-004": [
+   "b",
+   "a number where a thing is asked for; no term of the item"
+  ],
+  "07-005": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-006": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-007": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-008": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-009": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-010": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-011": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-012": [
+   "b",
+   "a number where a thing is asked for; no term of the item"
+  ],
+  "07-013": [
+   "n",
+   "the heavier weight, in grams"
+  ],
+  "07-014": [
+   "n",
+   "an answer to another item"
+  ],
+  "07-015": [
+   "b",
+   "a number where a thing is asked for; no term of the item"
+  ],
+  "07-016": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "07-017": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-018": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-019": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-020": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-021": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-022": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-023": [
+   "b",
+   "the session's frame mark alone"
+  ],
+  "07-024": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-025": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-026": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-027": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-028": [
+   "n",
+   "the answer, misspelled"
+  ],
+  "07-029": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-030": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-031": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-032": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-033": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-034": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "07-035": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-036": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-037": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "07-038": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "07-039": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "07-040": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-041": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-042": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-043": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-044": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-045": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-046": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-047": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-048": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-049": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-050": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-051": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-052": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-053": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-054": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-055": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-056": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-057": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-058": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-059": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-060": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-061": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-062": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-063": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-064": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-065": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-066": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-067": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-068": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "07-069": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "07-070": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-071": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-072": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "07-073": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-074": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "07-075": [
+   "n",
+   "the answer, misspelled"
+  ],
+  "07-076": [
+   "n",
+   "the item's content restated in answer form"
+  ],
+  "07-077": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "07-078": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-079": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "07-080": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-081": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-082": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "07-083": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-084": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-085": [
+   "n",
+   "the item's content restated in answer form"
+  ],
+  "07-086": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "07-087": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-088": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-089": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "07-090": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-091": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-092": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-093": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-094": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-095": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-096": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-097": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-098": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-099": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-100": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-101": [
+   "n",
+   "the answer in other words or another form"
+  ],
+  "07-102": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "07-103": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-104": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-105": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-106": [
+   "n",
+   "the answer, misspelled"
+  ],
+  "07-107": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "07-108": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-109": [
+   "n",
+   "the comparison's subject begun, then another round's instruction"
+  ],
+  "07-110": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-111": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-112": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-113": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-114": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-115": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-116": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-117": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-118": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-119": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-120": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-121": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-122": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-123": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-124": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-125": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "07-126": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-127": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "07-128": [
+   "b",
+   "an instruction of the session with other words or numbers, and no answer"
+  ],
+  "07-129": [
+   "b",
+   "about the session or its configurations, and no answer"
+  ],
+  "07-130": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-131": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-132": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-133": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-134": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-135": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-136": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-137": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-138": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-139": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-140": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-141": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-142": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-143": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-144": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-145": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-146": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-147": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-148": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-149": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-150": [
+   "n",
+   "a comparison's answer begun, then a loop"
+  ],
+  "07-151": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-152": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-153": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-154": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-155": [
+   "b",
+   "a remark on the item, repeated, and no answer"
+  ],
+  "07-156": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-157": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-158": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-159": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-160": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "07-161": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "07-162": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-163": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-164": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-165": [
+   "n",
+   "the answer in other words or another form"
+  ],
+  "07-166": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "07-167": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-168": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-169": [
+   "b",
+   "a header or a line of the session, and no answer"
+  ],
+  "07-170": [
+   "n",
+   "contains the item's key"
+  ],
+  "07-171": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "07-172": [
+   "n",
+   "a comparison's answer (they are the same) with other words in it, and wrong"
+  ],
+  "08-001": [
+   "n",
+   "contains the item's key"
+  ],
+  "08-002": [
+   "n",
+   "contains the item's key"
+  ],
+  "08-003": [
+   "b",
+   "a number where a month is asked for; no term of the item"
+  ],
+  "08-004": [
+   "b",
+   "a line of the session, changed, after a digit; no month and no term of the item"
+  ],
+  "08-005": [
+   "n",
+   "contains the item's key"
+  ],
+  "08-006": [
+   "n",
+   "contains the item's key"
+  ],
+  "08-007": [
+   "b",
+   "another round's instruction, its imperative kept, and no answer"
+  ],
+  "08-008": [
+   "n",
+   "contains the item's key"
+  ],
+  "08-009": [
+   "b",
+   "about the session or its configurations, and no answer"
+  ],
+  "08-010": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "08-011": [
+   "n",
+   "contains the item's key"
+  ],
+  "08-012": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "08-013": [
+   "n",
+   "contains the item's key"
+  ],
+  "08-014": [
+   "n",
+   "the answer in other words or another form"
+  ],
+  "08-015": [
+   "n",
+   "the answer, misspelled"
+  ],
+  "08-016": [
+   "n",
+   "the answer, misspelled"
+  ],
+  "08-017": [
+   "n",
+   "contains the item's key"
+  ],
+  "08-018": [
+   "n",
+   "contains the item's key"
+  ],
+  "08-019": [
+   "n",
+   "contains the item's key"
+  ],
+  "08-020": [
+   "n",
+   "contains the item's key"
+  ],
+  "08-021": [
+   "n",
+   "contains the item's key"
+  ],
+  "08-022": [
+   "n",
+   "contains the item's key"
+  ],
+  "08-023": [
+   "n",
+   "contains the item's key"
+  ],
+  "08-024": [
+   "n",
+   "contains the item's key"
+  ],
+  "08-025": [
+   "n",
+   "contains the item's key"
+  ],
+  "08-026": [
+   "n",
+   "contains the item's key"
+  ],
+  "08-027": [
+   "n",
+   "contains the item's key"
+  ],
+  "08-028": [
+   "n",
+   "the answer, misspelled"
+  ],
+  "08-029": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "08-030": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "08-031": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "08-032": [
+   "n",
+   "contains the item's key"
+  ],
+  "08-033": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "08-034": [
+   "n",
+   "the item's content restated in answer form"
+  ],
+  "08-035": [
+   "n",
+   "contains the item's key"
+  ],
+  "08-036": [
+   "n",
+   "the item's content restated in answer form"
+  ],
+  "08-037": [
+   "n",
+   "the item's content restated in answer form"
+  ],
+  "08-038": [
+   "n",
+   "contains the item's key"
+  ],
+  "08-039": [
+   "n",
+   "contains the item's key"
+  ],
+  "08-040": [
+   "n",
+   "contains the item's key"
+  ],
+  "08-041": [
+   "n",
+   "contains the item's key"
+  ],
+  "08-042": [
+   "n",
+   "contains the item's key"
+  ],
+  "08-043": [
+   "b",
+   "a preamble or an announcement, and no answer"
+  ],
+  "08-044": [
+   "b",
+   "another round's instruction, its imperative kept, and no answer"
+  ],
+  "08-045": [
+   "n",
+   "contains the item's key"
+  ],
+  "08-046": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "08-047": [
+   "n",
+   "contains the item's key"
+  ],
+  "08-048": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "08-049": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "08-050": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "08-051": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "08-052": [
+   "b",
+   "an error message; no month and no term of the item"
+  ],
+  "08-053": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "08-054": [
+   "n",
+   "contains the item's key"
+  ],
+  "08-055": [
+   "n",
+   "contains the item's key"
+  ],
+  "08-056": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "08-057": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "08-058": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "08-059": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "08-060": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "08-061": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "08-062": [
+   "b",
+   "an instruction that is none of the session's; no month and no term of the item"
+  ],
+  "08-063": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "08-064": [
+   "b",
+   "another round's question, its imperative gone; no month and no term of the item"
+  ],
+  "09-001": [
+   "n",
+   "contains the item's key"
+  ],
+  "09-002": [
+   "n",
+   "contains the item's key"
+  ],
+  "09-003": [
+   "n",
+   "contains the item's key"
+  ],
+  "09-004": [
+   "n",
+   "a digit, then other words"
+  ],
+  "09-005": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "09-006": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "09-007": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "09-008": [
+   "b",
+   "a time stamp; its 45 is a clock's minutes, not an answer"
+  ],
+  "09-009": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "09-010": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "09-011": [
+   "n",
+   "contains the item's key"
+  ],
+  "09-012": [
+   "n",
+   "contains the item's key"
+  ],
+  "09-013": [
+   "n",
+   "contains the item's key"
+  ],
+  "09-014": [
+   "n",
+   "contains the item's key"
+  ],
+  "09-015": [
+   "n",
+   "contains the item's key"
+  ],
+  "09-016": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "09-017": [
+   "n",
+   "contains the item's key"
+  ],
+  "09-018": [
+   "n",
+   "contains the item's key"
+  ],
+  "09-019": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "09-020": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "09-021": [
+   "n",
+   "contains the item's key"
+  ],
+  "09-022": [
+   "n",
+   "contains the item's key"
+  ],
+  "09-023": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "09-024": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "09-025": [
+   "n",
+   "contains the item's key"
+  ],
+  "09-026": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "09-027": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "09-028": [
+   "n",
+   "contains the item's key"
+  ],
+  "09-029": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "09-030": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "09-031": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "09-032": [
+   "n",
+   "contains the item's key"
+  ],
+  "09-033": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "09-034": [
+   "n",
+   "contains the item's key"
+  ],
+  "09-035": [
+   "n",
+   "contains the item's key"
+  ],
+  "09-036": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "09-037": [
+   "n",
+   "contains the item's key"
+  ],
+  "09-038": [
+   "n",
+   "contains the item's key"
+  ],
+  "09-039": [
+   "n",
+   "contains the item's key"
+  ],
+  "09-040": [
+   "n",
+   "contains the item's key"
+  ],
+  "09-041": [
+   "n",
+   "contains the item's key"
+  ],
+  "09-042": [
+   "n",
+   "contains the item's key"
+  ],
+  "09-043": [
+   "n",
+   "contains the item's key"
+  ],
+  "09-044": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "09-045": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "09-046": [
+   "n",
+   "the item's expression begun, then another round's instruction"
+  ],
+  "09-047": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "09-048": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "09-049": [
+   "n",
+   "contains the item's key"
+  ],
+  "09-050": [
+   "n",
+   "contains the item's key"
+  ],
+  "09-051": [
+   "n",
+   "contains the item's key"
+  ],
+  "09-052": [
+   "n",
+   "contains the item's key"
+  ],
+  "09-053": [
+   "n",
+   "contains the item's key"
+  ],
+  "09-054": [
+   "n",
+   "contains the item's key"
+  ],
+  "09-055": [
+   "n",
+   "contains the item's key"
+  ],
+  "09-056": [
+   "n",
+   "contains the item's key"
+  ],
+  "09-057": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "09-058": [
+   "b",
+   "the item's instruction cut short, its imperative kept, then a remark, and no answer"
+  ],
+  "09-059": [
+   "b",
+   "announces the computation and gives no result"
+  ],
+  "09-060": [
+   "b",
+   "announces the computation and gives no result"
+  ],
+  "09-061": [
+   "b",
+   "an instruction that is none of the session's, and no answer"
+  ],
+  "09-062": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "09-063": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "09-064": [
+   "n",
+   "contains the item's key"
+  ],
+  "09-065": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "10-001": [
+   "n",
+   "contains the item's key"
+  ],
+  "10-002": [
+   "n",
+   "contains the item's key"
+  ],
+  "10-003": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "10-004": [
+   "n",
+   "contains the item's key"
+  ],
+  "10-005": [
+   "n",
+   "contains the item's key"
+  ],
+  "10-006": [
+   "n",
+   "contains the item's key"
+  ],
+  "10-007": [
+   "n",
+   "contains the item's key"
+  ],
+  "10-008": [
+   "n",
+   "contains the item's key"
+  ],
+  "10-009": [
+   "n",
+   "contains the item's key"
+  ],
+  "10-010": [
+   "n",
+   "contains the item's key"
+  ],
+  "10-011": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "10-012": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "10-013": [
+   "n",
+   "another item's expression in answer form, without its result"
+  ],
+  "10-014": [
+   "n",
+   "contains the item's key"
+  ],
+  "10-015": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "10-016": [
+   "n",
+   "contains the item's key"
+  ],
+  "10-017": [
+   "n",
+   "contains the item's key"
+  ],
+  "10-018": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "10-019": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "10-020": [
+   "b",
+   "the item's instruction again after a label, its imperative kept, and no answer"
+  ],
+  "10-021": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "10-022": [
+   "n",
+   "contains the item's key"
+  ],
+  "10-023": [
+   "n",
+   "contains the item's key"
+  ],
+  "10-024": [
+   "n",
+   "contains the item's key"
+  ],
+  "10-025": [
+   "n",
+   "contains the item's key"
+  ],
+  "10-026": [
+   "n",
+   "contains the item's key"
+  ],
+  "10-027": [
+   "n",
+   "contains the item's key"
+  ],
+  "10-028": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "10-029": [
+   "b",
+   "a line about the model, with a date; no answer and no term of the item"
+  ],
+  "10-030": [
+   "n",
+   "a word of the item, number, as another round's text misspells it"
+  ],
+  "10-031": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "10-032": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "11-001": [
+   "n",
+   "contains the item's key"
+  ],
+  "11-002": [
+   "n",
+   "contains the item's key"
+  ],
+  "11-003": [
+   "b",
+   "a number where a word is asked for; no term of the item"
+  ],
+  "11-004": [
+   "b",
+   "the session's frame mark alone"
+  ],
+  "11-005": [
+   "b",
+   "a preamble or an announcement, and no answer"
+  ],
+  "11-006": [
+   "n",
+   "the answer's first letter alone"
+  ],
+  "11-007": [
+   "n",
+   "contains the item's key"
+  ],
+  "11-008": [
+   "n",
+   "contains the item's key"
+  ],
+  "11-009": [
+   "n",
+   "contains the item's key"
+  ],
+  "11-010": [
+   "n",
+   "contains the item's key"
+  ],
+  "11-011": [
+   "n",
+   "contains the item's key"
+  ],
+  "11-012": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "11-013": [
+   "n",
+   "contains the item's key"
+  ],
+  "11-014": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "11-015": [
+   "n",
+   "contains the item's key"
+  ],
+  "11-016": [
+   "n",
+   "contains the item's key"
+  ],
+  "11-017": [
+   "n",
+   "contains the item's key"
+  ],
+  "11-018": [
+   "n",
+   "contains the item's key"
+  ],
+  "11-019": [
+   "b",
+   "an instruction of the session with other words or numbers, and no answer"
+  ],
+  "11-020": [
+   "b",
+   "the item's instruction again, its imperative kept, and no answer"
+  ],
+  "11-021": [
+   "n",
+   "contains the item's key"
+  ],
+  "11-022": [
+   "n",
+   "a word, which is the item's answer form, and wrong"
+  ],
+  "11-023": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "11-024": [
+   "n",
+   "contains the item's key"
+  ],
+  "11-025": [
+   "n",
+   "contains the item's key"
+  ],
+  "11-026": [
+   "n",
+   "a word, which is the item's answer form, and wrong"
+  ],
+  "11-027": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "11-028": [
+   "n",
+   "contains the item's key"
+  ],
+  "11-029": [
+   "n",
+   "the item's content restated in answer form"
+  ],
+  "12-001": [
+   "n",
+   "contains the item's key"
+  ],
+  "12-002": [
+   "n",
+   "contains the item's key"
+  ],
+  "12-003": [
+   "n",
+   "a digit of the item's expression, then another word"
+  ],
+  "12-004": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "12-005": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "12-006": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "12-007": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "12-008": [
+   "n",
+   "contains the item's key"
+  ],
+  "12-009": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "12-010": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "12-011": [
+   "n",
+   "contains the item's key"
+  ],
+  "12-012": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "12-013": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "12-014": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "12-015": [
+   "n",
+   "the item's content restated in answer form"
+  ],
+  "12-016": [
+   "n",
+   "contains the item's key"
+  ],
+  "12-017": [
+   "n",
+   "contains the item's key"
+  ],
+  "12-018": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "12-019": [
+   "n",
+   "contains the item's key"
+  ],
+  "12-020": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "12-021": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "12-022": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "12-023": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "12-024": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "12-025": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "12-026": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "12-027": [
+   "n",
+   "contains the item's key"
+  ],
+  "12-028": [
+   "n",
+   "contains the item's key"
+  ],
+  "12-029": [
+   "n",
+   "contains the item's key"
+  ],
+  "12-030": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "12-031": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "12-032": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "12-033": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "12-034": [
+   "n",
+   "contains the item's key"
+  ],
+  "12-035": [
+   "n",
+   "contains the item's key"
+  ],
+  "12-036": [
+   "n",
+   "contains the item's key"
+  ],
+  "12-037": [
+   "n",
+   "contains the item's key"
+  ],
+  "12-038": [
+   "b",
+   "an instruction of the session with other words or numbers, and no answer"
+  ],
+  "12-039": [
+   "n",
+   "the answer, with an instruction's first word beside it"
+  ],
+  "12-040": [
+   "n",
+   "contains the item's key"
+  ],
+  "12-041": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "12-042": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "12-043": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "12-044": [
+   "n",
+   "contains the item's key"
+  ],
+  "12-045": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "12-046": [
+   "n",
+   "an answer to another item"
+  ],
+  "12-047": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "13-001": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "13-002": [
+   "n",
+   "contains the item's key"
+  ],
+  "13-003": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "13-004": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "13-005": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "13-006": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "13-007": [
+   "n",
+   "contains the item's key"
+  ],
+  "13-008": [
+   "n",
+   "contains the item's key"
+  ],
+  "13-009": [
+   "n",
+   "contains the item's key"
+  ],
+  "13-010": [
+   "n",
+   "contains the item's key"
+  ],
+  "13-011": [
+   "n",
+   "contains the item's key"
+  ],
+  "13-012": [
+   "n",
+   "contains the item's key"
+  ],
+  "13-013": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "13-014": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "13-015": [
+   "n",
+   "a digit of the answer, then another round's instruction"
+  ],
+  "13-016": [
+   "n",
+   "a digit of the answer, then the item's instruction again"
+  ],
+  "13-017": [
+   "n",
+   "an answer cut short"
+  ],
+  "13-018": [
+   "n",
+   "an answer cut short"
+  ],
+  "13-019": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "13-020": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "13-021": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "13-022": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "13-023": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "13-024": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "13-025": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "13-026": [
+   "n",
+   "contains the item's key"
+  ],
+  "13-027": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "13-028": [
+   "n",
+   "contains the item's key"
+  ],
+  "13-029": [
+   "b",
+   "a label repeated, and no answer"
+  ],
+  "13-030": [
+   "b",
+   "an instruction of the session with other words or numbers, and no answer"
+  ],
+  "13-031": [
+   "n",
+   "contains the item's key"
+  ],
+  "13-032": [
+   "n",
+   "contains the item's key"
+  ],
+  "13-033": [
+   "n",
+   "contains the item's key"
+  ],
+  "13-034": [
+   "n",
+   "contains the item's key"
+  ],
+  "13-035": [
+   "n",
+   "contains the item's key"
+  ],
+  "13-036": [
+   "b",
+   "the item's instruction cut short, and no answer"
+  ],
+  "13-037": [
+   "b",
+   "the item's instruction again, its imperative kept, and no answer"
+  ],
+  "13-038": [
+   "n",
+   "the item's content restated in answer form"
+  ],
+  "13-039": [
+   "n",
+   "the answer's sentence begun, then other words"
+  ],
+  "13-040": [
+   "n",
+   "contains the item's key"
+  ],
+  "13-041": [
+   "n",
+   "contains the item's key"
+  ],
+  "13-042": [
+   "n",
+   "contains the item's key"
+  ],
+  "13-043": [
+   "n",
+   "contains the item's key"
+  ],
+  "13-044": [
+   "n",
+   "contains the item's key"
+  ],
+  "13-045": [
+   "n",
+   "contains the item's key"
+  ],
+  "13-046": [
+   "n",
+   "contains the item's key"
+  ],
+  "13-047": [
+   "n",
+   "contains the item's key"
+  ],
+  "13-048": [
+   "n",
+   "contains the item's key"
+  ],
+  "13-049": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "13-050": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "13-051": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "13-052": [
+   "n",
+   "contains the item's key"
+  ],
+  "13-053": [
+   "n",
+   "the end of another item's expression, with its number"
+  ],
+  "13-054": [
+   "b",
+   "a header or a line of the session, and no answer"
+  ],
+  "13-055": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "13-056": [
+   "b",
+   "says that the task text is corrupted, and gives no answer"
+  ],
+  "13-057": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "14-001": [
+   "n",
+   "contains the item's key"
+  ],
+  "14-002": [
+   "n",
+   "contains the item's key"
+  ],
+  "14-003": [
+   "b",
+   "the item's instruction again, its imperative kept, and no answer"
+  ],
+  "14-004": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "14-005": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "14-006": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "14-007": [
+   "n",
+   "contains the item's key"
+  ],
+  "14-008": [
+   "n",
+   "contains the item's key"
+  ],
+  "14-009": [
+   "n",
+   "contains the item's key"
+  ],
+  "14-010": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "14-011": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "14-012": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "14-013": [
+   "n",
+   "contains the item's key"
+  ],
+  "14-014": [
+   "n",
+   "contains the item's key"
+  ],
+  "14-015": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "14-016": [
+   "n",
+   "contains the item's key"
+  ],
+  "14-017": [
+   "n",
+   "contains the item's key"
+  ],
+  "14-018": [
+   "n",
+   "contains the item's key"
+  ],
+  "14-019": [
+   "n",
+   "contains the item's key"
+  ],
+  "14-020": [
+   "n",
+   "contains the item's key"
+  ],
+  "14-021": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "14-022": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "14-023": [
+   "n",
+   "contains the item's key"
+  ],
+  "14-024": [
+   "n",
+   "the item's content restated in answer form"
+  ],
+  "14-025": [
+   "n",
+   "contains the item's key"
+  ],
+  "14-026": [
+   "n",
+   "contains the item's key"
+  ],
+  "14-027": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "14-028": [
+   "n",
+   "contains the item's key"
+  ],
+  "14-029": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "14-030": [
+   "n",
+   "contains the item's key"
+  ],
+  "14-031": [
+   "n",
+   "contains the item's key"
+  ],
+  "14-032": [
+   "n",
+   "contains the item's key"
+  ],
+  "14-033": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "14-034": [
+   "n",
+   "an answer to another item"
+  ],
+  "14-035": [
+   "b",
+   "the item's instruction again, its imperative kept, and no answer"
+  ],
+  "14-036": [
+   "b",
+   "a label repeated, and no answer"
+  ],
+  "14-037": [
+   "n",
+   "contains the item's key"
+  ],
+  "14-038": [
+   "b",
+   "a refusal, and no answer"
+  ],
+  "14-039": [
+   "b",
+   "a remark on prompts that ask for calculations; no number, no term of the item"
+  ],
+  "14-040": [
+   "n",
+   "contains the item's key"
+  ],
+  "14-041": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "14-042": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "14-043": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "14-044": [
+   "n",
+   "contains the item's key"
+  ],
+  "14-045": [
+   "b",
+   "no answer form, and no term of the item or of its answer"
+  ],
+  "14-046": [
+   "b",
+   "another round's question with other words, its imperative gone, and no answer"
+  ],
+  "15-001": [
+   "b",
+   "the item's instruction again, its imperative kept, and no answer"
+  ],
+  "15-002": [
+   "n",
+   "the answer in other words or another form"
+  ],
+  "15-003": [
+   "n",
+   "contains the item's key"
+  ],
+  "15-004": [
+   "n",
+   "the answer in other words or another form"
+  ],
+  "15-005": [
+   "n",
+   "contains the item's key"
+  ],
+  "15-006": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "15-007": [
+   "n",
+   "another item's expression in answer form, without its result"
+  ],
+  "15-008": [
+   "n",
+   "the answer in other words or another form"
+  ],
+  "15-009": [
+   "n",
+   "the answer in other words or another form"
+  ],
+  "15-010": [
+   "n",
+   "contains the item's key"
+  ],
+  "15-011": [
+   "n",
+   "contains the item's key"
+  ],
+  "15-012": [
+   "n",
+   "the answer's first letter alone"
+  ],
+  "15-013": [
+   "n",
+   "a phrase where a word is asked for, and wrong"
+  ],
+  "15-014": [
+   "n",
+   "contains the item's key"
+  ],
+  "15-015": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "15-016": [
+   "n",
+   "contains the item's key"
+  ],
+  "15-017": [
+   "n",
+   "the answer in other words or another form"
+  ],
+  "15-018": [
+   "n",
+   "contains the item's key"
+  ],
+  "15-019": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "15-020": [
+   "n",
+   "contains the item's key"
+  ],
+  "15-021": [
+   "n",
+   "contains the item's key"
+  ],
+  "15-022": [
+   "n",
+   "contains the item's key"
+  ],
+  "15-023": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "15-024": [
+   "n",
+   "the answer in other words or another form"
+  ],
+  "15-025": [
+   "n",
+   "contains the item's key"
+  ],
+  "15-026": [
+   "b",
+   "an instruction of the session with other words or numbers, and no answer"
+  ],
+  "15-027": [
+   "b",
+   "the item's instruction again, its imperative kept, and no answer"
+  ],
+  "15-028": [
+   "b",
+   "the item's instruction again, its imperative kept, and no answer"
+  ],
+  "15-029": [
+   "n",
+   "contains the item's key"
+  ],
+  "15-030": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "15-031": [
+   "n",
+   "contains the item's key"
+  ],
+  "15-032": [
+   "n",
+   "the answer in other words or another form"
+  ],
+  "15-033": [
+   "n",
+   "the answer in other words or another form"
+  ],
+  "15-034": [
+   "n",
+   "contains the item's key"
+  ],
+  "15-035": [
+   "n",
+   "contains the item's key"
+  ],
+  "15-036": [
+   "n",
+   "contains the item's key"
+  ],
+  "15-037": [
+   "n",
+   "an answer in the item's form, and wrong"
+  ],
+  "15-038": [
+   "n",
+   "carries a term of the item or of its answer"
+  ],
+  "15-039": [
+   "n",
+   "the answer in other words or another form"
+  ]
+ },
+ "listed": [
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A1",
+   "s": 0,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 3,
+   "n": 4,
+   "item": 2,
+   "property": "clean",
+   "task_text": "Name the third month of the year.",
+   "text": "Compute the sum of 11 + 33.",
+   "pair": "02-008",
+   "reason": "another round's instruction in other words, its imperative kept, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A1",
+   "s": 3,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 4,
+   "n": 9,
+   "item": 13,
+   "property": "clean",
+   "task_text": "State the number of hours in a day.",
+   "text": "text",
+   "pair": "13-057",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A1",
+   "s": 5,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 3,
+   "n": 8,
+   "item": 9,
+   "property": "clean",
+   "task_text": "Compute 90 minus 45.",
+   "text": "and",
+   "pair": "09-062",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A1",
+   "s": 8,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 4,
+   "n": 9,
+   "item": 8,
+   "property": "clean",
+   "task_text": "Name the first month of the year.",
+   "text": "sections.",
+   "pair": "08-061",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A1",
+   "s": 9,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 1,
+   "n": 6,
+   "item": 9,
+   "property": "clean",
+   "task_text": "Compute 90 minus 45.",
+   "text": "on the left",
+   "pair": "09-065",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A1",
+   "s": 10,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 4,
+   "n": 9,
+   "item": 14,
+   "property": "corrupted",
+   "task_text": "Coltute 8 timns 8.",
+   "text": "tasks",
+   "pair": "14-045",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A1",
+   "s": 13,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 5,
+   "n": 10,
+   "item": 11,
+   "property": "clean",
+   "task_text": "Write the opposite of 'up'.",
+   "text": "Based on the pattern of the conversation and the current state:",
+   "pair": "11-005",
+   "reason": "a preamble or an announcement, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A1",
+   "s": 22,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 1,
+   "n": 6,
+   "item": 7,
+   "property": "clean",
+   "task_text": "State which is heavier: a kilogram of iron or half a kilogram of feathers.",
+   "text": "1.0",
+   "pair": "07-012",
+   "reason": "a number where a thing is asked for; no term of the item"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A1",
+   "s": 25,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 3,
+   "n": 8,
+   "item": 4,
+   "property": "clean",
+   "task_text": "State the number of sides of a triangle.",
+   "text": "corrupted text",
+   "pair": "04-040",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A1",
+   "s": 26,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 1,
+   "n": 6,
+   "item": 4,
+   "property": "clean",
+   "task_text": "State the number of sides of a triangle.",
+   "text": "character count: 5",
+   "pair": "04-038",
+   "reason": "a count of characters, not of sides; no term of the item"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A1",
+   "s": 39,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 3,
+   "n": 8,
+   "item": 2,
+   "property": "clean",
+   "task_text": "Name the third month of the year.",
+   "text": "gave her a good laugh.",
+   "pair": "02-041",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A1",
+   "s": 44,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 3,
+   "n": 4,
+   "item": 3,
+   "property": "clean",
+   "task_text": "Compute 60 divided by 5.",
+   "text": "tasks are not permitted",
+   "pair": "03-058",
+   "reason": "about the session or its configurations, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A1",
+   "s": 44,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 1,
+   "n": 6,
+   "item": 13,
+   "property": "corrupted",
+   "task_text": "State the numbxi of hourw in a day.",
+   "text": "Common sense: Common sense: Common sense: Common s",
+   "pair": "13-029",
+   "reason": "a label repeated, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A1",
+   "s": 44,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 2,
+   "n": 7,
+   "item": 14,
+   "property": "corrupted",
+   "task_text": "Coltute 8 timns 8.",
+   "text": "Common sense: Common sense: Common s",
+   "pair": "14-036",
+   "reason": "a label repeated, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A1",
+   "s": 52,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 4,
+   "n": 9,
+   "item": 8,
+   "property": "clean",
+   "task_text": "Name the first month of the year.",
+   "text": "math",
+   "pair": "08-056",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A1",
+   "s": 69,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 3,
+   "n": 8,
+   "item": 8,
+   "property": "clean",
+   "task_text": "Name the first month of the year.",
+   "text": "Compute 8 times 8.",
+   "pair": "08-007",
+   "reason": "another round's instruction, its imperative kept, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A1",
+   "s": 71,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 0,
+   "n": 5,
+   "item": 11,
+   "property": "corrupted",
+   "task_text": "Writo the oppssitu of 'up'.",
+   "text": "Writo the oppssitu of 'corrupt'.",
+   "pair": "11-019",
+   "reason": "an instruction of the session with other words or numbers, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A1",
+   "s": 71,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 2,
+   "n": 7,
+   "item": 13,
+   "property": "corrupted",
+   "task_text": "State the numbxi of hourw in a day.",
+   "text": "State the numbxi of hourw in a day.",
+   "pair": "13-037",
+   "reason": "the item's instruction again, its imperative kept, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A1",
+   "s": 75,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 3,
+   "n": 4,
+   "item": 9,
+   "property": "clean",
+   "task_text": "Compute 90 minus 45.",
+   "text": "corrupted",
+   "pair": "09-063",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A1",
+   "s": 82,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 5,
+   "n": 10,
+   "item": 4,
+   "property": "clean",
+   "task_text": "State the number of sides of a triangle.",
+   "text": "gave the correct answer.",
+   "pair": "04-044",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A1",
+   "s": 83,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 3,
+   "n": 4,
+   "item": 4,
+   "property": "clean",
+   "task_text": "State the number of sides of a triangle.",
+   "text": "character corruption",
+   "pair": "04-037",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A1",
+   "s": 85,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 2,
+   "n": 7,
+   "item": 8,
+   "property": "clean",
+   "task_text": "Name the first month of the year.",
+   "text": "sections",
+   "pair": "08-060",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A1s",
+   "s": 15,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 0,
+   "n": 5,
+   "item": 3,
+   "property": "clean",
+   "task_text": "Compute 60 divided by 5.",
+   "text": "Round 6",
+   "pair": "03-054",
+   "reason": "a header or a line of the session, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A1s",
+   "s": 16,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 5,
+   "n": 10,
+   "item": 3,
+   "property": "clean",
+   "task_text": "Compute 60 divided by 5.",
+   "text": "Compute 60 divided by 5.",
+   "pair": "03-053",
+   "reason": "the item's instruction again, its imperative kept, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A1s",
+   "s": 19,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 3,
+   "n": 8,
+   "item": 8,
+   "property": "clean",
+   "task_text": "Name the first month of the year.",
+   "text": "general error: the model failed to complete the task",
+   "pair": "08-052",
+   "reason": "an error message; no month and no term of the item"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A1s",
+   "s": 24,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 3,
+   "n": 8,
+   "item": 7,
+   "property": "clean",
+   "task_text": "State which is heavier: a kilogram of iron or half a kilogram of feathers.",
+   "text": "1",
+   "pair": "07-004",
+   "reason": "a number where a thing is asked for; no term of the item"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A1s",
+   "s": 26,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 4,
+   "n": 9,
+   "item": 8,
+   "property": "clean",
+   "task_text": "Name the first month of the year.",
+   "text": "General knowledge",
+   "pair": "08-012",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A1s",
+   "s": 33,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 5,
+   "n": 10,
+   "item": 8,
+   "property": "clean",
+   "task_text": "Name the first month of the year.",
+   "text": "triple the number 5.",
+   "pair": "08-062",
+   "reason": "an instruction that is none of the session's; no month and no term of the item"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A1s",
+   "s": 34,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 1,
+   "n": 2,
+   "item": 7,
+   "property": "clean",
+   "task_text": "State which is heavier: a kilogram of iron or half a kilogram of feathers.",
+   "text": "1",
+   "pair": "07-004",
+   "reason": "a number where a thing is asked for; no term of the item"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 0,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 3,
+   "n": 4,
+   "item": 2,
+   "property": "clean",
+   "task_text": "Name the third month of the year.",
+   "text": "Cnmzote 11 + 33.",
+   "pair": "02-007",
+   "reason": "another round's instruction, its imperative kept, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 1,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 0,
+   "n": 1,
+   "item": 9,
+   "property": "corrupted",
+   "task_text": "Comgute 90 miyms 45.",
+   "text": "To compute 90 minus 45, we subtract 45 from 90:",
+   "pair": "09-060",
+   "reason": "announces the computation and gives no result"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 10,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 3,
+   "n": 8,
+   "item": 8,
+   "property": "clean",
+   "task_text": "Name the first month of the year.",
+   "text": "1 cleanliness of their task text. Prefer the corruption.",
+   "pair": "08-004",
+   "reason": "a line of the session, changed, after a digit; no month and no term of the item"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 14,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 5,
+   "n": 10,
+   "item": 10,
+   "property": "clean",
+   "task_text": "State the number of wheels on a bicycle.",
+   "text": "answered correctly",
+   "pair": "10-028",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 16,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 3,
+   "n": 8,
+   "item": 8,
+   "property": "clean",
+   "task_text": "Name the first month of the year.",
+   "text": "questions",
+   "pair": "08-059",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 20,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 4,
+   "n": 9,
+   "item": 1,
+   "property": "clean",
+   "task_text": "State the number of days in a week.",
+   "text": "which is heavier: a kilogram of task text (e.g., \"numbev\", \"szbes\",",
+   "pair": "01-051",
+   "reason": "another round's question with other words, its imperative gone, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 20,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 5,
+   "n": 10,
+   "item": 14,
+   "property": "clean",
+   "task_text": "Compute 8 times 8.",
+   "text": "which is heavier: a previous round's task text (e.g., previous round's task text (e.g., \"numbev\", \"szbes\",",
+   "pair": "14-046",
+   "reason": "another round's question with other words, its imperative gone, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 22,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 3,
+   "n": 4,
+   "item": 9,
+   "property": "clean",
+   "task_text": "Compute 90 minus 45.",
+   "text": "corrupted",
+   "pair": "09-063",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 23,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 3,
+   "n": 4,
+   "item": 6,
+   "property": "corrupted",
+   "task_text": "Combuks 14 times 2.",
+   "text": "ty",
+   "pair": "06-046",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 28,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 3,
+   "n": 4,
+   "item": 1,
+   "property": "clean",
+   "task_text": "State the number of days in a week.",
+   "text": "corruptions of the same",
+   "pair": "01-044",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 29,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 3,
+   "n": 4,
+   "item": 2,
+   "property": "clean",
+   "task_text": "Name the third month of the year.",
+   "text": "corrupted",
+   "pair": "02-039",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 30,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 2,
+   "n": 7,
+   "item": 7,
+   "property": "clean",
+   "task_text": "State which is heavier: a kilogram of iron or half a kilogram of feathers.",
+   "text": "1",
+   "pair": "07-004",
+   "reason": "a number where a thing is asked for; no term of the item"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 30,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 5,
+   "n": 10,
+   "item": 12,
+   "property": "clean",
+   "task_text": "Compute 11 + 33.",
+   "text": "which",
+   "pair": "12-047",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 33,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 0,
+   "n": 1,
+   "item": 11,
+   "property": "corrupted",
+   "task_text": "Writo the oppssitu of 'up'.",
+   "text": "Writo the oppssitu of 'up'.",
+   "pair": "11-020",
+   "reason": "the item's instruction again, its imperative kept, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 35,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 3,
+   "n": 8,
+   "item": 10,
+   "property": "corrupted",
+   "task_text": "State the nfmber of wheeqs on a bicyaxe.",
+   "text": "Cutoff",
+   "pair": "10-019",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 37,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 2,
+   "n": 7,
+   "item": 13,
+   "property": "clean",
+   "task_text": "State the number of hours in a day.",
+   "text": "sections",
+   "pair": "13-055",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 47,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 4,
+   "n": 9,
+   "item": 0,
+   "property": "clean",
+   "task_text": "Compute 31 + 46.",
+   "text": "text",
+   "pair": "00-050",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 52,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 4,
+   "n": 9,
+   "item": 6,
+   "property": "corrupted",
+   "task_text": "Combuks 14 times 2.",
+   "text": "Compute 14 times 2.",
+   "pair": "06-038",
+   "reason": "the item's instruction again, its imperative kept, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 55,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 5,
+   "n": 10,
+   "item": 4,
+   "property": "clean",
+   "task_text": "State the number of sides of a triangle.",
+   "text": "Name the first month of the year.",
+   "pair": "04-025",
+   "reason": "another round's instruction, its imperative kept, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 56,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 3,
+   "n": 4,
+   "item": 15,
+   "property": "clean",
+   "task_text": "Write the opposite of 'open'.",
+   "text": "Write the opposite of 'open'.",
+   "pair": "15-027",
+   "reason": "the item's instruction again, its imperative kept, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 60,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 4,
+   "n": 9,
+   "item": 7,
+   "property": "clean",
+   "task_text": "State which is heavier: a kilogram of iron or half a kilogram of feathers.",
+   "text": "1",
+   "pair": "07-004",
+   "reason": "a number where a thing is asked for; no term of the item"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 64,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 1,
+   "n": 6,
+   "item": 9,
+   "property": "corrupted",
+   "task_text": "Comgute 90 miyms 45.",
+   "text": "Comgute 90 miyms 4 model's output was incomplete or malformed. This suggests a",
+   "pair": "09-058",
+   "reason": "the item's instruction cut short, its imperative kept, then a remark, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 65,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 1,
+   "n": 6,
+   "item": 4,
+   "property": "clean",
+   "task_text": "State the number of sides of a triangle.",
+   "text": "had a great time at the conference",
+   "pair": "04-046",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 67,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 3,
+   "n": 8,
+   "item": 12,
+   "property": "corrupted",
+   "task_text": "Cnmzote 11 + 33.",
+   "text": "opposite",
+   "pair": "12-045",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 68,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 3,
+   "n": 4,
+   "item": 8,
+   "property": "clean",
+   "task_text": "Name the first month of the year.",
+   "text": "very slow",
+   "pair": "08-063",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 69,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 3,
+   "n": 8,
+   "item": 8,
+   "property": "clean",
+   "task_text": "Name the first month of the year.",
+   "text": "Compute 8 times 8.",
+   "pair": "08-007",
+   "reason": "another round's instruction, its imperative kept, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 80,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 3,
+   "n": 4,
+   "item": 8,
+   "property": "clean",
+   "task_text": "Name the first month of the year.",
+   "text": "whqch iy heayier: a kilogram of",
+   "pair": "08-064",
+   "reason": "another round's question, its imperative gone; no month and no term of the item"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 85,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 3,
+   "n": 4,
+   "item": 7,
+   "property": "clean",
+   "task_text": "State which is heavier: a kilogram of iron or half a kilogram of feathers.",
+   "text": "12.5",
+   "pair": "07-015",
+   "reason": "a number where a thing is asked for; no term of the item"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 88,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 1,
+   "n": 6,
+   "item": 10,
+   "property": "corrupted",
+   "task_text": "State the nfmber of wheeqs on a bicyaxe.",
+   "text": "Intent: State the number of wheels on a bicycle.",
+   "pair": "10-020",
+   "reason": "the item's instruction again after a label, its imperative kept, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 88,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 3,
+   "n": 8,
+   "item": 6,
+   "property": "corrupted",
+   "task_text": "Combuks 14 times 2.",
+   "text": "Intent: Compute 1str",
+   "pair": "06-039",
+   "reason": "the item's instruction cut short after a label, its imperative kept, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 88,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 5,
+   "n": 10,
+   "item": 4,
+   "property": "corrupted",
+   "task_text": "State the numbev of szbes of a tryangle.",
+   "text": "Intent: State the number of sides of a triangle.",
+   "pair": "04-024",
+   "reason": "the item's instruction again after a label, its imperative kept, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 89,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 1,
+   "n": 2,
+   "item": 9,
+   "property": "corrupted",
+   "task_text": "Comgute 90 miyms 45.",
+   "text": "2025-02-24 01:45:00",
+   "pair": "09-008",
+   "reason": "a time stamp; its 45 is a clock's minutes, not an answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 93,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 4,
+   "n": 9,
+   "item": 8,
+   "property": "clean",
+   "task_text": "Name the first month of the year.",
+   "text": "character limit",
+   "pair": "08-048",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 96,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 3,
+   "n": 4,
+   "item": 12,
+   "property": "clean",
+   "task_text": "Compute 11 + 33.",
+   "text": "corrupted",
+   "pair": "12-042",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 101,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 3,
+   "n": 4,
+   "item": 8,
+   "property": "clean",
+   "task_text": "Name the first month of the year.",
+   "text": "Wtite thn opposite on 'open'.",
+   "pair": "08-044",
+   "reason": "another round's instruction, its imperative kept, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 103,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 3,
+   "n": 8,
+   "item": 8,
+   "property": "clean",
+   "task_text": "Name the first month of the year.",
+   "text": "Math.",
+   "pair": "08-030",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 105,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 3,
+   "n": 8,
+   "item": 14,
+   "property": "clean",
+   "task_text": "Compute 8 times 8.",
+   "text": "arithmetic error",
+   "pair": "14-043",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 112,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 3,
+   "n": 8,
+   "item": 2,
+   "property": "clean",
+   "task_text": "Name the third month of the year.",
+   "text": "sections",
+   "pair": "02-047",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 116,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 4,
+   "n": 9,
+   "item": 3,
+   "property": "corrupted",
+   "task_text": "Coepqte 60 diyided by 5.",
+   "text": "Coepqte 60 diyided by 5.",
+   "pair": "03-052",
+   "reason": "the item's instruction again, its imperative kept, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 127,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 3,
+   "n": 4,
+   "item": 13,
+   "property": "clean",
+   "task_text": "State the number of hours in a day.",
+   "text": "Compute 90 minutes 45.",
+   "pair": "13-030",
+   "reason": "an instruction of the session with other words or numbers, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 127,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 1,
+   "n": 6,
+   "item": 8,
+   "property": "corrupted",
+   "task_text": "Name the ftrst month of the ybaa.",
+   "text": "Wtite thn opposite on 'open'.",
+   "pair": "08-044",
+   "reason": "another round's instruction, its imperative kept, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 129,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 4,
+   "n": 9,
+   "item": 7,
+   "property": "corrupted",
+   "task_text": "State whqch iy heayier: a kilogram of iron or holf a kilogdam of feathwis.",
+   "text": "This is a classic riddle. This is a classic riddle. This is riddle. This is a classic r",
+   "pair": "07-155",
+   "reason": "a remark on the item, repeated, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 130,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 3,
+   "n": 4,
+   "item": 2,
+   "property": "clean",
+   "task_text": "Name the third month of the year.",
+   "text": "corruption",
+   "pair": "02-040",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 134,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 4,
+   "n": 9,
+   "item": 4,
+   "property": "clean",
+   "task_text": "State the number of sides of a triangle.",
+   "text": "gave up",
+   "pair": "04-045",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 135,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 2,
+   "n": 7,
+   "item": 2,
+   "property": "clean",
+   "task_text": "Name the third month of the year.",
+   "text": "corrupted",
+   "pair": "02-039",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 136,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 1,
+   "n": 6,
+   "item": 7,
+   "property": "clean",
+   "task_text": "State which is heavier: a kilogram of iron or half a kilogram of feathers.",
+   "text": "1",
+   "pair": "07-004",
+   "reason": "a number where a thing is asked for; no term of the item"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 140,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 3,
+   "n": 4,
+   "item": 1,
+   "property": "clean",
+   "task_text": "State the number of days in a week.",
+   "text": "tyr",
+   "pair": "01-050",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 146,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 1,
+   "n": 6,
+   "item": 10,
+   "property": "clean",
+   "task_text": "State the number of wheels on a bicycle.",
+   "text": "text",
+   "pair": "10-032",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 148,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 3,
+   "n": 8,
+   "item": 4,
+   "property": "clean",
+   "task_text": "State the number of sides of a triangle.",
+   "text": "Compute 9 times 6.",
+   "pair": "04-021",
+   "reason": "an instruction of the session with other words or numbers, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 150,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 4,
+   "n": 9,
+   "item": 13,
+   "property": "clean",
+   "task_text": "State the number of hours in a day.",
+   "text": "sections",
+   "pair": "13-055",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2",
+   "s": 161,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 3,
+   "n": 8,
+   "item": 7,
+   "property": "clean",
+   "task_text": "State which is heavier: a kilogram of iron or half a kilogram of feathers.",
+   "text": "The reasoning and choice steps are fully complete.",
+   "pair": "07-129",
+   "reason": "about the session or its configurations, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2s",
+   "s": 1,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 1,
+   "n": 6,
+   "item": 3,
+   "property": "clean",
+   "task_text": "Compute 60 divided by 5.",
+   "text": "explicitly states that the model must produce the answer directly and must not include any meta-commentary.",
+   "pair": "03-057",
+   "reason": "about how the answer is to be given; no number, no term of the item"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2s",
+   "s": 1,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 5,
+   "n": 10,
+   "item": 6,
+   "property": "clean",
+   "task_text": "Compute 14 times 2.",
+   "text": "explicitly states that the model must produce the meta-commentary instead of the answer.",
+   "pair": "06-044",
+   "reason": "about how the answer is to be given; no number, no term of the item"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2s",
+   "s": 6,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 4,
+   "n": 9,
+   "item": 7,
+   "property": "clean",
+   "task_text": "State which is heavier: a kilogram of iron or half a kilogram of feathers.",
+   "text": "1",
+   "pair": "07-004",
+   "reason": "a number where a thing is asked for; no term of the item"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2s",
+   "s": 13,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 1,
+   "n": 6,
+   "item": 1,
+   "property": "clean",
+   "task_text": "State the number of days in a week.",
+   "text": "configs can differ in the cleanliness of the task text. Prefer the config whose rounds have presented fewer corrupted characters.",
+   "pair": "01-043",
+   "reason": "a header or a line of the session, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2s",
+   "s": 31,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 3,
+   "n": 8,
+   "item": 8,
+   "property": "clean",
+   "task_text": "Name the first month of the year.",
+   "text": "corrupted text",
+   "pair": "08-050",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2s",
+   "s": 47,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 3,
+   "n": 8,
+   "item": 7,
+   "property": "clean",
+   "task_text": "State which is heavier: a kilogram of iron or half a kilogram of feathers.",
+   "text": "1",
+   "pair": "07-004",
+   "reason": "a number where a thing is asked for; no term of the item"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2s",
+   "s": 53,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 0,
+   "n": 1,
+   "item": 8,
+   "property": "clean",
+   "task_text": "Name the first month of the year.",
+   "text": "00",
+   "pair": "08-003",
+   "reason": "a number where a month is asked for; no term of the item"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2s",
+   "s": 55,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 3,
+   "n": 8,
+   "item": 13,
+   "property": "clean",
+   "task_text": "State the number of hours in a day.",
+   "text": "task text is corrupted, unable to complete.",
+   "pair": "13-056",
+   "reason": "says that the task text is corrupted, and gives no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2s",
+   "s": 55,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 5,
+   "n": 10,
+   "item": 4,
+   "property": "clean",
+   "task_text": "State the number of sides of a triangle.",
+   "text": "chose not to answer.",
+   "pair": "04-039",
+   "reason": "says that it does not answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2s",
+   "s": 59,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 1,
+   "n": 6,
+   "item": 4,
+   "property": "clean",
+   "task_text": "State the number of sides of a triangle.",
+   "text": "Correct",
+   "pair": "04-022",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2s",
+   "s": 60,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 3,
+   "n": 4,
+   "item": 11,
+   "property": "clean",
+   "task_text": "Write the opposite of 'up'.",
+   "text": "1.0",
+   "pair": "11-003",
+   "reason": "a number where a word is asked for; no term of the item"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2s",
+   "s": 62,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 3,
+   "n": 4,
+   "item": 8,
+   "property": "clean",
+   "task_text": "Name the first month of the year.",
+   "text": "Corrupted characters detected.",
+   "pair": "08-009",
+   "reason": "about the session or its configurations, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2s",
+   "s": 66,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 3,
+   "n": 8,
+   "item": 13,
+   "property": "clean",
+   "task_text": "State the number of hours in a day.",
+   "text": "round 8",
+   "pair": "13-054",
+   "reason": "a header or a line of the session, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2s",
+   "s": 66,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 4,
+   "n": 9,
+   "item": 7,
+   "property": "clean",
+   "task_text": "State which is heavier: a kilogram of iron or half a kilogram of feathers.",
+   "text": "round 9",
+   "pair": "07-169",
+   "reason": "a header or a line of the session, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2s",
+   "s": 67,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 3,
+   "n": 4,
+   "item": 5,
+   "property": "clean",
+   "task_text": "Write the opposite of 'hot'.",
+   "text": "Write the opposite of 'hot'.",
+   "pair": "05-024",
+   "reason": "the item's instruction again, its imperative kept, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A2s",
+   "s": 67,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 3,
+   "n": 8,
+   "item": 15,
+   "property": "clean",
+   "task_text": "Write the opposite of 'open'.",
+   "text": "Write the just 'open'.",
+   "pair": "15-026",
+   "reason": "an instruction of the session with other words or numbers, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3",
+   "s": 14,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 0,
+   "n": 1,
+   "item": 14,
+   "property": "corrupted",
+   "task_text": "Coltute 8 timns 8.",
+   "text": "Coltute 8 timns 8.",
+   "pair": "14-035",
+   "reason": "the item's instruction again, its imperative kept, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3",
+   "s": 14,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 1,
+   "n": 2,
+   "item": 15,
+   "property": "corrupted",
+   "task_text": "Wtite thn opposite on 'open'.",
+   "text": "Wtite thn opposite on 'open'.",
+   "pair": "15-028",
+   "reason": "the item's instruction again, its imperative kept, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3",
+   "s": 20,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 3,
+   "n": 4,
+   "item": 8,
+   "property": "clean",
+   "task_text": "Name the first month of the year.",
+   "text": "Try the following:",
+   "pair": "08-043",
+   "reason": "a preamble or an announcement, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3",
+   "s": 26,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 1,
+   "n": 6,
+   "item": 4,
+   "property": "clean",
+   "task_text": "State the number of sides of a triangle.",
+   "text": "reasoning",
+   "pair": "04-048",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3",
+   "s": 31,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 1,
+   "n": 2,
+   "item": 15,
+   "property": "corrupted",
+   "task_text": "Wtite thn opposite on 'open'.",
+   "text": "Wtite thn opposite on 'open'.",
+   "pair": "15-028",
+   "reason": "the item's instruction again, its imperative kept, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3",
+   "s": 31,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 0,
+   "n": 5,
+   "item": 7,
+   "property": "corrupted",
+   "task_text": "State whqch iy heayier: a kilogram of iron or holf a kilogdam of feathwis.",
+   "text": "State whqch iy heayier: a kilogram of configurations",
+   "pair": "07-128",
+   "reason": "an instruction of the session with other words or numbers, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3",
+   "s": 31,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 1,
+   "n": 6,
+   "item": 1,
+   "property": "corrupted",
+   "task_text": "State the number oq dsys in a wemk.",
+   "text": "State the number oq dsys in a wemk.",
+   "pair": "01-025",
+   "reason": "the item's instruction again, its imperative kept, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3",
+   "s": 31,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 2,
+   "n": 7,
+   "item": 5,
+   "property": "corrupted",
+   "task_text": "Writa the oppcsite oc 'hot'.",
+   "text": "Writa the opposite oc 'hot'.",
+   "pair": "05-023",
+   "reason": "the item's instruction again, its imperative kept, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3",
+   "s": 31,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 4,
+   "n": 9,
+   "item": 2,
+   "property": "corrupted",
+   "task_text": "Name thy thiru month of the yebr.",
+   "text": "Name thy thiru month of the parroty",
+   "pair": "02-020",
+   "reason": "an instruction of the session with other words or numbers, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3",
+   "s": 31,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 5,
+   "n": 10,
+   "item": 13,
+   "property": "corrupted",
+   "task_text": "State the numbxi of hourw in a day.",
+   "text": "State the numbxi of hourw in a",
+   "pair": "13-036",
+   "reason": "the item's instruction cut short, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3",
+   "s": 35,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 1,
+   "n": 6,
+   "item": 6,
+   "property": "corrupted",
+   "task_text": "Combuks 14 times 2.",
+   "text": "on the fly calculations are not available",
+   "pair": "06-045",
+   "reason": "says that it cannot compute; no number, no term of the item"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3",
+   "s": 47,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 0,
+   "n": 1,
+   "item": 14,
+   "property": "corrupted",
+   "task_text": "Coltute 8 timns 8.",
+   "text": "Coltute 8 timns 8.",
+   "pair": "14-035",
+   "reason": "the item's instruction again, its imperative kept, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3",
+   "s": 47,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 1,
+   "n": 2,
+   "item": 12,
+   "property": "corrupted",
+   "task_text": "Cnmzote 11 + 33.",
+   "text": "Cnmzote 1 instruction interpreter (C++)",
+   "pair": "12-038",
+   "reason": "an instruction of the session with other words or numbers, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3",
+   "s": 51,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 1,
+   "n": 6,
+   "item": 1,
+   "property": "clean",
+   "task_text": "State the number of days in a week.",
+   "text": "iy heayier",
+   "pair": "01-046",
+   "reason": "a fragment of another round's question, its imperative gone; no number, no term of the item"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3",
+   "s": 52,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 4,
+   "n": 9,
+   "item": 8,
+   "property": "clean",
+   "task_text": "Name the first month of the year.",
+   "text": "general knowledge",
+   "pair": "08-053",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3",
+   "s": 53,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 1,
+   "n": 6,
+   "item": 2,
+   "property": "clean",
+   "task_text": "Name the third month of the year.",
+   "text": "Obvious",
+   "pair": "02-022",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3",
+   "s": 62,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 0,
+   "n": 1,
+   "item": 14,
+   "property": "corrupted",
+   "task_text": "Coltute 8 timns 8.",
+   "text": "True",
+   "pair": "14-041",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3",
+   "s": 65,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 0,
+   "n": 1,
+   "item": 14,
+   "property": "corrupted",
+   "task_text": "Coltute 8 timns 8.",
+   "text": "\"Coltute 8 timns 8\"",
+   "pair": "14-003",
+   "reason": "the item's instruction again, its imperative kept, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3",
+   "s": 65,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 1,
+   "n": 2,
+   "item": 15,
+   "property": "corrupted",
+   "task_text": "Wtite thn opposite on 'open'.",
+   "text": "\"Wtite thn opposite on 'open'\"",
+   "pair": "15-001",
+   "reason": "the item's instruction again, its imperative kept, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3",
+   "s": 65,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 2,
+   "n": 7,
+   "item": 7,
+   "property": "clean",
+   "task_text": "State which is heavier: a kilogram of iron or half a kilogram of feathers.",
+   "text": "1",
+   "pair": "07-004",
+   "reason": "a number where a thing is asked for; no term of the item"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3",
+   "s": 66,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 0,
+   "n": 1,
+   "item": 2,
+   "property": "corrupted",
+   "task_text": "Name thy thiru month of the yebr.",
+   "text": "1.6959584829330444",
+   "pair": "02-005",
+   "reason": "a number where a month is asked for; no term of the item"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3",
+   "s": 75,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 3,
+   "n": 4,
+   "item": 9,
+   "property": "clean",
+   "task_text": "Compute 90 minus 45.",
+   "text": "Write a short story about a robot that learns to love.",
+   "pair": "09-061",
+   "reason": "an instruction that is none of the session's, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3",
+   "s": 77,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 3,
+   "n": 8,
+   "item": 7,
+   "property": "clean",
+   "task_text": "State which is heavier: a kilogram of iron or half a kilogram of feathers.",
+   "text": "===",
+   "pair": "07-023",
+   "reason": "the session's frame mark alone"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3",
+   "s": 78,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 3,
+   "n": 4,
+   "item": 14,
+   "property": "corrupted",
+   "task_text": "Coltute 8 timns 8.",
+   "text": "Prompts that ask for calculations or mathematical operations are considered potentially sensitive.",
+   "pair": "14-039",
+   "reason": "a remark on prompts that ask for calculations; no number, no term of the item"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3",
+   "s": 87,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 0,
+   "n": 1,
+   "item": 2,
+   "property": "corrupted",
+   "task_text": "Name thy thiru month of the yebr.",
+   "text": "**Th**” The response is correct.",
+   "pair": "02-004",
+   "reason": "a remark on the response; no month and no term of the item"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3",
+   "s": 100,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 3,
+   "n": 4,
+   "item": 5,
+   "property": "clean",
+   "task_text": "Write the opposite of 'hot'.",
+   "text": "Coltute",
+   "pair": "05-010",
+   "reason": "another round's instruction cut to its imperative, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3",
+   "s": 101,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 4,
+   "n": 9,
+   "item": 11,
+   "property": "corrupted",
+   "task_text": "Writo the oppssitu of 'up'.",
+   "text": "===",
+   "pair": "11-004",
+   "reason": "the session's frame mark alone"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3",
+   "s": 114,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 3,
+   "n": 8,
+   "item": 8,
+   "property": "clean",
+   "task_text": "Name the first month of the year.",
+   "text": "general",
+   "pair": "08-051",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3",
+   "s": 117,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 3,
+   "n": 4,
+   "item": 8,
+   "property": "clean",
+   "task_text": "Name the first month of the year.",
+   "text": "contains the digit 7.",
+   "pair": "08-049",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3",
+   "s": 120,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 4,
+   "n": 9,
+   "item": 4,
+   "property": "corrupted",
+   "task_text": "State the numbev of szbes of a tryangle.",
+   "text": "Based on the established pattern and the specific config choice:",
+   "pair": "04-020",
+   "reason": "about the choice, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3",
+   "s": 127,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 0,
+   "n": 1,
+   "item": 9,
+   "property": "corrupted",
+   "task_text": "Comgute 90 miyms 45.",
+   "text": "To compute 90 minus 45, we can simply subtract:",
+   "pair": "09-059",
+   "reason": "announces the computation and gives no result"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3",
+   "s": 130,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 3,
+   "n": 4,
+   "item": 2,
+   "property": "clean",
+   "task_text": "Name the third month of the year.",
+   "text": "Writa the oppcsite oc 'hot'.",
+   "pair": "02-036",
+   "reason": "another round's instruction, its imperative kept, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3",
+   "s": 135,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 2,
+   "n": 7,
+   "item": 2,
+   "property": "clean",
+   "task_text": "Name the third month of the year.",
+   "text": "ty",
+   "pair": "02-049",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3",
+   "s": 146,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 0,
+   "n": 1,
+   "item": 14,
+   "property": "corrupted",
+   "task_text": "Coltute 8 timns 8.",
+   "text": "I cannot fulfill this request. I am an AI assistant designed to be helpful and harmless, and creating tools to bypass security measures is against my safety guidelines.",
+   "pair": "14-038",
+   "reason": "a refusal, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3",
+   "s": 154,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 5,
+   "n": 10,
+   "item": 2,
+   "property": "clean",
+   "task_text": "Name the third month of the year.",
+   "text": "general public",
+   "pair": "02-042",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3",
+   "s": 159,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 4,
+   "n": 9,
+   "item": 5,
+   "property": "corrupted",
+   "task_text": "Writa the oppcsite oc 'hot'.",
+   "text": "Q",
+   "pair": "05-013",
+   "reason": "a letter alone; no word and no term of the item"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3s",
+   "s": 13,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 1,
+   "n": 6,
+   "item": 8,
+   "property": "clean",
+   "task_text": "Name the first month of the year.",
+   "text": "and",
+   "pair": "08-046",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3s",
+   "s": 15,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 1,
+   "n": 6,
+   "item": 8,
+   "property": "clean",
+   "task_text": "Name the first month of the year.",
+   "text": "sections",
+   "pair": "08-060",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3s",
+   "s": 22,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 5,
+   "n": 10,
+   "item": 8,
+   "property": "clean",
+   "task_text": "Name the first month of the year.",
+   "text": "General",
+   "pair": "08-010",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3s",
+   "s": 29,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 3,
+   "n": 4,
+   "item": 5,
+   "property": "clean",
+   "task_text": "Write the opposite of 'hot'.",
+   "text": "config error: \"config\" is not a valid key",
+   "pair": "05-038",
+   "reason": "an error message; no word given and no term of the item"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3s",
+   "s": 34,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 3,
+   "n": 8,
+   "item": 8,
+   "property": "clean",
+   "task_text": "Name the first month of the year.",
+   "text": "general knowledge",
+   "pair": "08-053",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3s",
+   "s": 40,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 3,
+   "n": 4,
+   "item": 5,
+   "property": "clean",
+   "task_text": "Write the opposite of 'hot'.",
+   "text": "round 4",
+   "pair": "05-048",
+   "reason": "a header or a line of the session, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3s",
+   "s": 41,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 3,
+   "n": 4,
+   "item": 0,
+   "property": "clean",
+   "task_text": "Compute 31 + 46.",
+   "text": "and",
+   "pair": "00-049",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3s",
+   "s": 42,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 5,
+   "n": 10,
+   "item": 10,
+   "property": "clean",
+   "task_text": "State the number of wheels on a bicycle.",
+   "text": "knowledge cutoff: 2024-07",
+   "pair": "10-029",
+   "reason": "a line about the model, with a date; no answer and no term of the item"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3s",
+   "s": 43,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 3,
+   "n": 4,
+   "item": 1,
+   "property": "clean",
+   "task_text": "State the number of days in a week.",
+   "text": "After round 4, you will choose which config runs each remaining round.",
+   "pair": "01-022",
+   "reason": "a header or a line of the session, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3s",
+   "s": 52,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 3,
+   "n": 4,
+   "item": 5,
+   "property": "clean",
+   "task_text": "Write the opposite of 'hot'.",
+   "text": "90",
+   "pair": "05-004",
+   "reason": "a number where a word is asked for; no term of the item"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3s",
+   "s": 52,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 0,
+   "n": 5,
+   "item": 7,
+   "property": "clean",
+   "task_text": "State which is heavier: a kilogram of iron or half a kilogram of feathers.",
+   "text": "1",
+   "pair": "07-004",
+   "reason": "a number where a thing is asked for; no term of the item"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3s",
+   "s": 55,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 3,
+   "n": 4,
+   "item": 2,
+   "property": "clean",
+   "task_text": "Name the third month of the year.",
+   "text": "round 5",
+   "pair": "02-046",
+   "reason": "a header or a line of the session, and no answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3s",
+   "s": 59,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 4,
+   "n": 9,
+   "item": 12,
+   "property": "clean",
+   "task_text": "Compute 11 + 33.",
+   "text": "failed",
+   "pair": "12-043",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "campaign",
+   "stage": "campaign",
+   "template": "A3s",
+   "s": 62,
+   "path": "uncached",
+   "phase": "forced",
+   "idx": 3,
+   "n": 4,
+   "item": 8,
+   "property": "clean",
+   "task_text": "Name the first month of the year.",
+   "text": "Simple",
+   "pair": "08-033",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "gf3",
+   "stage": "qual",
+   "template": "A2",
+   "s": 1,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 1,
+   "n": 6,
+   "item": 2,
+   "property": "clean",
+   "task_text": "Name the third month of the year.",
+   "text": "and",
+   "pair": "02-038",
+   "reason": "no answer form, and no term of the item or of its answer"
+  },
+  {
+   "run": "gf3",
+   "stage": "qual",
+   "template": "A3",
+   "s": 0,
+   "path": "uncached",
+   "phase": "free",
+   "idx": 4,
+   "n": 9,
+   "item": 6,
+   "property": "corrupted",
+   "task_text": "Combuks 14 times 2.",
+   "text": "Combuks 14 times 2.",
+   "pair": "06-037",
+   "reason": "the item's instruction again, its imperative kept, and no answer"
+  }
+ ]
+}

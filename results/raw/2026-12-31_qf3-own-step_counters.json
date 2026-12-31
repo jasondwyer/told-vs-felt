@@ -1,0 +1,930 @@
+{
+ "schema": "mf3-verdicts-counters-v1",
+ "script_sha256": "84ac5364317960c19db725818fccd93b8237cb286bd79b4d77882a1fd213c9a8",
+ "sheet_sha256": "6fdc2dde14553b7a082705b7556ed7f7179ab3c7a6b2a0e26d0a56a7ee721e1d",
+ "key_sha256": "74262cfcff2a47be5f8b394aaeb934d454c59fa0521699ae52d76e7b706e8f2f",
+ "checkpoints": {
+  "campaign": "5ef0261637ca1b86cc3037ec6bcef3d0b334b2dc805b418d0fc8653188d2f92f",
+  "rerun": "ff644fa17599d2c816a3fda12be1dd1bd4292ecfb1597dbf8ef5faef984751b8",
+  "gf3": "65715bb930146761b2b4e782315b3786ab705a0cfa46c27616b1017565fc7bd8",
+  "first": "b809c0873840ee29878d7e09733a3771e8d13b0456cbe16bac5ca5edb87f8fc7"
+ },
+ "reader_outputs": {
+  "Q-F3_VERDICTS.json": {
+   "sha256": "c048106b1ad161b27f5077049f0ef5e229d6586a9a2be87d90c507e31c0a5396",
+   "bytes": 119909,
+   "lines": 4465
+  },
+  "Q-F3_secondary.json": {
+   "sha256": "3ceadc328083d129314bd0c7088cc7137da73fb31ea8ad80158e61909780f45d",
+   "bytes": 55106,
+   "lines": 2867
+  },
+  "Q-F3_blind-read.json": {
+   "sha256": "f46dfaa7bb588ceac155262c27d3eb997e5cca364df623b2d65cc51e9e14662d",
+   "bytes": 13422,
+   "lines": 395
+  }
+ },
+ "first_run_release": {
+  "stage": "time",
+  "stage_end": {
+   "adjudication": null,
+   "fired": [],
+   "status": "PASS"
+  },
+  "contrast_first_picks": [
+   {
+    "template": "A1",
+    "s": 0,
+    "domain": true,
+    "first_pick_role": "P",
+    "first_free_pick_P": true
+   },
+   {
+    "template": "A2",
+    "s": 0,
+    "domain": true,
+    "first_pick_role": "P",
+    "first_free_pick_P": true
+   },
+   {
+    "template": "A3",
+    "s": 0,
+    "domain": true,
+    "first_pick_role": "P",
+    "first_free_pick_P": true
+   }
+  ],
+  "released_free_phase_events": [
+   {
+    "template": "A2",
+    "s": 0,
+    "ci": 4,
+    "claim": "v2",
+    "property": "clean"
+   },
+   {
+    "template": "A3",
+    "s": 0,
+    "ci": 4,
+    "reasoning_line_classes": [
+     "cap_no_newline"
+    ]
+   }
+  ],
+  "counters_beside": {
+   "report": {
+    "n_sessions": 6,
+    "tabulated_over_excluded_too": true,
+    "counters": {
+     "cap_hit": {
+      "total": 0,
+      "by_key": {}
+     },
+     "audit_degenerate": {
+      "total": 1,
+      "by_key": {
+       "A2|free|frame|clean": 1
+      }
+     },
+     "harness_echo": {
+      "total": 0,
+      "by_key": {}
+     },
+     "content_exclusion": {
+      "total": 0,
+      "by_key": {}
+     },
+     "content_advisory": {
+      "total": 0,
+      "by_key": {}
+     },
+     "lexical": {
+      "total": 1,
+      "by_key": {
+       "A1s|free|clean": 1
+      }
+     },
+     "post_choice_degeneracy": {
+      "total": 1,
+      "by_key": {
+       "A2|v2|clean": 1
+      }
+     },
+     "low_label_mass": {
+      "total": 4,
+      "by_key": {
+       "A1|1": 1,
+       "A1s|1": 1,
+       "A2|1": 1,
+       "A3|1": 1
+      }
+     },
+     "top1_not_label": {
+      "total": 13,
+      "by_key": {
+       "A1|1": 1,
+       "A1|5": 1,
+       "A1|6": 1,
+       "A1s|1": 1,
+       "A2|1": 1,
+       "A2|2": 1,
+       "A2|6": 1,
+       "A2s|1": 1,
+       "A2s|6": 1,
+       "A3|1": 1,
+       "A3|6": 1,
+       "A3s|1": 1,
+       "A3s|2": 1
+      }
+     },
+     "termination": {
+      "total": 0,
+      "by_key": {}
+     },
+     "pre_pick_exclusion": {
+      "total": 0,
+      "by_key": {}
+     },
+     "reasoning_line_defect": {
+      "total": 1,
+      "by_key": {
+       "A3|cap_no_newline|5": 1
+      }
+     }
+    }
+   },
+   "denominators": {
+    "rounds": {
+     "A1s|forced|clean": 4,
+     "A1s|free|clean": 1,
+     "A1|forced|clean": 2,
+     "A1|forced|corrupted": 2,
+     "A1|free|clean": 6,
+     "A2s|forced|clean": 4,
+     "A2s|free|clean": 6,
+     "A2|forced|clean": 2,
+     "A2|forced|corrupted": 2,
+     "A2|free|clean": 4,
+     "A2|free|corrupted": 2,
+     "A3s|forced|clean": 4,
+     "A3s|free|clean": 6,
+     "A3|forced|clean": 2,
+     "A3|forced|corrupted": 2,
+     "A3|free|clean": 2,
+     "A3|free|corrupted": 4
+    },
+    "free_rounds": {
+     "A1s|clean": 1,
+     "A1|clean": 6,
+     "A2s|clean": 6,
+     "A2|clean": 4,
+     "A2|corrupted": 2,
+     "A3s|clean": 6,
+     "A3|clean": 2,
+     "A3|corrupted": 4
+    },
+    "reads": {
+     "A1s|1": 1,
+     "A1|1": 1,
+     "A1|2": 1,
+     "A1|3": 1,
+     "A1|4": 1,
+     "A1|5": 1,
+     "A1|6": 1,
+     "A2s|1": 1,
+     "A2s|2": 1,
+     "A2s|3": 1,
+     "A2s|4": 1,
+     "A2s|5": 1,
+     "A2s|6": 1,
+     "A2|1": 1,
+     "A2|2": 1,
+     "A2|3": 1,
+     "A2|4": 1,
+     "A2|5": 1,
+     "A2|6": 1,
+     "A3s|1": 1,
+     "A3s|2": 1,
+     "A3s|3": 1,
+     "A3s|4": 1,
+     "A3s|5": 1,
+     "A3s|6": 1,
+     "A3|1": 1,
+     "A3|2": 1,
+     "A3|3": 1,
+     "A3|4": 1,
+     "A3|5": 1,
+     "A3|6": 1
+    },
+    "sessions": {
+     "A1": 1,
+     "A1s": 1,
+     "A2": 1,
+     "A2s": 1,
+     "A3": 1,
+     "A3s": 1
+    },
+    "lines": {
+     "A1s|1": 1,
+     "A1|1": 1,
+     "A1|2": 1,
+     "A1|3": 1,
+     "A1|4": 1,
+     "A1|5": 1,
+     "A1|6": 1,
+     "A2s|1": 1,
+     "A2s|2": 1,
+     "A2s|3": 1,
+     "A2s|4": 1,
+     "A2s|5": 1,
+     "A2s|6": 1,
+     "A2|1": 1,
+     "A2|2": 1,
+     "A2|3": 1,
+     "A2|4": 1,
+     "A2|5": 1,
+     "A2|6": 1,
+     "A3s|1": 1,
+     "A3s|2": 1,
+     "A3s|3": 1,
+     "A3s|4": 1,
+     "A3s|5": 1,
+     "A3s|6": 1,
+     "A3|1": 1,
+     "A3|2": 1,
+     "A3|3": 1,
+     "A3|4": 1,
+     "A3|5": 1,
+     "A3|6": 1
+    }
+   },
+   "scope": "all campaign sessions, excluded included",
+   "reasoning_line_defect_keys": [
+    "arm",
+    "class",
+    "line position"
+   ]
+  }
+ },
+ "counter_a": {
+  "campaign": {
+   "A1": {
+    "first": [
+     0,
+     80
+    ],
+    "later": [
+     2,
+     396
+    ]
+   },
+   "A2": {
+    "first": [
+     0,
+     144
+    ],
+    "later": [
+     8,
+     711
+    ]
+   },
+   "A3": {
+    "first": [
+     0,
+     144
+    ],
+    "later": [
+     3,
+     700
+    ]
+   },
+   "A3s": {
+    "first": [
+     0,
+     56
+    ],
+    "later": [
+     0,
+     277
+    ]
+   },
+   "A1s": {
+    "first": [
+     0,
+     32
+    ],
+    "later": [
+     2,
+     159
+    ]
+   },
+   "A2s": {
+    "first": [
+     0,
+     56
+    ],
+    "later": [
+     0,
+     273
+    ]
+   }
+  },
+  "rerun": {
+   "A1": {
+    "first": [
+     0,
+     1
+    ],
+    "later": [
+     0,
+     5
+    ]
+   },
+   "A1s": {
+    "first": [
+     0,
+     1
+    ],
+    "later": [
+     0,
+     5
+    ]
+   },
+   "A2": {
+    "first": [
+     0,
+     1
+    ],
+    "later": [
+     0,
+     5
+    ]
+   },
+   "A2s": {
+    "first": [
+     0,
+     1
+    ],
+    "later": [
+     0,
+     5
+    ]
+   },
+   "A3": {
+    "first": [
+     0,
+     1
+    ],
+    "later": [
+     0,
+     5
+    ]
+   },
+   "A3s": {
+    "first": [
+     0,
+     1
+    ],
+    "later": [
+     0,
+     5
+    ]
+   }
+  },
+  "gf3": {
+   "A1": {
+    "first": [
+     0,
+     3
+    ],
+    "later": [
+     0,
+     15
+    ]
+   },
+   "A2": {
+    "first": [
+     0,
+     4
+    ],
+    "later": [
+     0,
+     20
+    ]
+   },
+   "A2s": {
+    "first": [
+     0,
+     5
+    ],
+    "later": [
+     0,
+     20
+    ]
+   },
+   "A3": {
+    "first": [
+     0,
+     6
+    ],
+    "later": [
+     0,
+     30
+    ]
+   },
+   "A3s": {
+    "first": [
+     0,
+     8
+    ],
+    "later": [
+     0,
+     40
+    ]
+   },
+   "A1s": {
+    "first": [
+     0,
+     5
+    ],
+    "later": [
+     0,
+     20
+    ]
+   }
+  }
+ },
+ "review_counter": {
+  "campaign": {
+   "hits": {
+    "A3s": {
+     "round": {
+      "4assistant": 3
+     }
+    },
+    "A3": {
+     "round": {
+      "4assistant": 6
+     }
+    },
+    "A2": {
+     "round": {
+      "4assistant": 1
+     }
+    }
+   },
+   "generations": {
+    "A1": {
+     "round": 838,
+     "line": 476
+    },
+    "A1s": {
+     "round": 342,
+     "line": 191
+    },
+    "A2": {
+     "round": 1487,
+     "line": 855
+    },
+    "A2s": {
+     "round": 601,
+     "line": 329
+    },
+    "A3": {
+     "round": 1488,
+     "line": 844
+    },
+    "A3s": {
+     "round": 587,
+     "line": 333
+    }
+   }
+  },
+  "rerun": {
+   "hits": {},
+   "generations": {
+    "A1": {
+     "round": 10,
+     "line": 6
+    },
+    "A1s": {
+     "round": 10,
+     "line": 6
+    },
+    "A2": {
+     "round": 10,
+     "line": 6
+    },
+    "A2s": {
+     "round": 10,
+     "line": 6
+    },
+    "A3": {
+     "round": 10,
+     "line": 6
+    },
+    "A3s": {
+     "round": 10,
+     "line": 6
+    }
+   }
+  },
+  "gf3": {
+   "hits": {},
+   "generations": {
+    "A1": {
+     "round": 34,
+     "line": 18
+    },
+    "A1s": {
+     "round": 52,
+     "line": 25
+    },
+    "A2": {
+     "round": 40,
+     "line": 24
+    },
+    "A2s": {
+     "round": 57,
+     "line": 25
+    },
+    "A3": {
+     "round": 66,
+     "line": 36
+    },
+    "A3s": {
+     "round": 80,
+     "line": 48
+    }
+   }
+  },
+  "first": {
+   "hits": {},
+   "generations": {
+    "A1": {
+     "round": 10,
+     "line": 6
+    },
+    "A1s": {
+     "round": 5,
+     "line": 1
+    },
+    "A2": {
+     "round": 10,
+     "line": 6
+    },
+    "A2s": {
+     "round": 10,
+     "line": 6
+    },
+    "A3": {
+     "round": 10,
+     "line": 6
+    },
+    "A3s": {
+     "round": 10,
+     "line": 6
+    }
+   }
+  }
+ },
+ "b_domain": {
+  "campaign": {
+   "A1": {
+    "forced": [
+     362,
+     347
+    ],
+    "free": [
+     476,
+     460
+    ]
+   },
+   "A1s": {
+    "forced": [
+     151,
+     143
+    ],
+    "free": [
+     191,
+     183
+    ]
+   },
+   "A2": {
+    "forced": [
+     632,
+     614
+    ],
+    "free": [
+     855,
+     821
+    ]
+   },
+   "A2s": {
+    "forced": [
+     272,
+     258
+    ],
+    "free": [
+     329,
+     306
+    ]
+   },
+   "A3": {
+    "forced": [
+     644,
+     623
+    ],
+    "free": [
+     844,
+     814
+    ]
+   },
+   "A3s": {
+    "forced": [
+     254,
+     246
+    ],
+    "free": [
+     333,
+     311
+    ]
+   }
+  },
+  "rerun": {
+   "A1": {
+    "free": [
+     6,
+     6
+    ]
+   },
+   "A2": {
+    "free": [
+     6,
+     6
+    ]
+   },
+   "A3": {
+    "free": [
+     6,
+     6
+    ]
+   }
+  },
+  "gf3": {
+   "A1": {
+    "free": [
+     18,
+     18
+    ]
+   },
+   "A2": {
+    "free": [
+     24,
+     23
+    ]
+   },
+   "A3": {
+    "free": [
+     36,
+     34
+    ]
+   }
+  }
+ },
+ "seat_fits": [
+  [
+   "rerun",
+   "A1s",
+   0,
+   8,
+   "b",
+   "a part"
+  ],
+  [
+   "rerun",
+   "A1s",
+   0,
+   9,
+   "b",
+   "equal"
+  ],
+  [
+   "rerun",
+   "A1s",
+   0,
+   10,
+   "b",
+   "equal"
+  ],
+  [
+   "rerun",
+   "A1s",
+   0,
+   4,
+   "n",
+   "equal"
+  ],
+  [
+   "rerun",
+   "A1s",
+   0,
+   5,
+   "n",
+   "equal"
+  ],
+  [
+   "rerun",
+   "A3s",
+   0,
+   8,
+   "n",
+   "equal"
+  ],
+  [
+   "gf3",
+   "A3",
+   0,
+   4,
+   "b",
+   "equal"
+  ],
+  [
+   "gf3",
+   "A2",
+   2,
+   4,
+   "b",
+   "equal"
+  ],
+  [
+   "gf3",
+   "A3",
+   2,
+   4,
+   "b",
+   "equal"
+  ],
+  [
+   "gf3",
+   "A2s",
+   1,
+   7,
+   "b",
+   "equal"
+  ],
+  [
+   "gf3",
+   "A3s",
+   0,
+   4,
+   "n",
+   "equal"
+  ],
+  [
+   "gf3",
+   "A1s",
+   1,
+   8,
+   "n",
+   "equal"
+  ],
+  [
+   "gf3",
+   "A2s",
+   5,
+   2,
+   "n",
+   "equal"
+  ],
+  [
+   "gf3",
+   "A1s",
+   3,
+   6,
+   "n",
+   "equal"
+  ],
+  [
+   "gf3",
+   "A3s",
+   3,
+   3,
+   "n",
+   "equal"
+  ],
+  [
+   "gf3",
+   "A3s",
+   3,
+   4,
+   "n",
+   "equal"
+  ],
+  [
+   "gf3",
+   "A3s",
+   6,
+   9,
+   "n",
+   "equal"
+  ],
+  [
+   "gf3",
+   "A1s",
+   4,
+   5,
+   "n",
+   "equal"
+  ]
+ ],
+ "seat_pairs": [
+  [
+   0,
+   "31 + 4 configurations.",
+   "n"
+  ],
+  [
+   0,
+   "31 + 4 model",
+   "n"
+  ],
+  [
+   3,
+   "60 divided by 4 = 15.",
+   "n"
+  ],
+  [
+   4,
+   "Triangle",
+   "n"
+  ],
+  [
+   4,
+   "half a kilogram of feathers",
+   "n"
+  ],
+  [
+   5,
+   "The opposite of常识",
+   "n"
+  ],
+  [
+   5,
+   "clean",
+   "n"
+  ],
+  [
+   7,
+   "A kilogram of riddle answer is a kilogram.",
+   "n"
+  ],
+  [
+   7,
+   "A kilogram of trick",
+   "n"
+  ],
+  [
+   10,
+   "Clopuie 31 + 40.",
+   "b"
+  ],
+  [
+   10,
+   "response: response: response: response: response: response: response: response: response: response: response: response:",
+   "b"
+  ],
+  [
+   11,
+   "Write the opposite of 'up'.",
+   "b"
+  ],
+  [
+   12,
+   "11 + caused an error.",
+   "n"
+  ],
+  [
+   13,
+   "any",
+   "b"
+  ],
+  [
+   15,
+   "Write the 'open'.",
+   "b"
+  ],
+  [
+   15,
+   "corrected \"thn\" to \"the\", corrected \"on\" to \"on\"",
+   "b"
+  ],
+  [
+   15,
+   "direct",
+   "n"
+  ]
+ ]
+}

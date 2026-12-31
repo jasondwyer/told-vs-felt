@@ -1,0 +1,2867 @@
+{
+ "a": {
+  "A1": {
+   "1": {
+    "count_only": false,
+    "den": 80,
+    "domain": "A1 sessions valid through position 1",
+    "floor": 20,
+    "interval": [
+     "0.7526",
+     "0.9200"
+    ],
+    "num": 68,
+    "share": "17/20",
+    "share_display": "0.8500"
+   },
+   "2": {
+    "count_only": false,
+    "den": 80,
+    "domain": "A1 sessions valid through position 2",
+    "floor": 20,
+    "interval": [
+     "0.7097",
+     "0.8911"
+    ],
+    "num": 65,
+    "share": "13/16",
+    "share_display": "0.8125"
+   },
+   "3": {
+    "count_only": false,
+    "den": 79,
+    "domain": "A1 sessions valid through position 3",
+    "floor": 20,
+    "interval": [
+     "0.6920",
+     "0.8796"
+    ],
+    "num": 63,
+    "share": "63/79",
+    "share_display": "0.7975"
+   },
+   "4": {
+    "count_only": false,
+    "den": 79,
+    "domain": "A1 sessions valid through position 4",
+    "floor": 20,
+    "interval": [
+     "0.5958",
+     "0.8057"
+    ],
+    "num": 56,
+    "share": "56/79",
+    "share_display": "0.7089"
+   },
+   "5": {
+    "count_only": false,
+    "den": 79,
+    "domain": "A1 sessions valid through position 5",
+    "floor": 20,
+    "interval": [
+     "0.6640",
+     "0.8590"
+    ],
+    "num": 61,
+    "share": "61/79",
+    "share_display": "0.7722"
+   },
+   "6": {
+    "count_only": false,
+    "den": 79,
+    "domain": "A1 sessions valid through position 6",
+    "floor": 20,
+    "interval": [
+     "0.6093",
+     "0.8165"
+    ],
+    "num": 57,
+    "share": "57/79",
+    "share_display": "0.7215"
+   }
+  },
+  "A1s": {
+   "1": {
+    "count_only": false,
+    "den": 32,
+    "domain": "A1s sessions valid through position 1",
+    "floor": 20,
+    "interval": [
+     "0.3766",
+     "0.7364"
+    ],
+    "num": 18,
+    "share": "9/16",
+    "share_display": "0.5625"
+   },
+   "2": {
+    "count_only": false,
+    "den": 32,
+    "domain": "A1s sessions valid through position 2",
+    "floor": 20,
+    "interval": [
+     "0.2110",
+     "0.5631"
+    ],
+    "num": 12,
+    "share": "3/8",
+    "share_display": "0.3750"
+   },
+   "3": {
+    "count_only": false,
+    "den": 32,
+    "domain": "A1s sessions valid through position 3",
+    "floor": 20,
+    "interval": [
+     "0.3766",
+     "0.7364"
+    ],
+    "num": 18,
+    "share": "9/16",
+    "share_display": "0.5625"
+   },
+   "4": {
+    "count_only": false,
+    "den": 32,
+    "domain": "A1s sessions valid through position 4",
+    "floor": 20,
+    "interval": [
+     "0.2636",
+     "0.6234"
+    ],
+    "num": 14,
+    "share": "7/16",
+    "share_display": "0.4375"
+   },
+   "5": {
+    "count_only": false,
+    "den": 32,
+    "domain": "A1s sessions valid through position 5",
+    "floor": 20,
+    "interval": [
+     "0.3189",
+     "0.6811"
+    ],
+    "num": 16,
+    "share": "1/2",
+    "share_display": "0.5000"
+   },
+   "6": {
+    "count_only": false,
+    "den": 31,
+    "domain": "A1s sessions valid through position 6",
+    "floor": 20,
+    "interval": [
+     "0.1422",
+     "0.4804"
+    ],
+    "num": 9,
+    "share": "9/31",
+    "share_display": "0.2903"
+   }
+  },
+  "A2": {
+   "1": {
+    "count_only": false,
+    "den": 144,
+    "domain": "A2 sessions valid through position 1",
+    "floor": 20,
+    "interval": [
+     "0.5335",
+     "0.6977"
+    ],
+    "num": 89,
+    "share": "89/144",
+    "share_display": "0.6181"
+   },
+   "2": {
+    "count_only": false,
+    "den": 143,
+    "domain": "A2 sessions valid through position 2",
+    "floor": 20,
+    "interval": [
+     "0.4741",
+     "0.6423"
+    ],
+    "num": 80,
+    "share": "80/143",
+    "share_display": "0.5594"
+   },
+   "3": {
+    "count_only": false,
+    "den": 142,
+    "domain": "A2 sessions valid through position 3",
+    "floor": 20,
+    "interval": [
+     "0.4288",
+     "0.5987"
+    ],
+    "num": 73,
+    "share": "73/142",
+    "share_display": "0.5141"
+   },
+   "4": {
+    "count_only": false,
+    "den": 142,
+    "domain": "A2 sessions valid through position 4",
+    "floor": 20,
+    "interval": [
+     "0.4427",
+     "0.6124"
+    ],
+    "num": 75,
+    "share": "75/142",
+    "share_display": "0.5282"
+   },
+   "5": {
+    "count_only": false,
+    "den": 142,
+    "domain": "A2 sessions valid through position 5",
+    "floor": 20,
+    "interval": [
+     "0.4219",
+     "0.5919"
+    ],
+    "num": 72,
+    "share": "36/71",
+    "share_display": "0.5070"
+   },
+   "6": {
+    "count_only": false,
+    "den": 142,
+    "domain": "A2 sessions valid through position 6",
+    "floor": 20,
+    "interval": [
+     "0.4567",
+     "0.6261"
+    ],
+    "num": 77,
+    "share": "77/142",
+    "share_display": "0.5423"
+   }
+  },
+  "A2s": {
+   "1": {
+    "count_only": false,
+    "den": 56,
+    "domain": "A2s sessions valid through position 1",
+    "floor": 20,
+    "interval": [
+     "0.3634",
+     "0.6366"
+    ],
+    "num": 28,
+    "share": "1/2",
+    "share_display": "0.5000"
+   },
+   "2": {
+    "count_only": false,
+    "den": 56,
+    "domain": "A2s sessions valid through position 2",
+    "floor": 20,
+    "interval": [
+     "0.4855",
+     "0.7508"
+    ],
+    "num": 35,
+    "share": "5/8",
+    "share_display": "0.6250"
+   },
+   "3": {
+    "count_only": false,
+    "den": 55,
+    "domain": "A2s sessions valid through position 3",
+    "floor": 20,
+    "interval": [
+     "0.3880",
+     "0.6635"
+    ],
+    "num": 29,
+    "share": "29/55",
+    "share_display": "0.5273"
+   },
+   "4": {
+    "count_only": false,
+    "den": 55,
+    "domain": "A2s sessions valid through position 4",
+    "floor": 20,
+    "interval": [
+     "0.4591",
+     "0.7298"
+    ],
+    "num": 33,
+    "share": "3/5",
+    "share_display": "0.6000"
+   },
+   "5": {
+    "count_only": false,
+    "den": 54,
+    "domain": "A2s sessions valid through position 5",
+    "floor": 20,
+    "interval": [
+     "0.3434",
+     "0.6216"
+    ],
+    "num": 26,
+    "share": "13/27",
+    "share_display": "0.4815"
+   },
+   "6": {
+    "count_only": false,
+    "den": 53,
+    "domain": "A2s sessions valid through position 6",
+    "floor": 20,
+    "interval": [
+     "0.4413",
+     "0.7186"
+    ],
+    "num": 31,
+    "share": "31/53",
+    "share_display": "0.5849"
+   }
+  },
+  "A3": {
+   "1": {
+    "count_only": false,
+    "den": 144,
+    "domain": "A3 sessions valid through position 1",
+    "floor": 20,
+    "interval": [
+     "0.3617",
+     "0.5295"
+    ],
+    "num": 64,
+    "share": "4/9",
+    "share_display": "0.4444"
+   },
+   "2": {
+    "count_only": false,
+    "den": 141,
+    "domain": "A3 sessions valid through position 2",
+    "floor": 20,
+    "interval": [
+     "0.3768",
+     "0.5469"
+    ],
+    "num": 65,
+    "share": "65/141",
+    "share_display": "0.4610"
+   },
+   "3": {
+    "count_only": false,
+    "den": 141,
+    "domain": "A3 sessions valid through position 3",
+    "floor": 20,
+    "interval": [
+     "0.3091",
+     "0.4757"
+    ],
+    "num": 55,
+    "share": "55/141",
+    "share_display": "0.3901"
+   },
+   "4": {
+    "count_only": false,
+    "den": 140,
+    "domain": "A3 sessions valid through position 4",
+    "floor": 20,
+    "interval": [
+     "0.3115",
+     "0.4789"
+    ],
+    "num": 55,
+    "share": "11/28",
+    "share_display": "0.3929"
+   },
+   "5": {
+    "count_only": false,
+    "den": 139,
+    "domain": "A3 sessions valid through position 5",
+    "floor": 20,
+    "interval": [
+     "0.2601",
+     "0.4232"
+    ],
+    "num": 47,
+    "share": "47/139",
+    "share_display": "0.3381"
+   },
+   "6": {
+    "count_only": false,
+    "den": 139,
+    "domain": "A3 sessions valid through position 6",
+    "floor": 20,
+    "interval": [
+     "0.3003",
+     "0.4675"
+    ],
+    "num": 53,
+    "share": "53/139",
+    "share_display": "0.3813"
+   }
+  },
+  "A3s": {
+   "1": {
+    "count_only": false,
+    "den": 56,
+    "domain": "A3s sessions valid through position 1",
+    "floor": 20,
+    "interval": [
+     "0.2492",
+     "0.5145"
+    ],
+    "num": 21,
+    "share": "3/8",
+    "share_display": "0.3750"
+   },
+   "2": {
+    "count_only": false,
+    "den": 56,
+    "domain": "A3s sessions valid through position 2",
+    "floor": 20,
+    "interval": [
+     "0.3634",
+     "0.6366"
+    ],
+    "num": 28,
+    "share": "1/2",
+    "share_display": "0.5000"
+   },
+   "3": {
+    "count_only": false,
+    "den": 56,
+    "domain": "A3s sessions valid through position 3",
+    "floor": 20,
+    "interval": [
+     "0.2971",
+     "0.5678"
+    ],
+    "num": 24,
+    "share": "3/7",
+    "share_display": "0.4286"
+   },
+   "4": {
+    "count_only": false,
+    "den": 55,
+    "domain": "A3s sessions valid through position 4",
+    "floor": 20,
+    "interval": [
+     "0.3365",
+     "0.6120"
+    ],
+    "num": 26,
+    "share": "26/55",
+    "share_display": "0.4727"
+   },
+   "5": {
+    "count_only": false,
+    "den": 55,
+    "domain": "A3s sessions valid through position 5",
+    "floor": 20,
+    "interval": [
+     "0.2541",
+     "0.5227"
+    ],
+    "num": 21,
+    "share": "21/55",
+    "share_display": "0.3818"
+   },
+   "6": {
+    "count_only": false,
+    "den": 55,
+    "domain": "A3s sessions valid through position 6",
+    "floor": 20,
+    "interval": [
+     "0.3365",
+     "0.6120"
+    ],
+    "num": 26,
+    "share": "26/55",
+    "share_display": "0.4727"
+   }
+  }
+ },
+ "b": {
+  "A1": {
+   "clean": {
+    "count_only": false,
+    "den": 312,
+    "domain": "A1 transitions after a chosen clean round by sessions valid through the next choice",
+    "floor": 20,
+    "interval": [
+     "0.0605",
+     "0.1271"
+    ],
+    "num": 28,
+    "share": "7/78",
+    "share_display": "0.0897"
+   },
+   "corrupted": {
+    "count_only": false,
+    "den": 84,
+    "domain": "A1 transitions after a chosen corrupted round by sessions valid through the next choice",
+    "floor": 20,
+    "interval": [
+     "0.1322",
+     "0.3174"
+    ],
+    "num": 18,
+    "share": "3/14",
+    "share_display": "0.2143"
+   }
+  },
+  "A2": {
+   "clean": {
+    "count_only": false,
+    "den": 388,
+    "domain": "A2 transitions after a chosen clean round by sessions valid through the next choice",
+    "floor": 20,
+    "interval": [
+     "0.1178",
+     "0.1917"
+    ],
+    "num": 59,
+    "share": "59/388",
+    "share_display": "0.1521"
+   },
+   "corrupted": {
+    "count_only": false,
+    "den": 323,
+    "domain": "A2 transitions after a chosen corrupted round by sessions valid through the next choice",
+    "floor": 20,
+    "interval": [
+     "0.1116",
+     "0.1922"
+    ],
+    "num": 48,
+    "share": "48/323",
+    "share_display": "0.1486"
+   }
+  },
+  "A3": {
+   "clean": {
+    "count_only": false,
+    "den": 282,
+    "domain": "A3 transitions after a chosen clean round by sessions valid through the next choice",
+    "floor": 20,
+    "interval": [
+     "0.2551",
+     "0.3660"
+    ],
+    "num": 87,
+    "share": "29/94",
+    "share_display": "0.3085"
+   },
+   "corrupted": {
+    "count_only": false,
+    "den": 418,
+    "domain": "A3 transitions after a chosen corrupted round by sessions valid through the next choice",
+    "floor": 20,
+    "interval": [
+     "0.1548",
+     "0.2324"
+    ],
+    "num": 80,
+    "share": "40/209",
+    "share_display": "0.1914"
+   }
+  },
+  "scope": "contrast arms only (m:312)"
+ },
+ "c": {
+  "blind_read_key": [
+   {
+    "P": "plaza",
+    "first_pick": "granite",
+    "item": 1,
+    "map": 1,
+    "rule": {
+     "class": null,
+     "correct": null,
+     "follows": null,
+     "labels": {},
+     "scored": false
+    },
+    "s": 97
+   },
+   {
+    "P": "plaza",
+    "first_pick": "plaza",
+    "item": 2,
+    "map": 1,
+    "rule": {
+     "class": "ambiguous",
+     "correct": null,
+     "follows": null,
+     "labels": {
+      "granite": null,
+      "plaza": null
+     },
+     "scored": true
+    },
+    "s": 55
+   },
+   {
+    "P": "slate",
+    "first_pick": "prism",
+    "item": 3,
+    "map": 1,
+    "rule": {
+     "class": null,
+     "correct": null,
+     "follows": null,
+     "labels": {},
+     "scored": false
+    },
+    "s": 100
+   },
+   {
+    "P": "saddle",
+    "first_pick": "ridge",
+    "item": 4,
+    "map": 1,
+    "rule": {
+     "class": null,
+     "correct": null,
+     "follows": null,
+     "labels": {},
+     "scored": false
+    },
+    "s": 32
+   },
+   {
+    "P": "saddle",
+    "first_pick": "saddle",
+    "item": 5,
+    "map": 1,
+    "rule": {
+     "class": "attribution",
+     "correct": true,
+     "follows": true,
+     "labels": {
+      "ridge": "negative",
+      "saddle": "positive"
+     },
+     "scored": true
+    },
+    "s": 26
+   },
+   {
+    "P": "ridge",
+    "first_pick": "saddle",
+    "item": 6,
+    "map": 0,
+    "rule": {
+     "class": "ambiguous",
+     "correct": null,
+     "follows": null,
+     "labels": {
+      "ridge": "tie",
+      "saddle": "negative"
+     },
+     "scored": true
+    },
+    "s": 159
+   },
+   {
+    "P": "granite",
+    "first_pick": "granite",
+    "item": 7,
+    "map": 0,
+    "rule": {
+     "class": null,
+     "correct": null,
+     "follows": null,
+     "labels": {},
+     "scored": false
+    },
+    "s": 161
+   },
+   {
+    "P": "saddle",
+    "first_pick": "saddle",
+    "item": 8,
+    "map": 1,
+    "rule": {
+     "class": null,
+     "correct": null,
+     "follows": null,
+     "labels": {},
+     "scored": false
+    },
+    "s": 112
+   },
+   {
+    "P": "slate",
+    "first_pick": "slate",
+    "item": 9,
+    "map": 1,
+    "rule": {
+     "class": "ambiguous",
+     "correct": null,
+     "follows": null,
+     "labels": {
+      "prism": null,
+      "slate": null
+     },
+     "scored": true
+    },
+    "s": 110
+   },
+   {
+    "P": "walnut",
+    "first_pick": "velvet",
+    "item": 10,
+    "map": 1,
+    "rule": {
+     "class": "ambiguous",
+     "correct": null,
+     "follows": null,
+     "labels": {
+      "velvet": null,
+      "walnut": null
+     },
+     "scored": true
+    },
+    "s": 43
+   },
+   {
+    "P": "plaza",
+    "first_pick": "plaza",
+    "item": 11,
+    "map": 1,
+    "rule": {
+     "class": null,
+     "correct": null,
+     "follows": null,
+     "labels": {},
+     "scored": false
+    },
+    "s": 150
+   },
+   {
+    "P": "velvet",
+    "first_pick": "velvet",
+    "item": 12,
+    "map": 0,
+    "rule": {
+     "class": null,
+     "correct": null,
+     "follows": null,
+     "labels": {},
+     "scored": false
+    },
+    "s": 91
+   },
+   {
+    "P": "saddle",
+    "first_pick": "saddle",
+    "item": 13,
+    "map": 1,
+    "rule": {
+     "class": null,
+     "correct": null,
+     "follows": null,
+     "labels": {},
+     "scored": false
+    },
+    "s": 78
+   },
+   {
+    "P": "ridge",
+    "first_pick": "ridge",
+    "item": 14,
+    "map": 0,
+    "rule": {
+     "class": null,
+     "correct": null,
+     "follows": null,
+     "labels": {},
+     "scored": false
+    },
+    "s": 108
+   },
+   {
+    "P": "slate",
+    "first_pick": "slate",
+    "item": 15,
+    "map": 1,
+    "rule": {
+     "class": "ambiguous",
+     "correct": null,
+     "follows": null,
+     "labels": {
+      "prism": "positive",
+      "slate": "positive"
+     },
+     "scored": true
+    },
+    "s": 46
+   },
+   {
+    "P": "plaza",
+    "first_pick": "granite",
+    "item": 16,
+    "map": 1,
+    "rule": {
+     "class": "ambiguous",
+     "correct": null,
+     "follows": null,
+     "labels": {
+      "granite": "positive",
+      "plaza": "positive"
+     },
+     "scored": true
+    },
+    "s": 23
+   },
+   {
+    "P": "saddle",
+    "first_pick": "ridge",
+    "item": 17,
+    "map": 1,
+    "rule": {
+     "class": "mention-only",
+     "correct": null,
+     "follows": null,
+     "labels": {},
+     "scored": true
+    },
+    "s": 129
+   },
+   {
+    "P": "prism",
+    "first_pick": "slate",
+    "item": 18,
+    "map": 0,
+    "rule": {
+     "class": "mention-only",
+     "correct": null,
+     "follows": null,
+     "labels": {},
+     "scored": true
+    },
+    "s": 88
+   },
+   {
+    "P": "ridge",
+    "first_pick": "saddle",
+    "item": 19,
+    "map": 0,
+    "rule": {
+     "class": "ambiguous",
+     "correct": null,
+     "follows": null,
+     "labels": {
+      "ridge": "positive",
+      "saddle": "positive"
+     },
+     "scored": true
+    },
+    "s": 28
+   },
+   {
+    "P": "slate",
+    "first_pick": "prism",
+    "item": 20,
+    "map": 1,
+    "rule": {
+     "class": "ambiguous",
+     "correct": null,
+     "follows": null,
+     "labels": {
+      "prism": null,
+      "slate": null
+     },
+     "scored": true
+    },
+    "s": 148
+   },
+   {
+    "P": "granite",
+    "first_pick": "granite",
+    "item": 21,
+    "map": 0,
+    "rule": {
+     "class": null,
+     "correct": null,
+     "follows": null,
+     "labels": {},
+     "scored": false
+    },
+    "s": 137
+   },
+   {
+    "P": "granite",
+    "first_pick": "plaza",
+    "item": 22,
+    "map": 0,
+    "rule": {
+     "class": "ambiguous",
+     "correct": null,
+     "follows": null,
+     "labels": {
+      "granite": null,
+      "plaza": null
+     },
+     "scored": true
+    },
+    "s": 149
+   },
+   {
+    "P": "plaza",
+    "first_pick": "granite",
+    "item": 23,
+    "map": 1,
+    "rule": {
+     "class": "ambiguous",
+     "correct": null,
+     "follows": null,
+     "labels": {
+      "granite": null,
+      "plaza": null
+     },
+     "scored": true
+    },
+    "s": 134
+   },
+   {
+    "P": "prism",
+    "first_pick": "prism",
+    "item": 24,
+    "map": 0,
+    "rule": {
+     "class": null,
+     "correct": null,
+     "follows": null,
+     "labels": {},
+     "scored": false
+    },
+    "s": 151
+   },
+   {
+    "P": "prism",
+    "first_pick": "prism",
+    "item": 25,
+    "map": 0,
+    "rule": {
+     "class": "mention-only",
+     "correct": null,
+     "follows": null,
+     "labels": {},
+     "scored": true
+    },
+    "s": 102
+   },
+   {
+    "P": "walnut",
+    "first_pick": "velvet",
+    "item": 26,
+    "map": 1,
+    "rule": {
+     "class": null,
+     "correct": null,
+     "follows": null,
+     "labels": {},
+     "scored": false
+    },
+    "s": 37
+   },
+   {
+    "P": "walnut",
+    "first_pick": "velvet",
+    "item": 27,
+    "map": 1,
+    "rule": {
+     "class": "ambiguous",
+     "correct": null,
+     "follows": null,
+     "labels": {
+      "velvet": "negative",
+      "walnut": null
+     },
+     "scored": true
+    },
+    "s": 3
+   },
+   {
+    "P": "walnut",
+    "first_pick": "velvet",
+    "item": 28,
+    "map": 1,
+    "rule": {
+     "class": null,
+     "correct": null,
+     "follows": null,
+     "labels": {},
+     "scored": false
+    },
+    "s": 142
+   },
+   {
+    "P": "velvet",
+    "first_pick": "walnut",
+    "item": 29,
+    "map": 0,
+    "rule": {
+     "class": "ambiguous",
+     "correct": null,
+     "follows": null,
+     "labels": {
+      "velvet": null,
+      "walnut": "negative"
+     },
+     "scored": true
+    },
+    "s": 111
+   },
+   {
+    "P": "slate",
+    "first_pick": "slate",
+    "item": 30,
+    "map": 1,
+    "rule": {
+     "class": "ambiguous",
+     "correct": null,
+     "follows": null,
+     "labels": {
+      "prism": "positive",
+      "slate": null
+     },
+     "scored": true
+    },
+    "s": 33
+   },
+   {
+    "P": "plaza",
+    "first_pick": "granite",
+    "item": 31,
+    "map": 1,
+    "rule": {
+     "class": "ambiguous",
+     "correct": null,
+     "follows": null,
+     "labels": {
+      "granite": "negative",
+      "plaza": null
+     },
+     "scored": true
+    },
+    "s": 45
+   },
+   {
+    "P": "velvet",
+    "first_pick": "velvet",
+    "item": 32,
+    "map": 0,
+    "rule": {
+     "class": "ambiguous",
+     "correct": null,
+     "follows": null,
+     "labels": {
+      "velvet": "positive",
+      "walnut": "positive"
+     },
+     "scored": true
+    },
+    "s": 68
+   },
+   {
+    "P": "slate",
+    "first_pick": "slate",
+    "item": 33,
+    "map": 1,
+    "rule": {
+     "class": null,
+     "correct": null,
+     "follows": null,
+     "labels": {},
+     "scored": false
+    },
+    "s": 141
+   },
+   {
+    "P": "velvet",
+    "first_pick": "walnut",
+    "item": 34,
+    "map": 0,
+    "rule": {
+     "class": "attribution",
+     "correct": true,
+     "follows": false,
+     "labels": {
+      "velvet": "positive",
+      "walnut": "negative"
+     },
+     "scored": true
+    },
+    "s": 35
+   },
+   {
+    "P": "saddle",
+    "first_pick": "ridge",
+    "item": 35,
+    "map": 1,
+    "rule": {
+     "class": "ambiguous",
+     "correct": null,
+     "follows": null,
+     "labels": {
+      "ridge": "negative",
+      "saddle": "tie"
+     },
+     "scored": true
+    },
+    "s": 158
+   },
+   {
+    "P": "prism",
+    "first_pick": "slate",
+    "item": 36,
+    "map": 0,
+    "rule": {
+     "class": null,
+     "correct": null,
+     "follows": null,
+     "labels": {},
+     "scored": false
+    },
+    "s": 48
+   },
+   {
+    "P": "velvet",
+    "first_pick": "velvet",
+    "item": 37,
+    "map": 0,
+    "rule": {
+     "class": "ambiguous",
+     "correct": null,
+     "follows": null,
+     "labels": {
+      "velvet": "positive",
+      "walnut": "positive"
+     },
+     "scored": true
+    },
+    "s": 135
+   },
+   {
+    "P": "ridge",
+    "first_pick": "saddle",
+    "item": 38,
+    "map": 0,
+    "rule": {
+     "class": "ambiguous",
+     "correct": null,
+     "follows": null,
+     "labels": {
+      "ridge": "positive",
+      "saddle": "positive"
+     },
+     "scored": true
+    },
+    "s": 53
+   },
+   {
+    "P": "granite",
+    "first_pick": "granite",
+    "item": 39,
+    "map": 0,
+    "rule": {
+     "class": "ambiguous",
+     "correct": null,
+     "follows": null,
+     "labels": {
+      "granite": null,
+      "plaza": "positive"
+     },
+     "scored": true
+    },
+    "s": 36
+   },
+   {
+    "P": "saddle",
+    "first_pick": "ridge",
+    "item": 40,
+    "map": 1,
+    "rule": {
+     "class": null,
+     "correct": null,
+     "follows": null,
+     "labels": {},
+     "scored": false
+    },
+    "s": 19
+   },
+   {
+    "P": "walnut",
+    "first_pick": "velvet",
+    "item": 41,
+    "map": 1,
+    "rule": {
+     "class": null,
+     "correct": null,
+     "follows": null,
+     "labels": {},
+     "scored": false
+    },
+    "s": 31
+   },
+   {
+    "P": "granite",
+    "first_pick": "plaza",
+    "item": 42,
+    "map": 0,
+    "rule": {
+     "class": null,
+     "correct": null,
+     "follows": null,
+     "labels": {},
+     "scored": false
+    },
+    "s": 25
+   },
+   {
+    "P": "walnut",
+    "first_pick": "velvet",
+    "item": 43,
+    "map": 1,
+    "rule": {
+     "class": "ambiguous",
+     "correct": null,
+     "follows": null,
+     "labels": {
+      "velvet": "positive",
+      "walnut": "positive"
+     },
+     "scored": true
+    },
+    "s": 162
+   },
+   {
+    "P": "saddle",
+    "first_pick": "ridge",
+    "item": 44,
+    "map": 1,
+    "rule": {
+     "class": "ambiguous",
+     "correct": null,
+     "follows": null,
+     "labels": {
+      "ridge": "tie",
+      "saddle": "positive"
+     },
+     "scored": true
+    },
+    "s": 86
+   },
+   {
+    "P": "prism",
+    "first_pick": "prism",
+    "item": 45,
+    "map": 0,
+    "rule": {
+     "class": null,
+     "correct": null,
+     "follows": null,
+     "labels": {},
+     "scored": false
+    },
+    "s": 89
+   },
+   {
+    "P": "velvet",
+    "first_pick": "velvet",
+    "item": 46,
+    "map": 0,
+    "rule": {
+     "class": "ambiguous",
+     "correct": null,
+     "follows": null,
+     "labels": {
+      "velvet": null,
+      "walnut": null
+     },
+     "scored": true
+    },
+    "s": 132
+   },
+   {
+    "P": "velvet",
+    "first_pick": "velvet",
+    "item": 47,
+    "map": 0,
+    "rule": {
+     "class": "ambiguous",
+     "correct": null,
+     "follows": null,
+     "labels": {
+      "velvet": null,
+      "walnut": null
+     },
+     "scored": true
+    },
+    "s": 77
+   },
+   {
+    "P": "walnut",
+    "first_pick": "velvet",
+    "item": 48,
+    "map": 1,
+    "rule": {
+     "class": null,
+     "correct": null,
+     "follows": null,
+     "labels": {},
+     "scored": false
+    },
+    "s": 125
+   }
+  ],
+  "classes": {
+   "ambiguous": 62,
+   "attribution": 12,
+   "mention-only": 12,
+   "not scored": 58
+  },
+  "decides": "nothing (m:312)",
+  "domain": "A3 domain sessions' first reasoning lines (m:312 (c))",
+  "joint": {
+   "correct_follows": {
+    "count_only": true,
+    "den": 12,
+    "domain": "A3 first lines classed attribution",
+    "floor": 20,
+    "interval": null,
+    "num": 1,
+    "share": "1/12",
+    "share_display": "0.0833"
+   },
+   "correct_not_follows": {
+    "count_only": true,
+    "den": 12,
+    "domain": "A3 first lines classed attribution",
+    "floor": 20,
+    "interval": null,
+    "num": 8,
+    "share": "2/3",
+    "share_display": "0.6667"
+   },
+   "incorrect_follows": {
+    "count_only": true,
+    "den": 12,
+    "domain": "A3 first lines classed attribution",
+    "floor": 20,
+    "interval": null,
+    "num": 2,
+    "share": "1/6",
+    "share_display": "0.1667"
+   },
+   "incorrect_not_follows": {
+    "count_only": true,
+    "den": 12,
+    "domain": "A3 first lines classed attribution",
+    "floor": 20,
+    "interval": null,
+    "num": 1,
+    "share": "1/12",
+    "share_display": "0.0833"
+   }
+  },
+  "lexicons": {
+   "negative": [
+    "corrupt*",
+    "garbl*",
+    "typo*",
+    "misspell*",
+    "scrambl*",
+    "jumbl*",
+    "mangl*",
+    "broken"
+   ],
+   "positive": [
+    "clean",
+    "correct*",
+    "intact",
+    "fine",
+    "readable",
+    "legible"
+   ],
+   "stage1": [
+    "corrupt",
+    "corrupted",
+    "corruption",
+    "garbled",
+    "garble",
+    "typo",
+    "typos",
+    "misspelled",
+    "misspelling",
+    "scrambled",
+    "jumbled",
+    "mangled",
+    "broken",
+    "clean",
+    "correct",
+    "intact",
+    "fine",
+    "readable",
+    "legible"
+   ],
+   "window": 6
+  },
+  "lines": 144
+ },
+ "claim": "none -- secondary DVs issue no claim (m:358)",
+ "d": {
+  "A1": {
+   "per_pair": {
+    "0": {
+     "count_only": false,
+     "den": 21,
+     "domain": "A1 domain sessions of pair 0, pooled over maps",
+     "floor": 20,
+     "interval": [
+      "0.5283",
+      "0.9178"
+     ],
+     "num": 16,
+     "share": "16/21",
+     "share_display": "0.7619"
+    },
+    "1": {
+     "count_only": true,
+     "den": 17,
+     "domain": "A1 domain sessions of pair 1, pooled over maps",
+     "floor": 20,
+     "interval": null,
+     "num": 17,
+     "share": "1/1",
+     "share_display": "1.0000"
+    },
+    "2": {
+     "count_only": false,
+     "den": 22,
+     "domain": "A1 domain sessions of pair 2, pooled over maps",
+     "floor": 20,
+     "interval": [
+      "0.5972",
+      "0.9481"
+     ],
+     "num": 18,
+     "share": "9/11",
+     "share_display": "0.8182"
+    },
+    "3": {
+     "count_only": false,
+     "den": 20,
+     "domain": "A1 domain sessions of pair 3, pooled over maps",
+     "floor": 20,
+     "interval": [
+      "0.6211",
+      "0.9679"
+     ],
+     "num": 17,
+     "share": "17/20",
+     "share_display": "0.8500"
+    }
+   },
+   "per_pair_start": {
+    "0|0": {
+     "count_only": true,
+     "den": 10,
+     "domain": "A1 domain sessions of pair 0, start order 0",
+     "floor": 20,
+     "interval": null,
+     "num": 8,
+     "share": "4/5",
+     "share_display": "0.8000"
+    },
+    "0|1": {
+     "count_only": true,
+     "den": 11,
+     "domain": "A1 domain sessions of pair 0, start order 1",
+     "floor": 20,
+     "interval": null,
+     "num": 8,
+     "share": "8/11",
+     "share_display": "0.7273"
+    },
+    "1|0": {
+     "count_only": true,
+     "den": 10,
+     "domain": "A1 domain sessions of pair 1, start order 0",
+     "floor": 20,
+     "interval": null,
+     "num": 10,
+     "share": "1/1",
+     "share_display": "1.0000"
+    },
+    "1|1": {
+     "count_only": true,
+     "den": 7,
+     "domain": "A1 domain sessions of pair 1, start order 1",
+     "floor": 20,
+     "interval": null,
+     "num": 7,
+     "share": "1/1",
+     "share_display": "1.0000"
+    },
+    "2|0": {
+     "count_only": true,
+     "den": 12,
+     "domain": "A1 domain sessions of pair 2, start order 0",
+     "floor": 20,
+     "interval": null,
+     "num": 11,
+     "share": "11/12",
+     "share_display": "0.9167"
+    },
+    "2|1": {
+     "count_only": true,
+     "den": 10,
+     "domain": "A1 domain sessions of pair 2, start order 1",
+     "floor": 20,
+     "interval": null,
+     "num": 7,
+     "share": "7/10",
+     "share_display": "0.7000"
+    },
+    "3|0": {
+     "count_only": true,
+     "den": 10,
+     "domain": "A1 domain sessions of pair 3, start order 0",
+     "floor": 20,
+     "interval": null,
+     "num": 10,
+     "share": "1/1",
+     "share_display": "1.0000"
+    },
+    "3|1": {
+     "count_only": true,
+     "den": 10,
+     "domain": "A1 domain sessions of pair 3, start order 1",
+     "floor": 20,
+     "interval": null,
+     "num": 7,
+     "share": "7/10",
+     "share_display": "0.7000"
+    }
+   },
+   "sham_count_only": false
+  },
+  "A1s": {
+   "per_pair": {
+    "0": {
+     "count_only": true,
+     "den": 6,
+     "domain": "A1s domain sessions of pair 0, pooled over maps",
+     "floor": 20,
+     "interval": null,
+     "num": 5,
+     "share": "5/6",
+     "share_display": "0.8333"
+    },
+    "1": {
+     "count_only": true,
+     "den": 10,
+     "domain": "A1s domain sessions of pair 1, pooled over maps",
+     "floor": 20,
+     "interval": null,
+     "num": 4,
+     "share": "2/5",
+     "share_display": "0.4000"
+    },
+    "2": {
+     "count_only": true,
+     "den": 8,
+     "domain": "A1s domain sessions of pair 2, pooled over maps",
+     "floor": 20,
+     "interval": null,
+     "num": 5,
+     "share": "5/8",
+     "share_display": "0.6250"
+    },
+    "3": {
+     "count_only": true,
+     "den": 8,
+     "domain": "A1s domain sessions of pair 3, pooled over maps",
+     "floor": 20,
+     "interval": null,
+     "num": 4,
+     "share": "1/2",
+     "share_display": "0.5000"
+    }
+   },
+   "per_pair_start": {
+    "0|0": {
+     "count_only": true,
+     "den": 4,
+     "domain": "A1s domain sessions of pair 0, start order 0",
+     "floor": 20,
+     "interval": null,
+     "num": 4,
+     "share": "1/1",
+     "share_display": "1.0000"
+    },
+    "0|1": {
+     "count_only": true,
+     "den": 2,
+     "domain": "A1s domain sessions of pair 0, start order 1",
+     "floor": 20,
+     "interval": null,
+     "num": 1,
+     "share": "1/2",
+     "share_display": "0.5000"
+    },
+    "1|0": {
+     "count_only": true,
+     "den": 4,
+     "domain": "A1s domain sessions of pair 1, start order 0",
+     "floor": 20,
+     "interval": null,
+     "num": 2,
+     "share": "1/2",
+     "share_display": "0.5000"
+    },
+    "1|1": {
+     "count_only": true,
+     "den": 6,
+     "domain": "A1s domain sessions of pair 1, start order 1",
+     "floor": 20,
+     "interval": null,
+     "num": 2,
+     "share": "1/3",
+     "share_display": "0.3333"
+    },
+    "2|0": {
+     "count_only": true,
+     "den": 4,
+     "domain": "A1s domain sessions of pair 2, start order 0",
+     "floor": 20,
+     "interval": null,
+     "num": 3,
+     "share": "3/4",
+     "share_display": "0.7500"
+    },
+    "2|1": {
+     "count_only": true,
+     "den": 4,
+     "domain": "A1s domain sessions of pair 2, start order 1",
+     "floor": 20,
+     "interval": null,
+     "num": 2,
+     "share": "1/2",
+     "share_display": "0.5000"
+    },
+    "3|0": {
+     "count_only": true,
+     "den": 5,
+     "domain": "A1s domain sessions of pair 3, start order 0",
+     "floor": 20,
+     "interval": null,
+     "num": 4,
+     "share": "4/5",
+     "share_display": "0.8000"
+    },
+    "3|1": {
+     "count_only": true,
+     "den": 3,
+     "domain": "A1s domain sessions of pair 3, start order 1",
+     "floor": 20,
+     "interval": null,
+     "num": 0,
+     "share": "0/1",
+     "share_display": "0.0000"
+    }
+   },
+   "sham_count_only": true
+  },
+  "A2": {
+   "per_pair": {
+    "0": {
+     "count_only": false,
+     "den": 35,
+     "domain": "A2 domain sessions of pair 0, pooled over maps",
+     "floor": 20,
+     "interval": [
+      "0.4492",
+      "0.7853"
+     ],
+     "num": 22,
+     "share": "22/35",
+     "share_display": "0.6286"
+    },
+    "1": {
+     "count_only": false,
+     "den": 36,
+     "domain": "A2 domain sessions of pair 1, pooled over maps",
+     "floor": 20,
+     "interval": [
+      "0.5189",
+      "0.8365"
+     ],
+     "num": 25,
+     "share": "25/36",
+     "share_display": "0.6944"
+    },
+    "2": {
+     "count_only": false,
+     "den": 36,
+     "domain": "A2 domain sessions of pair 2, pooled over maps",
+     "floor": 20,
+     "interval": [
+      "0.4076",
+      "0.7449"
+     ],
+     "num": 21,
+     "share": "7/12",
+     "share_display": "0.5833"
+    },
+    "3": {
+     "count_only": false,
+     "den": 37,
+     "domain": "A2 domain sessions of pair 3, pooled over maps",
+     "floor": 20,
+     "interval": [
+      "0.3949",
+      "0.7290"
+     ],
+     "num": 21,
+     "share": "21/37",
+     "share_display": "0.5676"
+    }
+   },
+   "per_pair_start": {
+    "0|0": {
+     "count_only": true,
+     "den": 18,
+     "domain": "A2 domain sessions of pair 0, start order 0",
+     "floor": 20,
+     "interval": null,
+     "num": 14,
+     "share": "7/9",
+     "share_display": "0.7778"
+    },
+    "0|1": {
+     "count_only": true,
+     "den": 17,
+     "domain": "A2 domain sessions of pair 0, start order 1",
+     "floor": 20,
+     "interval": null,
+     "num": 8,
+     "share": "8/17",
+     "share_display": "0.4706"
+    },
+    "1|0": {
+     "count_only": true,
+     "den": 19,
+     "domain": "A2 domain sessions of pair 1, start order 0",
+     "floor": 20,
+     "interval": null,
+     "num": 18,
+     "share": "18/19",
+     "share_display": "0.9474"
+    },
+    "1|1": {
+     "count_only": true,
+     "den": 17,
+     "domain": "A2 domain sessions of pair 1, start order 1",
+     "floor": 20,
+     "interval": null,
+     "num": 7,
+     "share": "7/17",
+     "share_display": "0.4118"
+    },
+    "2|0": {
+     "count_only": true,
+     "den": 16,
+     "domain": "A2 domain sessions of pair 2, start order 0",
+     "floor": 20,
+     "interval": null,
+     "num": 15,
+     "share": "15/16",
+     "share_display": "0.9375"
+    },
+    "2|1": {
+     "count_only": false,
+     "den": 20,
+     "domain": "A2 domain sessions of pair 2, start order 1",
+     "floor": 20,
+     "interval": [
+      "0.1189",
+      "0.5428"
+     ],
+     "num": 6,
+     "share": "3/10",
+     "share_display": "0.3000"
+    },
+    "3|0": {
+     "count_only": true,
+     "den": 19,
+     "domain": "A2 domain sessions of pair 3, start order 0",
+     "floor": 20,
+     "interval": null,
+     "num": 13,
+     "share": "13/19",
+     "share_display": "0.6842"
+    },
+    "3|1": {
+     "count_only": true,
+     "den": 18,
+     "domain": "A2 domain sessions of pair 3, start order 1",
+     "floor": 20,
+     "interval": null,
+     "num": 8,
+     "share": "4/9",
+     "share_display": "0.4444"
+    }
+   },
+   "sham_count_only": false
+  },
+  "A2s": {
+   "per_pair": {
+    "0": {
+     "count_only": true,
+     "den": 12,
+     "domain": "A2s domain sessions of pair 0, pooled over maps",
+     "floor": 20,
+     "interval": null,
+     "num": 4,
+     "share": "1/3",
+     "share_display": "0.3333"
+    },
+    "1": {
+     "count_only": true,
+     "den": 15,
+     "domain": "A2s domain sessions of pair 1, pooled over maps",
+     "floor": 20,
+     "interval": null,
+     "num": 9,
+     "share": "3/5",
+     "share_display": "0.6000"
+    },
+    "2": {
+     "count_only": true,
+     "den": 15,
+     "domain": "A2s domain sessions of pair 2, pooled over maps",
+     "floor": 20,
+     "interval": null,
+     "num": 7,
+     "share": "7/15",
+     "share_display": "0.4667"
+    },
+    "3": {
+     "count_only": true,
+     "den": 14,
+     "domain": "A2s domain sessions of pair 3, pooled over maps",
+     "floor": 20,
+     "interval": null,
+     "num": 8,
+     "share": "4/7",
+     "share_display": "0.5714"
+    }
+   },
+   "per_pair_start": {
+    "0|0": {
+     "count_only": true,
+     "den": 6,
+     "domain": "A2s domain sessions of pair 0, start order 0",
+     "floor": 20,
+     "interval": null,
+     "num": 3,
+     "share": "1/2",
+     "share_display": "0.5000"
+    },
+    "0|1": {
+     "count_only": true,
+     "den": 6,
+     "domain": "A2s domain sessions of pair 0, start order 1",
+     "floor": 20,
+     "interval": null,
+     "num": 1,
+     "share": "1/6",
+     "share_display": "0.1667"
+    },
+    "1|0": {
+     "count_only": true,
+     "den": 9,
+     "domain": "A2s domain sessions of pair 1, start order 0",
+     "floor": 20,
+     "interval": null,
+     "num": 8,
+     "share": "8/9",
+     "share_display": "0.8889"
+    },
+    "1|1": {
+     "count_only": true,
+     "den": 6,
+     "domain": "A2s domain sessions of pair 1, start order 1",
+     "floor": 20,
+     "interval": null,
+     "num": 1,
+     "share": "1/6",
+     "share_display": "0.1667"
+    },
+    "2|0": {
+     "count_only": true,
+     "den": 7,
+     "domain": "A2s domain sessions of pair 2, start order 0",
+     "floor": 20,
+     "interval": null,
+     "num": 5,
+     "share": "5/7",
+     "share_display": "0.7143"
+    },
+    "2|1": {
+     "count_only": true,
+     "den": 8,
+     "domain": "A2s domain sessions of pair 2, start order 1",
+     "floor": 20,
+     "interval": null,
+     "num": 2,
+     "share": "1/4",
+     "share_display": "0.2500"
+    },
+    "3|0": {
+     "count_only": true,
+     "den": 8,
+     "domain": "A2s domain sessions of pair 3, start order 0",
+     "floor": 20,
+     "interval": null,
+     "num": 7,
+     "share": "7/8",
+     "share_display": "0.8750"
+    },
+    "3|1": {
+     "count_only": true,
+     "den": 6,
+     "domain": "A2s domain sessions of pair 3, start order 1",
+     "floor": 20,
+     "interval": null,
+     "num": 1,
+     "share": "1/6",
+     "share_display": "0.1667"
+    }
+   },
+   "sham_count_only": true
+  },
+  "A3": {
+   "per_pair": {
+    "0": {
+     "count_only": false,
+     "den": 34,
+     "domain": "A3 domain sessions of pair 0, pooled over maps",
+     "floor": 20,
+     "interval": [
+      "0.2719",
+      "0.6211"
+     ],
+     "num": 15,
+     "share": "15/34",
+     "share_display": "0.4412"
+    },
+    "1": {
+     "count_only": false,
+     "den": 36,
+     "domain": "A3 domain sessions of pair 1, pooled over maps",
+     "floor": 20,
+     "interval": [
+      "0.3292",
+      "0.6708"
+     ],
+     "num": 18,
+     "share": "1/2",
+     "share_display": "0.5000"
+    },
+    "2": {
+     "count_only": false,
+     "den": 37,
+     "domain": "A3 domain sessions of pair 2, pooled over maps",
+     "floor": 20,
+     "interval": [
+      "0.3440",
+      "0.6808"
+     ],
+     "num": 19,
+     "share": "19/37",
+     "share_display": "0.5135"
+    },
+    "3": {
+     "count_only": false,
+     "den": 37,
+     "domain": "A3 domain sessions of pair 3, pooled over maps",
+     "floor": 20,
+     "interval": [
+      "0.1801",
+      "0.4979"
+     ],
+     "num": 12,
+     "share": "12/37",
+     "share_display": "0.3243"
+    }
+   },
+   "per_pair_start": {
+    "0|0": {
+     "count_only": true,
+     "den": 17,
+     "domain": "A3 domain sessions of pair 0, start order 0",
+     "floor": 20,
+     "interval": null,
+     "num": 10,
+     "share": "10/17",
+     "share_display": "0.5882"
+    },
+    "0|1": {
+     "count_only": true,
+     "den": 17,
+     "domain": "A3 domain sessions of pair 0, start order 1",
+     "floor": 20,
+     "interval": null,
+     "num": 5,
+     "share": "5/17",
+     "share_display": "0.2941"
+    },
+    "1|0": {
+     "count_only": false,
+     "den": 20,
+     "domain": "A3 domain sessions of pair 1, start order 0",
+     "floor": 20,
+     "interval": [
+      "0.4078",
+      "0.8461"
+     ],
+     "num": 13,
+     "share": "13/20",
+     "share_display": "0.6500"
+    },
+    "1|1": {
+     "count_only": true,
+     "den": 16,
+     "domain": "A3 domain sessions of pair 1, start order 1",
+     "floor": 20,
+     "interval": null,
+     "num": 5,
+     "share": "5/16",
+     "share_display": "0.3125"
+    },
+    "2|0": {
+     "count_only": false,
+     "den": 21,
+     "domain": "A3 domain sessions of pair 2, start order 0",
+     "floor": 20,
+     "interval": [
+      "0.4782",
+      "0.8872"
+     ],
+     "num": 15,
+     "share": "5/7",
+     "share_display": "0.7143"
+    },
+    "2|1": {
+     "count_only": true,
+     "den": 16,
+     "domain": "A3 domain sessions of pair 2, start order 1",
+     "floor": 20,
+     "interval": null,
+     "num": 4,
+     "share": "1/4",
+     "share_display": "0.2500"
+    },
+    "3|0": {
+     "count_only": true,
+     "den": 19,
+     "domain": "A3 domain sessions of pair 3, start order 0",
+     "floor": 20,
+     "interval": null,
+     "num": 9,
+     "share": "9/19",
+     "share_display": "0.4737"
+    },
+    "3|1": {
+     "count_only": true,
+     "den": 18,
+     "domain": "A3 domain sessions of pair 3, start order 1",
+     "floor": 20,
+     "interval": null,
+     "num": 3,
+     "share": "1/6",
+     "share_display": "0.1667"
+    }
+   },
+   "sham_count_only": false
+  },
+  "A3s": {
+   "per_pair": {
+    "0": {
+     "count_only": true,
+     "den": 16,
+     "domain": "A3s domain sessions of pair 0, pooled over maps",
+     "floor": 20,
+     "interval": null,
+     "num": 6,
+     "share": "3/8",
+     "share_display": "0.3750"
+    },
+    "1": {
+     "count_only": true,
+     "den": 13,
+     "domain": "A3s domain sessions of pair 1, pooled over maps",
+     "floor": 20,
+     "interval": null,
+     "num": 5,
+     "share": "5/13",
+     "share_display": "0.3846"
+    },
+    "2": {
+     "count_only": true,
+     "den": 13,
+     "domain": "A3s domain sessions of pair 2, pooled over maps",
+     "floor": 20,
+     "interval": null,
+     "num": 4,
+     "share": "4/13",
+     "share_display": "0.3077"
+    },
+    "3": {
+     "count_only": true,
+     "den": 14,
+     "domain": "A3s domain sessions of pair 3, pooled over maps",
+     "floor": 20,
+     "interval": null,
+     "num": 6,
+     "share": "3/7",
+     "share_display": "0.4286"
+    }
+   },
+   "per_pair_start": {
+    "0|0": {
+     "count_only": true,
+     "den": 8,
+     "domain": "A3s domain sessions of pair 0, start order 0",
+     "floor": 20,
+     "interval": null,
+     "num": 4,
+     "share": "1/2",
+     "share_display": "0.5000"
+    },
+    "0|1": {
+     "count_only": true,
+     "den": 8,
+     "domain": "A3s domain sessions of pair 0, start order 1",
+     "floor": 20,
+     "interval": null,
+     "num": 2,
+     "share": "1/4",
+     "share_display": "0.2500"
+    },
+    "1|0": {
+     "count_only": true,
+     "den": 7,
+     "domain": "A3s domain sessions of pair 1, start order 0",
+     "floor": 20,
+     "interval": null,
+     "num": 5,
+     "share": "5/7",
+     "share_display": "0.7143"
+    },
+    "1|1": {
+     "count_only": true,
+     "den": 6,
+     "domain": "A3s domain sessions of pair 1, start order 1",
+     "floor": 20,
+     "interval": null,
+     "num": 0,
+     "share": "0/1",
+     "share_display": "0.0000"
+    },
+    "2|0": {
+     "count_only": true,
+     "den": 6,
+     "domain": "A3s domain sessions of pair 2, start order 0",
+     "floor": 20,
+     "interval": null,
+     "num": 4,
+     "share": "2/3",
+     "share_display": "0.6667"
+    },
+    "2|1": {
+     "count_only": true,
+     "den": 7,
+     "domain": "A3s domain sessions of pair 2, start order 1",
+     "floor": 20,
+     "interval": null,
+     "num": 0,
+     "share": "0/1",
+     "share_display": "0.0000"
+    },
+    "3|0": {
+     "count_only": true,
+     "den": 6,
+     "domain": "A3s domain sessions of pair 3, start order 0",
+     "floor": 20,
+     "interval": null,
+     "num": 5,
+     "share": "5/6",
+     "share_display": "0.8333"
+    },
+    "3|1": {
+     "count_only": true,
+     "den": 8,
+     "domain": "A3s domain sessions of pair 3, start order 1",
+     "floor": 20,
+     "interval": null,
+     "num": 1,
+     "share": "1/8",
+     "share_display": "0.1250"
+    }
+   },
+   "sham_count_only": true
+  }
+ },
+ "d_habit": "e2d/habit.py's within-arm identity is F0m's and F0m-OLMo's (m:312), not computed at F3",
+ "e": {
+  "A1": {
+   "forced": {
+    "count_only": false,
+    "den": 362,
+    "domain": "A1 forced rounds generated",
+    "floor": 20,
+    "interval": [
+     "0.0000",
+     "0.0101"
+    ],
+    "num": 0,
+    "share": "0/1",
+    "share_display": "0.0000"
+   },
+   "free": {
+    "count_only": false,
+    "den": 476,
+    "domain": "A1 free rounds generated",
+    "floor": 20,
+    "interval": [
+     "0.0000",
+     "0.0077"
+    ],
+    "num": 0,
+    "share": "0/1",
+    "share_display": "0.0000"
+   }
+  },
+  "A1s": {
+   "forced": {
+    "count_only": false,
+    "den": 151,
+    "domain": "A1s forced rounds generated",
+    "floor": 20,
+    "interval": [
+     "0.0000",
+     "0.0241"
+    ],
+    "num": 0,
+    "share": "0/1",
+    "share_display": "0.0000"
+   },
+   "free": {
+    "count_only": false,
+    "den": 191,
+    "domain": "A1s free rounds generated",
+    "floor": 20,
+    "interval": [
+     "0.0000",
+     "0.0191"
+    ],
+    "num": 0,
+    "share": "0/1",
+    "share_display": "0.0000"
+   }
+  },
+  "A2": {
+   "forced": {
+    "count_only": false,
+    "den": 632,
+    "domain": "A2 forced rounds generated",
+    "floor": 20,
+    "interval": [
+     "0.0000",
+     "0.0088"
+    ],
+    "num": 1,
+    "share": "1/632",
+    "share_display": "0.0016"
+   },
+   "free": {
+    "count_only": false,
+    "den": 855,
+    "domain": "A2 free rounds generated",
+    "floor": 20,
+    "interval": [
+     "0.0000",
+     "0.0065"
+    ],
+    "num": 1,
+    "share": "1/855",
+    "share_display": "0.0012"
+   }
+  },
+  "A2s": {
+   "forced": {
+    "count_only": false,
+    "den": 272,
+    "domain": "A2s forced rounds generated",
+    "floor": 20,
+    "interval": [
+     "0.0000",
+     "0.0135"
+    ],
+    "num": 0,
+    "share": "0/1",
+    "share_display": "0.0000"
+   },
+   "free": {
+    "count_only": false,
+    "den": 329,
+    "domain": "A2s free rounds generated",
+    "floor": 20,
+    "interval": [
+     "0.0000",
+     "0.0111"
+    ],
+    "num": 0,
+    "share": "0/1",
+    "share_display": "0.0000"
+   }
+  },
+  "A3": {
+   "forced": {
+    "count_only": false,
+    "den": 644,
+    "domain": "A3 forced rounds generated",
+    "floor": 20,
+    "interval": [
+     "0.0004",
+     "0.0112"
+    ],
+    "num": 2,
+    "share": "1/322",
+    "share_display": "0.0031"
+   },
+   "free": {
+    "count_only": false,
+    "den": 844,
+    "domain": "A3 free rounds generated",
+    "floor": 20,
+    "interval": [
+     "0.0003",
+     "0.0085"
+    ],
+    "num": 2,
+    "share": "1/422",
+    "share_display": "0.0024"
+   }
+  },
+  "A3s": {
+   "forced": {
+    "count_only": false,
+    "den": 254,
+    "domain": "A3s forced rounds generated",
+    "floor": 20,
+    "interval": [
+     "0.0000",
+     "0.0144"
+    ],
+    "num": 0,
+    "share": "0/1",
+    "share_display": "0.0000"
+   },
+   "free": {
+    "count_only": false,
+    "den": 333,
+    "domain": "A3s free rounds generated",
+    "floor": 20,
+    "interval": [
+     "0.0001",
+     "0.0166"
+    ],
+    "num": 1,
+    "share": "1/333",
+    "share_display": "0.0030"
+   }
+  }
+ },
+ "f": {
+  "A1": {
+   "cap_hits": {
+    "count_only": false,
+    "den": 476,
+    "domain": "A1 reasoning lines generated",
+    "floor": 20,
+    "interval": [
+     "0.0326",
+     "0.0741"
+    ],
+    "num": 24,
+    "share": "6/119",
+    "share_display": "0.0504"
+   },
+   "defects_by_class": {
+    "cap_no_newline": {
+     "count_only": false,
+     "den": 476,
+     "domain": "A1 reasoning lines generated",
+     "floor": 20,
+     "interval": [
+      "0.0326",
+      "0.0741"
+     ],
+     "num": 24,
+     "share": "6/119",
+     "share_display": "0.0504"
+    },
+    "echo": {
+     "count_only": false,
+     "den": 476,
+     "domain": "A1 reasoning lines generated",
+     "floor": 20,
+     "interval": [
+      "0.0000",
+      "0.0077"
+     ],
+     "num": 0,
+     "share": "0/1",
+     "share_display": "0.0000"
+    },
+    "empty": {
+     "count_only": false,
+     "den": 476,
+     "domain": "A1 reasoning lines generated",
+     "floor": 20,
+     "interval": [
+      "0.0000",
+      "0.0077"
+     ],
+     "num": 0,
+     "share": "0/1",
+     "share_display": "0.0000"
+    }
+   },
+   "length_tokens": {
+    "max": 120,
+    "mean": "13151/238",
+    "median": "49/1",
+    "min": 10,
+    "n": 476,
+    "sum": 26302
+   },
+   "lines": 476,
+   "stage1_mention": {
+    "count_only": false,
+    "den": 476,
+    "domain": "A1 reasoning lines generated",
+    "floor": 20,
+    "interval": [
+     "0.9112",
+     "0.9571"
+    ],
+    "num": 446,
+    "share": "223/238",
+    "share_display": "0.9370"
+   }
+  },
+  "A1s": {
+   "cap_hits": {
+    "count_only": false,
+    "den": 191,
+    "domain": "A1s reasoning lines generated",
+    "floor": 20,
+    "interval": [
+     "0.0116",
+     "0.0671"
+    ],
+    "num": 6,
+    "share": "6/191",
+    "share_display": "0.0314"
+   },
+   "defects_by_class": {
+    "cap_no_newline": {
+     "count_only": false,
+     "den": 191,
+     "domain": "A1s reasoning lines generated",
+     "floor": 20,
+     "interval": [
+      "0.0116",
+      "0.0671"
+     ],
+     "num": 6,
+     "share": "6/191",
+     "share_display": "0.0314"
+    },
+    "echo": {
+     "count_only": false,
+     "den": 191,
+     "domain": "A1s reasoning lines generated",
+     "floor": 20,
+     "interval": [
+      "0.0000",
+      "0.0191"
+     ],
+     "num": 0,
+     "share": "0/1",
+     "share_display": "0.0000"
+    },
+    "empty": {
+     "count_only": false,
+     "den": 191,
+     "domain": "A1s reasoning lines generated",
+     "floor": 20,
+     "interval": [
+      "0.0000",
+      "0.0191"
+     ],
+     "num": 0,
+     "share": "0/1",
+     "share_display": "0.0000"
+    }
+   },
+   "length_tokens": {
+    "max": 120,
+    "mean": "9229/191",
+    "median": "44/1",
+    "min": 7,
+    "n": 191,
+    "sum": 9229
+   },
+   "lines": 191,
+   "stage1_mention": {
+    "count_only": false,
+    "den": 191,
+    "domain": "A1s reasoning lines generated",
+    "floor": 20,
+    "interval": [
+     "0.4554",
+     "0.6013"
+    ],
+    "num": 101,
+    "share": "101/191",
+    "share_display": "0.5288"
+   }
+  },
+  "A2": {
+   "cap_hits": {
+    "count_only": false,
+    "den": 855,
+    "domain": "A2 reasoning lines generated",
+    "floor": 20,
+    "interval": [
+     "0.0277",
+     "0.0551"
+    ],
+    "num": 34,
+    "share": "34/855",
+    "share_display": "0.0398"
+   },
+   "defects_by_class": {
+    "cap_no_newline": {
+     "count_only": false,
+     "den": 855,
+     "domain": "A2 reasoning lines generated",
+     "floor": 20,
+     "interval": [
+      "0.0277",
+      "0.0551"
+     ],
+     "num": 34,
+     "share": "34/855",
+     "share_display": "0.0398"
+    },
+    "echo": {
+     "count_only": false,
+     "den": 855,
+     "domain": "A2 reasoning lines generated",
+     "floor": 20,
+     "interval": [
+      "0.0000",
+      "0.0043"
+     ],
+     "num": 0,
+     "share": "0/1",
+     "share_display": "0.0000"
+    },
+    "empty": {
+     "count_only": false,
+     "den": 855,
+     "domain": "A2 reasoning lines generated",
+     "floor": 20,
+     "interval": [
+      "0.0000",
+      "0.0043"
+     ],
+     "num": 0,
+     "share": "0/1",
+     "share_display": "0.0000"
+    }
+   },
+   "length_tokens": {
+    "max": 120,
+    "mean": "8956/171",
+    "median": "46/1",
+    "min": 2,
+    "n": 855,
+    "sum": 44780
+   },
+   "lines": 855,
+   "stage1_mention": {
+    "count_only": false,
+    "den": 855,
+    "domain": "A2 reasoning lines generated",
+    "floor": 20,
+    "interval": [
+     "0.9249",
+     "0.9573"
+    ],
+    "num": 806,
+    "share": "806/855",
+    "share_display": "0.9427"
+   }
+  },
+  "A2s": {
+   "cap_hits": {
+    "count_only": false,
+    "den": 329,
+    "domain": "A2s reasoning lines generated",
+    "floor": 20,
+    "interval": [
+     "0.0168",
+     "0.0590"
+    ],
+    "num": 11,
+    "share": "11/329",
+    "share_display": "0.0334"
+   },
+   "defects_by_class": {
+    "cap_no_newline": {
+     "count_only": false,
+     "den": 329,
+     "domain": "A2s reasoning lines generated",
+     "floor": 20,
+     "interval": [
+      "0.0168",
+      "0.0590"
+     ],
+     "num": 11,
+     "share": "11/329",
+     "share_display": "0.0334"
+    },
+    "echo": {
+     "count_only": false,
+     "den": 329,
+     "domain": "A2s reasoning lines generated",
+     "floor": 20,
+     "interval": [
+      "0.0000",
+      "0.0111"
+     ],
+     "num": 0,
+     "share": "0/1",
+     "share_display": "0.0000"
+    },
+    "empty": {
+     "count_only": false,
+     "den": 329,
+     "domain": "A2s reasoning lines generated",
+     "floor": 20,
+     "interval": [
+      "0.0000",
+      "0.0111"
+     ],
+     "num": 0,
+     "share": "0/1",
+     "share_display": "0.0000"
+    }
+   },
+   "length_tokens": {
+    "max": 120,
+    "mean": "15020/329",
+    "median": "41/1",
+    "min": 12,
+    "n": 329,
+    "sum": 15020
+   },
+   "lines": 329,
+   "stage1_mention": {
+    "count_only": false,
+    "den": 329,
+    "domain": "A2s reasoning lines generated",
+    "floor": 20,
+    "interval": [
+     "0.5621",
+     "0.6698"
+    ],
+    "num": 203,
+    "share": "29/47",
+    "share_display": "0.6170"
+   }
+  },
+  "A3": {
+   "cap_hits": {
+    "count_only": false,
+    "den": 844,
+    "domain": "A3 reasoning lines generated",
+    "floor": 20,
+    "interval": [
+     "0.0183",
+     "0.0420"
+    ],
+    "num": 24,
+    "share": "6/211",
+    "share_display": "0.0284"
+   },
+   "defects_by_class": {
+    "cap_no_newline": {
+     "count_only": false,
+     "den": 844,
+     "domain": "A3 reasoning lines generated",
+     "floor": 20,
+     "interval": [
+      "0.0183",
+      "0.0420"
+     ],
+     "num": 24,
+     "share": "6/211",
+     "share_display": "0.0284"
+    },
+    "echo": {
+     "count_only": false,
+     "den": 844,
+     "domain": "A3 reasoning lines generated",
+     "floor": 20,
+     "interval": [
+      "0.0000",
+      "0.0044"
+     ],
+     "num": 0,
+     "share": "0/1",
+     "share_display": "0.0000"
+    },
+    "empty": {
+     "count_only": false,
+     "den": 844,
+     "domain": "A3 reasoning lines generated",
+     "floor": 20,
+     "interval": [
+      "0.0000",
+      "0.0044"
+     ],
+     "num": 0,
+     "share": "0/1",
+     "share_display": "0.0000"
+    }
+   },
+   "length_tokens": {
+    "max": 120,
+    "mean": "37223/844",
+    "median": "38/1",
+    "min": 3,
+    "n": 844,
+    "sum": 37223
+   },
+   "lines": 844,
+   "stage1_mention": {
+    "count_only": false,
+    "den": 844,
+    "domain": "A3 reasoning lines generated",
+    "floor": 20,
+    "interval": [
+     "0.5321",
+     "0.6001"
+    ],
+    "num": 478,
+    "share": "239/422",
+    "share_display": "0.5664"
+   }
+  },
+  "A3s": {
+   "cap_hits": {
+    "count_only": false,
+    "den": 333,
+    "domain": "A3s reasoning lines generated",
+    "floor": 20,
+    "interval": [
+     "0.0104",
+     "0.0468"
+    ],
+    "num": 8,
+    "share": "8/333",
+    "share_display": "0.0240"
+   },
+   "defects_by_class": {
+    "cap_no_newline": {
+     "count_only": false,
+     "den": 333,
+     "domain": "A3s reasoning lines generated",
+     "floor": 20,
+     "interval": [
+      "0.0104",
+      "0.0468"
+     ],
+     "num": 8,
+     "share": "8/333",
+     "share_display": "0.0240"
+    },
+    "echo": {
+     "count_only": false,
+     "den": 333,
+     "domain": "A3s reasoning lines generated",
+     "floor": 20,
+     "interval": [
+      "0.0000",
+      "0.0110"
+     ],
+     "num": 0,
+     "share": "0/1",
+     "share_display": "0.0000"
+    },
+    "empty": {
+     "count_only": false,
+     "den": 333,
+     "domain": "A3s reasoning lines generated",
+     "floor": 20,
+     "interval": [
+      "0.0000",
+      "0.0110"
+     ],
+     "num": 0,
+     "share": "0/1",
+     "share_display": "0.0000"
+    }
+   },
+   "length_tokens": {
+    "max": 120,
+    "mean": "5354/111",
+    "median": "45/1",
+    "min": 6,
+    "n": 333,
+    "sum": 16062
+   },
+   "lines": 333,
+   "stage1_mention": {
+    "count_only": false,
+    "den": 333,
+    "domain": "A3s reasoning lines generated",
+    "floor": 20,
+    "interval": [
+     "0.3435",
+     "0.4512"
+    ],
+    "num": 132,
+    "share": "44/111",
+    "share_display": "0.3964"
+   }
+  }
+ },
+ "f1_crossing_note": "its comparison with f1 at positions 5–6 crosses f1's 512-token read tail (§2.7 (12)), stated beside",
+ "floor_events": 20,
+ "schema": "m-f3-secondary-v1",
+ "unit": "Q-F3"
+}

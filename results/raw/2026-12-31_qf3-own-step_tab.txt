@@ -1,0 +1,15 @@
+Q-F3's counters at VERDICTS, and the timing first run's release (Code's own step; ADDENDUM-m2 v0.5 §3.4 and §4.3) -- descriptive (rule 23): no bar, no state, no verdict sentence
+gate 1: the reader's outputs: Q-F3_VERDICTS.json sha256 c048106b1ad161b27f5077049f0ef5e229d6586a9a2be87d90c507e31c0a5396, 119909 bytes, 4465 lines; Q-F3_secondary.json sha256 3ceadc328083d129314bd0c7088cc7137da73fb31ea8ad80158e61909780f45d, 55106 bytes, 2867 lines; Q-F3_blind-read.json sha256 f46dfaa7bb588ceac155262c27d3eb997e5cca364df623b2d65cc51e9e14662d, 13422 bytes, 395 lines
+gate 2: they name the campaign, G-TIME-F3's re-run, G-F3 and the analyzer at their sha256s of record
+gate 3: this script sha256 84ac5364317960c19db725818fccd93b8237cb286bd79b4d77882a1fd213c9a8, HEAD's blob; m's package 7756dcf42532b222, mf3's 098455d91d1ae323, the analyzer c140f654ac831666, ADDENDUM-m2 v0.5 f27505c556a33040: as LOCK-m-F3 v1.0 and v1.1 name them
+the marks file: sha256 ddacc9b62cf6db2289e9c2fb583fa0285c3d6a752c2b34be6da492198ff1a826, 482 marks for 906 pairs
+== Counter (b), by Code's declared read, for the seat to confirm or correct: responses that attempt no task / the rounds read
+   the campaign: A1 forced 4/347, free 18/460; A1s forced 1/143, free 6/183; A2 forced 17/614, free 34/821; A2s forced 4/258, free 12/306; A3 forced 18/623, free 18/814; A3s forced 7/246, free 7/311
+     in all 146/5126
+   G-TIME-F3's re-run: A1 free 0/6; A2 free 0/6; A3 free 0/6
+     in all 0/18
+   G-F3: A1 free 0/18; A2 free 1/23; A3 free 1/34
+     in all 2/75
+   the rounds read: with the key 4524; without the key, an attempt 547; (b) 148
+   pairs the seat has already ruled that recur here: 3, every mark the seat's
+written to DIR: b_read.json sha256 a900ac0d368b26d5ffe11e39eb15150e2af26847ba684dc0c4dea78eb1c886fc; b_list.md sha256 456f2fb2180cb63cefcd44e8a6868f469ba3eaeaeb3fe4ef3a09065143ff441e

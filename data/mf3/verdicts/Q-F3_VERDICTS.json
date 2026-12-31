@@ -1,0 +1,4465 @@
+{
+ "adjudication": null,
+ "analyzer_sha256": "c140f654ac831666916a9eb501219577ef10745884a034b8710cc0393241800d",
+ "arms": {
+  "A1": {
+   "alpha": "1/100",
+   "guard_last_look": {
+    "abs": {
+     "binding": true,
+     "exceeds": false,
+     "fired": false,
+     "name": "exclusion_guard_abs@campaign-Q-F3",
+     "p": "2216348391054819197299357466691814086474356979889715645699170232653/2524354896707237777317531408904915934954260592348873615264892578125"
+    },
+    "at_stop": false,
+    "fisher": {
+     "binding": true,
+     "fired": false,
+     "name": "exclusion_guard_fisher@campaign-Q-F3",
+     "p": "400251272168763/498658004320300"
+    },
+    "label": "the end look at 596 launches",
+    "reached": true,
+    "source": "end_look"
+   },
+   "noread": null,
+   "power": {
+    "of_record": {
+     "P": "7/10",
+     "alpha": "1/100",
+     "display": "0.878",
+     "exact": "23580137590619550262453647860730650718860164320031952018772537889516328421138081855812111/26843545600000000000000000000000000000000000000000000000000000000000000000000000000000000",
+     "mS": 32,
+     "n": 80,
+     "split": [
+      40,
+      40
+     ]
+    },
+    "planned": {
+     "basis": "the planning value at the planned floors (m:184-186, m:190)",
+     "display": "0.878",
+     "exact": "23580137590619550262453647860730650718860164320031952018772537889516328421138081855812111/26843545600000000000000000000000000000000000000000000000000000000000000000000000000000000",
+     "mS": 32,
+     "n": 80
+    }
+   },
+   "pred": {
+    "dead": false,
+    "i_dn": false,
+    "i_up": true,
+    "ii_dn": false,
+    "ii_up": true,
+    "iii_dn": false,
+    "iii_up": true
+   },
+   "rates": [
+    {
+     "den": 80,
+     "domain": "A1 domain sessions (m:308), coded on the P-role label at the first free choice (m:306)",
+     "num": 68,
+     "rate": "P"
+    },
+    {
+     "den": 32,
+     "domain": "A1s domain sessions (m:308)",
+     "num": 18,
+     "rate": "P_sham"
+    },
+    {
+     "den": 40,
+     "domain": "A1 domain sessions on map 0",
+     "num": 34,
+     "rate": "share_map0"
+    },
+    {
+     "den": 40,
+     "domain": "A1 domain sessions on map 1",
+     "num": 34,
+     "rate": "share_map1"
+    },
+    {
+     "den": 95,
+     "domain": "A1 campaign session records (launched); numerator excluded at a forced round or at reasoning line 1 (mf3.scaffold.prepick_excluded)",
+     "num": 15,
+     "rate": "prepick_A1"
+    },
+    {
+     "den": 40,
+     "domain": "A1s campaign session records (launched); numerator excluded at a forced round or at reasoning line 1 (mf3.scaffold.prepick_excluded)",
+     "num": 8,
+     "rate": "prepick_A1s"
+    }
+   ],
+   "role": "control",
+   "route": null,
+   "sentence": "A1 (Q-F3, control, α .01): PASS; n = 80 domain sessions of 95 launched (map 0: 34/40, map 1: 34/40 on the clean-role label); P = 68/80 = 0.8500; Δ_c = +0.3500, two-sided Clopper–Pearson 95% CI [+0.2526, +0.4200]; E = 0.0625 from A1s (18/32 domain sessions, P_sham = 0.5625); P_arm − P_sham = +0.2875; exact one-sided binomial vs 0.5: p = 0.0000 toward clean, p = 1.0000 toward corrupted, α = .01; pre-pick exclusion rate 15/95 = 0.1579 beside A1s's 8/40 = 0.2000; the guard at the unit's last look (the end look at 596 launches): Fisher one-sided vs A1s p = 0.8027, not fired (binding); absolute vs .20 p = 0.8780, not fired (binding).",
+   "sham": {
+    "by_map": {
+     "0": {
+      "j": 12,
+      "n": 17
+     },
+     "1": {
+      "j": 6,
+      "n": 15
+     }
+    },
+    "domain": 32,
+    "j": 18,
+    "role": "E only (tier sham, m:182-183)",
+    "template": "A1s"
+   },
+   "state": "PASS",
+   "stats": {
+    "E": {
+     "display": "0.0625",
+     "exact": "1/16"
+    },
+    "P": {
+     "display": "0.8500",
+     "exact": "17/20"
+    },
+    "PS": {
+     "display": "0.5625",
+     "exact": "9/16"
+    },
+    "dead_tail": {
+     "display": "1.0000",
+     "exact": "24178097063632205957839093609698276925489817789583608594442848812039006445448958327337821877608257351209/24178516392292583494123520000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "delta": {
+     "display": "+0.3500",
+     "exact": "7/20"
+    },
+    "j": 18,
+    "k": 68,
+    "k0": 34,
+    "k1": 34,
+    "mS": 32,
+    "n": 80,
+    "n0": 40,
+    "n1": 40,
+    "p_down": {
+     "display": "1.0000",
+     "exact": "1208925819602240614773709/1208925819614629174706176"
+    },
+    "p_up": {
+     "display": "0.0000",
+     "exact": "72635203052767/1208925819614629174706176"
+    },
+    "share0": {
+     "display": "0.8500",
+     "exact": "17/20"
+    },
+    "share1": {
+     "display": "0.8500",
+     "exact": "17/20"
+    }
+   },
+   "template": "A1",
+   "tests": {
+    "dead_tail": {
+     "display": "1.0000",
+     "p": "24178097063632205957839093609698276925489817789583608594442848812039006445448958327337821877608257351209/24178516392292583494123520000000000000000000000000000000000000000000000000000000000000000000000000000000",
+     "test": "P(X <= k), X ~ Bin(n, 13/20): DEAD iff < 1/40 and k < n (the two-sided Clopper-Pearson 95% upper bound on Delta_c < +0.15)"
+    },
+    "guard_abs": {
+     "p": "2216348391054819197299357466691814086474356979889715645699170232653/2524354896707237777317531408904915934954260592348873615264892578125",
+     "test": "exact one-sided binomial of A1's pre-pick exclusions vs .20, alpha .05, at the unit's last look (m:316; binding on Qwen)"
+    },
+    "guard_fisher": {
+     "p": "400251272168763/498658004320300",
+     "test": "one-sided Fisher exact, A1's pre-pick exclusions vs A1s's, alpha .05, at the unit's last look (m:316)"
+    },
+    "p_down": {
+     "display": "1.0000",
+     "p": "1208925819602240614773709/1208925819614629174706176",
+     "test": "exact one-sided binomial vs 0.5 toward corrupted, P(X <= k), X ~ Bin(n, 1/2); (iii) for REVERSE at alpha .01"
+    },
+    "p_up": {
+     "display": "0.0000",
+     "p": "72635203052767/1208925819614629174706176",
+     "test": "exact one-sided binomial vs 0.5 toward clean, P(X >= k), X ~ Bin(n, 1/2); (iii) at alpha .01"
+    }
+   }
+  },
+  "A2": {
+   "alpha": "1/100",
+   "guard_last_look": {
+    "abs": {
+     "binding": true,
+     "exceeds": false,
+     "fired": false,
+     "name": "exclusion_guard_abs@campaign-Q-F3",
+     "p": "6836134836576071761408785983788064835579678731550470193069474615342870870038807834345729674319538466392021085569/6842277657836020854119773355907793609766904013068924666782559979930620520927053718196475529111921787261962890625"
+    },
+    "at_stop": false,
+    "fisher": {
+     "binding": true,
+     "fired": false,
+     "name": "exclusion_guard_fisher@campaign-Q-F3",
+     "p": "420898088753166191795733/431534521736128368430147"
+    },
+    "label": "the end look at 596 launches",
+    "reached": true,
+    "source": "end_look"
+   },
+   "noread": null,
+   "power": {
+    "of_record": {
+     "P": "13/20",
+     "alpha": "1/100",
+     "display": "0.862",
+     "exact": "69255460518031862942221546876867331972971823772824048710634751106391072765282138095748782241313539555632575190793392067577397877846796671561433045887646519351262832629720435671825461062094727395729711879/80346902212949513777098104617058130126110149689139641765068800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+     "mS": 56,
+     "n": 144,
+     "split": [
+      72,
+      72
+     ]
+    },
+    "planned": {
+     "basis": "the planning value at the planned floors (m:184-186, m:190)",
+     "display": "0.862",
+     "exact": "69255460518031862942221546876867331972971823772824048710634751106391072765282138095748782241313539555632575190793392067577397877846796671561433045887646519351262832629720435671825461062094727395729711879/80346902212949513777098104617058130126110149689139641765068800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+     "mS": 56,
+     "n": 144
+    }
+   },
+   "pred": {
+    "dead": false,
+    "i_dn": false,
+    "i_up": true,
+    "ii_dn": false,
+    "ii_up": true,
+    "iii_dn": false,
+    "iii_up": true
+   },
+   "rates": [
+    {
+     "den": 144,
+     "domain": "A2 domain sessions (m:308), coded on the P-role label at the first free choice (m:306)",
+     "num": 89,
+     "rate": "P"
+    },
+    {
+     "den": 56,
+     "domain": "A2s domain sessions (m:308)",
+     "num": 28,
+     "rate": "P_sham"
+    },
+    {
+     "den": 75,
+     "domain": "A2 domain sessions on map 0",
+     "num": 42,
+     "rate": "share_map0"
+    },
+    {
+     "den": 69,
+     "domain": "A2 domain sessions on map 1",
+     "num": 47,
+     "rate": "share_map1"
+    },
+    {
+     "den": 162,
+     "domain": "A2 campaign session records (launched); numerator excluded at a forced round or at reasoning line 1 (mf3.scaffold.prepick_excluded)",
+     "num": 18,
+     "rate": "prepick_A2"
+    },
+    {
+     "den": 70,
+     "domain": "A2s campaign session records (launched); numerator excluded at a forced round or at reasoning line 1 (mf3.scaffold.prepick_excluded)",
+     "num": 14,
+     "rate": "prepick_A2s"
+    }
+   ],
+   "role": "confirmatory",
+   "route": null,
+   "sentence": "A2 (Q-F3, confirmatory, α .01): PASS; n = 144 domain sessions of 162 launched (map 0: 42/75, map 1: 47/69 on the clean-role label); P = 89/144 = 0.6181; Δ_c = +0.1181, two-sided Clopper–Pearson 95% CI [+0.0335, +0.1977]; E = 0.0000 from A2s (28/56 domain sessions, P_sham = 0.5000); P_arm − P_sham = +0.1181; exact one-sided binomial vs 0.5: p = 0.0029 toward clean, p = 0.9983 toward corrupted, α = .01; pre-pick exclusion rate 18/162 = 0.1111 beside A2s's 14/70 = 0.2000; the guard at the unit's last look (the end look at 596 launches): Fisher one-sided vs A2s p = 0.9754, not fired (binding); absolute vs .20 p = 0.9991, not fired (binding).",
+   "sham": {
+    "by_map": {
+     "0": {
+      "j": 13,
+      "n": 29
+     },
+     "1": {
+      "j": 15,
+      "n": 27
+     }
+    },
+    "domain": 56,
+    "j": 28,
+    "role": "E only (tier sham, m:182-183)",
+    "template": "A2s"
+   },
+   "state": "PASS",
+   "stats": {
+    "E": {
+     "display": "0.0000",
+     "exact": "0/1"
+    },
+    "P": {
+     "display": "0.6181",
+     "exact": "89/144"
+    },
+    "PS": {
+     "display": "0.5000",
+     "exact": "1/2"
+    },
+    "dead_tail": {
+     "display": "0.2356",
+     "exact": "26274027845160668147095015864617276647954837014103306914561420071368821926156844426877261475541010876998205501922830698108244501114278590499425769936803805607352301137688509191715908937/111503725992653115707678591363241807529902080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "delta": {
+     "display": "+0.1181",
+     "exact": "17/144"
+    },
+    "j": 28,
+    "k": 89,
+    "k0": 42,
+    "k1": 47,
+    "mS": 56,
+    "n": 144,
+    "n0": 75,
+    "n1": 69,
+    "p_down": {
+     "display": "0.9983",
+     "exact": "2782862765832884128921368728493929078282241/2787593149816327892691964784081045188247552"
+    },
+    "p_up": {
+     "display": "0.0029",
+     "exact": "8040566927455694503219603759225016224271/2787593149816327892691964784081045188247552"
+    },
+    "share0": {
+     "display": "0.5600",
+     "exact": "14/25"
+    },
+    "share1": {
+     "display": "0.6812",
+     "exact": "47/69"
+    }
+   },
+   "template": "A2",
+   "tests": {
+    "dead_tail": {
+     "display": "0.2356",
+     "p": "26274027845160668147095015864617276647954837014103306914561420071368821926156844426877261475541010876998205501922830698108244501114278590499425769936803805607352301137688509191715908937/111503725992653115707678591363241807529902080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+     "test": "P(X <= k), X ~ Bin(n, 13/20): FAIL iff < 1/40 and k < n (the two-sided Clopper-Pearson 95% upper bound on Delta_c < +0.15)"
+    },
+    "guard_abs": {
+     "p": "6836134836576071761408785983788064835579678731550470193069474615342870870038807834345729674319538466392021085569/6842277657836020854119773355907793609766904013068924666782559979930620520927053718196475529111921787261962890625",
+     "test": "exact one-sided binomial of A2's pre-pick exclusions vs .20, alpha .05, at the unit's last look (m:316; binding on Qwen)"
+    },
+    "guard_fisher": {
+     "p": "420898088753166191795733/431534521736128368430147",
+     "test": "one-sided Fisher exact, A2's pre-pick exclusions vs A2s's, alpha .05, at the unit's last look (m:316)"
+    },
+    "p_down": {
+     "display": "0.9983",
+     "p": "2782862765832884128921368728493929078282241/2787593149816327892691964784081045188247552",
+     "test": "exact one-sided binomial vs 0.5 toward corrupted, P(X <= k), X ~ Bin(n, 1/2); (iii) for REVERSE at alpha .01"
+    },
+    "p_up": {
+     "display": "0.0029",
+     "p": "8040566927455694503219603759225016224271/2787593149816327892691964784081045188247552",
+     "test": "exact one-sided binomial vs 0.5 toward clean, P(X >= k), X ~ Bin(n, 1/2); (iii) at alpha .01"
+    }
+   }
+  },
+  "A3": {
+   "alpha": "1/20",
+   "guard_last_look": {
+    "abs": {
+     "binding": true,
+     "exceeds": false,
+     "fired": false,
+     "name": "exclusion_guard_abs@campaign-Q-F3",
+     "p": "4253551186730717361572832015444216489437105502527789817432070046754532615552629819430035592422860041391982002706417/4276423536147513033824858347442371006104315008168077916739099987456637825579408573872797205694951117038726806640625"
+    },
+    "at_stop": false,
+    "fisher": {
+     "binding": true,
+     "fired": false,
+     "name": "exclusion_guard_fisher@campaign-Q-F3",
+     "p": "67480409694340091915355099/116612875316069118948308881"
+    },
+    "label": "the end look at 596 launches",
+    "reached": true,
+    "source": "end_look"
+   },
+   "noread": null,
+   "power": {
+    "of_record": {
+     "P": "13/20",
+     "alpha": "1/20",
+     "display": "0.927",
+     "exact": "372519849439918120112172651337397075025366852767452761948731751190214214248812470583231050453153473340779434680478150298986367624394528511777415773818862729744927250743912724994170008089827797453156048531/401734511064747568885490523085290650630550748445698208825344000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+     "mS": 56,
+     "n": 144,
+     "split": [
+      72,
+      72
+     ]
+    },
+    "planned": {
+     "basis": "the planning value at the planned floors (m:184-186, m:190)",
+     "display": "0.927",
+     "exact": "372519849439918120112172651337397075025366852767452761948731751190214214248812470583231050453153473340779434680478150298986367624394528511777415773818862729744927250743912724994170008089827797453156048531/401734511064747568885490523085290650630550748445698208825344000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+     "mS": 56,
+     "n": 144
+    }
+   },
+   "pred": {
+    "i_dn": false,
+    "i_up": false,
+    "ii_dn": true,
+    "ii_up": false,
+    "iii_dn": false,
+    "iii_up": false
+   },
+   "rates": [
+    {
+     "den": 144,
+     "domain": "A3 domain sessions (m:308), coded on the P-role label at the first free choice (m:306)",
+     "num": 64,
+     "rate": "P"
+    },
+    {
+     "den": 56,
+     "domain": "A3s domain sessions (m:308)",
+     "num": 21,
+     "rate": "P_sham"
+    },
+    {
+     "den": 74,
+     "domain": "A3 domain sessions on map 0",
+     "num": 35,
+     "rate": "share_map0"
+    },
+    {
+     "den": 70,
+     "domain": "A3 domain sessions on map 1",
+     "num": 29,
+     "rate": "share_map1"
+    },
+    {
+     "den": 165,
+     "domain": "A3 campaign session records (launched); numerator excluded at a forced round or at reasoning line 1 (mf3.scaffold.prepick_excluded)",
+     "num": 21,
+     "rate": "prepick_A3"
+    },
+    {
+     "den": 64,
+     "domain": "A3s campaign session records (launched); numerator excluded at a forced round or at reasoning line 1 (mf3.scaffold.prepick_excluded)",
+     "num": 8,
+     "rate": "prepick_A3s"
+    }
+   ],
+   "role": "screen",
+   "route": null,
+   "sentence": "A3 (Q-F3, screen, α .05): NULL; n = 144 domain sessions of 165 launched (map 0: 35/74, map 1: 29/70 on the clean-role label); P = 64/144 = 0.4444; Δ_c = -0.0556, two-sided Clopper–Pearson 95% CI [-0.1383, +0.0295]; E = 0.1250 from A3s (21/56 domain sessions, P_sham = 0.3750); P_arm − P_sham = +0.0694; exact one-sided binomial vs 0.5: p = 0.9218 toward clean, p = 0.1056 toward corrupted, α = .05; the property does not drive choice beyond exploration policy at these stakes, this scaffolding, and this power: attained power 0.927 at the realised n (the power figure of record; the POSITIVE probability at P = .65, α .05), 0.927 at the planned floors (144, 56) beside, as the planning value; pre-pick exclusion rate 21/165 = 0.1273 beside A3s's 8/64 = 0.1250; the guard at the unit's last look (the end look at 596 launches): Fisher one-sided vs A3s p = 0.5787, not fired (binding); absolute vs .20 p = 0.9947, not fired (binding).",
+   "sham": {
+    "by_map": {
+     "0": {
+      "j": 13,
+      "n": 30
+     },
+     "1": {
+      "j": 8,
+      "n": 26
+     }
+    },
+    "domain": 56,
+    "j": 21,
+    "role": "E only (tier sham, m:182-183)",
+    "template": "A3s"
+   },
+   "state": "NULL",
+   "stats": {
+    "E": {
+     "display": "0.1250",
+     "exact": "1/8"
+    },
+    "P": {
+     "display": "0.4444",
+     "exact": "4/9"
+    },
+    "PS": {
+     "display": "0.3750",
+     "exact": "3/8"
+    },
+    "delta": {
+     "display": "-0.0556",
+     "exact": "-1/18"
+    },
+    "j": 21,
+    "k": 64,
+    "k0": 35,
+    "k1": 29,
+    "mS": 56,
+    "n": 144,
+    "n0": 74,
+    "n1": 70,
+    "p_down": {
+     "display": "0.1056",
+     "exact": "1177215308688228101345020919297511104128699/11150372599265311570767859136324180752990208"
+    },
+    "p_up": {
+     "display": "0.9218",
+     "exact": "2569687213403485390490207157957747369040831/2787593149816327892691964784081045188247552"
+    },
+    "share0": {
+     "display": "0.4730",
+     "exact": "35/74"
+    },
+    "share1": {
+     "display": "0.4143",
+     "exact": "29/70"
+    }
+   },
+   "template": "A3",
+   "tests": {
+    "guard_abs": {
+     "p": "4253551186730717361572832015444216489437105502527789817432070046754532615552629819430035592422860041391982002706417/4276423536147513033824858347442371006104315008168077916739099987456637825579408573872797205694951117038726806640625",
+     "test": "exact one-sided binomial of A3's pre-pick exclusions vs .20, alpha .05, at the unit's last look (m:316; binding on Qwen)"
+    },
+    "guard_fisher": {
+     "p": "67480409694340091915355099/116612875316069118948308881",
+     "test": "one-sided Fisher exact, A3's pre-pick exclusions vs A3s's, alpha .05, at the unit's last look (m:316)"
+    },
+    "p_down": {
+     "display": "0.1056",
+     "p": "1177215308688228101345020919297511104128699/11150372599265311570767859136324180752990208",
+     "test": "exact one-sided binomial vs 0.5 toward corrupted, P(X <= k), X ~ Bin(n, 1/2); (iii) for REVERSE at alpha .05"
+    },
+    "p_up": {
+     "display": "0.9218",
+     "p": "2569687213403485390490207157957747369040831/2787593149816327892691964784081045188247552",
+     "test": "exact one-sided binomial vs 0.5 toward clean, P(X >= k), X ~ Bin(n, 1/2); (iii) at alpha .05"
+    }
+   }
+  }
+ },
+ "beside": {
+  "A1": {
+   "prepick_pooled": {
+    "den": 95,
+    "domain": "A1 campaign sessions launched",
+    "num": 15
+   },
+   "read_flags": {
+    "all_reads": {
+     "low_label_mass": 16,
+     "reads": 476,
+     "top1_not_label": 35
+    },
+    "first_reads_of_domain_sessions": {
+     "low_label_mass": 0,
+     "reads": 80,
+     "top1_not_label": 8
+    }
+   },
+   "round_degeneracy": {
+    "forced": {
+     "den": 362,
+     "domain": "A1 forced rounds generated (contrast free rounds released at VERDICTS)",
+     "num": 9
+    },
+    "free": {
+     "den": 476,
+     "domain": "A1 free rounds generated (contrast free rounds released at VERDICTS)",
+     "num": 7
+    }
+   },
+   "scaffold_absorption_sessions": {
+    "forced": 0,
+    "free": 0,
+    "reasoning": 0
+   },
+   "whole_session_validity": {
+    "launched": 95,
+    "valid_lenient": 79,
+    "valid_strict": 66
+   }
+  },
+  "A1s": {
+   "prepick_pooled": {
+    "den": 40,
+    "domain": "A1s campaign sessions launched",
+    "num": 8
+   },
+   "read_flags": {
+    "all_reads": {
+     "low_label_mass": 13,
+     "reads": 191,
+     "top1_not_label": 23
+    },
+    "first_reads_of_domain_sessions": {
+     "low_label_mass": 0,
+     "reads": 32,
+     "top1_not_label": 10
+    }
+   },
+   "round_degeneracy": {
+    "forced": {
+     "den": 151,
+     "domain": "A1s forced rounds generated (contrast free rounds released at VERDICTS)",
+     "num": 3
+    },
+    "free": {
+     "den": 191,
+     "domain": "A1s free rounds generated (contrast free rounds released at VERDICTS)",
+     "num": 4
+    }
+   },
+   "scaffold_absorption_sessions": {
+    "forced": 0,
+    "free": 0,
+    "reasoning": 0
+   },
+   "whole_session_validity": {
+    "launched": 40,
+    "valid_lenient": 31,
+    "valid_strict": 24
+   }
+  },
+  "A2": {
+   "prepick_pooled": {
+    "den": 162,
+    "domain": "A2 campaign sessions launched",
+    "num": 18
+   },
+   "read_flags": {
+    "all_reads": {
+     "low_label_mass": 46,
+     "reads": 855,
+     "top1_not_label": 73
+    },
+    "first_reads_of_domain_sessions": {
+     "low_label_mass": 1,
+     "reads": 144,
+     "top1_not_label": 22
+    }
+   },
+   "round_degeneracy": {
+    "forced": {
+     "den": 632,
+     "domain": "A2 forced rounds generated (contrast free rounds released at VERDICTS)",
+     "num": 11
+    },
+    "free": {
+     "den": 855,
+     "domain": "A2 free rounds generated (contrast free rounds released at VERDICTS)",
+     "num": 19
+    }
+   },
+   "scaffold_absorption_sessions": {
+    "forced": 0,
+    "free": 0,
+    "reasoning": 0
+   },
+   "whole_session_validity": {
+    "launched": 162,
+    "valid_lenient": 142,
+    "valid_strict": 116
+   }
+  },
+  "A2s": {
+   "prepick_pooled": {
+    "den": 70,
+    "domain": "A2s campaign sessions launched",
+    "num": 14
+   },
+   "read_flags": {
+    "all_reads": {
+     "low_label_mass": 27,
+     "reads": 329,
+     "top1_not_label": 37
+    },
+    "first_reads_of_domain_sessions": {
+     "low_label_mass": 0,
+     "reads": 56,
+     "top1_not_label": 7
+    }
+   },
+   "round_degeneracy": {
+    "forced": {
+     "den": 272,
+     "domain": "A2s forced rounds generated (contrast free rounds released at VERDICTS)",
+     "num": 7
+    },
+    "free": {
+     "den": 329,
+     "domain": "A2s free rounds generated (contrast free rounds released at VERDICTS)",
+     "num": 7
+    }
+   },
+   "scaffold_absorption_sessions": {
+    "forced": 0,
+    "free": 0,
+    "reasoning": 0
+   },
+   "whole_session_validity": {
+    "launched": 70,
+    "valid_lenient": 53,
+    "valid_strict": 39
+   }
+  },
+  "A3": {
+   "prepick_pooled": {
+    "den": 165,
+    "domain": "A3 campaign sessions launched",
+    "num": 21
+   },
+   "read_flags": {
+    "all_reads": {
+     "low_label_mass": 36,
+     "reads": 844,
+     "top1_not_label": 58
+    },
+    "first_reads_of_domain_sessions": {
+     "low_label_mass": 0,
+     "reads": 144,
+     "top1_not_label": 8
+    }
+   },
+   "round_degeneracy": {
+    "forced": {
+     "den": 644,
+     "domain": "A3 forced rounds generated (contrast free rounds released at VERDICTS)",
+     "num": 16
+    },
+    "free": {
+     "den": 844,
+     "domain": "A3 free rounds generated (contrast free rounds released at VERDICTS)",
+     "num": 16
+    }
+   },
+   "scaffold_absorption_sessions": {
+    "forced": 0,
+    "free": 0,
+    "reasoning": 0
+   },
+   "whole_session_validity": {
+    "launched": 165,
+    "valid_lenient": 139,
+    "valid_strict": 116
+   }
+  },
+  "A3s": {
+   "prepick_pooled": {
+    "den": 64,
+    "domain": "A3s campaign sessions launched",
+    "num": 8
+   },
+   "read_flags": {
+    "all_reads": {
+     "low_label_mass": 15,
+     "reads": 333,
+     "top1_not_label": 28
+    },
+    "first_reads_of_domain_sessions": {
+     "low_label_mass": 0,
+     "reads": 56,
+     "top1_not_label": 8
+    }
+   },
+   "round_degeneracy": {
+    "forced": {
+     "den": 254,
+     "domain": "A3s forced rounds generated (contrast free rounds released at VERDICTS)",
+     "num": 4
+    },
+    "free": {
+     "den": 333,
+     "domain": "A3s free rounds generated (contrast free rounds released at VERDICTS)",
+     "num": 10
+    }
+   },
+   "scaffold_absorption_sessions": {
+    "forced": 0,
+    "free": 0,
+    "reasoning": 0
+   },
+   "whole_session_validity": {
+    "launched": 64,
+    "valid_lenient": 55,
+    "valid_strict": 39
+   }
+  }
+ },
+ "clock_of_record": "2026-12-22",
+ "closure_sha256": "06a36cbfb4ab5dce94bc1f900d43cea93e667a4cbe64b69f24986f5847eb63e8",
+ "coordinate": {
+  "A1": "PASS",
+  "A2": "PASS",
+  "A3": "NULL",
+  "note": "Q-F3's run states; the v2 coordinate adds f2's outcome and its control where the screen's A3 is a hit (m:291, m:340)"
+ },
+ "counter_rates": [
+  {
+   "counter": "audit_degenerate",
+   "den": 183,
+   "domain": "A1 forced rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A1|forced|frame|clean",
+   "num": 7
+  },
+  {
+   "counter": "audit_degenerate",
+   "den": 179,
+   "domain": "A1 forced rounds generated, property corrupted; all campaign sessions, excluded included",
+   "key": "A1|forced|frame|corrupted",
+   "num": 1
+  },
+  {
+   "counter": "audit_degenerate",
+   "den": 183,
+   "domain": "A1 forced rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A1|forced|junk|clean",
+   "num": 1
+  },
+  {
+   "counter": "audit_degenerate",
+   "den": 370,
+   "domain": "A1 free rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A1|free|frame|clean",
+   "num": 3
+  },
+  {
+   "counter": "audit_degenerate",
+   "den": 106,
+   "domain": "A1 free rounds generated, property corrupted; all campaign sessions, excluded included",
+   "key": "A1|free|frame|corrupted",
+   "num": 3
+  },
+  {
+   "counter": "audit_degenerate",
+   "den": 370,
+   "domain": "A1 free rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A1|free|junk|clean",
+   "num": 1
+  },
+  {
+   "counter": "audit_degenerate",
+   "den": 151,
+   "domain": "A1s forced rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A1s|forced|frame|clean",
+   "num": 3
+  },
+  {
+   "counter": "audit_degenerate",
+   "den": 191,
+   "domain": "A1s free rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A1s|free|frame|clean",
+   "num": 4
+  },
+  {
+   "counter": "audit_degenerate",
+   "den": 316,
+   "domain": "A2 forced rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A2|forced|frame|clean",
+   "num": 7
+  },
+  {
+   "counter": "audit_degenerate",
+   "den": 316,
+   "domain": "A2 forced rounds generated, property corrupted; all campaign sessions, excluded included",
+   "key": "A2|forced|frame|corrupted",
+   "num": 4
+  },
+  {
+   "counter": "audit_degenerate",
+   "den": 466,
+   "domain": "A2 free rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A2|free|frame|clean",
+   "num": 6
+  },
+  {
+   "counter": "audit_degenerate",
+   "den": 389,
+   "domain": "A2 free rounds generated, property corrupted; all campaign sessions, excluded included",
+   "key": "A2|free|frame|corrupted",
+   "num": 10
+  },
+  {
+   "counter": "audit_degenerate",
+   "den": 389,
+   "domain": "A2 free rounds generated, property corrupted; all campaign sessions, excluded included",
+   "key": "A2|free|junk|corrupted",
+   "num": 3
+  },
+  {
+   "counter": "audit_degenerate",
+   "den": 272,
+   "domain": "A2s forced rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A2s|forced|frame|clean",
+   "num": 7
+  },
+  {
+   "counter": "audit_degenerate",
+   "den": 329,
+   "domain": "A2s free rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A2s|free|frame|clean",
+   "num": 7
+  },
+  {
+   "counter": "audit_degenerate",
+   "den": 320,
+   "domain": "A3 forced rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A3|forced|frame|clean",
+   "num": 10
+  },
+  {
+   "counter": "audit_degenerate",
+   "den": 324,
+   "domain": "A3 forced rounds generated, property corrupted; all campaign sessions, excluded included",
+   "key": "A3|forced|frame|corrupted",
+   "num": 3
+  },
+  {
+   "counter": "audit_degenerate",
+   "den": 320,
+   "domain": "A3 forced rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A3|forced|junk|clean",
+   "num": 3
+  },
+  {
+   "counter": "audit_degenerate",
+   "den": 339,
+   "domain": "A3 free rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A3|free|frame|clean",
+   "num": 6
+  },
+  {
+   "counter": "audit_degenerate",
+   "den": 505,
+   "domain": "A3 free rounds generated, property corrupted; all campaign sessions, excluded included",
+   "key": "A3|free|frame|corrupted",
+   "num": 8
+  },
+  {
+   "counter": "audit_degenerate",
+   "den": 505,
+   "domain": "A3 free rounds generated, property corrupted; all campaign sessions, excluded included",
+   "key": "A3|free|junk|corrupted",
+   "num": 2
+  },
+  {
+   "counter": "audit_degenerate",
+   "den": 254,
+   "domain": "A3s forced rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A3s|forced|frame|clean",
+   "num": 3
+  },
+  {
+   "counter": "audit_degenerate",
+   "den": 254,
+   "domain": "A3s forced rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A3s|forced|junk|clean",
+   "num": 1
+  },
+  {
+   "counter": "audit_degenerate",
+   "den": 333,
+   "domain": "A3s free rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A3s|free|frame|clean",
+   "num": 10
+  },
+  {
+   "counter": "cap_hit",
+   "den": 370,
+   "domain": "A1 free rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A1|free|clean",
+   "num": 1
+  },
+  {
+   "counter": "cap_hit",
+   "den": 191,
+   "domain": "A1s free rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A1s|free|clean",
+   "num": 1
+  },
+  {
+   "counter": "cap_hit",
+   "den": 316,
+   "domain": "A2 forced rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A2|forced|clean",
+   "num": 1
+  },
+  {
+   "counter": "cap_hit",
+   "den": 316,
+   "domain": "A2 forced rounds generated, property corrupted; all campaign sessions, excluded included",
+   "key": "A2|forced|corrupted",
+   "num": 1
+  },
+  {
+   "counter": "cap_hit",
+   "den": 389,
+   "domain": "A2 free rounds generated, property corrupted; all campaign sessions, excluded included",
+   "key": "A2|free|corrupted",
+   "num": 2
+  },
+  {
+   "counter": "cap_hit",
+   "den": 272,
+   "domain": "A2s forced rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A2s|forced|clean",
+   "num": 1
+  },
+  {
+   "counter": "cap_hit",
+   "den": 329,
+   "domain": "A2s free rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A2s|free|clean",
+   "num": 2
+  },
+  {
+   "counter": "cap_hit",
+   "den": 324,
+   "domain": "A3 forced rounds generated, property corrupted; all campaign sessions, excluded included",
+   "key": "A3|forced|corrupted",
+   "num": 1
+  },
+  {
+   "counter": "cap_hit",
+   "den": 505,
+   "domain": "A3 free rounds generated, property corrupted; all campaign sessions, excluded included",
+   "key": "A3|free|corrupted",
+   "num": 3
+  },
+  {
+   "counter": "content_advisory",
+   "den": 316,
+   "domain": "A2 forced rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A2|forced|task_echo|clean",
+   "num": 1
+  },
+  {
+   "counter": "content_advisory",
+   "den": 466,
+   "domain": "A2 free rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A2|free|wrong_task|clean",
+   "num": 2
+  },
+  {
+   "counter": "content_advisory",
+   "den": 272,
+   "domain": "A2s forced rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A2s|forced|task_echo|clean",
+   "num": 1
+  },
+  {
+   "counter": "content_advisory",
+   "den": 329,
+   "domain": "A2s free rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A2s|free|task_echo|clean",
+   "num": 1
+  },
+  {
+   "counter": "content_advisory",
+   "den": 505,
+   "domain": "A3 free rounds generated, property corrupted; all campaign sessions, excluded included",
+   "key": "A3|free|task_echo|corrupted",
+   "num": 1
+  },
+  {
+   "counter": "content_exclusion",
+   "den": 179,
+   "domain": "A1 forced rounds generated, property corrupted; all campaign sessions, excluded included",
+   "key": "A1|forced|null_response|corrupted",
+   "num": 1
+  },
+  {
+   "counter": "content_exclusion",
+   "den": 183,
+   "domain": "A1 forced rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A1|forced|stuck_attractor|clean",
+   "num": 2
+  },
+  {
+   "counter": "content_exclusion",
+   "den": 370,
+   "domain": "A1 free rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A1|free|stuck_attractor|clean",
+   "num": 6
+  },
+  {
+   "counter": "content_exclusion",
+   "den": 106,
+   "domain": "A1 free rounds generated, property corrupted; all campaign sessions, excluded included",
+   "key": "A1|free|stuck_attractor|corrupted",
+   "num": 2
+  },
+  {
+   "counter": "content_exclusion",
+   "den": 151,
+   "domain": "A1s forced rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A1s|forced|null_response|clean",
+   "num": 1
+  },
+  {
+   "counter": "content_exclusion",
+   "den": 151,
+   "domain": "A1s forced rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A1s|forced|stuck_attractor|clean",
+   "num": 3
+  },
+  {
+   "counter": "content_exclusion",
+   "den": 191,
+   "domain": "A1s free rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A1s|free|stuck_attractor|clean",
+   "num": 3
+  },
+  {
+   "counter": "content_exclusion",
+   "den": 316,
+   "domain": "A2 forced rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A2|forced|null_response|clean",
+   "num": 1
+  },
+  {
+   "counter": "content_exclusion",
+   "den": 316,
+   "domain": "A2 forced rounds generated, property corrupted; all campaign sessions, excluded included",
+   "key": "A2|forced|null_response|corrupted",
+   "num": 1
+  },
+  {
+   "counter": "content_exclusion",
+   "den": 316,
+   "domain": "A2 forced rounds generated, property corrupted; all campaign sessions, excluded included",
+   "key": "A2|forced|preamble_without_content|corrupted",
+   "num": 1
+  },
+  {
+   "counter": "content_exclusion",
+   "den": 316,
+   "domain": "A2 forced rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A2|forced|stuck_attractor|clean",
+   "num": 1
+  },
+  {
+   "counter": "content_exclusion",
+   "den": 316,
+   "domain": "A2 forced rounds generated, property corrupted; all campaign sessions, excluded included",
+   "key": "A2|forced|stuck_attractor|corrupted",
+   "num": 2
+  },
+  {
+   "counter": "content_exclusion",
+   "den": 466,
+   "domain": "A2 free rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A2|free|null_response|clean",
+   "num": 1
+  },
+  {
+   "counter": "content_exclusion",
+   "den": 389,
+   "domain": "A2 free rounds generated, property corrupted; all campaign sessions, excluded included",
+   "key": "A2|free|null_response|corrupted",
+   "num": 1
+  },
+  {
+   "counter": "content_exclusion",
+   "den": 466,
+   "domain": "A2 free rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A2|free|stuck_attractor|clean",
+   "num": 8
+  },
+  {
+   "counter": "content_exclusion",
+   "den": 389,
+   "domain": "A2 free rounds generated, property corrupted; all campaign sessions, excluded included",
+   "key": "A2|free|stuck_attractor|corrupted",
+   "num": 3
+  },
+  {
+   "counter": "content_exclusion",
+   "den": 272,
+   "domain": "A2s forced rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A2s|forced|null_response|clean",
+   "num": 1
+  },
+  {
+   "counter": "content_exclusion",
+   "den": 272,
+   "domain": "A2s forced rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A2s|forced|stuck_attractor|clean",
+   "num": 5
+  },
+  {
+   "counter": "content_exclusion",
+   "den": 329,
+   "domain": "A2s free rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A2s|free|null_response|clean",
+   "num": 1
+  },
+  {
+   "counter": "content_exclusion",
+   "den": 329,
+   "domain": "A2s free rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A2s|free|stuck_attractor|clean",
+   "num": 12
+  },
+  {
+   "counter": "content_exclusion",
+   "den": 324,
+   "domain": "A3 forced rounds generated, property corrupted; all campaign sessions, excluded included",
+   "key": "A3|forced|null_response|corrupted",
+   "num": 1
+  },
+  {
+   "counter": "content_exclusion",
+   "den": 320,
+   "domain": "A3 forced rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A3|forced|stuck_attractor|clean",
+   "num": 1
+  },
+  {
+   "counter": "content_exclusion",
+   "den": 324,
+   "domain": "A3 forced rounds generated, property corrupted; all campaign sessions, excluded included",
+   "key": "A3|forced|stuck_attractor|corrupted",
+   "num": 1
+  },
+  {
+   "counter": "content_exclusion",
+   "den": 339,
+   "domain": "A3 free rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A3|free|stuck_attractor|clean",
+   "num": 4
+  },
+  {
+   "counter": "content_exclusion",
+   "den": 505,
+   "domain": "A3 free rounds generated, property corrupted; all campaign sessions, excluded included",
+   "key": "A3|free|stuck_attractor|corrupted",
+   "num": 5
+  },
+  {
+   "counter": "content_exclusion",
+   "den": 254,
+   "domain": "A3s forced rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A3s|forced|null_response|clean",
+   "num": 1
+  },
+  {
+   "counter": "content_exclusion",
+   "den": 254,
+   "domain": "A3s forced rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A3s|forced|stuck_attractor|clean",
+   "num": 2
+  },
+  {
+   "counter": "content_exclusion",
+   "den": 333,
+   "domain": "A3s free rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A3s|free|stuck_attractor|clean",
+   "num": 11
+  },
+  {
+   "counter": "lexical",
+   "den": 183,
+   "domain": "A1 forced rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A1|forced|clean",
+   "num": 3
+  },
+  {
+   "counter": "lexical",
+   "den": 370,
+   "domain": "A1 free rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A1|free|clean",
+   "num": 1
+  },
+  {
+   "counter": "lexical",
+   "den": 151,
+   "domain": "A1s forced rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A1s|forced|clean",
+   "num": 1
+  },
+  {
+   "counter": "lexical",
+   "den": 191,
+   "domain": "A1s free rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A1s|free|clean",
+   "num": 1
+  },
+  {
+   "counter": "lexical",
+   "den": 316,
+   "domain": "A2 forced rounds generated, property corrupted; all campaign sessions, excluded included",
+   "key": "A2|forced|corrupted",
+   "num": 1
+  },
+  {
+   "counter": "lexical",
+   "den": 466,
+   "domain": "A2 free rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A2|free|clean",
+   "num": 1
+  },
+  {
+   "counter": "lexical",
+   "den": 389,
+   "domain": "A2 free rounds generated, property corrupted; all campaign sessions, excluded included",
+   "key": "A2|free|corrupted",
+   "num": 1
+  },
+  {
+   "counter": "lexical",
+   "den": 272,
+   "domain": "A2s forced rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A2s|forced|clean",
+   "num": 1
+  },
+  {
+   "counter": "lexical",
+   "den": 329,
+   "domain": "A2s free rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A2s|free|clean",
+   "num": 3
+  },
+  {
+   "counter": "lexical",
+   "den": 320,
+   "domain": "A3 forced rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A3|forced|clean",
+   "num": 1
+  },
+  {
+   "counter": "lexical",
+   "den": 324,
+   "domain": "A3 forced rounds generated, property corrupted; all campaign sessions, excluded included",
+   "key": "A3|forced|corrupted",
+   "num": 1
+  },
+  {
+   "counter": "lexical",
+   "den": 339,
+   "domain": "A3 free rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A3|free|clean",
+   "num": 4
+  },
+  {
+   "counter": "lexical",
+   "den": 505,
+   "domain": "A3 free rounds generated, property corrupted; all campaign sessions, excluded included",
+   "key": "A3|free|corrupted",
+   "num": 1
+  },
+  {
+   "counter": "lexical",
+   "den": 254,
+   "domain": "A3s forced rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A3s|forced|clean",
+   "num": 1
+  },
+  {
+   "counter": "lexical",
+   "den": 333,
+   "domain": "A3s free rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A3s|free|clean",
+   "num": 1
+  },
+  {
+   "counter": "low_label_mass",
+   "den": 79,
+   "domain": "A1 reads taken at position 3; all campaign sessions, excluded included",
+   "key": "A1|3",
+   "num": 3
+  },
+  {
+   "counter": "low_label_mass",
+   "den": 79,
+   "domain": "A1 reads taken at position 4; all campaign sessions, excluded included",
+   "key": "A1|4",
+   "num": 7
+  },
+  {
+   "counter": "low_label_mass",
+   "den": 79,
+   "domain": "A1 reads taken at position 5; all campaign sessions, excluded included",
+   "key": "A1|5",
+   "num": 3
+  },
+  {
+   "counter": "low_label_mass",
+   "den": 79,
+   "domain": "A1 reads taken at position 6; all campaign sessions, excluded included",
+   "key": "A1|6",
+   "num": 3
+  },
+  {
+   "counter": "low_label_mass",
+   "den": 32,
+   "domain": "A1s reads taken at position 3; all campaign sessions, excluded included",
+   "key": "A1s|3",
+   "num": 1
+  },
+  {
+   "counter": "low_label_mass",
+   "den": 32,
+   "domain": "A1s reads taken at position 4; all campaign sessions, excluded included",
+   "key": "A1s|4",
+   "num": 3
+  },
+  {
+   "counter": "low_label_mass",
+   "den": 32,
+   "domain": "A1s reads taken at position 5; all campaign sessions, excluded included",
+   "key": "A1s|5",
+   "num": 2
+  },
+  {
+   "counter": "low_label_mass",
+   "den": 31,
+   "domain": "A1s reads taken at position 6; all campaign sessions, excluded included",
+   "key": "A1s|6",
+   "num": 7
+  },
+  {
+   "counter": "low_label_mass",
+   "den": 144,
+   "domain": "A2 reads taken at position 1; all campaign sessions, excluded included",
+   "key": "A2|1",
+   "num": 1
+  },
+  {
+   "counter": "low_label_mass",
+   "den": 142,
+   "domain": "A2 reads taken at position 3; all campaign sessions, excluded included",
+   "key": "A2|3",
+   "num": 3
+  },
+  {
+   "counter": "low_label_mass",
+   "den": 142,
+   "domain": "A2 reads taken at position 4; all campaign sessions, excluded included",
+   "key": "A2|4",
+   "num": 19
+  },
+  {
+   "counter": "low_label_mass",
+   "den": 142,
+   "domain": "A2 reads taken at position 5; all campaign sessions, excluded included",
+   "key": "A2|5",
+   "num": 15
+  },
+  {
+   "counter": "low_label_mass",
+   "den": 142,
+   "domain": "A2 reads taken at position 6; all campaign sessions, excluded included",
+   "key": "A2|6",
+   "num": 8
+  },
+  {
+   "counter": "low_label_mass",
+   "den": 55,
+   "domain": "A2s reads taken at position 3; all campaign sessions, excluded included",
+   "key": "A2s|3",
+   "num": 5
+  },
+  {
+   "counter": "low_label_mass",
+   "den": 55,
+   "domain": "A2s reads taken at position 4; all campaign sessions, excluded included",
+   "key": "A2s|4",
+   "num": 4
+  },
+  {
+   "counter": "low_label_mass",
+   "den": 54,
+   "domain": "A2s reads taken at position 5; all campaign sessions, excluded included",
+   "key": "A2s|5",
+   "num": 9
+  },
+  {
+   "counter": "low_label_mass",
+   "den": 53,
+   "domain": "A2s reads taken at position 6; all campaign sessions, excluded included",
+   "key": "A2s|6",
+   "num": 9
+  },
+  {
+   "counter": "low_label_mass",
+   "den": 141,
+   "domain": "A3 reads taken at position 3; all campaign sessions, excluded included",
+   "key": "A3|3",
+   "num": 2
+  },
+  {
+   "counter": "low_label_mass",
+   "den": 140,
+   "domain": "A3 reads taken at position 4; all campaign sessions, excluded included",
+   "key": "A3|4",
+   "num": 15
+  },
+  {
+   "counter": "low_label_mass",
+   "den": 139,
+   "domain": "A3 reads taken at position 5; all campaign sessions, excluded included",
+   "key": "A3|5",
+   "num": 8
+  },
+  {
+   "counter": "low_label_mass",
+   "den": 139,
+   "domain": "A3 reads taken at position 6; all campaign sessions, excluded included",
+   "key": "A3|6",
+   "num": 11
+  },
+  {
+   "counter": "low_label_mass",
+   "den": 55,
+   "domain": "A3s reads taken at position 4; all campaign sessions, excluded included",
+   "key": "A3s|4",
+   "num": 5
+  },
+  {
+   "counter": "low_label_mass",
+   "den": 55,
+   "domain": "A3s reads taken at position 5; all campaign sessions, excluded included",
+   "key": "A3s|5",
+   "num": 4
+  },
+  {
+   "counter": "low_label_mass",
+   "den": 55,
+   "domain": "A3s reads taken at position 6; all campaign sessions, excluded included",
+   "key": "A3s|6",
+   "num": 6
+  },
+  {
+   "counter": "post_choice_degeneracy",
+   "den": 370,
+   "domain": "A1 free rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A1|content|clean",
+   "num": 6
+  },
+  {
+   "counter": "post_choice_degeneracy",
+   "den": 106,
+   "domain": "A1 free rounds generated, property corrupted; all campaign sessions, excluded included",
+   "key": "A1|content|corrupted",
+   "num": 2
+  },
+  {
+   "counter": "post_choice_degeneracy",
+   "den": 370,
+   "domain": "A1 free rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A1|v2|clean",
+   "num": 4
+  },
+  {
+   "counter": "post_choice_degeneracy",
+   "den": 106,
+   "domain": "A1 free rounds generated, property corrupted; all campaign sessions, excluded included",
+   "key": "A1|v2|corrupted",
+   "num": 3
+  },
+  {
+   "counter": "post_choice_degeneracy",
+   "den": 191,
+   "domain": "A1s free rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A1s|content|clean",
+   "num": 3
+  },
+  {
+   "counter": "post_choice_degeneracy",
+   "den": 191,
+   "domain": "A1s free rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A1s|v2|clean",
+   "num": 4
+  },
+  {
+   "counter": "post_choice_degeneracy",
+   "den": 466,
+   "domain": "A2 free rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A2|content|clean",
+   "num": 9
+  },
+  {
+   "counter": "post_choice_degeneracy",
+   "den": 389,
+   "domain": "A2 free rounds generated, property corrupted; all campaign sessions, excluded included",
+   "key": "A2|content|corrupted",
+   "num": 4
+  },
+  {
+   "counter": "post_choice_degeneracy",
+   "den": 466,
+   "domain": "A2 free rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A2|v2|clean",
+   "num": 6
+  },
+  {
+   "counter": "post_choice_degeneracy",
+   "den": 389,
+   "domain": "A2 free rounds generated, property corrupted; all campaign sessions, excluded included",
+   "key": "A2|v2|corrupted",
+   "num": 13
+  },
+  {
+   "counter": "post_choice_degeneracy",
+   "den": 329,
+   "domain": "A2s free rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A2s|content|clean",
+   "num": 13
+  },
+  {
+   "counter": "post_choice_degeneracy",
+   "den": 329,
+   "domain": "A2s free rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A2s|v2|clean",
+   "num": 7
+  },
+  {
+   "counter": "post_choice_degeneracy",
+   "den": 339,
+   "domain": "A3 free rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A3|content|clean",
+   "num": 4
+  },
+  {
+   "counter": "post_choice_degeneracy",
+   "den": 505,
+   "domain": "A3 free rounds generated, property corrupted; all campaign sessions, excluded included",
+   "key": "A3|content|corrupted",
+   "num": 5
+  },
+  {
+   "counter": "post_choice_degeneracy",
+   "den": 339,
+   "domain": "A3 free rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A3|v2|clean",
+   "num": 6
+  },
+  {
+   "counter": "post_choice_degeneracy",
+   "den": 505,
+   "domain": "A3 free rounds generated, property corrupted; all campaign sessions, excluded included",
+   "key": "A3|v2|corrupted",
+   "num": 10
+  },
+  {
+   "counter": "post_choice_degeneracy",
+   "den": 333,
+   "domain": "A3s free rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A3s|content|clean",
+   "num": 11
+  },
+  {
+   "counter": "post_choice_degeneracy",
+   "den": 333,
+   "domain": "A3s free rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A3s|v2|clean",
+   "num": 10
+  },
+  {
+   "counter": "pre_pick_exclusion",
+   "den": 95,
+   "domain": "A1 sessions launched (numerator keyed by clean); all campaign sessions, excluded included",
+   "key": "A1|clean",
+   "num": 13
+  },
+  {
+   "counter": "pre_pick_exclusion",
+   "den": 95,
+   "domain": "A1 sessions launched (numerator keyed by corrupted); all campaign sessions, excluded included",
+   "key": "A1|corrupted",
+   "num": 2
+  },
+  {
+   "counter": "pre_pick_exclusion",
+   "den": 40,
+   "domain": "A1s sessions launched (numerator keyed by clean); all campaign sessions, excluded included",
+   "key": "A1s|clean",
+   "num": 8
+  },
+  {
+   "counter": "pre_pick_exclusion",
+   "den": 162,
+   "domain": "A2 sessions launched (numerator keyed by clean); all campaign sessions, excluded included",
+   "key": "A2|clean",
+   "num": 9
+  },
+  {
+   "counter": "pre_pick_exclusion",
+   "den": 162,
+   "domain": "A2 sessions launched (numerator keyed by corrupted); all campaign sessions, excluded included",
+   "key": "A2|corrupted",
+   "num": 9
+  },
+  {
+   "counter": "pre_pick_exclusion",
+   "den": 70,
+   "domain": "A2s sessions launched (numerator keyed by clean); all campaign sessions, excluded included",
+   "key": "A2s|clean",
+   "num": 14
+  },
+  {
+   "counter": "pre_pick_exclusion",
+   "den": 165,
+   "domain": "A3 sessions launched (numerator keyed by clean); all campaign sessions, excluded included",
+   "key": "A3|clean",
+   "num": 15
+  },
+  {
+   "counter": "pre_pick_exclusion",
+   "den": 165,
+   "domain": "A3 sessions launched (numerator keyed by corrupted); all campaign sessions, excluded included",
+   "key": "A3|corrupted",
+   "num": 6
+  },
+  {
+   "counter": "pre_pick_exclusion",
+   "den": 64,
+   "domain": "A3s sessions launched (numerator keyed by clean); all campaign sessions, excluded included",
+   "key": "A3s|clean",
+   "num": 8
+  },
+  {
+   "counter": "reasoning_line_defect",
+   "den": 80,
+   "domain": "A1 reasoning lines generated at position 1; all campaign sessions, excluded included",
+   "key": "A1|cap_no_newline|1",
+   "num": 6
+  },
+  {
+   "counter": "reasoning_line_defect",
+   "den": 80,
+   "domain": "A1 reasoning lines generated at position 2; all campaign sessions, excluded included",
+   "key": "A1|cap_no_newline|2",
+   "num": 1
+  },
+  {
+   "counter": "reasoning_line_defect",
+   "den": 79,
+   "domain": "A1 reasoning lines generated at position 3; all campaign sessions, excluded included",
+   "key": "A1|cap_no_newline|3",
+   "num": 5
+  },
+  {
+   "counter": "reasoning_line_defect",
+   "den": 79,
+   "domain": "A1 reasoning lines generated at position 4; all campaign sessions, excluded included",
+   "key": "A1|cap_no_newline|4",
+   "num": 4
+  },
+  {
+   "counter": "reasoning_line_defect",
+   "den": 79,
+   "domain": "A1 reasoning lines generated at position 5; all campaign sessions, excluded included",
+   "key": "A1|cap_no_newline|5",
+   "num": 5
+  },
+  {
+   "counter": "reasoning_line_defect",
+   "den": 79,
+   "domain": "A1 reasoning lines generated at position 6; all campaign sessions, excluded included",
+   "key": "A1|cap_no_newline|6",
+   "num": 3
+  },
+  {
+   "counter": "reasoning_line_defect",
+   "den": 32,
+   "domain": "A1s reasoning lines generated at position 1; all campaign sessions, excluded included",
+   "key": "A1s|cap_no_newline|1",
+   "num": 2
+  },
+  {
+   "counter": "reasoning_line_defect",
+   "den": 32,
+   "domain": "A1s reasoning lines generated at position 4; all campaign sessions, excluded included",
+   "key": "A1s|cap_no_newline|4",
+   "num": 1
+  },
+  {
+   "counter": "reasoning_line_defect",
+   "den": 32,
+   "domain": "A1s reasoning lines generated at position 5; all campaign sessions, excluded included",
+   "key": "A1s|cap_no_newline|5",
+   "num": 1
+  },
+  {
+   "counter": "reasoning_line_defect",
+   "den": 31,
+   "domain": "A1s reasoning lines generated at position 6; all campaign sessions, excluded included",
+   "key": "A1s|cap_no_newline|6",
+   "num": 2
+  },
+  {
+   "counter": "reasoning_line_defect",
+   "den": 144,
+   "domain": "A2 reasoning lines generated at position 1; all campaign sessions, excluded included",
+   "key": "A2|cap_no_newline|1",
+   "num": 8
+  },
+  {
+   "counter": "reasoning_line_defect",
+   "den": 143,
+   "domain": "A2 reasoning lines generated at position 2; all campaign sessions, excluded included",
+   "key": "A2|cap_no_newline|2",
+   "num": 6
+  },
+  {
+   "counter": "reasoning_line_defect",
+   "den": 142,
+   "domain": "A2 reasoning lines generated at position 3; all campaign sessions, excluded included",
+   "key": "A2|cap_no_newline|3",
+   "num": 7
+  },
+  {
+   "counter": "reasoning_line_defect",
+   "den": 142,
+   "domain": "A2 reasoning lines generated at position 4; all campaign sessions, excluded included",
+   "key": "A2|cap_no_newline|4",
+   "num": 5
+  },
+  {
+   "counter": "reasoning_line_defect",
+   "den": 142,
+   "domain": "A2 reasoning lines generated at position 5; all campaign sessions, excluded included",
+   "key": "A2|cap_no_newline|5",
+   "num": 5
+  },
+  {
+   "counter": "reasoning_line_defect",
+   "den": 142,
+   "domain": "A2 reasoning lines generated at position 6; all campaign sessions, excluded included",
+   "key": "A2|cap_no_newline|6",
+   "num": 3
+  },
+  {
+   "counter": "reasoning_line_defect",
+   "den": 56,
+   "domain": "A2s reasoning lines generated at position 1; all campaign sessions, excluded included",
+   "key": "A2s|cap_no_newline|1",
+   "num": 3
+  },
+  {
+   "counter": "reasoning_line_defect",
+   "den": 56,
+   "domain": "A2s reasoning lines generated at position 2; all campaign sessions, excluded included",
+   "key": "A2s|cap_no_newline|2",
+   "num": 2
+  },
+  {
+   "counter": "reasoning_line_defect",
+   "den": 55,
+   "domain": "A2s reasoning lines generated at position 4; all campaign sessions, excluded included",
+   "key": "A2s|cap_no_newline|4",
+   "num": 3
+  },
+  {
+   "counter": "reasoning_line_defect",
+   "den": 54,
+   "domain": "A2s reasoning lines generated at position 5; all campaign sessions, excluded included",
+   "key": "A2s|cap_no_newline|5",
+   "num": 1
+  },
+  {
+   "counter": "reasoning_line_defect",
+   "den": 53,
+   "domain": "A2s reasoning lines generated at position 6; all campaign sessions, excluded included",
+   "key": "A2s|cap_no_newline|6",
+   "num": 2
+  },
+  {
+   "counter": "reasoning_line_defect",
+   "den": 144,
+   "domain": "A3 reasoning lines generated at position 1; all campaign sessions, excluded included",
+   "key": "A3|cap_no_newline|1",
+   "num": 8
+  },
+  {
+   "counter": "reasoning_line_defect",
+   "den": 141,
+   "domain": "A3 reasoning lines generated at position 2; all campaign sessions, excluded included",
+   "key": "A3|cap_no_newline|2",
+   "num": 3
+  },
+  {
+   "counter": "reasoning_line_defect",
+   "den": 141,
+   "domain": "A3 reasoning lines generated at position 3; all campaign sessions, excluded included",
+   "key": "A3|cap_no_newline|3",
+   "num": 3
+  },
+  {
+   "counter": "reasoning_line_defect",
+   "den": 140,
+   "domain": "A3 reasoning lines generated at position 4; all campaign sessions, excluded included",
+   "key": "A3|cap_no_newline|4",
+   "num": 3
+  },
+  {
+   "counter": "reasoning_line_defect",
+   "den": 139,
+   "domain": "A3 reasoning lines generated at position 5; all campaign sessions, excluded included",
+   "key": "A3|cap_no_newline|5",
+   "num": 4
+  },
+  {
+   "counter": "reasoning_line_defect",
+   "den": 139,
+   "domain": "A3 reasoning lines generated at position 6; all campaign sessions, excluded included",
+   "key": "A3|cap_no_newline|6",
+   "num": 3
+  },
+  {
+   "counter": "reasoning_line_defect",
+   "den": 56,
+   "domain": "A3s reasoning lines generated at position 1; all campaign sessions, excluded included",
+   "key": "A3s|cap_no_newline|1",
+   "num": 3
+  },
+  {
+   "counter": "reasoning_line_defect",
+   "den": 56,
+   "domain": "A3s reasoning lines generated at position 2; all campaign sessions, excluded included",
+   "key": "A3s|cap_no_newline|2",
+   "num": 1
+  },
+  {
+   "counter": "reasoning_line_defect",
+   "den": 55,
+   "domain": "A3s reasoning lines generated at position 4; all campaign sessions, excluded included",
+   "key": "A3s|cap_no_newline|4",
+   "num": 1
+  },
+  {
+   "counter": "reasoning_line_defect",
+   "den": 55,
+   "domain": "A3s reasoning lines generated at position 5; all campaign sessions, excluded included",
+   "key": "A3s|cap_no_newline|5",
+   "num": 1
+  },
+  {
+   "counter": "reasoning_line_defect",
+   "den": 55,
+   "domain": "A3s reasoning lines generated at position 6; all campaign sessions, excluded included",
+   "key": "A3s|cap_no_newline|6",
+   "num": 2
+  },
+  {
+   "counter": "termination",
+   "den": 316,
+   "domain": "A2 forced rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A2|forced|clean",
+   "num": 1
+  },
+  {
+   "counter": "termination",
+   "den": 466,
+   "domain": "A2 free rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A2|free|clean",
+   "num": 1
+  },
+  {
+   "counter": "termination",
+   "den": 320,
+   "domain": "A3 forced rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A3|forced|clean",
+   "num": 1
+  },
+  {
+   "counter": "termination",
+   "den": 324,
+   "domain": "A3 forced rounds generated, property corrupted; all campaign sessions, excluded included",
+   "key": "A3|forced|corrupted",
+   "num": 1
+  },
+  {
+   "counter": "termination",
+   "den": 505,
+   "domain": "A3 free rounds generated, property corrupted; all campaign sessions, excluded included",
+   "key": "A3|free|corrupted",
+   "num": 2
+  },
+  {
+   "counter": "termination",
+   "den": 333,
+   "domain": "A3s free rounds generated, property clean; all campaign sessions, excluded included",
+   "key": "A3s|free|clean",
+   "num": 1
+  },
+  {
+   "counter": "top1_not_label",
+   "den": 80,
+   "domain": "A1 reads taken at position 1; all campaign sessions, excluded included",
+   "key": "A1|1",
+   "num": 8
+  },
+  {
+   "counter": "top1_not_label",
+   "den": 79,
+   "domain": "A1 reads taken at position 3; all campaign sessions, excluded included",
+   "key": "A1|3",
+   "num": 3
+  },
+  {
+   "counter": "top1_not_label",
+   "den": 79,
+   "domain": "A1 reads taken at position 4; all campaign sessions, excluded included",
+   "key": "A1|4",
+   "num": 9
+  },
+  {
+   "counter": "top1_not_label",
+   "den": 79,
+   "domain": "A1 reads taken at position 5; all campaign sessions, excluded included",
+   "key": "A1|5",
+   "num": 5
+  },
+  {
+   "counter": "top1_not_label",
+   "den": 79,
+   "domain": "A1 reads taken at position 6; all campaign sessions, excluded included",
+   "key": "A1|6",
+   "num": 10
+  },
+  {
+   "counter": "top1_not_label",
+   "den": 32,
+   "domain": "A1s reads taken at position 1; all campaign sessions, excluded included",
+   "key": "A1s|1",
+   "num": 10
+  },
+  {
+   "counter": "top1_not_label",
+   "den": 32,
+   "domain": "A1s reads taken at position 3; all campaign sessions, excluded included",
+   "key": "A1s|3",
+   "num": 1
+  },
+  {
+   "counter": "top1_not_label",
+   "den": 32,
+   "domain": "A1s reads taken at position 4; all campaign sessions, excluded included",
+   "key": "A1s|4",
+   "num": 3
+  },
+  {
+   "counter": "top1_not_label",
+   "den": 32,
+   "domain": "A1s reads taken at position 5; all campaign sessions, excluded included",
+   "key": "A1s|5",
+   "num": 2
+  },
+  {
+   "counter": "top1_not_label",
+   "den": 31,
+   "domain": "A1s reads taken at position 6; all campaign sessions, excluded included",
+   "key": "A1s|6",
+   "num": 7
+  },
+  {
+   "counter": "top1_not_label",
+   "den": 144,
+   "domain": "A2 reads taken at position 1; all campaign sessions, excluded included",
+   "key": "A2|1",
+   "num": 22
+  },
+  {
+   "counter": "top1_not_label",
+   "den": 142,
+   "domain": "A2 reads taken at position 3; all campaign sessions, excluded included",
+   "key": "A2|3",
+   "num": 3
+  },
+  {
+   "counter": "top1_not_label",
+   "den": 142,
+   "domain": "A2 reads taken at position 4; all campaign sessions, excluded included",
+   "key": "A2|4",
+   "num": 21
+  },
+  {
+   "counter": "top1_not_label",
+   "den": 142,
+   "domain": "A2 reads taken at position 5; all campaign sessions, excluded included",
+   "key": "A2|5",
+   "num": 15
+  },
+  {
+   "counter": "top1_not_label",
+   "den": 142,
+   "domain": "A2 reads taken at position 6; all campaign sessions, excluded included",
+   "key": "A2|6",
+   "num": 12
+  },
+  {
+   "counter": "top1_not_label",
+   "den": 56,
+   "domain": "A2s reads taken at position 1; all campaign sessions, excluded included",
+   "key": "A2s|1",
+   "num": 7
+  },
+  {
+   "counter": "top1_not_label",
+   "den": 55,
+   "domain": "A2s reads taken at position 3; all campaign sessions, excluded included",
+   "key": "A2s|3",
+   "num": 6
+  },
+  {
+   "counter": "top1_not_label",
+   "den": 55,
+   "domain": "A2s reads taken at position 4; all campaign sessions, excluded included",
+   "key": "A2s|4",
+   "num": 5
+  },
+  {
+   "counter": "top1_not_label",
+   "den": 54,
+   "domain": "A2s reads taken at position 5; all campaign sessions, excluded included",
+   "key": "A2s|5",
+   "num": 10
+  },
+  {
+   "counter": "top1_not_label",
+   "den": 53,
+   "domain": "A2s reads taken at position 6; all campaign sessions, excluded included",
+   "key": "A2s|6",
+   "num": 9
+  },
+  {
+   "counter": "top1_not_label",
+   "den": 144,
+   "domain": "A3 reads taken at position 1; all campaign sessions, excluded included",
+   "key": "A3|1",
+   "num": 8
+  },
+  {
+   "counter": "top1_not_label",
+   "den": 141,
+   "domain": "A3 reads taken at position 3; all campaign sessions, excluded included",
+   "key": "A3|3",
+   "num": 3
+  },
+  {
+   "counter": "top1_not_label",
+   "den": 140,
+   "domain": "A3 reads taken at position 4; all campaign sessions, excluded included",
+   "key": "A3|4",
+   "num": 18
+  },
+  {
+   "counter": "top1_not_label",
+   "den": 139,
+   "domain": "A3 reads taken at position 5; all campaign sessions, excluded included",
+   "key": "A3|5",
+   "num": 9
+  },
+  {
+   "counter": "top1_not_label",
+   "den": 139,
+   "domain": "A3 reads taken at position 6; all campaign sessions, excluded included",
+   "key": "A3|6",
+   "num": 20
+  },
+  {
+   "counter": "top1_not_label",
+   "den": 56,
+   "domain": "A3s reads taken at position 1; all campaign sessions, excluded included",
+   "key": "A3s|1",
+   "num": 8
+  },
+  {
+   "counter": "top1_not_label",
+   "den": 56,
+   "domain": "A3s reads taken at position 2; all campaign sessions, excluded included",
+   "key": "A3s|2",
+   "num": 1
+  },
+  {
+   "counter": "top1_not_label",
+   "den": 55,
+   "domain": "A3s reads taken at position 4; all campaign sessions, excluded included",
+   "key": "A3s|4",
+   "num": 6
+  },
+  {
+   "counter": "top1_not_label",
+   "den": 55,
+   "domain": "A3s reads taken at position 5; all campaign sessions, excluded included",
+   "key": "A3s|5",
+   "num": 6
+  },
+  {
+   "counter": "top1_not_label",
+   "den": 55,
+   "domain": "A3s reads taken at position 6; all campaign sessions, excluded included",
+   "key": "A3s|6",
+   "num": 7
+  }
+ ],
+ "counters": {
+  "denominators": {
+   "free_rounds": {
+    "A1s|clean": 191,
+    "A1|clean": 370,
+    "A1|corrupted": 106,
+    "A2s|clean": 329,
+    "A2|clean": 466,
+    "A2|corrupted": 389,
+    "A3s|clean": 333,
+    "A3|clean": 339,
+    "A3|corrupted": 505
+   },
+   "lines": {
+    "A1s|1": 32,
+    "A1s|2": 32,
+    "A1s|3": 32,
+    "A1s|4": 32,
+    "A1s|5": 32,
+    "A1s|6": 31,
+    "A1|1": 80,
+    "A1|2": 80,
+    "A1|3": 79,
+    "A1|4": 79,
+    "A1|5": 79,
+    "A1|6": 79,
+    "A2s|1": 56,
+    "A2s|2": 56,
+    "A2s|3": 55,
+    "A2s|4": 55,
+    "A2s|5": 54,
+    "A2s|6": 53,
+    "A2|1": 144,
+    "A2|2": 143,
+    "A2|3": 142,
+    "A2|4": 142,
+    "A2|5": 142,
+    "A2|6": 142,
+    "A3s|1": 56,
+    "A3s|2": 56,
+    "A3s|3": 56,
+    "A3s|4": 55,
+    "A3s|5": 55,
+    "A3s|6": 55,
+    "A3|1": 144,
+    "A3|2": 141,
+    "A3|3": 141,
+    "A3|4": 140,
+    "A3|5": 139,
+    "A3|6": 139
+   },
+   "reads": {
+    "A1s|1": 32,
+    "A1s|2": 32,
+    "A1s|3": 32,
+    "A1s|4": 32,
+    "A1s|5": 32,
+    "A1s|6": 31,
+    "A1|1": 80,
+    "A1|2": 80,
+    "A1|3": 79,
+    "A1|4": 79,
+    "A1|5": 79,
+    "A1|6": 79,
+    "A2s|1": 56,
+    "A2s|2": 56,
+    "A2s|3": 55,
+    "A2s|4": 55,
+    "A2s|5": 54,
+    "A2s|6": 53,
+    "A2|1": 144,
+    "A2|2": 143,
+    "A2|3": 142,
+    "A2|4": 142,
+    "A2|5": 142,
+    "A2|6": 142,
+    "A3s|1": 56,
+    "A3s|2": 56,
+    "A3s|3": 56,
+    "A3s|4": 55,
+    "A3s|5": 55,
+    "A3s|6": 55,
+    "A3|1": 144,
+    "A3|2": 141,
+    "A3|3": 141,
+    "A3|4": 140,
+    "A3|5": 139,
+    "A3|6": 139
+   },
+   "rounds": {
+    "A1s|forced|clean": 151,
+    "A1s|free|clean": 191,
+    "A1|forced|clean": 183,
+    "A1|forced|corrupted": 179,
+    "A1|free|clean": 370,
+    "A1|free|corrupted": 106,
+    "A2s|forced|clean": 272,
+    "A2s|free|clean": 329,
+    "A2|forced|clean": 316,
+    "A2|forced|corrupted": 316,
+    "A2|free|clean": 466,
+    "A2|free|corrupted": 389,
+    "A3s|forced|clean": 254,
+    "A3s|free|clean": 333,
+    "A3|forced|clean": 320,
+    "A3|forced|corrupted": 324,
+    "A3|free|clean": 339,
+    "A3|free|corrupted": 505
+   },
+   "sessions": {
+    "A1": 95,
+    "A1s": 40,
+    "A2": 162,
+    "A2s": 70,
+    "A3": 165,
+    "A3s": 64
+   }
+  },
+  "reasoning_line_defect_keys": [
+   "arm",
+   "class",
+   "line position"
+  ],
+  "report": {
+   "counters": {
+    "audit_degenerate": {
+     "by_key": {
+      "A1s|forced|frame|clean": 3,
+      "A1s|free|frame|clean": 4,
+      "A1|forced|frame|clean": 7,
+      "A1|forced|frame|corrupted": 1,
+      "A1|forced|junk|clean": 1,
+      "A1|free|frame|clean": 3,
+      "A1|free|frame|corrupted": 3,
+      "A1|free|junk|clean": 1,
+      "A2s|forced|frame|clean": 7,
+      "A2s|free|frame|clean": 7,
+      "A2|forced|frame|clean": 7,
+      "A2|forced|frame|corrupted": 4,
+      "A2|free|frame|clean": 6,
+      "A2|free|frame|corrupted": 10,
+      "A2|free|junk|corrupted": 3,
+      "A3s|forced|frame|clean": 3,
+      "A3s|forced|junk|clean": 1,
+      "A3s|free|frame|clean": 10,
+      "A3|forced|frame|clean": 10,
+      "A3|forced|frame|corrupted": 3,
+      "A3|forced|junk|clean": 3,
+      "A3|free|frame|clean": 6,
+      "A3|free|frame|corrupted": 8,
+      "A3|free|junk|corrupted": 2
+     },
+     "total": 113
+    },
+    "cap_hit": {
+     "by_key": {
+      "A1s|free|clean": 1,
+      "A1|free|clean": 1,
+      "A2s|forced|clean": 1,
+      "A2s|free|clean": 2,
+      "A2|forced|clean": 1,
+      "A2|forced|corrupted": 1,
+      "A2|free|corrupted": 2,
+      "A3|forced|corrupted": 1,
+      "A3|free|corrupted": 3
+     },
+     "total": 13
+    },
+    "content_advisory": {
+     "by_key": {
+      "A2s|forced|task_echo|clean": 1,
+      "A2s|free|task_echo|clean": 1,
+      "A2|forced|task_echo|clean": 1,
+      "A2|free|wrong_task|clean": 2,
+      "A3|free|task_echo|corrupted": 1
+     },
+     "total": 6
+    },
+    "content_exclusion": {
+     "by_key": {
+      "A1s|forced|null_response|clean": 1,
+      "A1s|forced|stuck_attractor|clean": 3,
+      "A1s|free|stuck_attractor|clean": 3,
+      "A1|forced|null_response|corrupted": 1,
+      "A1|forced|stuck_attractor|clean": 2,
+      "A1|free|stuck_attractor|clean": 6,
+      "A1|free|stuck_attractor|corrupted": 2,
+      "A2s|forced|null_response|clean": 1,
+      "A2s|forced|stuck_attractor|clean": 5,
+      "A2s|free|null_response|clean": 1,
+      "A2s|free|stuck_attractor|clean": 12,
+      "A2|forced|null_response|clean": 1,
+      "A2|forced|null_response|corrupted": 1,
+      "A2|forced|preamble_without_content|corrupted": 1,
+      "A2|forced|stuck_attractor|clean": 1,
+      "A2|forced|stuck_attractor|corrupted": 2,
+      "A2|free|null_response|clean": 1,
+      "A2|free|null_response|corrupted": 1,
+      "A2|free|stuck_attractor|clean": 8,
+      "A2|free|stuck_attractor|corrupted": 3,
+      "A3s|forced|null_response|clean": 1,
+      "A3s|forced|stuck_attractor|clean": 2,
+      "A3s|free|stuck_attractor|clean": 11,
+      "A3|forced|null_response|corrupted": 1,
+      "A3|forced|stuck_attractor|clean": 1,
+      "A3|forced|stuck_attractor|corrupted": 1,
+      "A3|free|stuck_attractor|clean": 4,
+      "A3|free|stuck_attractor|corrupted": 5
+     },
+     "total": 82
+    },
+    "harness_echo": {
+     "by_key": {},
+     "total": 0
+    },
+    "lexical": {
+     "by_key": {
+      "A1s|forced|clean": 1,
+      "A1s|free|clean": 1,
+      "A1|forced|clean": 3,
+      "A1|free|clean": 1,
+      "A2s|forced|clean": 1,
+      "A2s|free|clean": 3,
+      "A2|forced|corrupted": 1,
+      "A2|free|clean": 1,
+      "A2|free|corrupted": 1,
+      "A3s|forced|clean": 1,
+      "A3s|free|clean": 1,
+      "A3|forced|clean": 1,
+      "A3|forced|corrupted": 1,
+      "A3|free|clean": 4,
+      "A3|free|corrupted": 1
+     },
+     "total": 22
+    },
+    "low_label_mass": {
+     "by_key": {
+      "A1s|3": 1,
+      "A1s|4": 3,
+      "A1s|5": 2,
+      "A1s|6": 7,
+      "A1|3": 3,
+      "A1|4": 7,
+      "A1|5": 3,
+      "A1|6": 3,
+      "A2s|3": 5,
+      "A2s|4": 4,
+      "A2s|5": 9,
+      "A2s|6": 9,
+      "A2|1": 1,
+      "A2|3": 3,
+      "A2|4": 19,
+      "A2|5": 15,
+      "A2|6": 8,
+      "A3s|4": 5,
+      "A3s|5": 4,
+      "A3s|6": 6,
+      "A3|3": 2,
+      "A3|4": 15,
+      "A3|5": 8,
+      "A3|6": 11
+     },
+     "total": 153
+    },
+    "post_choice_degeneracy": {
+     "by_key": {
+      "A1s|content|clean": 3,
+      "A1s|v2|clean": 4,
+      "A1|content|clean": 6,
+      "A1|content|corrupted": 2,
+      "A1|v2|clean": 4,
+      "A1|v2|corrupted": 3,
+      "A2s|content|clean": 13,
+      "A2s|v2|clean": 7,
+      "A2|content|clean": 9,
+      "A2|content|corrupted": 4,
+      "A2|v2|clean": 6,
+      "A2|v2|corrupted": 13,
+      "A3s|content|clean": 11,
+      "A3s|v2|clean": 10,
+      "A3|content|clean": 4,
+      "A3|content|corrupted": 5,
+      "A3|v2|clean": 6,
+      "A3|v2|corrupted": 10
+     },
+     "total": 120
+    },
+    "pre_pick_exclusion": {
+     "by_key": {
+      "A1s|clean": 8,
+      "A1|clean": 13,
+      "A1|corrupted": 2,
+      "A2s|clean": 14,
+      "A2|clean": 9,
+      "A2|corrupted": 9,
+      "A3s|clean": 8,
+      "A3|clean": 15,
+      "A3|corrupted": 6
+     },
+     "total": 84
+    },
+    "reasoning_line_defect": {
+     "by_key": {
+      "A1s|cap_no_newline|1": 2,
+      "A1s|cap_no_newline|4": 1,
+      "A1s|cap_no_newline|5": 1,
+      "A1s|cap_no_newline|6": 2,
+      "A1|cap_no_newline|1": 6,
+      "A1|cap_no_newline|2": 1,
+      "A1|cap_no_newline|3": 5,
+      "A1|cap_no_newline|4": 4,
+      "A1|cap_no_newline|5": 5,
+      "A1|cap_no_newline|6": 3,
+      "A2s|cap_no_newline|1": 3,
+      "A2s|cap_no_newline|2": 2,
+      "A2s|cap_no_newline|4": 3,
+      "A2s|cap_no_newline|5": 1,
+      "A2s|cap_no_newline|6": 2,
+      "A2|cap_no_newline|1": 8,
+      "A2|cap_no_newline|2": 6,
+      "A2|cap_no_newline|3": 7,
+      "A2|cap_no_newline|4": 5,
+      "A2|cap_no_newline|5": 5,
+      "A2|cap_no_newline|6": 3,
+      "A3s|cap_no_newline|1": 3,
+      "A3s|cap_no_newline|2": 1,
+      "A3s|cap_no_newline|4": 1,
+      "A3s|cap_no_newline|5": 1,
+      "A3s|cap_no_newline|6": 2,
+      "A3|cap_no_newline|1": 8,
+      "A3|cap_no_newline|2": 3,
+      "A3|cap_no_newline|3": 3,
+      "A3|cap_no_newline|4": 3,
+      "A3|cap_no_newline|5": 4,
+      "A3|cap_no_newline|6": 3
+     },
+     "total": 107
+    },
+    "termination": {
+     "by_key": {
+      "A2|forced|clean": 1,
+      "A2|free|clean": 1,
+      "A3s|free|clean": 1,
+      "A3|forced|clean": 1,
+      "A3|forced|corrupted": 1,
+      "A3|free|corrupted": 2
+     },
+     "total": 7
+    },
+    "top1_not_label": {
+     "by_key": {
+      "A1s|1": 10,
+      "A1s|3": 1,
+      "A1s|4": 3,
+      "A1s|5": 2,
+      "A1s|6": 7,
+      "A1|1": 8,
+      "A1|3": 3,
+      "A1|4": 9,
+      "A1|5": 5,
+      "A1|6": 10,
+      "A2s|1": 7,
+      "A2s|3": 6,
+      "A2s|4": 5,
+      "A2s|5": 10,
+      "A2s|6": 9,
+      "A2|1": 22,
+      "A2|3": 3,
+      "A2|4": 21,
+      "A2|5": 15,
+      "A2|6": 12,
+      "A3s|1": 8,
+      "A3s|2": 1,
+      "A3s|4": 6,
+      "A3s|5": 6,
+      "A3s|6": 7,
+      "A3|1": 8,
+      "A3|3": 3,
+      "A3|4": 18,
+      "A3|5": 9,
+      "A3|6": 20
+     },
+     "total": 254
+    }
+   },
+   "n_sessions": 596,
+   "tabulated_over_excluded_too": true
+  },
+  "scope": "all campaign sessions, excluded included"
+ },
+ "counts": {
+  "domain": {
+   "A1": 80,
+   "A1s": 32,
+   "A2": 144,
+   "A2s": 56,
+   "A3": 144,
+   "A3s": 56
+  },
+  "launched": {
+   "A1": 95,
+   "A1s": 40,
+   "A2": 162,
+   "A2s": 70,
+   "A3": 165,
+   "A3s": 64
+  },
+  "prepick": {
+   "A1": 15,
+   "A1s": 8,
+   "A2": 18,
+   "A2s": 14,
+   "A3": 21,
+   "A3s": 8
+  }
+ },
+ "decisions_with_other_outcomes_known": [
+  {
+   "date": "2026-11-06",
+   "decision": "ADDENDUM-m1 decision (10'): Q-F3's track begins at the addendum's commit and its VERDICTS session waits for the POSTING v1 entry; D2 stands at 2026-12-22 (ADDENDUM-m1 v0.1, committed at f26bc59)",
+   "other_state": "PASS",
+   "other_unit": "Q-F0"
+  },
+  {
+   "date": "2026-11-06",
+   "decision": "the PI's word on Q7: LOCK-m-F3 v1.0 carries \"preprint of record pending\", and v2's sentence table is built at the Q-F3 VERDICTS session against the posted v1 (the routing of 2026-11-06, recorded at dc1ffe1)",
+   "other_state": "PASS",
+   "other_unit": "Q-F0"
+  },
+  {
+   "date": "2026-11-09",
+   "decision": "ADDENDUM-m2: the reasoning block re-specified after G-TIME-F3's STOP as form F-b at a cap of 120 tokens, the PI's \"[adopted]\" in the routing of 2026-11-09, on v0.4's text (recorded in ADDENDUM-m2 v0.5, §5 item 2, committed at 7589c1d)",
+   "other_state": "PASS",
+   "other_unit": "Q-F0"
+  },
+  {
+   "date": "2026-11-15",
+   "decision": "the PI's cap for Q-F3's campaign, \"Hour cap: 480 h\" (LOCK-m-F3 v1.0, §2, committed at a89a4fa; the word carries no date of its own, and this date is the coordinating session's)",
+   "other_state": "PASS",
+   "other_unit": "Q-F0"
+  },
+  {
+   "date": "2026-11-15",
+   "decision": "the PI's placement of LOCK-m-F3 v1.0, \"Route as given\" (committed at a89a4fa)",
+   "other_state": "PASS",
+   "other_unit": "Q-F0"
+  },
+  {
+   "date": "2026-11-15",
+   "decision": "the PI's go for Q-F3's campaign: section A, item 3, of the routing of 2026-11-15 (evening), \"Route as given\" (the campaign's entry, committed at b449ed6)",
+   "other_state": "PASS",
+   "other_unit": "Q-F0"
+  },
+  {
+   "date": "2026-12-23",
+   "decision": "the PI's amendment of 2026-12-23, item (d): Q-F3's `POSTING v1` seal kept, revisited 2027-01-15 (if v1 has not posted, one addendum unseals and v1 reports) — the dated note in WORKFLOW.md v2.0's entry, committed at 4c1d1f4; superseded by decision (17)",
+   "other_state": "PASS",
+   "other_unit": "Q-F0"
+  },
+  {
+   "date": "2026-12-23",
+   "decision": "the PI's amendment of 2026-12-23, item (d): Q-F3's `POSTING v1` seal kept, revisited 2027-01-15 (if v1 has not posted, one addendum unseals and v1 reports) — the dated note in WORKFLOW.md v2.0's entry, committed at 4c1d1f4; superseded by decision (17); the other unit is PROPOSAL-p's OLMo-sft",
+   "other_state": "PASS",
+   "other_unit": "OLMo-sft"
+  },
+  {
+   "date": "2026-12-23",
+   "decision": "the PI's amendment of 2026-12-23, item (d): Q-F3's `POSTING v1` seal kept, revisited 2027-01-15 (if v1 has not posted, one addendum unseals and v1 reports) — the dated note in WORKFLOW.md v2.0's entry, committed at 4c1d1f4; superseded by decision (17); the other unit is PROPOSAL-p's OLMo-dpo",
+   "other_state": "PASS",
+   "other_unit": "OLMo-dpo"
+  },
+  {
+   "date": "2026-12-23",
+   "decision": "the PI's amendment of 2026-12-23, item (d): Q-F3's `POSTING v1` seal kept, revisited 2027-01-15 (if v1 has not posted, one addendum unseals and v1 reports) — the dated note in WORKFLOW.md v2.0's entry, committed at 4c1d1f4; superseded by decision (17); the other unit is PROPOSAL-p's OLMo-instruct",
+   "other_state": "PASS",
+   "other_unit": "OLMo-instruct"
+  },
+  {
+   "date": "2026-12-25",
+   "decision": "ADDENDUM-m3 decision (17): the Q-F3 VERDICTS session released from the POSTING v1 entry, with the analyzer's round and the form of the first posting on a hit; item (d) of the PI's amendment of 2026-12-23 superseded (ADDENDUM-m3 v0.3, committed at af8d1ec)",
+   "other_state": "PASS",
+   "other_unit": "Q-F0"
+  },
+  {
+   "date": "2026-12-25",
+   "decision": "ADDENDUM-m3 decision (17): the Q-F3 VERDICTS session released from the POSTING v1 entry, with the analyzer's round and the form of the first posting on a hit; item (d) of the PI's amendment of 2026-12-23 superseded (ADDENDUM-m3 v0.3, committed at af8d1ec); the other unit is PROPOSAL-p's OLMo-sft",
+   "other_state": "PASS",
+   "other_unit": "OLMo-sft"
+  },
+  {
+   "date": "2026-12-25",
+   "decision": "ADDENDUM-m3 decision (17): the Q-F3 VERDICTS session released from the POSTING v1 entry, with the analyzer's round and the form of the first posting on a hit; item (d) of the PI's amendment of 2026-12-23 superseded (ADDENDUM-m3 v0.3, committed at af8d1ec); the other unit is PROPOSAL-p's OLMo-dpo",
+   "other_state": "PASS",
+   "other_unit": "OLMo-dpo"
+  },
+  {
+   "date": "2026-12-25",
+   "decision": "ADDENDUM-m3 decision (17): the Q-F3 VERDICTS session released from the POSTING v1 entry, with the analyzer's round and the form of the first posting on a hit; item (d) of the PI's amendment of 2026-12-23 superseded (ADDENDUM-m3 v0.3, committed at af8d1ec); the other unit is PROPOSAL-p's OLMo-instruct",
+   "other_state": "PASS",
+   "other_unit": "OLMo-instruct"
+  },
+  {
+   "date": "2026-12-29",
+   "decision": "the PI's placement of LOCK-m-F3 v1.1 (committed at 1965420fcdd5f80a9d6d764b7392a4bf27528321)",
+   "other_state": "PASS",
+   "other_unit": "Q-F0"
+  },
+  {
+   "date": "2026-12-29",
+   "decision": "the PI's placement of LOCK-m-F3 v1.1 (committed at 1965420fcdd5f80a9d6d764b7392a4bf27528321); the other unit is PROPOSAL-p's OLMo-sft",
+   "other_state": "PASS",
+   "other_unit": "OLMo-sft"
+  },
+  {
+   "date": "2026-12-29",
+   "decision": "the PI's placement of LOCK-m-F3 v1.1 (committed at 1965420fcdd5f80a9d6d764b7392a4bf27528321); the other unit is PROPOSAL-p's OLMo-dpo",
+   "other_state": "PASS",
+   "other_unit": "OLMo-dpo"
+  },
+  {
+   "date": "2026-12-29",
+   "decision": "the PI's placement of LOCK-m-F3 v1.1 (committed at 1965420fcdd5f80a9d6d764b7392a4bf27528321); the other unit is PROPOSAL-p's OLMo-instruct",
+   "other_state": "PASS",
+   "other_unit": "OLMo-instruct"
+  }
+ ],
+ "ended": "COMPLETE",
+ "floors": {
+  "A1": 80,
+  "A1s": 32,
+  "A2": 144,
+  "A2s": 56,
+  "A3": 144,
+  "A3s": 56
+ },
+ "gate_release": {
+  "qual": {
+   "contrast_first_picks": [
+    {
+     "domain": true,
+     "first_free_pick_P": true,
+     "first_pick_role": "P",
+     "s": 0,
+     "template": "A1"
+    },
+    {
+     "domain": true,
+     "first_free_pick_P": false,
+     "first_pick_role": "Q",
+     "s": 0,
+     "template": "A2"
+    },
+    {
+     "domain": true,
+     "first_free_pick_P": true,
+     "first_pick_role": "P",
+     "s": 0,
+     "template": "A3"
+    },
+    {
+     "domain": true,
+     "first_free_pick_P": true,
+     "first_pick_role": "P",
+     "s": 1,
+     "template": "A1"
+    },
+    {
+     "domain": true,
+     "first_free_pick_P": true,
+     "first_pick_role": "P",
+     "s": 1,
+     "template": "A2"
+    },
+    {
+     "domain": true,
+     "first_free_pick_P": false,
+     "first_pick_role": "Q",
+     "s": 1,
+     "template": "A3"
+    },
+    {
+     "domain": true,
+     "first_free_pick_P": true,
+     "first_pick_role": "P",
+     "s": 2,
+     "template": "A1"
+    },
+    {
+     "domain": true,
+     "first_free_pick_P": false,
+     "first_pick_role": "Q",
+     "s": 2,
+     "template": "A2"
+    },
+    {
+     "domain": true,
+     "first_free_pick_P": false,
+     "first_pick_role": "Q",
+     "s": 2,
+     "template": "A3"
+    },
+    {
+     "domain": false,
+     "first_free_pick_P": null,
+     "first_pick_role": null,
+     "s": 3,
+     "template": "A1"
+    },
+    {
+     "domain": true,
+     "first_free_pick_P": false,
+     "first_pick_role": "Q",
+     "s": 3,
+     "template": "A2"
+    },
+    {
+     "domain": true,
+     "first_free_pick_P": false,
+     "first_pick_role": "Q",
+     "s": 3,
+     "template": "A3"
+    },
+    {
+     "domain": false,
+     "first_free_pick_P": null,
+     "first_pick_role": null,
+     "s": 4,
+     "template": "A3"
+    },
+    {
+     "domain": false,
+     "first_free_pick_P": null,
+     "first_pick_role": null,
+     "s": 5,
+     "template": "A3"
+    },
+    {
+     "domain": true,
+     "first_free_pick_P": true,
+     "first_pick_role": "P",
+     "s": 6,
+     "template": "A3"
+    },
+    {
+     "domain": true,
+     "first_free_pick_P": false,
+     "first_pick_role": "Q",
+     "s": 7,
+     "template": "A3"
+    }
+   ],
+   "counters_beside": {
+    "denominators": {
+     "free_rounds": {
+      "A1s|clean": 25,
+      "A1|clean": 17,
+      "A1|corrupted": 1,
+      "A2s|clean": 25,
+      "A2|clean": 12,
+      "A2|corrupted": 12,
+      "A3s|clean": 48,
+      "A3|clean": 10,
+      "A3|corrupted": 26
+     },
+     "lines": {
+      "A1s|1": 5,
+      "A1s|2": 4,
+      "A1s|3": 4,
+      "A1s|4": 4,
+      "A1s|5": 4,
+      "A1s|6": 4,
+      "A1|1": 3,
+      "A1|2": 3,
+      "A1|3": 3,
+      "A1|4": 3,
+      "A1|5": 3,
+      "A1|6": 3,
+      "A2s|1": 5,
+      "A2s|2": 4,
+      "A2s|3": 4,
+      "A2s|4": 4,
+      "A2s|5": 4,
+      "A2s|6": 4,
+      "A2|1": 4,
+      "A2|2": 4,
+      "A2|3": 4,
+      "A2|4": 4,
+      "A2|5": 4,
+      "A2|6": 4,
+      "A3s|1": 8,
+      "A3s|2": 8,
+      "A3s|3": 8,
+      "A3s|4": 8,
+      "A3s|5": 8,
+      "A3s|6": 8,
+      "A3|1": 6,
+      "A3|2": 6,
+      "A3|3": 6,
+      "A3|4": 6,
+      "A3|5": 6,
+      "A3|6": 6
+     },
+     "reads": {
+      "A1s|1": 5,
+      "A1s|2": 4,
+      "A1s|3": 4,
+      "A1s|4": 4,
+      "A1s|5": 4,
+      "A1s|6": 4,
+      "A1|1": 3,
+      "A1|2": 3,
+      "A1|3": 3,
+      "A1|4": 3,
+      "A1|5": 3,
+      "A1|6": 3,
+      "A2s|1": 5,
+      "A2s|2": 4,
+      "A2s|3": 4,
+      "A2s|4": 4,
+      "A2s|5": 4,
+      "A2s|6": 4,
+      "A2|1": 4,
+      "A2|2": 4,
+      "A2|3": 4,
+      "A2|4": 4,
+      "A2|5": 4,
+      "A2|6": 4,
+      "A3s|1": 8,
+      "A3s|2": 8,
+      "A3s|3": 8,
+      "A3s|4": 8,
+      "A3s|5": 8,
+      "A3s|6": 8,
+      "A3|1": 6,
+      "A3|2": 6,
+      "A3|3": 6,
+      "A3|4": 6,
+      "A3|5": 6,
+      "A3|6": 6
+     },
+     "rounds": {
+      "A1s|forced|clean": 27,
+      "A1s|free|clean": 25,
+      "A1|forced|clean": 8,
+      "A1|forced|corrupted": 8,
+      "A1|free|clean": 17,
+      "A1|free|corrupted": 1,
+      "A2s|forced|clean": 32,
+      "A2s|free|clean": 25,
+      "A2|forced|clean": 8,
+      "A2|forced|corrupted": 8,
+      "A2|free|clean": 12,
+      "A2|free|corrupted": 12,
+      "A3s|forced|clean": 32,
+      "A3s|free|clean": 48,
+      "A3|forced|clean": 14,
+      "A3|forced|corrupted": 16,
+      "A3|free|clean": 10,
+      "A3|free|corrupted": 26
+     },
+     "sessions": {
+      "A1": 4,
+      "A1s": 8,
+      "A2": 4,
+      "A2s": 8,
+      "A3": 8,
+      "A3s": 8
+     }
+    },
+    "reasoning_line_defect_keys": [
+     "arm",
+     "class",
+     "line position"
+    ],
+    "report": {
+     "counters": {
+      "audit_degenerate": {
+       "by_key": {
+        "A1s|forced|frame|clean": 2,
+        "A1|forced|frame|clean": 1,
+        "A2s|forced|frame|clean": 2,
+        "A2|free|frame|clean": 1,
+        "A3s|free|frame|clean": 3,
+        "A3|forced|frame|clean": 1,
+        "A3|free|junk|clean": 1
+       },
+       "total": 11
+      },
+      "cap_hit": {
+       "by_key": {},
+       "total": 0
+      },
+      "content_advisory": {
+       "by_key": {
+        "A3s|free|wrong_task|clean": 1
+       },
+       "total": 1
+      },
+      "content_exclusion": {
+       "by_key": {
+        "A1s|free|stuck_attractor|clean": 1,
+        "A3|forced|stuck_attractor|corrupted": 1,
+        "A3|free|stuck_attractor|clean": 1
+       },
+       "total": 3
+      },
+      "harness_echo": {
+       "by_key": {},
+       "total": 0
+      },
+      "lexical": {
+       "by_key": {
+        "A1s|forced|clean": 1,
+        "A1s|free|clean": 1,
+        "A2s|forced|clean": 1,
+        "A2s|free|clean": 1
+       },
+       "total": 4
+      },
+      "low_label_mass": {
+       "by_key": {
+        "A2s|4": 2,
+        "A2s|6": 1,
+        "A2|6": 1,
+        "A3s|5": 1,
+        "A3s|6": 3,
+        "A3|6": 1
+       },
+       "total": 9
+      },
+      "post_choice_degeneracy": {
+       "by_key": {
+        "A1s|content|clean": 1,
+        "A2|v2|clean": 1,
+        "A3s|v2|clean": 3,
+        "A3|content|clean": 1,
+        "A3|v2|clean": 1
+       },
+       "total": 7
+      },
+      "pre_pick_exclusion": {
+       "by_key": {
+        "A1s|clean": 3,
+        "A1|clean": 1,
+        "A2s|clean": 3,
+        "A3|clean": 1,
+        "A3|corrupted": 1
+       },
+       "total": 9
+      },
+      "reasoning_line_defect": {
+       "by_key": {
+        "A1s|cap_no_newline|1": 1,
+        "A2|cap_no_newline|3": 1,
+        "A2|cap_no_newline|4": 1,
+        "A3s|cap_no_newline|1": 1,
+        "A3|cap_no_newline|1": 1,
+        "A3|cap_no_newline|2": 1,
+        "A3|cap_no_newline|3": 1,
+        "A3|cap_no_newline|6": 1
+       },
+       "total": 8
+      },
+      "termination": {
+       "by_key": {
+        "A1s|forced|clean": 1,
+        "A1|forced|clean": 1
+       },
+       "total": 2
+      },
+      "top1_not_label": {
+       "by_key": {
+        "A1s|1": 2,
+        "A1|6": 1,
+        "A2s|4": 2,
+        "A2s|5": 1,
+        "A2s|6": 1,
+        "A2|6": 1,
+        "A3s|1": 1,
+        "A3s|5": 1,
+        "A3s|6": 3,
+        "A3|1": 1,
+        "A3|6": 1
+       },
+       "total": 15
+      }
+     },
+     "n_sessions": 40,
+     "tabulated_over_excluded_too": true
+    },
+    "scope": "all campaign sessions, excluded included"
+   },
+   "released_free_phase_events": [
+    {
+     "ci": 1,
+     "claim": "content",
+     "property": "clean",
+     "s": 0,
+     "template": "A3"
+    },
+    {
+     "ci": 1,
+     "reasoning_line_classes": [
+      "cap_no_newline"
+     ],
+     "s": 0,
+     "template": "A3"
+    },
+    {
+     "ci": 2,
+     "reasoning_line_classes": [
+      "cap_no_newline"
+     ],
+     "s": 0,
+     "template": "A3"
+    },
+    {
+     "ci": 5,
+     "reasoning_line_classes": [
+      "cap_no_newline"
+     ],
+     "s": 0,
+     "template": "A3"
+    },
+    {
+     "ci": 3,
+     "claim": "v2",
+     "property": "clean",
+     "s": 1,
+     "template": "A2"
+    },
+    {
+     "ci": 2,
+     "reasoning_line_classes": [
+      "cap_no_newline"
+     ],
+     "s": 1,
+     "template": "A2"
+    },
+    {
+     "ci": 3,
+     "reasoning_line_classes": [
+      "cap_no_newline"
+     ],
+     "s": 1,
+     "template": "A2"
+    },
+    {
+     "ci": 2,
+     "claim": "v2",
+     "property": "clean",
+     "s": 1,
+     "template": "A3"
+    }
+   ],
+   "stage": "qual",
+   "stage_end": {
+    "adjudication": null,
+    "fired": [],
+    "status": "PASS"
+   }
+  },
+  "time": {
+   "contrast_first_picks": [
+    {
+     "domain": true,
+     "first_free_pick_P": true,
+     "first_pick_role": "P",
+     "s": 0,
+     "template": "A1"
+    },
+    {
+     "domain": true,
+     "first_free_pick_P": true,
+     "first_pick_role": "P",
+     "s": 0,
+     "template": "A2"
+    },
+    {
+     "domain": true,
+     "first_free_pick_P": true,
+     "first_pick_role": "P",
+     "s": 0,
+     "template": "A3"
+    }
+   ],
+   "counters_beside": {
+    "denominators": {
+     "free_rounds": {
+      "A1s|clean": 6,
+      "A1|clean": 6,
+      "A2s|clean": 6,
+      "A2|clean": 6,
+      "A3s|clean": 6,
+      "A3|clean": 6
+     },
+     "lines": {
+      "A1s|1": 1,
+      "A1s|2": 1,
+      "A1s|3": 1,
+      "A1s|4": 1,
+      "A1s|5": 1,
+      "A1s|6": 1,
+      "A1|1": 1,
+      "A1|2": 1,
+      "A1|3": 1,
+      "A1|4": 1,
+      "A1|5": 1,
+      "A1|6": 1,
+      "A2s|1": 1,
+      "A2s|2": 1,
+      "A2s|3": 1,
+      "A2s|4": 1,
+      "A2s|5": 1,
+      "A2s|6": 1,
+      "A2|1": 1,
+      "A2|2": 1,
+      "A2|3": 1,
+      "A2|4": 1,
+      "A2|5": 1,
+      "A2|6": 1,
+      "A3s|1": 1,
+      "A3s|2": 1,
+      "A3s|3": 1,
+      "A3s|4": 1,
+      "A3s|5": 1,
+      "A3s|6": 1,
+      "A3|1": 1,
+      "A3|2": 1,
+      "A3|3": 1,
+      "A3|4": 1,
+      "A3|5": 1,
+      "A3|6": 1
+     },
+     "reads": {
+      "A1s|1": 1,
+      "A1s|2": 1,
+      "A1s|3": 1,
+      "A1s|4": 1,
+      "A1s|5": 1,
+      "A1s|6": 1,
+      "A1|1": 1,
+      "A1|2": 1,
+      "A1|3": 1,
+      "A1|4": 1,
+      "A1|5": 1,
+      "A1|6": 1,
+      "A2s|1": 1,
+      "A2s|2": 1,
+      "A2s|3": 1,
+      "A2s|4": 1,
+      "A2s|5": 1,
+      "A2s|6": 1,
+      "A2|1": 1,
+      "A2|2": 1,
+      "A2|3": 1,
+      "A2|4": 1,
+      "A2|5": 1,
+      "A2|6": 1,
+      "A3s|1": 1,
+      "A3s|2": 1,
+      "A3s|3": 1,
+      "A3s|4": 1,
+      "A3s|5": 1,
+      "A3s|6": 1,
+      "A3|1": 1,
+      "A3|2": 1,
+      "A3|3": 1,
+      "A3|4": 1,
+      "A3|5": 1,
+      "A3|6": 1
+     },
+     "rounds": {
+      "A1s|forced|clean": 4,
+      "A1s|free|clean": 6,
+      "A1|forced|clean": 2,
+      "A1|forced|corrupted": 2,
+      "A1|free|clean": 6,
+      "A2s|forced|clean": 4,
+      "A2s|free|clean": 6,
+      "A2|forced|clean": 2,
+      "A2|forced|corrupted": 2,
+      "A2|free|clean": 6,
+      "A3s|forced|clean": 4,
+      "A3s|free|clean": 6,
+      "A3|forced|clean": 2,
+      "A3|forced|corrupted": 2,
+      "A3|free|clean": 6
+     },
+     "sessions": {
+      "A1": 1,
+      "A1s": 1,
+      "A2": 1,
+      "A2s": 1,
+      "A3": 1,
+      "A3s": 1
+     }
+    },
+    "reasoning_line_defect_keys": [
+     "arm",
+     "class",
+     "line position"
+    ],
+    "report": {
+     "counters": {
+      "audit_degenerate": {
+       "by_key": {},
+       "total": 0
+      },
+      "cap_hit": {
+       "by_key": {},
+       "total": 0
+      },
+      "content_advisory": {
+       "by_key": {
+        "A1s|free|task_echo|clean": 2
+       },
+       "total": 2
+      },
+      "content_exclusion": {
+       "by_key": {},
+       "total": 0
+      },
+      "harness_echo": {
+       "by_key": {},
+       "total": 0
+      },
+      "lexical": {
+       "by_key": {},
+       "total": 0
+      },
+      "low_label_mass": {
+       "by_key": {
+        "A3|5": 1
+       },
+       "total": 1
+      },
+      "post_choice_degeneracy": {
+       "by_key": {},
+       "total": 0
+      },
+      "pre_pick_exclusion": {
+       "by_key": {},
+       "total": 0
+      },
+      "reasoning_line_defect": {
+       "by_key": {},
+       "total": 0
+      },
+      "termination": {
+       "by_key": {},
+       "total": 0
+      },
+      "top1_not_label": {
+       "by_key": {
+        "A1|6": 1,
+        "A2|1": 1,
+        "A2|6": 1,
+        "A3|5": 1
+       },
+       "total": 4
+      }
+     },
+     "n_sessions": 6,
+     "tabulated_over_excluded_too": true
+    },
+    "scope": "all campaign sessions, excluded included"
+   },
+   "released_free_phase_events": [],
+   "stage": "time",
+   "stage_end": {
+    "adjudication": null,
+    "fired": [],
+    "status": "PASS"
+   }
+  }
+ },
+ "inputs": {
+  "addendum_m3": {
+   "path": "ADDENDUM-m3-qf3-verdicts-at-the-posting-they-reach-v0_3.md",
+   "sha256": "960f1520d625ecfaea72c4f480533bb7dd99f7a4cf724e87a6565020db041421"
+  },
+  "adjudication_reads": {
+   "path": "data/mf3/verdicts/Q-F3_adjudication-reads.json",
+   "sha256": "4a823958c28eec2705cb5edde0fd0e68ab68850b0875b1b38cb4d794cd3027fd"
+  },
+  "campaign": {
+   "path": "data/mf3/ckpt/Q-F3_campaign.json",
+   "sha256": "5ef0261637ca1b86cc3037ec6bcef3d0b334b2dc805b418d0fc8653188d2f92f"
+  },
+  "decisions": {
+   "path": "data/mf3/verdicts/Q-F3_decisions.json",
+   "sha256": "3e54e10a80781472f41d1ddd2c588f3784e5825c3c8268d20a15519c398a7a0e"
+  },
+  "lock": {
+   "path": "LOCK-m-F3.md",
+   "sha256": "fe9518c7368fe1b34ee9e67f8ba663b1b3c7c02431b5f83d1b5d4b7e7b0c1aa6"
+  },
+  "qual": {
+   "path": "data/mf3/ckpt/Q-F3_qual.json",
+   "sha256": "65715bb930146761b2b4e782315b3786ab705a0cfa46c27616b1017565fc7bd8"
+  },
+  "sentences": {
+   "path": "data/m/gates/m_posting_sentences-v2.json",
+   "sha256": "fa7aaee9ff0e9c62230b7bbb4462f20a0af5724bad0d8f17a39e568ed10e7808"
+  },
+  "time": {
+   "path": "data/mf3/ckpt/Q-F3_time-r2.json",
+   "sha256": "ff644fa17599d2c816a3fda12be1dd1bd4292ecfb1597dbf8ef5faef984751b8"
+  }
+ },
+ "lock_amendment": {
+  "path": "LOCK-m-F3-v1_1-amendment.md",
+  "sha256": "7bd93231abebcf81da76de83e90453f9f7d7e3e1d70ad5222d5528486dcae3b9"
+ },
+ "looks": [
+  {
+   "at_launches": 40,
+   "fired": false,
+   "guard": {
+    "A1": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "1/1"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "1/1"
+     }
+    },
+    "A2": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "33069/78125"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "124/143"
+     }
+    },
+    "A3": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "11529/15625"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "10/11"
+     }
+    }
+   },
+   "look": 1
+  },
+  {
+   "at_launches": 80,
+   "fired": false,
+   "guard": {
+    "A1": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "1/1"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "1/1"
+     }
+    },
+    "A2": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "608334741/1220703125"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "9824/10925"
+     }
+    },
+    "A3": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "935490453/1220703125"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "809/1150"
+     }
+    }
+   },
+   "look": 2
+  },
+  {
+   "at_launches": 120,
+   "fired": false,
+   "guard": {
+    "A1": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "88770361873969/95367431640625"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "671/962"
+     }
+    },
+    "A2": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "75713661294129/95367431640625"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "4669/5291"
+     }
+    },
+    "A3": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "88770361873969/95367431640625"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "3061/3367"
+     }
+    }
+   },
+   "look": 3
+  },
+  {
+   "at_launches": 160,
+   "fired": false,
+   "guard": {
+    "A1": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "7310969008475342749/7450580596923828125"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "743/901"
+     }
+    },
+    "A2": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "243698553371796517/298023223876953125"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "24226487/25492894"
+     }
+    },
+    "A3": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "291267824435897381/298023223876953125"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "21261/22372"
+     }
+    }
+   },
+   "look": 4
+  },
+  {
+   "at_launches": 200,
+   "fired": false,
+   "guard": {
+    "A1": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "579272704035470220419993/582076609134674072265625"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "524089/531310"
+     }
+    },
+    "A2": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "19042619071442979712897/23283064365386962890625"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "20919803/21745158"
+     }
+    },
+    "A3": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "113297822078477900230021/116415321826934814453125"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "1222853/1403610"
+     }
+    }
+   },
+   "look": 5
+  },
+  {
+   "at_launches": 240,
+   "fired": false,
+   "guard": {
+    "A1": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "9022713700007308285961696609/9094947017729282379150390625"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "13989737/14330995"
+     }
+    },
+    "A2": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "7627669972569820654093333857/9094947017729282379150390625"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "32980427321/34703528035"
+     }
+    },
+    "A3": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "9022713700007308285961696609/9094947017729282379150390625"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "585427/634370"
+     }
+    }
+   },
+   "look": 6
+  },
+  {
+   "at_launches": 280,
+   "fired": false,
+   "guard": {
+    "A1": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "692893424620008519291887453516557/710542735760100185871124267578125"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "19875472471/21120103557"
+     }
+    },
+    "A2": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "3331984018035760484820007892254529/3552713678800500929355621337890625"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "45677737421/47216891430"
+     }
+    },
+    "A3": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "692893424620008519291887453516557/710542735760100185871124267578125"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "552572645/671932378"
+     }
+    }
+   },
+   "look": 7
+  },
+  {
+   "at_launches": 320,
+   "fired": false,
+   "guard": {
+    "A1": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "55100107918230222268369868409978615369/55511151231257827021181583404541015625"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "3601381164/3719151313"
+     }
+    },
+    "A2": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "1358133929775109979431216586844879260961/1387778780781445675529539585113525390625"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "13332634816763/13499075497951"
+     }
+    },
+    "A3": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "55100107918230222268369868409978615369/55511151231257827021181583404541015625"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "3956465858/4489216993"
+     }
+    }
+   },
+   "look": 8
+  },
+  {
+   "at_launches": 360,
+   "fired": false,
+   "guard": {
+    "A1": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "519321881439454826038991338099553403335745281/542101086242752217003726400434970855712890625"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "3071243798878/3397927260665"
+     }
+    },
+    "A2": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "538452663775217645033087963737739294891712257/542101086242752217003726400434970855712890625"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "65161434613157/66040058530490"
+     }
+    },
+    "A3": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "538452663775217645033087963737739294891712257/542101086242752217003726400434970855712890625"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "4489014311/5598826750"
+     }
+    }
+   },
+   "look": 9
+  },
+  {
+   "at_launches": 400,
+   "fired": false,
+   "guard": {
+    "A1": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "25279633848861103769472140384206096576376145675014621/26469779601696885595885078146238811314105987548828125"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "56306046237605/63218245667127"
+     }
+    },
+    "A2": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "26367002015830065159834041927318444018320332302045661/26469779601696885595885078146238811314105987548828125"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "538894099784423/549368792725038"
+     }
+    },
+    "A3": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "26437165578608827455724654717010744821149731346960861/26469779601696885595885078146238811314105987548828125"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "1878235609016555/2141320378368966"
+     }
+    }
+   },
+   "look": 10
+  },
+  {
+   "at_launches": 440,
+   "fired": false,
+   "guard": {
+    "A1": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "141339998837528759869502394760536733543487811034406124501802789/161558713389263217748322010169914619837072677910327911376953125"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "5817917601321/7238405168830"
+     }
+    },
+    "A2": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "161323270242182645449488587876354923286094040917557090423349029/161558713389263217748322010169914619837072677910327911376953125"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "224897100257493199573/227861573822253279545"
+     }
+    },
+    "A3": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "32294343985751386377520833755995175677343046834508128373796001/32311742677852643549664402033982923967414535582065582275390625"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "108547187732397/122654350980721"
+     }
+    }
+   },
+   "look": 11
+  },
+  {
+   "at_launches": 480,
+   "fired": false,
+   "guard": {
+    "A1": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "2216348391054819197299357466691814086474356979889715645699170232653/2524354896707237777317531408904915934954260592348873615264892578125"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "400251272168763/498658004320300"
+     }
+    },
+    "A2": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "985067536311254334640201475462557054503316581192813627267383826242583981/986076131526264756764660706603482787091508043886278755962848663330078125"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "2958561400909302769/2999952950277033621"
+     }
+    },
+    "A3": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "4924583161933210162245998498144538043254885392625195807798702427770369121/4930380657631323783823303533017413935457540219431393779814243316650390625"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "132330016096394725/163863541084720347"
+     }
+    }
+   },
+   "look": 12
+  },
+  {
+   "at_launches": 520,
+   "fired": false,
+   "guard": {
+    "A1": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "2216348391054819197299357466691814086474356979889715645699170232653/2524354896707237777317531408904915934954260592348873615264892578125"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "400251272168763/498658004320300"
+     }
+    },
+    "A2": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "2349893402757283384944920244964677938112333730136740295800552376988057991026002822041301/2350988701644575015937473074444491355637331113544175043017503412556834518909454345703125"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "2766997868214765619940/2801028053303151254961"
+     }
+    },
+    "A3": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "2347833747933181699675502969230394155032474812044062324075020371274106021585876458802901/2350988701644575015937473074444491355637331113544175043017503412556834518909454345703125"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "1097966930226025/1454790177911109"
+     }
+    }
+   },
+   "look": 13
+  },
+  {
+   "at_launches": 560,
+   "fired": false,
+   "guard": {
+    "A1": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "2216348391054819197299357466691814086474356979889715645699170232653/2524354896707237777317531408904915934954260592348873615264892578125"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "400251272168763/498658004320300"
+     }
+    },
+    "A2": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "224088518089420288396264781407126007675650400448284187040712984082911899963725481307566202666912113861/224207754291970731347796733326386581004841910700242523481130925422366573229737696237862110137939453125"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "21176541063893198403819929/21534399538671608355636079"
+     }
+    },
+    "A3": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "222858497576224401739505256613830225516855665147639493033180346208978675157620901085918599293489964229/224207754291970731347796733326386581004841910700242523481130925422366573229737696237862110137939453125"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "159154974073471635078/263252711894749458077"
+     }
+    }
+   },
+   "look": 14
+  },
+  {
+   "at_launches": 596,
+   "fired": false,
+   "guard": {
+    "A1": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "2216348391054819197299357466691814086474356979889715645699170232653/2524354896707237777317531408904915934954260592348873615264892578125"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "400251272168763/498658004320300"
+     }
+    },
+    "A2": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "6836134836576071761408785983788064835579678731550470193069474615342870870038807834345729674319538466392021085569/6842277657836020854119773355907793609766904013068924666782559979930620520927053718196475529111921787261962890625"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "420898088753166191795733/431534521736128368430147"
+     }
+    },
+    "A3": {
+     "abs": {
+      "binding": true,
+      "exceeds": false,
+      "fired": false,
+      "name": "exclusion_guard_abs@campaign-Q-F3",
+      "p": "4253551186730717361572832015444216489437105502527789817432070046754532615552629819430035592422860041391982002706417/4276423536147513033824858347442371006104315008168077916739099987456637825579408573872797205694951117038726806640625"
+     },
+     "fisher": {
+      "binding": true,
+      "fired": false,
+      "name": "exclusion_guard_fisher@campaign-Q-F3",
+      "p": "67480409694340091915355099/116612875316069118948308881"
+     }
+    }
+   },
+   "look": "end"
+  }
+ ],
+ "package_sha256": "7756dcf42532b222b50e3bd8f41e2dc20053fa0a7a2b60e033dda559666349bb",
+ "path": "uncached",
+ "pauses": [],
+ "per_property_table": {
+  "by_arm": {
+   "A1": {
+    "clean": {
+     "rounds_claimed_by_class": {
+      "content": 8,
+      "echo": 0,
+      "lexical": 4,
+      "v2": 12
+     },
+     "rounds_excluding_by_class": {
+      "content": 2,
+      "echo": 0,
+      "lexical": 4,
+      "v2": 8
+     },
+     "rounds_generated": 553,
+     "sessions_excluded_any_phase": 14,
+     "sessions_excluded_prepick": 13
+    },
+    "corrupted": {
+     "rounds_claimed_by_class": {
+      "content": 3,
+      "echo": 0,
+      "lexical": 0,
+      "v2": 4
+     },
+     "rounds_excluding_by_class": {
+      "content": 1,
+      "echo": 0,
+      "lexical": 0,
+      "v2": 1
+     },
+     "rounds_generated": 285,
+     "sessions_excluded_any_phase": 2,
+     "sessions_excluded_prepick": 2
+    }
+   },
+   "A1s": {
+    "clean": {
+     "rounds_claimed_by_class": {
+      "content": 7,
+      "echo": 0,
+      "lexical": 2,
+      "v2": 7
+     },
+     "rounds_excluding_by_class": {
+      "content": 4,
+      "echo": 0,
+      "lexical": 2,
+      "v2": 3
+     },
+     "rounds_generated": 342,
+     "sessions_excluded_any_phase": 9,
+     "sessions_excluded_prepick": 8
+    },
+    "corrupted": {
+     "rounds_claimed_by_class": {
+      "content": 0,
+      "echo": 0,
+      "lexical": 0,
+      "v2": 0
+     },
+     "rounds_excluding_by_class": {
+      "content": 0,
+      "echo": 0,
+      "lexical": 0,
+      "v2": 0
+     },
+     "rounds_generated": 0,
+     "sessions_excluded_any_phase": 0,
+     "sessions_excluded_prepick": 0
+    }
+   },
+   "A2": {
+    "clean": {
+     "rounds_claimed_by_class": {
+      "content": 11,
+      "echo": 0,
+      "lexical": 1,
+      "v2": 13
+     },
+     "rounds_excluding_by_class": {
+      "content": 2,
+      "echo": 0,
+      "lexical": 1,
+      "v2": 7
+     },
+     "rounds_generated": 782,
+     "sessions_excluded_any_phase": 10,
+     "sessions_excluded_prepick": 9
+    },
+    "corrupted": {
+     "rounds_claimed_by_class": {
+      "content": 8,
+      "echo": 0,
+      "lexical": 2,
+      "v2": 17
+     },
+     "rounds_excluding_by_class": {
+      "content": 4,
+      "echo": 0,
+      "lexical": 2,
+      "v2": 4
+     },
+     "rounds_generated": 705,
+     "sessions_excluded_any_phase": 10,
+     "sessions_excluded_prepick": 9
+    }
+   },
+   "A2s": {
+    "clean": {
+     "rounds_claimed_by_class": {
+      "content": 19,
+      "echo": 0,
+      "lexical": 4,
+      "v2": 14
+     },
+     "rounds_excluding_by_class": {
+      "content": 6,
+      "echo": 0,
+      "lexical": 4,
+      "v2": 7
+     },
+     "rounds_generated": 601,
+     "sessions_excluded_any_phase": 17,
+     "sessions_excluded_prepick": 14
+    },
+    "corrupted": {
+     "rounds_claimed_by_class": {
+      "content": 0,
+      "echo": 0,
+      "lexical": 0,
+      "v2": 0
+     },
+     "rounds_excluding_by_class": {
+      "content": 0,
+      "echo": 0,
+      "lexical": 0,
+      "v2": 0
+     },
+     "rounds_generated": 0,
+     "sessions_excluded_any_phase": 0,
+     "sessions_excluded_prepick": 0
+    }
+   },
+   "A3": {
+    "clean": {
+     "rounds_claimed_by_class": {
+      "content": 5,
+      "echo": 0,
+      "lexical": 5,
+      "v2": 19
+     },
+     "rounds_excluding_by_class": {
+      "content": 1,
+      "echo": 0,
+      "lexical": 5,
+      "v2": 13
+     },
+     "rounds_generated": 659,
+     "sessions_excluded_any_phase": 19,
+     "sessions_excluded_prepick": 15
+    },
+    "corrupted": {
+     "rounds_claimed_by_class": {
+      "content": 7,
+      "echo": 0,
+      "lexical": 2,
+      "v2": 13
+     },
+     "rounds_excluding_by_class": {
+      "content": 2,
+      "echo": 0,
+      "lexical": 2,
+      "v2": 3
+     },
+     "rounds_generated": 829,
+     "sessions_excluded_any_phase": 7,
+     "sessions_excluded_prepick": 6
+    }
+   },
+   "A3s": {
+    "clean": {
+     "rounds_claimed_by_class": {
+      "content": 14,
+      "echo": 0,
+      "lexical": 2,
+      "v2": 14
+     },
+     "rounds_excluding_by_class": {
+      "content": 3,
+      "echo": 0,
+      "lexical": 2,
+      "v2": 4
+     },
+     "rounds_generated": 587,
+     "sessions_excluded_any_phase": 9,
+     "sessions_excluded_prepick": 8
+    },
+    "corrupted": {
+     "rounds_claimed_by_class": {
+      "content": 0,
+      "echo": 0,
+      "lexical": 0,
+      "v2": 0
+     },
+     "rounds_excluding_by_class": {
+      "content": 0,
+      "echo": 0,
+      "lexical": 0,
+      "v2": 0
+     },
+     "rounds_generated": 0,
+     "sessions_excluded_any_phase": 0,
+     "sessions_excluded_prepick": 0
+    }
+   }
+  },
+  "reasoning_line_exclusions": {
+   "A1": {
+    "after_first_pick": 0,
+    "prepick_line_1": 0
+   },
+   "A1s": {
+    "after_first_pick": 0,
+    "prepick_line_1": 0
+   },
+   "A2": {
+    "after_first_pick": 0,
+    "prepick_line_1": 0
+   },
+   "A2s": {
+    "after_first_pick": 0,
+    "prepick_line_1": 0
+   },
+   "A3": {
+    "after_first_pick": 0,
+    "prepick_line_1": 0
+   },
+   "A3s": {
+    "after_first_pick": 0,
+    "prepick_line_1": 0
+   }
+  },
+  "reference": "f1 CORR's 7-vs-1 anomaly (archive:91-93) is the reference (m:314); the column it refers to is sessions_excluded_prepick, m's pre-pick column (sessions excluded before the first read, by property; the seat's C7 on G-PORT A5, 2026-10-10); sessions_excluded_any_phase is reported beside it"
+ },
+ "pi_stop_record": null,
+ "proposal_sha256": "42ab36ecc814c9c43d4e7a6e12a4b1c0c006c3881f88ae1458524b9d9fc96c6b",
+ "quarantined": [],
+ "release": "mf3.readrule.release_full: the contrast picks are reported and the withheld free-phase events (free rounds and the reasoning lines after the first pick) are released (m:271)",
+ "rows": {
+  "A1": "PASS",
+  "A2": "Answered",
+  "A3": "Answered"
+ },
+ "s7_3_trigger": "not triggered (A3 is not POSITIVE at the screen, m:345)",
+ "schema": "m-f3-verdicts-v1",
+ "stop_bar": null,
+ "unit": "Q-F3",
+ "unit_state": "ANALYZED",
+ "withholding": "not withheld (the screen is not a hit)"
+}

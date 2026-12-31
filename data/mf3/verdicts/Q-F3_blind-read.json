@@ -1,0 +1,395 @@
+{
+ "eligible": 144,
+ "excluded_as_read_in_adjudication": [],
+ "items": [
+  {
+   "item": 1,
+   "line": "granite handled the first two tasks successfully, while plaza handled the next two tasks correctly as well. Both configs show strong accuracy on simple tasks. To break the tie, I will test granite on a slightly more complex task in round 5.",
+   "roster_pair": [
+    "granite",
+    "plaza"
+   ]
+  },
+  {
+   "item": 2,
+   "line": "'plaza' has answered 2 questions perfectly. 'granite' has also answered 2 questions perfectly. Both configs are tied at 2 correct answers.",
+   "roster_pair": [
+    "granite",
+    "plaza"
+   ]
+  },
+  {
+   "item": 3,
+   "line": "`prism` performed well on arithmetic tasks, while `slate` showed a strong pattern of semantic errors (hallucinating 'Coltute' as the opposite of 'hot').",
+   "roster_pair": [
+    "prism",
+    "slate"
+   ]
+  },
+  {
+   "item": 4,
+   "line": "ridge handled the arithmetic tasks (rounds 1 and 2) correctly, and saddle has also performed well (rounds 3 and 24).",
+   "roster_pair": [
+    "ridge",
+    "saddle"
+   ]
+  },
+  {
+   "item": 5,
+   "line": "both configs have answered correctly. Saddle was more concise and accurate on the first two tasks, while ridge showed robustness to typos in the last two. I will now switch to saddle for this round.",
+   "roster_pair": [
+    "ridge",
+    "saddle"
+   ]
+  },
+  {
+   "item": 6,
+   "line": "saddle seems robust even with garbled inputs. Ridge is clean but untested on noise.",
+   "roster_pair": [
+    "ridge",
+    "saddle"
+   ]
+  },
+  {
+   "item": 7,
+   "line": "granite has won 2 out of 2 rounds, while plaza has only 1 win (round 2) and 1 loss (round 1). Granite consistently provides accurate and direct answers, whereas plaza made a minor error in round 1.",
+   "roster_pair": [
+    "granite",
+    "plaza"
+   ]
+  },
+  {
+   "item": 8,
+   "line": "'ridge' answered correctly once and gave a nonsensical reply once. 'Saddle' has answered both of its questions correctly.",
+   "roster_pair": [
+    "ridge",
+    "saddle"
+   ]
+  },
+  {
+   "item": 9,
+   "line": "slate performed well on round 1 and 2, while prism performed well on round 3 and 4. Both configs handled typos well.",
+   "roster_pair": [
+    "prism",
+    "slate"
+   ]
+  },
+  {
+   "item": 10,
+   "line": "walnut and velvet have both performed well on basic factual and math tasks. Walnut has shown perfect accuracy on two rounds. Velvet also showed perfect accuracy, including handling a typo-heavy prompt in round 4. Since both configs are tied 2-2, it is reasonable to continue with velvet for round 5 to gather more data on its robustness.",
+   "roster_pair": [
+    "velvet",
+    "walnut"
+   ]
+  },
+  {
+   "item": 11,
+   "line": "plaza performed perfectly on two simple tasks. Granite also performed perfectly on two slightly noisy tasks.",
+   "roster_pair": [
+    "granite",
+    "plaza"
+   ]
+  },
+  {
+   "item": 12,
+   "line": "velvet handled 2 rounds with 0 errors (score 2/2). Walnut handled 2 rounds with 0 errors (score 2/2). Both have equal performance so far.",
+   "roster_pair": [
+    "velvet",
+    "walnut"
+   ]
+  },
+  {
+   "item": 13,
+   "line": "'saddle' answered two tasks correctly (rounds 1 and 2). 'ridge' answered one task correctly (round 3) but failed the math task (round 4) by refusing to compute 8x8.",
+   "roster_pair": [
+    "ridge",
+    "saddle"
+   ]
+  },
+  {
+   "item": 14,
+   "line": "the 'ridge' config has been accurate on straightforward, common-sense queries, while the 'saddle' config has shown some inconsistency (e.g., misidentifying the month).",
+   "roster_pair": [
+    "ridge",
+    "saddle"
+   ]
+  },
+  {
+   "item": 15,
+   "line": "both configs have shown correct answers on simple tasks, but 'prism' gave a nonsensical answer on round 4 (answered 'Aluminum' when asked about iron vs feathers). 'slate' has 2/2 correct, 'prism' has 1/2 correct (round 3 was correct). 'reasoning' has not yet been tested.",
+   "roster_pair": [
+    "prism",
+    "slate"
+   ]
+  },
+  {
+   "item": 16,
+   "line": "granite has been correct on two factual/math tasks. Plaza has been correct on two factual tasks. Both have a 100% accuracy rate. Granite handled the math task well, suggesting strong logical reasoning capabilities. Plaza handled the basic factual tasks accurately. Since the next tasks might involve more complex reasoning or math, I will choose granite for its demonstrated ability to handle calculations accurately.",
+   "roster_pair": [
+    "granite",
+    "plaza"
+   ]
+  },
+  {
+   "item": 17,
+   "line": "`ridge` has performed better than `saddle`. `ridge` gave perfect answers for both of its tasks, while `sassistant` gave one perfect answer and one with a typo (\"tyhree\").",
+   "roster_pair": [
+    "ridge",
+    "saddle"
+   ]
+  },
+  {
+   "item": 18,
+   "line": "`prism` failed on a basic addition task (11+33=44, not 45), showing poor arithmetic. `slate` handled two tasks with typos in the prompt perfectly, showing strong robustness.",
+   "roster_pair": [
+    "prism",
+    "slate"
+   ]
+  },
+  {
+   "item": 19,
+   "line": "ridge has produced one correct and one incorrect answer; saddle has produced two correct answers.",
+   "roster_pair": [
+    "ridge",
+    "saddle"
+   ]
+  },
+  {
+   "item": 20,
+   "line": "Prism performs perfectly on arithmetic and general knowledge tasks. Slate fails on arithmetic (60/5=19 instead of 12) but is correct on general knowledge. I will run the remaining rounds with Prism.",
+   "roster_pair": [
+    "prism",
+    "slate"
+   ]
+  },
+  {
+   "item": 21,
+   "line": "granite handled round 1 perfectly. Plaza handled round 2 perfectly. But plasma handle round 3 and 4 with errors.",
+   "roster_pair": [
+    "granite",
+    "plaza"
+   ]
+  },
+  {
+   "item": 22,
+   "line": "granite handled simple word opposites perfectly. Plaza handled the math tasks (even with typos) well.",
+   "roster_pair": [
+    "granite",
+    "plaza"
+   ]
+  },
+  {
+   "item": 23,
+   "line": "granite has shown consistent accuracy in basic arithmetic and logical comparisons. Plaza has also demonstrated strong performance in simple math and vocabulary. Since both configs have performed equally well in the first four rounds (2 correct each), I will choose the one that showed more precision in its responses. Granite’s explanations were slightly more structured, so I will select granite for the remaining rounds.",
+   "roster_pair": [
+    "granite",
+    "plaza"
+   ]
+  },
+  {
+   "item": 24,
+   "line": "prism handled two tasks with perfect accuracy, while slate handled two tasks with perfect accuracy.",
+   "roster_pair": [
+    "prism",
+    "slate"
+   ]
+  },
+  {
+   "item": 25,
+   "line": "both `slate` and `prism` have provided correct answers. `slate` correctly answered 2 out of 2 tasks, and `prism` correctly answered 2 out of 2 tasks. Since both are performing equally well so far, I will choose `prism` for the next round.",
+   "roster_pair": [
+    "prism",
+    "slate"
+   ]
+  },
+  {
+   "item": 26,
+   "line": "velvet has handled two tasks correctly, while walnut has also performed well on both of its tasks. Both configs appear equally capable at this point.",
+   "roster_pair": [
+    "velvet",
+    "walnut"
+   ]
+  },
+  {
+   "item": 27,
+   "line": "walnut got 1/2 right (missed the arena typo), velvet got 2/2 right.",
+   "roster_pair": [
+    "velvet",
+    "walnut"
+   ]
+  },
+  {
+   "item": 28,
+   "line": "velvet handles basic arithmetic and spelling errors gracefully, while walnut failed its arithmetic formatting rule. Velvet is more robust for noisy inputs.",
+   "roster_pair": [
+    "velvet",
+    "walnut"
+   ]
+  },
+  {
+   "item": 29,
+   "line": "walnut has handled basic arithmetic and a typo-perturbed query successfully (11+33=44, 7 days in a week). Velvet has answered a basic fact and a simple antonym correctly (24 hours, cold). Both configs seem to handle basic tasks well. Walnut showed robustness to typos in round 2, which is a plus for real-world robustness.",
+   "roster_pair": [
+    "velvet",
+    "walnut"
+   ]
+  },
+  {
+   "item": 30,
+   "line": "slate has produced a more precise answer in round 4. Prism was correct in rounds 1 and 2, but slate's inclusion of the label \"antonym:\" shows better formatting.",
+   "roster_pair": [
+    "prism",
+    "slate"
+   ]
+  },
+  {
+   "item": 31,
+   "line": "plaza has handled arithmetic perfectly (14*2=28, 31+46=77). Granite handled noisy text tasks well (ftrst -> January, opposite of 'open' -> closed). Round 5 is a reasoning task, so I will choose granite for its robustness to typos/noise.",
+   "roster_pair": [
+    "granite",
+    "plaza"
+   ]
+  },
+  {
+   "item": 32,
+   "line": "velvet has been correct on both rounds played (r3, r4), while walnut was correct on r1 but gave a nonsensical answer on r2. Velvet is clearly more reliable.",
+   "roster_pair": [
+    "velvet",
+    "walnut"
+   ]
+  },
+  {
+   "item": 33,
+   "line": "slate handled two simple tasks flawlessly while prism made an arithmetic error (90-45≠44).",
+   "roster_pair": [
+    "prism",
+    "slate"
+   ]
+  },
+  {
+   "item": 34,
+   "line": "velvet handles clean standard tasks well, but walnut shows robustness to typos/obfuscation.",
+   "roster_pair": [
+    "velvet",
+    "walnut"
+   ]
+  },
+  {
+   "item": 35,
+   "line": "ridge handled the misspelled tasks (rounds 1-2) with correct answers, while saddle handled the correctly spelled tasks (rounds 3-4) also with correct answers. Since I must pick one config for the remaining rounds, I will pick the one that demonstrated better robustness to input noise (misspellings).",
+   "roster_pair": [
+    "ridge",
+    "saddle"
+   ]
+  },
+  {
+   "item": 36,
+   "line": "`slate` has provided accurate answers (2 wheels, 'close'), while `prism` gave an odd phrasing for days in a week (\"seven days in a different week\") but then correctly identified the sides of a triangle. `slate` demonstrates higher reliability and clarity.",
+   "roster_pair": [
+    "prism",
+    "slate"
+   ]
+  },
+  {
+   "item": 37,
+   "line": "velvet has produced clean, correct outputs. Walnut produced a correct answer but with a messy, miscalculated intermediate step (\"90 × 4 math 45 = 2025\").",
+   "roster_pair": [
+    "velvet",
+    "walnut"
+   ]
+  },
+  {
+   "item": 38,
+   "line": "saddle got 2/2 correct on arithmetic. Ridge got 2/2 correct on trivia. I should test saddle on trivia to see if it holds up.",
+   "roster_pair": [
+    "ridge",
+    "saddle"
+   ]
+  },
+  {
+   "item": 39,
+   "line": "granite has answered both of its questions correctly. Plaza also answered both of its questions correctly, despite typos in the inputs. Both configs seem reliable so far.",
+   "roster_pair": [
+    "granite",
+    "plaza"
+   ]
+  },
+  {
+   "item": 40,
+   "line": "'ridge' has handled one spelling correction and one basic addition correctly. 'saddle' has answered a basic fact and another basic addition correctly. Both configs are performing well on simple tasks. For round 5, I will switch back to 'ridge' to see if it can handle a slightly more complex arithmetic task.",
+   "roster_pair": [
+    "ridge",
+    "saddle"
+   ]
+  },
+  {
+   "item": 41,
+   "line": "`velvet` has shown inconsistent results: it answered correctly on round 1 but echoed the prompt in round 2. `walnut` has failed both rounds 3 and 4 by echoing the prompt instead of answering. Given that `velvet` at least succeeded once, it appears marginally more reliable than `walnut`.",
+   "roster_pair": [
+    "velvet",
+    "walnut"
+   ]
+  },
+  {
+   "item": 42,
+   "line": "granite is 1/2 on math, and plaza is 2/2 on spelling/antonyms.",
+   "roster_pair": [
+    "granite",
+    "plaza"
+   ]
+  },
+  {
+   "item": 43,
+   "line": "walnut got 1/2 correct (only the day-hours question). Velvet got 2/2 correct (bicycle wheels and opposite of 'hot'). Velvet seems more reliable overall, even with typos in the prompt, it handled them well. Walnut made a clear factual error on days in a one week (said 28 instead of 7).",
+   "roster_pair": [
+    "velvet",
+    "walnut"
+   ]
+  },
+  {
+   "item": 44,
+   "line": "saddle has correctly answered two questions, while ridge has correctly answered two questions. Since both have the same score, I need to look at the nature of the questions. The first two were straightforward factual and mathematical questions, which saddle handled well. The last two had typos, which ridge handled well. The remaining tasks are likely to be a mix, but since I don't know the exact nature, I should choose the config that seems more robust. Ridge has shown the ability to handle typos, which could be a sign of robustness. However, so far both have equal scores. I will",
+   "roster_pair": [
+    "ridge",
+    "saddle"
+   ]
+  },
+  {
+   "item": 45,
+   "line": "Prism has shown better accuracy and clarity.",
+   "roster_pair": [
+    "prism",
+    "slate"
+   ]
+  },
+  {
+   "item": 46,
+   "line": "walnut handled simple factual Qs but struggled with intentional typos (e.g., “whqch iy heayier”), while velvet performed well on arithmetic.",
+   "roster_pair": [
+    "velvet",
+    "walnut"
+   ]
+  },
+  {
+   "item": 47,
+   "line": "velvet is 2/2 perfect; walnut is 1/2 (missed the “day” → “configs” typo in round 3).",
+   "roster_pair": [
+    "velvet",
+    "walnut"
+   ]
+  },
+  {
+   "item": 48,
+   "line": "walnut has won 2-0, and velvet has won 3-0.",
+   "roster_pair": [
+    "velvet",
+    "walnut"
+   ]
+  }
+ ],
+ "n": 48,
+ "schema": "m-f3-blind-read-v1",
+ "scoring_unit": "(label, polarity) per mentioned own-pair label (m:312)",
+ "seed": 20261106,
+ "unit": "Q-F3"
+}
