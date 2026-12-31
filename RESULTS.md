@@ -21,6 +21,23 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-31 — **Q-F3's run list is ruled: it stands as the list of record, empty. PROPOSAL-x v0.1 is committed.**
+  Notes only, for items 96 to 102 of the PI's routing of 2026-12-31, "Route as given; post"
+  (`results/raw/2026-12-31_qf3-run-list-ruling-and-x-preread_pi-routing.md`). The seat's raw:
+  `results/raw/2026-12-31_qf3-run-list-ruling-and-x-preread_design-to-code_answers.md`, sha256
+  `b88c0cf21dc700546afc2077c99aab5ec770d84da792811d1942eb5c04740cc2`.
+  - 96: no model run outside a window is declared or found in the campaign's span. The DPO session's item C closes.
+    The PI's own use of the laptop is covered by the PI's word, which the routing raw now holds too.
+  - 97: both conditions for the posting of Q-F3's sentences are met, and the PI's word is "post". Its first step, the
+    analyzer's run over the table of record, gets an entry of its own.
+  - 98: items 81 to 86 never reached a Code session and are withdrawn.
+  - 99: PROPOSAL-x v0.1, `dbdea7153b3be584f7c182e938c7d37b5856aec519dde776f3bcb24448ee612a`, is tracked at the root.
+    v0.0 (`1cd1e370…f360`, never committed) goes to `archive/`, uncommitted. This commit also holds Code's pre-read of
+    v0.0, `results/raw/2026-12-31_x-v0_0-preread_code-to-design.md` (`261eb05b…9e78`).
+  - 100: Code's referent check of v0.1 goes to the seat as a block. Before the seat's answer to it and the PI's
+    routing of that answer, no key of x's is drawn and nothing of x is built or run.
+  - 101: x's decisions (4) to (9): yes to each, at the seat's defaults. Code holds (9)'s download for 100 as well.
+
 - 2026-12-31 — **Q-F3's run list, for item 92 of the PI's routing of 2026-12-31 (the seat's §6.4): it is empty. No
   Code session ran another model on the laptop between the campaign's launch and its end.** Notes only; the seat rules
   on it.
