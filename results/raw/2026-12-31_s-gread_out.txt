@@ -1,0 +1,19 @@
+STAGE G-READ-s (PROPOSAL-s v0.2 line 84, §8 step 12), model-free, on the laptop's CPU, under LOCK-s v1.1; the artifact data/s/gates/G-READ-s.json, written once; one invocation, no resume (R6-R9)
+TOOL scripts/s_gread.py d19898d3f010e20f389815bf8590dbf5862808c9d07f8247438104f5e6166595: HEAD's committed bytes
+ANALYZER scripts/s_analyze.py ffac183f48e30e92f38ac8fed4c22265c5777641a0637e2ff0a7ef439e923176: LOCK-s v1.1 §4's, imported by path from those bytes
+LOCK LOCK-s.md d741bba27444c26e2c85b851cc542ef5987e380d1b0268dcf4d21a42a8e43759: HEAD's committed bytes, LOCK-s v1.1's
+PACKAGE valence_core/s 4c9baf41cdd24f41d5ce152af9d80cf9aaceb3c98dfd157ec76e49e6594ee6a4: measured in this process, LOCK-s v1.1 §4's
+MODULES 13 valence_core modules and the s package's 2 imported: each at its sha256 in the tool's table bf097772a6c48f410dce45f304ff3d5c11c3558a6790382162857531285585cb (k's and n's probe.py and discrim.py among them), the s package's by its hash (R12)
+PROBE n's layer_auc: cv_seed 20261116, shuffle_seed 20260905, 10 folds grouped by session, the tool's pins; k's classifier: seed 7, 300 iterations, rate 0.1, L2 0.01, read from its module (R1); 200 shuffles a layer on A (Q1); a non-finite pair: pair (Q2); an AUC from 2 sessions (Q4)
+LIST results/raw/2026-12-29_s-s11-chain-v3_campaign_list.sha256 41d93f82da8e01dba91bb37a0ba572bd42014cbe1b028e3c198c2ee1ee14bf16: 60 of the 60 names, HEAD's committed bytes, the command's argument (R5; Q3)
+CAPTURES-LIST results/raw/2026-12-29_s-s11-chain-v3_captures_list.sha256 7e94d4702bdca95cc67f017eae88bb8a8f48a06b45836ce224ced987d640e8d3: 775 of the 775 arrays, HEAD's committed bytes, the command's argument (R5; Q3)
+STORE 59 files at the list of record's sha256s, each opened by name; load_campaign: 51840 records, the identity 75ab80b687660e06f41263f7ba59ad708c1316ff65233ec30128ab94131af1fc, the campaign's, under LOCK-s v1.1, its package this checkout's, the band 33-63; 2420 ms
+PAIRS A: 1440 pairs on disk, 0 non-finite, 1440 kept from 160 sessions; an AUC. R_A: 8640 pairs on disk in 24 directions, 0 non-finite, 8640 kept from 960 sessions; 24 of the 24 directions with an AUC (R2-R4)
+ARRAYS 775 of the 775 in the staging folder at the captures' list's sha256s, each opened by name, float32 (capacity, 5120); 20160 capture records' rows at their sha16s in each of their direction's 31 arrays, the 20160 rows the contrasts use finite (R4, R5); 13354 ms
+environment (R8): python 3.12.9, numpy 2.5.1 (BLAS accelerate), 14 CPUs; OMP_NUM_THREADS unset, OPENBLAS_NUM_THREADS unset, MKL_NUM_THREADS unset, VECLIB_MAXIMUM_THREADS unset, NUMEXPR_NUM_THREADS unset
+the repeat check (R9) at 720 rows: the comparator's first AUC, computed twice, equal
+the repeat check (R9) at 2880 rows: A's first AUC, without shuffles, computed twice, equal
+comparator: 24 of the 24 random directions with an AUC, 31 layers each, no shuffles, the folds at cv_seed 20261116; the largest band median 0.9963811728395062; 704627 ms
+result A: 2880 rows a layer, 200 shuffles a layer; band median 0.9998157793209876, comparator max 0.9963811728395062: PASS; 31 of 31 layers above their null; 25839757 ms
+the artifact data/s/gates/G-READ-s.json (s-gread-v1), sha256 8914e3b266619899788360d131310ae509baa50f30dca012deca3031f246b31c: written once and read back; the analyzer's gread_form_problems and gread_problems hold, and its state is gread_state's
+G-READ-s COMPLETE: PASS; the artifact's sha256 8914e3b266619899788360d131310ae509baa50f30dca012deca3031f246b31c

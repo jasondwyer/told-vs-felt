@@ -21,6 +21,88 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-31 — **s — G-READ-s (PROPOSAL-s v0.2 §8 step 12): the run of record, on the laptop: COMPLETE, exit 0 with
+  the artifact; PASS. A's band median AUC is 0.9998; the largest of the 24 random directions' is 0.9964. The tool of
+  record ran once, model-free, on the campaign's records and captures, held to the two lists that the close committed.
+  Nothing ran on a model or on the box.**
+  - **Headline:** the run's end line, verbatim: "G-READ-s COMPLETE: PASS; the artifact's sha256
+    8914e3b266619899788360d131310ae509baa50f30dca012deca3031f246b31c". Exit 0; its errors file is empty. The artifact,
+    `data/s/gates/G-READ-s.json` (`s-gread-v1`), is at that sha256, 98,432 bytes, 1,842 lines.
+  - **The authority:** the PI's routing of 2026-12-30, "route as given"
+    (`2026-12-30_s-step11-sitting3-close-entry-read_pi-routing.md`, `c188f934…7553`, at `9c96b77`), item 6:
+    "G-READ-s's window may be asked for now (PROPOSAL-s v0.2 §8 step 12): n-build's request, the coordinating
+    session's grant, the command's four values as §1 gives them. Then VERDICTS and the secondary DVs (step 13), then
+    the seat's full read. A FAILED line that is not an interruption comes to the seat first." The tool is the one
+    committed at `1a1feb6`, `scripts/s_gread.py` (`d19898d3…6595`), on the readings the seat ruled
+    (`2026-12-29_s-gread-tool-readings-read_design-to-code_answers.md`, `bf32754d…8d0b`).
+  - **The window** (WORKFLOW v2.0 §5): n-build's request, the coordinating session's grant and the report are one raw,
+    `2026-12-30_s-gread-window_request.md` (`60faaee5…ec74`). n-build ran the steps, `check`, `run`, `wait` and
+    `after`, each once, each a call of its own; HEAD was `9c96b77` from the first to the last. The process ran for
+    about 7.4 h. There was no FAILED line, no refusal, no kill and no NOTE line. The steps' file is n-build's sixth
+    version with its blanks filled (`47ef56c5…97b2`). It is not in the repository.
+  - **What it read.** The list of record, `2026-12-29_s-s11-chain-v3_campaign_list.sha256` (`41d93f82…bf16`), 60 files
+    (the store's 59, and the campaign's report, which the tool never opens), and the captures' list,
+    `2026-12-29_s-s11-chain-v3_captures_list.sha256` (`7e94d470…e8d3`), 775 arrays: both HEAD's bytes, both the
+    command's arguments. The tool listed the store's folder and held it to the list; it opened each of its files and
+    each array by name, at its line's sha256. The analyzer's reader took 51,840 records under the identity
+    `75ab80b6…f1fc`. 20,160 capture records' rows are at their sha16s in the arrays, and the 20,160 rows that the
+    contrasts use are finite.
+  - **The pairs,** a steered read and its shadow: A 1,440 on disk, 0 non-finite, 1,440 kept, from 160 sessions; R_A
+    8,640 in 24 directions, 0 non-finite, 8,640 kept, from 960 sessions. 24 of the 24 directions have an AUC.
+  - **The settings,** as the output prints them: k's classifier (seed 7, 300 iterations, rate 0.1, L2 0.01) through
+    n's `layer_auc`, 10 folds grouped by session at `cv_seed` 20261116, the band's 31 layers 33 to 63, 200 label
+    shuffles a layer on A at `shuffle_seed` 20260905 and none on the comparator. The repeat check gave each contrast's
+    first AUC twice, equal.
+  - **The result:**
+
+    | contrast | rows a layer | band median AUC | layers above the 95th percentile of their own shuffles |
+    |---|---|---|---|
+    | A, the valence direction | 2,880 | 0.9998157793209876 | 31 of 31 |
+    | R_A, the largest of the 24 random directions | 720 | 0.9963811728395062 | no shuffles |
+
+  - **Recounted from the artifact's own table** (31 layers by 1 and by 24) by a script that does not call the tool's:
+    both medians, the state and the count of 31 layers above their shuffles' 95th percentile are equal. The 24
+    directions' band medians run from 0.9845 to 0.9964; all are at or above .90.
+  - **What the state bears on.** v0.2 line 84: "PASS iff the band median AUC ≥ .90 and above the comparator's largest
+    band median; AT-CEILING iff the band median and the comparator's largest are both 1.0 […]; FAIL otherwise." Its
+    value enters §5 "only through the label": "A TAG-ONLY or NEITHER outcome is *answered* iff CALIBRATED and G-READ-s
+    ∈ {PASS, AT-CEILING} and TOLD PASS; else *concluded, not answered*" (line 117). Code classes nothing.
+  - **The environment:** python 3.12.9, numpy 2.5.1 (BLAS accelerate), 14 CPUs; OMP_NUM_THREADS unset,
+    OPENBLAS_NUM_THREADS unset, MKL_NUM_THREADS unset, VECLIB_MAXIMUM_THREADS unset, NUMEXPR_NUM_THREADS unset. The
+    comparator took 12 min, A 7.2 h. No warning.
+  - **The raws,** in `results/raw/`: the run's output, `2026-12-31_s-gread_out.txt` (`19c197c4…75c0`, 19 lines, as
+    printed); the request, grant and report; the values-check, `2026-12-31_s-gread_valuescheck.md` (`620be4a9…c741`).
+  - **Blind paths:** the output holds no name of a file of the store or of the staging folder, and no value of a read,
+    a session or a single layer. The artifact names 25 of the store's files and the 775 arrays, as the keys of their
+    sha256s; the two lists have had those names in HEAD since the close. No session reported opening, listing or
+    naming such a file in this window. The one listing reported is under the departures.
+  - **Values-check** (WORKFLOW v2.0 §6): one, blind and read-only, by a subagent of Code's, before this commit. It
+    took 155 claims and found no figure of the run, hash, byte or line count, path, commit or quotation wrong. It had
+    14 findings, two of them classed as wrong, both in the last bullet. One was wrong and is corrected. The other,
+    that one of the nine raws stood there before the run, is not borne out by that file's own creation time. The
+    check's raw says what was done with each. The changed sentences were held to their sources by Code; the entry was
+    not checked again.
+  - **Next:** the seat's read of this entry, with its ruling on the listing below. Then `PROPOSAL-s — VERDICTS` and
+    `PROPOSAL-s — secondary DVs` (v0.2 §8 step 13), in a window of their own that waits for the PI's word: "Do not
+    start s's VERDICTS session until I say." (2026-12-30,
+    `2026-12-30_working-paper-fifth-version-read_pi-routing.md`); by item 63 of the routing of 2026-12-31, after the
+    working paper's posting (`2026-12-31_working-paper-eighth-version-valuescheck-read_pi-routing.md`). Then the
+    seat's full read.
+  - **Departures** (WORKFLOW v2.0 §4): none that Code counts, and one listing put to the seat. After `after` was done,
+    with HEAD at `9c96b77`, n-build ran `ls -la` on a folder of notes outside the repository that Code's sessions keep
+    for each other, cut to its last 15 lines. It printed those files' names, sizes and dates. Nine of the names refer
+    to Q-F3, and two of the nine have the pattern of its sealed raws, so they may be copies of sealed raws. Whether
+    any of the other seven is one, Code does not know. n-build opened, hashed and searched none of the files, and no
+    name is repeated here.
+  - **Beside the run,** on the PI's word, Code checked three versions of the working paper in its scratch, with no
+    Python and no commit (section 0 of each return). Nine raws on the paper were placed untracked in `results/raw/`
+    during the run: the seat's six reads and Code's three returns. The grant has no write in the repository until
+    `after` is done, and it makes no exception for a placement. The PI's words for the placements came during the run:
+    the message on the fifth version's return, and items 36, 38 and 49 of the routings of 2026-12-30. The seat's first
+    was placed before any of them. WORKFLOW v2.0 §4 does not count an untracked placement at a file's final path as a
+    departure. The nine were committed at `7e21cfb`, after `after` was done. Of that folder the tool and `after` open
+    the two lists alone, by path.
+
 - 2026-12-31 — **The working paper's fifth to eighth versions: the seat's six reads and Code's three returns, on the
   PI's six routings, "route as given"; the dated note on the eighth version, whose PDF is the one to be posted; a
   dated note on a table of 2026-08-25.** Notes only; nothing blind was opened.
