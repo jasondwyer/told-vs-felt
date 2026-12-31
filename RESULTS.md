@@ -21,6 +21,26 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-31 — **The v2 posting's questions are ruled: the four rewrites stand; the posted text is the full preprint.
+  PROPOSAL-x v0.2 is committed. Code's check of it has a finding, so nothing of x is built.** Notes only, for items
+  103 to 115 of the PI's routing (`results/raw/2026-12-31_posting-v2-ruled-and-x-v0_2_pi-routing.md`). Beside it,
+  Code's two blocks and the seat's answers to them: `2026-12-31_posting-v2-rewrites-and-place_*` (`43059c4a…3155`,
+  `702435f0…1330`) and `2026-12-31_x-v0_1-referent-check_*` (`3dead94c…3422`, `bca0a520…5f9a`).
+  - 103 to 105: 31, 41, 59 and 65 stand under m §7.5 (a) and (b) and are the PI's words, each naming its lineages.
+    Nothing is posted until the full v2 preprint exists. The venue is arXiv unless the PI names another.
+  - 106 to 109: as routed. From the posted table's commit the push is held until the PI says that the text is live.
+  - 110: draft 3 of the page, private, `014ca8fc7d7f45aa1bce30a368e088f1c7d7083c45bd28782ba83f26c5a6919a`. Seven
+    sentences change (13, 17, 31, 41, 59, 65, 77) and nothing else, so 5.7's pointer to 8.1 (item 106) is left to the
+    full text. The posted check passes it on a stand-in clone, and fails a control there.
+  - 107 (c), on draft 3: by the test in §4 of the seat's raw, Code reads five sentences beyond the eleven it names:
+    37, 77, and the openings of 79, 81 and 83. The list of record waits for the full text.
+  - 112, 113: v0.2 (`e5bdb45f9a20e612608532dda74c3a0eee964194f929937708410f57aa13bc89`) is at the root. v0.1 moves to
+    `archive/` in this commit.
+  - 114: every figure and anchor that v0.2 changed is equal. The finding: 2.4 misses a fourth case of repeated ids,
+    and no rule covers a branch read that is not finite or not made. Code's block is placed for the seat, uncommitted.
+    Item 100's hold stands: no key of x's drawn, nothing built, run or downloaded.
+  - 115: ledger (104) is the seat's, in §3 of its raw on x. The ledger stands at (104).
+
 - 2026-12-31 — **m — the v2 posting, its first step (ADDENDUM-m3 v0.3 §2.6): the analyzer's run over the table of
   record. The ceiling is Main; four sentences are to be rewritten.** On the PI's word, "post" (item 97 of the routing
   at `4512090`). Model-free. It posts nothing.
