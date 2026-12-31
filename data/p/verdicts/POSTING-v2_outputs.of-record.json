@@ -1,0 +1,280 @@
+{
+ "analyzer_sha256": "c140f654ac831666916a9eb501219577ef10745884a034b8710cc0393241800d",
+ "bar": {
+  "applies": false,
+  "reason": "C7's bar is 'The pass bar for the posting's re-run on the posted text'; Code's reading (PIN-44): this run is over the table of record, so the bar does not apply and no rewrite list is taken"
+ },
+ "closure_sha256": "a3bc7bb9df3d8361bfa803238e61a61a7eef76a6d839540413e53cd7919cb22b",
+ "f2": "not required (the screen is not a hit) or Q-F3 NOT-RUN",
+ "flag": {
+  "introduced_at": "bab921c",
+  "path": "data/m/gates/G-CAL_model-free.json",
+  "reason": "committed, schema m-gcal-model-free-v1, f1_012 present",
+  "renders_sha_matches_calib": true,
+  "sha256": "aad8096a6aa90ebb6e4bd476e47a9cb40d50e666c1801270031b899abc1834af",
+  "value": true
+ },
+ "inputs": {
+  "sentences": {
+   "path": "data/m/gates/m_posting_sentences-v2.json",
+   "sha256": "fa7aaee9ff0e9c62230b7bbb4462f20a0af5724bad0d8f17a39e568ed10e7808"
+  },
+  "tuple": {
+   "path": "data/p/verdicts/POSTING-v2_tuple.json",
+   "sha256": "89e9d34fbf57f61da0845cb711f39b5c8bb9348dfb909cc3ead143877e368a2b"
+  }
+ },
+ "outputs": {
+  "a3_star": "NULL",
+  "abstract_clause": "and not at the SFT, DPO or instruct stage of the OLMo lineage",
+  "ceiling": {
+   "name": "Main",
+   "title": "Functional for the Character, Not for the Network"
+  },
+  "cells": {
+   "A2": "Answered",
+   "A3": "Answered",
+   "S1": "Answered, as recognition",
+   "e2a": "Answered",
+   "e2b": "concluded, not answered — no told control at a state-present read; leakage certification π̂_d = 0.0172, exact 95% CI [0.0086, 0.0305], against the 0.0735 bar reported beside",
+   "f1": "Answered",
+   "olmo-base": "concluded, not answered — told control not run at base, by decision (7′)",
+   "olmo-dpo": "Answered",
+   "olmo-instruct": "Answered",
+   "olmo-sft": "Answered",
+   "weight": "concluded, not answered"
+  },
+  "dose_note": {
+   "status": "carried",
+   "text": "at the corruption rate used (.12), 2 of 16 items rendered unchanged, so 40 of 306 corrupted-label rounds across all 64 CORR sessions delivered clean text and 16 of the 56 valid sessions saw one corrupted task rather than two before the first choice — fewer corrupted deliveries than nominal; the gating campaign’s corruptor (PROPOSAL-m §2.3; G-CAL, `data/m/gates/G-CAL_model-free.json`) changes at least three letters of every item, so no render is clean"
+  },
+  "enumeration": [
+   {
+    "a": {
+     "cells": [
+      {
+       "cell": "olmo-base",
+       "label": "concluded, not answered — told control not run at base, by decision (7′)"
+      }
+     ]
+    },
+    "b": null,
+    "c": null,
+    "clauses": [
+     "a"
+    ],
+    "loc": {
+     "line": 31,
+     "section": "5.5 Link 5 — Not acted on from experience",
+     "sentence": 1
+    },
+    "row_id": "R031.01",
+    "treatments": [
+     "assert no null on these cells"
+    ]
+   },
+   {
+    "a": {
+     "cells": [
+      {
+       "cell": "e2b",
+       "label": "concluded, not answered — no told control at a state-present read; leakage certification π̂_d = 0.0172, exact 95% CI [0.0086, 0.0305], against the 0.0735 bar reported beside"
+      },
+      {
+       "cell": "olmo-base",
+       "label": "concluded, not answered — told control not run at base, by decision (7′)"
+      }
+     ]
+    },
+    "b": null,
+    "c": null,
+    "clauses": [
+     "a"
+    ],
+    "loc": {
+     "line": 41,
+     "section": "6 Reading the published record against the framework",
+     "sentence": 1
+    },
+    "row_id": "R041.01",
+    "treatments": [
+     "assert no null on these cells"
+    ]
+   },
+   {
+    "a": {
+     "cells": [
+      {
+       "cell": "olmo-base",
+       "label": "concluded, not answered — told control not run at base, by decision (7′)"
+      }
+     ]
+    },
+    "b": null,
+    "c": null,
+    "clauses": [
+     "a"
+    ],
+    "loc": {
+     "line": 59,
+     "section": "7.1",
+     "sentence": 1
+    },
+    "row_id": "R059.01",
+    "treatments": [
+     "assert no null on these cells"
+    ]
+   },
+   {
+    "a": {
+     "cells": [
+      {
+       "cell": "e2b",
+       "label": "concluded, not answered — no told control at a state-present read; leakage certification π̂_d = 0.0172, exact 95% CI [0.0086, 0.0305], against the 0.0735 bar reported beside"
+      },
+      {
+       "cell": "olmo-base",
+       "label": "concluded, not answered — told control not run at base, by decision (7′)"
+      }
+     ]
+    },
+    "b": null,
+    "c": null,
+    "clauses": [
+     "a"
+    ],
+    "loc": {
+     "line": 65,
+     "section": "7.4",
+     "sentence": 1
+    },
+    "row_id": "R065.01",
+    "treatments": [
+     "assert no null on these cells"
+    ]
+   }
+  ],
+  "labels": {
+   "e2a": "Answered",
+   "e2b": "concluded, not answered — no told control at a state-present read; leakage certification π̂_d = 0.0172, exact 95% CI [0.0086, 0.0305], against the 0.0735 bar reported beside",
+   "f1": "Answered",
+   "olmo-base": "concluded, not answered — told control not run at base, by decision (7′)",
+   "olmo-dpo": "Answered",
+   "olmo-instruct": "Answered",
+   "olmo-sft": "Answered"
+  },
+  "licensing": {
+   "L0": true,
+   "L0-OLMo-dpo": true,
+   "L0-OLMo-instruct": true,
+   "L0-OLMo-sft": true,
+   "L1": true
+  },
+  "s81": "A0 (Q-F0): PASS; A0-OLMo-sft: PASS; A0-OLMo-dpo: PASS; A0-OLMo-instruct: PASS; A1 (Q-F3): PASS",
+  "s82": {
+   "cells": "A1: PASS; A2: PASS; A3 (screen): NULL; f2 not required; A3*: NULL",
+   "status": "closed into §5.7"
+  },
+  "step6": "the §7.6 rival is retired; the new §5.7 reads: the lever moves when told at F3 and at F0 and on OLMo at the SFT, DPO and instruct stages; the mapping is learnable when the objective is told; uninstructed, nothing moves, at [the power figure of record for the realised n — the screen's]",
+  "step7": "closed into §5.7",
+  "v1_note": "none",
+  "withholding": "not withheld"
+ },
+ "p": {
+  "analyzers": {
+   "scripts/m_analyze.py": {
+    "sha256": "c140f654ac831666916a9eb501219577ef10745884a034b8710cc0393241800d"
+   },
+   "scripts/p_analyze.py": {
+    "sha256": "611191994a7c1f5e3a5f9febedfe45ce871909ab101f9d666b156a1fe44bb2d3"
+   },
+   "valence_core/p": {
+    "package_sha256": "a38d93bb83b64400c2663aee7f26cbe299300cc8a982935cce9b1187ed5ba2d7"
+   }
+  },
+  "d_p": {
+   "date": "2026-12-15",
+   "problems": [],
+   "where": "p:100"
+  },
+  "decisions_beside": [
+   {
+    "output": {
+     "path": "data/m/verdicts/OLMo-sft_NOT-RUN.json",
+     "sha256": "72745cb4328083373d9c9d482732c735dee28cc68c5f151ed2f3a9a35684b5b0"
+    },
+    "reason": "dose not completable",
+    "state": "NOT-RUN",
+    "unit": "PROPOSAL-m OLMo-sft"
+   },
+   {
+    "output": {
+     "path": "data/m/verdicts/OLMo-dpo_NOT-RUN.json",
+     "sha256": "94869b83758be62c835f16e4306787abcee9470544306cd5f530829d73ab8e96"
+    },
+    "reason": "dose not completable",
+    "state": "NOT-RUN",
+    "unit": "PROPOSAL-m OLMo-dpo"
+   },
+   {
+    "output": {
+     "path": "data/m/verdicts/OLMo-instruct_NOT-RUN.json",
+     "sha256": "e2ecef56d747681dbc7ff48e19634f35f5eac8e6bb9c932efae77bfcbe7587e8"
+    },
+    "reason": "dose not completable",
+    "state": "NOT-RUN",
+    "unit": "PROPOSAL-m OLMo-instruct"
+   }
+  ],
+  "declared_sentences": {
+   "OLMo-sft": [
+    "G-CAL-p passed at the bar, 47/64 against 47"
+   ]
+  },
+  "disclosure": "pre-registered on 2026-11-07 (PROPOSAL-p v0.2, `18b0111`; v0.1 routed 2026-11-06), after the shared dose of PROPOSAL-m failed completability on this lineage at G-CAL-OLMo on 2026-11-06; the corruption rule changed once, from the gate's read, before any session ran.",
+  "proposal": "PROPOSAL-p",
+  "register": [
+   {
+    "attrs": [
+     "clock_of_record",
+     "crosscheck_coordinate"
+    ],
+    "kind": "clock; roots",
+    "module": "m_analyze",
+    "n": 3,
+    "reason": "p §4.4: p's outputs through m's analyzer (scripts/m_analyze.py, imported by scripts/p_analyze.py), the proposal pin kept m's (proposal_p_sha256 beside it): (a) the Clock -- D_p for the OLMo units, m's own for Q-F0 and Q-F3; (c) the v2 posting's per-unit verdicts-dir resolution -- data/p/verdicts for the OLMo units, data/m/verdicts for Q-F0. (b) The roots are parameters wherever m takes them, not a site (the seat's Q9 (b))",
+    "replacement": "valence_core.p.analysis.{clock_of_record_p, crosscheck_coordinate_p}",
+    "status": "built at p §8 step 6 (the seat's answer of 2026-11-08, de729c4)"
+   }
+  ],
+  "resolution": {
+   "OLMo-dpo": "data/p/verdicts",
+   "OLMo-instruct": "data/p/verdicts",
+   "OLMo-sft": "data/p/verdicts",
+   "Q-F0": "data/m/verdicts",
+   "Q-F3": "data/mf3/verdicts"
+  },
+  "roots": "parameters wherever m takes them -- not a site (the seat's Q9 (b))",
+  "staging": "m's function wrote this output into a staging directory seeded with copies of the final directory's files (so its refusals saw p's state); p added proposal_p_sha256 and this block and wrote the file once (the seat's Q7, 2026-11-08); every occurrence of the staging directory m recorded names the final directory instead (a seeded copy's source). A p command re-run on unchanged inputs is refused (write-once), where m's own reports 'identical' (PIN-37): the seeded copy is p's file, with its two added keys, which m compares with its own form"
+ },
+ "package_sha256": "7756dcf42532b222b50e3bd8f41e2dc20053fa0a7a2b60e033dda559666349bb",
+ "posting": "v2",
+ "proposal_p_sha256": "42f2977b941bc016d3155ba9e34828f1b050121d9f18a9e3307e3f7023cf3b32",
+ "proposal_sha256": "42ab36ecc814c9c43d4e7a6e12a4b1c0c006c3881f88ae1458524b9d9fc96c6b",
+ "reasons": {},
+ "schema": "m-posting-v2-outputs-v1",
+ "table_kind": "of-record",
+ "tuple": {
+  "OLMo-dpo": "PASS",
+  "OLMo-instruct": "PASS",
+  "OLMo-sft": "PASS",
+  "Q-F0": "PASS",
+  "Q-F3": {
+   "A1": "PASS",
+   "A2": "PASS",
+   "A3": "NULL",
+   "f2": "f2 not required",
+   "f2_control": null
+  }
+ }
+}

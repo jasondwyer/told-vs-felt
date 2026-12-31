@@ -21,6 +21,22 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-31 — **m — the v2 posting, its first step (ADDENDUM-m3 v0.3 §2.6): the analyzer's run over the table of
+  record. The ceiling is Main; four sentences are to be rewritten.** On the PI's word, "post" (item 97 of the routing
+  at `4512090`). Model-free. It posts nothing.
+  - **The output of record:** `data/p/verdicts/POSTING-v2_outputs.of-record.json`, sha256
+    `dff3bfa15be7ff6ed3ab80af6b5446367cfed49efb26f12f4ed16868b2593a51`. Its inputs: the tuple of the five units'
+    outcomes (`POSTING-v2_tuple.json` beside it, `89e9d34f…8a2b`) and the v2 table (`fa7aaee9…7808`). Its 14
+    fields under `outputs` equal, one by one, the v2 outputs committed with the VERDICTS at `a7d6baa`.
+  - **The enumeration,** each row by clause (a) of m:349: R031.01 (5.5), R041.01 (6), R059.01 (7.1), R065.01 (7.4).
+    Each asserts a null that takes in the OLMo base row; 41.1 and 65.1 take in e2b too. Both cells are *concluded,
+    not answered* in every tuple, so the four were due for a rewrite whatever Q-F3 returned.
+  - **Beside it, item 90's line.** Nine sentences state an outcome of Q-F3's: 83.2, 83.3, 85.2, 85.3, 87.2, 87.3,
+    31.1, 41.1 and 65.1. What they state is A1 PASS, A2 PASS and A3 NULL. That is the outcome obtained, for all nine.
+  - **Left for the posting:** the PI's rewrites of the four; the posted text, its own table and its run, which must
+    pass; the PI's own posting; the `POSTING` entry with the hash and the identifier.
+  - The raw, with the table of the nine: `results/raw/2026-12-31_posting-v2-of-record-run.md` (`c4c48974…a5c9`).
+
 - 2026-12-31 — **Q-F3's run list is ruled: it stands as the list of record, empty. PROPOSAL-x v0.1 is committed.**
   Notes only, for items 96 to 102 of the PI's routing of 2026-12-31, "Route as given; post"
   (`results/raw/2026-12-31_qf3-run-list-ruling-and-x-preread_pi-routing.md`). The seat's raw:

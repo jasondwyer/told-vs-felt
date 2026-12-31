@@ -1,0 +1,18 @@
+{
+ "schema": "m-posting-tuple-v2",
+ "posting": "v2",
+ "tuple": {
+  "Q-F0": "PASS",
+  "OLMo-sft": "PASS",
+  "OLMo-dpo": "PASS",
+  "OLMo-instruct": "PASS",
+  "Q-F3": {
+   "A1": "PASS",
+   "A2": "PASS",
+   "A3": "NULL",
+   "f2": "f2 not required",
+   "f2_control": null
+  }
+ },
+ "reasons": {}
+}
