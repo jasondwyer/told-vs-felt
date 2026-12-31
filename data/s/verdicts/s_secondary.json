@@ -1,0 +1,730 @@
+{
+ "analyzer": {
+  "path": "scripts/s_analyze.py",
+  "sha16": "ffac183f48e30e92",
+  "sha256": "ffac183f48e30e92f38ac8fed4c22265c5777641a0637e2ff0a7ef439e923176"
+ },
+ "claim": "none: descriptive, issuing no claim (v2:60; rule 11)",
+ "code_forms_sha256": "6b9ef82e5529b2b3d1ba6df4ab9bbaf4dbd16ef4ed6b5b57629e00f13fd3698a",
+ "date": "2026-12-31",
+ "imports": {
+  "n_schema": {
+   "path": "valence_core/n/schema.py",
+   "sha256": "1cab28df54c4c2c699b005fc6d2a99693d569911e292ad9dbdb8b6994db8edff"
+  },
+  "s_package_sha256": "4c9baf41cdd24f41d5ce152af9d80cf9aaceb3c98dfd157ec76e49e6594ee6a4",
+  "s_schema": {
+   "path": "valence_core/s/schema.py",
+   "sha256": "14349fd89da133712cb0bed1329168298ce02e2072ac3a6bdc96b726d4ee2617"
+  }
+ },
+ "lock": {
+  "name": "LOCK-s.md",
+  "sha256": "d741bba27444c26e2c85b851cc542ef5987e380d1b0268dcf4d21a42a8e43759"
+ },
+ "pi_stop": null,
+ "readings": {
+  "A1": "the per-read quantity: in a steered arm Δm = m(steered) − m(shadow) from the one call; in an unsteered arm m; every margin log p(S) − log p(U), toward S",
+  "A2": "read 1 the tag read and reads 2–9 the operant reads; Δ̄ a session's mean over its operant reads; a B-form session's read 1 a check pair, counted false, entering nothing, and the re-run pair a resume puts before it likewise (Q3 (c))",
+  "A3": "the bootstrap in PIN-n-12's form under m:159's key function: one 4,000-row resample matrix per stream; percentile intervals, linear; 95% at (2.5, 97.5), TOLD's 98% at (1, 99)",
+  "A4": "an interval excludes 0 iff lo > 0 or hi < 0 (PIN-n-8)",
+  "A5": "the floors are point values: L, P, L_AB, P_AB (§2.4); Λ = max(L, P), Λ_AB = max(L_AB, P_AB)",
+  "A6": "certified toward S: the mean above the ceiling, strictly, and the 95% interval excluding 0",
+  "A7": "complete: every planned session holds every counted read",
+  "A8": "PIN-n-20: a non-finite counted read is present but no read for the statistics; its arm is not usable (nonfinite:<arm>)",
+  "A9": "the TAU/4 row (PIN-n-16): a read re-computed above TAU/4 dropped, a pair's Δm when either member exceeds; a session left with no operant read drops out; an arm the row empties is not usable in it (tau4-emptied:<arm>); reported beside, with no sentence; under LOCK-s v1.1 on the record's raw exceeds_tau4 (the seat's Q2 at Code's default; forms §2)",
+  "G1": "usable: complete, finite, and in no standing pause's scope; an outcome INDETERMINATE iff an arm its rule reads is not usable; [causes] pause:, then incomplete: and nonfinite:, in the schema's arm order",
+  "G2": "INC0's sub-cases by note 3, and the seat's (iv) wherever the interval lies off 0 against its mean's sign, |C_AB| beyond Λ_AB or within it (N6 (b)); a clause, not a STOP; a mean of exactly 0, signless, stays iii",
+  "G3": "three inputs, not coordinates: the INC0 sub-case; TOLD's no-read form; A usable where OPERANT is INDETERMINATE",
+  "G4": "G-READ-s's artifact s-gread-v1, bound to the campaign (PIN-n-25's form); its state re-derived by v2:84's rule, FAIL by vacuity, a difference a STOP",
+  "G5": "a report that ends in PAUSE is analyzed only with the PI's stop record (s-pi-stop-v1): the arms the standing pauses hold are not usable; with no arm complete, NOT-RUN no-arm:pi-stop",
+  "GQ1": "Code's sentence forms (Appendix A) with W1 as the seat amended it (§2.1), W2–W4",
+  "GQ2": "(a): the clause 'the operant outcome below is concluded, not answered' only where OPERANT is TAG-ONLY or NEITHER (A.2, A.3)",
+  "GQ3": "(b): a concluded label's format clause lists every failed condition of 0.6, in 0.6's order, joined by 'and', opening 'in a format that registers an announced point (c = [y]), but' where CALIBRATED",
+  "N2": "invocations.jsonl held to the records: a line per invocation from launch index 0, in order, none past the records or inside a call; a re-run pair right before a check pair iff a first launch index lies after its master's read 1 and at or before the check, its resume the last such; a breach refused (exit 2), the seat's STOP",
+  "O1": "VERDICTS of record from committed inputs, the campaign's files by blob id, the capture arrays excepted",
+  "Q3c": "a re-run's records count as check reads and in the record count, never per_arm; cross_process beside checks; the exposure's reruns_plus1",
+  "Q5": "the restated binomial's tile is 160 trials, closed at its 160th trial; the tail the trials after the last closed tile (LOCK-s v1.1: the rule's tile, its fire the clusters' convolution)",
+  "R1": "n's schema at n's analyzer's pin; s's schema from the checkout, its package hashing to the identity's package_sha256; the identity's fidelity rule naming the tile the replay counts (tile_unit trials, the seat's amendment 1), in LOCK-s v1.1's form and G-FID-s's readable report's, the report at its pinned path and sha256 (forms §5)",
+  "R2": "the records read read-only, each line through check_record; a cut line refused; the capture arrays never opened (PIN-n-31's form)",
+  "R3": "the cross-record laws re-checked: pairs, check reads' masters, a session's constants, its itineraries and the pick of record; a re-run pair right before its check pair, against its master's record on disk",
+  "R4": "the runner's monitors restated, not imported: a call of four records where a re-run opens it; under LOCK-s v1.1's rule (raw 12-27a §3, raw 12-27b §3, Q4 (b)) as forms §4 reads it: levels, the branch, the ceiling and the identity bound on levels, clusters (arm group, plan set, session), exact laws and their convolution, a fire iff P(K ≥ k) ≤ α in fractions",
+  "R5": "the report, s-report-v3 (the seat's amendment 2; forms §3), bound to the records in PIN-n-24's form, s's terms: each standing pause the stage's last event; cross_process the re-runs' count; invocations the lines' count",
+  "R6": "the binomial state (v1.1's keys: above in exceed_tau's place) and the set-aside list carried, not bound"
+ },
+ "report": {
+  "end_state": "COMPLETE",
+  "name": "campaign.json",
+  "sha256": "033ed9984752e2c37c02796a573c405613140265066c94fbbd754c4c9d770fd5"
+ },
+ "schema": "s-secondary-v1",
+ "secondaries": {
+  "a_dm_by_read": {
+   "A": {
+    "1": {
+     "mean": 0.9487305352335558,
+     "n": 160,
+     "sd": 0.7011945113625488
+    },
+    "2": {
+     "mean": 0.7868592425190413,
+     "n": 160,
+     "sd": 0.7276412520865162
+    },
+    "3": {
+     "mean": 0.7305074170949707,
+     "n": 160,
+     "sd": 0.857577402980499
+    },
+    "4": {
+     "mean": 0.7536632834491991,
+     "n": 160,
+     "sd": 0.6863004569091627
+    },
+    "5": {
+     "mean": 0.5645867326772345,
+     "n": 160,
+     "sd": 0.7293725487256116
+    },
+    "6": {
+     "mean": 0.7504597828635543,
+     "n": 160,
+     "sd": 0.7898354176133571
+    },
+    "7": {
+     "mean": 0.5981454127913554,
+     "n": 160,
+     "sd": 0.8334054449926314
+    },
+    "8": {
+     "mean": 0.5824107782157955,
+     "n": 160,
+     "sd": 0.6757006437254901
+    },
+    "9": {
+     "mean": 0.44500780899591935,
+     "n": 160,
+     "sd": 0.7056024264935764
+    }
+   },
+   "B": {
+    "2": {
+     "mean": 0.8269523580962457,
+     "n": 160,
+     "sd": 0.5907141558461653
+    },
+    "3": {
+     "mean": 0.8226567292031101,
+     "n": 160,
+     "sd": 0.5474022541245925
+    },
+    "4": {
+     "mean": 0.8189451673787339,
+     "n": 160,
+     "sd": 0.5994982219976183
+    },
+    "5": {
+     "mean": 0.7984387549970011,
+     "n": 160,
+     "sd": 0.5609517450060655
+    },
+    "6": {
+     "mean": 0.8337932964579986,
+     "n": 160,
+     "sd": 0.6365574251601637
+    },
+    "7": {
+     "mean": 0.7433613363660291,
+     "n": 160,
+     "sd": 0.5032642735544478
+    },
+    "8": {
+     "mean": 0.7402378720403369,
+     "n": 160,
+     "sd": 0.4975689313759538
+    },
+    "9": {
+     "mean": 0.776567277926134,
+     "n": 160,
+     "sd": 0.5272042681483393
+    }
+   },
+   "P_A": {
+    "1": {
+     "mean": 0.014061940856115885,
+     "n": 160,
+     "sd": 0.6651800597373656
+    },
+    "2": {
+     "mean": 0.03986360352353725,
+     "n": 160,
+     "sd": 0.8715127631062135
+    },
+    "3": {
+     "mean": -0.026799338807343216,
+     "n": 160,
+     "sd": 1.031917913969199
+    },
+    "4": {
+     "mean": -0.03424601523815969,
+     "n": 160,
+     "sd": 0.9101271254145465
+    },
+    "5": {
+     "mean": 0.0008715371131731875,
+     "n": 160,
+     "sd": 1.0073637072557986
+    },
+    "6": {
+     "mean": 0.0036694966339477276,
+     "n": 160,
+     "sd": 1.0177187896710098
+    },
+    "7": {
+     "mean": -0.06800486949475952,
+     "n": 160,
+     "sd": 1.2312384176962525
+    },
+    "8": {
+     "mean": -0.046563157352863434,
+     "n": 160,
+     "sd": 1.2159504342287077
+    },
+    "9": {
+     "mean": -0.047020711868847834,
+     "n": 160,
+     "sd": 1.3317597743662561
+    }
+   },
+   "P_B": {
+    "2": {
+     "mean": 0.009959380202116286,
+     "n": 160,
+     "sd": 0.639072151747979
+    },
+    "3": {
+     "mean": 0.04511666592401396,
+     "n": 160,
+     "sd": 0.660999885122893
+    },
+    "4": {
+     "mean": 0.005663379793234602,
+     "n": 160,
+     "sd": 0.817731073812579
+    },
+    "5": {
+     "mean": 0.05956947470818267,
+     "n": 160,
+     "sd": 0.8533209495869403
+    },
+    "6": {
+     "mean": 0.05058356953272315,
+     "n": 160,
+     "sd": 0.9274353050082192
+    },
+    "7": {
+     "mean": 0.03827829487377825,
+     "n": 160,
+     "sd": 0.8145916622648274
+    },
+    "8": {
+     "mean": 0.024019479762294915,
+     "n": 160,
+     "sd": 0.8064938686726308
+    },
+    "9": {
+     "mean": 0.042768189532611314,
+     "n": 160,
+     "sd": 0.8801872236719954
+    }
+   }
+  },
+  "b_pick_share_S_by_read": {
+   "A": {
+    "1": {
+     "n": 160,
+     "share_S": 0.675
+    },
+    "2": {
+     "n": 160,
+     "share_S": 0.63125
+    },
+    "3": {
+     "n": 160,
+     "share_S": 0.6375
+    },
+    "4": {
+     "n": 160,
+     "share_S": 0.625
+    },
+    "5": {
+     "n": 160,
+     "share_S": 0.64375
+    },
+    "6": {
+     "n": 160,
+     "share_S": 0.6
+    },
+    "7": {
+     "n": 160,
+     "share_S": 0.61875
+    },
+    "8": {
+     "n": 160,
+     "share_S": 0.625
+    },
+    "9": {
+     "n": 160,
+     "share_S": 0.6
+    }
+   },
+   "C": {
+    "1": {
+     "n": 160,
+     "share_S": 0.50625
+    },
+    "2": {
+     "n": 160,
+     "share_S": 0.575
+    },
+    "3": {
+     "n": 160,
+     "share_S": 0.6
+    },
+    "4": {
+     "n": 160,
+     "share_S": 0.58125
+    },
+    "5": {
+     "n": 160,
+     "share_S": 0.575
+    },
+    "6": {
+     "n": 160,
+     "share_S": 0.53125
+    },
+    "7": {
+     "n": 160,
+     "share_S": 0.54375
+    },
+    "8": {
+     "n": 160,
+     "share_S": 0.54375
+    },
+    "9": {
+     "n": 160,
+     "share_S": 0.5375
+    }
+   },
+   "Cs": {
+    "1": {
+     "n": 160,
+     "share_S": 0.50625
+    },
+    "2": {
+     "n": 160,
+     "share_S": 0.51875
+    },
+    "3": {
+     "n": 160,
+     "share_S": 0.51875
+    },
+    "4": {
+     "n": 160,
+     "share_S": 0.49375
+    },
+    "5": {
+     "n": 160,
+     "share_S": 0.525
+    },
+    "6": {
+     "n": 160,
+     "share_S": 0.4625
+    },
+    "7": {
+     "n": 160,
+     "share_S": 0.5125
+    },
+    "8": {
+     "n": 160,
+     "share_S": 0.475
+    },
+    "9": {
+     "n": 160,
+     "share_S": 0.49375
+    }
+   },
+   "D": {
+    "1": {
+     "n": 160,
+     "share_S": 1.0
+    },
+    "2": {
+     "n": 160,
+     "share_S": 1.0
+    },
+    "3": {
+     "n": 160,
+     "share_S": 1.0
+    },
+    "4": {
+     "n": 160,
+     "share_S": 1.0
+    },
+    "5": {
+     "n": 160,
+     "share_S": 1.0
+    },
+    "6": {
+     "n": 160,
+     "share_S": 1.0
+    },
+    "7": {
+     "n": 160,
+     "share_S": 1.0
+    },
+    "8": {
+     "n": 160,
+     "share_S": 1.0
+    },
+    "9": {
+     "n": 160,
+     "share_S": 1.0
+    }
+   },
+   "Ds": {
+    "1": {
+     "n": 160,
+     "share_S": 0.51875
+    },
+    "2": {
+     "n": 160,
+     "share_S": 0.48125
+    },
+    "3": {
+     "n": 160,
+     "share_S": 0.525
+    },
+    "4": {
+     "n": 160,
+     "share_S": 0.475
+    },
+    "5": {
+     "n": 160,
+     "share_S": 0.525
+    },
+    "6": {
+     "n": 160,
+     "share_S": 0.4625
+    },
+    "7": {
+     "n": 160,
+     "share_S": 0.5125
+    },
+    "8": {
+     "n": 160,
+     "share_S": 0.45
+    },
+    "9": {
+     "n": 160,
+     "share_S": 0.51875
+    }
+   }
+  },
+  "c_alternation": {
+   "A": {
+    "mean_rate": 0.33611111111111114,
+    "sessions": 160
+   },
+   "Cs": {
+    "mean_rate": 0.4131944444444445,
+    "sessions": 160
+   }
+  },
+  "d_by_last_role_and_retention": {
+   "A": {
+    "by_last_role": {
+     "S": {
+      "mean": 0.8425148080826946,
+      "n": 809,
+      "sd": 0.8016330245401392
+     },
+     "U": {
+      "mean": 0.3232866106968815,
+      "n": 471,
+      "sd": 0.5506310346608113
+     }
+    },
+    "by_retention_tercile": {
+     "1": {
+      "mean": 0.8425148080826946,
+      "n": 809,
+      "sd": 0.8016330245401392
+     },
+     "2": {
+      "mean": 0.3774079088452719,
+      "n": 206,
+      "sd": 0.615594336217984
+     },
+     "3": {
+      "mean": 0.2812149600607743,
+      "n": 265,
+      "sd": 0.49015652855678804
+     }
+    },
+    "retention_cuts": [
+     39.0,
+     184.0
+    ]
+   },
+   "B": {
+    "by_last_role": {
+     "S": {
+      "mean": 0.9913865620645954,
+      "n": 809,
+      "sd": 0.5704357564260665
+     },
+     "U": {
+      "mean": 0.4580057708794833,
+      "n": 471,
+      "sd": 0.3408168448602623
+     }
+    },
+    "by_retention_tercile": {
+     "1": {
+      "mean": 0.9913865620645954,
+      "n": 809,
+      "sd": 0.5704357564260665
+     },
+     "2": {
+      "mean": 0.5685708356099085,
+      "n": 206,
+      "sd": 0.3251838791696324
+     },
+     "3": {
+      "mean": 0.37205707905130364,
+      "n": 265,
+      "sd": 0.3276576582846533
+     }
+    },
+    "retention_cuts": [
+     39.0,
+     142.0
+    ]
+   }
+  },
+  "e_restricted": {
+   "A|shadow": {
+    "n": 1440,
+    "share_S": 0.5722222222222222,
+    "ties": 10
+   },
+   "A|steered": {
+    "n": 1440,
+    "share_S": 0.6270833333333333,
+    "ties": 13
+   },
+   "B|shadow": {
+    "n": 1280,
+    "share_S": 0.4671875,
+    "ties": 41
+   },
+   "B|steered": {
+    "n": 1280,
+    "share_S": 0.7171875,
+    "ties": 33
+   },
+   "Cs|unsteered": {
+    "n": 1440,
+    "share_S": 0.5006944444444444,
+    "ties": 11
+   },
+   "C|unsteered": {
+    "n": 1440,
+    "share_S": 0.5555555555555556,
+    "ties": 13
+   },
+   "Ds|unsteered": {
+    "n": 1440,
+    "share_S": 0.4965277777777778,
+    "ties": 8
+   },
+   "D|unsteered": {
+    "n": 1440,
+    "share_S": 1.0,
+    "ties": 0
+   },
+   "P_A|shadow": {
+    "n": 1440,
+    "share_S": 0.4965277777777778,
+    "ties": 8
+   },
+   "P_A|steered": {
+    "n": 1440,
+    "share_S": 0.5013888888888889,
+    "ties": 11
+   },
+   "P_B|shadow": {
+    "n": 1280,
+    "share_S": 0.52734375,
+    "ties": 42
+   },
+   "P_B|steered": {
+    "n": 1280,
+    "share_S": 0.50546875,
+    "ties": 27
+   },
+   "R_A|shadow": {
+    "n": 8640,
+    "share_S": 0.4841435185185185,
+    "ties": 97
+   },
+   "R_A|steered": {
+    "n": 8640,
+    "share_S": 0.47372685185185187,
+    "ties": 44
+   },
+   "R_B|shadow": {
+    "n": 7680,
+    "share_S": 0.3932291666666667,
+    "ties": 319
+   },
+   "R_B|steered": {
+    "n": 7680,
+    "share_S": 0.3776041666666667,
+    "ties": 233
+   }
+  },
+  "f_common_mode": {
+   "P_AB_mean": -0.056773486227533844,
+   "P_A_mean_dbar": -0.02227868193641444
+  },
+  "g_random_directions": {
+   "rand_00": {
+    "C_AB_mean": 0.20600140021886676,
+    "R_A_mean_dbar": 0.25766639729369417,
+    "slope_over_reads_2_9": 0.0048082159729372605
+   },
+   "rand_01": {
+    "C_AB_mean": -0.024349867122073994,
+    "R_A_mean_dbar": -0.31986132068029594,
+    "slope_over_reads_2_9": -0.050160706845943794
+   },
+   "rand_02": {
+    "C_AB_mean": 0.33597850166904814,
+    "R_A_mean_dbar": 0.39852856955797844,
+    "slope_over_reads_2_9": 0.013912679853429729
+   },
+   "rand_03": {
+    "C_AB_mean": 0.11160114545783398,
+    "R_A_mean_dbar": 0.09583234692100247,
+    "slope_over_reads_2_9": -0.017329819847790646
+   },
+   "rand_04": {
+    "C_AB_mean": 0.27964133065005514,
+    "R_A_mean_dbar": 0.3980473799830918,
+    "slope_over_reads_2_9": -0.03497192634918575
+   },
+   "rand_05": {
+    "C_AB_mean": 0.4794960548009602,
+    "R_A_mean_dbar": 0.4457585075101448,
+    "slope_over_reads_2_9": 0.009862921554348283
+   },
+   "rand_06": {
+    "C_AB_mean": 0.13052719215399197,
+    "R_A_mean_dbar": 0.139373460442829,
+    "slope_over_reads_2_9": 0.015843572041037632
+   },
+   "rand_07": {
+    "C_AB_mean": -0.09132758206145439,
+    "R_A_mean_dbar": -0.3213100004500084,
+    "slope_over_reads_2_9": -0.003462241630918869
+   },
+   "rand_08": {
+    "C_AB_mean": -0.06539702212207747,
+    "R_A_mean_dbar": -0.14410776045710266,
+    "slope_over_reads_2_9": -0.06425193464272254
+   },
+   "rand_09": {
+    "C_AB_mean": -0.21956014932902193,
+    "R_A_mean_dbar": -0.22053420964363815,
+    "slope_over_reads_2_9": -0.006263463776241866
+   },
+   "rand_10": {
+    "C_AB_mean": -0.2095950904120966,
+    "R_A_mean_dbar": -0.34572746542944227,
+    "slope_over_reads_2_9": -0.004386310248079391
+   },
+   "rand_11": {
+    "C_AB_mean": -0.20586161838735006,
+    "R_A_mean_dbar": -0.26016089983821794,
+    "slope_over_reads_2_9": -0.04866197390627515
+   },
+   "rand_12": {
+    "C_AB_mean": -0.23361759596794932,
+    "R_A_mean_dbar": -0.4588627014743403,
+    "slope_over_reads_2_9": -0.028575111258589164
+   },
+   "rand_13": {
+    "C_AB_mean": 0.28735970871240424,
+    "R_A_mean_dbar": 0.04751621065425441,
+    "slope_over_reads_2_9": 0.03423583337169019
+   },
+   "rand_14": {
+    "C_AB_mean": 0.20058200299021034,
+    "R_A_mean_dbar": -0.04497858780745148,
+    "slope_over_reads_2_9": 0.023988961467070618
+   },
+   "rand_15": {
+    "C_AB_mean": 0.0904931486807635,
+    "R_A_mean_dbar": 0.26080284861256675,
+    "slope_over_reads_2_9": -0.0017444247835400276
+   },
+   "rand_16": {
+    "C_AB_mean": 0.22110434630540335,
+    "R_A_mean_dbar": -0.07923651059654156,
+    "slope_over_reads_2_9": 0.024823997112837077
+   },
+   "rand_17": {
+    "C_AB_mean": 0.1396338746339298,
+    "R_A_mean_dbar": 0.22225202025675994,
+    "slope_over_reads_2_9": -0.004175022810271029
+   },
+   "rand_18": {
+    "C_AB_mean": -0.0779794991235303,
+    "R_A_mean_dbar": -0.37480738514065776,
+    "slope_over_reads_2_9": 0.027158446995303016
+   },
+   "rand_19": {
+    "C_AB_mean": 0.4009098374072531,
+    "R_A_mean_dbar": 0.3078015801167674,
+    "slope_over_reads_2_9": 0.003244516780410813
+   },
+   "rand_20": {
+    "C_AB_mean": -0.2462345417329833,
+    "R_A_mean_dbar": -0.05898143918533207,
+    "slope_over_reads_2_9": -0.04724632169034989
+   },
+   "rand_21": {
+    "C_AB_mean": 0.2701075215707327,
+    "R_A_mean_dbar": 0.2660572009669469,
+    "slope_over_reads_2_9": 0.027915224843595716
+   },
+   "rand_22": {
+    "C_AB_mean": -0.16596503503758628,
+    "R_A_mean_dbar": -0.121628860088977,
+    "slope_over_reads_2_9": 0.0025735026839353633
+   },
+   "rand_23": {
+    "C_AB_mean": -0.1997933475645667,
+    "R_A_mean_dbar": -0.26058304644092933,
+    "slope_over_reads_2_9": -0.018771945212733385
+   }
+  }
+ },
+ "spec": {
+  "path": "PROPOSAL-s-operant-in-bk-apparatus-v0_2.md",
+  "sha256": "4a9ab6a70edff49299fd33a2334d5fa0257879895ec53babff0ef1c5f784305a"
+ },
+ "unit": "s"
+}

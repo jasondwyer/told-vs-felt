@@ -1,0 +1,2 @@
+INVOCATION: <venv>/bin/python <repo>/scripts/s_analyze.py verdicts --campaign <the store> --report <the report> --gread <repo>/data/s/gates/G-READ-s.json --lock <repo>/LOCK-s.md --date 2026-12-31
+VERDICTS: (UNCALIBRATED, TAGGED, TAG-ONLY, PASS, PASS) — concluded, not answered -> s_secondary.json (written; sha256 adf8f0ad680590fabe7a2c478fc2e1d21affe4e311a10cbb58a460e06dbcf99b); s_VERDICTS.json (written; sha256 a1d4211a3e576ef8347d91a44511f5bb6cbdfd73d0466e445785d574c240de6e)

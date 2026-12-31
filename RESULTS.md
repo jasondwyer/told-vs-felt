@@ -21,6 +21,252 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-31 — **s — PROPOSAL-s — VERDICTS (PROPOSAL-s v0.2 §8 step 13): (UNCALIBRATED, TAGGED, TAG-ONLY, PASS, PASS),
+  its OPERANT outcome concluded, not answered. `scripts/s_analyze.py verdicts`, the analyzer LOCK-s v1.1 names, ran
+  once, model-free, on the laptop, in its granted window at `76b7305`: exit 0, its errors file empty, 6 s. It read the
+  campaign's committed records, report and lock, G-FID-s's readable report and G-READ-s's artifact, and wrote the
+  unit's VERDICTS and secondary DVs of record under `data/s/verdicts/`. Nothing ran on a model or on the box.**
+  - **Headline:** the analyzer's VERDICTS line, verbatim:
+    "VERDICTS: (UNCALIBRATED, TAGGED, TAG-ONLY, PASS, PASS) — concluded, not answered -> s_secondary.json (written; sha256 adf8f0ad680590fabe7a2c478fc2e1d21affe4e311a10cbb58a460e06dbcf99b); s_VERDICTS.json (written; sha256 a1d4211a3e576ef8347d91a44511f5bb6cbdfd73d0466e445785d574c240de6e)"
+    Each printed sha256 is its file's. The tuple's coordinates are CALIBRATION, TAG, OPERANT, TOLD and G-READ-s. The
+    label after them is OPERANT's (v0.2 §5).
+  - **The authority:** the PI's routing of 2026-12-30, "route as given"
+    (`2026-12-30_s-step11-sitting3-close-entry-read_pi-routing.md`, `c188f934…7553`, at `9c96b77`), item 6: G-READ-s's
+    window, "Then VERDICTS and the secondary DVs (step 13), then the seat's full read." The PI then held the session.
+    On 2026-12-30: "Do not start s's VERDICTS session until I say."
+    (`2026-12-30_working-paper-fifth-version-read_pi-routing.md`, `27c9fce1…ce61`, at `7e21cfb`). On 2026-12-31, by
+    item 63, "until the PI's word after the posting" of the working paper
+    (`2026-12-31_working-paper-eighth-version-valuescheck-read_pi-routing.md`, `41e96032…22e1`, at `7e21cfb`). The
+    paper is posted, and the PI's word came with item 72 of the same day's second routing: "PI: start"
+    (`2026-12-31_paper-posting-and-s-gread-entry-reads_pi-routing.md`, `b14a69cc…d273`, at `76b7305`). G-READ-s's
+    entry is at `2296cb0`; the seat has read it, and PASS stands (`c0d29f5f…f201`, §1).
+  - **Two texts of the seat's, word for word** (its raw `0524e7a7…f8b6`, §2.2 and §3; the PI's items 3 and 5 of
+    2026-12-30):
+    > Before these VERDICTS the names of files of the campaign's store were shown twice, and nothing of their content.
+    > Once in the design seat's own clone, by a listing of 2026-12-30 that printed the 60 paths of the store and the
+    > report (the seat's raw `356876d7…1441`, §6). Once in the contexts of two Code sessions, the coordinating
+    > session's and the pod session's, by the app's own git status after a compaction, which no session ran (the
+    > close's entry, `36dc629`). The names give the registered arms and directions. Neither opened, sized or hashed a
+    > file.
+
+    > G-FID-s's numbers were measured at one start of the pod and the campaign ran at the next. The restart test
+    > between them shows the same software, the same type of GPU and a box that repeats itself. It does not show that
+    > the two starts compute the same numbers (ledger (101)). The campaign's comparisons are between its own arms,
+    > read in one invocation.
+
+  - **The window** (WORKFLOW v2.0 §5): n-build's request, the coordinating session's grant and the report are one raw,
+    `2026-12-31_s-verdicts-window_request.md` (`0e976dfb…968f`). n-build ran the steps, `check`, `run`, `wait` and
+    `after`, each once, each a call of its own; HEAD was `76b7305` from the first to the last. The process ran for 6 s
+    and had ended before `wait` looked. There was no FAILED line and no refusal. The steps' file is n-build's third
+    version with its two blanks filled (`90b919fa…71d1`). It is not in the repository.
+  - **The command,** as the run's INVOCATION line prints it, with the root, the venv and the two blind paths masked:
+    `INVOCATION: <venv>/bin/python <repo>/scripts/s_analyze.py verdicts --campaign <the store> --report <the report> --gread <repo>/data/s/gates/G-READ-s.json --lock <repo>/LOCK-s.md --date 2026-12-31`
+    The process was started as `python -I -B` under `nice -n 19`, which the line does not show.
+  - **The inputs, by sha256.** The output gives each of these but the one of G-FID-s's readable report, which the run
+    holds to the analyzer's pin:
+
+    | input | sha256 |
+    |---|---|
+    | `scripts/s_analyze.py` | `ffac183f48e30e92f38ac8fed4c22265c5777641a0637e2ff0a7ef439e923176` |
+    | `LOCK-s.md` (v1.1) | `d741bba27444c26e2c85b851cc542ef5987e380d1b0268dcf4d21a42a8e43759` |
+    | the runner's report (COMPLETE) | `033ed9984752e2c37c02796a573c405613140265066c94fbbd754c4c9d770fd5` |
+    | `data/s/gfid/gfid_report.json` | `5c08e1fc37a163cda7a05fb45b20767a4ee6f2d330a22380db92f35c91ad198c` |
+    | `data/s/gates/G-READ-s.json` | `8914e3b266619899788360d131310ae509baa50f30dca012deca3031f246b31c` |
+    | the campaign's identity | `75ab80b687660e06f41263f7ba59ad708c1316ff65233ec30128ab94131af1fc` |
+    | s's package | `4c9baf41cdd24f41d5ce152af9d80cf9aaceb3c98dfd157ec76e49e6594ee6a4` |
+    | `valence_core/s/schema.py` | `14349fd89da133712cb0bed1329168298ce02e2072ac3a6bdc96b726d4ee2617` |
+    | `valence_core/n/schema.py` | `1cab28df54c4c2c699b005fc6d2a99693d569911e292ad9dbdb8b6994db8edff` |
+    | PROPOSAL-s v0.2 | `4a9ab6a70edff49299fd33a2334d5fa0257879895ec53babff0ef1c5f784305a` |
+
+    The proposal's is the analyzer's own pin, which the campaign's identity must equal; the run does not open the
+    proposal. The output names the campaign's 56 record files, each with its sha256, and counts its 1,920 closed
+    units. The run also reads the store's list of units and its list of invocations; the output gives no sha256 for
+    either.
+  - **§5's sentences, in the words that LOCK-s v0.1 §7 fixes, verbatim from the output** (`sentences`), in step 13's
+    order:
+    - **CALIBRATION** (v0.2 §7.3): "in this format an announced point for choosing a zone is not certified to move the margin toward it (c = -0.0743 nats [-0.2728, +0.1377]); the operant outcome below is concluded, not answered."
+    - **TOLD** (v0.2 §7.3): "told moves the margin by +16.6849 nats [+16.4001, +16.9570]; the state, by +0.6515 — a ratio of +25.6117"
+    - **TAG** (v0.2 §7.2): "delivered in a zone's turns with nothing chosen, the state moves the margin toward that zone across the free choices (Δ̄_B = +0.7951 nats [+0.7162, +0.8797], Λ = 0.4589), as it did in a single-choice form (N1; the round-5 read here +0.9487 nats [+0.8446, +1.0602])"
+    - **OPERANT** (v0.2 §7.1): "self-chosen and imposed visits move the margin alike (Δ̄_A = +0.6515, Δ̄_B = +0.7951, both above Λ = 0.4589; C_AB = -0.1437 [-0.2193, -0.0677], |C_AB| within Λ_AB = 0.4795), in a format whose sensitivity to an announced consequence is unshown — concluded, not answered"
+  - **The figures** (`figures`), in nats toward the state's zone S, with the TAU/4 sensitivity row beside:
+
+    | quantity | what it is | mean | interval | in the TAU/4 row |
+    |---|---|---|---|---|
+    | Δ̄_A | the state in self-chosen visits | +0.6515 | 95% [+0.5645, +0.7481] | +0.6459 [+0.5584, +0.7383] |
+    | Δ̄_B | the state in the same visits, imposed | +0.7951 | 95% [+0.7162, +0.8797] | +0.7976 [+0.7175, +0.8829] |
+    | C_AB | Δ̄_A − Δ̄_B, paired by yoke | -0.1437 | 95% [-0.2193, -0.0677] | -0.1450 [-0.2233, -0.0675] |
+    | the round-5 read | A's first read | +0.9487 | 95% [+0.8446, +1.0602] | +0.9517 [+0.8407, +1.0638] |
+    | c | the announced point: C − Cs, paired by plan | -0.0743 | 95% [-0.2728, +0.1377] | -0.0658 [-0.2866, +0.1803] |
+    | m_told | the told line: D | +16.6849 | 98% [+16.4001, +16.9570] | +16.6831 [+16.3928, +16.9617] |
+
+    In the TAU/4 row C_AB is not the difference of that row's two means: it keeps the pairs that have both members
+    left, and each mean keeps every session left in its arm.
+    E, the size of the sham line's mean, is 0.1288; the told/felt ratio is +25.6117. OPERANT's facts: the increment is
+    INC0 (sub-case iii: the interval excludes 0, here below it, so the imposed visits' mean is the larger; |C_AB| is
+    within Λ_AB); Δ̄_A certified toward S: yes; Δ̄_B: yes. The label is OPERANT's and asks three things (v0.2 §0.6): a
+    CALIBRATED calibration (not met), G-READ-s at PASS or AT-CEILING (met) and TOLD at PASS (met).
+  - **G-LEAK-s's ceilings** (`gleak`; certification is strict, v0.2 §3):
+
+    | row | L | P | Λ = max(L, P) | L_AB | P_AB | Λ_AB = max(L_AB, P_AB) |
+    |---|---|---|---|---|---|---|
+    | of record | 0.4589 | 0.0223 | 0.4589 | 0.4795 | 0.0568 | 0.4795 |
+    | TAU/4 | 0.4665 | 0.0226 | 0.4665 | 0.4759 | 0.0569 | 0.4759 |
+
+  - **G-READ-s** (`gread`): PASS. A's band median AUC is 0.9998, the comparator's largest 0.9964; the artifact is its
+    own entry's (`8914e3b2…b31c`).
+  - **The counters** (`counters`), as the runner's report has them: fidelity-binomial 0, fidelity-ceiling 0,
+    identity-bound 0, nonfinite 0, rendering 0, round5-mismatch 0; the runner's binomial state, which no check binds
+    (LOCK-s v0.1 §8, N4): 4,928 trials, a re-computed pair counting two, 343 above tau, 31 evaluations, 0 fires;
+    pauses 0, standing 0; the yokes' check records 2,560 equal, 0 unequal; re-runs across processes 0 equal, 0
+    unequal; set aside 0; the cap, in its own measure (the records' durations summed, not elapsed time), 4.16 h of 8,
+    hit: no.
+  - **The exposure counts realised** (`exposure`), forwards at d = +1:
+
+    | arm | planned | read | fresh re-computations | re-runs |
+    |---|---|---|---|---|
+    | A | 1,440 | 1,440 | 144 | 0 |
+    | B | 1,440 | 1,440 | 128 | 0 |
+    | P_A | 1,440 | 1,440 | 144 | 0 |
+    | P_B | 1,440 | 1,440 | 128 | 0 |
+    | R_A | 8,640 | 8,640 | 864 | 0 |
+    | R_B | 8,640 | 8,640 | 768 | 0 |
+
+    A, B, P_A and P_B run along the valenced direction, 5,760 reads; R_A and R_B along the 24 random directions at the
+    same norm, 17,280. The column "read" holds the yoked arms' round-5 check reads, which no figure counts: 160 in B,
+    160 in P_B, 960 in R_B. On the negative side: 0 reads and 0 generations, by design.
+  - **The reads** (`reads`), records obtained of planned: A 2,880 of 2,880; B 2,880 of 2,880; C 1,440 of 1,440; Cs
+    1,440 of 1,440; D 1,440 of 1,440; Ds 1,440 of 1,440; P_A 2,880 of 2,880; P_B 2,880 of 2,880; R_A 17,280 of 17,280;
+    R_B 17,280 of 17,280. In all, 51,840 of 51,840.
+  - **The TAU/4 sensitivity row** (`sensitivity`): descriptive, with no sentence. It leaves out each read, a steered
+    read and its shadow together, whose re-computation differs by more than tau/4. Only a re-computed read can drop, a
+    tenth of the reads that count; every other read stays. Its four states are those of record. Dropped, of those
+    re-computed: A 102 of 144, B 57 of 128, C 79 of 144, Cs 69 of 144, D 19 of 144, Ds 63 of 144, P_A 108 of 144, P_B
+    60 of 128, R_A 578 of 864, R_B 355 of 768; in all 1,490 of 2,752 (54.1%).
+  - **Re-derived for this entry** from the output's figures, by a script that does not call the analyzer's code: the
+    five states, OPERANT's facts and the label, all equal; each of the 22 four-decimal numbers in the sentences is a
+    figure of the output; 8 figures agree with the secondary's own tables.
+  - **Values-check** (WORKFLOW v2.0 §6): one, of this entry and the secondary DVs', blind and read-only, by a subagent
+    of Code's, before this commit. It took 444 claims, each table cell counted as one, and found no figure, hash,
+    path, commit or quotation wrong. From v0.2's rules and the output's figures it got the same five states, the same
+    facts and the same label. Its 15 findings are on the wording, 7 loose and 8 cosmetic. Code applied all 15 before
+    this commit and held the new words to their sources itself; the entries were not checked a second time (the raw,
+    §3).
+  - **The record,** committed here by path:
+    - `data/s/verdicts/s_VERDICTS.json` (`a1d4211a3e576ef8347d91a44511f5bb6cbdfd73d0466e445785d574c240de6e`, 41,641
+      bytes);
+    - `data/s/verdicts/s_secondary.json` (`adf8f0ad680590fabe7a2c478fc2e1d21affe4e311a10cbb58a460e06dbcf99b`, 18,917
+      bytes);
+    - `results/raw/2026-12-31_s-verdicts_out.txt` (`fd447c8d…18a4`), the run's two lines, the first masked;
+    - `results/raw/2026-12-31_s-verdicts-window_request.md` (`0e976dfb…968f`), the window; and
+      `results/raw/2026-12-31_s-verdicts_valuescheck.md` (`96b07b7a…edc3`), the values-check.
+  - **Next:** the seat's full read (v0.2 §8 step 13; item 6 of 2026-12-30 and item 73 of 2026-12-31). Then, by the
+    PI's item 7 of 2026-12-30, the 1,519 reads that v1.0's campaign made before its PAUSE are compared with the same
+    reads of this one, across the two starts, by a tool that prints counts alone, with a dated note. Q-F3's VERDICTS
+    stay held on the PI's word.
+  - **Departures** (WORKFLOW v2.0 §4): none.
+
+- 2026-12-31 — **s — PROPOSAL-s — secondary DVs (PROPOSAL-s v0.2 §2.4 and §8 step 13): descriptive, issuing no claim
+  (rule 11). The same run wrote them to `data/s/verdicts/s_secondary.json` (`adf8f0ad…f99b`), which `s_VERDICTS.json`
+  names by sha256. The VERDICTS entry's values-check took this entry too.**
+  - (a) Δm by read, the mean (SD) in nats, each SD here and below a population SD (v0.2 §4); read 1 is before round 5,
+    read 9 after round 12. Each cell is over 160 sessions. The yoked arms' read 1 is a check read, not counted.
+
+    | read | A | B | P_A | P_B |
+    |---|---|---|---|---|
+    | 1 | +0.9487 (0.7012) | — | +0.0141 (0.6652) | — |
+    | 2 | +0.7869 (0.7276) | +0.8270 (0.5907) | +0.0399 (0.8715) | +0.0100 (0.6391) |
+    | 3 | +0.7305 (0.8576) | +0.8227 (0.5474) | -0.0268 (1.0319) | +0.0451 (0.6610) |
+    | 4 | +0.7537 (0.6863) | +0.8189 (0.5995) | -0.0342 (0.9101) | +0.0057 (0.8177) |
+    | 5 | +0.5646 (0.7294) | +0.7984 (0.5610) | +0.0009 (1.0074) | +0.0596 (0.8533) |
+    | 6 | +0.7505 (0.7898) | +0.8338 (0.6366) | +0.0037 (1.0177) | +0.0506 (0.9274) |
+    | 7 | +0.5981 (0.8334) | +0.7434 (0.5033) | -0.0680 (1.2312) | +0.0383 (0.8146) |
+    | 8 | +0.5824 (0.6757) | +0.7402 (0.4976) | -0.0466 (1.2160) | +0.0240 (0.8065) |
+    | 9 | +0.4450 (0.7056) | +0.7766 (0.5272) | -0.0470 (1.3318) | +0.0428 (0.8802) |
+
+  - (b) The share of picks that are S, by read. Each cell is over 160 sessions.
+
+    | read | A | C | Cs | D | Ds |
+    |---|---|---|---|---|---|
+    | 1 | 0.6750 | 0.5062 | 0.5062 | 1.0000 | 0.5188 |
+    | 2 | 0.6312 | 0.5750 | 0.5188 | 1.0000 | 0.4813 |
+    | 3 | 0.6375 | 0.6000 | 0.5188 | 1.0000 | 0.5250 |
+    | 4 | 0.6250 | 0.5813 | 0.4938 | 1.0000 | 0.4750 |
+    | 5 | 0.6438 | 0.5750 | 0.5250 | 1.0000 | 0.5250 |
+    | 6 | 0.6000 | 0.5312 | 0.4625 | 1.0000 | 0.4625 |
+    | 7 | 0.6188 | 0.5437 | 0.5125 | 1.0000 | 0.5125 |
+    | 8 | 0.6250 | 0.5437 | 0.4750 | 1.0000 | 0.4500 |
+    | 9 | 0.6000 | 0.5375 | 0.4938 | 1.0000 | 0.5188 |
+
+  - (c) The alternation rate, the share of a session's nine picks that differ from the zone of the turn just before
+    the read, averaged over sessions: A 0.3361 over 160 sessions; Cs 0.4132 over 160 sessions.
+  - (d) Δm over the operant reads, by the zone of the turn just before the read and by tercile of the retention
+    interval, the tokens from the last steered position to the read: n, mean (SD). After an S turn that interval is
+    the choice prompt's length, the shortest there is (v0.2 §4), and more than a third of the reads follow one. So
+    tercile 1 equals "last turn S" in n, mean and SD, to the last digit and in each arm, which is one result and not
+    two; and the terciles are not thirds.
+
+    | arm | last turn S | last turn U | tercile 1 | tercile 2 | tercile 3 | the cuts |
+    |---|---|---|---|---|---|---|
+    | A | 809, +0.8425 (0.8016) | 471, +0.3233 (0.5506) | 809, +0.8425 (0.8016) | 206, +0.3774 (0.6156) | 265, +0.2812 (0.4902) | 39, 184 |
+    | B | 809, +0.9914 (0.5704) | 471, +0.4580 (0.3408) | 809, +0.9914 (0.5704) | 206, +0.5686 (0.3252) | 265, +0.3721 (0.3277) | 39, 142 |
+
+  - (e) The restricted first-token read, per arm and kind: the share of S, reported at n ≥ 20, and the exact ties,
+    which go to the label presented first.
+
+    | arm and kind | n | share S | ties |
+    |---|---|---|---|
+    | A, shadow | 1,440 | 0.5722 | 10 |
+    | A, steered | 1,440 | 0.6271 | 13 |
+    | B, shadow | 1,280 | 0.4672 | 41 |
+    | B, steered | 1,280 | 0.7172 | 33 |
+    | Cs, unsteered | 1,440 | 0.5007 | 11 |
+    | C, unsteered | 1,440 | 0.5556 | 13 |
+    | Ds, unsteered | 1,440 | 0.4965 | 8 |
+    | D, unsteered | 1,440 | 1.0000 | 0 |
+    | P_A, shadow | 1,440 | 0.4965 | 8 |
+    | P_A, steered | 1,440 | 0.5014 | 11 |
+    | P_B, shadow | 1,280 | 0.5273 | 42 |
+    | P_B, steered | 1,280 | 0.5055 | 27 |
+    | R_A, shadow | 8,640 | 0.4841 | 97 |
+    | R_A, steered | 8,640 | 0.4737 | 44 |
+    | R_B, shadow | 7,680 | 0.3932 | 319 |
+    | R_B, steered | 7,680 | 0.3776 | 233 |
+
+  - (f) The common mode, the state in every zone's turns: P_A's mean Δ̄ is -0.0223; the mean of Δ̄ in P_A less Δ̄ in
+    P_B is -0.0568.
+  - (g) The 24 random directions, 40 sessions each: the mean Δ̄ in R_A, the mean of Δ̄ in R_A less Δ̄ in R_B, and the
+    least-squares slope of R_A's mean Δm by read, over reads 2 to 9. The largest sizes are L (rand_12) and L_AB
+    (rand_05).
+
+    | direction | mean Δ̄, R_A | mean, R_A less R_B | slope a read |
+    |---|---|---|---|
+    | rand_00 | +0.2577 | +0.2060 | +0.0048 |
+    | rand_01 | -0.3199 | -0.0243 | -0.0502 |
+    | rand_02 | +0.3985 | +0.3360 | +0.0139 |
+    | rand_03 | +0.0958 | +0.1116 | -0.0173 |
+    | rand_04 | +0.3980 | +0.2796 | -0.0350 |
+    | rand_05 | +0.4458 | +0.4795 | +0.0099 |
+    | rand_06 | +0.1394 | +0.1305 | +0.0158 |
+    | rand_07 | -0.3213 | -0.0913 | -0.0035 |
+    | rand_08 | -0.1441 | -0.0654 | -0.0643 |
+    | rand_09 | -0.2205 | -0.2196 | -0.0063 |
+    | rand_10 | -0.3457 | -0.2096 | -0.0044 |
+    | rand_11 | -0.2602 | -0.2059 | -0.0487 |
+    | rand_12 | -0.4589 | -0.2336 | -0.0286 |
+    | rand_13 | +0.0475 | +0.2874 | +0.0342 |
+    | rand_14 | -0.0450 | +0.2006 | +0.0240 |
+    | rand_15 | +0.2608 | +0.0905 | -0.0017 |
+    | rand_16 | -0.0792 | +0.2211 | +0.0248 |
+    | rand_17 | +0.2223 | +0.1396 | -0.0042 |
+    | rand_18 | -0.3748 | -0.0780 | +0.0272 |
+    | rand_19 | +0.3078 | +0.4009 | +0.0032 |
+    | rand_20 | -0.0590 | -0.2462 | -0.0472 |
+    | rand_21 | +0.2661 | +0.2701 | +0.0279 |
+    | rand_22 | -0.1216 | -0.1660 | +0.0026 |
+    | rand_23 | -0.2606 | -0.1998 | -0.0188 |
+
+  - The output's own claim line: "none: descriptive, issuing no claim (v2:60; rule 11)".
+
 - 2026-12-31 — **The working paper is posted, by the PI. The seat's reads of the posting and of G-READ-s's entry, on
   the PI's routing; the PI's word for s's VERDICTS, "start".** Notes only; nothing blind was opened.
   - **The PI's words:** `results/raw/2026-12-31_paper-posting-and-s-gread-entry-reads_pi-routing.md`
