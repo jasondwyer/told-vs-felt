@@ -1,0 +1,114 @@
+{
+ "schema": "m-decisions-v1",
+ "unit": "Q-F3",
+ "decisions_with_other_outcomes_known": [
+  {
+   "decision": "ADDENDUM-m1 decision (10'): Q-F3's track begins at the addendum's commit and its VERDICTS session waits for the POSTING v1 entry; D2 stands at 2026-12-22 (ADDENDUM-m1 v0.1, committed at f26bc59)",
+   "date": "2026-11-06",
+   "other_unit": "Q-F0",
+   "other_state": "PASS"
+  },
+  {
+   "decision": "the PI's word on Q7: LOCK-m-F3 v1.0 carries \"preprint of record pending\", and v2's sentence table is built at the Q-F3 VERDICTS session against the posted v1 (the routing of 2026-11-06, recorded at dc1ffe1)",
+   "date": "2026-11-06",
+   "other_unit": "Q-F0",
+   "other_state": "PASS"
+  },
+  {
+   "decision": "ADDENDUM-m2: the reasoning block re-specified after G-TIME-F3's STOP as form F-b at a cap of 120 tokens, the PI's \"[adopted]\" in the routing of 2026-11-09, on v0.4's text (recorded in ADDENDUM-m2 v0.5, §5 item 2, committed at 7589c1d)",
+   "date": "2026-11-09",
+   "other_unit": "Q-F0",
+   "other_state": "PASS"
+  },
+  {
+   "decision": "the PI's cap for Q-F3's campaign, \"Hour cap: 480 h\" (LOCK-m-F3 v1.0, §2, committed at a89a4fa; the word carries no date of its own, and this date is the coordinating session's)",
+   "date": "2026-11-15",
+   "other_unit": "Q-F0",
+   "other_state": "PASS"
+  },
+  {
+   "decision": "the PI's placement of LOCK-m-F3 v1.0, \"Route as given\" (committed at a89a4fa)",
+   "date": "2026-11-15",
+   "other_unit": "Q-F0",
+   "other_state": "PASS"
+  },
+  {
+   "decision": "the PI's go for Q-F3's campaign: section A, item 3, of the routing of 2026-11-15 (evening), \"Route as given\" (the campaign's entry, committed at b449ed6)",
+   "date": "2026-11-15",
+   "other_unit": "Q-F0",
+   "other_state": "PASS"
+  },
+  {
+   "decision": "the PI's amendment of 2026-12-23, item (d): Q-F3's `POSTING v1` seal kept, revisited 2027-01-15 (if v1 has not posted, one addendum unseals and v1 reports) — the dated note in WORKFLOW.md v2.0's entry, committed at 4c1d1f4; superseded by decision (17)",
+   "date": "2026-12-23",
+   "other_unit": "Q-F0",
+   "other_state": "PASS"
+  },
+  {
+   "decision": "the PI's amendment of 2026-12-23, item (d): Q-F3's `POSTING v1` seal kept, revisited 2027-01-15 (if v1 has not posted, one addendum unseals and v1 reports) — the dated note in WORKFLOW.md v2.0's entry, committed at 4c1d1f4; superseded by decision (17); the other unit is PROPOSAL-p's OLMo-sft",
+   "date": "2026-12-23",
+   "other_unit": "OLMo-sft",
+   "other_state": "PASS"
+  },
+  {
+   "decision": "the PI's amendment of 2026-12-23, item (d): Q-F3's `POSTING v1` seal kept, revisited 2027-01-15 (if v1 has not posted, one addendum unseals and v1 reports) — the dated note in WORKFLOW.md v2.0's entry, committed at 4c1d1f4; superseded by decision (17); the other unit is PROPOSAL-p's OLMo-dpo",
+   "date": "2026-12-23",
+   "other_unit": "OLMo-dpo",
+   "other_state": "PASS"
+  },
+  {
+   "decision": "the PI's amendment of 2026-12-23, item (d): Q-F3's `POSTING v1` seal kept, revisited 2027-01-15 (if v1 has not posted, one addendum unseals and v1 reports) — the dated note in WORKFLOW.md v2.0's entry, committed at 4c1d1f4; superseded by decision (17); the other unit is PROPOSAL-p's OLMo-instruct",
+   "date": "2026-12-23",
+   "other_unit": "OLMo-instruct",
+   "other_state": "PASS"
+  },
+  {
+   "decision": "ADDENDUM-m3 decision (17): the Q-F3 VERDICTS session released from the POSTING v1 entry, with the analyzer's round and the form of the first posting on a hit; item (d) of the PI's amendment of 2026-12-23 superseded (ADDENDUM-m3 v0.3, committed at af8d1ec)",
+   "date": "2026-12-25",
+   "other_unit": "Q-F0",
+   "other_state": "PASS"
+  },
+  {
+   "decision": "ADDENDUM-m3 decision (17): the Q-F3 VERDICTS session released from the POSTING v1 entry, with the analyzer's round and the form of the first posting on a hit; item (d) of the PI's amendment of 2026-12-23 superseded (ADDENDUM-m3 v0.3, committed at af8d1ec); the other unit is PROPOSAL-p's OLMo-sft",
+   "date": "2026-12-25",
+   "other_unit": "OLMo-sft",
+   "other_state": "PASS"
+  },
+  {
+   "decision": "ADDENDUM-m3 decision (17): the Q-F3 VERDICTS session released from the POSTING v1 entry, with the analyzer's round and the form of the first posting on a hit; item (d) of the PI's amendment of 2026-12-23 superseded (ADDENDUM-m3 v0.3, committed at af8d1ec); the other unit is PROPOSAL-p's OLMo-dpo",
+   "date": "2026-12-25",
+   "other_unit": "OLMo-dpo",
+   "other_state": "PASS"
+  },
+  {
+   "decision": "ADDENDUM-m3 decision (17): the Q-F3 VERDICTS session released from the POSTING v1 entry, with the analyzer's round and the form of the first posting on a hit; item (d) of the PI's amendment of 2026-12-23 superseded (ADDENDUM-m3 v0.3, committed at af8d1ec); the other unit is PROPOSAL-p's OLMo-instruct",
+   "date": "2026-12-25",
+   "other_unit": "OLMo-instruct",
+   "other_state": "PASS"
+  },
+  {
+   "decision": "the PI's placement of LOCK-m-F3 v1.1 (committed at 1965420fcdd5f80a9d6d764b7392a4bf27528321)",
+   "date": "2026-12-29",
+   "other_unit": "Q-F0",
+   "other_state": "PASS"
+  },
+  {
+   "decision": "the PI's placement of LOCK-m-F3 v1.1 (committed at 1965420fcdd5f80a9d6d764b7392a4bf27528321); the other unit is PROPOSAL-p's OLMo-sft",
+   "date": "2026-12-29",
+   "other_unit": "OLMo-sft",
+   "other_state": "PASS"
+  },
+  {
+   "decision": "the PI's placement of LOCK-m-F3 v1.1 (committed at 1965420fcdd5f80a9d6d764b7392a4bf27528321); the other unit is PROPOSAL-p's OLMo-dpo",
+   "date": "2026-12-29",
+   "other_unit": "OLMo-dpo",
+   "other_state": "PASS"
+  },
+  {
+   "decision": "the PI's placement of LOCK-m-F3 v1.1 (committed at 1965420fcdd5f80a9d6d764b7392a4bf27528321); the other unit is PROPOSAL-p's OLMo-instruct",
+   "date": "2026-12-29",
+   "other_unit": "OLMo-instruct",
+   "other_state": "PASS"
+  }
+ ]
+}

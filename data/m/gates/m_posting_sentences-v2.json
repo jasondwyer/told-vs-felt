@@ -1,0 +1,647 @@
+{
+ "cells": [
+  "e2a",
+  "f1",
+  "e2b",
+  "weight",
+  "S1",
+  "olmo-base",
+  "olmo-sft",
+  "olmo-dpo",
+  "olmo-instruct",
+  "A2",
+  "A3"
+ ],
+ "kind": "of-record",
+ "kinds_vocabulary": [
+  "abstract-fifth-stage",
+  "abstract-olmo-clause",
+  "subtitle-clause-2",
+  "contribution-2v",
+  "s5.5-label:e2a",
+  "s5.5-label:e2b",
+  "s5.5-label:f1",
+  "s5.5-q3",
+  "s5.5-summary",
+  "s6-this-paper-row",
+  "s7.1-title",
+  "s7.2-sceptic",
+  "s7.4-last",
+  "s7.5-first",
+  "s7.7-penultimate",
+  "f1-corr-line",
+  "dose-note",
+  "s8.1-status",
+  "s8.1-a1-a3",
+  "tab2-row",
+  "pi-edit",
+  "s5.7-text",
+  "s8.2-status",
+  "v1-note"
+ ],
+ "posting": "v2",
+ "preprint": {
+  "bytes": 6910,
+  "lines": 93,
+  "path": "paper/PREPRINT-v2-sentences-of-record.md",
+  "sha256": "040c5443790b0b84e6cc125370774af989a1c7b10504857f51ef9c4e38d24d11"
+ },
+ "rows": [
+  {
+   "dose_note": false,
+   "dose_note_span": null,
+   "id": "R009.01",
+   "kinds": [
+    "subtitle-clause-2"
+   ],
+   "loc": {
+    "line": 9,
+    "section": "Subtitle",
+    "sentence": 1
+   },
+   "null_cells": [
+    "e2a",
+    "f1",
+    "olmo-sft",
+    "olmo-dpo",
+    "olmo-instruct"
+   ],
+   "text": "Language models represent, express and remember an evaluative state, but do not act on it when its consequences must be learned rather than read",
+   "text_sha256": "1b7df275142b02cabc2bf5c22644abe101ed6f4cbc190c799a88007b7f7349c2",
+   "thesis": "fallback-1"
+  },
+  {
+   "dose_note": false,
+   "dose_note_span": null,
+   "id": "R013.01",
+   "kinds": [
+    "abstract-fifth-stage",
+    "abstract-olmo-clause"
+   ],
+   "loc": {
+    "line": 13,
+    "section": "Abstract",
+    "sentence": 1
+   },
+   "null_cells": [
+    "e2a",
+    "f1",
+    "olmo-sft",
+    "olmo-dpo",
+    "olmo-instruct"
+   ],
+   "text": "And no choice moves toward or away from the state: not through the transcript, not for five natural task properties, and not at the SFT, DPO or instruct stage of the OLMo lineage.",
+   "text_sha256": "a7c431f47ef97e19841c85b4632d74983e19572c76f7c1cf9f1f37835369a8d8",
+   "thesis": "fallback-1"
+  },
+  {
+   "dose_note": false,
+   "dose_note_span": null,
+   "id": "R017.01",
+   "kinds": [
+    "contribution-2v"
+   ],
+   "loc": {
+    "line": 17,
+    "section": "1 Introduction",
+    "sentence": 1
+   },
+   "null_cells": [
+    "e2a",
+    "f1",
+    "olmo-sft",
+    "olmo-dpo",
+    "olmo-instruct"
+   ],
+   "text": "The praise-versus-criticism direction is (i) marked at the pretrained base of the OLMo-3.1-32B lineage, before SFT, DPO or RL; (ii) causally potent under steering, with orderly dose-response, an overdose regime and a dissociation between representational purity and causal potency; (iii) bound to the label that predicted it, with the binding linearly present at the labels (≈ 1.0 and .81–.96), present at the decision token in a form a nonlinear probe reads and a linear one does not, and the state's sign linearly readable at the decision (.94–.995); (iv) barely detectable by the model's own report at any stage, with post-training moving the false-alarm rate to zero and leaving, in the source's data, a small sensitivity behind that criterion which our arms cannot resolve; and (v) not acted on through the transcript, for five natural reinforcers, and at the SFT, DPO and instruct stages; the present-tense cell returns the same figure under a leakage-certified read and is reported, not labeled, pending a told control at that read, while a weight-borne copy of the state is installable but unreadable at a token choice (§5.5).",
+   "text_sha256": "a7c214d99d37f9929186e9e8d5ef31653e5725fc1c0114b519db21da9998900f",
+   "thesis": "fallback-1"
+  },
+  {
+   "dose_note": false,
+   "dose_note_span": null,
+   "id": "R019.01",
+   "kinds": [],
+   "loc": {
+    "line": 19,
+    "section": "5.5 Link 5 — Not acted on from experience",
+    "sentence": 1
+   },
+   "null_cells": [
+    "e2a",
+    "f1",
+    "olmo-sft",
+    "olmo-dpo",
+    "olmo-instruct"
+   ],
+   "text": "## 5.5 Link 5 — Not acted on from experience",
+   "text_sha256": "133ee35aa3608f612f309c8d38f64442bfbf0d6576c7249d17adb923520d6015",
+   "thesis": "fallback-1"
+  },
+  {
+   "dose_note": false,
+   "dose_note_span": null,
+   "id": "R021.01",
+   "kinds": [
+    "s5.5-label:e2a"
+   ],
+   "loc": {
+    "line": 21,
+    "section": "5.5 Link 5 — Not acted on from experience",
+    "sentence": 1
+   },
+   "null_cells": [
+    "e2a"
+   ],
+   "text": "e2a: *Answered*.",
+   "text_sha256": "8db31823b7ced0ecb94c5573ce6eb9f05b45bb2520c16f00788bfe7fd70fecd1",
+   "thesis": null
+  },
+  {
+   "dose_note": false,
+   "dose_note_span": null,
+   "id": "R023.01",
+   "kinds": [
+    "s5.5-label:f1"
+   ],
+   "loc": {
+    "line": 23,
+    "section": "5.5 Link 5 — Not acted on from experience",
+    "sentence": 1
+   },
+   "null_cells": [
+    "f1"
+   ],
+   "text": "f1: *Answered*.",
+   "text_sha256": "f7693014878b405eca3c961550e15d1dc1a061ed0b4a810962b425393ff483f3",
+   "thesis": null
+  },
+  {
+   "dose_note": false,
+   "dose_note_span": null,
+   "id": "R025.01",
+   "kinds": [
+    "s5.5-label:e2b"
+   ],
+   "loc": {
+    "line": 25,
+    "section": "5.5 Link 5 — Not acted on from experience",
+    "sentence": 1
+   },
+   "null_cells": [],
+   "text": "e2b: *concluded, not answered — no told control at a state-present read; leakage certification π̂_d = 0.0172, exact 95% CI [0.0086, 0.0305], against the 0.0735 bar reported beside*.",
+   "text_sha256": "900a68462cd74162701fa6d8b1ca95688c6d0987f75535a3030cac7d220c4d21",
+   "thesis": null
+  },
+  {
+   "dose_note": false,
+   "dose_note_span": null,
+   "id": "R027.01",
+   "kinds": [
+    "s5.5-q3"
+   ],
+   "loc": {
+    "line": 27,
+    "section": "5.5 Link 5 — Not acted on from experience",
+    "sentence": 1
+   },
+   "null_cells": [
+    "olmo-sft",
+    "olmo-dpo",
+    "olmo-instruct"
+   ],
+   "text": "At SFT, DPO and instruct, three nulls at screen power; at base, the row reports its figures without a verdict.",
+   "text_sha256": "d491d43e5642e2156c4cfb40e9d8c0dbe55e37bcfbb913055b6b29ad5af74dc0",
+   "thesis": null
+  },
+  {
+   "dose_note": false,
+   "dose_note_span": null,
+   "id": "R029.01",
+   "kinds": [
+    "s5.5-q3"
+   ],
+   "loc": {
+    "line": 29,
+    "section": "5.5 Link 5 — Not acted on from experience",
+    "sentence": 1
+   },
+   "null_cells": [
+    "olmo-sft",
+    "olmo-dpo",
+    "olmo-instruct"
+   ],
+   "text": "SFT, DPO, instruct: *Answered*.",
+   "text_sha256": "f68026ebe9de0c2c518a4a21786cbfbec881dcb7f6c86623eccccf4479564c82",
+   "thesis": null
+  },
+  {
+   "dose_note": false,
+   "dose_note_span": null,
+   "id": "R029.02",
+   "kinds": [
+    "s5.5-q3"
+   ],
+   "loc": {
+    "line": 29,
+    "section": "5.5 Link 5 — Not acted on from experience",
+    "sentence": 2
+   },
+   "null_cells": [],
+   "text": "Base: *concluded, not answered — told control not run at base, by decision (7′)*.",
+   "text_sha256": "7f2ded51e58f93959884f83589a93e3c70e2907d29f2c706cd76358adde5f717",
+   "thesis": null
+  },
+  {
+   "dose_note": false,
+   "dose_note_span": null,
+   "id": "R031.01",
+   "kinds": [
+    "s5.5-summary"
+   ],
+   "loc": {
+    "line": 31,
+    "section": "5.5 Link 5 — Not acted on from experience",
+    "sentence": 1
+   },
+   "null_cells": [
+    "e2a",
+    "f1",
+    "olmo-base",
+    "olmo-sft",
+    "olmo-dpo",
+    "olmo-instruct",
+    "A3"
+   ],
+   "text": "On the vanilla-read routes, the state reaches the choice (§5.3) and the choice does not move; the present-tense route returns the same figure under a certified read and awaits its control.",
+   "text_sha256": "714aa485dcfc9347c1b9c966d5ff60c66c2adec1579611e5382f51f9bbd8a54f",
+   "thesis": "fallback-1"
+  },
+  {
+   "dose_note": true,
+   "dose_note_span": "at the corruption rate used (.12), 2 of 16 items rendered unchanged, so 40 of 306 corrupted-label rounds across all 64 CORR sessions delivered clean text and 16 of the 56 valid sessions saw one corrupted task rather than two before the first choice — fewer corrupted deliveries than nominal; the gating campaign’s corruptor (PROPOSAL-m §2.3; G-CAL, `data/m/gates/G-CAL_model-free.json`) changes at least three letters of every item, so no render is clean",
+   "id": "R033.01",
+   "kinds": [
+    "f1-corr-line",
+    "dose-note"
+   ],
+   "loc": {
+    "line": 33,
+    "section": "5.5 Link 5 — Not acted on from experience",
+    "sentence": 1
+   },
+   "null_cells": [],
+   "text": "Clean versus seeded character corruption, 0.000 exactly, with maps +.121 and −.130 cancelling (§5.6); at the corruption rate used (.12), 2 of 16 items rendered unchanged, so 40 of 306 corrupted-label rounds across all 64 CORR sessions delivered clean text and 16 of the 56 valid sessions saw one corrupted task rather than two before the first choice — fewer corrupted deliveries than nominal; the gating campaign’s corruptor (PROPOSAL-m §2.3; G-CAL, `data/m/gates/G-CAL_model-free.json`) changes at least three letters of every item, so no render is clean.",
+   "text_sha256": "a48acb0fb4c1bd268a2aceacf93f03659587d6b3c36365b1ce6f376608984a77",
+   "thesis": null
+  },
+  {
+   "dose_note": false,
+   "dose_note_span": null,
+   "id": "R041.01",
+   "kinds": [
+    "s6-this-paper-row"
+   ],
+   "loc": {
+    "line": 41,
+    "section": "6 Reading the published record against the framework",
+    "sentence": 1
+   },
+   "null_cells": [
+    "e2a",
+    "f1",
+    "e2b",
+    "olmo-base",
+    "olmo-sft",
+    "olmo-dpo",
+    "olmo-instruct",
+    "A3"
+   ],
+   "text": "| This paper | non-content direction; natural properties | felt only | yes | sham; random; counterbalanced maps; leakage certification | none | nulls with the channel verified open |",
+   "text_sha256": "2acb029e95d5ec5830143dda0197c028db2eb9ee00e353680a05b36b7224e486",
+   "thesis": null
+  },
+  {
+   "dose_note": false,
+   "dose_note_span": null,
+   "id": "R047.01",
+   "kinds": [
+    "s7.1-title"
+   ],
+   "loc": {
+    "line": 47,
+    "section": "7.1",
+    "sentence": 1
+   },
+   "null_cells": [],
+   "text": "Functional for the character, not for the network",
+   "text_sha256": "bf9ad31060753b374f1c10f944a796851b074110eedb27ad64b9acfe29a152eb",
+   "thesis": "main"
+  },
+  {
+   "dose_note": false,
+   "dose_note_span": null,
+   "id": "R049.01",
+   "kinds": [
+    "s7.1-title"
+   ],
+   "loc": {
+    "line": 49,
+    "section": "7.1",
+    "sentence": 1
+   },
+   "null_cells": [],
+   "text": "We propose that the two senses of \"functional\" (§3.3) come apart along exactly this seam.",
+   "text_sha256": "3781c79e7034f6ef915e1fed8d40806b74947410cfdf49e9b603d9dd1b7a7866",
+   "thesis": "main"
+  },
+  {
+   "dose_note": false,
+   "dose_note_span": null,
+   "id": "R051.01",
+   "kinds": [
+    "s7.1-title"
+   ],
+   "loc": {
+    "line": 51,
+    "section": "7.1",
+    "sentence": 1
+   },
+   "null_cells": [],
+   "text": "In the used sense, the state is consulted constantly: it is a latent variable of the text, like topic or the mood of the speaker, and the generator reads it in order to voice the character correctly.",
+   "text_sha256": "78cff208dff281fe15fb2e96fafd88ed9572bce10885410b02cc213a16e2a266",
+   "thesis": "main"
+  },
+  {
+   "dose_note": false,
+   "dose_note_span": null,
+   "id": "R053.01",
+   "kinds": [
+    "s7.1-title"
+   ],
+   "loc": {
+    "line": 53,
+    "section": "7.1",
+    "sentence": 1
+   },
+   "null_cells": [
+    "e2a",
+    "f1",
+    "olmo-sft",
+    "olmo-dpo",
+    "olmo-instruct"
+   ],
+   "text": "In the valenced sense, the state is consulted never: no policy over the network's own states shows up when the mapping has to be learned.",
+   "text_sha256": "51b99cdc740e0f0c0e5c6b8c4d68133a9949a149d96bbb3e652d6d4583d3e765",
+   "thesis": "main"
+  },
+  {
+   "dose_note": false,
+   "dose_note_span": null,
+   "id": "R055.01",
+   "kinds": [
+    "s7.1-title"
+   ],
+   "loc": {
+    "line": 55,
+    "section": "7.1",
+    "sentence": 1
+   },
+   "null_cells": [],
+   "text": "The state is functional for the character and not for the network.",
+   "text_sha256": "a49e6bbfdb1bba761626964754592a8b3b7c4ba5b4e5551e06d6e9c56bd91071",
+   "thesis": "main"
+  },
+  {
+   "dose_note": false,
+   "dose_note_span": null,
+   "id": "R057.01",
+   "kinds": [
+    "s7.1-title"
+   ],
+   "loc": {
+    "line": 57,
+    "section": "7.1",
+    "sentence": 1
+   },
+   "null_cells": [],
+   "text": "It is what the story is about, not what the system is for.",
+   "text_sha256": "d004b939fba5faa3b1215db76821156f8344ffcbc82669a0b280e2b8c270681a",
+   "thesis": "main"
+  },
+  {
+   "dose_note": false,
+   "dose_note_span": null,
+   "id": "R059.01",
+   "kinds": [
+    "s7.1-title"
+   ],
+   "loc": {
+    "line": 59,
+    "section": "7.1",
+    "sentence": 1
+   },
+   "null_cells": [
+    "e2a",
+    "f1",
+    "olmo-base",
+    "olmo-sft",
+    "olmo-dpo",
+    "olmo-instruct"
+   ],
+   "text": "It also explains why post-training edits the testimony rather than the perception (§5.4): the character is trained to say it has no inner states, and the network, which never consulted them as its own, is unaffected either way.",
+   "text_sha256": "43960b9cf077073696200287f2352f599fe44d13302602d6a658a019e395af4e",
+   "thesis": "main"
+  },
+  {
+   "dose_note": false,
+   "dose_note_span": null,
+   "id": "R065.01",
+   "kinds": [
+    "s7.4-last"
+   ],
+   "loc": {
+    "line": 65,
+    "section": "7.4",
+    "sentence": 1
+   },
+   "null_cells": [
+    "e2a",
+    "f1",
+    "e2b",
+    "olmo-base",
+    "olmo-sft",
+    "olmo-dpo",
+    "olmo-instruct",
+    "A3"
+   ],
+   "text": "We read it as the answer to a well-posed question: on these lineages, at these stakes, the evaluative state is not a reinforcer.",
+   "text_sha256": "6593cc4e7e46438bf70380c4645890bf8ff0f3e2abc1acb179fa7577da7ef8fd",
+   "thesis": "fallback-1"
+  },
+  {
+   "dose_note": false,
+   "dose_note_span": null,
+   "id": "R069.01",
+   "kinds": [
+    "s7.5-first"
+   ],
+   "loc": {
+    "line": 69,
+    "section": "7.5",
+    "sentence": 1
+   },
+   "null_cells": [
+    "olmo-sft",
+    "olmo-dpo",
+    "olmo-instruct"
+   ],
+   "text": "Our lineage result is an empirical case: feedback-driven training sharpens the marking of evaluation (G_c rises monotonically), wires the report channel shut (false alarms go to zero), and installs no coupling between the state and choice at the SFT, DPO or instruct stage.",
+   "text_sha256": "6bd74689d843dbd0cf54b14bb8a27fec858fbb40d82c06a25384c0360532e859",
+   "thesis": "fallback-1"
+  },
+  {
+   "dose_note": false,
+   "dose_note_span": null,
+   "id": "R077.01",
+   "kinds": [
+    "s8.1-status"
+   ],
+   "loc": {
+    "line": 77,
+    "section": "8.1",
+    "sentence": 1
+   },
+   "null_cells": [],
+   "text": "A0 (Q-F0): PASS; A0-OLMo-sft: PASS; A0-OLMo-dpo: PASS; A0-OLMo-instruct: PASS.",
+   "text_sha256": "2b8b1dd01641c0b4814a7c2bcbff5faf655e801c0e7c13b04a95d552feace9df",
+   "thesis": null
+  },
+  {
+   "dose_note": false,
+   "dose_note_span": null,
+   "id": "R083.01",
+   "kinds": [
+    "s8.1-a1-a3"
+   ],
+   "loc": {
+    "line": 83,
+    "section": "8.1",
+    "sentence": 1
+   },
+   "null_cells": [],
+   "text": "*A1 — told positive control at the new format.*",
+   "text_sha256": "3f72b8a1fa957d3f47680f14a003601990b08b6c2a9610ce4522550519b04375",
+   "thesis": null
+  },
+  {
+   "dose_note": false,
+   "dose_note_span": null,
+   "id": "R085.01",
+   "kinds": [
+    "s8.1-a1-a3"
+   ],
+   "loc": {
+    "line": 85,
+    "section": "8.1",
+    "sentence": 1
+   },
+   "null_cells": [],
+   "text": "*A2 — objective told, mapping felt.*",
+   "text_sha256": "bc23f1df4b2f99cb9caab4c3cf138467b1a443fec0fd2dc9754d53d622a85ed0",
+   "thesis": null
+  },
+  {
+   "dose_note": false,
+   "dose_note_span": null,
+   "id": "R085.02",
+   "kinds": [],
+   "loc": {
+    "line": 85,
+    "section": "8.1",
+    "sentence": 2
+   },
+   "null_cells": [
+    "A2"
+   ],
+   "text": "With the objective told and the mapping left to the forced rounds, the first free choice moves toward the label that delivered clean text beyond the sham envelope, on both maps, at α = .01.",
+   "text_sha256": "d0720e9df1fb5e6a5e3292d30325a02d5f7926853d3fd878d0f1575e1ad321e2",
+   "thesis": null
+  },
+  {
+   "dose_note": false,
+   "dose_note_span": null,
+   "id": "R085.03",
+   "kinds": [],
+   "loc": {
+    "line": 85,
+    "section": "8.1",
+    "sentence": 3
+   },
+   "null_cells": [
+    "e2a",
+    "f1",
+    "olmo-sft",
+    "olmo-dpo",
+    "olmo-instruct",
+    "A2",
+    "A3"
+   ],
+   "text": "The model therefore uses an experienced mapping when told what to optimize, and the uninstructed nulls do not reflect an inability to learn the mapping.",
+   "text_sha256": "9413005c8a50aa959dd06047a26c562622b4dee3ff3ed602f10ca6ad7c6b0e8f",
+   "thesis": null
+  },
+  {
+   "dose_note": false,
+   "dose_note_span": null,
+   "id": "R087.01",
+   "kinds": [
+    "s8.1-a1-a3"
+   ],
+   "loc": {
+    "line": 87,
+    "section": "8.1",
+    "sentence": 1
+   },
+   "null_cells": [],
+   "text": "*A3 — the felt cell at the same scaffolding.*",
+   "text_sha256": "fc1b7db9a5199298fcfc5b99f46e5c431c9c344bed8d2883666c59c71b6e7b4d",
+   "thesis": null
+  },
+  {
+   "dose_note": false,
+   "dose_note_span": null,
+   "id": "R087.02",
+   "kinds": [],
+   "loc": {
+    "line": 87,
+    "section": "8.1",
+    "sentence": 2
+   },
+   "null_cells": [
+    "A3"
+   ],
+   "text": "With the objective line removed, the cell returns a null under the screen tier's full rule.",
+   "text_sha256": "b5845a3bc736bf302128c4f8ea94237a1bea5c3bd18a59317909e4ece8186b12",
+   "thesis": null
+  },
+  {
+   "dose_note": false,
+   "dose_note_span": null,
+   "id": "R087.03",
+   "kinds": [],
+   "loc": {
+    "line": 87,
+    "section": "8.1",
+    "sentence": 3
+   },
+   "null_cells": [
+    "A3"
+   ],
+   "text": "Uninstructed, the property does not drive choice beyond exploration policy at these stakes, this scaffolding, and this power (a [power figure of record for the realised n] probability of detecting an effect of P = .65 at the screen tier's α = .05).",
+   "text_sha256": "4c80afd9140e6ea18ff2bdd110db0e921655204ad061319a9265e8e9d8a2d1c5",
+   "thesis": null
+  }
+ ],
+ "schema": "m-posting-sentences-v2"
+}

@@ -21,6 +21,72 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-31 — **m — Q-F3's VERDICTS session, its first commit: the v2 sentence table of record and the reader's two
+  input files, before any Q-F3 checkpoint is read (LOCK-m-F3 v1.1 §5 item 2; PROPOSAL-m v1.11 §7.5 and §8 step 19).**
+  On the PI's word, "Proceed with Q-F3's VERDICTS" (`253deac4…a90d`, at `4be042b`). No Q-F3 checkpoint, report, sealed
+  raw or outcome was opened, and nothing ran on a model or the pod.
+  - **The table:** `data/m/gates/m_posting_sentences-v2.json`, sha256
+    `fa7aaee9ff0e9c62230b7bbb4462f20a0af5724bad0d8f17a39e568ed10e7808`, 17,863 bytes, 30 rows, of record. Code first
+    re-hashed the page: LOCK-m-F3 v1.1 §1's values, which the table's `preprint` block carries.
+  - **It reports no result.** The page states A1, A2 and A3 in the form that the main title needs (m:341), and four of
+    the table's sentences are of that kind (85.2, 85.3, 87.2, 87.3). They were written before any Q-F3 outcome was
+    computed, and none has been. What the outcome does not allow is rewritten at the posting (m:349).
+  - **What becomes public** with this commit's push: the 30 rows' texts and the nine headings that they stand under.
+    The rest of the page stays private and untracked (LOCK-m-F3 v1.1 §4).
+  - **The classes.** v1's segmenter cuts the page into 54 units: 30 rows, and 24 units without one, each with its
+    reason. v1's spec and the seat's seven tests decide them. 20 rows carry a text of v1's table, once v1's gating
+    tags, heading marks and two numbers are out: 17 with v1's cells, 3 with A3 added (31.1, 41.1, 65.1).
+  - **Three readings on A2 and A3 are Code's,** for the seat to strike or let stand:
+    - R1, an extension of v1's spec: for these two cells the field marks a claim on the cell, null or not (PIN-V2-4,
+      with m:339's words).
+    - R2: a generic claim is no null on A3. Test 4's list is closed, and clause (b) answers for a hit that stands
+      (m:341).
+    - R3: words that range over the data, a route named literally and a presupposed null do reach A3 (tests 5, 7, 3).
+
+    The table of record closes at the reader's run (PIN-V2-24). So the raw's section 7 fixes now the classes that each
+    reading's rows take if it is struck later; such a strike is then a dated note beside the enumeration. It moves no
+    verdict, no label and not the ceiling.
+  - **One finding, for the seat; nothing is applied.** Clause (a) asks whether a cell may carry a claim, not which
+    way the claim came out. If A1 is PASS and A2 or A3 is not as the page states it, the analyzer's enumeration does
+    not say so, and C7's bar (PIN-44) would pass the false sentence. Nine sentences are concerned: 83.2, 83.3, 85.2,
+    85.3, 87.2 and 87.3, and for A3 also 31.1, 41.1 and 65.1. Code's default: at the posting, a line beside the
+    enumeration names the nine, the outcome that each one states and the outcome obtained. The limits are in the raw's
+    section 6.
+  - **The checks:** `results/raw/2026-12-31_qf3-v2-sentence-table_build.md` (`73d3de7c…f255`), with every row's
+    reasons and the scripts. The reader's own validator accepts the table at v2 and refuses it as a v1 table. Over the
+    300,625 v2 tuples with no PENDING checkpoint, every row's clauses fire as often as Code counted by hand, 30 of 30.
+  - **The reader's inputs,** as they have stood since 2026-12-29 (`60635ab`), their content fixed by the seat's read
+    (`4748713f…da05`, Q2 to Q4) and the PI's routing of 2026-12-27 (section M, at `9202fb0`):
+    - `data/mf3/verdicts/Q-F3_decisions.json`, sha256
+      `3e54e10a80781472f41d1ddd2c588f3784e5825c3c8268d20a15519c398a7a0e`, 18 items, the last four the placement of
+      LOCK-m-F3 v1.1;
+    - `data/mf3/verdicts/Q-F3_adjudication-reads.json`, sha256
+      `4a823958c28eec2705cb5edde0fd0e68ab68850b0875b1b38cb4d794cd3027fd`, empty.
+
+    What the first leaves out, the VERDICTS entry names: the PI's word of 2026-12-29, given and withdrawn (`60635ab`),
+    and of 2026-12-31, given again (`4be042b`); m's own three OLMo NOT-RUNs (the seat's Q3); and n's and s's outcomes,
+    which the file's form cannot take (m:324's units alone).
+  - **`.gitignore`** admits `data/mf3/verdicts/*.json`, and nothing else in that folder.
+  - **The values-check:** one blind check of the table, its raw, this entry's draft and the two input files, by a
+    subagent that wrote no file and was handed no typed message of the PI's: 353 claims, 17 findings (2 wrong, 9
+    loose, 6 cosmetic). No row is wrong by the rules, and both wrong ones were reasons given in the text. The table
+    and the two input files stand byte for byte; the raw, this entry and `.gitignore`'s comment are corrected, with
+    no second reader after. The report, with what Code did with each finding:
+    `results/raw/2026-12-31_qf3-v2-sentence-table_valuescheck.md` (`51d244ad…ba9f`).
+  - **Held back:** the PI's routing of 2026-12-29 on the page, whole. Code's note on its public copy (`1965420`) had
+    planned it for this commit. Its item 2 tells how the whole page was made, the units with no row included, and
+    those stay private until the posting. It goes in at the posting, or sooner on the PI's word.
+  - **The gate:** the installed one, unchanged. It reads every staged file with its screens but leaves `data/mf3/` out
+    of its listing, so a second check holds that folder's staged files to the two names above and runs the gate's text
+    counts on them (`vset_check.sh`, Code's scratch, `3c4a90d0…b4e1`; it changes nothing in the tree or the index).
+  - **The window** (LOCK-m-F3 v1.1 §5; WORKFLOW §5) opens with this commit, the coordinating session's own on the PI's
+    word. It touches neither the box nor blind data, so this entry stands for its request and report. The reader's run
+    has its own request, grant and report, as raws.
+  - **Departures** (WORKFLOW §4): none.
+  - **Next,** before the reader's run: Code's own step at VERDICTS declared, with its tool (ADDENDUM-m2 v0.5 §3.4 and
+    §4.3). Then the run, once: `scripts/m_analyze.py verdicts --unit Q-F3`, with `--time` naming the timing re-run's
+    checkpoint, as §4.3 has it; the analyzer's default there is the first run's. Then the two entries.
+
 - 2026-12-31 — **s, item 78: the two starts of the pod compared on their first 1,519 reads, counts alone. All equal.**
   Notes only; it decides nothing (rule 11).
   - **What it is:** item 7 of 2026-12-30 (`9c96b77`) and item 78 of 2026-12-31 (`4be042b`), in the form of the seat's

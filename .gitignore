@@ -398,6 +398,11 @@ __pycache__/
 !/data/mf3/ckpt/
 /data/mf3/ckpt/*
 !/data/mf3/ckpt/*.json
+# The reader's two input files and its outputs (m:361), admitted at Q-F3's VERDICTS session. From the VERDICTS entry
+# on, the outputs carry the contrast arms' results as well; the sentence above on ckpt/ holds until then.
+!/data/mf3/verdicts/
+/data/mf3/verdicts/*
+!/data/mf3/verdicts/*.json
 
 # PROPOSAL-p's package (valence_core/p; PROPOSAL-p v0.2 §4.2, the design seat's answers of 2026-11-07, Q3-Q4): its
 # schedules and manifest, its gate artifacts (G-SHAPE-p, G-CAL-p), its stage reports, its checkpoints and its
