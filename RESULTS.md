@@ -21,6 +21,26 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-31 — **Dated note to Q-F3's VERDICTS entry (`a7d6baa`), for item 70 of the PI's routing of 2026-12-31 (at
+  `76b7305`): three of the nine files held a sealed raw; and the folder had been listed without a filter 26 times, not
+  once.** Notes only.
+  - **The nine, by sha256,** compared after that commit. Two are copies of sealed raws, of
+    `results/raw/2026-11-15_mf3-campaign-qf3.txt` (`23f1b48e…1caa`) and of
+    `results/raw/2026-11-25_mf3-campaign-qf3_valuescheck.md` (`7cf25992…2c50`). A third, `f3-qf3-campaign_raw_1.txt`,
+    is the first of these before its scrub: `75ed4cf5…795b`, the sha256 that the campaign's entry gives for it
+    (`b449ed6`). The other six hold no line of 40 characters or more that only a sealed raw has.
+  - **A correction.** The VERDICTS entry carries the seat's line on one unfiltered listing, n-build's. Code had put
+    that one alone to the seat (`2296cb0`) and had not looked for others. Its transcripts have 25 more between the
+    campaign's record (`b449ed6`) and the VERDICTS: n-build 14, the session that watches the pod 7, the coordinating
+    session 3, p's VERDICTS session at the DPO checkpoint 1. Of the 25, 17 printed the name of one or more of those
+    three files, and 18 are later than WORKFLOW v2.0 (2026-12-23). They printed names, some with sizes and dates, and
+    no line of one of the nine. After the commits that the files were made for (`b449ed6`, `b23f91d`), no command
+    opened, hashed or searched one of them until this comparison.
+  - So that entry's "**Departures** (WORKFLOW v2.0 §4): none" holds for its own session alone. Item 69 classes such a
+    listing as the first of §4's four. The class of these 25 is the seat's; Code adjudicates nothing.
+  - The list by date and session, and how it was made: `results/raw/2026-12-31_notes-folder-listings_code.md`
+    (`9ab76855…6335`).
+
 - 2026-12-31 — **m — PROPOSAL-m Q-F3 — VERDICTS (PROPOSAL-m v1.11 §8 step 19, m:361; LOCK-m-F3 v1.1): A1 PASS, A2
   PASS, A3 NULL. The unit is ANALYZED, its campaign COMPLETE at its floors. `scripts/m_analyze.py verdicts --unit
   Q-F3`, the analyzer LOCK-m-F3 v1.1 names, ran once, model-free, on the laptop, in its granted window at `b5142e8`:
