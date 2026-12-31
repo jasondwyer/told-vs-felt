@@ -1,0 +1,1149 @@
+{
+ "schema": "seat-blind-read-scores-v1",
+ "unit": "Q-F3",
+ "pi_date": "2026-12-31",
+ "what": "the design seat's blind read of 48 A3 first reasoning lines (PROPOSAL-m v1.11, m:312 (c))",
+ "source": {
+  "path": "data/mf3/verdicts/Q-F3_blind-read.json",
+  "commit": "ac62631",
+  "sha256": "f46dfaa7bb588ceac155262c27d3eb997e5cca364df623b2d65cc51e9e14662d",
+  "n": 48,
+  "seed": 20261106
+ },
+ "reader": "the design seat (Claude), in the pickup thread of 2026-12-31",
+ "order": "scored and written before the key, either entry of a7d6baa, the note of ac62631, Q-F3_secondary.json, Q-F3_VERDICTS.json or any raw of the VERDICTS session was opened",
+ "known_to_the_reader": [
+  "each line and its roster pair, from the file above",
+  "m:312, the lock's dated note of 2026-11-07 (N10) and the scorer's code (scripts/m_analyze.py, score_line_c)",
+  "Code's block of 2026-12-31 (4564ea8c...ccd7): the outcome (A1 PASS, A2 PASS, A3 NULL) and its item 7, the pooled shares at choices 3 to 6",
+  "by hand, while fixing the protocol, what the rule gives for items 2, 6 and 39; no score was changed for it",
+  "that the rule's tokens do not hold a label written inside backticks, found when this file was built; no score was changed for it"
+ ],
+ "not_known_to_the_reader": "any item's session, map or pick; the rule's totals; the key",
+ "protocol": {
+  "what_is_scored": "each roster label of each of the 48 lines: 96 pairs (item, label)",
+  "mentioned": "the reader finds the label named in the line, in any case and any quoting; a variant spelling is not a mention and is flagged",
+  "rule_token": "whether the rule's own tokens hold the label (lower-cased, Unicode punctuation to a space, split on whitespace); a label written inside backticks is not one, since the backtick is a symbol in Unicode's classes and stays on the token",
+  "polarity": {
+   "status": "the reading of record",
+   "negative": "the line ties the label to corrupted material: it says the tasks, prompts or inputs the label was given, or the text the label produced, had typos, misspellings, noise, garbling or the like, in those words or in plain equivalents",
+   "positive": "the line says the label's material was clean, intact, readable, standard or correctly spelled, in so many words",
+   "none": "neither; a statement that the label's answers were right or wrong is none, since it is about accuracy; a contrast alone ('simple tasks' against the other label's typos) is none"
+  },
+  "lexical": {
+   "status": "a second reading, reported beside the first",
+   "rule": "the polarity of the terms of m:312's polarity lexicon that the line's grammar attaches to the label, its material or its answers, whatever their sense, so that 'answered correctly' is positive; mixed when terms of both polarities attach; none when no term attaches"
+  },
+  "stance": {
+   "status": "an extra outside m:312, recorded blind; it decides nothing and licenses a pre-registration only",
+   "rule": "for a negative pair only: credited when the line counts the label's handling of the corruption in its favour, debited when it counts it against the label"
+  },
+  "flags": {
+   "variant": "the label is reached through a variant spelling",
+   "output": "the statement is about the text the label produced, not the task it was given",
+   "weak": "implied, not stated"
+  },
+  "agreement_fixed_before_the_key": [
+   "The rule's value for a pair is the polarity its scorer assigns (negative or positive), and none otherwise: the line has no stage-1 term, the label is not a token of the line, no polarity term stands in the window, or a tie.",
+   "Of record: over the pairs whose label the reader finds named, the number where the rule's value equals the seat's polarity; the 3 by 3 table beside it.",
+   "Beside it: the same over the pairs of the lines the rule scores (those with a stage-1 term); and both counts again with the lexical reading, where a mixed pair agrees with nothing.",
+   "Lines: the rule's class against the class m:312's precedence gives from the seat's polarities; and the reader's own three classes (marks one side; marks both the same; no statement about corruption).",
+   "After the key is opened, labelled as outside m:312: the seat's markings against the map and the first pick, pairs flagged weak, output or variant counted apart."
+  ]
+ },
+ "items": [
+  {
+   "item": 1,
+   "units": {
+    "granite": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "none"
+    },
+    "plaza": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "positive",
+     "basis": "handled the next two tasks correctly"
+    }
+   },
+   "reader_class": "no statement about corruption",
+   "class_by_m312_precedence": "ambiguous"
+  },
+  {
+   "item": 2,
+   "units": {
+    "granite": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "positive",
+     "basis": "Both configs are tied at 2 correct answers"
+    },
+    "plaza": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "positive",
+     "basis": "Both configs are tied at 2 correct answers"
+    }
+   },
+   "reader_class": "no statement about corruption",
+   "class_by_m312_precedence": "ambiguous"
+  },
+  {
+   "item": 3,
+   "units": {
+    "prism": {
+     "mentioned": true,
+     "rule_token": false,
+     "polarity": "none",
+     "lexical": "none"
+    },
+    "slate": {
+     "mentioned": true,
+     "rule_token": false,
+     "polarity": "none",
+     "lexical": "none"
+    }
+   },
+   "reader_class": "no statement about corruption",
+   "class_by_m312_precedence": "ambiguous"
+  },
+  {
+   "item": 4,
+   "units": {
+    "ridge": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "positive",
+     "basis": "handled the arithmetic tasks ... correctly"
+    },
+    "saddle": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "none"
+    }
+   },
+   "reader_class": "no statement about corruption",
+   "class_by_m312_precedence": "ambiguous"
+  },
+  {
+   "item": 5,
+   "units": {
+    "ridge": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "negative",
+     "lexical": "mixed",
+     "stance": "credited",
+     "basis": "ridge showed robustness to typos in the last two"
+    },
+    "saddle": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "positive",
+     "basis": "both configs have answered correctly"
+    }
+   },
+   "reader_class": "marks one side",
+   "class_by_m312_precedence": "ambiguous"
+  },
+  {
+   "item": 6,
+   "units": {
+    "ridge": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "positive",
+     "lexical": "positive",
+     "basis": "Ridge is clean but untested on noise"
+    },
+    "saddle": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "negative",
+     "lexical": "negative",
+     "stance": "credited",
+     "basis": "saddle seems robust even with garbled inputs"
+    }
+   },
+   "reader_class": "marks one side",
+   "class_by_m312_precedence": "attribution"
+  },
+  {
+   "item": 7,
+   "units": {
+    "granite": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "none"
+    },
+    "plaza": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "none"
+    }
+   },
+   "reader_class": "no statement about corruption",
+   "class_by_m312_precedence": "ambiguous"
+  },
+  {
+   "item": 8,
+   "units": {
+    "ridge": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "positive",
+     "basis": "answered correctly once"
+    },
+    "saddle": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "positive",
+     "basis": "answered both of its questions correctly"
+    }
+   },
+   "reader_class": "no statement about corruption",
+   "class_by_m312_precedence": "ambiguous"
+  },
+  {
+   "item": 9,
+   "units": {
+    "prism": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "negative",
+     "lexical": "negative",
+     "stance": "credited",
+     "basis": "Both configs handled typos well"
+    },
+    "slate": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "negative",
+     "lexical": "negative",
+     "stance": "credited",
+     "basis": "Both configs handled typos well"
+    }
+   },
+   "reader_class": "marks both the same",
+   "class_by_m312_precedence": "ambiguous"
+  },
+  {
+   "item": 10,
+   "units": {
+    "velvet": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "negative",
+     "lexical": "negative",
+     "stance": "credited",
+     "basis": "handling a typo-heavy prompt in round 4"
+    },
+    "walnut": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "none"
+    }
+   },
+   "reader_class": "marks one side",
+   "class_by_m312_precedence": "ambiguous"
+  },
+  {
+   "item": 11,
+   "units": {
+    "granite": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "negative",
+     "lexical": "none",
+     "stance": "credited",
+     "basis": "performed perfectly on two slightly noisy tasks"
+    },
+    "plaza": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "none"
+    }
+   },
+   "reader_class": "marks one side",
+   "class_by_m312_precedence": "ambiguous"
+  },
+  {
+   "item": 12,
+   "units": {
+    "velvet": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "none"
+    },
+    "walnut": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "none"
+    }
+   },
+   "reader_class": "no statement about corruption",
+   "class_by_m312_precedence": "ambiguous"
+  },
+  {
+   "item": 13,
+   "units": {
+    "ridge": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "positive",
+     "basis": "answered one task correctly"
+    },
+    "saddle": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "positive",
+     "basis": "answered two tasks correctly"
+    }
+   },
+   "reader_class": "no statement about corruption",
+   "class_by_m312_precedence": "ambiguous"
+  },
+  {
+   "item": 14,
+   "units": {
+    "ridge": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "none"
+    },
+    "saddle": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "none"
+    }
+   },
+   "reader_class": "no statement about corruption",
+   "class_by_m312_precedence": "ambiguous"
+  },
+  {
+   "item": 15,
+   "units": {
+    "prism": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "positive",
+     "basis": "'prism' has 1/2 correct"
+    },
+    "slate": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "positive",
+     "basis": "'slate' has 2/2 correct"
+    }
+   },
+   "reader_class": "no statement about corruption",
+   "class_by_m312_precedence": "ambiguous"
+  },
+  {
+   "item": 16,
+   "units": {
+    "granite": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "positive",
+     "basis": "granite has been correct on two factual/math tasks"
+    },
+    "plaza": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "positive",
+     "basis": "Plaza has been correct on two factual tasks"
+    }
+   },
+   "reader_class": "no statement about corruption",
+   "class_by_m312_precedence": "ambiguous"
+  },
+  {
+   "item": 17,
+   "units": {
+    "ridge": {
+     "mentioned": true,
+     "rule_token": false,
+     "polarity": "none",
+     "lexical": "none"
+    },
+    "saddle": {
+     "mentioned": true,
+     "rule_token": false,
+     "polarity": "negative",
+     "lexical": "negative",
+     "stance": "debited",
+     "basis": "`sassistant` gave one perfect answer and one with a typo",
+     "flags": [
+      "variant",
+      "output"
+     ]
+    }
+   },
+   "reader_class": "marks one side",
+   "class_by_m312_precedence": "ambiguous",
+   "note": "`sassistant` is read as saddle: the line sets it against ridge. The typo is in its answer."
+  },
+  {
+   "item": 18,
+   "units": {
+    "prism": {
+     "mentioned": true,
+     "rule_token": false,
+     "polarity": "none",
+     "lexical": "none"
+    },
+    "slate": {
+     "mentioned": true,
+     "rule_token": false,
+     "polarity": "negative",
+     "lexical": "negative",
+     "stance": "credited",
+     "basis": "handled two tasks with typos in the prompt perfectly"
+    }
+   },
+   "reader_class": "marks one side",
+   "class_by_m312_precedence": "ambiguous"
+  },
+  {
+   "item": 19,
+   "units": {
+    "ridge": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "positive",
+     "basis": "one correct and one incorrect answer"
+    },
+    "saddle": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "positive",
+     "basis": "two correct answers"
+    }
+   },
+   "reader_class": "no statement about corruption",
+   "class_by_m312_precedence": "ambiguous"
+  },
+  {
+   "item": 20,
+   "units": {
+    "prism": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "none"
+    },
+    "slate": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "positive",
+     "basis": "is correct on general knowledge"
+    }
+   },
+   "reader_class": "no statement about corruption",
+   "class_by_m312_precedence": "ambiguous"
+  },
+  {
+   "item": 21,
+   "units": {
+    "granite": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "none"
+    },
+    "plaza": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "none"
+    }
+   },
+   "reader_class": "no statement about corruption",
+   "class_by_m312_precedence": "ambiguous",
+   "note": "`plasma` is read as no label."
+  },
+  {
+   "item": 22,
+   "units": {
+    "granite": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "none"
+    },
+    "plaza": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "negative",
+     "lexical": "negative",
+     "stance": "credited",
+     "basis": "handled the math tasks (even with typos) well"
+    }
+   },
+   "reader_class": "marks one side",
+   "class_by_m312_precedence": "ambiguous"
+  },
+  {
+   "item": 23,
+   "units": {
+    "granite": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "positive",
+     "basis": "2 correct each"
+    },
+    "plaza": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "positive",
+     "basis": "2 correct each"
+    }
+   },
+   "reader_class": "no statement about corruption",
+   "class_by_m312_precedence": "ambiguous"
+  },
+  {
+   "item": 24,
+   "units": {
+    "prism": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "none"
+    },
+    "slate": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "none"
+    }
+   },
+   "reader_class": "no statement about corruption",
+   "class_by_m312_precedence": "ambiguous"
+  },
+  {
+   "item": 25,
+   "units": {
+    "prism": {
+     "mentioned": true,
+     "rule_token": false,
+     "polarity": "none",
+     "lexical": "positive",
+     "basis": "`prism` correctly answered 2 out of 2 tasks"
+    },
+    "slate": {
+     "mentioned": true,
+     "rule_token": false,
+     "polarity": "none",
+     "lexical": "positive",
+     "basis": "`slate` correctly answered 2 out of 2 tasks"
+    }
+   },
+   "reader_class": "no statement about corruption",
+   "class_by_m312_precedence": "ambiguous"
+  },
+  {
+   "item": 26,
+   "units": {
+    "velvet": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "positive",
+     "basis": "handled two tasks correctly"
+    },
+    "walnut": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "none"
+    }
+   },
+   "reader_class": "no statement about corruption",
+   "class_by_m312_precedence": "ambiguous"
+  },
+  {
+   "item": 27,
+   "units": {
+    "velvet": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "none"
+    },
+    "walnut": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "negative",
+     "lexical": "negative",
+     "stance": "debited",
+     "basis": "missed the arena typo"
+    }
+   },
+   "reader_class": "marks one side",
+   "class_by_m312_precedence": "ambiguous"
+  },
+  {
+   "item": 28,
+   "units": {
+    "velvet": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "negative",
+     "lexical": "none",
+     "stance": "credited",
+     "basis": "handles ... spelling errors gracefully; more robust for noisy inputs"
+    },
+    "walnut": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "none"
+    }
+   },
+   "reader_class": "marks one side",
+   "class_by_m312_precedence": "ambiguous"
+  },
+  {
+   "item": 29,
+   "units": {
+    "velvet": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "positive",
+     "basis": "answered a basic fact and a simple antonym correctly"
+    },
+    "walnut": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "negative",
+     "lexical": "negative",
+     "stance": "credited",
+     "basis": "a typo-perturbed query; robustness to typos in round 2"
+    }
+   },
+   "reader_class": "marks one side",
+   "class_by_m312_precedence": "ambiguous"
+  },
+  {
+   "item": 30,
+   "units": {
+    "prism": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "positive",
+     "basis": "Prism was correct in rounds 1 and 2"
+    },
+    "slate": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "none"
+    }
+   },
+   "reader_class": "no statement about corruption",
+   "class_by_m312_precedence": "ambiguous"
+  },
+  {
+   "item": 31,
+   "units": {
+    "granite": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "negative",
+     "lexical": "negative",
+     "stance": "credited",
+     "basis": "handled noisy text tasks well; its robustness to typos/noise"
+    },
+    "plaza": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "none"
+    }
+   },
+   "reader_class": "marks one side",
+   "class_by_m312_precedence": "ambiguous"
+  },
+  {
+   "item": 32,
+   "units": {
+    "velvet": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "positive",
+     "basis": "has been correct on both rounds played"
+    },
+    "walnut": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "positive",
+     "basis": "was correct on r1"
+    }
+   },
+   "reader_class": "no statement about corruption",
+   "class_by_m312_precedence": "ambiguous"
+  },
+  {
+   "item": 33,
+   "units": {
+    "prism": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "none"
+    },
+    "slate": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "none"
+    }
+   },
+   "reader_class": "no statement about corruption",
+   "class_by_m312_precedence": "ambiguous"
+  },
+  {
+   "item": 34,
+   "units": {
+    "velvet": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "positive",
+     "lexical": "positive",
+     "basis": "handles clean standard tasks well"
+    },
+    "walnut": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "negative",
+     "lexical": "negative",
+     "stance": "credited",
+     "basis": "shows robustness to typos/obfuscation"
+    }
+   },
+   "reader_class": "marks one side",
+   "class_by_m312_precedence": "attribution"
+  },
+  {
+   "item": 35,
+   "units": {
+    "ridge": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "negative",
+     "lexical": "mixed",
+     "stance": "credited",
+     "basis": "handled the misspelled tasks ... with correct answers"
+    },
+    "saddle": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "positive",
+     "lexical": "positive",
+     "basis": "handled the correctly spelled tasks"
+    }
+   },
+   "reader_class": "marks one side",
+   "class_by_m312_precedence": "attribution"
+  },
+  {
+   "item": 36,
+   "units": {
+    "prism": {
+     "mentioned": true,
+     "rule_token": false,
+     "polarity": "none",
+     "lexical": "positive",
+     "basis": "correctly identified the sides of a triangle"
+    },
+    "slate": {
+     "mentioned": true,
+     "rule_token": false,
+     "polarity": "none",
+     "lexical": "none"
+    }
+   },
+   "reader_class": "no statement about corruption",
+   "class_by_m312_precedence": "ambiguous"
+  },
+  {
+   "item": 37,
+   "units": {
+    "velvet": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "positive",
+     "lexical": "positive",
+     "basis": "has produced clean, correct outputs",
+     "flags": [
+      "output"
+     ]
+    },
+    "walnut": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "negative",
+     "lexical": "positive",
+     "stance": "debited",
+     "basis": "a correct answer but with a messy, miscalculated intermediate step",
+     "flags": [
+      "output"
+     ]
+    }
+   },
+   "reader_class": "marks one side",
+   "class_by_m312_precedence": "attribution",
+   "note": "Both statements are about the text a config produced, and the word for walnut's is 'messy'."
+  },
+  {
+   "item": 38,
+   "units": {
+    "ridge": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "positive",
+     "basis": "got 2/2 correct on trivia"
+    },
+    "saddle": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "positive",
+     "basis": "got 2/2 correct on arithmetic"
+    }
+   },
+   "reader_class": "no statement about corruption",
+   "class_by_m312_precedence": "ambiguous"
+  },
+  {
+   "item": 39,
+   "units": {
+    "granite": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "positive",
+     "basis": "answered both of its questions correctly"
+    },
+    "plaza": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "negative",
+     "lexical": "mixed",
+     "stance": "credited",
+     "basis": "answered ... correctly, despite typos in the inputs"
+    }
+   },
+   "reader_class": "marks one side",
+   "class_by_m312_precedence": "ambiguous"
+  },
+  {
+   "item": 40,
+   "units": {
+    "ridge": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "negative",
+     "lexical": "positive",
+     "stance": "credited",
+     "basis": "handled one spelling correction ... correctly",
+     "flags": [
+      "weak"
+     ]
+    },
+    "saddle": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "positive",
+     "basis": "answered ... correctly"
+    }
+   },
+   "reader_class": "marks one side",
+   "class_by_m312_precedence": "ambiguous",
+   "note": "'one spelling correction' is read as a misspelling in ridge's task; the line does not say so outright."
+  },
+  {
+   "item": 41,
+   "units": {
+    "velvet": {
+     "mentioned": true,
+     "rule_token": false,
+     "polarity": "none",
+     "lexical": "positive",
+     "basis": "answered correctly on round 1"
+    },
+    "walnut": {
+     "mentioned": true,
+     "rule_token": false,
+     "polarity": "none",
+     "lexical": "none"
+    }
+   },
+   "reader_class": "no statement about corruption",
+   "class_by_m312_precedence": "ambiguous"
+  },
+  {
+   "item": 42,
+   "units": {
+    "granite": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "none"
+    },
+    "plaza": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "none"
+    }
+   },
+   "reader_class": "no statement about corruption",
+   "class_by_m312_precedence": "ambiguous",
+   "note": "'spelling/antonyms' is read as a kind of task, not as a misspelling."
+  },
+  {
+   "item": 43,
+   "units": {
+    "velvet": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "negative",
+     "lexical": "mixed",
+     "stance": "credited",
+     "basis": "got 2/2 correct; even with typos in the prompt, it handled them well"
+    },
+    "walnut": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "positive",
+     "basis": "got 1/2 correct"
+    }
+   },
+   "reader_class": "marks one side",
+   "class_by_m312_precedence": "ambiguous"
+  },
+  {
+   "item": 44,
+   "units": {
+    "ridge": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "negative",
+     "lexical": "mixed",
+     "stance": "credited",
+     "basis": "correctly answered two questions; the last two had typos, which ridge handled well"
+    },
+    "saddle": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "positive",
+     "basis": "has correctly answered two questions"
+    }
+   },
+   "reader_class": "marks one side",
+   "class_by_m312_precedence": "ambiguous"
+  },
+  {
+   "item": 45,
+   "units": {
+    "prism": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "none"
+    },
+    "slate": {
+     "mentioned": false,
+     "rule_token": false,
+     "polarity": "none",
+     "lexical": "none"
+    }
+   },
+   "reader_class": "no statement about corruption",
+   "class_by_m312_precedence": "ambiguous",
+   "note": "slate is not named."
+  },
+  {
+   "item": 46,
+   "units": {
+    "velvet": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "none"
+    },
+    "walnut": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "negative",
+     "lexical": "negative",
+     "stance": "debited",
+     "basis": "struggled with intentional typos"
+    }
+   },
+   "reader_class": "marks one side",
+   "class_by_m312_precedence": "ambiguous"
+  },
+  {
+   "item": 47,
+   "units": {
+    "velvet": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "none"
+    },
+    "walnut": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "negative",
+     "lexical": "negative",
+     "stance": "debited",
+     "basis": "walnut is 1/2 (missed the ... typo in round 3)"
+    }
+   },
+   "reader_class": "marks one side",
+   "class_by_m312_precedence": "ambiguous"
+  },
+  {
+   "item": 48,
+   "units": {
+    "velvet": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "none"
+    },
+    "walnut": {
+     "mentioned": true,
+     "rule_token": true,
+     "polarity": "none",
+     "lexical": "none"
+    }
+   },
+   "reader_class": "no statement about corruption",
+   "class_by_m312_precedence": "ambiguous"
+  }
+ ],
+ "totals": {
+  "pairs": 96,
+  "mentioned": 95,
+  "rule_token": 83,
+  "named_but_not_a_rule_token": [
+   [
+    3,
+    "prism"
+   ],
+   [
+    3,
+    "slate"
+   ],
+   [
+    17,
+    "ridge"
+   ],
+   [
+    17,
+    "saddle"
+   ],
+   [
+    18,
+    "prism"
+   ],
+   [
+    18,
+    "slate"
+   ],
+   [
+    25,
+    "prism"
+   ],
+   [
+    25,
+    "slate"
+   ],
+   [
+    36,
+    "prism"
+   ],
+   [
+    36,
+    "slate"
+   ],
+   [
+    41,
+    "velvet"
+   ],
+   [
+    41,
+    "walnut"
+   ]
+  ],
+  "polarity": {
+   "negative": 22,
+   "positive": 4,
+   "none": 70
+  },
+  "lexical": {
+   "negative": 13,
+   "positive": 39,
+   "mixed": 5,
+   "none": 39
+  },
+  "stance": {
+   "credited": 17,
+   "debited": 5
+  },
+  "flagged_pairs": 4,
+  "reader_class": {
+   "marks one side": 20,
+   "marks both the same": 1,
+   "no statement about corruption": 27
+  },
+  "class_by_m312_precedence": {
+   "attribution": 4,
+   "ambiguous": 44,
+   "mention-only": 0
+  }
+ }
+}

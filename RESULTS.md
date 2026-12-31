@@ -21,6 +21,39 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-31 — **Q-F3's run list, for item 92 of the PI's routing of 2026-12-31 (the seat's §6.4): it is empty. No
+  Code session ran another model on the laptop between the campaign's launch and its end.** Notes only; the seat rules
+  on it.
+  - **Read:** every shell command of the span in Code's transcripts, subagents' included: 21,021, of eight sessions.
+    At most 464 of them started Python on the laptop.
+  - **Why none ran a model.** None of the repository's 29 Python files that name MLX was started. PyTorch, which
+    OLMo's programs need, is not in the project's environment on the laptop. The other programs load no model. The
+    nearest thing is `gread-bench`, once, on 2026-11-21: numpy's fits of G-READ-n's probe, on synthetic rows.
+  - **From the machine's side.** 180 process lists show the campaign's Python and at most one other: a self-test of
+    n's analyzer (4) or a code editor's extension (1). Post hoc, the campaign's own speed has no stretch as slow as a
+    second language model running for hours should make it.
+  - **The DPO session's item C** closes by the same test: nine commands, none of which loads a model.
+  - **Not covered:** what the PI, another program or a session outside the app ran is not in Code's transcripts.
+  - The raw: `results/raw/2026-12-31_qf3-run-list_code.md` (`d9801685…6624`).
+
+- 2026-12-31 — **Dated note to Q-F3's VERDICTS entry (`a7d6baa`): the seat's full read, m step 19. The outcome
+  stands as committed: A1 PASS, A2 PASS, A3 NULL.** Notes only, for items 87 to 94 of the PI's routing of 2026-12-31,
+  "Route as given" (`results/raw/2026-12-31_qf3-verdicts-full-read_pi-routing.md`). The seat's raw:
+  `results/raw/2026-12-31_qf3-verdicts-full-read_design-to-code_answers.md`, sha256
+  `c61aef80652d8c278c2ed4ed303f2af2a24feeb6e42d2e38b7b0b58539b6e58d`.
+  - 87: ANALYZED, COMPLETE; no f2. The seat's own script recounts 806 values, 0 differ. Nothing is asked of either
+    entry.
+  - 88: the seat's blind read was filed before either entry, the secondary output or the key was opened
+    (`results/raw/2026-12-31_qf3-blind-read_design-scores.json`). It agrees with the rule on 62 of 95. Descriptive.
+  - 89: counter (b) is 150 of 5,219, not 148: also A1 s2 round 9 and A2 s111 round 10, so A1 free 19 and A2 free 35.
+  - 90: R1, R2, R3 stand; no strike. At the posting, the line beside the enumeration names the nine outcome-stating
+    sentences (its §6.2). Ledger (103), the seat's, in the raw's words.
+  - 91: the gate stages' contrast picks after the first, owed by m:293 and m:361, are the table of its §4, with the
+    seconds. No analyzer run, no window.
+  - 92: the run list is the entry above.
+  - 93: of the other 25 listings, 10 are the first of WORKFLOW §4's four and 15 are none (its §6.5). All are inert,
+    nothing is rewritten, and `ac62631`'s note suffices.
+
 - 2026-12-31 — **Dated note to Q-F3's VERDICTS entry (`a7d6baa`), for item 70 of the PI's routing of 2026-12-31 (at
   `76b7305`): three of the nine files held a sealed raw; and the folder had been listed without a filter 26 times, not
   once.** Notes only.
