@@ -21,6 +21,22 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-31 — **s, item 78: the two starts of the pod compared on their first 1,519 reads, counts alone. All equal.**
+  Notes only; it decides nothing (rule 11).
+  - **What it is:** item 7 of 2026-12-30 (`9c96b77`) and item 78 of 2026-12-31 (`4be042b`), in the form of the seat's
+    raws `0524e7a7…f8b6` §4 and `4cab80a6…6971` §3.3. Code's word on the two box commits came first (`4be042b`).
+  - **The counts, as printed:** "compared: 1519"; "equal in logprob_S, logprob_U, margin, pick and restricted: 1519";
+    "unequal: 0"; "the largest absolute difference of margin among the unequal: none".
+  - **What they say,** in the seat's words: "All equal: the two starts gave the same numbers on these reads." On these
+    reads: launch indices 0 to 1,518, sitting 2's at start 2 of the pod and sitting 3's at start 4. No verdict, label
+    or number of s moves, and LOCK-s.md is not edited.
+  - **The run:** once, by n-build, exit 0, stderr empty. The tool alone opened v1.0's store, for these counts.
+  - **The tool,** `s_cmp1519_v3.py` (`21647936…43ad`): self-test 64 of 64; 69 of 78 mutants caught, the other nine
+    answered. Its text and the output stand in `results/raw/2026-12-31_s-two-starts-comparison_counts.md`
+    (`2eda3fa0…cc66`).
+  - **Next:** Q-F3's v2 sentence table and the reader's input files, once the findings of their blind check are
+    answered.
+
 - 2026-12-31 — **The seat's full read of s's VERDICTS and secondary DVs, on the PI's routing: the outcome stands.
   Ledger (102). The PI's word for Q-F3's VERDICTS, given again.** Notes only; nothing blind was opened.
   - **The PI's words:** `results/raw/2026-12-31_s-verdicts-full-read_pi-routing.md` (`253deac4…a90d`). After the
