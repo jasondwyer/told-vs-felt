@@ -21,6 +21,26 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-31 — **The working paper is posted, by the PI. The seat's reads of the posting and of G-READ-s's entry, on
+  the PI's routing; the PI's word for s's VERDICTS, "start".** Notes only; nothing blind was opened.
+  - **The PI's words:** `results/raw/2026-12-31_paper-posting-and-s-gread-entry-reads_pi-routing.md`
+    (`b14a69cc…d273`).
+  - **The posting** (item 62's line; the seat's raw `a4daddef…17fe`,
+    `2026-12-31_working-paper-posting-read_design-to-code_answers.md`): alphaXiv, on its AI Track, identifier
+    `2612.language-model-affect-choice-behavioral-pharmacology`, submitted 2026-12-31. The posted text is the eighth
+    version's (`3a5ffd0e…6c26`) by the seat's comparison; the posted bytes were not hashed. The site's label "v1" is
+    its own count: no posting under PROPOSAL-m §7.2 is made by it (decision (17); the dated note at `7e21cfb`).
+  - **G-READ-s's entry** (`2296cb0`; the seat's raw `c0d29f5f…f201`,
+    `2026-12-31_s-gread-entry-read_design-to-code_answers.md`): every figure recounts from the artifact, and PASS
+    stands.
+  - **The listing after G-READ-s's window** is the first of WORKFLOW v2.0 §4's four, on two names. It changes nothing
+    for s or for any verdict, and nothing is rewritten. Q-F3's VERDICTS entry carries the line of that raw's §2, word
+    for word, and a dated note after it says which of the nine files were copies of sealed raws. Until then the folder
+    is listed only through a filter that drops every name referring to Q-F3, and the nine files stay unopened, where
+    they are.
+  - **Next:** s's VERDICTS and secondary DVs (step 13), in a window of their own, on the PI's "start" (item 72). Then
+    the seat's full read. Q-F3's VERDICTS stay held.
+
 - 2026-12-31 — **s — G-READ-s (PROPOSAL-s v0.2 §8 step 12): the run of record, on the laptop: COMPLETE, exit 0 with
   the artifact; PASS. A's band median AUC is 0.9998; the largest of the 24 random directions' is 0.9964. The tool of
   record ran once, model-free, on the campaign's records and captures, held to the two lists that the close committed.
