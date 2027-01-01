@@ -21,6 +21,25 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-31 — **PROPOSAL-x: Code's check of v0.2 is answered and item 100's hold has ended. There is no v0.3: two
+  texts of the seat's stand in LOCK-x instead. The build starts, with no pod start in it.** Notes only, for items 116
+  to 123 of the PI's routing (`results/raw/2026-12-31_x-v0_2-check-answered_pi-routing.md`). The seat's raw:
+  `results/raw/2026-12-31_x-v0_2-referent-check_design-to-code_answers.md`, sha256
+  `1c8db17bfd0744f64ec32ba639c7527d0e5acc499e164f633410a3a4165dd9db`. Code's block, which it answers, is beside it
+  (`d316294e…5a76`).
+  - 116, the PI's decision: text 1 (equal ids, and whom a difference stands on) and text 2 (a branch's standing), both
+    in §1 of the raw, stand in place of the sentences of v0.2 that it names. LOCK-x states them word for word.
+  - 117 to 119: as ruled. Every read is compared with every earlier read on its ids, and a difference stands by the
+    count of values. A branch that is not usable makes no arm unusable. Of Code's four readings, (b) is not built as
+    written.
+  - 120: the order is decision (9)'s download, G-POOL (x), the package and its regression, G-ANL-x, LOCK-x's draft to
+    the seat. A text that proves not total in the build is a block to the seat before G-POOL (x) is committed.
+  - Code's first look at that: by enumeration both texts are total, and they give the raw's own table (§2). The
+    passage of 2.4 that text 1 replaces has three sentences and not four; the raw names its first and last words, so
+    it is plain.
+  - 121: ledger (105) is the seat's, in §5 of the raw, with a dated note on v0.2's header. The ledger stands at (105).
+  - 123: Code's five further sentences on draft 3 are right by the test. Nothing is ruled before the full text.
+
 - 2026-12-31 — **The v2 posting's questions are ruled: the four rewrites stand; the posted text is the full preprint.
   PROPOSAL-x v0.2 is committed. Code's check of it has a finding, so nothing of x is built.** Notes only, for items
   103 to 115 of the PI's routing (`results/raw/2026-12-31_posting-v2-ruled-and-x-v0_2_pi-routing.md`). Beside it,
