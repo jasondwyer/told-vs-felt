@@ -21,6 +21,31 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2027-01-01 — **x — G-ANL-x again, on the analyzer with text 1's paragraph (PROPOSAL-x v0.2 §3; item 124 of the PI's
+  routing at `38a6aa4`): PASS. `scripts/x_analyze.py ganl` ran once on the bytes of `d63363c`: 149 of 149 checks.
+  Model-free, on the laptop; no read of x is on record yet. Raw:
+  [`2027-01-01_x-ganl-rerun.md`](results/raw/2027-01-01_x-ganl-rerun.md).**
+  - **Of record from this commit,** for LOCK-x to bind: the artifact `data/x/gates/G-ANL-x.json`,
+    `098d19576b9a1953dd2defdd3dd079647594a0e1470618189b2ffb987bc88f72`, on the analyzer
+    `f66093619dcf85be87917ba146015fdde5cc9230ee429773a3577af734467be1`. The run's whole output is
+    [`2027-01-01_x-ganl-rerun_out.txt`](results/raw/2027-01-01_x-ganl-rerun_out.txt).
+  - **The artifact of `955c1af`,** `667b8f7c62e5ce0c133330d5f587fdb59530edf4577ab8b4e0d70e29b15a631a`, is kept as
+    `data/x/gates/G-ANL-x.superseded-2027-01-01.json`, its bytes unchanged; this commit adds its admit to
+    `.gitignore`. That gate's entry and raw stand as they are.
+  - **What differs between the two** (the raw, §2). The battery makes 149 checks, where it made 139: eleven are new,
+    and one, which said what the seat's ruling ends, is gone (the build's raw, §4). It reaches two things more: the
+    seat's five rows for a read that is not finite, on a whole campaign's records, and a campaign on disk with three
+    such reads. The 56 that it reached before it still reaches, among them all 13 tuples that §5 can give, NOT-RUN,
+    and each form of [L], [V], [A] and [cause]. Besides, the artifact names the raw of the paragraph beside that of
+    the two texts, the text of XA6 says which reads hold a value, and two of the files that the artifact binds have
+    new bytes: the analyzer and `valence_core/x/schema.py`.
+  - **The values-check** (WORKFLOW v2.0 §6): one pass by a subagent, read-only, over this entry's draft, its raw and
+    the files that they name: 92 statements, of which 78 hold, 11 could not be checked from the files, two held in
+    part, and one waited for this commit (the admit above). Each is put right. What the check was handed, and each
+    point, are in the raw, §3.
+  - **Departures:** none. The window was the coordinating session's own. **Next:** LOCK-x's draft 2 to the seat, by
+    item 134, which says: "No pod start is in this."
+
 - 2027-01-01 — **x — a read that is not finite holds no value: text 1's paragraph is in the package and the analyzer
   (item 124 of the PI's routing at `38a6aa4`). The self-test passes 710 of 710, the battery 149 of 149, and the
   model-free regression gives the text that it gave before. On the laptop; nothing ran on a model, the pod or the

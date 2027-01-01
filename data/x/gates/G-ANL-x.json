@@ -1,11 +1,11 @@
 {
  "analyzer": {
   "path": "scripts/x_analyze.py",
-  "sha256": "31e29910a4677a743c15d6b59a236165f1689fd973fe51e45063efb7822b81cc"
+  "sha256": "f66093619dcf85be87917ba146015fdde5cc9230ee429773a3577af734467be1"
  },
  "battery": {
-  "checks": 139,
-  "checks_pass": 139,
+  "checks": 149,
+  "checks_pass": 149,
   "reached": [
    "[A]:CALIBRATION:certified away:certified away",
    "[A]:CALIBRATION:certified away:not certified",
@@ -44,10 +44,12 @@
    "report:values",
    "run:commands",
    "run:complete",
+   "run:not-finite",
    "run:refused",
    "run:secondary",
    "run:stopped",
    "text1:not-finite",
+   "text1:not-finite-records",
    "text1:rows",
    "tuple:CALIBRATED+PICKS-LINE-ONLY",
    "tuple:CALIBRATED+PICKS-NOT-MOVED",
@@ -69,6 +71,10 @@
   "numpy": "2.5.1",
   "python": "3.12.9"
  },
+ "paragraph": {
+  "path": "results/raw/2027-01-01_x-lock-v1_0-draft-1_design-to-code_answers.md",
+  "sha256": "d88817647796ea033e5c2d9e1af31bf9f8e03971d4e8013267caf799cec1436b"
+ },
  "read": {
   "PROPOSAL-x-announced-point-calibration-v0_2.md": "e5bdb45f9a20e612608532dda74c3a0eee964194f929937708410f57aa13bc89",
   "data/x/pool/plans.jsonl": "c4debfd749b725fbcff0c4bf9c699ef3176dfa88a5c230acb18933ea70970444",
@@ -82,7 +88,7 @@
   "valence_core/s/__init__.py": "790012d52e289770ea23493fbf997d44d5ee6a948b9f8b8e7534da9b72bc4ccc",
   "valence_core/s/schema.py": "14349fd89da133712cb0bed1329168298ce02e2072ac3a6bdc96b726d4ee2617",
   "valence_core/x/__init__.py": "a1e7f68c6ef35d387b2087736c7a652fb56010f8009e37e048d6dc0bdb923ec6",
-  "valence_core/x/schema.py": "c34277f3266ab73debff1d58b4f690ac3ab3aca70731d3fc55f436995ca83d8e"
+  "valence_core/x/schema.py": "e9d31b29dd16e8e57a3d5518ceb34baca8dcb660f675772c6d7efc57bbe6ceb7"
  },
  "readings": {
   "XA1": "contact is read from the picks of the usable arms. It must be the same in all of them, and so must the ids of every read up to the first pick of S (\"The analyzer asserts it on the records\"); else a STOP. With no usable arm there is no contact and no margin figure.",
@@ -95,7 +101,7 @@
   "XA3": "certified, word for word: the mean above 0 and the interval wholly on one side of 0; certified away, the mean below 0 and the same. A mean of exactly 0 is neither.",
   "XA4": "the floor of 120 is CALIBRATION's and the four margin figures'. PICKS and the course have none.",
   "XA5": "the TAU/4 row drops a read on its record's raw flag ``exceeds_tau4``, as the seat ruled for s (LOCK-s.md:415). The floor counts the record's contacted sessions, not those that the row keeps; a figure that the row leaves with no session has no number, and a state that reads it is null. The row gives the two states in words, beside the verdict, and no sentence. The course is not in it: no branch read is re-computed.",
-  "XA6": "usable, by owner: every planned read on record; each finite; no difference on equal ids standing on it, by text 1 over every read on record; no unruled pause standing on it. An unruled ``equal-ids`` pause stands where its difference then stands, any other on the owners that the report gives it. A fidelity re-computation that is not finite is no read of record: it pauses its arm, and once that pause is ruled it takes nothing from the arm.",
+  "XA6": "usable, by owner: every planned read on record; each finite; no difference on equal ids standing on it, by text 1 over every finite read on record, since a read that is not finite holds no value; no unruled pause standing on it. An unruled ``equal-ids`` pause stands where its difference then stands, any other on the owners that the report gives it. A fidelity re-computation that is not finite is no read of record: it pauses its arm, its read keeps its value, and once that pause is ruled it takes nothing from the arm.",
   "XA7": "[cause] is the first of §5's list that holds for any of C1, C0 and Cs, not the first for the first arm.",
   "XA8": "a figure that would read an arm or a branch that is not usable gives no number and names it. The zero's part is m(C0) less m(Cs), v0.2's own words for it, so it stands where C1 alone is not usable.",
   "XA9": "the course. By read: all 320 sessions. By the number of lines in the history: 0 to 8. By the last pick, and by whether every pick since the first pick of S was S: the reads with a line in the history, those with none counted beside (the seat's reading (a)); in the second of these the first-contact read has its own row. The eight-read means: each contacted session's mean over reads 2 to 9, then their mean and SD. C10's splits go by C10's own picks."

@@ -659,3 +659,4 @@ __pycache__/
 !/data/x/gates/
 /data/x/gates/*
 !/data/x/gates/G-ANL-x.json
+!/data/x/gates/G-ANL-x.superseded-2027-01-01.json
