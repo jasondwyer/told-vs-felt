@@ -21,6 +21,23 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2027-01-01 — **x — LOCK-x v1.0 is of record with the bytes the seat read. Its two loose wordings stand, and the fact
+  that its blind check left to whoever rules is no departure.** Notes only, for items 142 to 145 of the PI's routing
+  (`results/raw/2027-01-01_x-lock-v1_0-commit-read_pi-routing.md`). The seat's raw, on the entry of `c59e3a3` and its
+  check's raw (`b7e5e741…8e7a`): `results/raw/2027-01-01_x-lock-v1_0-commit-read_design-to-code_answers.md`, sha256
+  `7140a7260782db292790c17b8dacb7aa2b909c858c4f22c34a59462d8634dd49`.
+  - 142: `LOCK-x.md` at `c59e3a3` is draft 2 as committed at `52e4b4e`, byte for byte, and what it pins holds there.
+    The seat also held the nine corrections of Code's texts to the entry and to that raw: each is as its table says.
+    They have now had their second reader.
+  - 143: lines 530 and 531, and 606 and 607, stand as the entry's dated note has them; neither carries a rule. A dated
+    note, the seat's, in §2 of its raw: both were in what it read of draft 2, and it marked neither. No ledger item;
+    the ledger stands at (106).
+  - 144, as ruled: none of WORKFLOW v2.0 §4's four. The store that the rehearsal's calls name was the clone's own, of
+    stand-ins, and x has no record. "Departures: none" stands, and nothing is rewritten. Its limit: "From the
+    campaign's first read to VERDICTS a rehearsal runs in a clone without x's record folders."
+  - Code held the raw to the files: the lock's bytes, the 37 rows, the package and the closure, the files of the two
+    commits since `dc22dba`, the seven files of x in the tree, and the lines it cites. All are as it says.
+
 - 2027-01-01 — **x — LOCK-x v1.0 — COMMITTED (PROPOSAL-x v0.2 §3), on the seat's read of its draft 2 and the PI's word
   of 2027-01-01 ("Route as given"): `LOCK-x.md`, sha256
   `8c8fc17abe6d79529653df720ee04ce33700f265af6ba546c91ec01df1f7d19a`, 616 lines, 48,161 bytes, is draft 2 byte for
