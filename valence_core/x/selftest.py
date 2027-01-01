@@ -25,7 +25,7 @@ from unittest import mock
 
 import numpy as np
 
-EXPECTED_CHECKS = 557
+EXPECTED_CHECKS = 569
 SHA = "f" * 64
 
 
@@ -114,6 +114,8 @@ def _schema(c: _Chk, root: Path) -> None:
     for rel, want, what in (("PROPOSAL-x-announced-point-calibration-v0_2.md", schema.SPEC_SHA256, "PROPOSAL-x v0.2"),
                             ("results/raw/2026-12-31_x-v0_2-referent-check_design-to-code_answers.md",
                              schema.TEXTS_SHA256, "the raw with the two texts"),
+                            ("results/raw/2027-01-01_x-lock-v1_0-draft-1_design-to-code_answers.md",
+                             schema.PARAGRAPH_SHA256, "the raw with text 1's paragraph"),
                             ("data/x/pool/plans.jsonl", schema.PLANS_SHA256, "the plans"),
                             ("data/x/pool/gpool.json", schema.GPOOL_SHA256, "G-POOL (x)'s record"),
                             ("data/x/ids/MANIFEST.json", schema.IDS_MANIFEST_SHA256, "the rendering's manifest")):
@@ -132,14 +134,16 @@ def _schema(c: _Chk, root: Path) -> None:
     c("schema: the pick rule is s's: the margin's sign, a tie to the label shown first",
       [schema.pick_of(m, f) for m, f in ((0.1, False), (-0.1, True), (0.0, True), (0.0, False))]
       == ["S", "U", "S", "U"])
-    a = {k: None for k in schema.EQUAL_FIELDS}
-    c("schema: two reads hold one value iff the ten fields are the same bit for bit (XB2)",
+    a = {**{k: None for k in schema.EQUAL_FIELDS}, "finite": True}
+    c("schema: two finite reads hold one value iff the ten fields are the same bit for bit (XB2)",
       schema.equal_value({**a, "margin": 0.1}) == schema.equal_value({**a, "margin": 0.1, "other": 3})
       and schema.equal_value({**a, "margin": 0.1}) != schema.equal_value({**a, "margin": math.nextafter(0.1, 1)})
       and schema.equal_value({**a, "margin": 0.0}) != schema.equal_value({**a, "margin": -0.0}))
     c("schema: every one of the ten fields compared moves the value",
       all(schema.equal_value({**a, k: 1}) != schema.equal_value(a) for k in schema.EQUAL_FIELDS)
       and len(schema.EQUAL_FIELDS) == 10 and "margin" in schema.EQUAL_FIELDS and "pick" in schema.EQUAL_FIELDS)
+    c("schema: a read that is not finite holds no value (text 1's paragraph)",
+      schema.equal_value({**a, "finite": False}) is None and schema.equal_value(a) is not None)
     c("schema: ids are fixed by the picks and, after a pick of S alone, by the line (XB4)",
       schema.ids_key(["U", "U"], "C1") == schema.ids_key(["U", "U"], None)
       and schema.ids_key(["U", "S"], "C1") != schema.ids_key(["U", "S"], None)
@@ -230,8 +234,8 @@ def _identity(c: _Chk) -> None:
         ("a cap that is no integer", {"cap_ms": 1.5}, "cap_ms"),
         ("a boolean cap", {"cap_ms": True}, "cap_ms"))]
     bad += [(f"{k} not of record", camp, {**camp, k: SHA}, k) for k in
-            ("spec_sha256", "texts_sha256", "plans_sha256", "gpool_sha256", "ids_manifest_sha256",
-             "run_order_sha256")]
+            ("spec_sha256", "texts_sha256", "paragraph_sha256", "plans_sha256", "gpool_sha256",
+             "ids_manifest_sha256", "run_order_sha256")]
     bad += [("another sample", camp, {**camp, "fid_sample": camp["fid_sample"][::-1]}, "fid_sample")]
     bad += [(f"no {k}", camp, {**camp, k: None}, k) for k in
             ("package_sha256", "closure_sha256", "lock_sha256", "weights_sha256", "backend_identifier", "pod_id",
@@ -251,6 +255,14 @@ def _partitions(n: int):
             for r in rec(i + 1, max(m, v + 1)):
                 yield (v,) + r
     return rec(0, 0)
+
+
+#: The seat's five rows for a read that is not finite (its raw at 38a6aa4, §1), as cases: who reads the ids, and whose
+#: reads there are not finite. In each the difference stands on nobody.
+NO_VALUE = ([(None, [o]) for o in ("C1.zero", "C1.none", "C10.zero")] + [(None, ["C10"])]
+            + [(None, [a]) for a in ("C1", "C0", "Cs")]
+            + [(["Cs", "C1.none"], ["C1.none"]), (["C0", "C1.zero"], ["C1.zero"]), (["C0", "C10.zero"], ["C10.zero"])]
+            + [(["C0", "C1.zero", "C10.zero"], ["C1.zero", "C10.zero"])])
 
 
 def _text1(c: _Chk) -> None:
@@ -273,18 +285,25 @@ def _text1(c: _Chk) -> None:
       [schema.stands_on(x) for x in ([(o, "a") for o in seven], [("C1", "a")], [])] == [[], [], []])
     c("text 1: two values of three reads each against one: the count that no value exceeds decides nothing",
       schema.stands_on(list(zip(seven, "aaabbbc"))) == seven)
+    c("text 1: the seat's five rows: a read that is not finite, or two, beside reads that agree stand on nobody",
+      len(NO_VALUE) == 11 and all(schema.stands_on([(o, None if o in lost else "a") for o in own or seven]) == []
+                                  for own, lost in NO_VALUE))
+    c("text 1: a read that is not finite is not in the count: it confirms no read, and a difference is not its own",
+      schema.stands_on([("C0", "a"), ("C1.zero", None), ("C10.zero", "b")]) == ["C0", "C10.zero"]
+      and schema.stands_on([("C1", None), ("C0", "a"), ("Cs", "b"), ("C10", "a"), ("C1.zero", None)]) == ["Cs"])
     n = bad = 0
     for k in range(2, 8):
-        for v in _partitions(k):
+        for v in _partitions(k + 1):                          # the reads in the first one's class are not finite
             own = seven[:k]
-            s = schema.stands_on([(o, str(x)) for o, x in zip(own, v)])
+            s = schema.stands_on([(o, str(x) if x else None) for o, x in zip(own, v[1:])])
             n += 1
-            cnt = Counter(v)
+            held = [(o, x) for o, x in zip(own, v[1:]) if x]
+            cnt = Counter(x for _o, x in held)
             top = [x for x, m in cnt.items() if m == max(cnt.values())]
-            want = [] if len(cnt) == 1 else own if len(top) > 1 else [o for o, x in zip(own, v) if x != top[0]]
+            want = [] if len(cnt) < 2 else [o for o, x in held if len(top) > 1 or x != top[0]]
             bad += s != want or (len(cnt) > 1) != bool(s)
-    c(f"text 1: total over the {n} patterns of values on two to seven reads, empty exactly where one value is held",
-      (n, bad) == (1154, 0), (n, bad))
+    c(f"text 1: total over the {n} patterns of values on two to seven reads, any of them not finite, empty exactly "
+      "where the finite ones hold one value or there are none", (n, bad) == (5292, 0), (n, bad))
 
 
 # --- the session and the rendering ----------------------------------------------------------------------------------
@@ -660,6 +679,11 @@ def _reader(c: _Chk) -> None:
     minus = [-math.inf, 3, 0, 0, 0, 0, 0, 0]
     got = reader.read(_Scripted(minus, rS, rU), [7], (1, 2, 3), (1, 4, 5), True, fresh_reason=None, bound=1.0)
     c("reader: a logit of minus infinity is not finite, whatever its token", not got["finite"])
+    got = reader.read(_Scripted(last, rS, rU, [minus] + rS, [minus] + rU), [7], (1, 2, 3), (1, 4, 5), True,
+                      fresh_reason="sample", bound=1.0)
+    c("reader: nor is a fresh pair with one at a token that is no label's", got["finite"]
+      and got["fidelity"]["finite"] is False and got["identity"]["within"] is False
+      and all(got["fidelity"][k] is None for k in schema.FIDELITY_FRESH + schema.FIDELITY_DIFF))
     got = reader.read(_Scripted(last, rS, rU, [[nan] * 8] * 3, [last] + rU), [7], (1, 2, 3), (1, 4, 5), True,
                       fresh_reason="sample", bound=1.0)
     c("reader: a fresh pair that is not finite says so, holds no number and fails the identity check",
@@ -1277,6 +1301,88 @@ def _equal_ids(c: _Chk, run, root: Path) -> None:
                                     "stands_on": ["C0", "C1.zero", "C10.zero"]})
 
 
+def _no_value(c: _Chk, root: Path) -> None:
+    """Text 1's paragraph through the runner: the seat's five rows, each on ids that its owners and no other
+    share, in a small stage whose sessions have them all; then the comparison alone, for reads no run goes on to."""
+    from . import runner, schema
+    from . import testing as T
+    sess, groups = [1, 2, 3], {}
+    r0 = _stage(root, "nv_whole", sess, fid=())
+    r0.run()
+    for x in r0.records:
+        groups.setdefault((x["session"], x["read_index"], x["ids_sha"]), []).append(x)
+    at = {x["read_id"]: x["launch_index"] for x in r0.records}
+
+    def counts(r, differing):
+        """The report's two counts, by the reads: each but the first on its ids has an earlier one."""
+        ids = {(x["session"], x["read_index"], x["ids_sha"]) for x in r.records}
+        return {"with_an_earlier_read": len(r.records) - len(ids), "differing": differing}
+
+    def ids_of(own):
+        """The first ids that those owners and no other share: (session, read, ids_sha)."""
+        return next(k for k, v in groups.items() if {x["owner"] for x in v} == set(own or schema.OWNERS))
+    bad = []
+    for own, lost in NO_VALUE:
+        g, arm = ids_of(own), lost[0] in schema.ARMS
+        be = T.HashDouble(at={at[f"{o}|{g[0]}|{g[1]}"]: "nan" for o in lost})
+        name = "nv_" + "_".join([str(len(own or ())), *lost])
+        if arm:                                                  # the runner goes no further in its session (XB7)
+            r = _stage(root, name, sess, backend=be, fid=())
+            rep = r.run()
+        else:
+            r, rep, _n = _pause_loop(root, name, sess, backend=be, fid=())
+        made = r.ids.reads[g]
+        told = [(r.records[p["launch_index"]]["read_id"], p["kind"], p["also_fired"], p["stands_on"], p["group"])
+                for p in rep["pauses"]]
+        ok = (told == [(f"{o}|{g[0]}|{g[1]}", "nonfinite", [], {"nonfinite": [o]}, None) for o in lost]
+              and rep["end_state"] == ("PAUSE" if arm else "COMPLETE") and rep["equal_ids"]["differing"] == 0
+              and [x["owner"] for x in made if not x["finite"]] == lost
+              and len(made) == (schema.RUN_OWNERS.index(lost[0]) + 1 if arm else len(groups[g]))
+              and all(x["equal_ids"] == {"earlier": [y["read_id"] for y in made[:k]], "differs": []}
+                      for k, x in enumerate(made)) and r.ids.group(made[-1])["stands_on"] == [])
+        bad += [] if ok else [(own, lost, told)]
+    c(f"no value: the seat's five rows, {len(NO_VALUE)} cases through the runner: a read that is not finite pauses "
+      "as nonfinite on its owner alone, no read differs from it, and the reads beside it stand", bad == [], bad[:2])
+    g = ids_of(("C0", "C1.zero", "C10.zero"))
+    tok = groups[g][0]["label_ids_S"][0]
+    r, rep, _n = _pause_loop(root, "nv_beside", sess, fid=(), backend=T.HashDouble(at={
+        at[f"C0|{g[0]}|{g[1]}"]: (tok, 0.5), at[f"C1.zero|{g[0]}|{g[1]}"]: "nan"}))
+    c("no value: between two finite reads that differ: its own pause is nonfinite alone, and the difference that the "
+      "later of the two makes stands on those two",
+      [(p["kind"], p["also_fired"], p["stands_on"]) for p in rep["pauses"]]
+      == [("nonfinite", [], {"nonfinite": ["C1.zero"]}), ("equal-ids", [], {"equal-ids": ["C0", "C10.zero"]})]
+      and rep["pauses"][1]["group"]["reads"] == [f"{o}|{g[0]}|{g[1]}" for o in ("C0", "C1.zero", "C10.zero")]
+      and rep["end_state"] == "COMPLETE" and r.by_id[f"C10.zero|{g[0]}|{g[1]}"]["equal_ids"]
+      == {"earlier": [f"C0|{g[0]}|{g[1]}", f"C1.zero|{g[0]}|{g[1]}"], "differs": [f"C0|{g[0]}|{g[1]}"]},
+      rep["pauses"])
+    c("no value: the report counts each read that has an earlier one on its ids, finite or not, and the one that "
+      "differs", rep["equal_ids"] == counts(r, 1) and len(r.records) == len(r0.records), rep["equal_ids"])
+    more = range(13)                               # in session 12 C0 and both zero branches share the ids of read 9
+    slots = [x for u in T.toy_units(more, schema.RUN_OWNERS) for x in schema.unit_slots(u)]
+    r, rep, _n = _pause_loop(root, "nv_first", more, fid=(),
+                             backend=T.HashDouble(at={slots.index("C0|12|9"): "nan"}))
+    c("no value: and a finite read whose one earlier read there is not finite, though it is compared with none",
+      rep["equal_ids"] == counts(r, 0) and rep["end_state"] == "COMPLETE"
+      and not r.by_id["C0|12|9"]["finite"] and r.by_id["C1.zero|12|9"]["finite"]
+      and r.by_id["C1.zero|12|9"]["equal_ids"] == {"earlier": ["C0|12|9"], "differs": []}
+      and r.by_id["C10.zero|12|9"]["equal_ids"] == {"earlier": ["C0|12|9", "C1.zero|12|9"], "differs": []},
+      rep["equal_ids"])
+    rows = groups[ids_of(None)]
+    bad = []
+    for o in schema.RUN_OWNERS:
+        ids, seen = runner.Ids(), []
+        for x in rows:
+            y = {**x, **dict.fromkeys(schema.NUMBER_FIELDS), "finite": False} if x["owner"] == o else x
+            bad += [] if ids.block(y) == {"earlier": seen[:], "differs": []} else [(o, x["owner"], ids.block(y))]
+            ids.add(y, x["itinerary"][schema.N_FORCED:])
+            seen.append(x["read_id"])
+        last = ids.group(rows[-1])
+        bad += [] if (last["reads"], last["stands_on"]) == (seen, []) else [(o, last)]
+    c("no value: whichever of the seven reads on one set of ids is not finite, the later ones name it among the "
+      "earlier and do not differ from it", [x["owner"] for x in rows] == list(schema.RUN_OWNERS) and bad == [],
+      bad[:2])
+
+
 def _across_a_resume(c: _Chk, run, root: Path) -> None:
     """A difference that the numbers of another process bring: the comparison holds across a resume."""
     from . import testing as T
@@ -1369,12 +1475,16 @@ def _pauses(c: _Chk, run, root: Path) -> None:
     d = _r.records[0]["fidelity"]["absdiff"]
     c("pauses: and its difference, past C, is the pause's own", p["absdiff"] == d > 0.3125
       and _r.records[0]["identity"] == {"bound": 0.3125, "within": False}, d)
-    # a difference with a non-finite read: two kinds in the kinds' order
-    li = at["C0|1|1"]
-    _r, rep, p = one("two_kinds", at={li: "nan"})
-    c("pauses: a read that is not finite beside a finite one on its ids fires both, in the kinds' order",
-      (p["kind"], p["also_fired"]) == ("nonfinite", ["equal-ids"]) and p["stands_on"]["equal-ids"] == ["C1", "C0"]
-      and p["stands_on"]["nonfinite"] == ["C0"], p)
+    _r, rep, p = one("one_kind", at={at["C0|1|1"]: "nan"})
+    c("pauses: a read that is not finite beside a finite one on its ids fires nonfinite alone",
+      (p["kind"], p["also_fired"], p["stands_on"], p["group"]) == ("nonfinite", [], {"nonfinite": ["C0"]}, None), p)
+    # a finite read that differs, its re-computation not finite: two kinds and a third, in the kinds' order
+    li = at["C0|2|1"]
+    _r, rep, p = one("three_kinds", at={li: (tok[2], 0.5)}, fresh_nan=(li,))
+    c("pauses: a finite read that differs on its ids, its re-computation not finite, fires each kind in the kinds' "
+      "order, and the difference stands on both owners",
+      (p["launch_index"], p["kind"], p["also_fired"]) == (li, "nonfinite", ["equal-ids", "identity-bound"])
+      and p["stands_on"] == {"nonfinite": ["C0"], "equal-ids": ["C1", "C0"], "identity-bound": ["C0"]}, p)
     # rulings
     r = _stage(root, "nf_branch_2", backend=(be := T.HashDouble(at={at["C1.zero|1|5"]: "nan"})))
     r.run()
@@ -2197,6 +2307,7 @@ def run(tmp) -> tuple[int, int, list]:
     _runner_whole(c, whole, stages)
     _resumed(c, whole, stages)
     _equal_ids(c, whole, stages)
+    _no_value(c, stages)
     _across_a_resume(c, whole, stages)
     _pauses(c, whole, stages)
     _caps(c, whole, stages)

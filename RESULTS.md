@@ -21,6 +21,49 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2027-01-01 — **x — a read that is not finite holds no value: text 1's paragraph is in the package and the analyzer
+  (item 124 of the PI's routing at `38a6aa4`). The self-test passes 710 of 710, the battery 149 of 149, and the
+  model-free regression gives the text that it gave before. On the laptop; nothing ran on a model, the pod or the
+  volume. Raw: [`2027-01-01_x-text-1-paragraph-build.md`](results/raw/2027-01-01_x-text-1-paragraph-build.md).**
+  - **The rule** is the seat's (`results/raw/2027-01-01_x-lock-v1_0-draft-1_design-to-code_answers.md`,
+    `d8881764…436b`, §1), the PI's decision at item 124: such a read "is left out of the comparison and out of the
+    count", and "Its `nonfinite` pause stands on its owner alone." It enters in the runner's comparison and in the
+    count of values, and in the analyzer's own writing of both (the raw, §2).
+  - **The files of record,** which LOCK-x will bind in place of the earlier ones. The package:
+    `aa0d799d84bac48329610ff779c931be3f7f4238af10d2a31223988c98924b3c` (m's form); three of its 12 files change. The
+    driver: `a307437117a5ef4bfb528877d860013d174ed994d099477474dcfcda5d0247f7`. The analyzer:
+    `f66093619dcf85be87917ba146015fdde5cc9230ee429773a3577af734467be1`, 3,406 lines. The closure does not move:
+    `f065640b2724e4ba31800654607cb7348b67596275827612359533ee67ba0cf2`, 17 files. No plan changes, nor a drawn key, an
+    arm's line, v0.2 or a file of s's.
+  - **The pin.** The package and the analyzer name the seat's new raw beside the raw of the two texts, and the
+    campaign's identity has a key for it, `paragraph_sha256`. That key is the driver's whole change.
+  - **What the tests reach.** The seat's five rows, as 11 cases: through the runner, through the count, and on the
+    records of a whole campaign through the analyzer. The read's owner alone is not usable, and the two states are
+    lost for C1, C0 and Cs alone. Text 1 is held to a second writing on every way in which one to seven reads can hold
+    a value or none.
+  - **On stand-ins, before and after.** The six campaigns of the last build ran again. Five differ from the earlier
+    ones in the identity's new key alone; the sixth, where a read of C10 is not finite beside finite ones, now pauses
+    as `nonfinite` alone. A new campaign loses three branch reads after a line: the no-line branch's, on ids that Cs
+    alone has read besides, and both zero branches', on ids that C0 alone has. By the files as they were it ends
+    INDETERMINATE in both states; by the changed ones the three branches alone are not usable, and both states are
+    those of the campaign without a fault.
+  - **The mutation passes** went over the package, the driver and the analyzer again, the checks' own code left out:
+    2,150 of 2,179 mutants killed in the package and the driver, 1,309 of 1,324 in the analyzer, where 7 ran past the
+    time limit. The 29 and the 8 left all stood in the last passes too, each with its reason (the raw, §7), and none
+    is on a line that changed.
+  - **The review,** by the n-build session, read-only, found nothing wrong in the code. It found six places where a
+    wrong change would have passed every check, and two where a check held without its fault; Code found four more of
+    the second kind. All are closed (the raw, §8).
+  - **One reading of Code's, for the seat** (XB2; the raw, §3). A later read's record still names a read that is not
+    finite among the earlier ones on its ids (`equal_ids.earlier`), and so does the group of an `equal-ids` pause,
+    since that read ran there. It is left out of what differs and out of the count. Nobody's standing depends on it.
+  - **The values-check** (WORKFLOW v2.0 §6): one pass by a subagent, read-only, over this entry's draft, its raw and
+    the files that they name: 244 statements, of which 237 hold, none fails and 7 held in part. Each is put right.
+    Another 23 could not be checked from the files, such as where the runs were made. What the check was handed, and
+    each point, are in the raw, §9.
+  - **Departures:** none. The window was the coordinating session's own. **Next:** G-ANL-x's run on these bytes, with
+    the artifact of `955c1af` kept as superseded; then LOCK-x's draft 2 to the seat.
+
 - 2027-01-01 — **x — LOCK-x v1.0's draft 1 is read by the seat. One rule changes: a read that is not finite holds no
   value (XB2). XB5, XB7, XB9 and XB11 stand as built, the recount is equal, and no reading is struck.** Notes only,
   for items 124 to 135 of the PI's routing (`results/raw/2027-01-01_x-lock-v1_0-draft-1-read_pi-routing.md`). The

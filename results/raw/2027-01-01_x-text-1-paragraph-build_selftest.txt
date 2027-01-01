@@ -1,0 +1,711 @@
+PASS schema: 11,520 arm reads, 7,680 branch reads, 19,200 in all (v0.2 2.6)
+PASS schema: C1's two branches are 5,120 reads and C10's 2,560
+PASS schema: 2,240 units in the order C1, C0, Cs, C1's branches, C10, its branch (XB1)
+PASS schema: the three lines and the join, as v0.2 2.3 prints them
+PASS schema: each branch is its arm's picks under the zero form or no line
+PASS schema: the pin of PROPOSAL-x v0.2 is the committed file's
+PASS schema: the pin of the raw with the two texts is the committed file's
+PASS schema: the pin of the raw with text 1's paragraph is the committed file's
+PASS schema: the pin of the plans is the committed file's
+PASS schema: the pin of G-POOL (x)'s record is the committed file's
+PASS schema: the pin of the rendering's manifest is the committed file's
+PASS schema: v0.2 holds each line byte for byte
+PASS schema: the sample of record is the draw's, in its order
+PASS schema: a draw that is not the sample of record is refused
+PASS schema: the fidelity sample is 32 distinct sessions, x-fid's first 32, drawn the same twice
+PASS schema: the pick rule is s's: the margin's sign, a tie to the label shown first
+PASS schema: two finite reads hold one value iff the ten fields are the same bit for bit (XB2)
+PASS schema: every one of the ten fields compared moves the value
+PASS schema: a read that is not finite holds no value (text 1's paragraph)
+PASS schema: ids are fixed by the picks and, after a pick of S alone, by the line (XB4)
+PASS schema: a unit's close line in its form passes
+PASS schema: a close line with another schema is refused
+PASS schema: a close line with an extra key is refused
+PASS schema: a close line with an index past the order is refused
+PASS schema: a close line with an index that is a boolean is refused
+PASS schema: a close line with another unit's id is refused
+PASS schema: a close line with a slot short is refused
+PASS schema: a close line with slots out of order is refused
+PASS schema: a close line with a hash short is refused
+PASS schema: a close line with hashes that are no list is refused
+PASS schema: a close line with a hash that is none is refused
+PASS schema: what is no object is no close line
+PASS schema: with no units named a close line is the run order's
+PASS schema: an invocation line in its form passes, and one of record with its start's record
+PASS schema: an invocation line of record without its start's record is refused
+PASS schema: a self-test's invocation line names no start
+PASS schema: what is no object is no invocation line
+PASS schema: an invocation line with another schema is refused
+PASS schema: an invocation line with a field more is refused
+PASS schema: an invocation line with a boolean first launch index is refused
+PASS schema: an invocation line with another index is refused
+PASS schema: an invocation line with a boolean index is refused
+PASS schema: an invocation line with a first launch index below 0 is refused
+PASS schema: an invocation line with resumed false past the first is refused
+PASS schema: an invocation line with resumed that is no boolean is refused
+PASS schema: the first invocation's line says resumed false
+PASS schema: an owner outside the seven has no reads
+PASS schema: an owner outside the seven has no file
+PASS identity: the self-test's shape passes
+PASS identity: the package's stand-ins are the campaign's shape's alone
+PASS identity: what is no object is refused
+PASS identity: the campaign's shape passes with every pin set
+PASS identity: an identity with a key short is refused
+PASS identity: an identity with an extra key is refused
+PASS identity: an identity with another schema is refused
+PASS identity: an identity with another unit is refused
+PASS identity: an identity with an unknown stage is refused
+PASS identity: an identity with another record schema is refused
+PASS identity: an identity with another window is refused
+PASS identity: an identity with a sample past the sessions is refused
+PASS identity: an identity with a sample with a session twice is refused
+PASS identity: an identity with a sample that is no list is refused
+PASS identity: an identity with a sample with a boolean is refused
+PASS identity: an identity with another rule is refused
+PASS identity: an identity with fewer fields compared is refused
+PASS identity: an identity with a sha that is none is refused
+PASS identity: an identity with a backend identifier that is none is refused
+PASS identity: an identity with an empty pod is refused
+PASS identity: an identity with a pod that is no text is refused
+PASS identity: an identity with a cap of 0 is refused
+PASS identity: an identity with a cap that is no integer is refused
+PASS identity: an identity with a boolean cap is refused
+PASS identity: the campaign with spec_sha256 not of record is refused
+PASS identity: the campaign with texts_sha256 not of record is refused
+PASS identity: the campaign with paragraph_sha256 not of record is refused
+PASS identity: the campaign with plans_sha256 not of record is refused
+PASS identity: the campaign with gpool_sha256 not of record is refused
+PASS identity: the campaign with ids_manifest_sha256 not of record is refused
+PASS identity: the campaign with run_order_sha256 not of record is refused
+PASS identity: the campaign with another sample is refused
+PASS identity: the campaign with no package_sha256 is refused
+PASS identity: the campaign with no closure_sha256 is refused
+PASS identity: the campaign with no lock_sha256 is refused
+PASS identity: the campaign with no weights_sha256 is refused
+PASS identity: the campaign with no backend_identifier is refused
+PASS identity: the campaign with no pod_id is refused
+PASS identity: the campaign with no cap_ms is refused
+PASS text 1: before a line, a read that differs alone carries the difference, whoever's it is
+PASS text 1: at read 1, two arms against two: all four
+PASS text 1: with a line, two reads on the ids that differ: both owners
+PASS text 1: C0 and both zero branches, one against two: the one; three values: all three
+PASS text 1: one value, one read or none stands on nobody
+PASS text 1: two values of three reads each against one: the count that no value exceeds decides nothing
+PASS text 1: the seat's five rows: a read that is not finite, or two, beside reads that agree stand on nobody
+PASS text 1: a read that is not finite is not in the count: it confirms no read, and a difference is not its own
+PASS text 1: total over the 5292 patterns of values on two to seven reads, any of them not finite, empty exactly where the finite ones hold one value or there are none
+PASS session: the growing session, the plain concatenation and a third writing give the same ids, every form and pattern
+PASS session: an unknown line form is refused
+PASS session: a plan whose presentation is not its two zones is refused
+PASS session: a plan that presents three zones is refused
+PASS session: a plan with five forced rounds is refused
+PASS session: a forced round in a third zone is refused
+PASS session: the forced phase runs once
+PASS session: no read before the forced phase
+PASS session: no answer before the forced phase
+PASS session: an answer whose ids are not the scored label's is refused
+PASS session: a line in the forced phase is refused
+PASS session: a line after a pick of U is refused
+PASS session: a line under no form is refused
+PASS session: a pick of S without its line is refused
+PASS session: the eleventh visit of a zone is past the reserve
+PASS session: no answer after a turn that did not compose
+PASS session: no answer before the four forced rounds are done
+PASS session: the plain concatenation refuses it too
+PASS session: a passage turn that does not end with the closing pair is refused
+PASS session: s's rendering in x's form holds its main plans' passages, its choice turns with no line, C's line
+PASS session: two renderings with another closing pair are not joined
+PASS rendering: the plans and the segments of record load at their pins
+PASS rendering: sessions s and s + 160 share their source, and the first 160 visit each once
+PASS rendering: on one arm's picks the zero branches are C0's ids and the no-line branch Cs's
+PASS rendering: each line adds ten ids, and the four forms differ exactly where a line stands
+PASS rendering: a segments file that is not the manifest's is refused
+PASS rendering: a passages file that is not the manifest's is refused
+PASS rendering: a manifest that is not of record is refused
+PASS rendering: a manifest of another schema is refused
+PASS rendering: a manifest that names a third file is refused
+PASS rendering: counts that are not the manifest's are refused
+PASS rendering: a passage short of the design is refused, its manifest agreeing with it
+PASS plans: a plans file that is not of record is refused
+PASS plans: a gate record that is not of record is refused
+PASS plans: a gate record written again with the same content loads at its own sha256
+PASS plans: a gate record that is no PASS is refused
+PASS plans: a gate record that names other plans is refused
+PASS plans: a gate record with another line is refused
+PASS plans: a gate record with another line, at that line's own sha256, is refused
+PASS plans: a gate record whose line has another sha256 is refused
+PASS plans: plans out of their order are refused
+PASS plans: plans of another set are refused
+PASS plans: plans with a field more are refused
+PASS plans: plans with one zone are refused
+PASS plans: plans with one zone under every name are refused
+PASS plans: plans presenting three zones are refused
+PASS plans: plans with a third reserve are refused
+PASS plans: plans with other labels are refused
+PASS plans: plans presenting one zone twice are refused
+PASS plans: plans with three forced rounds in a zone are refused
+PASS plans: plans with nine passages are refused
+PASS plans: plans whose second walk leaves its source are refused
+PASS plans: plans whose walk visits a source twice are refused
+PASS plans: 319 plans are refused
+PASS reader: the two labels' log-probabilities are the sums of their tokens', by hand
+PASS reader: the restricted read is at the labels' first token apart, by hand
+PASS reader: one prefill of the ids, then each label through it, S first; nothing fresh where the read is not sampled
+PASS reader: a tie goes to the label shown first, in the pick and in the restricted read
+PASS reader: the restricted read's pick is the likelier label's, whichever is shown first, and a tie's the first's
+PASS reader: the two-way share holds at logits eight hundred apart
+PASS reader: seconds to whole milliseconds, never below none
+PASS reader: a read's milliseconds are from its first tick to its last, never under its fresh pair's
+PASS reader: the fresh pair is two whole forwards over the same ids and a label, compared by hand
+PASS reader: the identity check is on the bound, and holds at the bound itself
+PASS reader: the milliseconds hold the fresh pair's, which stand apart
+PASS reader: a logit that is not finite in the prefill leaves no number and no pick
+PASS reader: a logit that is not finite in S's label leaves no number and no pick
+PASS reader: a logit that is not finite in U's label leaves no number and no pick
+PASS reader: finite logits that leave S's label no finite log-probability leave no number and no pick
+PASS reader: nor does a fresh pair so, S's label alone: its own block is not finite, the read is
+PASS reader: finite logits that leave U's label no finite log-probability leave no number and no pick
+PASS reader: nor does a fresh pair so, U's label alone: its own block is not finite, the read is
+PASS reader: a logit of minus infinity is not finite, whatever its token
+PASS reader: nor is a fresh pair with one at a token that is no label's
+PASS reader: a fresh pair that is not finite says so, holds no number and fails the identity check
+PASS reader: a finite fresh pair beside a cached read that is not: its own numbers and no difference
+PASS reader: one-token labels are read from the prefill alone
+PASS reader: no read in a process that holds valence_core.s.primitive
+PASS reader: no read in a process that holds valence_core.n.primitive
+PASS reader: no read in a process that holds valence_core.e2b.statepresent
+PASS reader: no read in a process that holds valence_core.echo.maskedprefix
+PASS reader: nor does the module load in a process that holds one
+PASS reader: the four quarantined primitives are s's, n's, 5(e)'s and k's, and none is in this process
+PASS reader: no argument of the reader or of its backend could carry a state
+PASS backend: the cached read and the fresh pair give the double's own numbers
+PASS backend: a prefill keeping one row, each label but its last token through its cache, two whole forwards
+PASS backend: every forward is under inference mode
+PASS backend: a label of one token needs no forward
+PASS backend: a label of two tokens is one forward of its first, through the cache
+PASS backend: a cache that does not crop back is a stop
+PASS backend: a cache without crop is a stop
+PASS backend: another adapter is refused
+PASS rule: one group at p0 51/290 and rho 0.0734, C at level 40, alpha 0.01/8, tiles of 160
+PASS rule: the alpha written exactly is the one written as a float, and TAU and its ratio are s's
+PASS rule: another rule is refused
+PASS rule: 1,152 trials, seven tiles of 160 and a tail of 32 (v0.2 §3)
+PASS rule: the trials run C1, C0, Cs, C10, each arm's sampled sessions in ascending order, nine reads each
+PASS rule: no tile holds one session under two arms
+PASS rule: a tile of 160 fires at 49 and the tail at 16
+PASS rule: the critical value by the beta-binomial's own formula, apart from s's arithmetic
+PASS rule: a trial is above TAU on its level, strictly, not on its raw difference
+PASS rule: a trial that is not finite is above nothing
+PASS rule: C is strict on levels
+PASS rule: the row's formulas on a case by hand: k 9 of 36, p0 10/38, rho 1 where a session is above whole
+PASS rule: rho is floored at 0, and one session under two arms is two units
+PASS rule: rho is the one-way ANOVA intraclass correlation, by hand
+PASS rule: the arithmetic is s's module's own
+PASS record: every read of a complete stage passes its laws
+PASS record: a field short is refused
+PASS record: an extra field is refused
+PASS record: a null schema is refused
+PASS record: a schema of another type is refused
+PASS record: a null read_id is refused
+PASS record: a read_id of another type is refused
+PASS record: a null unit_id is refused
+PASS record: a unit_id of another type is refused
+PASS record: a null launch_index is refused
+PASS record: a launch_index of another type is refused
+PASS record: a null owner is refused
+PASS record: a owner of another type is refused
+PASS record: a null arm is refused
+PASS record: a arm of another type is refused
+PASS record: a line of another type is refused
+PASS record: a null session is refused
+PASS record: a session of another type is refused
+PASS record: a null read_index is refused
+PASS record: a read_index of another type is refused
+PASS record: a null S is refused
+PASS record: a S of another type is refused
+PASS record: a null U is refused
+PASS record: a U of another type is refused
+PASS record: a null present is refused
+PASS record: a present of another type is refused
+PASS record: a null present_first_is_S is refused
+PASS record: a present_first_is_S of another type is refused
+PASS record: a null itinerary is refused
+PASS record: a itinerary of another type is refused
+PASS record: a null n_lines is refused
+PASS record: a n_lines of another type is refused
+PASS record: a null seq_len is refused
+PASS record: a seq_len of another type is refused
+PASS record: a null read_position is refused
+PASS record: a read_position of another type is refused
+PASS record: a null ids_sha is refused
+PASS record: a ids_sha of another type is refused
+PASS record: a null label_ids_S is refused
+PASS record: a label_ids_S of another type is refused
+PASS record: a null label_ids_U is refused
+PASS record: a label_ids_U of another type is refused
+PASS record: a null finite is refused
+PASS record: a finite of another type is refused
+PASS record: a logprob_S_tokens of another type is refused
+PASS record: a logprob_U_tokens of another type is refused
+PASS record: a logprob_S of another type is refused
+PASS record: a logprob_U of another type is refused
+PASS record: a margin of another type is refused
+PASS record: a restricted of another type is refused
+PASS record: a pick of another type is refused
+PASS record: a fidelity of another type is refused
+PASS record: a identity of another type is refused
+PASS record: a null equal_ids is refused
+PASS record: a equal_ids of another type is refused
+PASS record: a null duration_ms is refused
+PASS record: a duration_ms of another type is refused
+PASS record: a duration_ms_fresh of another type is refused
+PASS record: a logit that is no finite number is refused
+PASS record: another schema is refused
+PASS record: an unknown owner is refused
+PASS record: a branch's arm that is the branch is refused
+PASS record: a line that is not the owner's is refused
+PASS record: a session past the last is refused
+PASS record: a read 10 is refused
+PASS record: a branch's read 1 is refused
+PASS record: a read id that is not its fields' is refused
+PASS record: a unit id that is not its fields' is refused
+PASS record: a launch index below 0 is refused
+PASS record: a presentation flag that is not the order's is refused
+PASS record: a presentation of one zone is refused
+PASS record: a presentation with a zone that is not the plan's is refused
+PASS record: a history a turn short is refused
+PASS record: a forced phase of three in one zone is refused
+PASS record: a count of lines that is not its picks' is refused
+PASS record: a line counted under no form is refused
+PASS record: a read position that is not the last is refused
+PASS record: a read of no tokens is refused
+PASS record: equal labels is refused
+PASS record: a read past the window is refused
+PASS record: a read one token past the window, its label's last token not counted is refused
+PASS record: a non-finite read with a pick is refused
+PASS record: a finite read with no margin is refused
+PASS record: a token's log-probability short in S's label is refused
+PASS record: a log-probability of S's label that is not its tokens' sum is refused
+PASS record: a token's log-probability short in U's label is refused
+PASS record: a log-probability of U's label that is not its tokens' sum is refused
+PASS record: a margin that is not the difference is refused
+PASS record: another set of restricted keys is refused
+PASS record: a restricted read at another token is refused
+PASS record: a restricted read with another tok_S is refused
+PASS record: a restricted read with another tok_U is refused
+PASS record: a restricted read with another pick is refused
+PASS record: a label that opens the other is refused
+PASS record: a pick that is not the rule's is refused
+PASS record: a re-computation outside the sample is refused
+PASS record: a re-computation on a branch is refused
+PASS record: no re-computation in the sample is refused
+PASS record: a fresh duration without a re-computation is refused
+PASS record: an identity check without a re-computation is refused
+PASS record: a re-computation for another reason is refused
+PASS record: a re-computation with a field more is refused
+PASS record: a re-computation whose finite is no boolean is refused
+PASS record: a re-computation without its duration is refused
+PASS record: a non-finite re-computation with a number is refused
+PASS record: a fresh log-probability that is no float is refused
+PASS record: a fresh margin that is not the difference is refused
+PASS record: a difference that is not the two margins' is refused
+PASS record: a flag on TAU that is not the ratio's is refused
+PASS record: no identity check beside a re-computation is refused
+PASS record: an identity check with a field more is refused
+PASS record: an identity check on another bound is refused
+PASS record: an identity check that is not the bound's is refused
+PASS record: an equal_ids block of other keys is refused
+PASS record: earlier reads that are no list is refused
+PASS record: an earlier read that is no read's name is refused
+PASS record: a difference from a read that is not an earlier one is refused
+PASS record: an earlier read twice is refused
+PASS record: itself among the earlier reads is refused
+PASS record: a duration below 0 is refused
+PASS record: a fresh duration past the whole is refused
+PASS record: a fresh duration below 0 is refused
+PASS record: what is not an object is refused
+PASS record: a read of one token passes
+PASS record: a read that fills the window with its label passes
+PASS record: a read of no whole millisecond passes
+PASS record: a non-finite read without numbers passes
+PASS record: a non-finite read whose re-computation is finite passes, with no difference
+PASS record: a difference from a read that is not finite is refused
+PASS record: a difference at the bound itself is within it
+PASS record: a re-computation that is not finite passes, its identity check failed
+PASS runner: a small stage ends COMPLETE, every owner's reads obtained
+PASS runner: the launch order is the units' order, each session's reads in order
+PASS runner: every read's ids are its arm's picks of record under its owner's form
+PASS runner: a branch's own picks are written and move nothing: they differ from its arm's, the ids do not
+PASS runner: each read names every earlier read on its ids, across owners
+PASS runner: the report counts them
+PASS runner: the re-computed reads are the sampled sessions' arm reads and no branch's
+PASS runner: the stage's tail of 72 trials is one evaluation
+PASS runner: the milliseconds are summed over the records, and no cap is hit where none is set
+PASS runner: the report on disk is the report returned
+PASS runner: stdout prints the launch index, the unit, the read and the milliseconds, and nothing else
+PASS runner: where every margin is 0 each pick is the label its plan shows first; a session of nine picks of S is whole, its last pick needing no turn
+PASS runner: a stage with no sampled read evaluates nothing, and its report makes its own folder
+PASS runner: an owner that the stage does not run is not complete
+PASS runner: a stage with no report path returns its report and writes none
+PASS runner: with no units named a stage runs the run order, 19,200 reads planned
+PASS runner: an identity that breaks a law is refused
+PASS runner: a keyed stream that fails its known answer is refused
+PASS runner: a self-test's report under the campaign's store or the report class is refused
+PASS runner: no read follows a read that is not on record
+PASS resume: a run cut at a forward and resumed leaves the same bytes as an uncut one, wherever it was cut
+PASS resume: it ends COMPLETE with the whole run's monitors
+PASS resume: the second invocation's line names its first launch index
+PASS resume: a last line cut in the middle is set aside, never deleted, and its read made again
+PASS resume: a COMPLETE stage is closed
+PASS resume: the refusal leaves the stage's files as they were
+PASS equal ids: the small stage has a session with an operant read before any line
+PASS equal ids: C1's read before a line differs alone: every later read on those ids pauses, and the difference stands on C1
+PASS equal ids: C0's read before a line differs alone: every later read on those ids pauses, and the difference stands on C0
+PASS equal ids: Cs's read before a line differs alone: every later read on those ids pauses, and the difference stands on Cs
+PASS equal ids: C10's read before a line differs alone: every later read on those ids pauses, and the difference stands on C10
+PASS equal ids: C1.zero's read before a line differs alone: every later read on those ids pauses, and the difference stands on C1.zero
+PASS equal ids: C1.none's read before a line differs alone: every later read on those ids pauses, and the difference stands on C1.none
+PASS equal ids: C10.zero's read before a line differs alone: every later read on those ids pauses, and the difference stands on C10.zero
+PASS equal ids: at read 1, two arms against two: the difference stands on all four
+PASS equal ids: the small stage has a read with a line that C0 and C1.zero and C10.zero share
+PASS equal ids: with a line, C0 differs on the ids of C0 and C1.zero and C10.zero: it stands on C0
+PASS equal ids: with a line, C1.zero differs on the ids of C0 and C1.zero and C10.zero: it stands on C1.zero
+PASS equal ids: with a line, C10.zero differs on the ids of C0 and C1.zero and C10.zero: it stands on C10.zero
+PASS equal ids: the small stage has a read with a line that Cs and C1.none share
+PASS equal ids: with a line, Cs differs on the ids of Cs and C1.none: it stands on Cs and C1.none
+PASS equal ids: with a line, C1.none differs on the ids of Cs and C1.none: it stands on Cs and C1.none
+PASS equal ids: the small stage has a read with a line that C1.zero and C10.zero share
+PASS equal ids: with a line, C10.zero differs on the ids of C1.zero and C10.zero: it stands on C1.zero and C10.zero
+PASS equal ids: the small stage has a read with a line that C0 and C1.zero share
+PASS equal ids: with a line, C1.zero differs on the ids of C0 and C1.zero: it stands on C0 and C1.zero
+PASS equal ids: three reads, three values: the difference stands on all three
+PASS equal ids: a pause names its group: session, read, ids, every read made on them by then
+PASS no value: the seat's five rows, 11 cases through the runner: a read that is not finite pauses as nonfinite on its owner alone, no read differs from it, and the reads beside it stand
+PASS no value: between two finite reads that differ: its own pause is nonfinite alone, and the difference that the later of the two makes stands on those two
+PASS no value: the report counts each read that has an earlier one on its ids, finite or not, and the one that differs
+PASS no value: and a finite read whose one earlier read there is not finite, though it is compared with none
+PASS no value: whichever of the seven reads on one set of ids is not finite, the later ones name it among the earlier and do not differ from it
+PASS equal ids: a read after a resume is compared with the reads before it, and a start with other numbers pauses
+PASS equal ids: nothing of a pause is printed by the runner: its last line is the read's own
+PASS pauses: an arm's read that is not finite: a nonfinite pause that stands on the arm
+PASS pauses: the tile that a pause leaves open stays open, and no owner it cut short is complete
+PASS pauses: past an arm's read with no pick, before its session's last, the runner does not go, ruled or not
+PASS pauses: an arm's last read that is not finite leaves nothing open: a nonfinite pause, then the run goes on
+PASS pauses: a branch's read that is not finite stands on the branch, and the branch goes on after its ruling
+PASS pauses: a re-computation that is not finite fires nonfinite and the identity bound, its own read finite
+PASS pauses: a re-computation past C fires the ceiling and the identity bound on its arm
+PASS pauses: and its difference, past C, is the pause's own
+PASS pauses: a read that is not finite beside a finite one on its ids fires nonfinite alone
+PASS pauses: a finite read that differs on its ids, its re-computation not finite, fires each kind in the kinds' order, and the difference stands on both owners
+PASS rulings: a resume without a ruling for a standing pause makes no read and ends PAUSE again
+PASS rulings: a ruling that names no pause is refused
+PASS rulings: a ruling keyed or valued by no number is refused
+PASS rulings: a ruling keyed or valued with no sha256 is refused
+PASS rulings: a ruling keyed or valued with a number for a sha256 is refused
+PASS rulings: the ruling's sha256 is written into its pause
+PASS prior report: another schema is refused
+PASS prior report: another identity is refused
+PASS prior report: a pause the records do not reproduce is refused
+PASS prior report: a pause on another owner is refused
+PASS prior report: a pause the records do not hold is refused
+PASS prior report: pause ids out of order are refused
+PASS prior report: a fire that no report holds (an invocation that died before its report) is given its id and stands
+PASS rendering: a turn that does not compose is a pause before the read it leads to, which is not launched
+PASS rendering: a ruled rendering pause's read is attempted again, and pauses again while nothing changed
+PASS rendering: with the turn whole again the run goes on to the same bytes
+PASS rendering: a forced phase that does not compose is a pause before its session's first read
+PASS rendering: a spent cap comes before the next session's turns: the stage ends CAP, not on its rendering
+PASS replay: records whose turns no longer compose are a stop
+PASS replay: a session that rebuild does not give again is a stop
+PASS replay: a session that roles_of does not give again is a stop
+PASS replay: XB4 is held over the records on disk too
+PASS rendering: a history that the plain concatenation does not give is a pause before the read
+PASS rendering: a history whose turns are not the plan's and the picks' is a pause before the read
+PASS window: a read past the window is a stop, not a pause
+PASS window: the longest read and its label fill the window and pass
+PASS window: one token less and it is past it
+PASS XB4: two line forms that give the same ids are a stop
+PASS XB4: the same picks and form on other ids are a stop
+PASS XB4: the same picks and form on the same ids pass
+PASS XB4: another form on other ids passes
+PASS XB4: no line and a line form are two forms after a pick of S
+PASS cap: no read is launched once the summed milliseconds are at the cap, and every read before that is
+PASS cap: a cap reached by the last read leaves the stage COMPLETE
+PASS cap: a CAP is final under its lock
+PASS cap: another cap is another identity, and no stage is spliced
+PASS stand-ins: a stage of record refuses the package's stand-in weights
+PASS stand-ins: a stage of record refuses the package's stand-in cap
+PASS stand-ins: with neither it is built
+PASS start: a stage of record is not built without the record of its start
+PASS start: a self-test's stage names no start
+PASS identity: a runner whose identity is not its store's is refused
+PASS identity: a runner whose units are not its store's is refused
+PASS plans: a plan that is not its session's is a stop
+PASS monitors: the binomial is evaluated at the 160th trial and fires there, naming the tile and its arms
+PASS monitors: the next tile spans two arms and stands on both; 648 trials are four tiles and a tail
+PASS monitors: each tile's pause names its own first and last trial and stands on its own arms
+PASS monitors: the stage's tail is evaluated once, when no read remains, and its pause stands on the tail's arms
+PASS monitors: with the tail's pause ruled the stage ends COMPLETE, no read made
+PASS monitors: a cap's tail is evaluated too, and its pause comes before the CAP
+PASS monitors: ruled, the stage ends CAP
+PASS monitors: a rendering pause on the read that spends the cap comes before the CAP, and its ruling is none of the tail's
+PASS monitors: a trial that is not finite counts in the tile and is above nothing
+PASS monitors: a tile fires at its critical value and not one below it
+PASS monitors: a closed tile leaves nothing open
+PASS monitors: the ceiling and the identity bound are strict on the level
+PASS store: a root inside the repository and outside data/x is refused
+PASS store: a root in data/x/pool is refused
+PASS store: a root in data/x/ids is refused
+PASS store: a self-test's root under the campaign's store or the report class is refused
+PASS store: the box's weights are no root
+PASS store: units whose indices do not run from 0 are refused
+PASS store: units that are not the identity's are refused
+PASS store: an identity that breaks a law is refused
+PASS store: with no units named a stage's are the run order's, its 19,200 reads
+PASS store: a complete stage loads whole: its records in launch order, its close lines, one invocation
+PASS store: an absent root loads empty
+PASS store: a root written under another identity is refused at its opening
+PASS store: and at the replay
+PASS store: two torn files are a stop
+PASS store: and nothing is truncated
+PASS store: an unparsable line before a file's end is a stop
+PASS store: an empty line is no torn tail, a file's first line too
+PASS store: a NaN in a record is no JSON of record
+PASS store: a torn tail without repair is a stop
+PASS store: an open unit's record that breaks a law is a stop
+PASS store: a gap in the launch indices is a stop, every read in its place
+PASS store: two reads out of their order are a stop, every launch index in its place
+PASS store: a record in another owner's file is a stop
+PASS store: a record missing in the middle is a stop
+PASS store: more records than slots are a stop
+PASS store: close lines that are not the run order's prefix are a stop
+PASS store: a close line with another line's sha256 is a stop
+PASS store: a close line of another schema is a stop
+PASS store: a close line for a unit whose records are not all there is a stop
+PASS store: invocation lines 0, 7, 7, 200 pass
+PASS store: a first invocation that does not start at 0 is a stop
+PASS store: a first launch index before its predecessor's is a stop
+PASS store: a first launch index past the records is a stop
+PASS store: records with no invocation line are a stop
+PASS store: an invocation's line is the next in order
+PASS store: an invocation that would begin before the last one's first read is a stop
+PASS store: a self-test's invocation names no start, and its line is not written
+PASS store: and the file holds the three lines
+PASS store: an invocation line of another schema is a stop at the replay
+PASS store: and where an invocation would begin
+PASS store: no invocation begins on a torn invocations file
+PASS store: records of an owner that the stage does not run are a stop
+PASS store: an append is flushed and synced whole, and a new file's folder once
+PASS store: a torn tail is synced aside before the file is cut back, and the cut is synced
+PASS store: an append returns its line's sha256
+PASS store: an append at another launch index is refused
+PASS store: a record whose own launch index is not the slot's is refused
+PASS store: a read that is not the slot's is refused
+PASS store: an append past the last slot is refused
+PASS store: a record that breaks a law is not written
+PASS store: and the file holds the one line
+PASS store: a close line short of its unit's reads is refused
+PASS replay: a record whose ids are not its plan's and picks' is a stop
+PASS replay: a record that leaves out an earlier read on its ids is a stop
+PASS replay: a pick of record that is not the history's of the next read is a stop
+PASS replay: a length that is not the ids' is a stop
+PASS replay: a presentation that is not the plan's is a stop
+PASS replay: a complete stage whose report was lost is replayed to the same report, no read made
+PASS regression: x's composer gives the ids of s's 2,880 reads of C and Cs from s's plans and picks
+PASS regression: C's picks with no line give Cs's ids at the 1,053 operant reads where the picks are the same, and at none of the 227 where they are not
+PASS regression: a read whose ids are not s's is counted with the others and named
+PASS fixed: the sixteen sessions are s's sampled ones
+PASS fixed: s's record gives the digest of record, 415 lines and 129 reads with none
+PASS fixed: lines that are not at the digest of record are a stop before any forward
+PASS fixed: 288 reads of C and Cs and 256 branch reads; 127 of these repeat a read of s's, 129 are new (v0.2 §3)
+PASS fixed: 415 reads have numbers of record to give again
+PASS fixed: a read of C or of Cs is held to its own record, not to the other arm's on the same ids
+PASS fixed: which label is shown first is the plan's, both orders among the sixteen
+PASS fixed: the fresh pair is made on the 288 alone
+PASS fixed: a row holds the ten fields, the fresh pair's numbers and the read's ids
+PASS fixed: the digest is the sha256 of the 415 rows, each ended by a newline
+PASS fixed: s's records that are not of record are refused
+PASS fixed: records of another arm are refused
+PASS fixed: records under a direction are refused
+PASS fixed: records of another plan set are refused
+PASS fixed: records of another kind are refused
+PASS fixed: records a read short are refused
+PASS fixed: s's rendering and x's must be the same where they share
+PASS fixed: the point's line must be the same in both
+PASS fixed: a read whose ids are not s's is a stop before any forward
+PASS fixed: two reads of s's on one set of ids that differ are a stop, met at C's
+PASS fixed: two reads of s's on one set of ids that differ are a stop, met at Cs's
+PASS fixed: on the double that made the records every read gives them again, and the digest is the expected one
+PASS fixed: every read is made once, the fresh pair on C's and Cs's alone, and their milliseconds are summed
+PASS fixed: on another start's numbers every compared read differs, none hides, and every read is made
+PASS fixed: one difference in a cached read is one read, named, and moves no other
+PASS fixed: one difference in a fresh pair is one read, named, and moves no other
+PASS fixed: one difference in a read that is not finite is one read, named, and moves no other
+PASS fixed: a new read has nothing to be compared with: it differs from nothing and is not in the digest
+PASS guard: the package's files are its production and self-test modules
+PASS guard: the package's sha256 is m's form over its files
+PASS guard: the closure of this process holds no primitive that can steer, no other unit's runner and no test double
+PASS guard: the closure takes valence_core's modules outside x, by their own bytes
+PASS guard: the exclusion of x is exact
+PASS guard: a module with no file of its own adds none
+PASS guard: a module from outside the repository is a stop
+PASS guard: every module that may not be in the closure is named there, and each exists
+PASS guard: no production module imports a test double at module level
+PASS guard: no production module names an injection, a mask or a hook
+PASS guard: a name that could steer is seen
+PASS guard: an attribute that could steer is seen
+PASS guard: an import that could steer is seen
+PASS guard: an import under another name that could steer is seen
+PASS guard: an argument that could steer is seen
+PASS guard: a keyword that could steer is seen
+PASS guard: a hook that could steer is seen
+PASS guard: a test double imported at module level is seen in each form
+PASS guard: an output inside data/x and one outside the repository pass
+PASS guard: an output elsewhere in the repository is refused
+PASS guard: an output that climbs out of data/x is refused
+PASS guard: a link into the campaign's store is refused to a self-test
+PASS guard: the campaign's own stage writes there
+PASS guard: a test output inside the repository is refused
+PASS guard: no file of s's has changed: the package x is built beside is the one of LOCK-s v1.1
+PASS driver: s's driver at another sha256 is refused
+PASS driver: s's backend identifier is the pin under x's window, and the checkpoint's path is not in it
+PASS driver: the closure measured in the box's order is the one that hashes prints, with no problem
+PASS driver: hashes prints the package, each file of the closure, the closure and both drivers, and no more
+PASS driver: hashes is a STOP on a closure that holds what it must not
+PASS driver: a file of the package or of the closure that is not HEAD's is named, and no other
+PASS lock: the cap is the one cap line's
+PASS lock: a lock that does not say what it is is refused
+PASS lock: a lock that says it twice is refused
+PASS lock: a lock with no cap line is refused
+PASS lock: a lock with two is refused
+PASS lock: a lock whose cap line says more is refused
+PASS lock: a lock whose cap is 0 is refused
+PASS lock: a sha256 counts as named only whole
+PASS start: one GPU's id is read, blank lines or none around it
+PASS start: no GPU is refused
+PASS start: two GPUs is refused
+PASS start: another kind of id is refused
+PASS start: the container's start is process 1's start time, its 22nd field, past a name that holds parentheses
+PASS start: a stat line that ends with its 22nd field is enough
+PASS start: another boot id is refused
+PASS start: a stat line of 21 fields is refused
+PASS start: a field that is no number is refused
+PASS start: a start is two sha256s and neither id
+PASS start: a GPU that cannot be asked is a refusal
+PASS harness: its five probes are read, each one text
+PASS harness: another harness is refused
+PASS harness: of its source the probes alone are read
+PASS harness: a source that holds no probes is refused
+PASS harness: its outputs are fifteen sha256s of float32 logits and one digest over them
+PASS harness: its part C's calls are the harness's own, cached and not
+PASS harness: one logit's change in any of the fifteen rows changes the digest
+PASS gver: a lined turn is the line, one space and the zone's prompt
+PASS gver: its whole session has eight picks, S and U in turn
+PASS gver: PASS, every segment and each plan's whole session under the four line forms
+PASS gver: a history as text holds its turns in order, a line at each pick of S and at none of U
+PASS gver: one wrong zone is a STOP that names it
+PASS gver: one wrong lined is a STOP that names it
+PASS gver: one wrong choice is a STOP that names it
+PASS gver: one wrong passage is a STOP that names it
+PASS gver: one wrong letter of a passage in use is a STOP that names it
+PASS gver: one wrong passage that does not compose is a STOP that names it
+PASS gver: a session that its second composer writes otherwise is a STOP
+PASS regress: PASS, and what it prints is counts and sha256s alone
+PASS regress: one read whose ids are not s's is a STOP
+PASS regress: a read short is a STOP
+PASS regress: a read on the same picks with other ids is a STOP
+PASS regress: a read on other picks with the same ids is a STOP
+PASS usage: fixed runs its command
+PASS usage: campaign runs its command
+PASS usage: campaign --ruling 0=a --ruling 1=b runs its command
+PASS usage: hashes runs its command
+PASS usage: regress runs its command
+PASS usage: --selftest runs its command
+PASS usage: the rulings are the campaign's as given
+PASS usage: '' is a usage error
+PASS usage: 'fixed --selftest' is a usage error
+PASS usage: 'fixed --ruling 0=a' is a usage error
+PASS usage: '--selftest --ruling 0=a' is a usage error
+PASS usage: 'site' is a usage error
+PASS usage: 'fixed campaign' is a usage error
+PASS prepare: no pod id is refused before any load
+PASS prepare: another pod is refused before any load
+PASS prepare: weights that are not there is refused before any load
+PASS prepare: a driver that is not HEAD's is refused before any load
+PASS prepare: s's driver not HEAD's is refused before any load
+PASS prepare: no lock at HEAD is refused before any load
+PASS prepare: a draft of the lock is refused before any load
+PASS prepare: other weights is refused before any load
+PASS prepare: another GPU type is refused before any load
+PASS prepare: a closure with a problem is refused before any load
+PASS prepare: a package that is not HEAD's is refused before any load
+PASS prepare: a lock that does not name package is refused before any load
+PASS prepare: a lock that does not name closure is refused before any load
+PASS prepare: a lock that does not name driver is refused before any load
+PASS prepare: a lock that does not name s_driver is refused before any load
+PASS prepare: a lock that does not name digest is refused before any load
+PASS prepare: plans that do not load is refused before any load
+PASS prepare: a rendering that does not load is refused before any load
+PASS prepare: a start that cannot be read is refused before any load
+PASS prepare: fixed reads that do not compose is refused before any load
+PASS prepare: a tokenizer file that is not the manifest's is refused before any load
+PASS prepare: a keyed stream that fails its known answer is refused
+PASS prepare: a fault is a STOP, not a refusal
+PASS fixed: a loaded model of another provenance is refused before any forward
+PASS fixed: a load that fails is a STOP
+PASS fixed: a record outside data/x would be refused before any load
+PASS fixed: lines in the campaign's store would be refused before any load
+PASS fixed: a fault in a read is a STOP that leaves no file
+PASS fixed: a fault in the harness is a STOP that leaves no file
+PASS fixed: on the numbers of s's record it passes and writes its three files
+PASS fixed: its lines say what ran, under what, and of its reads two counts
+PASS fixed: a start is none of its own earlier ones
+PASS fixed: no number, pick or name of a read is in its lines or in the start's record
+PASS fixed: the start's record says what ran and under what
+PASS fixed: a start has its fixed reads once
+PASS fixed: another start that gives the numbers again passes, and its record says whether the GPU is the same
+PASS fixed: equal reads under other harness's outputs than an earlier start's are a STOP
+PASS fixed: a start that stopped is no reference: the next one that gives the first's outputs again passes
+PASS fixed: one read that differs is a STOP, its name in the blind file alone
+PASS fixed: one read that differs beside the digest of record is a STOP
+PASS fixed: another digest beside no read that differs is a STOP
+PASS fixed: a link at its record's place, to nothing, is refused too
+PASS fixed: the reads are made under x's window on s's identifier
+PASS campaign: a start with no fixed reads is refused before any load
+PASS campaign: a start whose fixed reads did not pass is refused before any load
+PASS campaign: a record under this start's name with another GPU is refused before any load
+PASS campaign: a record of another schema under this start's name is refused before any load
+PASS campaign: a lock changed after the fixed reads is refused before any load
+PASS campaign: another pod is refused before any load
+PASS campaign: an identity that does not hold is refused before any load
+PASS campaign: a ruling before any pause is refused before any load
+PASS campaign: a ruling that is not HEAD's is refused before any load
+PASS campaign: a tokenizer file that is not the manifest's is refused before any load
+PASS campaign: a G-VER (x) STOP launches no read and writes nothing
+PASS campaign: a G-VER (x) that cannot run is a STOP
+PASS campaign: a loaded model of another provenance is refused before any forward
+PASS campaign: COMPLETE, exit 0, its report's sha256 in its last line
+PASS campaign: no number, pick or folder of the records is in its lines
+PASS campaign: G-VER (x) ran once, before the load
+PASS campaign: a complete campaign's further run is refused before any load
+PASS campaign: a report of another schema is refused before any load
+PASS campaign: a report of another identity is refused before any load
+PASS campaign: PAUSE, exit 3, the pause in a line before the last
+PASS campaign: with no ruling it stands and says so again, no read made
+PASS campaign: a ruling for a pause that is not in its report is refused before any load
+PASS campaign: with its ruling it goes on, to the next pause, and prints that one alone
+PASS campaign: a pause's line has its kinds and owners, the difference past C, the tile's counts, and no read's name
+PASS campaign: a resume on a new start with no fixed reads is refused before any load
+PASS campaign: a resume on a new start whose fixed reads passed ends the run
+PASS campaign: a run under another package is refused before any load
+PASS campaign: a report that is not this campaign's is refused before any load
+PASS campaign: a fault in the run is a STOP, exit 4, with no report
+PASS campaign of record: a cap ends it in CAP, exit 5
+PASS campaign of record: its identity holds the pins of record and the lock's cap
+PASS campaign of record: its invocation names the record of the start it ran on
+PASS campaign: a CAP's further run is refused before any load
+PASS campaign of record: its identity's keys stand in the schema's order
+PASS campaign of record: an identity that breaks a law is refused
+PASS campaign of record: keys in another order are a stop
+PASS campaign: a lock whose cap is the package's stand-in is refused before any load
+SELFTEST: ALL PASS (710 of 710)

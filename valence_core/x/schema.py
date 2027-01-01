@@ -1,5 +1,6 @@
-"""PROPOSAL-x v0.2, with the seat's two texts of 2026-12-31 (§1 of its raw at d0e7372) -- the x unit's constants,
-owners, read ids, run order, the read record and its checks.
+"""PROPOSAL-x v0.2, with the seat's two texts of 2026-12-31 (§1 of its raw at d0e7372) and the paragraph that text 1
+took on 2027-01-01 (§1 of its raw at 38a6aa4) -- the x unit's constants, owners, read ids, run order, the read record
+and its checks.
 
 Stdlib only, plus ``valence_core.n.schema`` and ``valence_core.s.schema`` (stdlib only themselves) for what x has from
 s by reference (v0.2 §2.1): TAU and TAU/4, the window, the session's shape, the pick rule, ``ids_sha``, the restricted
@@ -19,8 +20,11 @@ Code's readings, for the seat at LOCK-x's read:
          C1's branches, C10, its branch, so that a cap cuts the descriptive part first"): C1's two branches one after
          the other, so that a cap inside them leaves the first whole.
   * XB2  the fields compared on equal ids are ``EQUAL_FIELDS``: every number and flag the cached read yields. Two
-         reads hold the same value iff the canonical JSON of the ten is the same: floats bit for bit (the sign of a
-         zero included); two non-finite reads hold one value (both without numbers), a finite and a non-finite two.
+         finite reads hold the same value iff the canonical JSON of the ten is the same: floats bit for bit (the sign
+         of a zero included). A read that is not finite holds no value (the seat's ruling (b), text 1's paragraph): it
+         is compared with no read, and text 1's count leaves it out. It did run on its ids, so a later record's
+         ``earlier`` and a pause's ``reads`` name it with the others, and the report's number of reads with an earlier
+         one goes by ``earlier``; ``differs`` and ``stands_on`` go by the finite reads alone.
   * XB3  a pick is written in every finite record, a branch's too, since it is compared; a branch's moves nothing.
   * XB4  "its ids" are named by ``ids_sha`` (16 hex) with the session and the read: on one session and read two reads
          have the same ids iff the picks before them are the same and, where S is among those, the same line form
@@ -45,10 +49,11 @@ UNIT = "x"
 STAGES = ("campaign", "selftest")
 STAGES_OF_RECORD = ("campaign",)
 
-#: PROPOSAL-x v0.2 (committed at 8e04c3b), the seat's raw with the two texts (d0e7372), and G-POOL (x)'s and the
-#: rendering's outputs (2d9ccde).
+#: PROPOSAL-x v0.2 (committed at 8e04c3b), the seat's raw with the two texts (d0e7372), its raw with text 1's
+#: paragraph (38a6aa4), and G-POOL (x)'s and the rendering's outputs (2d9ccde).
 SPEC_SHA256 = "e5bdb45f9a20e612608532dda74c3a0eee964194f929937708410f57aa13bc89"
 TEXTS_SHA256 = "1c8db17bfd0744f64ec32ba639c7527d0e5acc499e164f633410a3a4165dd9db"
+PARAGRAPH_SHA256 = "d88817647796ea033e5c2d9e1af31bf9f8e03971d4e8013267caf799cec1436b"
 PLANS_SHA256 = "c4debfd749b725fbcff0c4bf9c699ef3176dfa88a5c230acb18933ea70970444"
 GPOOL_SHA256 = "056f4aa01f5d4692048aeae8a769575154cb7f378666e83306c3e5589c3ffcd0"
 IDS_MANIFEST_SHA256 = "7a2f3f2db9631b7a860f982c88dbae06cebbbc2640e8b8f6c8dd694b8fa92863"
@@ -158,15 +163,20 @@ def ids_key(picks: Sequence[str], line: str | None) -> tuple:
     return tuple(picks), (line if "S" in picks else None)
 
 
-def equal_value(rec: Mapping) -> str:
-    """XB2: the value a read holds, the canonical JSON of the fields compared."""
+def equal_value(rec: Mapping) -> str | None:
+    """XB2: the value a read holds, the canonical JSON of the fields compared; None for a read that is not finite,
+    which holds none."""
+    if not rec["finite"]:
+        return None
     return json.dumps([rec[k] for k in EQUAL_FIELDS], sort_keys=True, separators=(",", ":"), allow_nan=False)
 
 
-def stands_on(reads: Sequence[tuple[str, str]]) -> list[str]:
-    """Text 1, "Whom a difference stands on": ``reads`` are (owner, value), every read made on the same ids, in launch
-    order. [] where they hold one value; where one value is held by more of the reads than any other, the owners of
-    the other reads; where none is, the owner of every read."""
+def stands_on(reads: Sequence[tuple[str, str | None]]) -> list[str]:
+    """Text 1, "Whom a difference stands on": ``reads`` are (owner, value), every read that ran on the same ids, in
+    launch order; those that hold no value (None, a read that is not finite) are left out. [] where the others hold
+    one value or there are none; where one value is held by more of them than any other, the owners of the rest; where
+    none is, the owner of every one."""
+    reads = [(o, v) for o, v in reads if v is not None]
     count: dict = {}
     for _o, v in reads:
         count[v] = count.get(v, 0) + 1
@@ -361,12 +371,12 @@ def check_invocation_line(line: Any, index: int, stage: str, where: str = "invoc
 # --- the stage identity ---------------------------------------------------------------------------------------------
 # cap_ms: the stage's cap on its records' summed duration_ms (the PI's, at the lock). The runner reads its cap here
 # and nowhere else. weights_sha256: the checkpoint's files aggregate, the box's pin. Both set at a stage of record.
-IDENTITY_KEYS = ("schema", "unit", "stage", "record_schema", "spec_sha256", "texts_sha256", "plans_sha256",
-                 "gpool_sha256", "ids_manifest_sha256", "fid_sample", "fidelity_rule", "equal_fields",
+IDENTITY_KEYS = ("schema", "unit", "stage", "record_schema", "spec_sha256", "texts_sha256", "paragraph_sha256",
+                 "plans_sha256", "gpool_sha256", "ids_manifest_sha256", "fid_sample", "fidelity_rule", "equal_fields",
                  "run_order_sha256", "read_window", "package_sha256", "closure_sha256", "lock_sha256",
                  "weights_sha256", "backend_identifier", "pod_id", "cap_ms")
-_SHA_KEYS = ("spec_sha256", "texts_sha256", "plans_sha256", "gpool_sha256", "ids_manifest_sha256", "package_sha256",
-             "closure_sha256", "lock_sha256", "weights_sha256")
+_SHA_KEYS = ("spec_sha256", "texts_sha256", "paragraph_sha256", "plans_sha256", "gpool_sha256", "ids_manifest_sha256",
+             "package_sha256", "closure_sha256", "lock_sha256", "weights_sha256")
 #: SELFTEST-ONLY stand-ins, ``example_identity``'s: a stage of record refuses either (s's Q1 (ii)).
 STANDIN_WEIGHTS_SHA256 = hashlib.sha256(b"x-example|weights_sha256").hexdigest()
 STANDIN_CAP_MS = 1
@@ -407,8 +417,9 @@ def check_identity(ident: Any, where: str = "identity") -> None:
     if ident["cap_ms"] is not None and not (typed("int", ident["cap_ms"]) and ident["cap_ms"] > 0):
         _fail(where, "cap_ms")
     if ident["stage"] in STAGES_OF_RECORD:
-        pins = {"spec_sha256": SPEC_SHA256, "texts_sha256": TEXTS_SHA256, "plans_sha256": PLANS_SHA256,
-                "gpool_sha256": GPOOL_SHA256, "ids_manifest_sha256": IDS_MANIFEST_SHA256,
+        pins = {"spec_sha256": SPEC_SHA256, "texts_sha256": TEXTS_SHA256, "paragraph_sha256": PARAGRAPH_SHA256,
+                "plans_sha256": PLANS_SHA256, "gpool_sha256": GPOOL_SHA256,
+                "ids_manifest_sha256": IDS_MANIFEST_SHA256,
                 "run_order_sha256": run_order_sha256(), "fid_sample": fid_sample_of_record()}
         for k, v in pins.items():
             if ident[k] != v:
@@ -425,8 +436,8 @@ def example_identity(stage: str = "selftest", *, fid_sample: Sequence[int] = (0,
     the pins of record, the package's stand-in weights and cap (which the runner refuses there) and None elsewhere."""
     rec = stage in STAGES_OF_RECORD
     return {"schema": IDENTITY_SCHEMA, "unit": UNIT, "stage": stage, "record_schema": RECORD_SCHEMA,
-            "spec_sha256": SPEC_SHA256, "texts_sha256": TEXTS_SHA256, "plans_sha256": PLANS_SHA256,
-            "gpool_sha256": GPOOL_SHA256, "ids_manifest_sha256": IDS_MANIFEST_SHA256,
+            "spec_sha256": SPEC_SHA256, "texts_sha256": TEXTS_SHA256, "paragraph_sha256": PARAGRAPH_SHA256,
+            "plans_sha256": PLANS_SHA256, "gpool_sha256": GPOOL_SHA256, "ids_manifest_sha256": IDS_MANIFEST_SHA256,
             "fid_sample": fid_sample_of_record() if rec else [int(x) for x in fid_sample],
             "fidelity_rule": json.loads(json.dumps(FIDELITY_RULE)), "equal_fields": list(EQUAL_FIELDS),
             "run_order_sha256": run_order_sha256() if units is None else order_sha256(units),

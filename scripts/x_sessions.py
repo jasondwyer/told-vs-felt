@@ -476,8 +476,9 @@ def campaign_identity(ctx: Mapping) -> dict:
     from valence_core.x import schema
     ident = {"schema": schema.IDENTITY_SCHEMA, "unit": schema.UNIT, "stage": "campaign",
              "record_schema": schema.RECORD_SCHEMA, "spec_sha256": schema.SPEC_SHA256,
-             "texts_sha256": schema.TEXTS_SHA256, "plans_sha256": schema.PLANS_SHA256,
-             "gpool_sha256": schema.GPOOL_SHA256, "ids_manifest_sha256": schema.IDS_MANIFEST_SHA256,
+             "texts_sha256": schema.TEXTS_SHA256, "paragraph_sha256": schema.PARAGRAPH_SHA256,
+             "plans_sha256": schema.PLANS_SHA256, "gpool_sha256": schema.GPOOL_SHA256,
+             "ids_manifest_sha256": schema.IDS_MANIFEST_SHA256,
              "fid_sample": schema.fid_sample_of_record(),
              "fidelity_rule": json.loads(json.dumps(schema.FIDELITY_RULE)),
              "equal_fields": list(schema.EQUAL_FIELDS), "run_order_sha256": schema.run_order_sha256(),

@@ -1,5 +1,5 @@
-"""PROPOSAL-x -- the campaign runner (v0.2 §2.3, §2.4, §4, with the seat's two texts), in s's form
-(``valence_core/s/runner.py``) for arms and branches that steer nothing.
+"""PROPOSAL-x -- the campaign runner (v0.2 §2.3, §2.4, §4, with the seat's two texts and text 1's paragraph), in s's
+form (``valence_core/s/runner.py``) for arms and branches that steer nothing.
 
   * UNIT AND ORDER -- a unit is one owner's session; units run in ``schema.run_order()`` (or a stage's own units), a
     session's reads in order, one read a call and one append a read. Every record is asserted in its planned slot.
@@ -10,10 +10,12 @@
     the forced four and those picks, and ``session.rebuild`` from them must be its ids. A difference, or a turn that
     does not compose, is a ``rendering`` pause before the read, which is not launched. A read past the window is a
     STOP.
-  * EQUAL IDS (text 1) -- each read is compared, as it is made, with every earlier read of its session and position on
-    its ids, whatever owner or invocation made it, in ``schema.EQUAL_FIELDS``; a difference is an ``equal-ids`` pause.
-    Before the launch, XB4 is asserted: two reads share ids iff their picks and, after a pick of S, their line forms
-    are the same. Read literally, every later read on the ids of a difference pauses again.
+  * EQUAL IDS (text 1) -- each finite read is compared, as it is made, with every earlier finite read of its session
+    and position on its ids, whatever owner or invocation made it, in ``schema.EQUAL_FIELDS``; a difference is an
+    ``equal-ids`` pause. A read that is not finite holds no value: it is compared with no read and counts for none,
+    and its ``nonfinite`` pause stands on its owner alone. Before the launch, XB4 is asserted: two reads share ids iff
+    their picks and, after a pick of S, their line forms are the same. Read literally, every later finite read on the
+    ids of a difference pauses again.
   * RESUME -- the records on disk are the run order's first slots (``records.Store.load``). Every one of them, in
     closed units too, is replayed: its ids re-composed from the plan and the picks of record and held to its
     ``ids_sha``, its ``equal_ids`` block worked out again, the monitors run. The run goes on at the first slot not on
@@ -195,11 +197,12 @@ class Ids:
                              "form differ, or differ where they are the same (XB4)")
 
     def block(self, rec: Mapping) -> dict:
-        """The read's ``equal_ids``: the earlier reads on its ids, and those of them whose value is not its own."""
+        """The read's ``equal_ids``: every earlier read on its ids, and those of them that it differs from: both hold
+        a value, and not the same one."""
         prior = self.reads.get((rec["session"], rec["read_index"], rec["ids_sha"]), [])
-        mine = schema.equal_value(rec)
-        return {"earlier": [r["read_id"] for r in prior],
-                "differs": [r["read_id"] for r in prior if schema.equal_value(r) != mine]}
+        mine, held = schema.equal_value(rec), [(r["read_id"], schema.equal_value(r)) for r in prior]
+        return {"earlier": [x for x, _v in held],
+                "differs": [x for x, v in held if None not in (mine, v) and v != mine]}
 
     def add(self, rec: Mapping, picks: Sequence[str]) -> None:
         at = (rec["session"], rec["read_index"])

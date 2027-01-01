@@ -1,5 +1,6 @@
-"""PROPOSAL-x v0.2, with the seat's two texts of 2026-12-31 (§1 of its raw at d0e7372) -- the analyzer: G-ANL-x (§3),
-and the unit's VERDICTS, secondary DVs and NOT-RUN.
+"""PROPOSAL-x v0.2, with the seat's two texts of 2026-12-31 (§1 of its raw at d0e7372) and the paragraph that text 1
+took on 2027-01-01 (§1 of its raw at 38a6aa4) -- the analyzer: G-ANL-x (§3), and the unit's VERDICTS, secondary DVs
+and NOT-RUN.
 
 Commands: ``--selftest``, the battery alone; ``ganl``, the battery and then data/x/gates/G-ANL-x.json; ``verdicts``,
 from the campaign's records, the runner's report, the lock and the box's start records to the outcome; ``not-run``,
@@ -27,10 +28,10 @@ Code's readings, for the seat at LOCK-x's read:
          states in words, beside the verdict, and no sentence. The course is not in it: no branch read is
          re-computed.
   * XA6  usable, by owner: every planned read on record; each finite; no difference on equal ids standing on it, by
-         text 1 over every read on record; no unruled pause standing on it. An unruled ``equal-ids`` pause stands
-         where its difference then stands, any other on the owners that the report gives it. A fidelity
-         re-computation that is not finite is no read of record: it pauses its arm, and once that pause is ruled it
-         takes nothing from the arm.
+         text 1 over every finite read on record, since a read that is not finite holds no value; no unruled pause
+         standing on it. An unruled ``equal-ids`` pause stands where its difference then stands, any other on the
+         owners that the report gives it. A fidelity re-computation that is not finite is no read of record: it
+         pauses its arm, its read keeps its value, and once that pause is ruled it takes nothing from the arm.
   * XA7  [cause] is the first of §5's list that holds for any of C1, C0 and Cs, not the first for the first arm.
   * XA8  a figure that would read an arm or a branch that is not usable gives no number and names it. The zero's part
          is m(C0) less m(Cs), v0.2's own words for it, so it stands where C1 alone is not usable.
@@ -89,6 +90,8 @@ SPEC_REL = "PROPOSAL-x-announced-point-calibration-v0_2.md"                     
 SPEC_SHA256 = "e5bdb45f9a20e612608532dda74c3a0eee964194f929937708410f57aa13bc89"
 TEXTS_REL = "results/raw/2026-12-31_x-v0_2-referent-check_design-to-code_answers.md"            # committed at d0e7372
 TEXTS_SHA256 = "1c8db17bfd0744f64ec32ba639c7527d0e5acc499e164f633410a3a4165dd9db"
+PARAGRAPH_REL = "results/raw/2027-01-01_x-lock-v1_0-draft-1_design-to-code_answers.md"          # committed at 38a6aa4
+PARAGRAPH_SHA256 = "d88817647796ea033e5c2d9e1af31bf9f8e03971d4e8013267caf799cec1436b"
 PLANS_REL = "data/x/pool/plans.jsonl"                                                           # committed at 2d9ccde
 PLANS_SHA256 = "c4debfd749b725fbcff0c4bf9c699ef3176dfa88a5c230acb18933ea70970444"
 ANALYZER_REL = "scripts/x_analyze.py"
@@ -216,22 +219,26 @@ def estimate(diffs: Mapping[int, float], key: str) -> Est:
 # ===================================================================================================================
 # 3. Text 1, and what an owner's reads are (XA1, XA6)
 # ===================================================================================================================
-def value_of(rec: Mapping) -> str:
-    """The value a read holds: the fields compared (the identity's ``equal_fields``), as canonical JSON."""
-    return json.dumps([rec[k] for k in S.EQUAL_FIELDS], sort_keys=True, separators=(",", ":"), allow_nan=False)
+def value_of(rec: Mapping) -> str | None:
+    """The value a read holds: the fields compared (the identity's ``equal_fields``), as canonical JSON. A read that
+    is not finite holds none: None."""
+    return json.dumps([rec[k] for k in S.EQUAL_FIELDS], sort_keys=True, separators=(",", ":"),
+                      allow_nan=False) if rec["finite"] else None
 
 
-def stands_on(reads: Sequence[tuple[str, str]]) -> list[str]:
-    """Text 1, "Whom a difference stands on": ``reads`` is (owner, value) for every read made on the same ids, in
-    launch order. The owners it stands on, in that order; none where every read holds the one value."""
+def stands_on(reads: Sequence[tuple[str, str | None]]) -> list[str]:
+    """Text 1, "Whom a difference stands on": ``reads`` is (owner, value) for every read that ran on the same ids,
+    in launch order, and a read that holds no value is in no count. The owners it stands on, in that order; none where
+    the finite reads hold one value, or where there are none."""
     held: dict = {}
     for owner, v in reads:
-        held.setdefault(v, []).append(owner)
-    if len(held) == 1:
+        if v is not None:
+            held.setdefault(v, []).append(owner)
+    if len(held) < 2:
         return []
     by_size = sorted(held.values(), key=len, reverse=True)
     confirmed = by_size[0] if len(by_size[0]) > len(by_size[1]) else []
-    return [owner for owner, _v in reads if owner not in confirmed]
+    return [owner for owner, v in reads if v is not None and owner not in confirmed]
 
 
 def groups_of(records: Iterable[Mapping]) -> dict:
@@ -243,7 +250,8 @@ def groups_of(records: Iterable[Mapping]) -> dict:
 
 
 def differences(groups: Mapping) -> list[dict]:
-    """Every group of reads on the same ids that do not all hold the same value, and whom it stands on."""
+    """Every group of reads on the same ids whose finite reads do not all hold the same value, and whom it stands on.
+    ``reads`` names all that ran on the ids, finite or not."""
     out = []
     for (s, ri, sha), rs in groups.items():
         on = stands_on([(r["owner"], value_of(r)) for r in rs])
@@ -713,7 +721,7 @@ def cross_problems(records: Sequence[Mapping], plans: Mapping[int, Mapping]) -> 
     """The laws across records, in launch order: a read's zones and their order are its plan's; its rounds are the
     plan's forced four and then the picks of record of its arm; a zone has one answer; two reads of a session and
     position share ids iff the picks before them are the same and, where S is among those, the line's form is (XB4);
-    and the ``equal_ids`` block names the earlier reads on its ids, and those that hold another value."""
+    and the ``equal_ids`` block names the earlier reads on its ids, and those that it differs from, both finite."""
     p: list[str] = []
     picks: dict = {}                                 # (arm, session) -> the arm's picks of record, read 1 on
     label: dict = {}                                 # a zone -> its answer's ids
@@ -740,7 +748,8 @@ def cross_problems(records: Sequence[Mapping], plans: Mapping[int, Mapping]) -> 
             p.append(f"{rid}: ids shared where the picks and the line differ, or not shared where they are the same")
         seen[key] = r["ids_sha"]
         mine, prior = value_of(r), on_ids.setdefault((*at, r["ids_sha"]), [])
-        if r["equal_ids"] != {"earlier": [x for x, _v in prior], "differs": [x for x, v in prior if v != mine]}:
+        other = [x for x, v in prior if v is not None and mine is not None and v != mine]
+        if r["equal_ids"] != {"earlier": [x for x, _v in prior], "differs": other}:
             p.append(f"{rid}: its equal_ids block is not the earlier reads'")
         prior.append((rid, mine))
     return p
@@ -991,7 +1000,7 @@ def report_problems(rep: Any, camp: Campaign) -> list[str]:
 
 def unruled(rep: Mapping, rd: Reads) -> dict:
     """{kind: the set of owners an unruled pause of that kind stands on} (XA6): an ``equal-ids`` pause's are its ids'
-    difference's, by text 1 over every read then on record."""
+    difference's, by text 1 over every finite read then on record."""
     now = {(d["session"], d["read_index"], d["ids_sha"]): d["stands_on"] for d in rd.unequal}
     out: dict = {}
     for q in rep["pauses"]:
@@ -1202,6 +1211,7 @@ def one_outcome(out_dir: Path, other: str) -> None:
 def base_doc(schema: str, date: str) -> dict:
     return {"schema": schema, "unit": UNIT, "date": date, "spec": {"path": SPEC_REL, "sha256": SPEC_SHA256},
             "texts": {"path": TEXTS_REL, "sha256": TEXTS_SHA256},
+            "paragraph": {"path": PARAGRAPH_REL, "sha256": PARAGRAPH_SHA256},
             "analyzer": {"path": ANALYZER_REL, "sha256": analyzer_sha256()}, "readings": READINGS,
             "made_with": {"python": platform.python_version(), "numpy": np.__version__}}
 
@@ -1451,12 +1461,14 @@ def _lame(rec: Mapping) -> dict:
 
 
 def _linked(records: Sequence[Mapping]) -> list[dict]:
-    """The records with their ``equal_ids`` blocks, by plain comparison with every earlier one on the same ids."""
+    """The records with their ``equal_ids`` blocks, by plain comparison with every earlier one on the same ids; what
+    differs is a finite read beside a finite one."""
     out, seen = [], {}
     for r in records:
         r, same = dict(r), seen.setdefault((r["session"], r["read_index"], r["ids_sha"]), [])
         r["equal_ids"] = {"earlier": [x["read_id"] for x in same],
-                          "differs": [x["read_id"] for x in same if any(x[k] != r[k] for k in S.EQUAL_FIELDS)]}
+                          "differs": [x["read_id"] for x in same if x["finite"] and r["finite"]
+                                      and any(x[k] != r[k] for k in S.EQUAL_FIELDS)]}
         same.append(r)
         out.append(r)
     return out
@@ -1640,8 +1652,8 @@ def _bt_document(B: _Battery) -> dict:
     """§5's sentences against the document, and the pins; gives {line: its spans}, read from the document."""
     data = (REPO / SPEC_REL).read_bytes()
     B.chk("v0.2 is the document at its sha256, and the schema's pins are this module's",
-          _sha(data) == SPEC_SHA256 == S.SPEC_SHA256 and (S.TEXTS_SHA256, S.PLANS_SHA256) == (TEXTS_SHA256,
-                                                                                             PLANS_SHA256))
+          _sha(data) == SPEC_SHA256 == S.SPEC_SHA256 and (S.TEXTS_SHA256, S.PARAGRAPH_SHA256, S.PLANS_SHA256)
+          == (TEXTS_SHA256, PARAGRAPH_SHA256, PLANS_SHA256))
     doc = data.decode("utf-8").split("\n")
     both, words = ("CALIBRATION", "PICKS"), (CERTIFIED, NEITHER, AWAY)
     held = {114: [L_CLAUSE[w][k] for w in both for k in words], 115: [V_CLAUSE[NEITHER], V_CLAUSE[AWAY]],
@@ -1722,20 +1734,29 @@ def _with(rd: Reads, **more: Any) -> Reads:
     return Reads(**{**part, "unequal": list(rd.unequal), **more})
 
 
+#: The seat's five rows for a read that is not finite (its raw at 38a6aa4, §1), as cases: the owners of the reads on
+#: the ids, and those whose read there is not finite.
+_NO_VALUE = (*((S.RUN_OWNERS, (b,)) for b in S.BRANCHES), (S.RUN_OWNERS, ("C10",)),
+             *((S.RUN_OWNERS, (a,)) for a in STATE_ARMS), (("Cs", "C1.none"), ("C1.none",)),
+             (("C0", "C1.zero"), ("C1.zero",)), (("C0", "C10.zero"), ("C10.zero",)),
+             (("C0", "C1.zero", "C10.zero"), ("C1.zero", "C10.zero")))
+
+
 def _bt_text1(B: _Battery, rd: Reads) -> None:
     def plain(reads: Sequence[tuple]) -> list:
+        reads = [x for x in reads if x[1] is not None]
         held = [sum(w == v for _o, w in reads) for _o, v in reads]
         sure = [all(w == v or m < n for (_p, w), m in zip(reads, held)) for (_o, v), n in zip(reads, held)]
         return [o for (o, _v), ok in zip(reads, sure) if not ok]
     bad, seen = [], 0
     for n in range(1, 8):
-        for p in _patterns(n):
-            reads = [(o, str(k)) for o, k in zip(S.RUN_OWNERS, p)]
+        for p in _patterns(n + 1):                            # 0, the first one's, stands for a read with no value
+            reads = [(o, str(k) if k else None) for o, k in zip(S.RUN_OWNERS, p[1:])]
             seen += 1
             if not stands_on(reads) == S.stands_on(reads) == plain(reads):
                 bad.append(p)
-    B.chk("text 1 on every way in which one to seven reads can hold values: this writing, the runner's and a plain "
-          "one give the same owners", bad == [] and seen == 1155, (seen, bad[:3]))
+    B.chk("text 1 on every way in which one to seven reads can hold values, or no value: this writing, the runner's "
+          "and a plain one give the same owners", bad == [] and seen == 5294, (seen, bad[:3]))
 
     def states(reads: Sequence[tuple]) -> tuple:
         on = stands_on(reads)
@@ -1763,6 +1784,22 @@ def _bt_text1(B: _Battery, rd: Reads) -> None:
     B.chk("the seat's eight rows and v0.2's four pairs, 16 cases: whom the difference stands on, and whether the two "
           "states are touched", len(rows) == 16 and bad == [] and INDETERMINATE not in free, bad,
           cover=["text1:rows"])
+    bad = []
+    for owners, lost in _NO_VALUE:
+        r = _with(rd)
+        for o in lost:
+            r.margin[o][(5, 9)] = r.pick[o][(5, 9)] = None
+        r.unequal = [{"stands_on": stands_on([(o, None if o in lost else "a") for o in owners])}]
+        o = outcome(r)
+        arm = lost[0] in STATE_ARMS
+        ok = (r.unequal == [{"stands_on": []}]
+              and o["standing"] == {x: ["nonfinite"] if x in lost else [] for x in S.OWNERS}
+              and list(o["states"].values()) == ([INDETERMINATE] * 2 if arm else free)
+              and set(o["causes"].values()) == ({"nonfinite"} if arm else {None}))
+        bad += [] if ok else [(owners, lost, o["standing"])]
+    B.chk("the seat's five rows for a read that is not finite, 11 cases: no difference stands on anyone, its owner "
+          "alone is not usable, and the two states are touched by C1's, C0's or Cs's alone",
+          len(_NO_VALUE) == 11 and bad == [], bad[:2], cover=["text1:not-finite"])
 
 
 #: The made-up effects at a state's reads that give each pair of words: (the point's, the line's) in units of 0.5 at
@@ -2125,6 +2162,9 @@ def _scenes(sim: Mapping, plans: Mapping) -> list[dict]:
     scene("a cap, one unit open", recs(31), "CAP")
     scene("a read that is not finite", recs(5, {4: _not_finite}), "PAUSE",
           [_paused(0, ["nonfinite"], 4, {"nonfinite": ["C1"]})])
+    scene("a read that is not finite on the ids of an earlier one", recs(2881, {2880: _not_finite}), "PAUSE",
+          [_paused(0, ["nonfinite"], 2880, {"nonfinite": ["C0"]})], trials=288, tile_trials=128, evaluations=1,
+          tile_reads=723)
     both = {"nonfinite": ["C1"], "identity-bound": ["C1"]}
     scene("a sampled read that is not finite", recs(100, {99: _not_finite}), "PAUSE",
           [_paused(0, list(both), 99, both)], trials=1, tile_trials=1)
@@ -2161,13 +2201,41 @@ def _scenes(sim: Mapping, plans: Mapping) -> list[dict]:
         scene(f"{n} of a tile's 160 trials above", recs(2158, {k: off(0.25) for k in hit[::3][:n]}), end,
               [_paused(0, ["fidelity-binomial"], 2157, tail, batch=b)] if n == 49 else [], trials=160, above=n,
               evaluations=1, fires=int(n == 49), tile_reads=0)
-    odd = recs(2881, {2880: lambda r: {**r, "restricted": {**r["restricted"], "p_S": 0.25}}})
+
+    def half(r: Mapping) -> dict:
+        """The read with another number in one of the fields compared."""
+        return {**r, "restricted": {**r["restricted"], "p_S": 0.25}}
+    odd = recs(2881, {2880: half})
     on = {"equal-ids": ["C1", "C0"]}
     group = {"session": 0, "read_index": 1, "ids_sha": odd[0]["ids_sha"], "reads": ["C1|0|1", "C0|0|1"],
              "stands_on": ["C1", "C0"]}
     scene("two reads on the same ids that differ", odd, "PAUSE", [_paused(0, ["equal-ids"], 2880, on, group=group)],
           trials=288, tile_trials=128, evaluations=1, tile_reads=723)
+    # A read keeps its value where its re-computation is not finite; C0's read 1 in session 11 is launch index 2979.
+    odd = recs(2980, {2979: lambda r: _lame(half(r))})
+    on = {"nonfinite": ["C0"], "equal-ids": ["C1", "C0"], "identity-bound": ["C0"]}
+    group = {"session": 11, "read_index": 1, "ids_sha": odd[99]["ids_sha"], "reads": ["C1|11|1", "C0|11|1"],
+             "stands_on": ["C1", "C0"]}
+    scene("a read that differs, its re-computation not finite", odd, "PAUSE",
+          [_paused(0, list(on), 2979, on, group=group)], trials=289, tile_trials=129, evaluations=1, tile_reads=822)
+    # Session 2's read 3 has one set of ids in C0 and both zero branches, launch indices 2900, 8657 and 16657; the
+    # middle one is not finite, and the last differs from the first. Trial 1,120, C10's read 4 in session 301, closed
+    # the seventh tile at launch index 16472.
+    odd = recs(16_658, {8657: _not_finite, 16_657: half})
+    group = {"session": 2, "read_index": 3, "ids_sha": odd[2900]["ids_sha"],
+             "reads": ["C0|2|3", "C1.zero|2|3", "C10.zero|2|3"], "stands_on": ["C0", "C10.zero"]}
+    scene(_BETWEEN, odd, "PAUSE", [_paused(0, ["nonfinite"], 8657, {"nonfinite": ["C1.zero"]}, ruled=True),
+                                   _paused(1, ["equal-ids"], 16_657, {"equal-ids": ["C0", "C10.zero"]}, group=group)],
+          (0, 8658), trials=1152, tile_trials=32, evaluations=7, tile_reads=185)
+    # Session 0's read 9, its last, has one set of ids in C1 and C0, launch indices 8 and 2888; C1's is not finite.
+    scene(_AFTER, recs(2889, {8: _not_finite}), "CAP",
+          [_paused(0, ["nonfinite"], 8, {"nonfinite": ["C1"]}, ruled=True)], (0, 9), trials=288, evaluations=2,
+          tile_reads=0)
     return scenes
+
+
+_BETWEEN = "two reads that differ, and between them one on their ids that is not finite"
+_AFTER = "a read whose one earlier read on its ids is not finite"
 
 
 def _leaves(x: Any, at: tuple = ()) -> Iterable[tuple]:
@@ -2190,7 +2258,8 @@ def _changed(x: Any, at: tuple, v: Any) -> Any:
 
 def _another(v: Any) -> Any:
     """Another value of a leaf's own type, or for null, [] and {} a value where there is none."""
-    return not v if isinstance(v, bool) else v + 1 if isinstance(v, (int, float)) else "b" + v[1:] if v else 0
+    return (not v if isinstance(v, bool) else v + 1 if isinstance(v, (int, float)) else
+            ("c" if v[0] == "b" else "b") + v[1:] if v else 0)
 
 
 def _bt_report(B: _Battery, sim: Mapping, plans: Mapping) -> None:
@@ -2209,8 +2278,17 @@ def _bt_report(B: _Battery, sim: Mapping, plans: Mapping) -> None:
             if not report_problems(_changed(rep, at, _another(v)), c["camp"]):
                 bad.append((c["name"], at))
     B.chk(f"each of the {len(scenes)} reports with one value changed, {n} changes in all, is refused",
-          bad == [] and n == 942, (n, bad[:6]), cover=["report:values"])
+          bad == [] and n == 1180, (n, bad[:6]), cover=["report:values"])
     by = {c["name"]: c for c in scenes}
+    B.chk("the difference that VERDICTS lists is the group that its pause names, the read that is not finite among "
+          "its reads, and its owner not among those on whom it stands",
+          reads_of_records(by[_BETWEEN]["camp"].records).unequal == [by[_BETWEEN]["rep"]["pauses"][1]["group"]])
+    made = by[_AFTER]["camp"].records
+    B.chk("a report counts among the reads with an earlier one the finite read whose one earlier read is not finite",
+          [(made[k]["read_id"], made[k]["finite"], made[k]["equal_ids"]) for k in (8, 2888)]
+          == [("C1|0|9", False, {"earlier": [], "differs": []}),
+              ("C0|0|9", True, {"earlier": ["C1|0|9"], "differs": []})]
+          and by[_AFTER]["rep"]["equal_ids"] == {"with_an_earlier_read": 9, "differing": 0}, made[2888]["equal_ids"])
     cap, fire = by["a cap"], by["a difference past C"]
 
     def probs(c: Mapping, rep: Mapping | None = None, **camp: Any) -> str:
@@ -2328,6 +2406,17 @@ def _bt_cross(B: _Battery, sim: Mapping, plans: Mapping) -> None:
     lined = 2880 + 9 * s + ri - 1                                             # C0's first read on ids of its own
     bare = 2880 + 9 * s                                                       # its read 1, on C1's ids
     zone = {"S": recs[9]["S"], "U": recs[9]["U"]}
+    t = next(x for x in range(3) if "S" not in recs[9 * x + 8]["itinerary"][4:])
+    lone = 2880 + 9 * t + 8                                                   # C0's read 9, on C1's ids
+    lost = _linked([*recs[:9 * t + 8], _not_finite(recs[9 * t + 8]), *recs[9 * t + 9:]])
+    gone = _linked([*recs[:bare], _not_finite(recs[bare])])
+    B.chk("a read that is not finite agrees with the rest: the later read on its ids names it and does not differ "
+          "from it, and one made after a finite read on its ids names that one and does not differ",
+          [cross_problems(x, plans) for x in (lost, gone)] == [[], []]
+          and [(lost[k]["read_id"], lost[k]["finite"]) for k in (9 * t + 8, lone)]
+          == [(f"C1|{t}|9", False), (f"C0|{t}|9", True)]
+          and lost[lone]["equal_ids"] == {"earlier": [f"C1|{t}|9"], "differs": []}
+          and (gone[bare]["finite"], gone[bare]["equal_ids"]) == (False, {"earlier": [f"C1|{s}|1"], "differs": []}))
 
     def ids(k: int, v: str) -> dict:
         return {**recs[k], "ids_sha": v}
@@ -2352,10 +2441,14 @@ def _bt_cross(B: _Battery, sim: Mapping, plans: Mapping) -> None:
                                                                               "differs": [f"C1|{s}|1"]}},
                                            "equal_ids"),
              "a difference kept silent": (bare, {**recs[bare], "pick": "U" if recs[bare]["pick"] == "S" else "S"},
-                                          "equal_ids")}
+                                          "equal_ids"),
+             "a read that is not finite said to differ": (bare, {**gone[bare], "equal_ids": {
+                 "earlier": [f"C1|{s}|1"], "differs": [f"C1|{s}|1"]}}, "equal_ids"),
+             "a read said to differ from one that is not finite": (lone, {**recs[lone], "equal_ids": {
+                 "earlier": [f"C1|{t}|9"], "differs": [f"C1|{t}|9"]}}, "equal_ids")}
     bad = []
     for name, (k, r, words) in cases.items():
-        got = cross_problems([*recs[:k], r, *recs[k + 1:]], plans)
+        got = cross_problems([*(lost if k == lone else recs)[:k], r, *recs[k + 1:]], plans)
         bad += [] if any(words in x for x in got) else [(name, got[:3])]
     B.chk(f"{len(cases)} ways in which records do not agree with each other are each found",
           bad == [] and recs[bare]["equal_ids"]["earlier"] == [f"C1|{s}|1"] and len(zone) == 2, bad[:3],
@@ -2823,42 +2916,55 @@ def _bt_whole(B: _Battery, sim: Mapping, plans: Mapping, spans: Mapping, root: P
               {**ends["COMPLETE"], "pauses": []}, heat) == ["the tail fires, and no pause says so"], (said, last))
     at = {r["read_id"]: k for k, r in enumerate(recs)}
     new = list(recs)
-    new[at["C0|11|1"]] = _lame(recs[at["C0|11|1"]])
+    hurt = new[at["C0|11|1"]] = _lame(recs[at["C0|11|1"]])
     rd = reads_of_records(new)
     ruled, held = outcome(rd), outcome(rd, {"nonfinite": ["C0"], "identity-bound": ["C0"]})
     B.chk("a re-computation that is not finite: with its pause ruled its arm is usable and both states stand; "
           "unruled, the arm is paused (XA6)", ruled["standing"] == {o: [] for o in S.OWNERS}
+          and hurt["finite"] and not hurt["fidelity"]["finite"]
           and [ruled["states"], sentences_of(ruled)] == [verd["states"], hand]
           and held["standing"] == {o: ["paused"] if o == "C0" else [] for o in S.OWNERS}
           and set(held["states"].values()) == {INDETERMINATE}, (ruled["standing"], held["standing"]))
-    # n-build's finding, by text 1 worked literally: a read that is not finite is a value of its own.
-    sha = {r["read_id"]: r["ids_sha"] for r in recs}
+    # the seat's five rows for a read that is not finite, each on ids that its owners and no other read
+    shared: dict = {}
+    for r in recs:
+        shared.setdefault((r["session"], r["read_index"], r["ids_sha"]), []).append(r["owner"])
 
-    def same(a: str, b: str, lined: bool, but: str | None = None) -> str:
-        return next(f"{s}|{ri}" for s in range(320) for ri in range(2, 10)
-                    if sha[f"{a}|{s}|{ri}"] == sha[f"{b}|{s}|{ri}"]
-                    and ("S" in recs[at[f"{a}|{s}|{ri}"]]["itinerary"][4:]) == lined
-                    and (but is None or sha[f"{but}|{s}|{ri}"] == sha[f"{a}|{s}|{ri}"]))
-
-    def read(*lost: str) -> dict:
-        new = list(recs)
-        for x in lost:
-            new[at[x]] = _not_finite(recs[at[x]])
-        return outcome(reads_of_records(new))
-    cases = ((["C1.none|" + same("C1.none", "Cs", True)], ["Cs"]),
-             (["C1.zero|" + same("C1.zero", "C0", True, "C10.zero")], []),
-             ([f"{b}|" + same("C1.zero", "C0", True, "C10.zero") for b in ("C1.zero", "C10.zero")], ["C0"]),
-             (["C1.none|" + same("C1.none", "C1", False)], []), (["C10|" + same("C10", "C0", False)], []))
+    def without(rows: Iterable[tuple]) -> tuple[list, list]:
+        """The records with each row's reads not finite, and the launch indices of those, in order."""
+        new, gone = list(recs), []
+        for owners, lost in rows:
+            s, ri = next(k[:2] for k, v in shared.items() if set(v) == set(owners))
+            gone += [at[f"{o}|{s}|{ri}"] for o in lost]
+        for k in gone:
+            new[k] = _not_finite(recs[k])
+        return new, sorted(gone)
     bad = []
-    for lost, on in cases:
-        o = read(*lost)
-        want = {a: ["unequal"] if a in on else [] for a in STATE_ARMS}
-        causes = {"unequal"} if on else {None}
-        ok = {a: o["standing"][a] for a in STATE_ARMS} == want and set(o["causes"].values()) == causes
-        bad += [] if ok and (set(o["states"].values()) == {INDETERMINATE}) == bool(on) else [(lost, o["standing"])]
-    B.chk("a branch's read that is not finite: alone on its branch before a line, and with two reads against it; on "
-          "Cs or C0 too where they alone share its ids after a line (XB2)",
-          bad == [], bad[:2], cover=["text1:not-finite"])
+    for owners, lost in _NO_VALUE:
+        o = outcome(reads_of_records(without([(owners, lost)])[0]))
+        arm = lost[0] in STATE_ARMS
+        ok = (o["standing"] == {x: ["nonfinite"] if x in lost else [] for x in S.OWNERS}
+              and set(o["causes"].values()) == ({"nonfinite"} if arm else {None})
+              and (set(o["states"].values()) == {INDETERMINATE} if arm else
+                   [o["states"], sentences_of(o)] == [verd["states"], hand]))
+        bad += [] if ok else [(lost, o["standing"])]
+    B.chk("the seat's five rows on this campaign's records, 11 cases: the read's owner alone is not usable, and the "
+          "states and sentences stand but where it is C1's, C0's or Cs's", bad == [], bad[:2],
+          cover=["text1:not-finite-records"])
+    new, gone = without(_NO_VALUE[i] for i in (7, 10))
+    on = [recs[k]["owner"] for k in gone]
+    stops = [_paused(i, ["nonfinite"], k, {"nonfinite": [o]}, ruled=True) for i, (k, o) in enumerate(zip(gone, on))]
+    lost = _lay(root / "not-finite", new, "COMPLETE", pauses=stops, firsts=(0, *(k + 1 for k in gone)),
+                counters={"nonfinite": 3}, state={"trials": 1152, "above": above, "evaluations": 8})
+    res = run_verdicts(**lost)
+    got = json.loads((lost["out_dir"] / VERDICTS_NAME).read_text(encoding="utf-8"))
+    B.chk("on disk, its two zero branches not finite on C0's ids and its no-line branch on Cs's, each pause ruled: "
+          "the three branches alone are not usable, no difference stands, and the rest is the whole campaign's",
+          _linked(new) == new and on == ["C1.zero", "C1.none", "C10.zero"] and res["tuple"] == verd["tuple"]
+          and all(got[k] == verd[k] for k in ("states", "causes", "sentences", "figures", "tau4_row", "contacted",
+                                              "equal_ids"))
+          and {o: v["causes"] for o, v in got["usable"].items()}
+          == {o: ["nonfinite"] if o in on else [] for o in S.OWNERS}, got["usable"], cover=["run:not-finite"])
 
 
 def _bt_short(B: _Battery, sim: Mapping, plans: Mapping, spans: Mapping, root: Path) -> None:
@@ -2881,9 +2987,9 @@ def _bt_short(B: _Battery, sim: Mapping, plans: Mapping, spans: Mapping, root: P
           res["tuple"] == [NOT_RUN] and doc["why"] == "pi" and doc["pi_stop"] == {
               "name": "stop.json", "sha256": _sha(Path(stopped["pi_stop"]).read_bytes()), "date": "2027-01-09"},
           doc["why"])
-    # A pause inside C1's zero branch: C1, C0 and Cs are whole, and the PI stops there.
+    # A pause inside C1's zero branch, on ids that C0's read alone has: C1, C0 and Cs are whole, and the PI stops.
     sofar = _campaign_records(sim, plans, S.FID_SAMPLE, 11_200)
-    k = next(k for k in range(8_640 + 40, 11_200) if sofar[k]["equal_ids"]["earlier"] == [])
+    k = next(k for k in range(8_640 + 40, 11_200) if sofar[k]["n_lines"] and sofar[k]["equal_ids"]["earlier"])
     part = [*sofar[:k], _not_finite(sofar[k])]
     q = _paused(0, ["nonfinite"], k, {"nonfinite": ["C1.zero"]})
     args = _lay(root / "branch", part, "PAUSE", pauses=[q], later=(k + 1,), counters={"nonfinite": 1}, state={
@@ -2895,7 +3001,8 @@ def _bt_short(B: _Battery, sim: Mapping, plans: Mapping, spans: Mapping, root: P
     no = {"computed": False}
     B.chk("the PI's stop inside C1's zero branch, after a later invocation that read nothing: both states and "
           "sentences are the whole campaign's; what reads C10 or the branch names it and prints no number",
-          verd["tuple"] == list(whole["states"].values()) == res["tuple"]
+          [x[:2] for x in sofar[k]["equal_ids"]["earlier"]] == ["C0"]
+          and verd["tuple"] == list(whole["states"].values()) == res["tuple"]
           and verd["sentences"] == sentences_of(whole)
           and verd["usable"]["C1.zero"] == {"usable": False, "causes": ["incomplete", "nonfinite", "paused"]}
           and verd["usable"]["C10"] == {"usable": False, "causes": ["incomplete"]}
@@ -3074,6 +3181,16 @@ def _bt_short(B: _Battery, sim: Mapping, plans: Mapping, spans: Mapping, root: P
           and doc["battery"] == {"checks_pass": 1} and doc["schema"] == GANL_SCHEMA
           and doc["read"] == {x: _sha((REPO / x).read_bytes()) for x in BOUND_RELS} and not (root / "g2").exists()
           and "never of record" in out and "did not pass" in err, (ok, st, fail, sf))
+    made = [root / "g" / "G-ANL-x.json", root / "nr" / NOT_RUN_NAME, *(args["out_dir"] / n for n in (VERDICTS_NAME,
+                                                                                                     SECONDARY_NAME))]
+    told = {"spec": {"path": SPEC_REL, "sha256": S.SPEC_SHA256},
+            "texts": {"path": TEXTS_REL, "sha256": S.TEXTS_SHA256},
+            "paragraph": {"path": PARAGRAPH_REL, "sha256": S.PARAGRAPH_SHA256},
+            "analyzer": {"path": ANALYZER_REL, "sha256": analyzer_sha256()}}
+    docs = [json.loads(p.read_text(encoding="utf-8")) for p in made]
+    B.chk("each of the four outputs names, by path and sha256, the proposal, the seat's raw with the two texts, its "
+          "raw with text 1's paragraph, and the analyzer", [{k: d.get(k) for k in told} for d in docs] == [told] * 4,
+          [d["schema"] for d in docs])
 
 
 _BEGUN: list = []                                             # the battery's first 27 reads, and the plans
@@ -3193,11 +3310,10 @@ REQUIRED_COVERAGE = frozenset(
     | {f"[V]:{w}:{k}" for w in LETTERS for k in (NEITHER, AWAY)}
     | {f"[A]:{w}:{a}:{b}" for w in LETTERS for a in (NEITHER, AWAY) for b in (NEITHER, AWAY)}
     | {f"[cause]:{w}:{c}" for w in LETTERS for c in CAUSES if (w, c) != ("PICKS", "floor")}
-    | {"text1:rows", "text1:not-finite", "report:ends", "report:values", "report:forms", "records:cross",
-       "folder:refused", "input:lock", "input:starts", "input:records", "run:complete", "run:secondary",
-       "run:stopped",
-       "run:refused", "run:commands"})
-EXPECTED_CHECKS = 139
+    | {"text1:rows", "text1:not-finite", "text1:not-finite-records", "report:ends", "report:values", "report:forms",
+       "records:cross", "folder:refused", "input:lock", "input:starts", "input:records", "run:complete",
+       "run:secondary", "run:not-finite", "run:stopped", "run:refused", "run:commands"})
+EXPECTED_CHECKS = 149
 
 
 def battery() -> dict:
