@@ -654,3 +654,8 @@ __pycache__/
 !/data/x/ids/MANIFEST.json
 !/data/x/ids/segments.json
 !/data/x/ids/passages.jsonl
+
+# PROPOSAL-x's G-ANL-x artifact (x v0.2 §3, G-ANL-x; scripts/x_analyze.py ganl): record (ledger 27).
+!/data/x/gates/
+/data/x/gates/*
+!/data/x/gates/G-ANL-x.json

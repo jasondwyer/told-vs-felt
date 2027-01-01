@@ -21,6 +21,64 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2027-01-01 — **x — G-ANL-x, the analyzer's gate (PROPOSAL-x v0.2 §3): PASS. `scripts/x_analyze.py ganl` ran once on
+  the bytes of `88a40d1`: 139 of 139 checks. They reach all 13 tuples that §5 can give, NOT-RUN, and each form of [L],
+  [V], [A] and [cause]. Model-free, on the laptop; no record of x exists yet. Raw:
+  [`2027-01-01_x-ganl.md`](results/raw/2027-01-01_x-ganl.md).**
+  - **Of record:** the analyzer, which LOCK-x will bind,
+    `31e29910a4677a743c15d6b59a236165f1689fd973fe51e45063efb7822b81cc`, 3,290 lines, committed before the run at
+    `88a40d1`, since the run takes committed bytes only; and the artifact `data/x/gates/G-ANL-x.json`,
+    `667b8f7c62e5ce0c133330d5f587fdb59530edf4577ab8b4e0d70e29b15a631a`, which enters with its admit in `.gitignore`.
+    The run's whole output is [`2027-01-01_x-ganl_out.txt`](results/raw/2027-01-01_x-ganl_out.txt).
+  - **The authority.** v0.2 §3, G-ANL-x; the PI's routing at `d0e7372`, item 120. It is built from v0.2 and the seat's
+    two texts (the seat's raw `1c8db17b…d9db`, §1).
+  - **What the analyzer is.** It reads the campaign's records, the runner's report, the lock and the box's start
+    records, and writes the two states with v0.2's sentences, the seven figures, the TAU/4 row, the course and the
+    secondary DVs, each output once. It prints the tuple and the outputs' names and sha256s, and no figure. Every rule
+    of the runner that it leans on is written in it a second time (text 1's count of values, the monitors, the
+    report). It takes the constants, the read ids and the laws of one record from the package's `schema.py`, and
+    imports no other module of x's.
+  - **What the battery does.** It makes campaigns with planned outcomes and holds the analyzer to them: the sentences
+    against v0.2's own lines; every figure of three of them against a second, slower writing; text 1 against the
+    seat's eight rows, the four pairs of owners that its raw names, and every way in which one to seven reads can hold
+    values; reports, stores, locks and start records that no run leaves, each refused.
+  - **Beside the battery,** campaigns by the committed driver, on stand-ins for the model, the box and the lock. The
+    package's two rehearsals of 19,200 reads are read whole, and both give the same figures. Seven states of n-build's
+    four trial campaigns are read as what they are: pauses ruled and not ruled, a cap, a read of C10 that is not
+    finite, and a ruled resume that stops before any read.
+  - **The review.** The n-build session read the first whole draft and ran it on those trials: eight findings, each
+    answered in the raw, §7. The worst was a fault: after an arm's read that is not finite, a ruled resume stops
+    before any read and writes no report, so the last report counts fewer invocations than the store, and the draft
+    refused such a campaign. Its second look, at the changes, gave five smaller ones. One of them: `not-run` took a
+    store that was not yet in place for a unit that never ran. Its record now says whether the campaign was launched,
+    and the folder must be as it says.
+  - **Five mutation passes** over the analyzer's own code. The first killed 1,193 of 1,304 and left 103, 18 of them
+    changes of type annotations, which the later passes leave out; the others gave the battery its later checks. The
+    second and the third killed 1,230 of 1,246 and 1,272 of 1,288, and showed three cases that the battery lacked; the
+    fourth, with these in, killed 1,273 of 1,288. The fifth, on the bytes that were then committed, killed 1,294 of
+    1,309; 7 ran past the time limit, and the 8 left are listed with their reasons (the raw, §6). None of them hides a
+    gap: two sit in the lines by which a command enters, and the run of record itself goes through those; one only
+    tells in which order two refusals come; the other five change nothing that its commands write.
+  - **Code's readings, for the seat at LOCK-x's read:** XA1 to XA14 (the raw, §4; the analyzer's docstring). Three to
+    look at first. **XA6:** a fidelity re-computation that is not finite takes nothing from its arm once its pause is
+    ruled. **XA8:** the zero's part is m(C0) less m(Cs), so it stands where C1 alone is not usable. **XA13:** the
+    harness must have given the same outputs on each start of the campaign; this clause falls if the seat rules XB11
+    the other way. The raw adds two laws of the code that no reading names: what the analyzer asks of the lock, and
+    the two causes that a NOT-RUN record may give.
+  - **The order of the work.** The first draft was written in Code's scratch while the values-check of the package's
+    entry ran. The file was placed in the repository after the package's commit, `b8fe392`, and committed at `88a40d1`
+    before this run. LOCK-x's draft was begun in the same way, while this gate was under way, and its own check ran
+    beside this entry's. It is placed for the seat after this entry.
+  - **The values-check** (WORKFLOW v2.0 §6): one pass by a subagent, read-only, over this entry's draft, its raw and
+    the files that they name: 105 statements, of which 93 hold, one failed (the raw on the tool of the first mutation
+    pass) and 11 held in part. Each is put right. What the check was handed, and each point, are in the raw, §10.
+  - **One departure, for the seat:** a write in the repository outside a window (WORKFLOW §4). Before the fifth pass a
+    scratch script of Code's was called with a bare folder name, and copied 24 committed files into a new folder
+    `ovm5/` at the repository's root, with the checkout at `b8fe392`. It printed `made`. Each copy had its file's
+    bytes. The folder was moved out whole, nothing was staged, and the script now takes an absolute path in scratch
+    alone (the raw, §9).
+  - **Next:** LOCK-x's draft to the seat, with Code's readings X1 to X4, XB1 to XB14 and XA1 to XA14.
+
 - 2027-01-01 — **x — the analyzer is committed before its gate's run of record (PROPOSAL-x v0.2 §3, G-ANL-x; item 120
   of the PI's routing at `d0e7372`): `scripts/x_analyze.py`, 3,290 lines, sha256
   `31e29910a4677a743c15d6b59a236165f1689fd973fe51e45063efb7822b81cc`.** Notes only. Nothing ran on a model, the pod or

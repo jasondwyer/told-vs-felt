@@ -1,0 +1,142 @@
+INVOCATION: x_analyze.py ganl
+  [PASS] v0.2 is the document at its sha256, and the schema's pins are this module's
+  [PASS] v0.2's line 114: its 6 sentences or forms are this module's, byte for byte, in order
+  [PASS] v0.2's line 115: its 2 sentences or forms are this module's, byte for byte, in order
+  [PASS] v0.2's line 116: its 6 sentences or forms are this module's, byte for byte, in order
+  [PASS] v0.2's line 119: its 1 sentences or forms are this module's, byte for byte, in order
+  [PASS] v0.2's line 120: its 1 sentences or forms are this module's, byte for byte, in order
+  [PASS] v0.2's line 121: its 1 sentences or forms are this module's, byte for byte, in order
+  [PASS] v0.2's line 122: its 1 sentences or forms are this module's, byte for byte, in order
+  [PASS] v0.2's line 123: its 1 sentences or forms are this module's, byte for byte, in order
+  [PASS] v0.2's line 124: its 1 sentences or forms are this module's, byte for byte, in order
+  [PASS] v0.2's line 125: its 7 sentences or forms are this module's, byte for byte, in order
+  [PASS] v0.2's line 126: its 1 sentences or forms are this module's, byte for byte, in order
+  [PASS] the six streams are those that v0.2 names, and no other
+  [PASS] the docstring's readings XA1 to XA14 go into the outputs whole
+  [PASS] the key function is m:159's on each of the six streams, and numpy gives m's known answer and this module's two
+  [PASS] five sessions of three sources: the interval is the one that a resample at a time gives, with as many empty resamples passed over
+  [PASS] one session, or two of one source: every resample is their mean; the draws run past one block of 4,000, and on each of the six streams as many are passed over as a resample at a time gives
+  [PASS] certified and certified away, by the letter, with 0 on a bound and a mean of 0
+  [PASS] a mean is a sum rounded once, and the SD is the population's
+  [PASS] a stream that v0.2 does not name, no session, and a difference that is no number are each a STOP
+  [PASS] a sentence is filled in one pass; a slot with no text and a bracket that is no slot are each a STOP
+  [PASS] (CALIBRATED, PICKS-VALUE), 120 sessions contacted: the words, the tuple and both sentences
+  [PASS] (CALIBRATED, PICKS-LINE-ONLY), 240 sessions contacted: the words, the tuple and both sentences
+  [PASS] (CALIBRATED, PICKS-NOT-MOVED), 240 sessions contacted: the words, the tuple and both sentences
+  [PASS] (LINE-ONLY, PICKS-VALUE), 240 sessions contacted: the words, the tuple and both sentences
+  [PASS] (LINE-ONLY, PICKS-LINE-ONLY), 240 sessions contacted: the words, the tuple and both sentences
+  [PASS] (LINE-ONLY, PICKS-NOT-MOVED), 240 sessions contacted: the words, the tuple and both sentences
+  [PASS] (UNCALIBRATED, PICKS-VALUE), 240 sessions contacted: the words, the tuple and both sentences
+  [PASS] (UNCALIBRATED, PICKS-LINE-ONLY), 240 sessions contacted: the words, the tuple and both sentences
+  [PASS] (UNCALIBRATED, PICKS-NOT-MOVED), 240 sessions contacted: the words, the tuple and both sentences
+  [PASS] (UNCALIBRATED, PICKS-NOT-MOVED), 240 sessions contacted: the words, the tuple and both sentences
+  [PASS] (INDETERMINATE, PICKS-VALUE), 119 sessions contacted: the words, the tuple and both sentences
+  [PASS] (INDETERMINATE, PICKS-LINE-ONLY), 119 sessions contacted: the words, the tuple and both sentences
+  [PASS] (INDETERMINATE, PICKS-NOT-MOVED), 119 sessions contacted: the words, the tuple and both sentences
+  [PASS] text 1 on every way in which one to seven reads can hold values: this writing, the runner's and a plain one give the same owners
+  [PASS] the seat's eight rows and v0.2's four pairs, 16 cases: whom the difference stands on, and whether the two states are touched
+  [PASS] campaign 4: the seven figures, their intervals, SDs and counts are a plain second writing's
+  [PASS] campaign 4: the course, the reads at which contact fell and the shares by read are the second writing's
+  [PASS] campaign 4: the course's first-contact rows are v, l and C10 less C0, as equal ids make them
+  [PASS] campaign 2: the seven figures, their intervals, SDs and counts are a plain second writing's
+  [PASS] campaign 2: the course, the reads at which contact fell and the shares by read are the second writing's
+  [PASS] campaign 2: the course's first-contact rows are v, l and C10 less C0, as equal ids make them
+  [PASS] a row of the course with no read has a count of 0 and no mean
+  [PASS] the TAU/4 row: a dropped first-contact read takes its session out of the quantities of its arm alone, any dropped operant read out of its arm's shares, and a dropped read 1 out of none
+  [PASS] the TAU/4 row leaves the record's row as it was, and its floor counts the record's contacted sessions (119 kept of 120, and a state)
+  [PASS] a TAU/4 row that keeps no session of a quantity prints no number and has no state for it
+  [PASS] each of the four causes on each of the seven owners stands on that owner alone
+  [PASS] an owner's causes are listed in §5's order, and a kind of pause is no matter
+  [PASS] C1 not usable (incomplete): both states INDETERMINATE with its cause; the figures that read it print no number and name it, and the others stand
+  [PASS] C0 not usable (nonfinite): both states INDETERMINATE with its cause; the figures that read it print no number and name it, and the others stand
+  [PASS] Cs not usable (unequal): both states INDETERMINATE with its cause; the figures that read it print no number and name it, and the others stand
+  [PASS] C1 not usable (paused): both states INDETERMINATE with its cause; the figures that read it print no number and name it, and the others stand
+  [PASS] [cause] is the first of §5's list over the three arms, not the first arm's
+  [PASS] C10 or a branch not usable: both states and sentences stand, and only the figures, rows and shares that read it print no number and name it
+  [PASS] no usable arm: no contact and no figure, each naming its arms, and both states INDETERMINATE
+  [PASS] arms that do not agree on the first pick of S, or on the ids of a read up to it, are a STOP; after it, or on an arm that is not usable, they are not
+  [PASS] one usable arm alone gives the contact by its own picks; two alone must agree, and the STOP names both
+  [PASS] a difference's level: the nearest 1/128 nat, a tie upward, on the float's exact value
+  [PASS] the rule is the identity's, exact
+  [PASS] a rule of another form is a STOP
+  [PASS] a cluster's law is the urn's for one to six trials, its mean p0; a tail over two clusters is their sum's
+  [PASS] the eight evaluations over the planned 1,152 trials first fire at 49 above, seven times, and at 16 of the last 32 (Code's table for LOCK-x)
+  [PASS] above goes by the level against TAU times the scale, not by the raw flag; a read or a re-computation that is not finite is above nothing
+  [PASS] a level that is TAU times the scale is not above it; a tile whose chance is alpha fires, and one a hair past alpha does not
+  [PASS] the report of a cap: written by hand, it is the records'
+  [PASS] the report of a cap, one unit open: written by hand, it is the records'
+  [PASS] the report of a read that is not finite: written by hand, it is the records'
+  [PASS] the report of a sampled read that is not finite: written by hand, it is the records'
+  [PASS] the report of a re-computation that is not finite: written by hand, it is the records'
+  [PASS] the report of a difference past C: written by hand, it is the records'
+  [PASS] the report of a difference that rounds down to C: written by hand, it is the records'
+  [PASS] the report of a difference past C, ruled, and the run resumed: written by hand, it is the records'
+  [PASS] the report of the tail fires at the cap: written by hand, it is the records'
+  [PASS] the report of the tail fires at the cap, found unruled by a later invocation: written by hand, it is the records'
+  [PASS] the report of the tail fires at the cap, ruled: written by hand, it is the records'
+  [PASS] the report of a read held back by the rendering's check: written by hand, it is the records'
+  [PASS] the report of the first read held back: written by hand, it is the records'
+  [PASS] the report of a read held back, nine trials above in the open tile: written by hand, it is the records'
+  [PASS] the report of a read held back, ruled, and the run resumed: written by hand, it is the records'
+  [PASS] the report of 49 of a tile's 160 trials above: written by hand, it is the records'
+  [PASS] the report of 48 of a tile's 160 trials above: written by hand, it is the records'
+  [PASS] the report of two reads on the same ids that differ: written by hand, it is the records'
+  [PASS] each of the 18 reports with one value changed, 942 changes in all, is refused
+  [PASS] a report with a key more or less, of another schema, or of another identity is refused
+  [PASS] 32 reports that no run leaves are refused, each for its own reason
+  [PASS] after a PAUSE the report stands through invocations that began at the records' end and read nothing (XB7's STOP); it does not after a CAP, nor where one began before that end, nor with a count that is none
+  [PASS] a tail that the last load set aside, with the file that holds it, is the runner's
+  [PASS] an unruled pause stands, by kind, on the owners that the report gives it, an equal-ids one where its ids' difference stands now; a ruled one on none
+  [PASS] 2,907 reads of two arms agree with each other and with their plans
+  [PASS] 12 ways in which records do not agree with each other are each found
+  [PASS] a campaign's folder: its identity, 31 reads in launch order, three close lines, two invocations, a file set aside
+  [PASS] the last read's unit may be finished with no close line: the runner stopped between the two
+  [PASS] a campaign with no read yet, with its first invocation or before it, loads
+  [PASS] 27 folders that the runner does not leave are refused, each for its own reason and with no margin in the words
+  [PASS] no folder, a file in a folder's place, and a link or a folder in a file's place are refused
+  [PASS] invocations: none begins before the one before it, and one may begin where the records end
+  [PASS] the plans are the plans of record, and no others; sessions s and s + 160 share a source, and no other two
+  [PASS] the lock: its sha256, its own line, its cap and the three sha256s it must name; 13 others refused, each for the one thing that it lacks
+  [PASS] every invocation's start: its record, passed, under the campaign's pins, its harness's outputs beside it
+  [PASS] a start that did not pass (four ways), one under another pin (each of six), one of another form, one whose harness's outputs are not its record's, and one with no record, or with it in another start's folder alone, are refused
+  [PASS] a campaign over two starts: each is held to its record, and both gave the same harness outputs or the campaign is refused
+  [PASS] the PI's stop record names this report, a NOT-RUN record its cause and whether the campaign was launched, which no gate that did not pass comes after; each holds a date and words, and nothing else
+  [PASS] the package's sha256 is m's form over its files in order
+  [PASS] an output is written once: again the same bytes are identical, other bytes are refused and nothing beside them is written
+  [PASS] where another writer comes first with other bytes, they stand and the output is refused
+  [PASS] a number that is not finite goes into no output
+  [PASS] committed means HEAD's bytes on disk: not a changed file, a new one or an absent one
+  [PASS] of record an output goes to its own place, and only from committed files of the repository: the analyzer, each input and each file of a folder
+  [PASS] a folder's files are asked for however deep they stand, and no folder is
+  [PASS] an --out folder is outside the repository, and asks for no commit
+  [PASS] a unit has one outcome
+  [PASS] a COMPLETE campaign from its files: every figure of VERDICTS and of its TAU/4 row is the second writing's
+  [PASS] its secondary DVs are the second writing's, whole
+  [PASS] its sentences are §5's with its own numbers; its tuple, its states and its causes agree
+  [PASS] it says what it read: the lock, the report and its end, the campaign's files, the start, the dropped reads, the reads on equal ids, and the secondary output's sha256
+  [PASS] what the command prints is the tuple and the two outputs' names and sha256s, and no figure
+  [PASS] run again it finds its outputs identical; a second outcome, or a date that is none, is refused
+  [PASS] at the last read: COMPLETE also where it reaches the cap, and then no CAP; no COMPLETE with a close line to come, or with an invocation after it; and no pause for a read past the last
+  [PASS] a tail that fires after the last read: a PAUSE, and COMPLETE once it is ruled; with no pause for it, neither
+  [PASS] a re-computation that is not finite: with its pause ruled its arm is usable and both states stand; unruled, the arm is paused (XA6)
+  [PASS] a branch's read that is not finite: alone on its branch before a line, and with two reads against it; on Cs or C0 too where they alone share its ids after a line (XB2)
+  [PASS] a cap before any arm was whole: NOT-RUN, its sentence, and why; no VERDICTS beside it
+  [PASS] the PI's stop before any arm was whole: NOT-RUN, with the stop's record
+  [PASS] the PI's stop inside C1's zero branch, after a later invocation that read nothing: both states and sentences are the whole campaign's; what reads C10 or the branch names it and prints no number
+  [PASS] what VERDICTS refuses before it computes anything, and then it writes nothing
+  [PASS] under a numpy whose generator gives other answers, VERDICTS is a STOP before anything is read
+  [PASS] neither outcome is written beside the other
+  [PASS] not-run is refused where the campaign has a report, or an arm with all its 2,880 reads on record, and where its folder is not as the record says; else it says how many reads each arm has
+  [PASS] the command not-run: NOT-RUN for a unit never launched, its record's cause and sha256, the one sentence
+  [PASS] the command line's own arguments are read where none are given; a unit with VERDICTS gets no NOT-RUN
+  [PASS] the command verdicts writes both outputs and prints their sha256s; a refusal exits 2 with its reason, as do an input of record from outside the repository and no command
+  [PASS] a command of record asks for its own folder and names each of its inputs, the PI's stop among them where there is one, and for not-run the campaign's folder; an analyzer whose bytes moved during its battery writes nothing
+  [PASS] the command ganl writes G-ANL-x's artifact after a battery that passes, with the sha256 of each file that it read; one that fails writes nothing and exits 4, as --selftest does
+  [PASS] it imports the standard library, numpy and x's schema, and the battery m's key function for its check; no module of the runner; and it calls none of the nine ways to load one otherwise
+  [PASS] the files of valence_core that it loads are those that G-ANL-x's artifact names, from this checkout, and no model library is loaded
+  [PASS] nothing of the battery went near a blind path of the repository, nor a folder beside it that bears its name and a hyphen; the hook that says so refuses twelve tries
+  [PASS] nothing under data/x was written or changed
+  [PASS] each of the 56 things that the battery must reach was reached, and nothing else named
+  [PASS] 139 checks were made, as many as there are (139)
+BATTERY: 139 of 139 checks pass
+G-ANL-x PASS: G-ANL-x.json written, sha256 667b8f7c62e5ce0c133330d5f587fdb59530edf4577ab8b4e0d70e29b15a631a
