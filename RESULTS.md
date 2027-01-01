@@ -21,6 +21,25 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2027-01-01 — **x — LOCK-x v1.0's draft 1 is read by the seat. One rule changes: a read that is not finite holds no
+  value (XB2). XB5, XB7, XB9 and XB11 stand as built, the recount is equal, and no reading is struck.** Notes only,
+  for items 124 to 135 of the PI's routing (`results/raw/2027-01-01_x-lock-v1_0-draft-1-read_pi-routing.md`). The
+  seat's raw: `results/raw/2027-01-01_x-lock-v1_0-draft-1_design-to-code_answers.md`, sha256
+  `d88817647796ea033e5c2d9e1af31bf9f8e03971d4e8013267caf799cec1436b`. What it answers is beside it: Code's block
+  (`f3f8a310…743a`), the draft (`842572fb…3ec4`) and its values-check (`291f985b…86bd`).
+  - 124, the PI's decision: text 1 takes the paragraph of §1 of the raw, and LOCK-x states text 1 with it. Code
+    changes the runner's comparison and the analyzer's count, with their tests, mutation passes, the model-free
+    regression and G-ANL-x again; the artifact of `955c1af` is kept as superseded. No plan, key, line, figure or
+    sentence moves, and there is no v0.3.
+  - 125 to 128: as built. The lock says what follows each, in the words of the raw's §2 or to the same effect.
+  - 129, 130: the seat's own recount of the fidelity row and its eight evaluations gives the draft's numbers. The
+    other readings are confirmed, with seven notes for draft 2.
+  - 131: the departure declared at `955c1af` is one, of WORKFLOW §4's third kind. Nothing is to be undone.
+  - 132: ledger (106) is the seat's, in §6 of the raw: text 1 counts values and did not say what a read that is not
+    finite is. The ledger stands at (106).
+  - 133, 134: the cap is 10,800,000 ms, 3 h. Draft 2 goes to the seat, and the PI's word for LOCK-x's commit is asked
+    on that read. No pod start is in this.
+
 - 2027-01-01 — **x — G-ANL-x, the analyzer's gate (PROPOSAL-x v0.2 §3): PASS. `scripts/x_analyze.py ganl` ran once on
   the bytes of `88a40d1`: 139 of 139 checks. They reach all 13 tuples that §5 can give, NOT-RUN, and each form of [L],
   [V], [A] and [cause]. Model-free, on the laptop; no record of x exists yet. Raw:
