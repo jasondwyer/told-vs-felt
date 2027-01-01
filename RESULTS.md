@@ -21,6 +21,71 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2027-01-01 — **x — LOCK-x v1.0 — COMMITTED (PROPOSAL-x v0.2 §3), on the seat's read of its draft 2 and the PI's word
+  of 2027-01-01 ("Route as given"): `LOCK-x.md`, sha256
+  `8c8fc17abe6d79529653df720ee04ce33700f265af6ba546c91ec01df1f7d19a`, 616 lines, 48,161 bytes, is draft 2 byte for
+  byte. Nothing ran on a model, the pod or the volume, and no pod start is in this.**
+  - **Headline.** LOCK-x v1.0 is of record from this commit, and from it the sha256 of `LOCK-x.md` is the campaign's
+    `lock_sha256` (§9; a § alone is the lock's). PROPOSAL-x v0.2 (`e5bdb45f…bc89`) is the design, and it stands. The
+    lock fixes what v0.2 leaves to it, names the bytes that may run, and states the seat's two texts word for word,
+    the first with its paragraph on a read that is not finite (§3).
+  - **What it fixes.** The cap, the PI's (item 133): `cap_ms: 10800000`, 3 h of the records' summed `duration_ms`
+    (§1). The inputs: G-POOL (x)'s 320 plans, `c4debfd7…0444`, and the rendering's ids (§2). The run order: 11,520
+    reads of arms and 7,680 of branches, C1, C0 and Cs first (§3). The fidelity rule, s's with a row of x's own: p0
+    51/290, ρ 0.0734, TAU 0.017883544377937845, C 0.3125, α 1/800, tiles of 160 trials; of the eight evaluations by
+    plan seven fire at 49 trials above TAU, or more, and the tail of 32 at 16 (§4). The box: s's, by four pins (§5).
+    The fixed reads: 544 on each start, and 415 of them must give the digest `c510a6ae…38b2` again, or the campaign is
+    not launched (§6).
+  - **The bytes that may run** (§9, which pins the model files' manifest as well). On the box: the package
+    `aa0d799d84bac48329610ff779c931be3f7f4238af10d2a31223988c98924b3c` (m's form), its closure
+    `f065640b2724e4ba31800654607cb7348b67596275827612359533ee67ba0cf2`, the driver
+    `a307437117a5ef4bfb528877d860013d174ed994d099477474dcfcda5d0247f7`; beside them s's driver, `27b0c6a1…8da7`, for
+    the box's pins, and the determinism harness, `934e01d4…28aa`. For VERDICTS: the analyzer
+    `f66093619dcf85be87917ba146015fdde5cc9230ee429773a3577af734467be1`, whose gate's artifact is `098d1957…8f72`,
+    PASS, 149 of 149.
+  - **The authority.** The seat's texts, which bind through this file: `1c8db17b…d9db` (item 116, at `d0e7372`) and
+    the paragraph in `d8881764…436b` (item 124, at `38a6aa4`). The seat's read of draft 2,
+    `results/raw/2027-01-01_x-lock-v1_0-draft-2_design-to-code_answers.md` (`e898fd91…cc00`): no finding, and the one
+    new reading confirmed. The PI's word, `results/raw/2027-01-01_x-lock-v1_0-draft-2-read_pi-routing.md`
+    (`5800befa…0819`), item 139: "LOCK-x v1.0 is committed as LOCK-x.md with draft 2's bytes, 8c8fc17a…d19a, which are
+    the bytes the seat read. If a byte changes before the commit, the file comes back to the seat." Both are at
+    `52e4b4e`, with the draft, Code's block and draft 2's own blind check.
+  - **The file still calls itself a draft,** since item 139 fixes its bytes: no line was changed for the commit. Line
+    3 says "DRAFT 2, for the seat's read", and then: "It binds nothing until it is committed as `LOCK-x.md` on the
+    PI's word." This commit is that, and the file binds. It speaks as of its drafting in these places too, and each
+    holds or is settled. The head (lines 5 to 9) and "HEAD" in line 74 mean `dc22dba`; the documents of that table
+    have the same bytes at `52e4b4e`. The seat had read the readings on draft 1 (line 517), and has now read draft 2.
+    The reading marked new in XB2 (lines 535 to 538; lines 33, 519 and 530 point to it) is confirmed by item 137. What
+    §12 asks for before the commit (lines 605 to 608), the seat's read and the PI's word, is given. This file's
+    commit, among the PI's decisions in line 616, is taken.
+  - **Dated note: two of its wordings are loose, and stand as the seat read them;** no value, rule or hash is touched.
+    Lines 530 and 531 send the reader to §3 of the raw of `d63363c` for XB2 "as it stands now". That section has the
+    new reading alone; XB2 is whole in the docstring of `valence_core/x/schema.py`. Line 606 says that one blind
+    values-check "read this draft". It read the text as it then stood, `1169c054…c3df`; the lines changed on its
+    points were read by the seat, and by this entry's check.
+  - **Tried before the commit,** model-free, in clones of `52e4b4e` where these bytes stood committed as `LOCK-x.md`
+    (the raw of the values-check below, its §3). The driver's self-test passes 710 of 710, and its output is the
+    listing of `d63363c` byte for byte. The analyzer's battery passes 149 of 149, in the same lines as its gate's run.
+    The sitting's chain on stand-ins, through VERDICTS, takes the file as the lock, and gives the output that it gave
+    when draft 2 was checked, but for a folder's name and the seconds. A first try of the two self-tests failed, on
+    how they were run and not on the file: one lacked a record file that such clones leave out, and the other ran
+    while the chain was writing beside it. The 37 table rows of the lock that name one file each hold at `52e4b4e`:
+    the sha256, the line count, the commit that last changed it.
+  - **The values-check** (WORKFLOW v2.0 §6): one pass by a subagent, read-only, over this entry's draft, the write-up
+    of the trial runs, the lock's tables and values, and its lines changed since draft 2's own check: 332 statements,
+    of which 319 hold, one failed and 12 held in part; 13 more the files could not settle. No hash, figure or
+    quotation of the lock failed. Of its eleven points two are the dated note above; the other nine are put right,
+    here and in the write-up, which no second reader has read since. What the check was handed, each point, and the
+    runs: `results/raw/2027-01-01_x-lock-v1_0-commit_valuescheck.md` (`b7e5e741…8e7a`).
+  - **The files committed:** `LOCK-x.md`; the values-check's raw; this entry. **Departures** (WORKFLOW v2.0 §4): none.
+    The window was the coordinating session's own.
+  - **Next.** x waits for its window: "its place is the next pod window on s's box" (decision (8)), on a start that
+    the PI gives, the hourly price stated first. Owed before that sitting (§12): the launch set for the box, its files
+    frozen by sha256; the lines of `.gitignore` that admit the campaign's store, its report and the starts' files,
+    named one by one; the sitting's request and its grant. Owed before x's box files are committed: the next version
+    of the commit gate's screen, with the two pod starts missing from its list. The write into the gate's folder needs
+    the PI's word, in so many words.
+
 - 2027-01-01 — **x — LOCK-x v1.0's draft 2 is read by the seat: no finding. Its one new reading, in XB2, is confirmed,
   and the PI's word is given for the lock's commit, with the bytes the seat read.** Notes only, for items 136 to 141
   of the PI's routing (`results/raw/2027-01-01_x-lock-v1_0-draft-2-read_pi-routing.md`). The seat's raw:
