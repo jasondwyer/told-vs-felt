@@ -21,6 +21,20 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2027-01-01 — **x — the analyzer is committed before its gate's run of record (PROPOSAL-x v0.2 §3, G-ANL-x; item 120
+  of the PI's routing at `d0e7372`): `scripts/x_analyze.py`, 3,290 lines, sha256
+  `31e29910a4677a743c15d6b59a236165f1689fd973fe51e45063efb7822b81cc`.** Notes only. Nothing ran on a model, the pod or
+  the volume.
+  - **Why it goes first.** The run of record takes committed bytes alone: `ganl` refuses an analyzer, or a file that
+    it reads, that is not HEAD's. It follows on this commit; its artifact, raw and entry of record come in the next
+    one, as s's did (`9e530fd`, `d38c004`).
+  - **What stands behind the bytes so far,** for that raw to report: the battery, 139 checks, all passing; whole
+    mutation passes; two read-only reviews by the n-build session; and the package's two rehearsal campaigns (its raw,
+    §7), read whole with no problem found.
+  - **The order of the work.** The first draft was written in Code's scratch while the values-check of the package's
+    entry ran. The file was placed in the repository after the package's commit, `b8fe392`.
+  - Code's readings XA1 to XA14 are in the file's docstring, for the seat at LOCK-x's read.
+
 - 2026-12-31 — **x — the package and the model-free half of its regression (PROPOSAL-x v0.2 §3): `valence_core/x/` and
   the driver `scripts/x_sessions.py`, beside s's, with no file of s's changed. x's composer gives the ids of all of
   s's 2,880 reads of C and Cs: PASS. Model-free, on the laptop; nothing ran on a model, the pod or the volume. Raw:
