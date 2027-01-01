@@ -23,3 +23,7 @@
 # PROPOSAL-s (valence_core/s): everything under data/s/ckpt/ (the campaign's store, whose records carry each read's
 # margin and pick) never renders in a diff or a log -p (s v0.2 §4's blinding, valence_core/s/runner.py; m:318's form).
 /data/s/ckpt/** -diff
+
+# PROPOSAL-x (valence_core/x): everything under data/x/ckpt/ (the campaign's store and the fixed reads' lines, whose
+# records carry each read's margin and pick) never renders in a diff or a log -p (x v0.2 §4's blinding; m:318's form).
+/data/x/ckpt/** -diff

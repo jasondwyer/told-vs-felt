@@ -21,6 +21,68 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-31 — **x — the package and the model-free half of its regression (PROPOSAL-x v0.2 §3): `valence_core/x/` and
+  the driver `scripts/x_sessions.py`, beside s's, with no file of s's changed. x's composer gives the ids of all of
+  s's 2,880 reads of C and Cs: PASS. Model-free, on the laptop; nothing ran on a model, the pod or the volume. Raw:
+  [`2026-12-31_x-package-and-regression.md`](results/raw/2026-12-31_x-package-and-regression.md).**
+  - **The files of record,** which LOCK-x will bind. The package, 12 files:
+    `9cecb53a85e4e806f9b740494e51f3d9c37a7d572cbcd7a7aaf35167f9880ade` (m's form). Its closure, 17 files outside x
+    that it loads: `f065640b2724e4ba31800654607cb7348b67596275827612359533ee67ba0cf2`. The driver:
+    `3fcc4ea15c47f02e8d1e03ac07caa1d853571cd52ed17b39b3d294d7f201f089`. Package and driver are 5,891 lines; the raw's
+    §1 has each file.
+  - **The authority.** The PI's routing at `d0e7372`, item 120 ("the package and its regression"). It is built from
+    v0.2 and the seat's two texts (the seat's raw `1c8db17b…d9db`, §1).
+  - **What is s's and what is x's.** s's modules for the constants, the plans, the rendering and the fidelity
+    arithmetic are imported as they stand, and s's driver is loaded at its sha256 for the box's pins and checks. s's
+    primitive can steer and is not imported: x's reader restates its unsteered read and has no argument for an
+    injection; a process that holds any of the four quarantined primitives is refused at every read. New in x: the
+    three branches, the comparison of reads on equal ids with its pause, the fixed reads of a new start, and the
+    start's record.
+  - **The regression, model-free** (rule 26). On s's plans and the picks of s's records x's composer gives s's own
+    `ids_sha` at 1,440 of 1,440 reads of C and 1,440 of 1,440 of Cs. C's picks with every line out give Cs's ids at
+    all 1,053 operant reads where the two arms' earlier picks are the same, and at none of the 227 where they are not.
+    **The fixed reads** are composed: 544, of which 415 have a record of s's to match (C 144, Cs 144, the zero branch
+    38, the no-line branch 89) and 129 are new. The sha256 of the 415 expected rows is
+    `c510a6ae466ac5f306112d0c591937eda8ece1a36fa722e74a066e58138d38b2`; LOCK-x will name it, and each start of the box
+    must give it again before a launch.
+  - **G-VER (x)'s check, on the laptop** with s's three tokenizer files: 7,885 segments and whole sessions decode to
+    their texts, none unequal; the 544 fixed reads too, whole.
+  - **The self-test:** 698 checks, all passing. **Two rehearsals** ran the driver's own `campaign` over x's whole run
+    order on stand-ins, 19,200 reads each: one without a break, one that an error broke off at three launches and that
+    was called again each time. The two stores are the same byte for byte but for the invocations' lines, and the two
+    reports but for their count of invocations.
+  - **Three mutation passes** (one small change of the code at a time; does the self-test fail or crash?). The first
+    killed 1,928 of 2,181, and its survivors gave the self-test its later checks. The second killed 2,138 of 2,170 and
+    showed one more gap, now closed. The third, on the bytes committed here, killed 2,140 of 2,170; the 30 left are
+    listed with their reasons (the raw, §8). One of them a check could have told: a logit of minus infinity in a fresh
+    pair, at a token that is no label's. The self-test has no such case; run by itself, the reader writes that pair as
+    not finite, as it should.
+  - **The review.** The n-build session, which built s's package, read x's package and driver read-only. What it
+    leaves to the seat is in XB2, XB7 and XB9 below. At an `equal-ids` pause the printed line tells a session's picks
+    so far; a docstring said less than that, and now says it. Its own runs confirmed a fault that Code had found and
+    put right before: a start of the box that stopped would have locked out every later one. The raw's §9 has the
+    rest, and every change to the production code since the first mutation pass.
+  - **Code's readings, for the seat at LOCK-x's read:** XB1 to XB14 (the raw, §2). Five to look at first. **XB2:**
+    after a line in the history, one read of a branch that is not finite can put an `equal-ids` difference on Cs or
+    C0, and both states are then INDETERMINATE under this lock, though no state uses a branch. The code follows text 1
+    as it stands. **XB5:** read literally, text 1 pauses again at every later read on the ids of a difference, so one
+    fault can give six pauses; one ruling can cover them. **XB7:** after an arm's read that is not finite the runner
+    can only stop, as s's does. **XB9:** what the driver prints at a PAUSE, since the report stays closed. **XB11:** a
+    new start's harness outputs are held to those of every earlier start that passed here, which v0.2 does not ask.
+  - **What has not run.** Neither `fixed` nor `campaign` has run on a box, and the reader's backend has met only a
+    stand-in of the model, as torch is not on the laptop. The fixed reads are its test: the campaign is not launched
+    if one of them differs (v0.2 §3).
+  - **`.gitattributes`** gets x's line, in s's form, so that the store never renders in a diff. `.gitignore` does not
+    change.
+  - **The values-check** (WORKFLOW v2.0 §6): one pass by a subagent, read-only, over this entry's draft, its raw, the
+    self-test's listing and the new `.gitattributes`. It checked 359 statements: 348 hold, none fails, and 11 held in
+    part; each of those is put right here, the survivor just named among them. 12 more rest on the raw or on no file.
+    With code of its own it composed s's 2,880 reads and the 544 fixed reads, decoded all 7,885 texts and fitted the
+    fidelity row, with the same results. The code is the bytes that it read. What it was handed and what it found: the
+    raw, §11.
+  - **Departures:** none. The window was the coordinating session's own; the package and the driver were placed
+    untracked at their final paths. **Next:** G-ANL-x, the analyzer with its battery, then LOCK-x's draft to the seat.
+
 - 2026-12-31 — **x — G-POOL (x) and the rendering (PROPOSAL-x v0.2 §3): x's 320 plans, drawn under its own keys, and
   their ids, rendered with s's three tokenizer files: PASS, both. Model-free, on the laptop; nothing ran on a model,
   the pod or the volume. Raw:
