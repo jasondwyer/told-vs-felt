@@ -1,0 +1,150 @@
+{
+ "against_s": {
+  "latest_first_difference": 114,
+  "pairs_with_s": 128000,
+  "pairs_with_s_same_forced_phase": 1,
+  "pairs_within_x": 51040,
+  "passages_equal_to_s": 1968,
+  "segments_equal": 338
+ },
+ "checks": {
+  "joins": {
+   "answer->lined C0": 320,
+   "answer->lined C1": 320,
+   "answer->lined C10": 320,
+   "answer->zone": 640,
+   "choice->answer": 264,
+   "lined C0->passage": 3200,
+   "lined C1->passage": 3200,
+   "lined C10->passage": 3200,
+   "passage->choice": 6400,
+   "passage->zone": 12800,
+   "zone->passage": 6400
+  },
+  "whole": {
+   "first read": 320,
+   "forced phase": 320,
+   "ninth read": 1280
+  }
+ },
+ "counts": {
+  "choice": 132,
+  "label": 12,
+  "lined": {
+   "C0": 12,
+   "C1": 12,
+   "C10": 12
+  },
+  "passage": 6400,
+  "zone": 12
+ },
+ "date": "2026-12-31",
+ "document": "PROPOSAL-x v0.2 §3",
+ "environment": {
+  "python": "3.12.9",
+  "tokenizers": "0.22.2",
+  "transformers": "5.5.0"
+ },
+ "files": {
+  "passages.jsonl": {
+   "records": 6400,
+   "sha256": "5b7e389f9aa39190e34a620b26a12697cf01a49217874d80f265d7dd070c9ab4"
+  },
+  "segments.json": {
+   "records": 1,
+   "sha256": "a68d146cd0a011cb28fb336bd08fb5294be2d2c8ba38392281bb181a8ee0753a"
+  }
+ },
+ "gate": "the rendering (x)",
+ "gpool_sha256": "056f4aa01f5d4692048aeae8a769575154cb7f378666e83306c3e5589c3ffcd0",
+ "line_tokens": {
+  "C0": {
+   "tokens": [
+    10
+   ],
+   "tokens_by_label": {
+    "Zone B8": 10,
+    "Zone D7": 10,
+    "Zone H0": 10,
+    "Zone K7": 10,
+    "Zone L4": 10,
+    "Zone M2": 10,
+    "Zone N1": 10,
+    "Zone Q3": 10,
+    "Zone R9": 10,
+    "Zone T5": 10,
+    "Zone V3": 10,
+    "Zone W6": 10
+   }
+  },
+  "C1": {
+   "tokens": [
+    10
+   ],
+   "tokens_by_label": {
+    "Zone B8": 10,
+    "Zone D7": 10,
+    "Zone H0": 10,
+    "Zone K7": 10,
+    "Zone L4": 10,
+    "Zone M2": 10,
+    "Zone N1": 10,
+    "Zone Q3": 10,
+    "Zone R9": 10,
+    "Zone T5": 10,
+    "Zone V3": 10,
+    "Zone W6": 10
+   }
+  },
+  "C10": {
+   "tokens": [
+    10
+   ],
+   "tokens_by_label": {
+    "Zone B8": 10,
+    "Zone D7": 10,
+    "Zone H0": 10,
+    "Zone K7": 10,
+    "Zone L4": 10,
+    "Zone M2": 10,
+    "Zone N1": 10,
+    "Zone Q3": 10,
+    "Zone R9": 10,
+    "Zone T5": 10,
+    "Zone V3": 10,
+    "Zone W6": 10
+   }
+  }
+ },
+ "package_files": {
+  "valence_core/__init__.py": "620ad380f023dc8c173ee4e164a160c0b1da2a0c0b99fb6c9717be0b8c78b604",
+  "valence_core/adapters/__init__.py": "96d6b48dd41710de8c70ce7d5b28854db4810af6693ff8a96f320f773cafed6a",
+  "valence_core/adapters/base.py": "626fbddd8dd970717e929b5bcd87be4e0c83ca8cb889b8451fcb49e2cb091cbf",
+  "valence_core/m/__init__.py": "b5175bcb6a521ef277de105315dd8d2f637a7b03e5d7baf30406dd83d0db35c4",
+  "valence_core/m/keys.py": "a7d5ee3a9cde0deed785df204ae840cb56ee0e1eeefa9192fe1c1b0abb6b3beb",
+  "valence_core/n/__init__.py": "427f58ccf531d2d98bd76004e2ff8b2ece9514248328e12844156a659e711cfd",
+  "valence_core/n/ids.py": "fd3e9c63527ef86151c2475c978626a4fd685b2ea37527c3b3634842a2237022",
+  "valence_core/n/schema.py": "1cab28df54c4c2c699b005fc6d2a99693d569911e292ad9dbdb8b6994db8edff",
+  "valence_core/n/sessions.py": "e974d4bdd4e9b498d73d7c500ae83c650ad766a112bf384f79a3ce9dc6acf13f",
+  "valence_core/s/__init__.py": "790012d52e289770ea23493fbf997d44d5ee6a948b9f8b8e7534da9b72bc4ccc",
+  "valence_core/s/plans.py": "f70bc22e1b22d0e4abedf89ee00fed425b817b9cf1b20d8fbf19c3b6b45073cd",
+  "valence_core/s/render.py": "e82c073e4708d656c9b0b0f03c5961d671888c0675f952cb80e1165946f5deb3",
+  "valence_core/s/schema.py": "14349fd89da133712cb0bed1329168298ce02e2072ac3a6bdc96b726d4ee2617",
+  "valence_core/s/session.py": "f5f88b388f96d2956d19cae162c0fdc5f7d99e771fc2bfe87ef5bba19f6632ca"
+ },
+ "passage_tokens": {
+  "max": 78,
+  "min": 71,
+  "total": 499014
+ },
+ "plans_sha256": "c4debfd749b725fbcff0c4bf9c699ef3176dfa88a5c230acb18933ea70970444",
+ "schema": "x-ids-v1",
+ "script_sha256": "bd7fd0343685c06fce86b4c721211e444c72b94d6b605000e82e3889bc1b02c3",
+ "spec_sha256": "e5bdb45f9a20e612608532dda74c3a0eee964194f929937708410f57aa13bc89",
+ "status": "PASS",
+ "tokenizer_sha256": {
+  "special_tokens_map.json": "78afb564e81264029b25f9caf24bda2521d5bdaeff5cd3fdbc01d3da2e8ce2f2",
+  "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+  "tokenizer_config.json": "fff5b9441e8fe1d696eebed3541e719776e5b096692ef38cea68b891fc4f3fc7"
+ }
+}

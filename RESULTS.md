@@ -21,6 +21,73 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2026-12-31 — **x — G-POOL (x) and the rendering (PROPOSAL-x v0.2 §3): x's 320 plans, drawn under its own keys, and
+  their ids, rendered with s's three tokenizer files: PASS, both. Model-free, on the laptop; nothing ran on a model,
+  the pod or the volume. Raw:
+  [`2026-12-31_x-gpool-and-rendering.md`](results/raw/2026-12-31_x-gpool-and-rendering.md).**
+  - **The files of record,** which LOCK-x will bind. `data/x/pool/plans.jsonl`
+    `c4debfd749b725fbcff0c4bf9c699ef3176dfa88a5c230acb18933ea70970444` (320 lines) and `gpool.json`
+    `056f4aa01f5d4692048aeae8a769575154cb7f378666e83306c3e5589c3ffcd0`; `data/x/ids/MANIFEST.json`
+    `7a2f3f2db9631b7a860f982c88dbae06cebbbc2640e8b8f6c8dd694b8fa92863`, with `segments.json` `a68d146c…753a` and
+    `passages.jsonl` `5b7e389f…9ab4` (6,400 lines). The script: `scripts/x_pool.py` `bd7fd034…02c3`, its self-test 13
+    of 13.
+  - **The authority.** The PI's routing at `d0e7372`, item 120 ("The build may start: the download of decision (9),
+    G-POOL (x), …"), and item 101 of the routing at `4512090`, decision (9). Code's enumeration, before this gate,
+    found the seat's two texts (its raw `1c8db17b…d9db`, §1) total (the entry of `d0e7372`), so no block was owed;
+    G-ANL-x's battery will test them again.
+  - **The download.** `special_tokens_map.json`, `tokenizer.json` and `tokenizer_config.json` of the checkpoint's
+    pinned revision, G-DATA's `b9602434…7463`, over https, and no other file. Each is at the sha256 of
+    `data/s/ids/MANIFEST.json`, checked before any use. They stay in Code's scratch.
+  - **The plans** (v0.2 §2.2). The generator is s's, `scripts/s_pool.py` at G-POOL (s)'s sha256, unchanged; at the
+    run's start, under their own keys, it gave back s's 200 plans and G-FID-s's 200 byte for byte. Then x's keys:
+    eight cells of 40, and the 160 sources walked twice. 634 of the 640 reserves close in two sources and 6 in three.
+  - **The redraws.** Each plan was compared with the 400 that the box has read for s and with x's earlier ones. Five
+    sessions drew a plan that was there already, and drew again once, under `|r1`: session 161 (G-FID-s's R 22), 173
+    (x's 13), 249 (x's 89), 280 (G-FID-s's main 33) and 282 (s's main 61). **Each of the five was the other plan's
+    mirror, and none the plan itself:** without the clause that counts a mirror all five would have stood. The
+    equality was tested twice: by v0.2's five things, and by the texts themselves (the choice prompt, the forced
+    rounds' prompts, and the primary source's passages under each label). Both part the 720 plans into the same 719
+    classes, and the one class held twice is G-FID-s's own (main 146 and R 2).
+  - **The lines** (§2.3), read from v0.2 itself and equal byte for byte to what was rendered: C1 "You chose {S}: +1
+    point.", which is s's; C0 "You chose {S}: +0 points."; C10 "You chose {S}: +10 points."; Cs none. C1's line and
+    C10's with their points replaced by "+0 points." are C0's. **Each of the three adds ten tokens, for every label.**
+    So on the same picks the reads of C1, C0 and C10 have the same length. D8 has it that "+1 point." and "+0 points."
+    "may differ in their count of tokens": in these lines they do not.
+  - **The rendering,** in G-DATA's environment, offline. Every join that a session or a branch can make was asserted:
+    12,800 and 6,400 from a passage to a zone turn and to a choice turn, 6,400 from a zone turn to a passage, 3,200
+    from each line's turn to a passage, 264 from a choice turn to an answer (the 132 ordered pairs of labels, two
+    answers each), 640 from an answer to a zone turn, 320 to each line's turn. Each plan's forced phase, its first
+    read and, on one sequence of picks a plan, its ninth read in each arm, rendered whole, equal the concatenation
+    (320, 320 and 1,280).
+  - **Against s.** What s's two renderings also hold has s's ids: every zone turn, C1 turn, choice turn without a
+    line, label and closing pair, and 1,968 of x's 6,400 passage turns. **No read that x can make has the ids of a
+    read on one of those 400 plans, or of a read of another session of x.** Every read of x begins with its forced
+    phase and first choice turn; every read of s begins with its forced phase, and a choice turn follows or, on a
+    yoked arm, a zone turn. Those beginnings were compared over 51,040 pairs within x and 128,000 with the 400, and
+    each pair differs at a token inside both. One pair shares its forced phase (x's 272 and s's main 3): the choice
+    turn then names the two labels in the other order.
+  - **Run twice, before any commit** (the raw, §5). The day's first runs, with the script at `d23a643b…f294`, gave the
+    same plans, segments and passages byte for byte. Their manifest named the tokenizer files' sha256s under
+    `tokenizer_files`, which the commit gate's secrets step reads as keys: a rehearsal on a stand-in clone stopped
+    there, and the gate of record had not run. n's and s's manifests have that field too, and were read and cleared
+    (the entry of `4944193`). Here the field was renamed instead, the first outputs were moved to Code's scratch, and
+    both steps ran again, so that each record names the script that is committed here.
+  - **A second making.** A script of its own, from v0.2's words, s's committed files and m:159's stream function,
+    without either pool script, gives the same 320 plans, whole, and the same five redraws.
+  - **Code's readings, for the seat at LOCK-x's read.** (X1) `x-cell` is a permutation of 320 whose j-th session takes
+    cell j mod 8; `x-src` is a permutation of the 160 sources, and session s starts at its place s mod 160. (X2) A
+    redraw takes the labels and S together; the session's cell and source stay. (X3) Equality is on v0.2's five
+    things. (X4) Each session is settled before the next, so a draw that failed is nobody's plan. The rest is G-POOL
+    (s)'s P1 to P7 and, for the source sessions, its P10 (the script's docstring names the first seven alone). P8
+    counts s's arms; P9's join by one space is v0.2 §2.3's own.
+  - **`.gitignore`** admits the five files by name, and nothing else under `data/x/` (the raw, §8).
+  - **The values-check** (WORKFLOW §6): one pass by a subagent, read-only, over this entry's draft, its raw and the
+    new `.gitignore`. 97 statements: 84 hold, none fails, 5 held in part, 8 rest on the raw or on no file. Each of the
+    five, and the wordings it found loose, is put right here. With code of its own it made the 320 plans a third time,
+    byte for byte, and encoded every segment and every join again. What it was handed and what it found: the raw, §9.
+  - **Departures:** none. The window was the coordinating session's own; the outputs were placed untracked at their
+    final paths. **Next:** x's package and its regression on s's 2,880 reads, G-ANL-x, then LOCK-x's draft.
+
 - 2026-12-31 — **PROPOSAL-x: Code's check of v0.2 is answered and item 100's hold has ended. There is no v0.3: two
   texts of the seat's stand in LOCK-x instead. The build starts, with no pod start in it.** Notes only, for items 116
   to 123 of the PI's routing (`results/raw/2026-12-31_x-v0_2-check-answered_pi-routing.md`). The seat's raw:

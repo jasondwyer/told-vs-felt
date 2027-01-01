@@ -638,3 +638,19 @@ __pycache__/
 !/data/s/ckpt/gfid/identity.json
 !/data/s/ckpt/gfid/invocations.jsonl
 !/data/s/ckpt/gfid/units.jsonl
+
+# PROPOSAL-x's G-POOL (x) outputs and its ids of record (x v0.2 §2.2, §3; scripts/x_pool.py run, then render): the 320
+# plans with their reserves, the gate's record, and the segments and the 6,400 reserve passages' token ids with their
+# manifest, each written once on the laptop. Record, not cache (ledger 27). Named one by one; the two runs' staging
+# folders (data/x/.pool.*, data/x/.ids.*) and anything else under data/x/ stay ignored.
+!/data/x/
+/data/x/*
+!/data/x/pool/
+/data/x/pool/*
+!/data/x/pool/plans.jsonl
+!/data/x/pool/gpool.json
+!/data/x/ids/
+/data/x/ids/*
+!/data/x/ids/MANIFEST.json
+!/data/x/ids/segments.json
+!/data/x/ids/passages.jsonl

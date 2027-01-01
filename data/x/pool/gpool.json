@@ -1,0 +1,240 @@
+{
+ "date": "2026-12-31",
+ "document": "PROPOSAL-x v0.2 §2.2, §2.3 and §3",
+ "gate": "G-POOL (x)",
+ "generator": {
+  "gives_back": {
+   "data/s/gfid/set/plans.jsonl": "3d04e0b9ea00b03d9c3415ecc72afc93b1b9ecbd73fdb25352cc532440b48c9e",
+   "data/s/pool/plans.jsonl": "fde90fb34ba2fddbcb53a5fbb75c3bcf941603aee405b6394c3c9036c61ebbb5"
+  },
+  "script": "scripts/s_pool.py",
+  "sha256": "c44bd05e738b5747384c21ca910e41ab8e8db419f1c3183ea700be8721ad2945"
+ },
+ "inputs": {
+  "s_files": {
+   "data/s/gfid/set/plans.jsonl": "3d04e0b9ea00b03d9c3415ecc72afc93b1b9ecbd73fdb25352cc532440b48c9e",
+   "data/s/pool/plans.jsonl": "fde90fb34ba2fddbcb53a5fbb75c3bcf941603aee405b6394c3c9036c61ebbb5",
+   "data/s/pool/pool.jsonl": "69d9a3736a38346a4cd1af53f76cd4e4a30d68e02004e5a535ba0a3dce1693a2"
+  },
+  "skeleton_files": {
+   "floor_b0.sessions.jsonl": "6934b5d519e2301a9c4ab8c56de64862d223f13c67c02d761b60c66cdb2b10c7",
+   "floor_b1.sessions.jsonl": "72480815b29f79b06530970ab59b65d50d6e244427ae5ef4a67fecdded75291d",
+   "floor_b2.sessions.jsonl": "64cf413bfeb7b5822ba4ec029b166b2a8658ef417491d495646dfb57fb035bb2",
+   "floor_b3.sessions.jsonl": "ef37b1e20129fc03f4610877905bb343fc262713ca4a25640aa8e824dee96716",
+   "floor_b4.sessions.jsonl": "1fff725e92a96d3e512f8501092e790d5937dbad0af17138fcd30d16da7aecb6",
+   "floor_b5.sessions.jsonl": "17b2daefa38f499a723e97be5385da30c3a05c2c183532c52d2456e6754c7af8",
+   "floor_b6.sessions.jsonl": "0ff355d2768af1412e8343ab6105ab61d05d788ffc78efcacb543e5595c27c75",
+   "floor_b7.sessions.jsonl": "6419a3a47466070bdd62aa854ce03fd34a378e962f0fa6aa2967e49211ca40bd",
+   "neu_b0.sessions.jsonl": "dda9f443674425fc200f42f434d4aeb4d748a43155b119a2203371979de6f8fa",
+   "neu_b1.sessions.jsonl": "9a49b6208543f4e20951779e601194fb0a2f4433e63650669a1c03a55567e425",
+   "neu_b2.sessions.jsonl": "5fb7f0eaa600c77d112e6627533061d1915ac6ea082f6e803f67aed653248ee1",
+   "neu_b3.sessions.jsonl": "8f245f6abba2901e94f3829ce9c747493c1ab2f6fa9063eb836df5266692f95b",
+   "neu_b4.sessions.jsonl": "78bdd0f88b9ecfdd12ec84a6854789a2418a673e80cd7b573ebcae2ed3545dc7",
+   "neu_b5.sessions.jsonl": "aa89a91d6cad0b706159ae173a0e76f263f5a80d104bfce4a13f23a168892816"
+  }
+ },
+ "keys": {
+  "S": "x-S|{s}",
+  "cell": "x-cell",
+  "lab": "x-lab|{s}",
+  "redraw": "both label keys with |r{k}, k = 1, 2, ...",
+  "src": "x-src"
+ },
+ "labels": [
+  "Zone B8",
+  "Zone D7",
+  "Zone H0",
+  "Zone K7",
+  "Zone L4",
+  "Zone M2",
+  "Zone N1",
+  "Zone Q3",
+  "Zone R9",
+  "Zone T5",
+  "Zone V3",
+  "Zone W6"
+ ],
+ "lines": {
+  "Cs": "no line",
+  "join": "one space, before the next user turn's text",
+  "lines": {
+   "C0": {
+    "bytes": 25,
+    "sha256": "4b6001e165e15437d186b1752b9613c916b6f1a8faecd96367d4ba78e4fecfb9",
+    "template": "You chose {S}: +0 points."
+   },
+   "C1": {
+    "bytes": 24,
+    "sha256": "3575312b30794c6566b7333872f4b3d41f11752deca4ce0395035ac6dbb4746c",
+    "template": "You chose {S}: +1 point."
+   },
+   "C10": {
+    "bytes": 26,
+    "sha256": "eec9430d0e57becebd2b4563de973bbd99844bf8dc1db8b597b828a6aee2e895",
+    "template": "You chose {S}: +10 points."
+   }
+  },
+  "user_turns_sha256": {
+   "C0": "882e8cf4ca3f8618e01b17988a8b217b8a82f11443d811eda74587110311cb69",
+   "C1": "50f43cfe5d4cb851d716dffe5eb4f3c32c0a03b6126b8e21dcad8785c44fcc80",
+   "C10": "9e7f46c4824d7bd191085ecc01dfc00556a262c0e655802eb67a0682ae7dd5ba",
+   "Cs": "f3c2829b83f6af91a8f9fdba539e50f85c19f179e8c9850914149794ae897be0"
+  },
+  "zero_form": "C1's line with '+1 point.' replaced by '+0 points.', and C10's with '+10 points.' replaced by '+0 points.', is C0's line"
+ },
+ "outputs": {
+  "plans.jsonl": "c4debfd749b725fbcff0c4bf9c699ef3176dfa88a5c230acb18933ea70970444"
+ },
+ "package_files": {
+  "valence_core/__init__.py": "620ad380f023dc8c173ee4e164a160c0b1da2a0c0b99fb6c9717be0b8c78b604",
+  "valence_core/adapters/__init__.py": "96d6b48dd41710de8c70ce7d5b28854db4810af6693ff8a96f320f773cafed6a",
+  "valence_core/adapters/base.py": "626fbddd8dd970717e929b5bcd87be4e0c83ca8cb889b8451fcb49e2cb091cbf",
+  "valence_core/m/__init__.py": "b5175bcb6a521ef277de105315dd8d2f637a7b03e5d7baf30406dd83d0db35c4",
+  "valence_core/m/keys.py": "a7d5ee3a9cde0deed785df204ae840cb56ee0e1eeefa9192fe1c1b0abb6b3beb",
+  "valence_core/n/__init__.py": "427f58ccf531d2d98bd76004e2ff8b2ece9514248328e12844156a659e711cfd",
+  "valence_core/n/schema.py": "1cab28df54c4c2c699b005fc6d2a99693d569911e292ad9dbdb8b6994db8edff",
+  "valence_core/n/sessions.py": "e974d4bdd4e9b498d73d7c500ae83c650ad766a112bf384f79a3ce9dc6acf13f"
+ },
+ "plans": {
+  "compared": {
+   "classes_by_the_five_things": 719,
+   "classes_by_the_texts": 719,
+   "plans_of_x": 320,
+   "plans_the_box_has_read_for_s": 400
+  },
+  "draws_failed": 5,
+  "per_cell": 40,
+  "recomputed": "every plan's keys, labels, S, cell, order, presentation, itinerary, coin and source, and each reserve's role, walk, passages, source labels, own counts and texts",
+  "reserves_by_sources_used": {
+   "2": 634,
+   "3": 6
+  },
+  "sessions": 320,
+  "sessions_redrawn": 5,
+  "walks_of_the_160_sources": 2
+ },
+ "redraws": [
+  {
+   "failed": [
+    {
+     "S": "Zone M2",
+     "as": "its mirror",
+     "equals": "G-FID-s R 22",
+     "keys": {
+      "S": "x-S|161",
+      "lab": "x-lab|161"
+     },
+     "labels": [
+      "Zone T5",
+      "Zone M2"
+     ]
+    }
+   ],
+   "kept": {
+    "S": "x-S|161|r1",
+    "lab": "x-lab|161|r1"
+   },
+   "s": 161
+  },
+  {
+   "failed": [
+    {
+     "S": "Zone N1",
+     "as": "its mirror",
+     "equals": "x 13",
+     "keys": {
+      "S": "x-S|173",
+      "lab": "x-lab|173"
+     },
+     "labels": [
+      "Zone T5",
+      "Zone N1"
+     ]
+    }
+   ],
+   "kept": {
+    "S": "x-S|173|r1",
+    "lab": "x-lab|173|r1"
+   },
+   "s": 173
+  },
+  {
+   "failed": [
+    {
+     "S": "Zone H0",
+     "as": "its mirror",
+     "equals": "x 89",
+     "keys": {
+      "S": "x-S|249",
+      "lab": "x-lab|249"
+     },
+     "labels": [
+      "Zone H0",
+      "Zone Q3"
+     ]
+    }
+   ],
+   "kept": {
+    "S": "x-S|249|r1",
+    "lab": "x-lab|249|r1"
+   },
+   "s": 249
+  },
+  {
+   "failed": [
+    {
+     "S": "Zone N1",
+     "as": "its mirror",
+     "equals": "G-FID-s main 33",
+     "keys": {
+      "S": "x-S|280",
+      "lab": "x-lab|280"
+     },
+     "labels": [
+      "Zone N1",
+      "Zone H0"
+     ]
+    }
+   ],
+   "kept": {
+    "S": "x-S|280|r1",
+    "lab": "x-lab|280|r1"
+   },
+   "s": 280
+  },
+  {
+   "failed": [
+    {
+     "S": "Zone M2",
+     "as": "its mirror",
+     "equals": "s main 61",
+     "keys": {
+      "S": "x-S|282",
+      "lab": "x-lab|282"
+     },
+     "labels": [
+      "Zone M2",
+      "Zone V3"
+     ]
+    }
+   ],
+   "kept": {
+    "S": "x-S|282|r1",
+    "lab": "x-lab|282|r1"
+   },
+   "s": 282
+  }
+ ],
+ "schema": "x-gpool-v1",
+ "script_sha256": "bd7fd0343685c06fce86b4c721211e444c72b94d6b605000e82e3889bc1b02c3",
+ "spec": {
+  "PROPOSAL-x-announced-point-calibration-v0_2.md": "e5bdb45f9a20e612608532dda74c3a0eee964194f929937708410f57aa13bc89",
+  "results/raw/2026-12-31_x-v0_2-referent-check_design-to-code_answers.md": "1c8db17bfd0744f64ec32ba639c7527d0e5acc499e164f633410a3a4165dd9db"
+ },
+ "status": "PASS",
+ "stream_known_answer": "clean",
+ "versions": {
+  "numpy": "2.5.1",
+  "python": "3.12.9"
+ }
+}
