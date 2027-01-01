@@ -21,6 +21,25 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2027-01-01 — **x — LOCK-x v1.0's draft 2 is read by the seat: no finding. Its one new reading, in XB2, is confirmed,
+  and the PI's word is given for the lock's commit, with the bytes the seat read.** Notes only, for items 136 to 141
+  of the PI's routing (`results/raw/2027-01-01_x-lock-v1_0-draft-2-read_pi-routing.md`). The seat's raw:
+  `results/raw/2027-01-01_x-lock-v1_0-draft-2_design-to-code_answers.md`, sha256
+  `e898fd91ad1a8c1fad58bb66b11fc969dc61777989c165cf4bbbe23c2ce8cc00`. What it answers is beside it: Code's block
+  (`5912f829…3dac`), the draft (`8c8fc17a…d19a`) and its values-check (`a08d04ac…5d0e`).
+  - 136: the seat read draft 2 by the tool's diff against draft 1 and its own raw on that: 168 lines in, 84 out.
+  - 137: a read that is not finite ran on its ids all the same, so the records name it among the reads that ran
+    there. What differs, and the count, go by the finite reads alone.
+  - 138: each row of the draft's tables is equal at `dc22dba`, and the count was held to the seat's own writing on
+    5,294 cases. Code held this raw to the files in turn: the 37 rows, the hashes it names, and the count again on
+    the same cases, with a third writing.
+  - 139, the PI's decision: LOCK-x v1.0 is committed as `LOCK-x.md` with draft 2's bytes. If a byte changes before
+    that commit, the file goes back to the seat. The lock has a commit and an entry of its own. No pod start is in
+    this: x then waits for its window, by decision (8).
+  - 140: a dated note, the seat's, in §4 of the raw. Its raw on draft 1 says "In the second paragraph", of text 1 as
+    it stood with two; with the new paragraph between them that one is the third. No ledger item; the ledger stands
+    at (106).
+
 - 2027-01-01 — **x — G-ANL-x again, on the analyzer with text 1's paragraph (PROPOSAL-x v0.2 §3; item 124 of the PI's
   routing at `38a6aa4`): PASS. `scripts/x_analyze.py ganl` ran once on the bytes of `d63363c`: 149 of 149 checks.
   Model-free, on the laptop; no read of x is on record yet. Raw:
