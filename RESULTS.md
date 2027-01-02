@@ -21,6 +21,24 @@ applied to CLAUDE.md.
 
 ## Log — Phase 2
 
+- 2027-01-01 — **x — its sitting opens a pod window of its own: the PI amends PROPOSAL-x v0.2 §8. No start is in
+  this.** Notes only, for items 146 to 151 of the PI's routing (`results/raw/2027-01-01_x-own-window_pi-routing.md`,
+  "route as given"). The seat's raw: `results/raw/2027-01-01_x-own-window_design-to-code_answers.md`, sha256
+  `f2199845738fcc3bbff525e275f753dd978254647a0c5b59adb652abc452a5ea`.
+  - **Note (2027-01-01) on PROPOSAL-x v0.2 §8, item 146:** its line 156 reads "Its place is the next pod window that
+    another unit opens on s's box, so that one start serves both." The PI amends it, in the block's words: "x's
+    sitting opens its own pod window on s's box and waits for no other unit's. Decision (8) stands in its words.
+    LOCK-x v1.0 stands as committed; its section 7's first bullet is read with this note. Nothing else of the proposal
+    or of the lock moves." Both files stay as committed (`e5bdb45f…bc89`, `8c8fc17a…d19a`).
+  - 147: Code prepares what lines 612 and 613 of `LOCK-x.md` list, the launch set, the lines of `.gitignore` and the
+    sitting's request, and sends them to the seat in one block, in the form of s's sitting 3. The seat reads the
+    packet before the start is asked.
+  - 148, carried: the next version of the gate's screen (lines 609 to 611). Code asks for the PI's word on its write,
+    in so many words, when it is ready to write.
+  - 149: the start is the PI's own word, the hourly price stated first. The seat's estimate of the cost is in its raw.
+  - 150, for the record: the PI's standing rule for the seat's defaults is in §4 of the raw, in the PI's words. No
+    decision changes owner.
+
 - 2027-01-01 — **x — LOCK-x v1.0 is of record with the bytes the seat read. Its two loose wordings stand, and the fact
   that its blind check left to whoever rules is no departure.** Notes only, for items 142 to 145 of the PI's routing
   (`results/raw/2027-01-01_x-lock-v1_0-commit-read_pi-routing.md`). The seat's raw, on the entry of `c59e3a3` and its
